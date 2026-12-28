@@ -1,0 +1,119 @@
+\papersection{One core, many tests}{What repeated measurements of one core determine}{core-pattern}
+\emph{An element of the kernel can become visible when one more parallel is inserted. There is a precise dichotomy for a fixed pattern in the solid torus. Either it stays invisible under every such test in every reciprocal filling, or only finitely many pairs of filling coefficient and test color give zero. A single polynomial in the filling coefficient counts the exceptions with multiplicity.}
+
+\Needspace{90pt}\subsection{1. The two indices}\label{core-pattern-the-two-indices}
+
+Fix \(K\subset S^3\). Use the conventions of \hyperref[note-core-growth]{the surgery calculation (\S\ref*{note-core-growth})}, in particular \(F=\mathbb Q(t)\), \(w=t^2\), \(q=t^4\), \(U_j=[j]J_j(K;q)\) with odd extension and \(S\) the forward shift. Let \(Y_n=S^3_{1/n}(K)\) for \(n\in\mathbb Z\), including the original filling at \(n=0\). Write \(z\) for the core of the inserted solid torus with its longitude framing. Use the linear map \[
+        E_n:F[z]\longrightarrow \text{localized unified values},
+        \qquad p\longmapsto\varphi_{Y_n}(p).
+\] The localization is by the nonzero scalar Laurent polynomials. Products in \(F[z]\) are formed in the solid torus \textbf{before} inserting it. There is no assumption that the closed skein module is an algebra.
+
+Put \(T_0=0\), \(T_1=1\), \(T_{j+1}=-zT_j-T_{j-1}\), extended by \(T_{-j}=-T_j\). These are the signed tests in the surgery calculation. They give \(E_0(T_j)=U_j\). The positive-index tests are a basis. For \(p\in F[z]\) let \[
+       \mathcal Z(p)=\{(n,j)\in\mathbb Z\times\mathbb Z_{>0}:
+                                            E_n(pT_j)=0\}.
+\]
+
+\Needspace{58pt}\textbf{Theorem.} If \(p(-S-S^{-1})U=0\), then \(\mathcal Z(p)\) is the whole index set. Otherwise it is finite. For the polynomial \(P\) constructed below, the number of exceptional colors at \(n\) is at most the multiplicity of \(n\) in \(P\). Thus \[
+       |\mathcal Z(p)|\le\deg P,\qquad
+       |\{(n,j)\in\mathcal Z(p):n\ne0\}|\le\deg P-\operatorname{ord}_0 P.       \tag{1}
+\] In the finite case the bounds hold even if one counts pairs giving zero at infinitely many distinct odd prime levels, a single primitive lift of order four times that prime being enough at each level.
+
+An immediate consequence concerns the radical of the bilinear pairing \((p,g)\mapsto E_n(pg)\). It is the largest ideal contained in the linear kernel of \(E_n\). For \textbf{every} \(n\) it is \[
+     \mathfrak r_K=\{p\in F[z]:p(-S-S^{-1})U=0\}
+                  =\bigcap_{b\in B}\ker E_b                          \tag{2}
+\] for any infinite \(B\subset\mathbb Z\). Indeed, testing all colors at one filling, or just color one at infinitely many fillings, gives infinitely many pairs.
+
+For the role of the unfilled gluing pairing compare \href{https://letu.math.gatech.edu/Papers/On_AJ_conjecture.pdf\#page=5}{Lê and Tran, Proposition 1.1, Corollary 1.2 and Remark 1.3}, who credit the corollary to Garoufalidis. The interpolation precedent is \href{https://arxiv.org/pdf/math/0608627v2\#page=16}{Beliakova and Lê, Theorem 4 and §5.4}. They compare the Ohtsuki series of \textbf{integer} surgeries on two knots at infinitely many common framings to recover equality of colored sequences. Here we keep a pattern on the dual knot, use \textbf{reciprocal} surgeries and count individual pairs. We use no implication from equality in all colors to isotopy.
+
+\Needspace{90pt}\subsection{2. Reading a vanishing at prime levels}\label{core-pattern-reading-a-vanishing-at-prime-levels}
+
+Clear a single scalar denominator so \(p\in\mathbb Z[t^{\pm1},z]\). This has no effect on the zero test after localization or on the infinite-prime condition. With \(H_k\) as in \hyperref[note-color-interpolation]{the integral interpolation formula (\S\ref*{note-color-interpolation})}, form \[
+ B_k(t,x)=(x-x^{-1})H_k(q)
+            \prod_{a=1}^k(x^2+x^{-2}-q^a-q^{-a})
+          =\sum_{\ell\ \mathrm{odd}} b_{k\ell}(t)x^\ell .
+\] At a primitive \(4d\)-th root \(t\), \(d\) an odd prime, \((w-w^{-1})U_j\) is the sum of \(B_k(t,w^j)\) over \(0\le k<d\). Each later term vanishes for every integer \(j\) since some \(a\) in the product agrees with \(j\) modulo \(d\). The action of \(z\) on the tests is \(-S-S^{-1}\). The Fourier formula for \(1/n\) surgery multiplies mode \(\ell\) by \(t^{-n(\ell^2-1)}\) and commutes with this shift operator. Thus the measured vanishing of \(pT_j\) is equivalent to \[
+ \begin{split}
+   &\sum_{k<d} C_{k,n,j}(t)=0,\\
+   &C_{k,n,j}(t)=\sum_{\ell\ \mathrm{odd}} b_{k\ell}(t)
+           p(t,-w^\ell-w^{-\ell})w^{\ell j}t^{-n(\ell^2-1)} .
+ \end{split}\tag{3}
+\] Only common nonzero factors have been suppressed. Each \(C\) is a finite integral Laurent polynomial. This calculation also proves the first case of the theorem. A shift annihilator gives a zero periodic vector at every level before twisting and hence after twisting. The comparison with the unified invariant in \hyperref[note-core-growth]{the surgery calculation (\S\ref*{note-core-growth})} then gives zero after localization.
+
+We pass from (3) to a formal series near \(t=i\). Put \(t=i e^h\), so \(q=e^{4h}\), \(w=-e^{2h}\), and let \(D=\partial_v\). Define \[
+ \begin{split}
+  A(h,v)&=p(i e^h,e^{2hD}+e^{-2hD})\sum_{k\ge0}B_k(i e^h,e^v),\\
+  A_n(h,v)&=\exp(-nh(D^2-1)) A(h,v).
+ \end{split}                                                       \tag{4}
+\] Here \(e^{c h D}\) translates \(v\) by \(c h\). The \(k\)-th summand before applying the operators has total order at least \(2k+1\) in \(h,v\). Translations preserve this lower bound. In the last exponential the term of index \(r\) has total order at least \[
+                 r+\max(0,2k+1-2r)\ \ge\ k+1.
+\] Thus every coefficient uses only finitely many terms. Since \(\ell\) is odd, \(i^{\ell^2-1}=1\) and \(w^{\ell j}=(-1)^j e^{2h\ell j}\). On the exponential \(e^{\ell v}\) the operators give precisely the remaining multipliers in (3). Therefore \[
+           \sum_{k\ge0}C_{k,n,j}(i e^h)=(-1)^j A_n(h,2jh).
+\] In particular \(C_{k,n,j}\) vanishes to order at least \(k+1\) at \(i\). As it is integral, it is divisible by \((t^2+1)^{k+1}\) over \(\mathbb Z[t^{\pm1}]\), by conjugation and monic division.
+
+If (3) holds for infinitely many primes, then \(A_n(h,2jh)=0\). Indeed suppose the series first has a nonzero coefficient in order \(r\). Then \[
+             \sum_{k\le r} C_{k,n,j}(t)=(t^2+1)^r R(t),\qquad R(i)\ne0
+\] for an integral Laurent polynomial \(R\). At each of the stated roots with \(d>r+1\), cancel the nonzero factor \((t^2+1)^r\) in the cyclotomic integers. The remaining terms show \(R(t)\) belongs to the ideal \((t^2+1)\) there. But \[
+            \Phi_{4d}(t)=\frac{t^{2d}+1}{t^2+1}\equiv d\pmod{t^2+1}.
+\] Consequently \(R(i)\in d\mathbb Z[i]\) for infinitely many primes, impossible. This step uses integrality of the individual Laurent polynomials. Formal substitution into an infinite series at a complex root of unity would not justify it.
+
+\Needspace{90pt}\subsection{3. A bound summed over all fillings}\label{core-pattern-a-bound-summed-over-all-fillings}
+
+Suppose \(p(-S-S^{-1})U\ne0\). Taking \(n=0\) in the formal calculation, which now truncates on each translated line at a fixed dimension, gives \[
+        (-1)^j A(h,2jh)=(w-w^{-1})\big(p(-S-S^{-1})U\big)_j
+                                  \quad (t=i e^h).
+\] A nonzero Laurent polynomial remains nonzero in this expansion. Thus \(A\ne0\). Since the translations occur in symmetric pairs, \(A\) is odd in \(v\). Give \(h^a v^{2b+1}\) weight \(a+b\) among odd monomials. Write \(m\) for the least weight present, and its part of that weight as \[
+          \sum_{b=0}^m c_b h^{m-b}v^{2b+1}.
+\] The counting polynomial is \[
+               P(X)=\sum_{b=0}^m c_b\frac{(2b+1)!}{b!}(-X)^b.       \tag{5}
+\] It is nonzero since distinct indices give distinct powers. For any nonzero probe on the right of the preceding evaluation identity, \(m\) is at most the order at \(i\) of the filtered sequence entry. Indeed \(w-w^{-1}\) has order one and substitution of \(v=2jh\) gives order at least \(m+1\).
+
+The operator \(hD^2\) preserves weight wherever the result is nonzero. Multiplication by \(h\) raises it. Thus \(A_n\) has no part of weight below \(m\). In weight \(m\), the coefficient of \(h^{m-r}v^{2r+1}\) is \[
+       \sum_{b\ge r}c_b\frac{(2b+1)!(-n)^{b-r}}{(2r+1)!(b-r)!}
+                 =\frac{(-1)^r}{(2r+1)!}P^{(r)}(n).
+\] For each \(r\ge0\), take the coefficient of \(h^{m+r+1}\) in \(A_n(h,2jh)/(2j)\). It is a polynomial in \(j^2\) of degree at most \(r\). Indeed a term of weight \(M\ge m\) and \(v\)-degree \(2b+1\) has \(h\)-order \(M+b+1\) after substitution. The coefficient of \((j^2)^r\) is precisely \[
+                   \frac{(-4)^r}{(2r+1)!}P^{(r)}(n).                \tag{6}
+\] If \(n\) has multiplicity \(e\) in \(P\), allowing zero, take \(r=e\). This row is a nonzero polynomial of degree \(e\). Every exceptional positive \(j\) at this filling gives a distinct root \(j^2\) by §2. Thus there are at most \(e\) such colors. Summing gives (1), including the subtraction for \(n=0\). This proves the theorem.
+
+For the ideal in (2), if the Habiro support is infinite then \(\mathfrak r_K=0\). Otherwise a nonzero \(p\) in the radical gives a nonzero constant-coefficient recurrence after multiplication by a power of \(S\), contrary to \hyperref[note-core-growth]{the filter argument (\S\ref*{note-core-growth})}. In the finite support case write \(U_j\) as a finite linear combination of \(w^{\ell j}\) over \(F\), and let \(D_+\) be the positive indices with nonzero coefficient. By oddness these occur together with their negatives. The distinct exponential sequences are independent by the Vandermonde determinant. Hence \[
+          \mathfrak r_K=\left(\prod_{\ell\in D_+}
+                           (z+w^\ell+w^{-\ell})\right).
+\] Even when this ideal is zero a single \(E_n\) can have a large kernel. For example, at \(n=0\) its image has dimension one for every knot.
+
+\Needspace{90pt}\subsection{4. The test that begins with the ordinary Jones polynomial}\label{core-pattern-the-test-that-begins-with-the-ordinary-jones-polynomial}
+
+Consider \[
+                     p_1=z+w+w^{-1}.
+\] The equality \(E_n(p_1)=0\) says the value of one core is the trivial-circle factor times the empty value. We never divide by the empty value. At \(n=0\) this asks exactly for \(V_K=1\). By (2), \(p_1\in\mathfrak r_K\) precisely when the two-sided sequence satisfies \[
+                   U_{j+1}+U_{j-1}=(w+w^{-1})U_j .
+\] Since \(U_0=0\) and \(U_1=1\), this is equivalent to \(J_j=1\) in all positive dimensions.
+
+\textbf{Corollary.} Suppose the first nontrivial reduced color has dimension \(b+1\) and let \(u=\operatorname{ord}_{q=1}(J_{b+1}-1)\). Then among \textbf{all} pairs of nonzero reciprocal filling coefficients \(n\) and positive colors \(j\) there are at most \(u-2b\) with \(E_n(p_1 T_j)=0\).
+
+To prove this, put \(r_k=\operatorname{ord}_{q=1} H_k\) with infinity allowed, and define \[
+           L=\min_{k\ge1}(k+r_k),\qquad I=\{k\ge1:k+r_k=L\}.
+\] The zeroth summand of (4) is killed exactly by \(p_1\). For \(k\ge1\) with \(H_k\ne0\), let \(\alpha_k\) be its leading coefficient in \(q-1\). The part of least weight of \(B_k(i e^h,e^v)\) is \[
+                 2\cdot4^{k+r_k}\alpha_k h^{r_k}v^{2k+1}.
+\] Indeed each product factor begins with \(4v^2\) in the grading giving \(v\) weight \(1/2\) and \(h\) weight one, and we subtract \(1/2\) from weights on the odd series. The translation operator for \(p_1\) is \[
+   e^{2hD}+e^{-2hD}-e^{2h}-e^{-2h}
+                   =4h^2 D^2+\text{terms raising weight by at least two}.
+\] The displayed term raises weight by one and acts nontrivially on each of these leading monomials. Thus \(m=L+1\) and the powers of \(X\) present in (5) are exactly \(k-1\) for \(k\in I\). By (1) the bound over \(n\ne0\) is \(\max I-\min I\). Triangularity gives \(H_1=\cdots=H_{b-1}=0\) and \(r_b=u-2b\), since each of the \(b\) factors of \(C_b(Y_{b+1},q)\) has order exactly two. Therefore \(I\subset[b,u-b]\) as claimed.
+
+There is also an integral restriction. Put \(s=\min I\). Removing a nonzero scalar and the lowest power from \(P\) gives \[
+          \sum_{k\in I} k\alpha_k\,2^{k-s}
+            \frac{(2k+1)!!}{(2s+1)!!}(-X)^{k-s}.                  \tag{7}
+\] This follows from \((2k+1)!/(k-1)!=k\,2^k(2k+1)!!\). All nonconstant coefficients are divisible by \(2(2s+3)\). Hence any exceptional \(n\ne0\) satisfies \(2(2s+3)n\mid s\alpha_s\). The obstruction applies already to a single exceptional color.
+
+For example, if \(J_2=1\) and \(J_3-1\) begins in order four, there can be no exceptional pair at a nonzero filling. This is conditional. We do not know a knot with these color data. In general the implication from the ordinary equality to all colors is now equivalent to the following propagation statement. Whenever \(E_0(p_1)=0\), there must be infinitely many distinct pairs giving zero for \(p_1\). The theorem proves that this would suffice. It does not produce the additional zeros from the original one.
+
+\Needspace{90pt}\subsection{5. Testing the tail of the expansion}\label{core-pattern-testing-the-tail-of-the-expansion}
+
+The same construction can omit any prescribed number of initial coefficients. For \(a\ge1\) set \[
+            p_a(z)=\prod_{s=1}^a(z+w^{2s-1}+w^{1-2s}).
+\] Then \(\mathcal Z(p_a)\) is infinite if and only if \(H_k=0\) for every \(k\ge a\). In that case it is the whole index set. Otherwise put \(L_a=\min_{k\ge a}(k+r_k)\) and \(I_a=\{k\ge a:k+r_k=L_a\}\). At nonzero fillings the total number of exceptional pairs is at most \(\max I_a-\min I_a\).
+
+Indeed, for \(k<a\) the odd frequencies in \(B_k\) have absolute value at most \(2k+1\), so one of the factors kills each of them. If every subsequent coefficient vanishes, (3) is identically zero. Otherwise each factor in (4) begins with the same operator \(4h^2 D^2\) in weight, since the two scalar terms have sum \(-2+O(h^2)\). Acting \(a\) times on \(v^{2k+1}\) gives a nonzero multiple of \(h^{2a}v^{2(k-a)+1}\) for \(k\ge a\). The least weight is \(L_a+a\), and (5) has exactly the powers \(k-a\) for \(k\in I_a\). Now apply (1).
+
+The distinction between one relation and the ideal in (2) is already visible for \(p_1\). At the original filling the two tests with \(j=1,2\) give \[
+ E_0(p_1T_1)=[2](1-J_2),\qquad
+ E_0(p_1T_2)=[2]^2J_2-[3]J_3-1 .
+\] If the first is zero then the second equals \([3](1-J_3)\). Demanding stability under this one extra test for every knot is exactly the first open implication in \hyperref[note-aj-rank]{the detection problem (\S\ref*{note-aj-rank})}. It is not a formal property of a linear measurement.

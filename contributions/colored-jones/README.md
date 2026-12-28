@@ -35,6 +35,14 @@ A knot can be replaced by a solid torus in many different ways. In each resultin
 
 [Section 33](sections/core-kernel.tex) compares this rank with the dimension before evaluation. A classical curve missed by the recurrence under the stated assumptions produces a linear number of independent classes killed by evaluation. To use this for detection we still need an upper bound on how many such classes can disappear.
 
+[Section 34](sections/core-symmetry.tex) gives a proposed negative answer to the first part of [Garoufalidis and Lê, Question 1.2](https://arxiv.org/pdf/2307.09135v2#page=4). On some hyperbolic integral homology spheres the unified map has arbitrarily large kernel rank. Long fillings of a fixed hyperbolic knot have a distinguished core whose parallel span escapes this symmetry argument.
+
+[Section 35](sections/core-grid.tex) proves independence before evaluation for a rectangular array of mixed parallels, including fillings whose denominators grow at different rates. A consequence for the geometric component of a hyperbolic exterior survives clearing scalar torsion in skein relations. An annihilator of a sequence of numbers need not automatically give such a relation.
+
+[Section 36](sections/core-mutation.tex) proposes a stronger example for Question 1.2. The two cores cannot be exchanged by an orientation-preserving homeomorphism. The unified invariant still gives the same value when the numbers of parallels are exchanged. This produces a quadratic lower bound on the lost dimension even after imposing symmetry relations. The finite generation part of the question is untouched.
+
+[Section 37](sections/core-pattern.tex) returns to one knot. Fix a polynomial in parallels of a single core. Allow both the reciprocal filling and an additional test color to vary. The proposed result says there are only finitely many pairs at which its unified value vanishes, unless it vanishes at every pair. For the pattern $z+t^2+t^{-2}$ the very first test at the original filling is exactly $V_K=1$. The missing step is to propagate that one zero. The proof gives an explicit upper bound if propagation fails.
+
 ## Reading routes
 
 | Question | Start in the paper | Follow up |
@@ -46,7 +54,7 @@ A knot can be replaced by a solid torus in many different ways. In each resultin
 | Can a recurrence lose initial data? | §§22–24 | Contrast the formal edit in §23 with the recovery hypothesis in §24. |
 | How much surface geometry can all colors see? | §§25–29 | Check the mutant examples and the lower bound for cables. |
 | What survives the passage between colors? | §§30–31 | Separate equality on arbitrary pairs, exact equality with the unknot, and finite Taylor agreement. |
-| How can the recurrence be tested by surgery? | §§32–33 | Compare the rank of the values with the rank of the skeins producing them. |
+| How can the recurrence be tested by surgery? | §§32–37 | Compare the rank of the values with the rank of the skeins producing them. |
 
 The [contents](outline.tex), [conclusion and verification record](closing.tex) and [source versions](references.tex) are included in the PDF. The November ledger remains the historical record of separate approaches and failed arguments.
 
@@ -72,7 +80,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 64 declarations across 16 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 72 declarations across 19 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 ## Keep the paper and formalizations together
 

@@ -31,6 +31,9 @@ The declarations below are entry points. Consult the types and the [printed axio
 | §31, estimate (2) | [Small](lean/Small.lean) | Supply the operator norm estimates and termination of iterated commutators. Lean checks the group argument used on the commutant. The quantitative convex estimate and realization of the braid actions are on paper. |
 | §32, (4)–(6) | [Filters](lean/Filters.lean) | Derive the recurrence from the Fourier action. Check its extreme coefficients and the resulting window on paper. |
 | §32, count | [Levels](lean/Levels.lean) | Build the test system and matrices from periodicity, minimal rank and the pole estimates. The determinant and linear dimension bounds are formalized. |
+| §34 | [Symmetry](lean/Symmetry.lean) | Supply the distinct trace squares, geometric transfer of independence, equivariance of measurements and fixedness on the surgery core. Lean checks the shifted Vandermonde argument and finite averaging. |
+| §§35–36 | [Grid](lean/Grid.lean) | Check the construction and independence of the perturbed array, the topology of the diagram and the equality after gluing. Lean covers the maximum modulus test on a line and the independent differences. |
+| §37 | [Surgery](lean/Surgery.lean) | Construct the polynomial rows in squared color and prove their leading coefficient formula. Lean selects the first nonzero derivative and counts all pairs via root multiplicities. |
 
 Finite-prefix inequalities give global bounds because any violation has a finite witness. No formalization here defines the topological category of knots or verifies the papers used as inputs.
 
@@ -45,6 +48,10 @@ Finite-prefix inequalities give global bounds because any violation has a finite
 1. [§32](sections/core-growth.tex). Check (1) on both frequency parities and the sign of the inverse disk twist. The extension to even modes matters in conjugating $M$. Check the fixed finite exceptional set for a generating window of the least-rank sequence before the level cutoff varies.
 2. Reproduce the determinant estimate using the sign change at half a period. On the odd-order restriction, trace the framing factor when the color changes from $k$ to $d-k$. Compare the unified and measured ranks using both primitive lifts and the Taylor argument modulo two.
 3. [§33](sections/core-kernel.tex). Check the isolated preimage condition separately from the peripheral curve condition. In Detcherry's argument the reduction uses a different root set from the evaluation map. A nonzero specialization as a skein gives no assertion about its numerical evaluation.
+4. [§34](sections/core-symmetry.tex). Check the formulation of Question 1.2 for the full integral skein module. Its negative answer needs only the specialization at $-1$. The non-torsion assertion also needs isolation. Verify the equivariant product in the hyperbolization theorem, the perfect kernel, and the independence of actual links before extending to a basis of the isolated rings.
+5. [§35](sections/core-grid.tex). Check that each rounded filling solution is isolated in the whole character variety and that the points need not be real. In (3) and the weight argument keep the bounds uniform when the filling rates differ. Verify the passage from Laurent decorations to scalar saturation.
+6. [§36](sections/core-mutation.tex). Reconstruct the two rectangles from the marked four-plat. Check that both attachment sites and the mutation preserve alternation. Test the four-edge cut argument. After drilling, check where zero linking and orientation preservation enter the recovery of the original meridians. In the diagonal surgery formula track all surgery labels and the zero framings of the remaining fibers.
+7. [§37](sections/core-pattern.tex). Check the odd modes and the sign of the gluing twist at $t=i e^h$. Verify that the individual Laurent polynomials are integrally divisible before using the prime argument. Derive the degree and leading coefficient in (6) without assuming that every linear kernel is an ideal. Test the subtraction at the original filling in the color bound.
 
 ## Other review tasks
 
@@ -57,6 +64,9 @@ Finite-prefix inequalities give global bounds because any violation has a finite
 
 | Proposed inference | Why it stops | What could change it |
 |---|---|---|
+| Killing all orbit differences restores injectivity. | In §36 mutation preserves the exchange of measurements while both cores are fixed separately. | Control relations that remain zero under arbitrary insertions on a single core, as in §37. |
+| A zero stays zero after multiplication by one parallel. | In §37 applying this to the longitude test at the original filling requires exactly the unproved passage from color two to three. | A geometric reason for persistence on the unknot fiber. |
+| Hyperbolicity makes the unified invariant injective. | §34 constructs arbitrarily many independent orbit differences. | Restrict the test to the parallels of a single surgery core. |
 | Linear growth of the core skein dimension forces rank growth of its evaluations. | The evaluation map could have a large kernel. | An upper bound on this kernel on a suitable sequence of fillings. |
 | One ordinary equality gives the next equality by the count. | The count allows isolated equality, including at stage zero. | A geometric reason for propagation to dimension three. |
 | The specialized recurrence support determines the ordinary value. | §23 changes one formal initial coefficient while preserving that support and the localized cyclotomic recurrence. The example has no asserted knot realization. | A realization constraint comparable to the paired observations in §24. |

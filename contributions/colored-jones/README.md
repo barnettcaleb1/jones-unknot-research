@@ -21,6 +21,12 @@ Start two knots with different colored sequences. At each step take untwisted Wh
 
 [Section 4](sections/whitehead-all.tex) also gives a finite test when an annihilating recurrence for the **difference** is known. Its sharpness statement is for a vector space of formal expansions. Realization of arbitrary vectors by knots is not asserted.
 
+## How much can a test at a root certify?
+
+[Section 30](sections/dubrovnik-ideal.tex) proposes that the full ordinary polynomial determines the value of $J_3$ for all knots at exactly the complex roots of orders $1,2,4,5,6,10$. One equal-Jones pair from Kwon makes the ideal bound sharp. The argument identifies the extra bivariate factor needed for propagation on the unknot fiber.
+
+[Section 31](sections/root-commutator.tex) constructs a different obstruction. Fix $r=3p$ with $p$ a sufficiently large prime. Even at bridge number at most three one can match the unknot in the ordinary color to any prescribed finite Taylor order at every root of order less than $3r$, while keeping the next color separated from one at $\exp(2\pi i/r)$. A variant has unknotting number one. **All these knots have nontrivial ordinary Jones polynomials.** The unresolved issue is what exact equality would impose.
+
 ## Reading routes
 
 | Question | Start in the paper | Follow up |
@@ -31,6 +37,7 @@ Start two knots with different colored sequences. At each step take untwisted Wh
 | What can satellites measure at roots of unity? | §§17–21 | Compare cancellation before division with actual knot observations. |
 | Can a recurrence lose initial data? | §§22–24 | Contrast the formal edit in §23 with the recovery hypothesis in §24. |
 | How much surface geometry can all colors see? | §§25–29 | Check the mutant examples and the lower bound for cables. |
+| What survives the passage between colors? | §§30–31 | Separate equality on arbitrary pairs, exact equality with the unknot, and finite Taylor agreement. |
 
 The [contents](outline.tex), [conclusion and verification record](closing.tex) and [source versions](references.tex) are included in the PDF. The November ledger remains the historical record of separate approaches and failed arguments.
 
@@ -44,6 +51,8 @@ python3 -B build.py --check
 
 This compiles three times, checks for missing references and overfull boxes, tests the internal links, and compares the text, bookmarks and section starts to the saved PDF. TeX versions can change page breaks. Omit `--check` to replace the PDF after review. The script counts external links without requesting them.
 
+To check the two scalar witnesses in §30, run `python3 -B checks/color_ideal.py` with Python 3.9 or later. The calculation uses the four fixed braid words printed there and only the standard library. The two quotients should be $-1$ and $q^{-11}(q^2-1)$.
+
 With [elan](https://github.com/leanprover/elan) and the pinned toolchain, the first command below checks five modules without Mathlib. The last command checks the full suite. The middle two commands fetch dependencies on a fresh installation.
 
 ```sh
@@ -54,7 +63,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 51 declarations across 12 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 58 declarations across 14 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 ## Keep the paper and formalizations together
 

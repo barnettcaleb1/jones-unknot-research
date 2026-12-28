@@ -27,8 +27,16 @@ The declarations below are entry points. Consult the types and the [printed axio
 | §4, finite test | [Probes](lean/Probes.lean) | Produce the degree bound from the recurrence and check the finite model. Lean checks injectivity and the dimension argument given the leading data. |
 | §6 | [Newton](lean/Newton.lean) | Pass from the verified rational and basis identities to operators on the actual sequences. Check endpoint errors and exceptional loci. |
 | §24 | [Recovery](lean/Recovery.lean) | Supply distinct nodes, nonvanishing scales and the reflected evaluations for actual satellites. |
+| §30, test (1) | [Difference](lean/Difference.lean) | Derive the bivariate factor and the sharp example. Lean verifies the specialized polynomial identity and the equivalence from those inputs over a commutative ring. |
+| §31, estimate (2) | [Small](lean/Small.lean) | Supply the operator norm estimates and termination of iterated commutators. Lean checks the group argument used on the commutant. The quantitative convex estimate and realization of the braid actions are on paper. |
 
 Finite-prefix inequalities give global bounds because any violation has a finite witness. No formalization here defines the topological category of knots or verifies the papers used as inputs.
+
+## Review the passage between colors
+
+* [§30](sections/dubrovnik-ideal.tex). Check the four restrictions and the signs in the conversion of the Kauffman tables to reduced Dubrovnik form. Kwon gives the first equal-Jones pair. The additional assertion is that its difference generates the full ideal. The [integer bracket calculation](checks/color_ideal.py) computes four closures and their two-parallels only. It tests both scalar quotients with $q=A^{-4}$. It cannot prove the ideal containment.
+* [§31](sections/root-commutator.tex). Fix a sufficiently large prime $p$, then allow the finite test list and precision to vary. Check the order-two and order-three exceptions to diagonalization separately. Verify that the triple twist retains the spin-one phase, that the permutation traces on the complementary summands differ by three, and that taking deeper commutators preserves a lower bound through (2). Verify the ordinary contraction at a different parameter to exclude exact equality.
+* A decisive objection would be a failed substitution, a remaining scalar in the normalized commutator, or dependence of the separation constant on the precision. The construction makes no claim for a list containing a multiple of $9p$.
 
 ## Other review tasks
 
@@ -45,5 +53,7 @@ Finite-prefix inequalities give global bounds because any violation has a finite
 | The specialized recurrence support determines the ordinary value. | §23 changes one formal initial coefficient while preserving that support and the localized cyclotomic recurrence. The example has no asserted knot realization. | A realization constraint comparable to the paired observations in §24. |
 | A sharp linear sample count in a formal vector space proves it is optimal for knots. | Neither linear combinations nor arbitrary initial coefficients have a realization theorem. | Explicit admissible knot data or a geometric improvement of the bound. |
 | All colors determine unrestricted surface filling geometry. | §28 gives a proposed mutation obstruction. | Restrict to an invariant or a fiber where that obstruction does not apply. |
+| Equal ordinary polynomials force equal next colors at generic parameters. | The difference in §30 generates a nonzero ideal. | Use the special assumption that one knot is the unknot. |
+| Finite ordinary Taylor agreement at the test roots forces a color-three value. | §31 keeps a discrepancy at one of the same roots for every precision. | A bound on degree or complexity, additional orders, or a global argument. |
 
 Record corrections against the affected sections and downstream conclusions. A successful Lean build checks deductions with stated assumptions. Independent specialist review remains outstanding.

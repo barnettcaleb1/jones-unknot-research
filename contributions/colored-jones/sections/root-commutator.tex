@@ -1,0 +1,144 @@
+\papersection{Simultaneous precision}{Arbitrary precision at the separating root}{root-commutator}
+\emph{We can prescribe more and more ordinary Jones data at the very root where the next color gives a different answer. The construction keeps the bridge number bounded. A small unitary commutator lets us retain quantitative separation while increasing the Taylor precision.}
+
+\Needspace{90pt}\subsection{1. Statement}\label{root-commutator-statement}
+
+\Needspace{58pt}\textbf{Theorem.} There is an absolute \(c>0\) with the following property. Take a sufficiently large prime \(p\), put \(r=3p\) and \(\xi=\exp(2\pi\mathrm i/r)\). Choose any finite set \(D\) of positive integers containing \(r\) and containing no multiple of \(3r\). In particular one may take every order from \(1\) through \(3r-1\). For every \(j\ge1\) there are knots of bridge number at most three satisfying \[
+    0\ne V_K(q)-1\in
+    \left(\prod_{d\in D}\Phi_d(q)^j\right)\mathbb Z[q^{\pm1}].
+    \tag{1}
+\] One can achieve either conclusion below, with possibly different knots.
+
+\begin{itemize}
+\tightlist
+\item
+  \(|J_3(K;\xi)-1|\ge c\).
+\item
+  \(|J_3(K;\xi)-1|\ge c/r\) and the unknotting number is exactly one. Either sign of the unknotting crossing can be specified.
+\end{itemize}
+
+Here \(\Phi_d\) is cyclotomic. Even the open ordinary braid can agree through order \(j-1\). Neither \(p\) nor \(c\) depends on \(j\) or on the number of orders in \(D\). The number of crossings is unrestricted.
+
+For comparison, \href{https://users.math.msu.edu/users/kalfagia/RTW4.pdf\#page=2}{Kalfagianni, Theorem 1.2} gives simultaneous agreement with the unknot in all colors at prescribed orders greater than two, in her variable and normalization, and includes geometric conclusions. Here we require a discrepancy at one of the prescribed orders, together with agreement of derivatives in the ordinary color. We make no claim of hyperbolicity.
+
+Thus even on knots of unknotting number one, one cannot deduce \(J_3(K;\xi)=1\) by replacing the polynomial hypothesis \(V_K=1\) with an arbitrarily long finite Taylor test at these orders. Every example in (1) fails the full polynomial hypothesis.
+
+\Needspace{90pt}\subsection{2. From nilpotence to an estimate on matrix coefficients}\label{root-commutator-from-nilpotence-to-an-estimate-on-matrix-coefficients}
+
+Use \([a,b]=aba^{-1}b^{-1}\). For unitary operators write \(d(a)=\|a-I\|\) in operator norm. This is invariant under conjugation and inversion and subadditive on products. We use \[
+  d([a,b])\le 2d(a)d(b),\qquad d(a^2)\ge 2d(a)-d(a)^2.
+\] Expand \(ab-ba\) in the two differences from identity for the first bound and \(a^2-I=2(a-I)+(a-I)^2\) for the second.
+
+If \(d(a)<1/4\) and \(w=[a,b]\) commutes with \(b\), then \(w=I\). Indeed \(w^m=[a,b^m]\) has distance at most \(2d(a)<1/2\) for every positive \(m\). Repeated squaring would increase any positive distance by at least a factor \(3/2\) at each step. If both \(a,b\) have distance less than \(1/4\) and repeated commutation of \(a\) on the right with \(b\) reaches identity, then \([a,b]=I\). All the iterates stay within the bound by contraction. Apply the previous observation backwards.
+
+\textbf{Lemma.} Let \(G\) be a group, \(u=[x,g]\in G\), \(L\) its normal closure and \(L_1=L\), \(L_{j+1}=[L_j,L]\). Suppose \(\rho\) is a unitary representation on a space \(W\) of dimension \(d_0\). Assume that for some generating set \(S_0\) of \(G\), \[
+      d(\rho(s))<1/8\quad(s\in S_0),\qquad d(\rho(x))<1/16 .
+\] Then for any vector \(v\) and linear functional \(\ell\) on \(W\), \[
+  |\ell(\rho(u)v)|\le \sqrt{d_0}\,\sup_{h\in L_j}|\ell(\rho(h)v)|.
+  \tag{2}
+\] To test a difference from a constant one can include a trivial summand in \(W\).
+
+\Needspace{58pt}\textbf{Proof.} Let \(E\) be the operators on \(W\) commuting with \(\rho(L_j)\). Normality makes \(E\) invariant under conjugation by \(\rho(G)\). Write \(\pi\) for this action with the Hilbert--Schmidt inner product. Then \(d(\pi(y))\le 2d(\rho(y))\) by subtraction on the two sides. On \(E\), the group \(L_j\) acts trivially. Thus repeated right commutation of \(\pi(s)\) with \(\pi(u)\) reaches identity, as the first commutator belongs to \(\pi(L)\) and each further step descends the series. Also \(d(\pi(u))\le 2d(\pi(x))<1/4\). Hence \(\pi(u)\) commutes with each \(\pi(s)\), in particular with \(\pi(g)\). Apply the first observation to \(a=\pi(x)\) and \(b=\pi(g)\) to conclude \(\pi(u)=I\).
+
+Take the unique matrix \(C\) of least Hilbert--Schmidt norm in the closed convex hull of \((\rho(h)v)(\rho(h)v)^*\) for \(h\in L_j\). Existence follows by compactness and uniqueness by strict convexity of the squared norm. Conjugation by \(\rho(L_j)\) preserves this set, so \(C\in E\) and \(\rho(u)\) commutes with \(C\). For \(T=C+\eta I\), \(\eta>0\), the number \(v^*T^{-1}v\) is constant along the orbit of \(v\) under \(L_j\). Taking convex combinations and a limit gives \[
+ v^*T^{-1}v=\operatorname{Tr}(T^{-1}C)\le d_0 .
+\] The same bound holds at \(\rho(u)v\). Cauchy--Schwarz bounds the square of the left side of (2) by \(d_0\,\ell T\ell^*\). Let \(\eta\) tend to zero and use the defining convex hull. This proves (2) without a density hypothesis.
+
+\Needspace{90pt}\subsection{3. Two operations on a six-strand plat}\label{root-commutator-two-operations-on-a-six-strand-plat}
+
+At six cyclically ordered sites use input \(R=(12)(34)(56)\) and output \(B=(23)(45)(61)\). The arcs can be drawn along the boundary. Their union is an unknot. Equivalently pull the standard caps back by a cyclic rotation. Inserting a pure braid preserves this single pairing cycle. Use either insertion \[
+                 h,\qquad [h,f],\quad f=\sigma_1^{2\epsilon},\quad \epsilon=\pm1 .
+\] All braids \(h\) used below have zero pairwise linking numbers. Thus the oriented writhe does not change even with antiparallel legs, by weighting each pair by its two orientation signs. In the second insertion a change at \(f\) erases that square, cancels \(h\) with \(h^{-1}\), and leaves \(f^{-1}\) at the input cup. The orientation at \(f\) is fixed by purity. Thus the sign can be chosen and the knot unknots in at most one change.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\foreach \i in {1,...,6}{\coordinate (p\i) at ({150-60*\i}:1.46);}
+\foreach \i/\j in {1/2,3/4,5/6}
+  \draw[teal,very thick] (p\i) -- (p\j);
+\foreach \i/\j in {2/3,4/5,6/1}
+  \draw[copper,very thick,dashed] (p\i) -- (p\j);
+\foreach \i in {1,2,4}
+  \node[circle,minimum size=16pt,inner sep=0pt,fill=ink,text=white] at (p\i) {\i};
+\foreach \i in {3,5,6}
+  \node[circle,minimum size=16pt,inner sep=0pt,draw=ink,fill=white] at (p\i) {\i};
+\draw[teal,very thick] (2.1,1.08)--(2.9,1.08);
+\draw[copper,very thick,dashed] (2.1,.53)--(2.9,.53);
+\node[anchor=west] at (3.05,1.08) {Input pairing \(R\)};
+\node[anchor=west] at (3.05,.53) {Output pairing \(B\)};
+\node[anchor=west,text width=8.6cm,align=left] at (2.02,-.66)
+ {Filled sites carry the triple twist on \(1,2,4\).\\
+ The pair motion uses \(1,5\). The optional marked\\
+ twist is on the input pair \(1,2\).};
+\end{tikzpicture}
+\end{center}
+
+Let \(G\) be the pure braid group on these sites. Write \(X_{ab}\) for a transported positive pure square, \(C_S\) for a transported positive full twist on a triple \(S\). Fix transport braids once. With \(A^{-4}=q\), normalize an ordinary braid operator by \(A^{-e}\) for exponent sum \(e\). For \(X=X_{ab}\) and \(C=C_S\), the normalized operators satisfy \[
+          (X-I)(X-q^2 I)=0,\qquad (C-I)(C-q^3 I)=0 .        \tag{3}
+\] These are identities in the diagram algebra, including at singular specializations. For the first use the crossing \(AI+A^{-1}e_i\) with \(e_i^2=(-A^2-A^{-2})e_i\). For the second the full twist is \(A^6\) on three through strands and \(A^{-6}\) on the lower channel by the ribbon twist rule. After normalization these give (3) generically. The crossingless basis is free over the Laurent ring, so the polynomial identity persists everywhere.
+
+Choose positive integers \(N,M\) as follows. For each \(d\in D\) with \(9\nmid d\) and \(d\ne3\), include its prime-to-three part as a divisor of \(N\), and arrange \(N\equiv1\bmod 3\). Require \(M\) divisible by \(3\) and by every \(d\in D\) divisible by \(9\). Since none of the latter is divisible by \(p\), we can also arrange \[
+ M\equiv 3\lfloor\alpha p\rfloor\pmod{3p}
+\] for a small fixed \(\alpha>0\) chosen below. Take \[
+ S=\{1,2,4\},\qquad g=C_S^{pN},\qquad x=X_{15}^{M},\qquad u=[x,g].
+\] At an order in the first group, \(q^{3pN}=1\) and \(q^3\ne1\) except at \(q=1\), where every normalized pure operator is identity by the crossing formula. Thus \(g\) acts as identity by (3). This handles order two without using the first relation of (3). At order three and the remaining orders \(q^{2M}=1\) and \(q^2\ne1\), so \(x\) acts as identity. Consequently \(u\) acts as identity at every selected root.
+
+Let \(L_j\) be as in the lemma. Every element of \(L_j\) agrees with identity to order at least \(j\) in the ordinary action at all these roots. Indeed commutators of orders \(a,b\) have order at least \(a+b\) by subtracting the two products. Inverses, conjugations and products preserve a lower bound. Every element has zero pairwise linking numbers, since \(u\) is a pure commutator. We may therefore drop the normalization. Both insertions give the divisibility in (1). Closing the ordinary diagram basis is regular even at zero loop value, since a closure with \(s\) circles contributes the loop value to the power \(s-1\). Monic division gives the integral assertion.
+
+\Needspace{90pt}\subsection{4. The unitary spaces and the phase that remains}\label{root-commutator-the-unitary-spaces-and-the-phase-that-remains}
+
+For \(q\) on the unit circle near one use \(A=\mathrm i q^{-1/4}\). The ordinary space is the space of crossingless pairings on six endpoints. For color three use twelve endpoints and project each doubled site by \(1-e_i/\delta\), where \(\delta=-A^2-A^{-2}\). The braid acts by exchanging the cables, with no internal twists. This is the usual spin-one cabling. We recall why these spaces can be treated as continuous families of unitary spaces, with no assumptions about large braid images.
+
+On the full pairing spaces take the Gram matrix of reflection and gluing, with each loop worth \(\delta\). At \(\delta=2\) send a pairing to the tensor product of two-dimensional singlets, ordering each singlet from its odd to its even site. Every crossingless pairing joins opposite parities. The Gram matrix is as stated, since on each alternating cycle the two assignments of opposite binary labels each give product of signs \(+1\). The tensors are independent. Their lexicographically first words have zero at every left endpoint and one at every right endpoint. These words recover the noncrossing pairing by a stack. Thus the Gram matrix remains positive definite in a neighborhood, and reflection gives the adjoint, reversing a crossing. The cable projections are self-adjoint with locally constant rank. On their images take local orthonormal frames.
+
+At the classical point \(e_i=I-P_{i,i+1}\) with \(P\) the transposition, and the crossing is \(\mathrm i P_{i,i+1}\). Normalized ordinary pure actions tend to identity. In the cable space the four crossings exchange the two symmetric squares with phase one. Identify the symmetric square with the three-dimensional spin-one space, in an orthonormal Cartesian basis. The invariant pairing there is the Kronecker tensor up to a common scalar. In either representation denote the closure by \[
+              \lambda_q(T)=\frac{\langle B|T|R\rangle}{\langle B|R\rangle}.
+\] We use the appropriate cabled cups and caps. The denominator is nonzero near one. Ratios remove any common phase and give the reduced zero-framed values for our insertions.
+
+On two or three spin-one sites, the full twists on total spin \(s\) have eigenvalues respectively \[
+              q^{4-s(s+1)},\qquad q^{6-s(s+1)} .
+\] Indeed the twist on label \(b\) is \((-1)^b A^{b(b+2)}\). Divide the twist on label \(2s\) by those on the separate sites. The projectors onto total spin extend to one by the usual fusion rule. In \href{https://msp.org/pjm/1994/164-2/pjm-v164-n2-p07-p.pdf\#page=5}{Masbaum and Vogel's recoupling construction} only bounded labels occur here and the quantum integers in the denominators have nonzero classical limits. At one these projectors give the ordinary spin summands. Transport by a fixed braid gives the indicated sets of sites by the permutation action.
+
+Put \(G_{ij}=P_{ij}-K_{ij}\) on two spin-one factors, with \(K\) contraction followed by insertion of the Kronecker tensor. On spins \(0,1,2\) it has eigenvalues \(-2,-1,1\) by the trace, alternating and symmetric traceless decomposition. Thus the first coefficient of \(X_{ij}\) in \(\log q\) is \(-2G_{ij}\). At \(q=\xi\) the powers chosen above give \[
+ \rho(x)\longrightarrow X_\alpha=\exp(-4\pi\mathrm i\alpha G_{15}),
+ \qquad
+ \rho(g)\longrightarrow T=I+(\omega-1)\Pi,\qquad \omega=e^{2\pi\mathrm i/3},
+\] where \(\Pi\) projects onto total spin one on \(S\). Indeed the triple exponents are \(6,4,0,-6\) and \(N\equiv1\bmod 3\). Only the residues of the powers enter. These are limits along the chosen roots, uniform in \(D\), with no differentiation of a varying braid exponent.
+
+\Needspace{90pt}\subsection{5. The two contractions}\label{root-commutator-the-two-contractions}
+
+Write \(\lambda=\lambda_1\) on the spin-one space and \(U_\alpha=[X_\alpha,T]\). The derivative at \(\alpha=0\) is \[
+      Z=-4\pi\mathrm i(G_{15}-TG_{15}T^{-1}).
+\] Since \(R\) has an internal pair on \(S\), \(T|R\rangle=\omega|R\rangle\). Consequently \[
+     Z|R\rangle=-4\pi\mathrm i(1-\omega^{-1})(I-\Pi)G_{15}|R\rangle.
+\] The two terms of \(G_{15}|R\rangle\) are the matchings \((25)(16)(34)\) and \((15)(26)(34)\) with opposite signs. Both connect \(S\) bijectively to its complement, as does \(B\). Order the complement by the partners of \((1,2,4)\) in \(B\), namely \((6,3,5)\). In the contraction these two terms give the traces of a transposition and a three-cycle on the tensor cube. Before projection the traces are \(9\) and \(3\).
+
+The spin-one part of that cube is the sum of the three copies obtained by inserting a Kronecker pair and a free vector. They are independent since the Gram matrix on the three insertion maps has diagonal \(3\) and off-diagonal \(1\) after factoring out the vector inner product. They exhaust the multiplicity by coupling spins \(0,1,2\) with spin one. Permutations permute these copies, so the traces to subtract are \(3\) and \(0\). The difference remaining is \((9-3)-(3-0)=3\), and the reference pairing is \(3\). Hence \[
+                   \lambda(Z)=-4\pi\mathrm i(1-\omega^{-1})\ne0 .
+\]
+
+For the second insertion let \(z=\log\xi=2\pi\mathrm i/r\). In spin one \(f=I-2\epsilon zG_{12}+O(z^2)\). It follows that \[
+ \frac{\lambda_\xi(\rho([u,f]))-1}{z}
+   \longrightarrow -2\epsilon\lambda(U_\alpha G_{12}U_\alpha^{-1}-G_{12}).
+\] Only convergence of \(\rho(u)\) is needed here. The derivative of the right side at \(\alpha=0\) is \(2\epsilon\lambda(Z)\). Indeed \(G_{12}|R\rangle=-2|R\rangle\) while \(Z|R\rangle\) has eigenvalue \(-1\). The transposition of sites one and two exchanges the two matchings just used and commutes with \(\Pi\).
+
+Choose a fixed \(\alpha>0\) small enough that the two limits for the differences, the second scaled by \(1/z\), are nonzero. Choose it also small enough that the size bound on \(x\) in (2) holds for both the original and conjugation representations for all large \(p\). A fixed finite set of pure generators tends to identity. For example take the pair motions which generate by forgetting the last point successively, since the fiber is a disk punctured by the earlier points. Thus (2) applies in both cases.
+
+For \(h\) use the action on the cup vector. For \([h,f]\) use conjugation on operators, with initial vector \(\rho(f)\) and functional \(Y\mapsto\lambda_\xi(Y\rho(f)^{-1})\). In both cases adjoin the constant \(-1\) using a trivial summand. All dimensions are bounded independently of \(p,D,j\). Taking half the lower bound for the supremum in (2) proves the claimed gaps for words in \(L_j\), subject only to checking \(V_K\ne1\).
+
+\Needspace{90pt}\subsection{6. Keeping an ordinary discrepancy}\label{root-commutator-keeping-an-ordinary-discrepancy}
+
+Here we show that demanding a nonzero ordinary difference costs at most another fixed factor in the gaps. In the normalized ordinary action the coefficient of \(\log q\) for \(X_{ab}\) is \(I-P_{ab}\) by squaring a crossing. Indeed at adjacent sites the normalized square is \(I+q^{1/2}(q-1)e_i\) near \(A=\mathrm i\). For \(C_S\) sum the three pair coefficients, by factoring the full twist into pure squares and transporting at the classical point. Write \(P\) now for swaps of two-dimensional factors and put \[
+            Y=[P_{15},P_{12}+P_{14}]
+\] with the bracket in this display denoting the matrix difference of products. The omitted \(P_{24}\) commutes with \(P_{15}\). The leading coefficient of \(u-I\) in degree two is \(MpN\,Y\). For \([u,f]-I\) the degree-three coefficient is \(-\epsilon MpN\,(YP_{12}-P_{12}Y)\).
+
+For an explicit contraction write \(R(i)=\prod_{b=1,3,5}(i_{b+1}-i_b)\) for binary \(i\), and \(B(i)=R(i_2,\ldots,i_6,i_1)\). These differ at most by overall signs from the chosen classical vectors. Their contraction is \(-2\). In the order \[
+ P_{15}P_{12},\quad P_{12}P_{15},\quad P_{15}P_{14},\quad P_{14}P_{15},
+\] the contractions between \(B\) and \(R\) are \((4,-2,4,-2)\). With \(P_{12}\) applied on the left they are \((2,-4,2,-4)\). Each number follows by assigning alternating binary labels on the cycles of the two matchings and multiplying the displayed differences. Thus \(\lambda_1(Y)=-6\) and \(\lambda_1(YP_{12}-P_{12}Y)=12\), using \(P_{12}R=-R\).
+
+Fix \(p,D\) and the exponents. At an ordinary evaluation on the unit circle sufficiently close to one both responses for \(u\) differ from one. The size assumptions in (2) hold there even for the fixed large power \(x\). Applying (2) as before supplies \(h_0\in L_j\) with an ordinary discrepancy for the chosen insertion.
+
+Let \(h_1\in L_j\) be a word giving the desired spin-one gap. Use \[
+                        h(n)=h_1^n h_0^{1-n}.
+\] At \(n=0\) some ordinary Taylor coefficient differs from the unknot. This coefficient is a polynomial in \(n\) by binomial expansion of the normalized pure matrices around identity, also for their inverses and the marked insertion. Hence only finitely many integers can lose it. At the fixed spin-one root there are arbitrarily large positive \(n\) with both \((n-1)\)st powers close to identity by recurrence in the compact product of the two unitary groups. To see this take differences of indices along a converging subsequence of powers. The response thus returns arbitrarily close to the one at \(n=1\). This proves (1) and both separation bounds, reducing \(c\) if needed.
+
+The same argument permits \(j\) to grow without changing the separating root. At a fixed \(p\) it omits the orders divisible by \(9p\). The construction uses the split between the two relations in (3), and it gives no conclusion about simultaneous approximation at those omitted orders.

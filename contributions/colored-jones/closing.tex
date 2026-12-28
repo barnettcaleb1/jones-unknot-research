@@ -10,7 +10,7 @@ The formal change in \Sec{aj-edit} tests a proposed proof, not a knot diagram. E
 There is a second limitation even for genuine knots. The pairs in \Sec{seifert-examples} show that all colors together do not bound the difference of the two minimum filling radii. An argument reconstructing that unrestricted geometric quantity from colored data would distinguish these mutants and therefore cannot work. An argument specific to the fiber of the unknot remains possible.
 
 \subsection{A guide to independent review}
-The shortest independent review begins with the valuation inequalities in \Sec{whitehead-transfer} and the last-term argument in \Sec{whitehead-all}. For the proposed character-curve applications, the two points most sensitive to conventions are clearing errors at the ends of a Newton transform (\Sec{aj-newton}) and passing from a projective meridian to a squared eigenvalue (\Sec{aj-genus}). For the twisted calculation, check the formal change of variables in \Sec{aj-critical} before relying on any classical factor it predicts. The last two parts separate formal constructions and geometric examples throughout.
+The shortest independent review begins with the valuation inequalities in \Sec{whitehead-transfer} and the last-term argument in \Sec{whitehead-all}. For the proposed character-curve applications, the two points most sensitive to conventions are clearing errors at the ends of a Newton transform (\Sec{aj-newton}) and passing from a projective meridian to a squared eigenvalue (\Sec{aj-genus}). For the twisted calculation, check the formal change of variables in \Sec{aj-critical} before relying on any classical factor it predicts. For propagation, check the extra factor in \Sec{dubrovnik-ideal} and the two different unitary representations in \Sec{root-commutator}. Even very deep local agreement leaves that factor unproved.
 
 \front{verification}{Lean verification and assumptions}{Proof record}
 Lean checks the deductions below under explicit hypotheses. Constructing the input from a knot is a separate mathematical step in the paper. No file asserts a complete proof of Jones detection.
@@ -63,6 +63,18 @@ After rescaling, \texttt{Assemble.lean} uses the adjugate identity over the inte
 
 \result{\Sec{aj-repair}}{Recovery of coefficients.}
 \texttt{Jones.Recovery.rootRecovery} combines polynomial reflection, the nonzero node sums, descent through either choice of each pair and uniqueness from infinitely many roots. It takes distinct nodes, root conditions, equality of reflected evaluations and the nonzero specialization scales as inputs. The link with Whitehead doubles is proved on paper. Pair \(b\) in Lean corresponds to pair \(b+1\) here.
+
+\clearpage
+\subsection{Two checks for the propagation problem}
+\result{\Sec{dubrovnik-ideal}}{The specialization test.}
+\texttt{Jones.Difference.image} computes the image of the bivariate factor after clearing the denominator \(q^{10}\). The ring is commutative and \(q\) has a specified inverse. The theorem \texttt{Jones.Difference.determined} combines this with the abstract divisibility and witness inputs to prove both directions of (1), including in rings with zero divisors.
+
+One must still prove the skein specializations, establish divisibility in the Laurent ring and produce the witness knots. The short argument from the leading term of the Kauffman table is independent of the companion file \texttt{checks/color\_ideal.py}. That calculation evaluates the four fixed braid closures and their blackboard two-parallels by integer arithmetic. It checks the scalar witnesses and the variable convention. It does not compute the bivariate ideal.
+
+\result{\Sec{root-commutator}}{Small commutators.}
+\texttt{Jones.Small.powers} rules out a nonidentity cyclic subgroup contained in the specified ball. Theorem \texttt{peel} then handles one commutator, and \texttt{commute\_of\_termination} treats the iterated case. The combined entry point \texttt{central\_test} applies to the conjugation action on \(E\) in the proof of (2). The input distances there are bounded by twice those of the original representation. The file also proves \texttt{central} for a normal subgroup with terminating right commutators in a group generated close enough to identity.
+
+These proofs assume the distance bounds recorded in \texttt{Jones.Small.Bounds}. Their verification for operator norm, the termination argument from the lower central series, the convex estimate, the two spin calculations and the topology of the plat remain on paper. In checking the last step, the ordinary parameter can be chosen after the braid exponents are fixed. It differs from the separating root used for color three.
 
 \subsection{Reproduction and attribution}
 The companion directory contains the pinned Lean versions, commands and printed axiom dependencies. Statements about the original knot polynomials, cited theorems and all unlisted steps are subject to ordinary mathematical review. The project is directed by Caleb Barnett. Codex developed and wrote this draft and the formalizations with AI-assisted internal checks. This attribution implies no endorsement by the authors cited here.

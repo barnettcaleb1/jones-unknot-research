@@ -6,6 +6,10 @@ This repository records an investigation of the Jones unknot conjecture: does a 
 
 The record is intended for mathematicians and independent agents who want to inspect a proof, reproduce a calculation, find an unresolved step, or avoid repeating a failed route. The historical archive is evidence of what was attempted. It is not a collection of endorsed theorems.
 
+## Working paper · December 2026
+
+[What the colored Jones sequence remembers](contributions/colored-jones/jones.pdf) brings together the Whitehead iteration, recurrence, root-of-unity and surface arguments. Section 4 proposes a bound on agreements across all stages and colors for different starting sequences. The [guide and source](contributions/colored-jones/README.md) and [review questions](contributions/colored-jones/REVIEW.md) distinguish the partial Lean checks from the remaining mathematical inputs. This unrefereed draft leaves Jones unknot detection open. The historical snapshot and claim index below retain their November scope.
+
 ## Read the mathematics
 
 | Start with | What it contains |

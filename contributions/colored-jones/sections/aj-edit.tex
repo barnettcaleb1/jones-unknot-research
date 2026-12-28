@@ -1,0 +1,54 @@
+\papersection{A formal obstruction}{An exact obstruction to recovering the ordinary value}{aj-edit}
+\emph{The recurrence curve remembers a great deal of geometry. To see what it can never do on its own, make one change to the Habiro expansion of a genuine knot.}
+
+\Needspace{90pt}\subsection{1. The result}\label{aj-edit-the-result}
+
+Fix \(d\ge2\) and \(B\ge3\). Take \(K_d\) from \hyperref[note-aj-gonality]{the gonality construction (\S\ref*{note-aj-gonality})}, with genuine reduced sequence \(F_N\). There is a second integral Habiro sequence \(G_N\) sharing all of the following data with \(F_N\):
+
+\begin{itemize}
+\tightlist
+\item
+  the \textbf{entire minimal cyclotomic recurrence} over the localized shift ring, before specialization, with a component of gonality at least \(B\) after specialization,
+\item
+  the \textbf{entire reduced zero set} of the primitive Jones recurrence at \(t=-1\), over the varying meridian, with both abelian and nonabelian parts,
+\item
+  the Taylor coefficients of all colors through order \(d-1\) at both \(q=1\) and \(q=-1\), and the coefficientwise jets of the Habiro expansion to the same orders,
+\item
+  the genus-one ADO degree \textbf{bounds} at every root and the Alexander specializations at orders one and two.
+\end{itemize}
+
+Nevertheless \[
+            F_2\ne1,\qquad G_1=G_2=1,\qquad G_3\ne1.
+\] The second sequence is formal. Whether it can come from a knot is not assumed. In particular the theorem supplies no counterexample to Jones detection.
+
+\Needspace{90pt}\subsection{2. The change}\label{aj-edit-the-change}
+
+Simply replace \(H_1(K_d)\) by zero, leaving every other coefficient alone. Thus \[
+      G_N=F_N-H_1(K_d)(q^N+q^{-N}-q-q^{-1}).
+\] The claims about low colors follow from (2)--(3) of \hyperref[note-aj-gonality]{the construction (\S\ref*{note-aj-gonality})}, since \(G_3-1=H_2(K_d)(Y_3-Y_1)(Y_3-Y_2)\) for \(Y_b=q^b+q^{-b}\). In fact its order at one is exactly \(d+5\). The same divisibility gives the two jet assertions. The cyclotomic recurrence is identical because its input changed at just one index. Any finite error is removed by a meridian multiplier before localization.
+
+For the ADO statement use \hyperref[note-global-constraint]{the moving-root bound, §1 (\S\ref*{note-global-constraint})}. With Alexander polynomial one, at order \(r\) the specialized series of the original knot is a polynomial in \(Y\) of degree at most \(r-1\). The correction has degree at most one and is zero for \(r=1,2\). Thus every such bound remains valid. No equality of the ADO polynomials at all orders is claimed.
+
+\Needspace{90pt}\subsection{3. What happens to the minimum}\label{aj-edit-what-happens-to-the-minimum}
+
+The following elementary argument applies to \emph{any} finite change of Habiro coefficients preserving the constant coefficient one. The difference is a rational function \(R(t,y)\) evaluated at \(q=t^4\), \(y=t^{2N}\). Use the notation and valuation of \hyperref[note-aj-odd]{the odd-color argument (\S\ref*{note-aj-odd})}. Take a primitive reduced equation \(P\) for \(F\). If \(P R=0\), then \(P\) already kills \(G\). Otherwise write \(S=PR\) and denote the coefficient automorphism by \(\sigma(y)=t^2 y\). The operator \[
+                   \big(L-\sigma(S)/S\big)P
+\] kills \(G\) when \(G-F=R\). The ratio has valuation zero and reduces to one, since \(\sigma\) is the identity after reduction and fixes the uniformizer \(t+1\). Thus \[
+                 f_G\mid (L-1) f_F
+\] in the localized Laurent ring. The same argument gives \(f_F\mid (L-1)f_G\). All nonabelian multiplicities agree. Both specializations contain \(L-1\), because at fixed independent meridian the order-zero Taylor series near \(y=1\) is a unit. Indeed the Habiro sum is regular formally in \((h,\log y)\) for \(q=e^h\), every positive index vanishes at the origin, and the tail equation continues to independent variables by its first homogeneous term as in \hyperref[note-aj-reverse]{the twist calculation (\S\ref*{note-aj-reverse})}. Setting \(h=0\) then forces the specialization at shift one to vanish. This proves the claim about reduced zero sets. The abelian multiplicities may differ by at most one.
+
+There is a nonabelian part here. A cyclotomic component of gonality greater than one has nonconstant \(k=E_H^{-1}+J+J^{-1}\) and nonconstant \(J\). Recovering \(x,l\) by \hyperref[note-aj-newton]{Newton transport (\S\ref*{note-aj-newton})} gives a component of the Jones recurrence with \(l\ne1\).
+
+\Needspace{90pt}\subsection{4. Consequence for a proof strategy}\label{aj-edit-consequence-for-a-proof-strategy}
+
+The edit makes a precise limitation visible. Even exact knowledge of the minimal cyclotomic equation, the reduced AJ curve, the genus bound and arbitrarily many prescribed initial jets at both signs permits a formal failure of the implication \(J_2=1\Rightarrow J_3=1\). Any proof using this package must also impose a rule of realization by a single knot. The two sequences need not have the same Jones operator before specialization, nor the same initial conditions for the cyclotomic operator at its singular indices.
+
+The calculation also suggests a more selective question. What constraint on a genuine cyclotomic sequence determines \(H_1\) from its tail when the Alexander polynomial is one? For the opposite extreme, when the Alexander breadth equals twice the genus and is positive, the \hyperref[note-global-constraint]{moving-root calculation (\S\ref*{note-global-constraint})} already recovers low coefficients from the tail. The untwisted doubles here are on the Alexander-trivial side of that distinction.
+
+\Needspace{90pt}\subsection{5. Passing any finite list of regular levels}\label{aj-edit-passing-any-finite-list-of-regular-levels}
+
+The original knots can also be chosen so that \(F_N(\xi)=G_N(\xi)=1\) for \textbf{every} dimension at any prescribed finite list of orders \(r\ge4\) except possibly the dimensions divisible by \(r\). In those exceptional dimensions we still have \(F_N(\xi)=G_N(\xi)\). The assertion is simultaneous for every primitive root of each listed order.
+
+To see this, take \(a\) divisible by \(4r\) for every listed \(r\), keeping the same size condition and \(b\ne a\). At such a level the \(2a\) half twists of the starting double twist knot can be removed in each dimension \(n\le r/2\). At generic parameter, the tensor square of label \(n-1\) splits into labels \(0,2,\ldots,2n-2\). The full twist is the twist on the fused label divided by the two individual twists. The twist on label \(j\) is \((-1)^j A^{\pm j(j+2)}\) in bracket conventions, with \(A^4=q^{\pm1}\). All powers in question are therefore killed by \(4r\), including the zero-frame correction. The splitting is regular here. For instance the projectors can be written using the successively coupled strand basis, whose Jones--Wenzl denominators and path norms involve only quantum integers up to \(2n-1<r\). Equivalently use Lagrange interpolation in the encircling eigenvalues on the two-strand fusion channels, which are distinct for labels \(0,2,\ldots,2n-2\) at the principal specialization. Galois conjugation then suffices. See \href{https://msp.org/pjm/1994/164-2/pjm-v164-n2-p07-p.pdf\#page=5}{Masbaum and Vogel on recoupling} and \hyperref[note-satellite-observations]{the encircling calculation (\S\ref*{note-satellite-observations})}. Removing the twists gives the unknot by the two-bridge fraction, or by retracting the remaining twist row.
+
+Thus all reduced colors outside the residue zero agree with the unknot by \(n\mapsto\pm n\bmod r\) in the Habiro expansion. Unreduced colors agree even in residue zero, where both vanish. The regular annular expansion of an uncolored pattern in \hyperref[note-satellite-observations]{the satellite calculation, §3 (\S\ref*{note-satellite-observations})} gives the same statement for unreduced colors of any iterated untwisted double. Cancel the quantum dimension where nonzero. Finally \(Y_2-Y_1\) vanishes at orders 1 and 3 only, so \(F_2(\xi)=1\) at each listed level forces \(H_1(\xi)=0\). Hence the edit is invisible there in every dimension. Including levels five and ten therefore respects the exceptional tests of \href{https://arxiv.org/pdf/1003.0022\#page=20}{Morrison, Peters and Snyder, Theorem 3.4} and \href{https://arxiv.org/pdf/1003.0022\#page=45}{Corollary 4.16}, for colors five and three respectively.

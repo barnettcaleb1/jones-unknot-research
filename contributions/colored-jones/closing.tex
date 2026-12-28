@@ -1,0 +1,68 @@
+\front{open}{What remains to be proved}{Conclusion}
+\subsection{What would actually settle the question?}
+The strongest result about changing the observation in this paper is \Sec{whitehead-all}. Let \(U\) be the unknot. For each \(K\) with \(V_K=1\), it would suffice for propagation to find an untwisted tower and infinitely many distinct pairs \((i,n)\), \(n\ge2\), with \(J_n(K_i)=1\). The choices could depend on \(K\). This implication is equivalent to propagation by the theorem and the fact that the untwisted double of \(U\) is \(U\). The short test in the introduction needs only the implication to color three, applied universally.
+
+There is a different payoff if propagation fails. Among pairs of stages and colors satisfying exact agreement with \(U\), choose the last stage with \emph{ordinary} agreement. Its next double has nonunit ordinary polynomial. Thus any ordinary counterexample detected by the full sequence leads to one with \(J_3\ne1\). Any ordinary counterexample missed by the full sequence would instead contradict the single-twist reverse inclusion in \Sec{aj-companion}. These two cases require different evidence.
+
+\subsection{Why the two tests do not yet meet}
+The formal change in \Sec{aj-edit} tests a proposed proof, not a knot diagram. Even if one could recover the whole specialized recurrence curve from classical data, one would still need constraints on the initial coefficients of the sequence. For the class in \Sec{aj-repair} those constraints genuinely follow from paired nodes. For general knots the unproved step is to produce a comparably strong relation, or some substitute, from the topology of one exterior. Merely replacing the initial sequence by an arbitrary integral Habiro expansion discards exactly this distinction.
+
+There is a second limitation even for genuine knots. The pairs in \Sec{seifert-examples} show that all colors together do not bound the difference of the two minimum filling radii. An argument reconstructing that unrestricted geometric quantity from colored data would distinguish these mutants and therefore cannot work. An argument specific to the fiber of the unknot remains possible.
+
+\subsection{A guide to independent review}
+The shortest independent review begins with the valuation inequalities in \Sec{whitehead-transfer} and the last-term argument in \Sec{whitehead-all}. For the proposed character-curve applications, the two points most sensitive to conventions are clearing errors at the ends of a Newton transform (\Sec{aj-newton}) and passing from a projective meridian to a squared eigenvalue (\Sec{aj-genus}). For the twisted calculation, check the formal change of variables in \Sec{aj-critical} before relying on any classical factor it predicts. The last two parts separate formal constructions and geometric examples throughout.
+
+\front{verification}{Lean verification and assumptions}{Proof record}
+Lean checks the deductions below under explicit hypotheses. Constructing the input from a knot is a separate mathematical step in the paper. No file asserts a complete proof of Jones detection.
+
+\result{\Sec{whitehead-transfer}}{Iteration.}
+\texttt{Jones.Iteration.earlier\_coordinate} checks the two evaluations at 4 after clearing denominators. Theorems \texttt{Tower.observation\_bound} and \texttt{Tower.eventual\_affine} use the valuation bounds, the leading coordinate comparison and its ordinary interpretation. The file also checks the logic of propagation. The hypotheses of \texttt{conditional\_detection} include both open inputs from the introduction.
+
+\result{\Sec{whitehead-all}}{Counting even dimensions.}
+\texttt{Jones.Even.oneStep} and \texttt{agreement} count distinct roots of a rational polynomial at even and odd squares and sum the inequalities over every finite prefix. The proof takes nonzero leading polynomials and the forced odd roots as input, along with the degree bound and the implication from agreement to vanishing.
+
+\result{\Sec{whitehead-all}}{Counting odd dimensions.}
+\texttt{Jones.Odd.expansion} and \texttt{alternating} give the integer change of basis and its strict signs. \texttt{color\_bound} and \texttt{all\_pairs\_bound} give the stage and quadratic bounds using the two probes or the resulting counting hypotheses. The exact order in (3) is proved on paper. The implication needed for the linear bound is also checked below.
+
+\result{\Sec{whitehead-all}}{Linear improvement.}
+\texttt{Jones.Paths.select\_minor} selects the last odd nodes and proves the index inequalities. \texttt{zero\_bound} and \texttt{Tower.linear\_saved} derive the support estimate and the improved linear count. In \texttt{Jones.Certificate.linear} the invertibility input is discharged by \texttt{pathMinors}, using \texttt{Minor.positive} and \texttt{Scale.entry\_bin}. The alternative proof is on the next page.
+\result{\Sec{whitehead-all}}{From polynomial data to the bound.}
+\texttt{Jones.Outside.Data.linear} splits arbitrary finite sets of agreeing dimensions and deduces the outside count from distinct roots. \texttt{Jones.LastTerm.linear} adds the odd test using regular functions. Let \(f_{sj}=\delta T_j N_j(u_{2s+1})\) for \(0\le j\le s\). Set \(r_j=z^{-\mu'}y'_j\), where \(\mu'\) is the next minimum and \(r_0=0\). By (2) of \Sec{whitehead-transfer},
+\[
+  z^j f_{sj}= z^{\mu'} U_{sj} r_j,\qquad
+  U_{sj}=\frac{N_j(u_{2s+1})/z^{2j}}{(-1)^j\omega_{\epsilon,j}\{j\}!/z^j}.
+\]
+The factors \(U_{sj}\) are regular and \(U_{ss}(0)\ne0\). A common integer rescaling of \(r\), absorbed reciprocally in \(U\), clears the leading denominators. If \(\sum_j f_{sj}=0\), multiply by \(z^s\), cancel \(z^{\mu'}\), and evaluate at zero. Only the last term remains, forcing \(r_s(0)=0\). Lean checks this inference in an integral domain with an evaluation map to \(\mathbb Q\), then applies the count. The satellite identities, leading polynomial and forced roots are inputs.
+
+\result{\Sec{whitehead-all}}{Finite sampling.}
+\texttt{Jones.Probes.any\_samples} checks injectivity for arbitrary distinct observations from the degree and vanishing hypotheses. \texttt{sharp} and \texttt{too\_few} use the dimension of the space. The translation of a knot recurrence to the bound \(R(P)\), and the construction of the model with \(R\) initial coefficients, are in the text.
+
+\clearpage
+\subsection{An independent determinant proof in Lean}
+The determinant in \Sec{whitehead-all} can also be handled by row differences. Let \(s,h,n\) be three strictly increasing lists of nonnegative integers of the same length. Use rows indexed by targets, columns by sources, and put
+\[
+ D_{ij}=b(s_j,h_j,n_i),\qquad
+ b(s,h,x)=
+ \begin{cases}
+ \binom{x-s+h}{h} & x\ge s,\\
+ 0 & x<s .
+ \end{cases}
+\]
+Then \(\det D\ge0\), with strict positivity whenever \(s_i\le n_i\) throughout. Our path matrix is the transpose with \(s_j=a_j+1,\ h_j=2a_j+1\).
+
+Induct on an upper bound for the heights, allowing the empty determinant. If the first target precedes the first source, the first row is zero. Otherwise subtract each preceding row, proceeding from the bottom. For a positive height use
+\[
+     b(s,h,x)=\sum_{y=0}^{x} b(s,h-1,y).
+\]
+Thus the new rows are sums over the successive disjoint intervals of targets ending at \(n_i\), beginning with the interval from zero. If the first height was zero, the first column after subtraction is the first coordinate vector. Expand there and use the remaining intervals for the remaining columns. All surviving heights have decreased by one and are still strictly increasing. By multilinearity the determinant is a sum of nonnegative determinants by induction. Whenever \(s_i\le n_i\) throughout, selecting every right endpoint contributes a strictly positive term. This proves the assertion.
+
+After rescaling, \texttt{Assemble.lean} uses the adjugate identity over the integers to eliminate the kernel of the path matrix. This supplies the determinant input to \texttt{Paths.lean}.
+
+\result{\Sec{aj-newton}}{Newton transport.}
+\texttt{Jones.Newton.forward}, \texttt{backward}, \texttt{monic} and \texttt{symbols} treat the rational coordinate change and the specialized operators on the specified chart. \texttt{lower\_basis} and \texttt{multiply\_basis} verify the generic algebra on the basis. Passing from those identities to annihilator ideals, and the character-variety arguments, remain outside Lean.
+
+\result{\Sec{aj-repair}}{Recovery of coefficients.}
+\texttt{Jones.Recovery.rootRecovery} combines polynomial reflection, the nonzero node sums, descent through either choice of each pair and uniqueness from infinitely many roots. It takes distinct nodes, root conditions, equality of reflected evaluations and the nonzero specialization scales as inputs. The link with Whitehead doubles is proved on paper. Pair \(b\) in Lean corresponds to pair \(b+1\) here.
+
+\subsection{Reproduction and attribution}
+The companion directory contains the pinned Lean versions, commands and printed axiom dependencies. Statements about the original knot polynomials, cited theorems and all unlisted steps are subject to ordinary mathematical review. The project is directed by Caleb Barnett. Codex developed and wrote this draft and the formalizations with AI-assisted internal checks. This attribution implies no endorsement by the authors cited here.

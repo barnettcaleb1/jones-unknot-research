@@ -1,0 +1,72 @@
+\papersection{Satellite observations}{What every satellite can measure at one root}{satellite-observations}
+\emph{Allow arbitrary links in the solid torus of the companion. Color their components independently and cut one open to normalize. At each fixed root and precision there is a finite necessary and sufficient set of tests. At odd orders even the link tests can be replaced by knots.}
+
+\Needspace{90pt}\subsection{1. The observation problem}\label{satellite-observations-the-observation-problem}
+
+Let \(r\ge2\), \(\zeta\) primitive of order \(r\), \(q=\zeta e^h\) and \(d\ge1\). Agreement means equality modulo \(h^d\), so \(d=1\) tests values only. Use zero framing on companions \(K,K'\). Write \(\delta J_a=J_a(K)-J_a(K')\) in the reduced dimension convention and extend evenly to negative integers.
+
+An observation is any framed colored link pattern in a solid torus with one marked component of dimension \(n\). Insert it in the zero-framed neighborhood of the companion, evaluate and divide by \([n]\) \textbf{before} going to the root. Other components remain unreduced. All comparisons use the same marking and framing. A framing unit common to both sides makes no difference.
+
+For residues \(s\) modulo \(r\) write \[
+       P_s(a)=[h^d]\delta J_a(\zeta e^h)\quad(a\equiv s\bmod r).
+\] These functions extend uniquely to polynomials of degree at most \(d\). Indeed \([h^i] (q^a+q^{-a})=(\zeta^s+(-1)^i\zeta^{-s})a^i/i!\). In the \hyperref[note-color-interpolation]{Habiro products (\S\ref*{note-color-interpolation})} every block of \(r\) factors contains one vanishing at the root. Thus only finitely many products occur through order \(d\), uniformly in \(a\). This proves the degree bound, including its version at each smaller order. Moreover \(P_{-s}(-x)=P_s(x)\).
+
+\Needspace{58pt}\textbf{Theorem.} The following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  All observations agree through order \(d-1\).
+\item
+  All reduced colors of the companions agree through order \(d-1\), and \(P_s\) is constant for \textbf{every nonzero residue} \(s\). The constants may depend on \(s\). There is no further condition at \(s=0\).
+\item
+  The following finite tests agree through order \(d-1\). Use bare cores of dimensions \(1,\ldots,rd\). Also use two zero-framed parallel cores, marking color \(r\) and giving the other core each color \(1,\ldots,rd+1\).
+\end{enumerate}
+
+There is a knot-only alternative in \hyperref[note-satellite-prime]{the next part (\S\ref*{note-satellite-prime})} for odd \(r\). The theorem compares the satellite of \(K\) to the same satellite of \(K'\). In particular a nontrivial pattern on the unknot need not give one. At \(r=1\) bare colors suffice since no quantum dimension vanishes.
+
+\Needspace{90pt}\subsection{2. Necessity by two parallel copies}\label{satellite-observations-necessity-by-two-parallel-copies}
+
+Condition 1 implies 3. Given 3, the bare cores give \(d\) samples of every residue and so force equality in every dimension through order \(d-1\) by the polynomial bounds. Use the difference of the two parallel tests with second dimensions \(j+1\) and \(j-1\), omitting dimension zero for \(j=1\). At a generic parameter the resulting difference between companions is \[
+       \frac{[r+j]\delta J_{r+j}+[r-j]\delta J_{r-j}}{[r]}.          \tag{1}
+\] This follows from \(\chi_r(\chi_{j+1}-\chi_{j-1})=\chi_{r+j}+\chi_{r-j}\), where \(\chi_a=(z^a-z^{-a})/(z-z^{-1})\). The minus sign on negative indices is in the quantum dimension. We use only \(r\nmid j\).
+
+The denominator has a simple zero. The numerator must vanish through order \(d\). The quantum dimensions in it are opposite nonzero numbers at \(h=0\). Hence, for \(j\equiv s\ne0\), \[
+                        P_s(j+r)-P_s(j-r)=0 .
+\] Take \(j=s,s+r,\ldots,s+(d-1)r\) with \(1\le s<r\). A polynomial of degree at most \(d-1\) with these \(d\) zeros vanishes identically. Over characteristic zero a periodic polynomial is constant. This proves 2.
+
+\Needspace{90pt}\subsection{3. Sufficiency and the missing constant terms}\label{satellite-observations-sufficiency-and-the-missing-constant-terms}
+
+The unreduced pattern has a finite annular expansion in core colors \(\chi_a\), \(a>0\), with coefficients \(b_a\) regular at the root. A color on a closed component expands in framed parallels by \(\chi_1=1,\ \chi_2=Z,\ \chi_{a+1}=Z\chi_a-\chi_{a-1}\). Resolve all fundamental crossings by the bracket and remove contractible circles. Powers of \(Z\) convert back by the same monic triangular change of basis. Use compatible ribbon signs throughout. This argument over Laurent polynomials in fractional powers avoids specializing an individual Jones--Wenzl projector at a pole. See \href{https://arxiv.org/pdf/1305.0602\#page=3}{Suzuki, §§2--3} for the representation ring conventions.
+
+Consequently the observation difference is \[
+                    [n]^{-1}\sum_a b_a [a]\delta J_a .             \tag{2}
+\] For \(r\nmid n\) the bare agreements suffice. If \(r\mid n\), condition 2 reduces what remains at order \(d\) in the numerator to \[
+                \sum_{r\nmid a} b_a(\zeta)[a] (\zeta) P_{a\bmod r} .
+\] Fix one choice of local fractional powers. The coefficients \(P_s\) are constants with \(P_s=P_{-s}\). It suffices to show that the sum of \(b_a[a]\) vanishes at the root on each pair of residue classes \(\{s,-s\}\), including a singleton when \(2s=0\).
+
+Close the pattern on an unknot and encircle it by \(2j\) disjoint fundamental meridians, for \(j=0,\ldots,\lfloor r/2\rfloor-1\). The unreduced value must vanish at \(\zeta\), since the marked color still has dimension zero. A proof of regularity after cutting follows below. Encircling color \(a\) acts by \([2a]/[a]=q^{a/2}+q^{-a/2}\) at generic \(q\), by the \href{https://arxiv.org/pdf/math/0605314\#page=23}{Hopf trace, Habiro §6.3.2}. Thus \[
+       \sum_a b_a(\zeta)[a] (\zeta)(2+\zeta^a+\zeta^{-a})^j=0 .
+\] The distinct nodes for \(s=1,\ldots,\lfloor r/2\rfloor\) give an invertible Vandermonde matrix. Zero residues contribute nothing. This proves the required separate vanishing. The numerator in (2) therefore has order at least \(d+1\), giving 1.
+
+\textbf{Why cutting is regular.} At generic parameter cut the marked component. The resulting intertwiner on a simple module is scalar. In a weight basis its entries are regular at every nonzero parameter, so the scalar is regular and its quantum trace has the factor \([n]\). For mixed colors use a braid diagram with the marked strand first. In dimension \(a\) take the basis with \(F v_i=[i+1]v_{i+1}\) and \(E v_i=[a-i]v_{i-1}\), with zero endpoints. In the universal braiding sum the potentially singular factorial in \(E^k\otimes F^k/[k]!\) is absorbed by \(F^k\), whose divided entries are Gaussian binomials. Cartan factors are monomials. The triangular factor has unit diagonal and its inverse is regular. Partial traces and framing factors are regular as well. Compare \href{https://arxiv.org/pdf/math/0605314\#page=19}{Habiro, (5.1)--(5.3)} and \href{https://arxiv.org/pdf/math/0503296\#page=5}{Huynh--Lê, §1.1}. Simplicity at the specialized parameter is unnecessary.
+
+At \(d=1\) the extra data are familiar. For \(\xi=e^{\pi i/r}\) and \(\zeta=\xi^2\), suppose the bare values agree. In \href{https://arxiv.org/pdf/1406.1287\#page=1}{Jun Murakami's equation (2)}, for \(1\le s<r\), subtract the two knot values to get \[
+         \delta\gamma^{(r)}_s=2(\xi-\xi^{-1})[s] (\zeta)
+                         \operatorname{slope}(P_s).
+\] Indeed \([2r-s] (\zeta)=-[s] (\zeta)\) and \(P_s(s)-P_s(s-2r)\) is \(2r\) times the slope. At \(s=r\) bare equality suffices. Thus bare plus logarithmic equality is equivalent to equality of all the marked satellite values. This gives an interpretation of the known logarithmic data.
+
+\Needspace{90pt}\subsection{4. A finite condition on Habiro coefficients}\label{satellite-observations-a-finite-condition-on-habiro-coefficients}
+
+In precision one the criterion has a short integral form. For the same two knots it is equivalent to \[
+       H_j(K)\equiv H_j(K')\pmod{\Phi_r(q)}
+                 \qquad(1\le j<r),                                 \tag{3}
+\] where \(\Phi_r\) denotes the cyclotomic polynomial. Thus a finite list of all-pattern experiments has a particularly simple ideal of differences.
+
+Indeed put \(y_i=\zeta^i+\zeta^{-i}\) and \[
+   f(Y)=\sum_{j<r}\delta H_j(\zeta)
+                         \prod_{i=1}^j(Y-y_i).
+\] The bare values force \(f\) to vanish at every node \(y_i\). The omitted terms have the whole product over \(1\le i\le r\), so have a double zero at every node with \(2i\ne0\bmod r\). By differentiating the expansion, the slope of \(P_s\) is \((\zeta^s-\zeta^{-s})f'(y_s)\) at such a node. Only the derivative of \(q^a+q^{-a}\) produces dependence on \(a\) at this order. At a node with \(2s=0\) the slope vanishes automatically. Hence the observation criterion requires exactly the multiplicities in the whole product. Since \(f\) has degree less than \(r\) it must vanish identically. The factors in the sum are monic of distinct degrees, giving (3). Reversing these steps proves sufficiency.
+
+In contrast, \(V_K=V_{K'}\) as Laurent polynomials says just \(\delta H_1=0\). For example, at \(r=3\) ordinary equality already forces the extra slope to vanish, but (3) still requires \(\delta H_2(\zeta)=0\), equivalently equality of the reduced third color at that root. The distinction between that stronger test and the one in the conjecture is essential.

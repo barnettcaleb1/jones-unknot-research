@@ -1,0 +1,98 @@
+\papersection{Twist factors}{A twist factor that survives changing the companion}{aj-transfer}
+\emph{The nonzero twist creates an Alexander root. Near that root we can read a whole longitude curve from the actual sequence. The companion enters as an invertible amplitude, so the same curve is present for every companion.}
+
+\Needspace{90pt}\subsection{1. Proposed theorem}\label{aj-transfer-proposed-theorem}
+
+Use the marking of \href{https://arxiv.org/pdf/2611.24826v1\#page=2}{Li, Li and Sun (LLS), v1, §§1.1 and 2.1}. Put \(S=W_{-,\ell}(C)\), the negative-clasp Whitehead double of a knot \(C\) with \(\ell\ne0\) signed full twists. Use dimension \(N\), \(q=t^4\), \(M=t^{2N}\) and the forward shift \(L\). Let \(H=\sum_r H_r(t,M)L^r\) have Laurent polynomial coefficients over \(\mathbb Q\) and annihilate the signed unreduced zero-framed sequence for all sufficiently large positive colors. Write \(P_k\) for the classical twist polynomial of \href{https://arxiv.org/pdf/2611.24826v1\#page=10}{LLS (16), (41)}, namely \(B_k\) for \(k>0\), \(C_{-k}\) for \(k<0\), and 1 for \(k=0\). These are distinct from the transfer operators in that paper.
+
+\Needspace{58pt}\textbf{Theorem.} For every companion, \[
+             (L-1)P_{-\ell}(M,L)\mid H(-1,M,L)
+                         \quad\text{in }\mathbb Q(M)[L^{\pm1}].     \tag{1}
+\] For the positive clasp use \(P_\ell(M^{-1},L)\). In particular this applies to the primitive minimum. It is nonvacuous there since primitivity rules out a common factor \(t+1\).
+
+\textbf{Consequence.} For both clasp signs, either chirality of a torus companion as in LLS Theorem 1.1, and every twist, the localized classical polynomial divides the specialized primitive minimum. This gives a proposed affirmative answer to \href{https://arxiv.org/pdf/2611.24826v1\#page=30}{the twisted reverse inclusion question, LLS §8.4}. The extra quadratic of their theorem remains present. Thus divisibility is strict in their examples.
+
+We give a proof from the triangular satellite formula. It uses neither an identification of general knot character germs nor a hypothesis about asymptotics of solutions to recurrences. The argument uses only formal series. The two following sections give the \hyperref[note-aj-critical]{transfer from the series to every recurrence (\S\ref*{note-aj-critical})} and the \hyperref[note-aj-reverse]{identification of the factor (\S\ref*{note-aj-reverse})}.
+
+\Needspace{90pt}\subsection{2. Isolating the companion}\label{aj-transfer-isolating-the-companion}
+
+Take \(q=e^h\) and \(X=q^N=M^2\), initially near 1. Use \(D(X,y)=(1-Xe^y)(1-X^{-1}e^y)\), \(D_0=D(X,0)\) and \((q)_a=\prod_{i=1}^a(1-q^i)\). Write \[
+ C_j(X)=\prod_{i=1}^j D(X,ih),\qquad
+ K_{jn}=\frac{q^j(1-q)(q)_j(-1)^n q^{n(n+1)/2}}
+ {(q)_{j-n}(q)_{j+n+1}}\quad(0\le n\le j).
+\] Here \(C_j(X)\) denotes an outer weight, unrelated to the classical \(C_k(M,L)\). Let \([b]=(q^{b/2}-q^{-b/2})/(q^{1/2}-q^{-1/2})\). The reduced polynomial is \[
+ F_N=\sum_{0\le n\le j<N} C_j(X) K_{jn}
+                [2n+1]q^{\ell n(n+1)}j_{C,2n+1}(q).               \tag{2}
+\] This is \href{https://arxiv.org/pdf/2611.24826v1\#page=8}{LLS §3.1, (7)} with the odd-channel input of §§2--2.1. The basis change there holds for arbitrary inputs, before using a torus formula. The original satellite sum for a general companion is \href{https://arxiv.org/pdf/math/0508138\#page=5}{Zheng (2.9)}, with his \(t\) equal to \(q\) here and his twist \(r=\ell\).
+
+By \href{https://arxiv.org/pdf/2108.07553\#page=4}{Habiro's integral expansion, in dimension notation} there is a formal series \(g(h,b)\) regular at \((0,0)\) with \(g(0,0)=1\) such that \[
+         j_{C,2n+1}(q)=g(h,b_n),\qquad
+         b_n=q^{n+1/2}+q^{-n-1/2}-2.
+\] Indeed substitute \((b+2)^2-2\) for \(q^{2n+1}+q^{-2n-1}\) in the expansion. Each Newton factor then vanishes at the origin. This works in either Jones chirality.
+
+Put \(U_j=\sum_{n=0}^j K_{jn}[2n+1]q^{\ell n(n+1)}\). Multiplication by \(b_n\) on the input corresponds under \(K\) to \[
+ (B U)_j=(q^{j+1/2}+q^{-j-1/2}-2)U_j
+                    -q^{1/2-j}(1-q^j)U_{j-1}.
+\] For \(j=0\) omit the last term. Indeed for \(j>0\), \[
+ q^{1/2-j}(1-q^j)\frac{K_{j-1,n}}{K_{jn}}
+    =q^{-1/2-j}(1-q^{j-n})(1-q^{j+n+1})=b_j-b_n,
+\] with the numerator zero when \(j=n\). Transfer \(B\) to the outer weights \(C_j(X)f(h,jh)\) by transposition. After factoring out \(C_j(X)\) the result is the operator \[
+\begin{aligned}
+ \mathcal D f(h,y)={}&(e^{y+h/2}+e^{-y-h/2}-2)f(h,y)\\
+     &-e^{-y-h/2}(1-e^{y+h})D(X,y+h)f(h,y+h).
+\end{aligned}                                                       \tag{3}
+\] At \(j=N-1\) the potential extra term vanishes since \(D(q^N,Nh)=0\). Translation \(y\mapsto y+h\) preserves total \((h,y)\) order. Both multipliers vanish at \((0,0)\), so \(\mathcal D\) raises it by at least one. Hence \[
+      a(X,h,y)=g(h,\mathcal D)1\in\mathbb C[X^{\pm1}][[h,y]],
+      \qquad a(X,0,0)=1,\qquad
+      F_N=\sum_{j<N} C_j(X) a(X,h,jh)U_j .                         \tag{4}
+\] For fixed \(N\) this follows first for polynomials in \(b\). Passing to series is legitimate also on the original side since there are finitely many kernel entries, with bounded pole orders for this \(N\), and \(b_n=O(h^2)\). This is the only place where the companion enters.
+
+\Needspace{90pt}\subsection{3. Removing all poles from the inner sum}\label{aj-transfer-removing-all-poles-from-the-inner-sum}
+
+Let \(R\) be the lower triangular matrix \[
+         R_{jk}=q^{j+k^2}\genfrac{[}{]}{0pt}{}{j}{k}_q,\qquad
+         \genfrac{[}{]}{0pt}{}{j}{k}_q=\frac{(q)_j}{(q)_k(q)_{j-k}} .
+\] Then \[
+ K([2n+1])_{n\ge0}=\mathbf e_0,\qquad
+ RK=K\operatorname{diag}(q^{n(n+1)}),\qquad U=R^\ell\mathbf e_0.   \tag{5}
+\] The first identity is the belt identity with \(p=1\) in the proof of \href{https://arxiv.org/pdf/2611.24826v1\#page=8}{LLS (7)}, since \(C_j(q)=0\) for \(j>0\). For the second, cancel common factors and put \(m=j-n\), \(b=2n+1\). The required identity is \[
+    \sum_{r=0}^m \genfrac{[}{]}{0pt}{}{m}{r}_q\,q^{r(r+b)}
+                    \frac{(q)_{m+b}}{(q)_{r+b}}=1 .
+\] Divide by \((q)_{m+b}\) and count partitions with at most \(m+b\) rows. Take the largest \(r\) admitting a rectangle of height \(r+b\) and width \(r\). On the right there are at most \(r+b\) rows and below there is a rectangle bound of height \(m-r\) and width \(r\). The latter generating polynomial is the Gaussian binomial by splitting at rows of full width. This proves the identity, including \(r=0\). Gaussian inversion gives \[
+       (R^{-1})_{jk}=q^{-j^2-k}(-1)^{j-k}
+                q^{(j-k)(j-k-1)/2}\genfrac{[}{]}{0pt}{}{j}{k}_q .
+\] Indeed remove the row and column scalings of \(R\) and use the finite binomial product \(\prod_{i=0}^{a-1}(1-q^i)=0\) for \(a>0\).
+
+Put \(d=|\ell|\) and \(\epsilon=\operatorname{sgn}\ell\). Expanding (5) amounts to summing over increments \(k_i\ge0\) with partial sums \(j_i=\sum_{b\le i}k_b\), \(j_0=0\), \(j_d=j\). The weight is \[
+     \epsilon^j\frac{(q)_j}{\prod_i(q)_{k_i}}q^{E_\epsilon},
+\quad
+\begin{aligned}
+ E_+&=\sum_{i=1}^d(j_i+j_{i-1}^2),\\
+ E_-&=\sum_{i=1}^d(-j_i^2-j_{i-1}+k_i(k_i-1)/2).
+\end{aligned}                                                       \tag{6}
+\] In particular \(U_j\) is regular. Thus the right side of (4) with the sum extended over all \(j\ge0\) defines \(\mathcal F(X,h)\) near \((1,0)\). Each factor of \(C_j\) has order at least two there. On every line \(X=e^{Nh}\) we recover (2) exactly.
+
+\Needspace{90pt}\subsection{4. The one denominator}\label{aj-transfer-the-one-denominator}
+
+Introduce \(d\) independent formal marks \(b_i\) on the increments. At \(h=0\), ignoring marks only after differentiation, (4) and (6) give the multinomial sum \[
+ \sum_{\mathbf k\ge0}\binom{j}{k_1,\ldots,k_d}
+              (\epsilon D_0)^j e^{\sum k_i b_i}
+            =\frac1{\delta(X,b)},\qquad
+ \delta(X,b)=1-\epsilon D_0\sum_i e^{b_i}.                          \tag{7}
+\] For the corrections put \(f(v)=\log((e^v-1)/v)\). For each term take the logarithm of the ratio to the corresponding summand on the left at \(b=0\), including the amplitude. It is \[
+ \log a(X,h,jh)+hE_\epsilon+
+ \sum_{i=1}^j\left(f(ih)+\log\frac{D(X,ih)}{D_0}\right)
+                   -\sum_{r=1}^d\sum_{i=1}^{k_r} f(ih).
+\] Its coefficient \(p_l(\mathbf k)\) of \(h^l\), \(l\ge1\), is a polynomial of degree at most \(l+1\), regular in \(X\) away from \(0,1\). The amplitude contributes degree at most \(l\). Thus \[
+        \mathcal F(X,h)=
+       \left.\exp\!\left(\sum_{l\ge1} h^l p_l(\partial_b)\right)
+                                           \frac1{\delta(X,b)}\right|_{b=0}.    \tag{8}
+\] This proves rationality coefficient by coefficient. Near \(X=1\) the divisions by \(D_0\) at a fixed \(h\)-order cost at most a fixed pole order, uniform in \(j\). The factor \(D_0^j\) therefore still permits summation there. The identity then holds in rational functions.
+
+For variables \(p_i\) put \(s_i=\sum_{r\le i}p_r\), \(s=s_d\). Summing the homogeneous parts of degree \(l+1\) in \(p_l\) gives \[
+\begin{aligned}
+ G(X,p)&=\int_0^s\left(f(v)+\log\frac{D(X,v)}{D_0}\right)dv
+              -\sum_i\int_0^{p_i} f(v)\,dv+Q_\epsilon,\\
+ Q_+&=\sum_i s_{i-1}^2,\qquad Q_-=\sum_i(-s_i^2+p_i^2/2).
+\end{aligned}                                                       \tag{9}
+\] Indeed the leading part of \(\sum_{i=1}^a i^l\) is \(a^{l+1}/(l+1)\). In particular \(G\) has no dependence on \(C\). The next step explains why this gives a constraint on the actual minimum, even when a larger operator has extraneous factors.

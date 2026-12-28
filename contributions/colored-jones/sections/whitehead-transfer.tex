@@ -1,0 +1,87 @@
+\papersection{Iterating an untwisted double}{One ordinary polynomial at each stage}{whitehead-transfer}
+\emph{AJ involves a recurrence in the color. The ordinary Jones polynomial gives only one nonconstant color. The following proposed bridge replaces all colors by repeated observations in that one color, at the price of changing the knot.}
+
+\Needspace{90pt}\subsection{1. The claim}\label{whitehead-transfer-the-claim}
+
+Write \(W_\pm\) for the two untwisted Whitehead doubles, with signs indexed below by the surgery color. Take any infinite sequence of signs. Put \(K_0=K\) and \(K_{j+1}=W_{\epsilon_j}(K_j)\), and likewise for \(K'\) with the same signs. Use dimension labels, zero framing, \(J_1=1\), \(J_2=V\), \(q=v^2\).
+
+\Needspace{58pt}\textbf{Theorem.} The ordinary Jones polynomials \(V_{K_j},V_{K'_j}\) agree for infinitely many \(j\) if and only if the original knots have identical reduced colored Jones sequences. If the sequences differ, write \(m\) for the earliest Taylor order at \(q=1\) at which some color differs. Then
+
+\begin{itemize}
+\tightlist
+\item
+  at most \(\lfloor m/2\rfloor-1\) indices \(j\ge0\) have exact ordinary equality, even counting nonconsecutive indices,
+\item
+  for all sufficiently large \(j\) the order of the ordinary difference is \(c+kj\) for some integer \(1\le k\le\lfloor m/2\rfloor\) and integer \(c\).
+\end{itemize}
+
+In particular, against the unknot every late stage detects the original difference, even though the Taylor order of agreement grows without bound. The criterion includes arbitrary choices of the clasp at successive steps. It does not allow changing the signs on just one side of the comparison.
+
+\Needspace{90pt}\subsection{2. The transform in integral coordinates}\label{whitehead-transfer-the-transform-in-integral-coordinates}
+
+Use the following notation in the representation ring of the annulus. Here \(Z\) denotes the fundamental core and labels on \(V_a\) denote \textbf{highest weight} so \(V_1=Z\) and \(\mathcal F_K(V_a)=[a+1]J_{a+1}(K)\). \[
+\begin{aligned}
+ \{j\}&=v^j-v^{-j},\quad [j]=\{j\}/\{1\},\quad u_j=v^j+v^{-j},\\
+ N_i(Z)&=\prod_{a=1}^i(Z-u_{2a-1}),\qquad
+ P'_i=N_i/\{i\}!,\qquad \{i\}!=\prod_{a=1}^i\{a\},\\
+ S_i(Z)&=\prod_{a=1}^i(Z^2-u_a^2),\qquad
+ F_i=\prod_{a=2}^{2i+1}\{a\}.
+\end{aligned}
+\] Define \(H_i\) by the Habiro expansion \(J_n=\sum H_i S_i(u_n)\) and put \(T_i=\mathcal F_K(S_i)/F_i\). Thus \(H_0=T_0=1\). We use \href{https://people.mpim-bonn.mpg.de/stavros/publications/descendants.colored.jones.pdf\#page=4}{Habiro's expansion in the dimension convention} and \href{https://arxiv.org/pdf/1305.0602\#page=17}{Suzuki, Lemma 6.1 and Proposition 6.2}. The Hopf pairing satisfies \[
+   \langle P'_j,S_i\rangle=\delta_{ij} F_i/\{i\}!,
+   \qquad\langle V_a,f\rangle=[a+1]f(u_{a+1}).
+\] Thus \(\mathcal F_K(P'_i)=H_i F_i/\{i\}!\) by expanding \(P'_i\) in core colors. Similarly expand \(V_{2s}\) in the even basis \(S_i\) using the duality, obtaining \(J_{2s+1}=\sum_{i=0}^s T_i N_i(u_{2s+1})\).
+
+Write \(S_a(Z)=\sum_i d_{ai}N_i(Z)\). The coefficients are integral Laurent by monicity, with \[
+       d_{ai}=0\ \text{unless }\lceil a/2\rceil\le i\le2a,\qquad
+       T_i=\sum_{\lceil i/2\rceil\le a\le2i}d_{ai}H_a .                \tag{1}
+\] The lower support bound uses \(N_{\lceil a/2\rceil}\mid S_a\), the upper one degree. To see the equality change bases in the Habiro sum on odd colors. All sums affecting a given coefficient are finite, and triangular evaluation at \(u_1,u_3,\ldots\) gives uniqueness.
+
+The zero-framed Bing double has diagonal evaluation \[
+ J_{B(K)}(P'_i,P'_j)=\delta_{ij}(-1)^i\mathcal F_K(S_i).
+\] This is \href{https://arxiv.org/pdf/1305.0602}{Suzuki, Theorem 3.2, Lemma 3.1 and Proposition 6.2}. Here link evaluation is unreduced. Both components are unknots, with linking zero. Unit surgery on one gives the Whitehead double of the companion with no twist in the longitudinal bands. On the crossing disk of the removed component the two opposite strands acquire a single full clasp twist. The framing stays zero by linking zero. Compare \href{https://arxiv.org/pdf/2612.08320\#page=18}{Kuzbary--Stees, Figure 7 and Corollary 4.7} at one twist.
+
+Use the surgery color \(\omega^\epsilon\), so the surgery coefficient is \(-\epsilon\). By \href{https://arxiv.org/pdf/math/0605314\#page=34}{Habiro, Theorem 9.4} and \href{https://arxiv.org/pdf/math/0605314\#page=55}{Proposition 14.4}, its coefficient on \(P'_i\) is \[
+      \omega_{+,i}=v^{i(i+3)/2},\qquad
+      \omega_{-,i}=(-1)^i v^{-i(i+3)/2}.
+\] Only the diagonal term contributes. Cancelling \(F_i/\{i\}!\) now gives \[
+        \boxed{H_i(W_\epsilon K)=(-1)^i\omega_{\epsilon,i}\{i\}!\,T_i(K).}       \tag{2}
+\] The initial calculation is over the generic field. Both sides of (2) are regular at \(v=1\) by (1). Reversing the handedness convention interchanges the operations. The proof below needs only that the two \(\omega_{\epsilon,i}\) are units at one.
+
+\Needspace{90pt}\subsection{3. What prevents repeated cancellation}\label{whitehead-transfer-what-prevents-repeated-cancellation}
+
+Write \(z=v-1\) and \(\nu\) for order in \(z\). Work over \(\mathbb Q[[z]]\). Order agrees with order at \(q=1\). Suppose the original colored data differ. Set \[
+ y_a=z^{2a}\delta H_a,\quad
+ \mu=\min_{a\ge1}\nu(y_a),\quad
+ k=\max\{a:\nu(y_a)=\mu\}.
+\] By triangularity some \(y_a\) is nonzero. Since \(\nu(y_a)\ge2a\) the minimum and maximum exist. Let \(w\) be the reduction of \(z^{-\mu}y\) modulo \(z\). Its support ends at \(k\).
+
+\textbf{Meaning of these two numbers.} The first colored difference occurs in order \(\mu\) and its coefficient in color \(n\) is \[
+              \sum_{a=1}^k w_a\,4^a\prod_{b=1}^a(n^2-b^2).          \tag{3}
+\] Indeed \(u_n=2+n^2 z^2+O(z^3)\). The top coefficient is \(4^k w_k\ne0\), so this polynomial is nonzero at some positive integer. This proves \(m=\mu\) initially. In particular \(w_1\ne0\) makes the ordinary difference have order exactly \(\mu\), with leading coefficient \(12w_1\) in this variable.
+
+\textbf{Leading matrix.} Put \(Z=2+z^2 x\). Then \(z^{-2a} S_a\) and \(z^{-2i} N_i\) have regular coefficients and specialize to \[
+           B_a(x)=4^a\prod_{b=1}^a(x-b^2),\qquad
+           C_i(x)=\prod_{b=1}^i(x-(2b-1)^2).
+\] The latter scaled basis is monic even before specialization. Consequently \(z^{2i-2a}d_{ai}\) is regular, with value \(D_{ia}\) given by \(B_a=\sum_i D_{ia} C_i\). Both constant basis terms have zero coefficient for positive indices since all these polynomials vanish at \(x=1\).
+
+By (1)--(2) the new vector is \[
+       y'_i=z^i(Ay)_i,\qquad
+       A_{ia}=(-1)^i\omega_{\epsilon,i}\frac{\{i\}!}{z^i}
+                        z^{2i-2a}d_{ai}.
+\] Every row is finite. The reduction \(A(0)\) is \(D\) with nonzero row factors, since \(\{i\}!/z^i\) has constant term \(2^i i!\). On \textbf{finitely supported} rational vectors it is upper triangular and invertible. Most importantly every entry in row one of its inverse is nonzero. Before the row rescaling the \((1,k)\) entry of \(D^{-1}\) is the coefficient of \(B_1\) in \(C_k\), namely \[
+            \frac{C_k(4)}{12}
+            =\frac{\prod_{b=1}^k(4-(2b-1)^2)}{12}\ne0 .
+\] Evaluation at \(4\) kills \(B_a\) for \(a\ge2\). This is where the odd squares in the Bing calculation matter.
+
+\textbf{Descent.} The vector \(A(0)w\) ends at \(k\). Let \(j\) be its first nonzero index. Since \(y'_j\) has exact order \(\mu+j\), the new vector is nonzero. Its corresponding minimum and last index satisfy \[
+                     1\le k'\le\mu'-\mu\le j\le k.                \tag{4}
+\] Indeed the \(i\)th entry has order at least \(\mu+i\). If \(k'=k\), all inequalities past \(k'\) are equalities, so \(A(0)w\) is supported on \(\{k\}\). The inverse entry just calculated forces \(w_1\ne0\).
+
+Thus every ordinary equality forces a strict decrease of a positive integer. The initial integer is at most \(\lfloor m/2\rfloor\). Once it stabilizes, (4) increases \(\mu\) by exactly the stabilized integer each step and (3) detects that order in ordinary color. This proves both assertions. Conversely identical sequences stay identical by (1)--(2). No compact-operator spectral theorem or uniform truncation in the iteration number is required.
+
+\Needspace{90pt}\subsection{4. The missing implication}\label{whitehead-transfer-the-missing-implication}
+
+For \(K'=U\), the unknot, every comparison knot is again \(U\). If some color differs while \(V_K=1\), then \(k\ge2\) and the very first step strictly decreases \(k\). In particular an exact ordinary counterexample detected by some higher color must lose its ordinary equality under iteration. If \(k=2\), the first double and all later doubles are detected and the ordinary orders are \(\mu+j\) for \(j\ge1\).
+
+This leaves a precise question. Does the single equality \(V_K=1\) force infinitely many ordinary equalities along some common choice of clasps? An affirmative answer is equivalent to propagation from color two to all colors. The proof above supplies the reverse inference from infinitely many stages. It provides no mechanism that generates the next equality. Already (1)--(2) at \(i=1\) show that \(V_{W_\epsilon K}=1\) is equivalent to \(J_3(K)=1\) by the triangular odd-color expansion.

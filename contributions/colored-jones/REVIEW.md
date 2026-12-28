@@ -1,0 +1,49 @@
+# Review guide and proof boundaries
+
+Base ledger commit `61201f734fa8dd89c45187aa70a977e12719ef8a`. This is a later contribution. For reviews, cite the Git revision of the contribution itself. [Source versions](references.tex) are part of the paper. Every new mathematical claim is a proposal open to correction. All review so far has been internal and AI-assisted.
+
+## First task for a reviewer
+
+Try to break the simultaneous bound in [§4](sections/whitehead-all.tex) at the transition from knots to the algebra. Use the zero-framed reduced normalization. The first three checks isolate the needed input.
+
+1. Derive the untwisted transform in [§3](sections/whitehead-transfer.tex) from the annular pairings and surgery color. Verify both the index convention for dimensions and the nonzero row factors for both signs. The signs match between the two towers at a step but can change with the step. See [Suzuki, Theorem 3.2](https://arxiv.org/pdf/1305.0602v2) and [Habiro, Theorem 9.4 and Proposition 14.4](https://arxiv.org/pdf/math/0605314).
+2. For a nonzero initial difference, isolate the leading polynomial in the squared dimension. Check local finiteness in each Taylor degree, including the effect of larger indices as the tower grows. Verify the claim that it vanishes at the first $k_{i+1}$ odd squares, where $k_j$ is its degree at stage $j$.
+3. Check §4(3) at a small odd dimension $2s+1$. The conclusion uses the exact order of the last nonzero possible term when its next-stage coefficient is present. A cancellation at the leading order alone does not give equality of polynomials.
+4. Compare the two proofs of the binomial determinant, by disjoint paths in §4 and successive differences in the verification record. Check the last-index constraint, the integer rescaling and the final potential when the degree drops to one.
+5. For the finite test, check [§1](sections/color-interpolation.tex) at its indicial operator. It takes a nonzero annihilator for the initial **difference**. The upper bound and sharpness have different hypotheses.
+
+**Stopping condition.** Supply an independent derivation with symbol conventions and source versions, or the first precise failed identity or missing assumption. A large example census would not answer these questions.
+
+## What Lean covers
+
+The declarations below are entry points. Consult the types and the [printed axiom dependencies](lean/audit.txt). Inputs in these files are mathematical hypotheses, including the identities required of a sequence of observations. The proof of their validity for knots is in the paper.
+
+| Text | Files | What remains for the mathematical reader |
+|---|---|---|
+| §3 | [Iteration](lean/Iteration.lean) | Derive the valuation inequalities and ordinary observation rule. Both implications used for conditional detection are open inputs. |
+| §4, even and odd counts | [Even](lean/Even.lean), [Odd](lean/Odd.lean) | Justify the leading roots and the two probes from the transform. The first version of the odd estimate is quadratic. |
+| §4, linear count | [Paths](lean/Paths.lean), [Scale](lean/Scale.lean), [Minor](lean/Minor.lean), [Assemble](lean/Assemble.lean) | The determinant hypothesis in Paths is proved in the assembly. Match the integer coefficient rows after clearing denominators and the agreement sets to the tower hypotheses. |
+| §4, assembly from leading data | [Outside](lean/Outside.lean), [LastTerm](lean/LastTerm.lean) | The outside count follows from distinct roots. The odd implication follows by specializing the scaled sum. Match the polynomial and coordinate roots, the rescaling, and the regular functions in the input to the satellite transform. |
+| §4, finite test | [Probes](lean/Probes.lean) | Produce the degree bound from the recurrence and check the finite model. Lean checks injectivity and the dimension argument given the leading data. |
+| §6 | [Newton](lean/Newton.lean) | Pass from the verified rational and basis identities to operators on the actual sequences. Check endpoint errors and exceptional loci. |
+| §24 | [Recovery](lean/Recovery.lean) | Supply distinct nodes, nonvanishing scales and the reflected evaluations for actual satellites. |
+
+Finite-prefix inequalities give global bounds because any violation has a finite witness. No formalization here defines the topological category of knots or verifies the papers used as inputs.
+
+## Other review tasks
+
+* §§6–10. Verify both directions of the localized operator comparison for actual minimal equations. In §8 check the translation between the two Garoufalidis–Sun conventions before assessing the proposed answer. In §10 keep smallness and the input divisibility hypothesis.
+* §§11–16. Verify the formal resummation in §12 at a simple denominator zero, then check the filling sign and passage to an actual factor. Compare with [Li, Li and Sun, §8.4](https://arxiv.org/pdf/2611.24826v1#page=30). Reverse divisibility allows extra quantum factors.
+* §§17–24. Separate evaluation before division, measurements by genuine knots, and arbitrary formal sequences. Track exactly which reflected equations are available.
+* §§25–29. Check the surface constructions and the invariant used to bound filling radius independently of the recurrence claims.
+
+## Failure record
+
+| Proposed inference | Why it stops | What could change it |
+|---|---|---|
+| One ordinary equality gives the next equality by the count. | The count allows isolated equality, including at stage zero. | A geometric reason for propagation to dimension three. |
+| The specialized recurrence support determines the ordinary value. | §23 changes one formal initial coefficient while preserving that support and the localized cyclotomic recurrence. The example has no asserted knot realization. | A realization constraint comparable to the paired observations in §24. |
+| A sharp linear sample count in a formal vector space proves it is optimal for knots. | Neither linear combinations nor arbitrary initial coefficients have a realization theorem. | Explicit admissible knot data or a geometric improvement of the bound. |
+| All colors determine unrestricted surface filling geometry. | §28 gives a proposed mutation obstruction. | Restrict to an invariant or a fiber where that obstruction does not apply. |
+
+Record corrections against the affected sections and downstream conclusions. A successful Lean build checks deductions with stated assumptions. Independent specialist review remains outstanding.

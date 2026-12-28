@@ -1,0 +1,49 @@
+\papersection{Restriction to odd colors}{What odd colors can lose}{aj-odd}
+\emph{Sampling every other term squares the shift. An extraneous factor could enter if the elimination used to perform that squaring is singular at the specialization. We prove a set-theoretic formula for the actual minimal equation, including this case.}
+
+\Needspace{90pt}\subsection{1. From tail equations to the usual convention}\label{aj-odd-from-tail-equations-to-the-usual-convention}
+
+Write \(j_N=j_{C,N}(q)\) for reduced colors of a knot \(C\), \(q=t^4\), \(y=t^{2N}\), and \(v\) for the shift of \(N\). For a sequence we use the \hyperref[note-aj-newton]{forced points (\S\ref*{note-aj-newton})} of its polynomial tail relations at \(t=-1\). The coefficient shift is \(y\mapsto t^2y\). Here \(y\) varies, so only components dominating the meridian are tested.
+
+These points for \(j_N\) are exactly the zero set of the signed primitive specialization \(f_C(y,v)\) used in \hyperref[note-aj-transfer]{the Whitehead calculation (\S\ref*{note-aj-transfer})}. We give the algebra since saturation matters.
+
+\begin{itemize}
+\tightlist
+\item
+  Multiplying by the quantum dimension has shift ratios that are units at \(t=-1\) over \(\mathbb Q(y)\), reducing to 1. Conjugating a row and clearing denominators thus preserves forced points.
+\item
+  Passing from all-integer equations to positive-tail equations for the signed sequence has no effect after meridian localization. Laurent tail equations hold on negative indices by the Taylor argument below, using the odd extension for signed colors. Any remaining finite set can be killed by a meridian-only multiplier with nonzero reduction.
+\item
+  Over \(\mathbb Q(t,y)\) the left ideal of tail rows is principal by skew polynomial division, allowing shift monomials to be inverted. Existence of a nonzero row follows from \href{https://arxiv.org/abs/math/0309214}{Garoufalidis and Lê}. Clear the generator and divide common factors. The minimum valuation of its coefficients at \(t=-1\) is zero. This valuation is additive on products of operators, since after extracting the two common powers the reductions multiply in a commutative Laurent domain. Hence every integral row reduces to a multiple of the reduced generator over \(\mathbb Q(y)\). This proves the assertion.
+\end{itemize}
+
+For the Taylor argument, take \(t=-e^{h/4}\). Every Taylor coefficient of \(j_N\) is polynomial in \(N^2\) by \href{https://arxiv.org/pdf/2108.07553\#page=4}{Habiro's formula}. Each pair of factors has order at least two and the omitted terms vanish at the corresponding positive indices. Use that polynomial to reflect the reduced colors to negative indices. The quantum dimension multiplies by a series with polynomial coefficients in \(N\) and reflects with a minus sign. Laurent rows have Taylor coefficients polynomial in \(N\) as well. Thus any such equation holding at all sufficiently large odd indices holds also at all sufficiently large indices of both signs, by polynomial identity and injectivity of Taylor expansion. The same argument works from even indices.
+
+Two further consequences will be useful.
+
+\begin{itemize}
+\tightlist
+\item
+  For rows in \(x=y^2\), \(l=v\) on reduced colors, the forced condition at \((x,l)\) is equivalent to \(f_C(y,l)=0\) for \textbf{either} square root \(y\), and then for both. Write any Laurent relation as \(A(t,x,l)+y B(t,x,l)\). At each even \(N\) the colors are unchanged under \(t\mapsto it\), and \(y\) is fixed. Applying this substitution gives another tail relation by Taylor continuation. At odd \(N\) it instead changes \(y\) to \(-y\) and gives the relation with a minus sign, again on the full tail. Subtract and add, then invert the coefficient substitution. Thus \(A\) and \(B\) are separately relations. The coefficient extension to \(\mathbb Q(i)\) in this argument is harmless.
+\item
+  The relations in \((x,l)\) are closed under simultaneous inversion by reflection. For the odd sequence \(j_{2n+1}\) use \(y=q^{n+1/2}\) and shift of \(n\). Reflection takes \(n\mapsto -n-1\), again inverting both variables. Multiplying the odd colors by \(q^{\ell n(n+1)}\) preserves this reflection and continuation.
+\end{itemize}
+
+\Needspace{90pt}\subsection{2. Folding the shift}\label{aj-odd-folding-the-shift}
+
+\textbf{Lemma.} For the odd sequence indexed by \(n\), at nonconstant \(y=q^{n+1/2}\) the forced points are exactly \[
+               (y,w)\quad\text{with}\quad w=v^2
+                     \quad\text{for some }f_C(y,v)=0 .             \tag{1}
+\] For the sequence multiplied by \(q^{\ell n(n+1)}\) replace \(w\) by \(y^{2\ell}v^2\).
+
+An odd-sample relation lifts to one on the full sequence by replacing the shift by \(v^2\), using Taylor continuation. This proves the forward transport of every root. Conversely we must produce an even-shift equation with no zero at the proposed point if both lifts miss the minimum.
+
+Let \(\pi=t+1\), let \(\mathcal O\) be the discrete valuation ring of \(\mathbb Q(t,y)\) at \(\pi\), and put \(R=\mathcal O[v^{\pm1}]\) with the skew rule above. Here \(\pi\) is central and \(R/\pi R=\mathbb Q(y)[v^{\pm1}]\). Write \(I\) for the left ideal of relations in \(R\) for the full reduced sequence. Write \(\tau\) for the involution \(v\mapsto-v\). We need the following module observation: \[
+    R/(I\cap\tau I)\ \hookrightarrow\ R/I\ \oplus\ R/\tau I .
+\] Call the ambient module \(B\) and the embedded submodule \(A\). The ring \(R\) is left Noetherian. Indeed the leading coefficient ideals in each degree of a left ideal of skew polynomials, shifted back by the corresponding power of the coefficient automorphism, form an ascending chain. Finite generators through the stabilization degree suffice by leading term subtraction. Inverting shifts preserves the conclusion by clearing negative powers on the left.
+
+Consequently the submodules \(\{b\in B:\pi^s b\in A\}\) stabilize at some \(s\). In particular \[
+                     A\cap\pi^{s+1}B\ \subseteq\ \pi A .
+\] Choose a valuation-zero generator \(H\) as in §1 for reduced colors, and put \(b=H\,\tau H\). Its reduction kills \(B/\pi B\) by commutativity, so \(b^{s+1}A\subseteq A\cap\pi^{s+1}B\subseteq\pi A\). Acting on the cyclic generator, this gives an element of \(I\cap\tau I\) reducing to \((\bar H\,\tau\bar H)^{s+1}\), with the bar denoting reduction. Average it with its \(\tau\)-image. The result uses only even shifts and has the same reduction. Clearing rational coefficients costs only a multiplier of valuation zero, nonvanishing at a varying \(y\). Thus if \(\bar H(y,v)\) and \(\bar H(y,-v)\) are both nonzero, we have the required equation on the odd sample. This proves (1). The twist changes the ratio of consecutive sampled colors by \(q^{2\ell(n+1)}\), specializing to \(y^{2\ell}\), proving the last assertion.
+
+\textbf{Scope.} This proof does not assume a resultant has generic degree after specialization, or that the two signs give coprime polynomials. The power \(s+1\) is harmless for sets. No equality of multiplicities is asserted.

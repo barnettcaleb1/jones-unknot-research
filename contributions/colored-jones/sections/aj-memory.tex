@@ -1,0 +1,66 @@
+\papersection{Multiplicity}{How much of the companion is retained?}{aj-memory}
+\emph{The classical twist factor occurs regardless of the companion. Nevertheless a single branch of that factor, with its successive corrections, distinguishes all companion data seen by the colored Jones polynomial.}
+
+\Needspace{90pt}\subsection{1. A multiplicity bound}\label{aj-memory-a-multiplicity-bound}
+
+Keep a common nonzero twist \(\ell\) and the negative clasp. The mirror rule gives the other sign. Let a nonzero Laurent row \(H\) annihilate the signed colored sequences of the satellites of \(m\) companions \(C_i\) on positive tails. Remove common powers of \(t+1\) first. Define \(r\) to be the dimension of the span over \(\mathbb C((h))\) of their reduced colored sequences, evaluated at \(q=e^h\). Equivalently use the rank over \(\mathbb Q(q)\), by taking finite minors. Then \[
+           \boxed{\,P_{-\ell}^{\,r}\mid H(-1,M,L).\,}               \tag{1}
+\] In particular if the twist factor occurs only once, the row determines all companion colors uniquely among such satellite inputs. Two proportional sequences have ratio one by dimension one. This is uniqueness of the colored data, with no claim of uniqueness of the companion knot.
+
+We will also see that if the difference of two companion sequences is nonzero, every recurrence of the \textbf{difference} of their twisted satellites retains \(P_{-\ell}\). Ordinary divisibility for the individual sequences would not give that assertion.
+
+\Needspace{90pt}\subsection{2. Keeping the amplitude}\label{aj-memory-keeping-the-amplitude}
+
+Use \hyperref[note-aj-transfer]{the transfer (\S\ref*{note-aj-transfer})} with \(g\) arbitrary in \(\mathbb C[[h,b]]\), with \(b\) here a single scalar argument. For the companion \(C_i\), \(g_i\) gives \(j_{C_i,N}\) upon substitution \[
+                   b=e^{Nh/2}+e^{-Nh/2}-2
+\] for every positive \(N\) by the Habiro expansion. This substitution into all colors is injective on the space of such functions. Indeed use the lowest weight part for weights \(1,2\) on \(h,b\). The coefficient it gives is a nonzero polynomial in \(N^2/4\), and testing just odd dimensions already suffices. Relations over \(\mathbb C((h))\) reduce to this after multiplying by a common power of \(h\).
+
+Take \(d\) marks \(\beta_i\) in place of the \(b_i\) of the transfer calculation. Form the operator exponential there with the \textbf{unknot} amplitude, setting \(a=1\). To get the marked series for general \(g\), apply \[
+             a\left(X,h,h\sum_i\partial_{\beta_i}\right)
+\] after that exponential and before setting final marks to zero. This is immediate on the multinomial sum because \(\sum_i k_i=j\). In the formal flow of \hyperref[note-aj-critical]{the critical lemma (\S\ref*{note-aj-critical})}, conjugating past \(e^{-W/h}\) replaces \(h\partial_{\beta_i}\) by \(h\partial_{\beta_i}-W_{\beta_i}\), with the derivative taken in the \textbf{final} mark. At final marks zero, \(-W_{\beta_i}=p_i\) by (1) there. Each substituted operator raises \((u,h)\) order, so the amplitude remains regular. Its constant term in \(h\) is the previous one multiplied by \(a(X,0,\sum p_i)\).
+
+Let \(F_g\) denote the pulled-back Borel density, in \(R=\mathbb C[[x,u]]\) with \(X=\alpha e^x\), and \(F_1\) that for the unknot. We allow \(g(0,0)=0\). Positive powers of \(h\) contribute multiples of \(W_u\) after the density operation. By (3) of the transfer calculation the action of \(\mathcal D\) at \(h=0\) on functions of \(y\) is multiplication by \[
+       e^y+e^{-y}-2+(1-e^{-y})D(X,y).
+\] On the critical graph \(y=\sum p_i=u\), this equals \(J+J^{-1}-2+R_0/J=Z-2\), where \(J=e^u\), \(R_0=(J-1)D(X,u)\) as in \hyperref[note-aj-reverse]{the curve calculation (\S\ref*{note-aj-reverse})}. Therefore \[
+           F_g|_{W_u=0}=F_1|_{W_u=0}\,g(0,Z-2).                     \tag{2}
+\] The first factor is a unit. The argument \(Z-2=(J-1)(1+J-K)\) has leading term \(u/\ell\), since \(K(0)=2-1/\ell\). Substitution thus preserves linear independence of the functions \(g(0,b)\) over \(\mathbb C\).
+
+In particular any nonzero difference of companions has \(g=h^k g_*\) with \(g_*(0,b)\ne0\). Divide the sequence difference by the scalar \(h^k\) before applying the argument. Its density has nonzero restriction to the critical graph, so (2) of the critical lemma holds there by cancellation in the domain \(\mathbb C[[u]]\), even if this density is not a unit. This proves the assertion about recurrences of differences.
+
+\Needspace{90pt}\subsection{3. A space carrying the shift}\label{aj-memory-a-space-carrying-the-shift}
+
+Give \(R\) an action of \(\mathbb C[[x,h]]\) by letting \(h\) act as \[
+                   \mathsf I f=W_u\int_0^u f(x,v)\,dv .
+\] This is an injective operation, it raises \(u\)-order, and \(hR=uW_u R\) since integration gives all multiples of \(u\). The quotient \(R/hR\) is finite free over \(\mathbb C[[x]]\) by Weierstrass division in \(u\). Indeed \(W_u=0\) is the graph \(x=x(u)\) with \(x(u)\) nonconstant by the curve calculation, so \(uW_u(0,u)\) has finite order. Lifts of the monomial basis of this quotient form a free basis of \(R\) over \(\mathbb C[[x,h]]\). Reduce modulo \(hR\), divide the remainder by \(\mathsf I\) and repeat. The series converges in \(u\), and reduction and injectivity prove uniqueness.
+
+On this space the forward shift acts by \(U=\exp(\mathsf D)\), where \[
+             \mathsf D f=W_u\int_0^u f_x(x,v)\,dv-W_x f.
+\] The operator \(\mathsf D\) commutes with \(\mathsf I\) and \([\mathsf D,x]=\mathsf I\). The first identity follows by integrating by parts the term containing \(W_{ux}\). Thus \(U\) is semilinear over \(x\mapsto x+h\), \(h\mapsto h\), also for series by continuity. Modulo \(hR\) the operator \(U\) acts by multiplication by \(e^{-W_x}\) since the integral term lies in \(uW_u R\). The operator identity for each input row on its density is exact, prior to reduction, by §3 of the critical lemma. In particular the row coefficients for the signed convention are those in (1) of the curve calculation.
+
+\Needspace{90pt}\subsection{4. Projecting onto one root}\label{aj-memory-projecting-onto-one-root}
+
+Extend scalars to \(E[[h]]\), where \(E=\mathbb C((v))\) and \(x=x(v)\) is the critical graph with a separate parameter \(v\). Extend \(\partial_x\) by \(\partial=(x'(v))^{-1}\partial_v\) and the translation by \(\sigma=\exp(h\partial)\). This is well defined coefficientwise in \(h\). Modulo \(h\) there is a simple eigenvalue \[
+           \lambda=\exp(-W_x(x(v),v))=\frac{Xe^v-1}{X-e^v}.
+\] Indeed the factors of the Weierstrass polynomial for \(uW_u\) give the zero branch and the solutions of \(x(u)=x(v)\). If \(x(u)\) has order \(b\), we can take a new parameter \(\rho(u)\) with \(x(u)=\rho(u)^b\) by extracting a unit root. Thus the \(b\) solutions are \(\rho^{-1}(\omega\rho(v))\) for the \(b\)th roots \(\omega\) of unity. They are distinct and nonzero. The exponential in (4) of the curve calculation separates them because formal exponentiation on series of positive order is injective and the Möbius change is invertible. The zero branch gives 1, different from all the others. Evaluation at \(u=v\) is therefore the left eigenfunctional at \(\lambda\).
+
+There is a row \(\pi\) over \(E[[h]]\) lifting that functional and a unit \(c=\lambda+O(h)\) such that \[
+                  \pi U f=c\,\sigma(\pi f).
+\] To see this, write \(U=B\sigma\) in any basis, and solve \(\pi B=c\,\sigma(\pi)\) order by order. At order \(k\ge1\) the correction \((r,a)\) to the row and scalar enters as \(r(B_0-\lambda)-a\pi_0\). This maps onto every row since \(\lambda\) is simple. One may fix the normalization by requiring \(r\) to vanish on a fixed right eigenvector. Here the subscript zero means reduction modulo \(h\). This argument needs no analytic splitting theorem.
+
+\Needspace{90pt}\subsection{5. Counting independent solutions}\label{aj-memory-counting-independent-solutions}
+
+Choose \(r\) independent inputs \(g_i\). By scalar combinations over \(\mathbb C((h))\) make them regular with residues \(g_i(0,b)\) independent over \(\mathbb C\). For detail, choose a nonzero \(r\)-rowed minor of the matrix of their \(b\) coefficients. If the residues are dependent, replace one column by a constant combination with its own coefficient nonzero and residue zero, then divide it by \(h\). The chosen determinant loses exactly one in valuation, so the process terminates. The new inputs still satisfy the same recurrence, as \(h\) is scalar on the original sequences.
+
+Put \(y_i=\pi F_{g_i}\). By (2) the reductions of \(y_i\) are independent over \(\mathbb C\). Applying \(\pi\) to the common row gives equations \[
+             \sum_j a_j\,\sigma^j(y_i)=0,\qquad
+    a_j\bmod h=(M-M^{-1})H_j(-1,M)\lambda^j .
+\] Here \(a_j\) absorbs the factors from iterating \(c\sigma\), with their inverses for negative powers. The coefficients are regular in \(h\).
+
+Expand the translation modulo \(h^r\). With \(B_s=\sum_j a_j j^s/s!\) we obtain \[
+            \sum_{s=0}^{r-1} h^s B_s\,\partial^s y_i=0
+                                \pmod {h^r}\qquad(1\le i\le r).
+\] The Wronskian matrix is invertible modulo \(h\). Indeed on Laurent series over \(\mathbb C\) one can make the leading exponents distinct by constant row operations. The ordinary derivative Wronskian then has leading coefficient a nonzero Vandermonde times the leading coefficients. Replacing \(\partial_v\) by \(\partial\) changes the determinant by a nonzero factor by the triangular derivative rule. It follows that each \(h^s B_s\) vanishes modulo \(h^r\). In particular \[
+       (L\partial_L)^sH(-1,M,L)\big|_{L=\lambda}=0,\qquad 0\le s<r .
+\] Since \(\lambda\) is nonzero and its irreducible polynomial over \(\mathbb C(M)\) is \(P_{-\ell}\) up to a unit, this proves (1) by separability.
+
+\textbf{Interpretation.} The observation \(g\mapsto\pi F_g\) is injective even on arbitrary regular formal inputs. Indeed \(F_{hg}=\mathsf I F_g\), hence \(\pi F_{hg}=h\pi F_g\). Its first term gives \(g(0,b)\) by (2) and inversion of the local coordinate \(Z-2\). Subtract that input, divide by \(h\), and repeat. A common recurrence bounds the dimension of possible inputs by the multiplicity of a single classical factor. This does not say that the classical polynomial alone recovers the input. In particular a single uncolored Jones polynomial supplies neither the common row nor the lifted density.

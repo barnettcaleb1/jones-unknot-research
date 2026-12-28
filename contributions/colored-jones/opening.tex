@@ -1,0 +1,75 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{What the colored Jones sequence remembers}{cover}
+\eyebrow{Jones unknot research}\hfill{\sffamily\small\color{muted}Working paper 01\quad 28 December 2026}\par
+\vspace{26pt}
+{\fontsize{30}{33}\selectfont\bfseries What the colored Jones\\sequence remembers\par}
+\vspace{7pt}
+{\fontsize{15}{19}\selectfont\color{muted}Whitehead satellites, recurrence curves\\and the problem of unknot detection\par}
+\vspace{18pt}
+{\sffamily Project directed by Caleb Barnett\quad\textperiodcentered\quad Research draft with Codex\par}
+\vspace{13pt}
+{\color{teal}\hrule height .9pt}
+\vspace{13pt}
+\eyebrow{Abstract}\par
+When can one recover a sequence of knot invariants from a single one of its entries? We give a quantitative answer when the observed knot is allowed to change. Take two knots with different reduced colored Jones sequences and follow matching sequences of untwisted Whitehead doubles. Across the entire tower, only finitely many pairs of stage and dimension \(n\ge2\) can give identical polynomials. The bound is linear in the degree of the first nonzero Taylor coefficient in the squared dimension. A determinant of lattice paths controls the small odd dimensions that the first coefficient can miss.
+
+We also compare minimal recurrences by transporting their relations through Newton interpolation. This gives proposed results on the genus of the cyclotomic curve and on a divisibility direction of the AJ conjecture for satellites. A change to one initial coefficient shows why even a complicated recurrence curve can fail to determine the ordinary Jones polynomial in formal data. For Whitehead doubles a separate symmetry recovers missing initial coefficients. Finally we compare the information in all colors to the geometry of Seifert surfaces.
+\vfill
+{\color{rulegrey}\hrule height .65pt}\vspace{7pt}
+{\sffamily\color{muted}\small
+\textbf{Status.} The Jones unknot conjecture remains open in this work. These arguments have received internal AI checks and partial Lean verification. No external specialist review or priority assessment has been obtained. See the \hyperref[verification]{verification record} for the precise scope.\par}
+\vspace{5pt}
+\hyperref[contents]{\textsf{\textbf{Contents}}}\hfill\hyperref[overview]{\textsf{\textbf{Read the reduction}}}\hfill\hyperref[note-whitehead-all]{\textsf{\textbf{Simultaneous separation}}}
+\clearpage
+\phantomsection\label{contents}\pdfbookmark[0]{Contents}{toc}
+\begingroup\setlength{\parskip}{0pt}
+\contentshead{Results and proofs}
+\itemlink{}{Introduction and main results}{overview}
+\input{outline}
+\grouphead{}{Conclusions and apparatus}
+\itemlink{}{What remains to be proved}{open}
+\itemlink{}{Lean verification and assumptions}{verification}
+\itemlink{}{References and source versions}{refs}
+\endgroup
+
+\front{overview}{Introduction and main results}{The detection problem}
+Let \(K\) be a knot in \(S^3\), and let \(J_n(K;q)\) be its reduced zero-framed Jones polynomial in dimension \(n\). Every color of the unknot is one. Dimension one is constant on all knots. The ordinary Jones polynomial is \(V_K=J_2(K)\). Our question is whether \(V_K=1\) forces \(K\) to be the unknot.
+
+\subsection{Two questions that should be separated}
+Consider the following two statements, each quantified over all knots.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item If \(J_2(K)=1\), then \(J_3(K)=1\).
+\item If \(J_n(K)=1\) for every \(n\), then \(K\) is the unknot.
+\end{enumerate}
+Together they are equivalent to the Jones unknot conjecture. The nontrivial direction uses the ordinary value of an untwisted Whitehead double. For either clasp, this value is one exactly when \(J_3(K)=1\). Thus (A) can be applied repeatedly to ordinary values. The iteration theorem of \Sec{whitehead-transfer} then gives the hypothesis of (B). Both (A) and (B) are open steps in this argument.
+
+The AJ approach concerns (B). The recurrence of the unknot has only the abelian factor at the classical specialization. By \href{https://arxiv.org/pdf/math/0405353v3\#page=2}{Dunfield and Garoufalidis}, the classical peripheral curve of a nontrivial knot has more information. Retention of a suitable additional component in the recurrence would therefore suffice. We use the word \emph{reverse} for the divisibility \(A_K\mid f_K\) over the meridian field, with \(A_K\) reduced and \(f_K\) the specialized primitive recurrence. This direction permits extra factors of the kind found by \href{https://arxiv.org/pdf/2611.24826v1\#page=2}{Li, Li and Sun}. A result in this direction alone would still leave (A).
+
+\subsection{The effect of changing the knot}
+\result{I}{Separation.}
+Start with two distinct sequences. At each stage use any one clasp on both sides. Let \(p(n^2)\) be the first nonzero coefficient of the initial difference at \(q=1\), viewed across all dimensions. Let \(k=\deg p\). At most \(k-1\) pairs of stage and even dimension can give equal polynomials. Over all dimensions \(n\ge2\) the corresponding bound is \(\max(3k-4,0)\). See \Sec{whitehead-transfer} and \Sec{whitehead-all}.
+
+The proof tracks the cost of an equality. Even dimensions cost distinct roots immediately. The first polynomial can already vanish at a whole interval of odd dimensions. For these a second Taylor comparison forces missing coordinates at the \emph{next} stage. Counting disjoint paths bounds how many coordinates can be missing. For \(k=1\) there are no coincidences at all. Given an annihilator for the original difference, the indicial polynomial of \Sec{color-interpolation} gives a finite version. The resulting sample size is sharp in a formal space of finite expansions. The argument gives no reason that an initial coincidence must recur.
+
+\clearpage
+\subsection{The information in an equation}
+\result{II}{Transport.}
+For \(x=M^2\) and longitude \(l\), set
+\[
+    J=\frac{1+xl}{x+l},\qquad E_H^{-1}=x+x^{-1}-J-J^{-1}.
+\]
+On the chart of \Sec{aj-newton} these give a comparison in both directions between the actual specialized recurrence supports for the colors and the monic Habiro coefficients. The key operation is to transport an \emph{arbitrary} equation in the opposite direction to test the minimum. Squaring the shift when restricting to odd colors is treated separately in \Sec{aj-odd}.
+
+In \Sec{aj-genus} we obtain a proposed negative answer to the genus question of \href{https://arxiv.org/pdf/math/0504305v2\#page=27}{Garoufalidis and Sun}. For \(J(4,2m)\), \(m\ge3\), a component has geometric genus \(m-1\). We use the undivided braces of \href{https://arxiv.org/pdf/0802.4074v2\#page=5}{their subsequent paper}. Section \ref{note-aj-genus} compares the two printed conventions and identifies where that choice enters.
+
+\result{III}{Satellite inheritance.}
+Applying the transform twice gives a common set of coordinates for the satellite and its companion. For small companions satisfying reverse divisibility we obtain that divisibility for all their Whitehead doubles, including twist zero (\Sec{aj-correspondence} and \Sec{aj-small}). For arbitrary companions the nonzero twist alone forces the classical twist factor. A formal expansion at an Alexander root gives an independent proof in \Sec{aj-transfer}--\Sec{aj-reverse} and a refinement for multiplicities in \Sec{aj-memory}. The consequence for torus companions addresses \href{https://arxiv.org/pdf/2611.24826v1\#page=30}{Li, Li and Sun, v1, \S8.4}. Their extra quantum factor is compatible with this implication.
+
+\result{IV}{Initial conditions.}
+A recurrence on a tail can be insensitive to a change of the first coefficient. In \Sec{aj-gonality}--\Sec{aj-repair} we construct a formal sequence that shares extensive data with a knot and violates (A), and prove a recovery theorem that rules out precisely this change within the original Whitehead construction. Part IV gives complementary tests from specializations. A weaker input than full reverse divisibility that suffices for (B) is isolated in \Sec{aj-companion}--\Sec{aj-collapse}.
+
+\result{V}{Geometry missed by all colors.}
+Let \(h(S)\) be the longest zero Jordan block of \((V-V^{\mathsf T})^{-1}V\) for the Seifert matrix of \(S\). Part VI identifies it with a distance needed to fill cycles in the infinite cyclic cover. The degree \(D\) of the full two-loop numerator satisfies \(D\le2(d+h(S))\) with \(2d\) the Alexander breadth. Mutant pairs with identical colored sequences can have arbitrarily different minima of \(h(S)\).
+
+\subsection{Reading conventions}
+The numbered sections each have their own local equations and subheadings. Links between them carry the destination section number. We use \(j_N\) and \(J_N\) for reduced colors. In the recurrence sections \(J\) without a dimension is a coordinate, \(q=t^4\), and the signed specialization is at \(t=-1\). In the interpolation sections \(v^2=q\), while in the gluing formulas \(v\) can denote a longitude. The matrices \(V\) in Part VI are Seifert matrices. The polynomial \(V_K\) always denotes the ordinary invariant.

@@ -1,0 +1,70 @@
+% Living draft. Use pdfLaTeX three times from this directory.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=1.04in,right=1.04in,top=1in,bottom=0.99in,headheight=22pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,amsmath,newpxmath}
+\usepackage[scale=0.97]{sourcesanspro}
+\usepackage[scaled=0.87]{inconsolata}
+\usepackage{microtype,array,booktabs,enumitem,fancyhdr,titlesec,tikz,needspace,xurl}
+\definecolor{ink}{HTML}{172F3D}
+\definecolor{teal}{HTML}{00635F}
+\definecolor{muted}{HTML}{445E70}
+\definecolor{rulegrey}{HTML}{B6CACB}
+\definecolor{copper}{HTML}{9C4127}
+\usepackage[unicode,bookmarksopen=true,bookmarksopenlevel=1,bookmarksdepth=3,%
+  colorlinks=true,linkcolor=teal,urlcolor=teal,filecolor=teal,%
+  pdftitle={What the colored Jones sequence remembers},%
+  pdfauthor={Jones unknot research project, directed by Caleb Barnett},%
+  pdfsubject={Whitehead satellites, recurrence curves and the problem of unknot detection},%
+  pdfdisplaydoctitle=true,pdfstartview=FitH]{hyperref}
+\usepackage{bookmark}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\arraycolsep}{4pt}
+\setcounter{secnumdepth}{1}
+\setlist{leftmargin=1.75em,labelsep=0.55em,topsep=2pt,parsep=2pt,itemsep=4pt,
+  font=\sffamily\bfseries\color{teal}}
+\newcommand{\tightlist}{}
+\renewcommand{\labelitemi}{\textbullet}
+\renewcommand{\arraystretch}{1.04}
+\widowpenalty=8500
+\clubpenalty=8500
+\displaywidowpenalty=4500
+\raggedbottom
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\color{teal}\fontsize{9.2}{11}\selectfont\textls[95]{#1}}}
+\newcommand{\runningpart}{}
+\newcommand{\runningname}{}
+\newcommand{\partnamehere}[2]{\clearpage\renewcommand{\runningpart}{#1\quad #2}\pdfbookmark[0]{#1. #2}{part#1}}
+\titleformat{\section}[display]
+  {\color{ink}\bfseries\raggedright\fontsize{22}{25}\selectfont}
+  {\eyebrow{SECTION \thesection}\enspace{\small\sffamily\color{muted}\runningpart}}{6pt}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\titleformat{\subsection}{\sffamily\bfseries\color{teal}\fontsize{14.2}{16.2}\selectfont\raggedright}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 3pt}{3.5pt}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}\fontsize{12.3}{14.3}\selectfont\raggedright}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{7pt plus 2pt minus 2pt}{2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}\runningname}
+\fancyhead[R]{\sffamily\small\hyperref[contents]{\textbf{Contents}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{muted}Jones unknot research\quad\textperiodcentered\quad Working paper\quad\textperiodcentered\quad Unrefereed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\newcommand{\papersection}[3]{\clearpage\renewcommand{\runningname}{\textbf{\color{teal}\thesection}\quad #1}\section{#2}\label{note-#3}}
+\newcommand{\front}[3]{\clearpage\phantomsection\label{#1}\pdfbookmark[0]{#2}{bm-#1}\renewcommand{\runningname}{#2}\eyebrow{#3}\par\vspace{3pt}{\fontsize{23}{26}\selectfont\bfseries #2\par}\vspace{5pt}}
+\newcommand{\contentshead}[1]{\thispagestyle{plain}{\fontsize{22}{24}\selectfont\bfseries Contents}\hfill\eyebrow{#1}\par\vspace{7pt}}
+\newcommand{\grouphead}[2]{\vspace{8pt}\eyebrow{#1\enspace #2}\par\vspace{3pt}{\color{rulegrey}\hrule height .5pt}\vspace{5pt}}
+\newcommand{\itemlink}[3]{\noindent\hyperref[#3]{\makebox[2.2em][l]{\sffamily\bfseries #1}%
+  {\color{ink}\strut#2\strut\enspace}\hfill{\sffamily\bfseries\pageref*{#3}}}\par\vspace{5pt}}
+\newcommand{\Sec}[1]{\hyperref[note-#1]{\S\ref*{note-#1}}}
+\newcommand{\result}[2]{\par\Needspace{70pt}\vspace{4pt}{\sffamily\bfseries\color{copper}#1}\enspace\textbf{#2}\quad}
+\begin{document}
+\color{ink}
+\input{opening}
+\input{body}
+\input{closing}
+\input{references}
+\end{document}

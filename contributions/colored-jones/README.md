@@ -1,0 +1,63 @@
+# What the colored Jones sequence remembers
+
+**[Read the paper](jones.pdf) · [Review questions](REVIEW.md) · [Lean source](lean/) · [Axiom report](lean/audit.txt)**
+
+Working paper 01, 28 December 2026. Project directed by Caleb Barnett. Codex wrote the arguments and formalizations with AI-assisted internal checks. No external specialist review or priority assessment has taken place. **The Jones unknot conjecture is open in this work.**
+
+## What can one ordinary polynomial tell us?
+
+Write $J_n$ for the reduced, zero-framed colored Jones polynomial in dimension $n$. Then $J_1=1$ and $J_2=V$. We separate two questions.
+
+1. Does $J_2(K)=1$ force $J_3(K)=1$ for every knot?
+2. If every $J_n(K)=1$, must $K$ be the unknot?
+
+The paper argues that together these suffice. The ordinary polynomial of an untwisted Whitehead double tests color three of its companion. If the first implication held universally, we could repeat it. Sections 3–4 show why repeated ordinary observations would then recover agreement in every color. A suitable divisibility statement for the classical curve could settle the second question. The first implication remains a separate problem.
+
+## A proposed quantitative result
+
+Start two knots with different colored sequences. At each step take untwisted Whitehead doubles with the same clasp sign on the two sides. The sign can change at every step. Stage zero counts. Across all dimensions $n$ let the first nonzero Taylor coefficient of their initial difference at $q=1$ be $p(n^2)$, with $k=\deg p$.
+
+**At most $k-1$ distinct pairs of stage and even dimension can agree. Across all dimensions $n\ge 2$ the proposed upper bound is $\max(3k-4,0)$.** Each agreement here means equality as Laurent polynomials. For instance, when $k=2$ and the initial ordinary polynomials agree, every dimension above one at every later stage must distinguish the sequences. This leaves room for the very first agreement.
+
+[Section 4](sections/whitehead-all.tex) also gives a finite test when an annihilating recurrence for the **difference** is known. Its sharpness statement is for a vector space of formal expansions. Realization of arbitrary vectors by knots is not asserted.
+
+## Reading routes
+
+| Question | Start in the paper | Follow up |
+|---|---|---|
+| How does the count work? | §§1–5 | The determinant also has an independent proof on the second verification page. |
+| Can one transport the minimal recurrence? | §§6–10 | Check the localization and the distinction between the two cyclotomic normalizations in §8. |
+| Which classical factors survive twisting? | §§11–16 | Read the formal argument in §12 before the knot applications. |
+| What can satellites measure at roots of unity? | §§17–21 | Compare cancellation before division with actual knot observations. |
+| Can a recurrence lose initial data? | §§22–24 | Contrast the formal edit in §23 with the recovery hypothesis in §24. |
+| How much surface geometry can all colors see? | §§25–29 | Check the mutant examples and the lower bound for cables. |
+
+The [contents](outline.tex), [conclusion and verification record](closing.tex) and [source versions](references.tex) are included in the PDF. The November ledger remains the historical record of separate approaches and failed arguments.
+
+## Reproduce the checks
+
+The source is self-contained apart from the listed build tools. From this directory with Python 3, PyMuPDF (tested with the `fitz` import), and a full TeX Live installation including the fonts in [main.tex](main.tex), run
+
+```sh
+python3 -B build.py --check
+```
+
+This compiles three times, checks for missing references and overfull boxes, tests the internal links, and compares the text, bookmarks and section starts to the saved PDF. TeX versions can change page breaks. Omit `--check` to replace the PDF after review. The script counts external links without requesting them.
+
+With [elan](https://github.com/leanprover/elan) and the pinned toolchain, the first command below checks five modules without Mathlib. The last command checks the full suite. The middle two commands fetch dependencies on a fresh installation.
+
+```sh
+cd lean
+python3 -B check.py --std
+lake update
+lake exe cache get
+lake env python3 -B check.py
+```
+
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 51 declarations across 12 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+
+## Keep the paper and formalizations together
+
+For each substantial result, include the precise claim in a section, update the relevant introduction or conclusion, and record dependencies and limitations in [REVIEW.md](REVIEW.md). Formalize a reusable step alongside the prose where feasible. Write remaining assumptions as explicit hypotheses. For a new module add it to `lean/lakefile.toml` and `lean/check.py`, include `#print axioms` on the entry points and rerun the full check with `--record`. If adding a section, keep `plan.json`, `body.tex` and `outline.tex` in sync. Preserve corrections and failed routes. Rebuild and read the affected pages before updating this draft.
+
+Original exposition and data are available under CC BY 4.0. Original code is available under MIT. Third-party sources retain their own terms.

@@ -1,0 +1,58 @@
+\papersection{One fixed twist}{A single twist as a test of colored detection}{aj-companion}
+\emph{Which part of reverse inclusion would actually suffice? A nonzero twist forces a factor even when the companion is trivial. We show that for one choice of companion chirality there must be another classical component, and that one fixed twist suffices for this test.}
+
+\Needspace{90pt}\subsection{1. Reduction}\label{aj-companion-reduction}
+
+Write \(S(C)=W_{-,1}(C)\) with the marking in \hyperref[note-aj-transfer]{the transfer calculation (\S\ref*{note-aj-transfer})}. The pure closure \(S(U)\) is a twist knot. Its localized classical polynomial is \[
+                 (L-1)P_{-1}\doteq (L-1)(L+M^6).
+\] Indeed \href{https://arxiv.org/pdf/2611.24826v1\#page=27}{LLS §§7.3 and 7.6} bound the filling by these factors and realize them. In the longitude chart \(T_{-1}=K-J\). The specialized primitive minimum of the pure closure has the same factors by \href{https://arxiv.org/pdf/math/0407521\#page=4}{Lê, Corollary 0.2} for twist knots. Equivalently the pure closure is the trefoil with this longitude convention. An independent computation from the finite sum, fixing the sign and requiring no AJ theorem for twist knots, is in \hyperref[note-aj-collapse]{the next section (\S\ref*{note-aj-collapse})}.
+
+\textbf{Proposed geometric statement.} For every nontrivial knot \(C\), at least one of \(S(C)\) and \(S(C^*)\), with \(C^*\) the mirror, has a classical factor distinct from \(L-1\) and \(L+M^6\), still present over \(\mathbb C(M)\).
+
+\textbf{Consequence.} If reverse inclusion holds just for this one signed satellite operation on all companions, then the colored Jones sequence detects the unknot. In fact it suffices that for each nontrivial companion at least one of the two satellites retain a factor beyond the two pure factors, whether classical or extra. For if \(C\) has every color equal to one, so does its mirror, and by the finite satellite sum both satellite sequences are exactly that of \(S(U)\). The signed extension to all integers is then identical. Their primitive minima cannot have such an extra factor.
+
+In particular any counterexample to colored detection would yield a counterexample to the reverse inclusion, with a \textbf{missing} classical curve. This is a different failure from the \textbf{extra} quantum factor in \href{https://arxiv.org/pdf/2611.24826v1\#page=2}{LLS Theorem 1.1}.
+
+For the related formulas for twisted Whitehead doubles of graph companions see \href{https://arxiv.org/pdf/2104.01251\#page=6}{Schilder, Theorem 1.12 and Remark 1.15}. We require only an extra horizontal component, allow a mirror choice and impose no graph-manifold assumption. The use of the localized classical polynomial here is different from detection by the enhanced polynomial in \href{https://ems.press/content/serial-article-files/25186\#page=4}{Baldwin and Sivek, Theorem 1.11}.
+
+\Needspace{90pt}\subsection{2. Companion data}\label{aj-companion-companion-data}
+
+Take a peripheral eigenvalue curve of \(C\) with coordinates \((u^{-1},v)\) for its meridian and preferred longitude such that neither \(u^2\) nor \(v^2\) is identically one. Here the inverse in the first coordinate anticipates the marking. Such a curve exists by the argument of \href{https://arxiv.org/pdf/math/0405353\#page=6}{Dunfield and Garoufalidis, Lemma 2.1 and Claim 2.2}. In detail, choose noncyclic \(\mathrm{SU}(2)\) representations of \(1/n\) surgeries for nonzero integers \(n\). A meridian cannot be central by normal generation, and the longitude cannot have eigenvalue \(\pm1\) since the relation of the surgery would make the meridian central. There are infinitely many boundary pairs. Indeed for each fixed pair the equation \(u=v^n\) holds either at most once or on a congruence class avoiding zero. Finitely many such sets cannot contain all nonzero integers, by taking large multiples of all periods. The boundary image closure has dimension at most one, so some irreducible curve contains infinitely many such points. Those are actual representations and are dense on the curve. The argument also allows \(u\) to be constant.
+
+Use the \href{https://arxiv.org/pdf/2611.24826v1\#page=27}{axis marking and gluing of LLS §§2, 7.2--7.3}. In the presentation of §7.3 let \(Y\) be the axis meridian in the source words and \(W\) its longitude there. The adapted axis pair is \((Y,W^{-1})\), by the reflection with the axis orientation reversed. Thus \(W\) must have eigenvalue \(u\) and \(Y\) eigenvalue \[
+                             r=v u^{-1}
+\] on that line, by (4) at \(\ell=1\). The reflected companion permits replacing \(v\) by \(v^{-1}\) with \(u\) fixed, by exchanging the two eigenlines after reflection. All subsequent calculations take place generically on one of the two curves.
+
+\Needspace{90pt}\subsection{3. The inverse map on the Whitehead link}\label{aj-companion-the-inverse-map-on-the-whitehead-link}
+
+Use the following rational functions, with \(A,B\) auxiliary scalars independent of the knot polynomials. \[
+ \begin{aligned}
+ Z&=u+u^{-1},&
+ B&=\frac{r-r^{-1}}{u-u^{-1}},&
+ D&=\frac{ur-u^{-1}r^{-1}}{u-u^{-1}},&
+ A&=B-D,\\
+ e&=A/B,& J&=1+(Z-2)B/A,& K&=Z-1/(AB).
+ \end{aligned}
+\] We will arrange \(AB\ne0\) and \(K\) nonconstant. The identity \(D^2+B^2-ZBD=1\) gives \(e=1+J-K\). Take \(M\) on a finite cover with \(X=M^2\) and \(K=X+X^{-1}\). Apart from finitely many points, \(M^4\ne1\). Set \(\zeta=1-J\) and \[
+ P=\begin{pmatrix}M&1\\0&M^{-1}\end{pmatrix},\quad
+ Q=\begin{pmatrix}M&0\\\zeta&M^{-1}\end{pmatrix},\quad
+ W=PQ^{-1}P^{-1}Q,\qquad Y^{-1}=D I-BW .
+\] Here the trace of \(W\) is \(2+\zeta^2+(K-2)\zeta=Z\) and \(D-Bu=r^{-1}\), \(D-Bu^{-1}=r\). Thus these matrices realize the required axis eigenvalues. They give a pattern representation as follows.
+
+Write \(h_0=M-M^{-1}\) and \(\rho(U)=h_0 U_{12}+U_{22}\). Direct multiplication gives \(W_{21}=\zeta W_{12}\) and \(\rho(W)=1-e\). Consequently \(\rho(Y^{-1})=D-B(1-e)=0\) and \((Y^{-1})_{21}=\zeta(Y^{-1})_{12}\). These are precisely \(PY^{-1}=Y^{-1}Q\). Thus \(P=Y^{-1}QY\), and \(Y\) commutes with \(W\), the relation of \href{https://arxiv.org/pdf/2611.24826v1\#page=6}{the presentation, LLS §2} with generators \(Q^{-1},Y\). This is also the verification in §7.6 with a general diagonal centralizer element in place of a power of \(W\). The companion and pattern representations now glue since their peripheral pairs are simultaneously diagonalizable with the prescribed eigenvalues and distinct meridian eigenvalues.
+
+On the \(M\)-line of \(Q\) the preferred longitude \(P^{-1}QYQ^{-1}Y^{-1}Q\) gives \[
+                         L=(XJ-1)/(X-J)
+\] by the multiplication in LLS §7.3. That computation needs \(Y\) nonscalar and affine linear in \(W\) with \(YP=QY\), already checked. Neither \(J=X\) nor \(J=X^{-1}\) is possible generically since either would give \(Z=K\) whereas \(Z-K=1/(AB)\). Thus numerator and denominator are nonzero. The pair \(P,Q\) is irreducible since shared triangularity would force commutator trace two, while \(Z\ne2\). The formula is therefore in the nondegenerate chart of that computation. In particular \(L\ne1\) generically since \(J\ne1\).
+
+If \(L=-M^6\) identically then \(J=K\), so \(e=1\). This forces \(D=0\) and \(r^2=u^{-2}\), contradicting \(v^2\ne1\). Thus the image avoids both pure factors generically. Once \(K\) varies, the closure of these outer pairs supplies the required extra horizontal component by the dimension bound of Dunfield and Garoufalidis.
+
+\Needspace{90pt}\subsection{4. Making the outer meridian vary}\label{aj-companion-making-the-outer-meridian-vary}
+
+If \(u\) is constant, then \(v\) is nonconstant. Since \(u\ne\pm1\), \(AB\) as a Laurent polynomial in \(r\) has a nonzero coefficient of \(r^2\). Hence \(K\) is nonconstant. If \(u\) varies, work on the smooth projective model of the curve at a pole of \(u\) of order \(a>0\). Choose between the companion and its mirror so that \(v\) is regular there. Then \(r=v/u\) vanishes to order \(b\ge a\). The numerator of \(B\) has pole order \(b\), and the numerator of \[
+               A=\frac{r(1-u)-r^{-1}(1-u^{-1})}{u-u^{-1}}
+\] has pole order \(b\) too. In both cases the \(r^{-1}\) term dominates. Thus \(A,B\) are nonzero and \(1/(AB)\) is regular there. Since \(Z\) has a pole, so does \(K\). This proves the geometric statement.
+
+The same proof works with every fixed positive \(\ell\) by taking \(r=vu^{-\ell}\). To exclude the pure factor at general \(\ell\), the relation \(T_{-\ell}=0\) would prescribe \(e=A/B\) computed with \(r=u^{-\ell}\) by the trace recurrence. For variable \(u\) this fixes \(r^2\) uniquely since \(D/B=(u r^2-u^{-1})/(r^2-1)\) is fractional linear. For constant \(u\ne\pm1\), \(Z\) is constant and \(T_{-\ell}\) is affine in \(e\) with nonzero constant or linear coefficient by the invertible trace recurrence, while \(e\) varies. The single case \(\ell=1\) already suffices for the reduction.
+
+\textbf{What is missing.} The formal calculation at the abelian point sees the pure twist factor. The component produced here uses a nonabelian companion image. Its survival in the actual recurrence outside the cases established in LLS remains open in this argument.

@@ -1,0 +1,46 @@
+\papersection{Knot tests}{Knot tests alone at odd orders}{satellite-prime}
+\emph{At an odd root, the extra information from every marked link in a solid torus can be recovered using knots. One test color suffices for the extra observations. No derivatives beyond the precision of the observations themselves are requested.}
+
+\Needspace{90pt}\subsection{1. A finite set of knots}\label{satellite-prime-a-finite-set-of-knots}
+
+Assume \(r\ge3\) odd. Use the \hyperref[note-satellite-observations]{same notation (\S\ref*{note-satellite-observations})}, and put \(b=(r-1)/2\). In addition to the bare cores of dimensions \(1,\dots,rd\) take the following \(b(d+1)\) \textbf{knot} tests.
+
+\begin{itemize}
+\tightlist
+\item
+  Tie \(j\) copies of \(T=T(2,r)\) into the companion by local connected sum, \(0\le j<b\).
+\item
+  Form the cable \(C_{p,+}\) with \(p=2+2ri\), \(0\le i\le d\), and test its reduced color \(r\).
+\end{itemize}
+
+Equality through order \(d-1\) in this list is equivalent to equality through that order in \textbf{all} the marked satellite link tests. Only the implication from the finite list needs proof. The tied summands and cabling together constitute a fixed pattern for each \(j,p\). The preferred longitude of the local sum uses the sum of the zero framings.
+
+\Needspace{90pt}\subsection{2. Separating the residue classes}\label{satellite-prime-separating-the-residue-classes}
+
+It suffices to work with \(\zeta=\exp(2\pi i/r)\), \(\zeta^{1/2}=\exp(\pi i/r)\). The knot tests use integral Laurent polynomials and their conditions are carried to all primitive roots by Galois conjugation. The winding-two ribbon trace gives \[
+ [a]J_a(T)=\sum_{j=0}^{a-1}(-1)^{a-1-j}
+ q^{r(a^2-1-j(j+1))/2}[2j+1] .
+\] For the two parallel inputs of dimension \(a\) the fusion channels have dimensions \(2j+1\), each of multiplicity one. Their signs at one are \((-1)^{a-1-j}\), and the squared eigenvalues follow by dividing the channel twist by the two input twists. Including the zero framing correction gives the exponent displayed, using twist \(q^{-(a^2-1)/4}\). Reflection negates the exponents and gives the same evaluation here.
+
+At the root the phase is \((-1)^{a-1}\), since \(j(j+1)\) is even. For \(r\nmid a\) this gives \[
+   J_a(T;\zeta)=
+   \frac{\sum_{j=0}^{a-1}(-1)^j\sin((2j+1)\pi/r)}
+        {\sin(a\pi/r)}
+   =(-1)^{a-1}\frac{\cos(a\pi/r)}{\cos(\pi/r)} .
+\] The last equality sums a geometric series before taking its imaginary part. This expression is even in \(a\) and periodic modulo \(r\) since \(r\) is odd. Its values \(c_s\) on \(s=1,\ldots,b\) are distinct even in absolute value.
+
+\Needspace{90pt}\subsection{3. Reading a polynomial from a cable}\label{satellite-prime-reading-a-polynomial-from-a-cable}
+
+We already have bare agreement by interpolation. In formula (1) of \hyperref[note-cable-roots]{the cabling calculation (\S\ref*{note-cable-roots})} take \(n=r\). The contribution of the local knots to a companion difference of order \(d\) in a regular color \(a\) is just \(c_s^j\), since the lower differences vanish. The zero residue is multiplied by a vanishing quantum dimension and drops out. To agree through order \(d-1\) after division by \([r]\), the coefficient at order \(d\) in the numerator must vanish.
+
+The \(r\) even integers \(\ell=1-r,3-r,\ldots,r-1\) give all residues of \(a=1+p\ell\) once, since \(p\equiv2\bmod r\). For each \(s=1,\ldots,b\) write \(u,v\) for the two indices giving \(+s,-s\). They do not depend on the choice of \(p\) in our list. Their phases agree. In fact \[
+          4p\left(\frac{p(\ell^2-r^2+1)}4+\frac\ell2\right)
+             =(1+p\ell)^2-1-p^2(r^2-1),
+\] the exponent is integral, and \(4p\) is invertible modulo \(r\). The two quantum dimensions are opposite nonzero numbers, since the two indices \(a\) are odd and their sum is divisible by \(2r\). Thus the vanishing equations for fixed \(p\) have the form \[
+    \sum_{s=1}^b c_s^j\, w_s\,
+     \big(P_s(1+pu)-P_s(-1-pv)\big)=0,\qquad 0\le j<b,
+\] where \(u,v,w_s\) refer to that residue pair and \(w_s\ne0\). The Vandermonde matrix separates every pair. Each resulting difference polynomial in \(p\) vanishes at \(d+1\) points and has degree at most \(d\).
+
+If \(P_s\) had degree \(e>0\), its leading coefficient would force \(u^e=(-v)^e\). But \(u\ne v\) and \(u=-v\) would give \(2\equiv0\bmod r\) on adding the two color congruences. Thus \(P_s\) is constant. This is precisely condition 2 of \hyperref[note-satellite-observations]{the observation theorem (\S\ref*{note-satellite-observations})}. No separation of squares modulo a composite order is needed.
+
+\textbf{At precision one.} One winding \(p=2\) suffices instead of two, since for an affine \(P_s\) the difference is its slope times \(2+2(u+v)\), nonzero as a multiplier because \(u,v\) are even. This recovers the logarithmic obstruction from ordinary root values in color \(r\) on the stated cables. A proof using only these knot tests at even orders would require a modification. The fact that a step of two runs over all residues was essential here.

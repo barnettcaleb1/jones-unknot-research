@@ -1,0 +1,33 @@
+\papersection{Finite support}{How the recurrence can lose a classical component}{aj-collapse}
+\emph{At twist one we can describe the entire specialization of the minimum under the hypothesis that the companion has a recurrence of order one. No equality of individual Jones polynomials is needed.}
+
+\Needspace{90pt}\subsection{1. Statement}\label{aj-collapse-statement}
+
+Use \(S(C)=W_{-,1}(C)\) and the \hyperref[note-aj-transfer]{signed convention (\S\ref*{note-aj-transfer})}. If the Habiro expansion of \(C\) terminates, then \(S(C)\) has signed recurrence order exactly two and \[
+                 f_{S(C)}\doteq(L-1)(L+M^6).
+\] The hypothesis is equivalent to recurrence order one for \(C\) by \hyperref[note-aj-rank]{the breadth calculation (\S\ref*{note-aj-rank})}. Combined with \hyperref[note-aj-companion]{the geometric result (\S\ref*{note-aj-companion})}, it gives a stronger implication. If reverse inclusion holds for every \(S(C)\) at this single twist, \textbf{every nontrivial companion has infinite Habiro support}, including knots whose Alexander polynomial is one.
+
+\Needspace{90pt}\subsection{2. Polynomial insertions}\label{aj-collapse-polynomial-insertions}
+
+In \hyperref[note-aj-transfer]{the companion transform (\S\ref*{note-aj-transfer})} the hypothesis makes \(g(h,b)\) a polynomial in \(b\) with coefficients Laurent in \(q\). At \(\ell=1\) we have \(U_j=q^j\) by (5). Write \(J=q^j\) temporarily. The transposed operation (3) on an amplitude \(a(J)\) is \[
+ (q^{1/2}J+q^{-1/2}J^{-1}-2)a(J)
+     -q^{-1/2}(J^{-1}-q)(1-XqJ)(1-X^{-1}qJ)a(qJ).
+\] This preserves polynomials in \(J\) since the only potential negative term has coefficient \(q^{-1/2}(a(0)-a(0))\). Hence the output is a finite combination over \(\mathbb Q(t,M)\) of sums \[
+          G_c(N)=\sum_{j=0}^{N-1} q^{cj} C_j(X),\qquad
+             X=M^2=q^N,\qquad c\ge1 .
+\] The identities used here are finite and hold at generic \(q\) directly. Use the same sums with upper index \(|N|-1\) for \(N<0\). They are even in \(N\) since the weights are invariant under \(X\leftrightarrow X^{-1}\), as are the amplitude coefficients. This gives the even extension of the reduced output.
+
+\Needspace{90pt}\subsection{3. Two elementary summations}\label{aj-collapse-two-elementary-summations}
+
+Set \(K=X+X^{-1}\). Shifting the index by one, with vanishing terminal weight \(C_{|N|}(X)\), gives for \(c\ge0\) and \(N\ne0\) \[
+        q^{-c}(G_c-1)=G_c-KqG_{c+1}+q^2G_{c+2}.
+\] The case \(c=0\) eliminates \(G_0\), giving \(q^2G_2=KqG_1-1\). Thus every positive \(G_c\) belongs to the span of \(G_1\) and 1. For the shift in \(N\), write \(G=G_1\). Then \[
+     G(N+1)=1+\frac{q(1-X^{-1})}{1-Xq}
+                   (G-X(q+q^2)G_2+X^2q^3G_3).
+\] Indeed \(C_{j+1}(qX)/C_j(X)\) after cancellation is \[
+              \frac{(1-X^{-1})(1-Xq^{j+1})(1-Xq^{j+2})}{1-Xq}.
+\] For \(N\ge1\) this matches the ranges directly. For \(N\le-2\) the two surplus terms on the right vanish at \(j=|N|-2,|N|-1\) by the numerator. Thus outside finitely many integers, translation preserves the span of the two generators over \(\mathbb Q(t,M)\), with coefficients acted on by \(M\mapsto t^2M\). Multiplying by the quantum dimension stays in this span.
+
+The three consecutive signed outputs are therefore dependent. Clear denominators and kill the finitely many excluded indices \(n\) by multiplying the row on the left by the product of the corresponding \(M-t^{2n}\). This gives an all-integer annihilator of order at most two. On the other hand the twist factor already proved in \hyperref[note-aj-reverse]{the reverse inclusion calculation (\S\ref*{note-aj-reverse})} forces both \(L-1\) and \(L+M^6\) in the nonzero specialized primitive minimum. Thus the order is exactly two and there is no room for another horizontal factor, proving the claim.
+
+\textbf{Check.} Setting \(q=1\) in the rational reduction of the shift of \(G\), keeping \(X\) independent, its coefficient on \(G\) is \(-X^{-1}(1-XK)^2=-X^3\). The calculation requires no general AJ assertion for twist knots.

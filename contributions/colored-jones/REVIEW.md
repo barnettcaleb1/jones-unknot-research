@@ -29,6 +29,8 @@ The declarations below are entry points. Consult the types and the [printed axio
 | §24 | [Recovery](lean/Recovery.lean) | Supply distinct nodes, nonvanishing scales and the reflected evaluations for actual satellites. |
 | §30, test (1) | [Difference](lean/Difference.lean) | Derive the bivariate factor and the sharp example. Lean verifies the specialized polynomial identity and the equivalence from those inputs over a commutative ring. |
 | §31, estimate (2) | [Small](lean/Small.lean) | Supply the operator norm estimates and termination of iterated commutators. Lean checks the group argument used on the commutant. The quantitative convex estimate and realization of the braid actions are on paper. |
+| §32, (4)–(6) | [Filters](lean/Filters.lean) | Derive the recurrence from the Fourier action. Check its extreme coefficients and the resulting window on paper. |
+| §32, count | [Levels](lean/Levels.lean) | Build the test system and matrices from periodicity, minimal rank and the pole estimates. The determinant and linear dimension bounds are formalized. |
 
 Finite-prefix inequalities give global bounds because any violation has a finite witness. No formalization here defines the topological category of knots or verifies the papers used as inputs.
 
@@ -37,6 +39,12 @@ Finite-prefix inequalities give global bounds because any violation has a finite
 * [§30](sections/dubrovnik-ideal.tex). Check the four restrictions and the signs in the conversion of the Kauffman tables to reduced Dubrovnik form. Kwon gives the first equal-Jones pair. The additional assertion is that its difference generates the full ideal. The [integer bracket calculation](checks/color_ideal.py) computes four closures and their two-parallels only. It tests both scalar quotients with $q=A^{-4}$. It cannot prove the ideal containment.
 * [§31](sections/root-commutator.tex). Fix a sufficiently large prime $p$, then allow the finite test list and precision to vary. Check the order-two and order-three exceptions to diagonalization separately. Verify that the triple twist retains the spin-one phase, that the permutation traces on the complementary summands differ by three, and that taking deeper commutators preserves a lower bound through (2). Verify the ordinary contraction at a different parameter to exclude exact equality.
 * A decisive objection would be a failed substitution, a remaining scalar in the normalized commutator, or dependence of the separation constant on the precision. The construction makes no claim for a list containing a multiple of $9p$.
+
+## Review the surgery test
+
+1. [§32](sections/core-growth.tex). Check (1) on both frequency parities and the sign of the inverse disk twist. The extension to even modes matters in conjugating $M$. Check the fixed finite exceptional set for a generating window of the least-rank sequence before the level cutoff varies.
+2. Reproduce the determinant estimate using the sign change at half a period. On the odd-order restriction, trace the framing factor when the color changes from $k$ to $d-k$. Compare the unified and measured ranks using both primitive lifts and the Taylor argument modulo two.
+3. [§33](sections/core-kernel.tex). Check the isolated preimage condition separately from the peripheral curve condition. In Detcherry's argument the reduction uses a different root set from the evaluation map. A nonzero specialization as a skein gives no assertion about its numerical evaluation.
 
 ## Other review tasks
 
@@ -49,6 +57,7 @@ Finite-prefix inequalities give global bounds because any violation has a finite
 
 | Proposed inference | Why it stops | What could change it |
 |---|---|---|
+| Linear growth of the core skein dimension forces rank growth of its evaluations. | The evaluation map could have a large kernel. | An upper bound on this kernel on a suitable sequence of fillings. |
 | One ordinary equality gives the next equality by the count. | The count allows isolated equality, including at stage zero. | A geometric reason for propagation to dimension three. |
 | The specialized recurrence support determines the ordinary value. | §23 changes one formal initial coefficient while preserving that support and the localized cyclotomic recurrence. The example has no asserted knot realization. | A realization constraint comparable to the paired observations in §24. |
 | A sharp linear sample count in a formal vector space proves it is optimal for knots. | Neither linear combinations nor arbitrary initial coefficients have a realization theorem. | Explicit admissible knot data or a geometric improvement of the bound. |

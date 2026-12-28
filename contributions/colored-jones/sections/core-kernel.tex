@@ -1,0 +1,56 @@
+\papersection{Missing curves}{The price of a missing character curve}{core-kernel}
+\emph{Which information can the evaluation map lose? A curve omitted by the recurrence would give many linearly independent skeins invisible to quantum evaluations. This statement uses the recent isolated-character theorem of Detcherry. It does not assume injectivity of the evaluation map.}
+
+\Needspace{90pt}\subsection{1. The kernel measured on the core}\label{core-kernel-the-kernel-measured-on-the-core}
+
+Use the notation of \hyperref[note-core-growth]{the rank gap (\S\ref*{note-core-growth})}, including its root set and coefficient field \(F\). Write \(\mathcal S\) for the Kauffman bracket skein module over \(F\). In the exterior \(E\) of \(K\), put \[
+ C=\mathcal S(\partial E)\cdot\varnothing,\qquad
+ D=\{x\in C:\langle w,x\rangle_{S^3}=0\text{ for every }w\in\mathcal S(N(K))\}.
+\] Here \(N(K)\) is the original tubular neighborhood. The pairing is ordinary gluing. The meridian skein \(u\) acts on both spaces by adding a boundary curve. Put \(r(D)=\dim_{F(u)}(F(u)\otimes_{F[u]}D)\).
+
+Take a basis \((b,c)\) of the peripheral lattice. In the closed filling \(E(b+nc)\) let \(B_n\) be the span over \(F\) of the parallels of the core of the attached solid torus, including the empty link. This is the image of \(C\) since the collar pushes into the new solid torus and \(c\) is dual to the filling slope. Let \(h_n\) be the dimension of the kernel of WRT evaluation on \(B_n\), across the levels of the preceding section modulo finite support. For \((b,c)=(\mu,\lambda)\) the dimension of the image is \(e_{-n}\) with the sign convention there.
+
+Let \(P\) be the primitive minimal recurrence of the signed sequence, with \(f=P(-1,M,L)\) as in \hyperref[note-aj-rank]{the recurrence criterion (\S\ref*{note-aj-rank})}. Consider distinct irreducible boundary character curves \(V\), each the closure of the image of some \textbf{one-dimensional irreducible component} of the reduced \(\mathrm{SL}_2(\mathbb C)\) character variety of \(E\). Write \(d_c(V)\) for the degree of the trace of \(c\) on the smooth projective model of \(V\), zero if constant. Say \(V\) is missing if \(d_\mu(V)>0\) and \(f\) is nonzero generically on at least one component over \(V\) in the peripheral eigenvalue torus. The meridian condition removes components lost in localization.
+
+\textbf{Proposed theorem.} For any such collection \(\mathcal V\) of missing curves, \[
+ r(D)\ge\sum_{V\in\mathcal V}d_\mu(V),\qquad
+ h_n\ge\frac{|n|}{2}\sum_{V\in\mathcal V}d_c(V)-O(1).                \tag{1}
+\] In particular, for reciprocal surgeries, a bound \(\liminf h_n/|n|<1/2\) would force into the classical recurrence support every curve in this hypothesis varying in both peripheral traces. For slopes \(\lambda+n\mu\) it would suffice for all the curves in the hypothesis with varying meridian.
+
+\Needspace{90pt}\subsection{2. A single invisible skein}\label{core-kernel-a-single-invisible-skein}
+
+Use \href{https://letu.math.gatech.edu/Papers/On_AJ_conjecture.pdf\#page=5}{Lê and Tran, §§1.3--1.5, Corollary 1.2 and Remark 1.3}, including their credit to Garoufalidis. The boundary algebra is the invariant part of the quantum torus \(LM=t^2ML\) for simultaneous inversion \(\sigma\). Its elements pairing to zero against the original solid torus are exactly the invariant annihilators. Here the overall sign on the colored sequence does not matter. The three generating slopes \(\mu,\lambda,\mu+\lambda\) specialize to minus their traces.
+
+The annihilator of the all-integer sequence is preserved by \(\sigma\) by oddness. Use the extension from tails in \hyperref[note-aj-odd]{the odd-color calculation (\S\ref*{note-aj-odd})}. Both \[
+             P+\sigma P,\qquad (M-M^{-1})(P-\sigma P)
+\] are invariant annihilators. On the chosen lift of each missing curve at least one has nonzero specialization generically since \(M-M^{-1}\) is nonzero there. By avoiding finitely many proper linear subspaces, take one rational combination nonzero on all those curves. Clear scalar constant denominators to get a Laurent boundary skein \(z\) with \(z\cdot\varnothing\in D\) and \(\varepsilon z=z|_{t=-1}\) generically nonzero on each curve.
+
+Every element of \(D\) has zero evaluation after any filling. Indeed, away from poles, a representative pairing to zero with every original solid-torus skein pairs to zero with the entire boundary state space by \href{https://arxiv.org/pdf/0912.4706v3\#page=25}{Gilmer and Masbaum, Remark 11.3}. The gluing change just supplies another state, with a possible common framing factor. Clearing a denominator on the exterior skein suffices, since all tests by links then give identically zero Laurent brackets. Thus the fillings of \((c^j z)\cdot\varnothing\) have zero evaluation for every \(j\ge0\). Here \(c^j\) denotes parallel copies in the boundary algebra.
+
+\Needspace{90pt}\subsection{3. Distinct isolated tests}\label{core-kernel-distinct-isolated-tests}
+
+Fix one \(V\) with \(d_c(V)>0\) and a component \(X\) above it as in §1. Outside a finite exceptional set of \(V\) one can choose a preimage in \(X\) lying on no other component of the exterior variety. Indeed the intersections of \(X\) with the other components are finite, and the image of \(X\) contains an open subset of \(V\). Remove also central boundary characters, zeros of \(\varepsilon z\), intersections among the selected curves and the points where the trace of \(c\) is \(\pm2\).
+
+Use eigenvalues \((x,y)\) of \((b,c)\). Impose \(xy^n=1\). The boundary is simultaneously diagonalizable, so a representing homomorphism kills the slope and descends to the filling. The resulting character is isolated there. Locally in the exterior it lies only on \(X\), and the equation cuts a finite set on \(X\) unless it holds identically, which happens for at most one \(n\) since \(y\) varies. Compare \href{https://arxiv.org/pdf/2612.22281v1\#page=11}{Detcherry, Lemma 7.1}. We need only one such preimage, even if there are also higher-dimensional components above \(V\).
+
+For the count take the smooth projective models \(Z\) of all components over \(V\) in the simultaneous inversion quotient. Their generic degrees over \(V\) sum to two. Since \(y+y^{-1}\) has degree \(2\deg_Z y\) on \(Z\), the sum of \(\deg_Z y\) equals \(d_c(V)\). Divisors give \[
+                         \deg_Z(xy^n)=|n|\deg_Z y+O(1).
+\] The excess multiplicity in the fiber of 1 is bounded. A root of order \(k\) contributes \(k-1\) zeros to \(dx/x+n\,dy/y\). This differential is nonzero except possibly for one \(n\), with at worst simple poles in a fixed finite set. Its zero divisor has bounded degree by the canonical divisor formula. Thus discarding fixed exceptional points, including singularities and points at infinity, costs \(O(1)\) roots even with multiplicities. On \(xy^n=1\), the trace \(y+y^{-1}\) determines the pair up to inversion. Dividing by two therefore gives \(|n|d_c(V)/2+O(1)\) distinct core traces. The counts add over the selected curves.
+
+\Needspace{90pt}\subsection{4. Independence before evaluation}\label{core-kernel-independence-before-evaluation}
+
+Use \href{https://arxiv.org/pdf/2612.22281v1\#page=9}{Detcherry, Proposition 4.1, Corollary 4.2 and the proof of Theorem 1.5} in the following form. On a closed oriented manifold, Laurent skeins independent as functions at \(t=-1\) on a finite set of isolated noncentral characters are independent over \(F\).
+
+The images in the product of the isolated local rings are independent already in the product of residue fields. Extend them to a basis of the local rings by additional links over a number field containing the points. Invert finitely many primes to make this an integral basis as in Detcherry's §5. At a primitive \(2p\)-th root the coefficients of our rational Laurent combinations reduce modulo a prime over the odd prime \(p\) to their values at \(-1\) in the prime field. They are therefore fixed by the semilinear twist in Corollary 4.2, which fixes links. The same reduction and basis proof applies. Independence at these roots for large \(p\) implies generic independence by clearing denominators, including any scalar killing a relation that is zero only after localization. These auxiliary roots need not belong to the evaluation set. This argument uses specialization of the skein module itself.
+
+For the \(k\) selected distinct traces \(a_i\) the images of \((c^j z)\cdot\varnothing\), \(0\le j<k\), have classical values \((-a_i)^j(\varepsilon z)_i\). The matrix has nonzero determinant by Vandermonde. These are independent elements of the kernel on \(B_n\), proving the second inequality of (1).
+
+For the first, over \(\mathbb C(u)\) the classical boundary coordinate ring restricted to the union of the selected \(V\) has dimension \(\sum_V d_\mu(V)\). After meridian localization the distinct curves are disjoint and their generic rings are their function fields. Choose that many boundary links \(a_i\) whose restrictions form a basis, possible since links span at \(-1\). Suppose \((a_i z)\cdot\varnothing\) are dependent after meridian localization. Clear meridian denominators, including an extra meridian polynomial if required to kill localization torsion, and clear scalar denominators. Divide the coefficients by their common power of \(t+1\) over \(F\). This gives a relation in the generic exterior module with coefficients \(g_i(t,u)\in\mathbb Q[t^{\pm1},u]\) not all zero at \(t=-1\). The specialized sum \[
+                \sum_i g_i(-1,u)\varepsilon(a_i)\varepsilon(z)
+\] is nonzero on some \(V\). Use §3 with \(c=\mu\), excluding also the finitely many zeros of this sum on \(V\). At an isolated test in one resulting filling the Laurent sum survives by the independence argument for a single skein. This contradicts the exterior relation.
+
+\Needspace{90pt}\subsection{5. What would resolve the issue?}\label{core-kernel-what-would-resolve-the-issue}
+
+With finite Habiro support, the signed sequence is \([j]G(t,q^j+q^{-j})\) with Laurent coefficients. Its first-order relation obtained by cross multiplication specializes, up to a meridian factor, to \(L-1\). Indeed both shifted copies of \(G\) agree at \(t=-1\) and are generically nonzero there by \(J_1=1\). Thus every curve above with varying meridian and longitude would be missing. Its contribution to the kernel would grow linearly, while the core image would have rank one by \hyperref[note-core-growth]{the rank gap (\S\ref*{note-core-growth})}.
+
+The missing bound is on the kernel of evaluation, even just on parallels in these integral homology spheres. Generic independence in the skein module is insufficient. \href{https://arxiv.org/abs/math/9801132}{Gilmer's lens space calculations} illustrate that evaluation can lose classes in other closed manifolds. Curves seen only through higher-dimensional components are also outside the hypothesis here. A single filling equation need not isolate a point there. Neither (1) nor the rank gap establishes propagation from the ordinary polynomial.

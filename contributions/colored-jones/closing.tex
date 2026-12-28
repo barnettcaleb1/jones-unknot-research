@@ -4,6 +4,8 @@ The strongest result about changing the observation in this paper is \Sec{whiteh
 
 There is a different payoff if propagation fails. Among pairs of stages and colors satisfying exact agreement with \(U\), choose the last stage with \emph{ordinary} agreement. Its next double has nonunit ordinary polynomial. Thus any ordinary counterexample detected by the full sequence leads to one with \(J_3\ne1\). Any ordinary counterexample missed by the full sequence would instead contradict the single-twist reverse inclusion in \Sec{aj-companion}. These two cases require different evidence.
 
+An all-color counterexample would give rank one for the surgery-core measurements of \Sec{core-growth}. For an exterior with a character component as in \Sec{core-kernel}, varying in both peripheral traces, that would require a linearly growing gap between independent skeins and independent evaluations. The isolated-character argument bounds the former from below. It gives no lower bound greater than one on the latter for a putative counterexample.
+
 \subsection{Why the two tests do not yet meet}
 The formal change in \Sec{aj-edit} tests a proposed proof, not a knot diagram. Even if one could recover the whole specialized recurrence curve from classical data, one would still need constraints on the initial coefficients of the sequence. For the class in \Sec{aj-repair} those constraints genuinely follow from paired nodes. For general knots the unproved step is to produce a comparably strong relation, or some substitute, from the topology of one exterior. Merely replacing the initial sequence by an arbitrary integral Habiro expansion discards exactly this distinction.
 
@@ -75,6 +77,12 @@ One must still prove the skein specializations, establish divisibility in the La
 \texttt{Jones.Small.powers} rules out a nonidentity cyclic subgroup contained in the specified ball. Theorem \texttt{peel} then handles one commutator, and \texttt{commute\_of\_termination} treats the iterated case. The combined entry point \texttt{central\_test} applies to the conjugation action on \(E\) in the proof of (2). The input distances there are bounded by twice those of the original representation. The file also proves \texttt{central} for a normal subgroup with terminating right commutators in a group generated close enough to identity.
 
 These proofs assume the distance bounds recorded in \texttt{Jones.Small.Bounds}. Their verification for operator norm, the termination argument from the lower central series, the convex estimate, the two spin calculations and the topology of the plat remain on paper. In checking the last step, the ordinary parameter can be chosen after the braid exponents are fixed. It differs from the separating root used for color three.
+
+\subsection{The surgery estimate}
+\result{\Sec{core-growth}}{Filtering and counting.}
+\texttt{Jones.Filters.transfer} moves a polynomial in the shift through all the frequency rows in (4), leaving one fewer factor in each row. It acts on scalar coordinates on nonnegative indices. Start the input at any integer to apply it to a two-sided sequence. One must still verify the nonzero extreme coefficients and the degree bounds on the coordinates.
+
+\texttt{Jones.Levels.filter\_bound} selects a nonzero solution of a smaller system of linear conditions and applies \texttt{singular\_bound} to the corresponding invertible polynomial matrix. The field of the constraints can differ from the field containing the test points. The entry bound, nonzero determinant and evaluated kernel vectors are inputs. Theorem \texttt{cubic} removes lower-order terms after clearing the denominators of the final inequality. For the applications the periodicities, number of constraints, minimal rank argument, realisation by surgery and comparison with unified invariants remain on paper.
 
 \subsection{Reproduction and attribution}
 The companion directory contains the pinned Lean versions, commands and printed axiom dependencies. Statements about the original knot polynomials, cited theorems and all unlisted steps are subject to ordinary mathematical review. The project is directed by Caleb Barnett. Codex developed and wrote this draft and the formalizations with AI-assisted internal checks. This attribution implies no endorsement by the authors cited here.

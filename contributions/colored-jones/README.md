@@ -27,6 +27,14 @@ Start two knots with different colored sequences. At each step take untwisted Wh
 
 [Section 31](sections/root-commutator.tex) constructs a different obstruction. Fix $r=3p$ with $p$ a sufficiently large prime. Even at bridge number at most three one can match the unknot in the ordinary color to any prescribed finite Taylor order at every root of order less than $3r$, while keeping the next color separated from one at $\exp(2\pi i/r)$. A variant has unknotting number one. **All these knots have nontrivial ordinary Jones polynomials.** The unresolved issue is what exact equality would impose.
 
+## What reciprocal surgery can test
+
+A knot can be replaced by a solid torus in many different ways. In each resulting homology sphere, consider the quantum invariants of parallel copies of the new core circle. Regard each invariant as a function of the root of unity used in its evaluation. How many such functions are independent over the rational functions?
+
+[Section 32](sections/core-growth.tex) proposes a dichotomy. If the colored sequence has recurrence order one, the rank is one for every filling of slope $1/n$. In every other case it grows at least as a positive constant times $|n|^{1/3}$. This gives a lower bound in the setting of [Garoufalidis and Lê, Question 1.4](https://arxiv.org/pdf/2307.09135v2#page=4). It does not decide independence of an arbitrary prescribed set.
+
+[Section 33](sections/core-kernel.tex) compares this rank with the dimension before evaluation. A classical curve missed by the recurrence under the stated assumptions produces a linear number of independent classes killed by evaluation. To use this for detection we still need an upper bound on how many such classes can disappear.
+
 ## Reading routes
 
 | Question | Start in the paper | Follow up |
@@ -38,6 +46,7 @@ Start two knots with different colored sequences. At each step take untwisted Wh
 | Can a recurrence lose initial data? | §§22–24 | Contrast the formal edit in §23 with the recovery hypothesis in §24. |
 | How much surface geometry can all colors see? | §§25–29 | Check the mutant examples and the lower bound for cables. |
 | What survives the passage between colors? | §§30–31 | Separate equality on arbitrary pairs, exact equality with the unknot, and finite Taylor agreement. |
+| How can the recurrence be tested by surgery? | §§32–33 | Compare the rank of the values with the rank of the skeins producing them. |
 
 The [contents](outline.tex), [conclusion and verification record](closing.tex) and [source versions](references.tex) are included in the PDF. The November ledger remains the historical record of separate approaches and failed arguments.
 
@@ -63,7 +72,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 58 declarations across 14 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 64 declarations across 16 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 ## Keep the paper and formalizations together
 

@@ -6,13 +6,12 @@ There is a different payoff if propagation fails. Among pairs of stages and colo
 
 An all-color counterexample would give rank one for the surgery-core measurements of \Sec{core-growth}. For an exterior with a character component as in \Sec{core-kernel}, varying in both peripheral traces, that would require a linearly growing gap between independent skeins and independent evaluations. The isolated-character argument bounds the former from below. It gives no lower bound greater than one on the latter for a putative counterexample. In \Sec{core-mutation} even ruling out symmetry does not suffice for a pair of cores. In \Sec{core-pattern} the remaining issue for (A) becomes whether the single initial zero of the longitude test forces infinitely many zeros. The count leaves a solitary zero possible.
 
+The finite alternative of \Sec{power-knots} localizes a single discrepancy. It does not furnish a diagram-independent finite list of tests. Indeed \Sec{power-three} obstructs this even for a fixed value in a single field. Nor does the procedure of \Sec{power-state} supply the missing uniform step in (A). It leaves an unbounded range of surface ranks.
+
 \subsection{Why the two tests do not yet meet}
 The formal change in \Sec{aj-edit} tests a proposed proof, not a knot diagram. Even if one could recover the whole specialized recurrence curve from classical data, one would still need constraints on the initial coefficients of the sequence. For the class in \Sec{aj-repair} those constraints genuinely follow from paired nodes. For general knots the unproved step is to produce a comparably strong relation, or some substitute, from the topology of one exterior. Merely replacing the initial sequence by an arbitrary integral Habiro expansion discards exactly this distinction.
 
 There is a second limitation even for genuine knots. The pairs in \Sec{seifert-examples} show that all colors together do not bound the difference of the two minimum filling radii. An argument reconstructing that unrestricted geometric quantity from colored data would distinguish these mutants and therefore cannot work. An argument specific to the fiber of the unknot remains possible.
-
-\subsection{A guide to independent review}
-The shortest independent review begins with the valuation inequalities in \Sec{whitehead-transfer} and the last-term argument in \Sec{whitehead-all}. For the proposed character-curve applications, the two points most sensitive to conventions are clearing errors at the ends of a Newton transform (\Sec{aj-newton}) and passing from a projective meridian to a squared eigenvalue (\Sec{aj-genus}). For the twisted calculation, check the formal change of variables in \Sec{aj-critical} before relying on any classical factor it predicts. For propagation, check the extra factor in \Sec{dubrovnik-ideal} and the two different unitary representations in \Sec{root-commutator}. Even very deep local agreement leaves that factor unproved.
 
 \front{verification}{Lean verification and assumptions}{Proof record}
 Lean checks the deductions below under explicit hypotheses. Constructing the input from a knot is a separate mathematical step in the paper. No file asserts a complete proof of Jones detection.
@@ -92,6 +91,15 @@ These proofs assume the distance bounds recorded in \texttt{Jones.Small.Bounds}.
 
 \result{\Sec{core-pattern}}{Counting exceptional pairs.}
 \texttt{Jones.Surgery.count} adds the bounds from \texttt{one\_slope} over a finite collection of fillings. The proof uses the first nonzero derivative at each point to select a row with controlled degree and nonzero leading coefficient. Equations (3)--(6), including the passage from roots of unity to formal series and the derivation of the rows in the squared color, remain on paper.
+
+\result{\Sec{power-local} and \Sec{power-knots}}{Separating exponents.}
+\texttt{Jones.Power.short\_multiple} proves the simultaneous small representative estimate by partitioning the cyclic orbit. The arithmetic progression lemma \texttt{Jones.PowerSums.coefficients\_zero} proves the Vandermonde step in (4). The choice of the prime, logarithmic derivatives, good reduction, point count, cyclotomic automorphisms and return to integral parameters are on paper. \texttt{Jones.FiniteTests.rectangle} verifies the simultaneous cutoff by stabilization of polynomial ideals. The construction of the polynomials from cables is an input.
+
+\result{\Sec{power-three}}{A calculation over the field of order 23.}
+\texttt{Jones.Block} verifies (3) and the entry of the product used in the final trace, starting with the two displayed matrices. A separate diagram calculation supplied with the draft derives these matrices. The trace decomposition, finite group argument, three-braid detection and volume consequence in \Sec{power-volume} remain mathematical proofs.
+
+\result{\Sec{power-state}}{Counting pairs of cycles.}
+\texttt{Jones.Support.count} bounds the total support weight, given the cardinality of the cycle space, balance in each coordinate, representation by pairs and the coordinate bound on rank. For the sharper estimate, \texttt{Jones.Support.refinedCount} uses the sixfold multiplicity after adding the single-cycle and empty-set contributions. The fiber bounds are inputs. The geometry of the diagram, use of the four-color theorem, twist expansion, multiplicity argument and decision procedure remain outside Lean.
 
 \subsection{Reproduction and attribution}
 The companion directory contains the pinned Lean versions, commands and printed axiom dependencies. Statements about the original knot polynomials, cited theorems and all unlisted steps are subject to ordinary mathematical review. The project is directed by Caleb Barnett. Codex developed and wrote this draft and the formalizations with AI-assisted internal checks. This attribution implies no endorsement by the authors cited here.

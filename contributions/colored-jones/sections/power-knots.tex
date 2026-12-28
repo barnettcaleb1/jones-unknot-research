@@ -1,0 +1,62 @@
+\papersection{Powers of fixed braids}{When finite tests suffice for a braid diagram}{power-knots}
+\emph{Fix a diagram with finitely many braid boxes. Specify the braid in each box but leave the exponent free. No bound on the exponents, number of strands or degree of the resulting polynomials is part of the test.}
+
+\Needspace{90pt}\subsection{1. Two different quantifiers}\label{power-knots-two-different-quantifiers}
+
+Allow integral affine functions of the same parameters in different boxes. Restrict to a congruence class fixing the strand permutations, giving knots \(K(n)\). A finite test assigns an invertible value to \(A\) in a finite commutative ring and reads a reduced Jones value at \(q=A^{-4}\). It may specify a whole residue class of the parameters as well. For instance an arbitrary finite-ring substitution in \(q\) can be used by adjoining a fourth root of \(q^{-1}\), a free extension of the original ring.
+
+\Needspace{58pt}\textbf{Theorem.} Prescribe Laurent polynomial targets in any collection of colors. Prescribe also a fixed finite list of discrepancies, or more generally any open condition on the profinite parameters. If a profinite parameter meets the open condition and gives the prescribed targets under all finite tests, then an integer parameter meets it and gives the targets as exact Laurent polynomials. For finitely many colors it suffices to test the targets in all finite rings of any one sufficiently large residue characteristic.
+
+In particular fix one test where color three is required to differ from one. Exactly one of the following occurs.
+
+\begin{itemize}
+\tightlist
+\item
+  There is a knot in the diagram with \(J_2=1\) identically and that discrepancy.
+\item
+  A \textbf{single} finite-ring test of \(J_2=1\) rules out that discrepancy throughout the diagram.
+\end{itemize}
+
+To see the second conclusion, the discrepancy condition is closed as well as open, by continuity proved below. If there is no exact example, compactness gives a finite subcollection of ordinary tests with no common parameter in it. Take the product of their rings. The distinction between a fixed discrepancy and arbitrary nontriviality will be essential.
+
+\Needspace{90pt}\subsection{2. Verification for knots}\label{power-knots-verification-for-knots}
+
+Use the full Kauffman bracket with circle value \(\delta=-A^2-A^{-2}\). The unreduced zero-framed color \(j\) is calculated by the Chebyshev polynomial of the core with initial terms \(1,z\) and recursion \(S_{k+1}=zS_k-S_{k-1}\), taking \(k=j-1\). For a blackboard diagram apply the framing correction \(\theta_j^{-w}\) where \(\theta_j=(-1)^{j-1}A^{j^2-1}\) and \(w\) is the writhe. The result is \[
+                          S_{j-1}(\delta) J_j(K;A^{-4}).
+\] These conventions cancel the sign of the dimension in passage to the reduced value. See \hyperref[note-core-pattern]{the core basis (\S\ref*{note-core-pattern})} and \href{https://msp.org/pjm/1994/164-2/pjm-v164-n2-p07-p.pdf}{Masbaum and Vogel on recoupling}. Each summand is an ordinary parallel cable. Once the variable powers are pure, the orientations at their inputs repeat, so the writhe is affine, also for negative exponents. The cabled powers are powers of the cabled braids. The permutation period in the original boxes works for their parallel cables in every color. An additional factor two disposes of scalar signs.
+
+For clarity we justify generic semisimplicity in the integral matching algebra. Use the left regular action in its planar basis. On the unit circle reflection across a horizontal axis with conjugation gives an involution \(*\) taking \(A\,1+A^{-1}e_i\) to its inverse. At \(A=1\) the normalized trace form \(\delta^{-d}\langle\operatorname{cl}(x^*y)\rangle\) on \(d\) strands is positive definite. Indeed take the alternating tensor on two letters as cup and its inverse as cap. The cap-cup acts by switch minus identity. Thus the crossing acts by switch and the involution is adjoint. Normalized closure is normalized matrix trace, as closing a tensor factor takes minus its partial trace before normalization. The action is faithful by classical Schur-Weyl duality. Its image is the full centralizer, of Catalan dimension equal to the diagram count, by the weight-zero minus weight-two count on \(2d\) letters. See \href{https://arxiv.org/abs/2008.06038v1}{Flores and Peltola}.
+
+Positivity persists on a short unit-circle arc, for each fixed number of strands. Left multiplication by a braid there is unitary. Choosing one transcendental point on the arc gives an embedding of \(\mathbb Q(A)\) under which the action is diagonalizable over \(\mathbb C\). This proves generic semisimplicity. At one the action factors through permutations. Thus the unreduced expressions, including subtraction of the target times the dimension, meet the hypotheses of \hyperref[note-power-local]{the arithmetic theorem (\S\ref*{note-power-local})}.
+
+\textbf{Continuity after division.} A dimension can be a zero divisor in a test ring. Fix a test with ring characteristic \(l\) and \(A\) of order \(e\). Write \(g=S_{j-1}(\delta)\), monic up to a Laurent unit. Knowing \(gJ_j\) modulo \[
+                     (l,\ g(A)(A^e-1))
+\] determines \(J_j\) modulo \((l,A^e-1)\) by cancellation in \((\mathbb Z/l)[A^{\pm1}]\). The larger test still has finite size since both extreme coefficients of the product are units. This proves continuity and independence of the approximating integer parameters. For the target equations themselves we only need multiplication by \(g\) on finite inputs, followed by cancellation over the Laurent domain at an integer solution. This proves the theorem.
+
+\Needspace{90pt}\subsection{3. What the certificate does and does not decide}\label{power-knots-what-the-certificate-does-and-does-not-decide}
+
+For a fixed diagram and finite discrepancy one can find which alternative holds by running two searches in parallel. On the affirmative side enumerate the integer parameters, and on the negative side enumerate finite tests. A single finite test can be checked over a complete set of parameter residues since the relevant matrices have finite orders. This is a termination argument, with no practical size bound, and requires no knowledge of the exceptional primes.
+
+Here is the relation with the usual structure of the \textbf{integer} solution set. It is a finite union of translates of subgroups. This part belongs to the circle of \href{https://doi.org/10.1007/BF01388597}{Laurent's theorem on tori} and \href{https://doi.org/10.1017/S0305004100066184}{Brownawell and Masser on function-field unit equations}. We include the short argument to distinguish it from (1) of the preceding section.
+
+Use (2) there. At an integer solution put \(u_i=c_i f^{L_i(x)}\), deleting identically zero coefficients. In a minimal dependence of \(k\) of the \(u_i\) over the constant field, differentiate through order \(k-2\) using \(d/dA\). The matrix with columns \((u_i^{(j)}/u_i)_{0\le j\le k-2}\) has all maximal minors nonzero. Indeed any \(k-1\) columns before division give a Wronskian of independent functions. In characteristic zero this follows by dividing by one function and differentiating the remaining ratios, inducting on the length. Its kernel is spanned by the original constant dependence coefficients multiplied by the \(u_i\).
+
+By logarithmic differentiation each matrix entry is polynomial in \(x\) with fixed rational-function coefficients. Hence the pole divisors of the minors are bounded uniformly in \(x\), and so are the degrees of their zero divisors. Taking ratios bounds every valuation of \(u_i/u_j\) within the dependence. The independent divisor columns of the \(f_j\) therefore bound the integer differences \(L_i(x)-L_j(x)\) there. The bounds run over only finitely many subsets of columns.
+
+Partition the terms by chains of overlapping minimal dependences. Since the all-ones relation is a sum of minimal relations, each part sums to zero. Within a part every difference belongs to a fixed finite list by the chain bound. Fixing these differences gives affine equations whose entire solution set preserves the vanishing of each part. This proves the assertion. A fixed finite list of target equations is handled by intersection.
+
+Knowing this structure on integers alone would not exclude an extra solution in the completion. Conversely, (1) supplies a finite obstruction to \textbf{each specified finite discrepancy}. It does not give one test that rules out every possible discrepancy as the test ring, the diagram, or both vary. That last change of quantifiers is visible already for three strands.
+
+\Needspace{90pt}\subsection{4. Finitely many colors in the same diagram}\label{power-knots-finitely-many-colors-in-the-same-diagram}
+
+There is a different finite assertion even when \textbf{no discrepancy is specified}. Choose two diagrams of the kind in this section, possibly the same diagram twice. Allow the two sets of integer parameters to vary independently.
+
+\textbf{Uniform determination.} There exists \(N\) depending only on the diagrams such that agreement of the Taylor coefficients at \(q=1\) through order \(N\) in dimensions \(1\) through \(N\) implies agreement of the full Laurent polynomials in every dimension. For profinite parameters, agreement in these first \(N\) dimensions in all finite tests of one sufficiently large residue characteristic implies agreement in every dimension in every finite test.
+
+To prove the first assertion, fix the finitely many permutation and sign classes as before and write \(A=1+h\). Every varying matrix is then \(I+O(h)\). The coefficient of \(h^r\) in its \(n\)-th power is polynomial in \(n\) over \(\mathbb Q\), by the binomial formula truncated after \(r\) terms, valid also for negative integers. The same holds after products and taking the closure. Division by the dimension is legitimate in \(\mathbb Q[[h]]\) since its constant is \(\pm j\). Changing from \(h\) to \(q-1\) is an invertible formal change over \(\mathbb Q\). Write \(P_{j,r}\) for the difference of the two coefficients in the resulting coordinates. These are polynomials in one fixed finite set of parameters for \textbf{all} \(j,r\).
+
+The ideals generated by \(P_{j,r}\) with \(j,r\le N\) stabilize in the rational polynomial ring. Thus vanishing on a sufficiently large square forces every coefficient to vanish. Expansion of Laurent polynomials at one is faithful. Take the maximum over the finitely many classes. This argument needs no semisimplicity and gives no numerical cutoff.
+
+For the second assertion take differences after multiplying by each of the first \(N\) dimensions. The local-global theorem puts the parameter pair in the closure of integer pairs agreeing exactly in those colors. By the first assertion these pairs agree in all colors. Continuity of each separate reduced finite test finishes the argument. This last conclusion uses all finite tests at the selected prime. Taylor coefficients over \(\mathbb Z_p\) alone could overlook differences in other components of the parameters.
+
+In particular the unknot may be the second diagram. This gives a finite test for equality of \textbf{whole sequences} within the prescribed diagram. A deduction of this equality from color two alone would require an additional argument, as would passage from all colors to isotopy.

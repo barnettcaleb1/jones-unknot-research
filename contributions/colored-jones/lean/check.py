@@ -11,7 +11,7 @@ if args.std and args.record:
     parser.error('Use --record only on a full pass')
 modules = ['Iteration','Odd','Paths','Newton','Recovery']
 if not args.std:
-    modules += ['Even','Probes','Minor','Scale','Assemble','Outside','LastTerm','Small','Difference','Filters','Levels','Symmetry','Grid','Surgery']
+    modules += ['Even','Probes','Minor','Scale','Assemble','Outside','LastTerm','Small','Difference','Filters','Levels','Symmetry','Grid','Surgery','Power','PowerSums','Block','FiniteTests','Support','Refined']
     assert {p.stem for p in here.glob('*.lean')} == set(modules), 'Register new sources here'
 log = []
 version = subprocess.check_output(['lean','--version'],cwd=here,text=True)

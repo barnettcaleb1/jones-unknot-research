@@ -43,6 +43,14 @@ A knot can be replaced by a solid torus in many different ways. In each resultin
 
 [Section 37](sections/core-pattern.tex) returns to one knot. Fix a polynomial in parallels of a single core. Allow both the reciprocal filling and an additional test color to vary. The proposed result says there are only finitely many pairs at which its unified value vanishes, unless it vanishes at every pair. For the pattern $z+t^2+t^{-2}$ the very first test at the original filling is exactly $V_K=1$. The missing step is to propagate that one zero. The proof gives an explicit upper bound if propagation fails.
 
+## How far can finite congruences go?
+
+[Section 38](sections/power-local.tex) asks a question about matrices over Laurent polynomials. Suppose different integer parameters pass every finite list of tests. Under the hypotheses there, integer solutions approximate each simultaneous profinite solution. [Section 39](sections/power-knots.tex) applies this to a fixed diagram with variable powers of fixed braids. If a discrepancy at one specified finite evaluation of color three survives every finite list of ordinary tests against the unknot, some knot in the diagram has exactly that discrepancy and $V_K=1$ identically. In the absence of such a knot, one finite ring rules the discrepancy out throughout that diagram.
+
+Changing the order of the choices changes the answer. [Section 40](sections/power-three.tex) constructs closed three-braids that pass any specified finite list of ordinary tests while taking any prescribed color-three value at a fixed point over the field of order 23. For a prescribed value different from one, all these knots have $V_K\ne1$. [Section 41](sections/power-volume.tex) shows that their complements must become hyperbolic with volume tending to infinity as the ordinary tests become exhaustive.
+
+[Section 42](sections/power-state.tex) replaces the fixed diagram by a bound on the number of independent cycles of a smoothing graph. Within each bound we give a finite procedure to decide whether **any** knot violates $J_2=1\Rightarrow J_3=1$. We also bound how long a nonidentity ordinary polynomial can agree with one in a Taylor expansion, using a face coloring. These results give neither a bound on the first possible failure nor a proof of the unrestricted implication.
+
 ## Reading routes
 
 | Question | Start in the paper | Follow up |
@@ -55,6 +63,7 @@ A knot can be replaced by a solid torus in many different ways. In each resultin
 | How much surface geometry can all colors see? | §§25–29 | Check the mutant examples and the lower bound for cables. |
 | What survives the passage between colors? | §§30–31 | Separate equality on arbitrary pairs, exact equality with the unknot, and finite Taylor agreement. |
 | How can the recurrence be tested by surgery? | §§32–37 | Compare the rank of the values with the rank of the skeins producing them. |
+| Which finite tests control polynomial identities? | §§38–42 | Compare a fixed diagram, unrestricted three-strand words and bounded state surfaces. |
 
 The [contents](outline.tex), [conclusion and verification record](closing.tex) and [source versions](references.tex) are included in the PDF. The November ledger remains the historical record of separate approaches and failed arguments.
 
@@ -70,6 +79,8 @@ This compiles three times, checks for missing references and overfull boxes, tes
 
 To check the two scalar witnesses in §30, run `python3 -B checks/color_ideal.py` with Python 3.9 or later. The calculation uses the four fixed braid words printed there and only the standard library. The two quotients should be $-1$ and $q^{-11}(q^2-1)$.
 
+For §40, run `python3 -B checks/three_strands.py`. The planar matching calculation should give projected dimensions 1, 3, 2, 1 and the two displayed matrices over the field of order 23. Lean takes those matrices as input.
+
 With [elan](https://github.com/leanprover/elan) and the pinned toolchain, the first command below checks five modules without Mathlib. The last command checks the full suite. The middle two commands fetch dependencies on a fresh installation.
 
 ```sh
@@ -80,7 +91,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 72 declarations across 19 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 85 declarations across 25 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 ## Keep the paper and formalizations together
 

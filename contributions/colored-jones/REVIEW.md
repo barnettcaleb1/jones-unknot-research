@@ -34,6 +34,10 @@ The declarations below are entry points. Consult the types and the [printed axio
 | §34 | [Symmetry](lean/Symmetry.lean) | Supply the distinct trace squares, geometric transfer of independence, equivariance of measurements and fixedness on the surgery core. Lean checks the shifted Vandermonde argument and finite averaging. |
 | §§35–36 | [Grid](lean/Grid.lean) | Check the construction and independence of the perturbed array, the topology of the diagram and the equality after gluing. Lean covers the maximum modulus test on a line and the independent differences. |
 | §37 | [Surgery](lean/Surgery.lean) | Construct the polynomial rows in squared color and prove their leading coefficient formula. Lean selects the first nonzero derivative and counts all pairs via root multiplicities. |
+| §38 | [Power](lean/Power.lean), [PowerSums](lean/PowerSums.lean) | Check the reduction to a short multiple and the separation of powered nodes on a common residue disc. Lean covers the pigeonhole and Vandermonde steps. |
+| §39 | [FiniteTests](lean/FiniteTests.lean) | Derive polynomial observations from the braid powers. Stabilization gives existence of a cutoff without computing it. |
+| §40 | [Block](lean/Block.lean) | Derive the matrices from diagrams and check isolation of a single block. Lean works from the two matrices. |
+| §42 | [Support](lean/Support.lean), [Refined](lean/Refined.lean) | Check the compression, cycle-space inputs, coloring and fiber sizes before applying the support count. |
 
 Finite-prefix inequalities give global bounds because any violation has a finite witness. No formalization here defines the topological category of knots or verifies the papers used as inputs.
 
@@ -53,6 +57,13 @@ Finite-prefix inequalities give global bounds because any violation has a finite
 6. [§36](sections/core-mutation.tex). Reconstruct the two rectangles from the marked four-plat. Check that both attachment sites and the mutation preserve alternation. Test the four-edge cut argument. After drilling, check where zero linking and orientation preservation enter the recovery of the original meridians. In the diagonal surgery formula track all surgery labels and the zero framings of the remaining fibers.
 7. [§37](sections/core-pattern.tex). Check the odd modes and the sign of the gluing twist at $t=i e^h$. Verify that the individual Laurent polynomials are integrally divisible before using the prime argument. Derive the degree and leading coefficient in (6) without assuming that every linear kernel is an ideal. Test the subtraction at the original filling in the color bound.
 
+## Review finite tests
+
+1. In [§38](sections/power-local.tex), separate one residue characteristic from the other prime components of the profinite exponents. Check where specialization at one, good reduction and the absence of a constant ratio enter. Derive the prime-to-$p$ separation using one point for all the remaining ratios.
+2. In [§39](sections/power-knots.tex), check generic semisimplicity and the larger ring needed before dividing out the dimension. Distinguish a specified finite discrepancy from a discrepancy at an unspecified evaluation.
+3. In [§40](sections/power-three.tex), derive the matrices independently of the [matching calculation](checks/three_strands.py). Check the simple quotient that separates the three-dimensional block from the lower-dimensional ones. In [§41](sections/power-volume.tex), distinguish coefficientwise equality in characteristic two from equality in a single finite quotient. Verify the hypotheses in the three-braid volume estimate.
+4. In [§42](sections/power-state.tex), verify that removal of a bridge and compression of a path preserve the knot. Check the reverse direction with a zero exponent. Then derive the signs in (2) from the writhe and the multiplicity estimate from ordered pairs of binary cycles. The four-color theorem applies to the dual of a plane embedding of each support.
+
 ## Other review tasks
 
 * §§6–10. Verify both directions of the localized operator comparison for actual minimal equations. In §8 check the translation between the two Garoufalidis–Sun conventions before assessing the proposed answer. In §10 keep smallness and the input divisibility hypothesis.
@@ -64,6 +75,9 @@ Finite-prefix inequalities give global bounds because any violation has a finite
 
 | Proposed inference | Why it stops | What could change it |
 |---|---|---|
+| A finite list of ordinary congruences controls the next color on all three-braids. | §40 allows an arbitrary value in the same fixed field after the list is given. | Keep the braid powers fixed or impose geometric complexity bounds. |
+| A finite procedure at every state rank proves propagation. | §42 gives no bound on the minimum rank of a breakdown. | A reduction in rank preserving a discrepancy or a uniform obstruction. |
+| Replace state rank by ordinary genus in the contact bound. | The genus-one construction in §22 has unbounded contact. | A bound on the ranks of actual state surfaces. |
 | Killing all orbit differences restores injectivity. | In §36 mutation preserves the exchange of measurements while both cores are fixed separately. | Control relations that remain zero under arbitrary insertions on a single core, as in §37. |
 | A zero stays zero after multiplication by one parallel. | In §37 applying this to the longitude test at the original filling requires exactly the unproved passage from color two to three. | A geometric reason for persistence on the unknot fiber. |
 | Hyperbolicity makes the unified invariant injective. | §34 constructs arbitrarily many independent orbit differences. | Restrict the test to the parallels of a single surgery core. |

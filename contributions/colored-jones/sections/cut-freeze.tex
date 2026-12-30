@@ -1,0 +1,65 @@
+\papersection{A fourth-order test for twists on the cycle}{A fourth-order test for twists on the cycle}{cut-freeze}
+\emph{This local rigidity property of the connected subgraph polynomial concerns a curve of zeros through a specified point. The application fixes each twist total around the cycle of the preceding section.}
+
+\Needspace{90pt}\subsection{1. A connected subgraph polynomial}\label{cut-freeze-a-connected-subgraph-polynomial}
+
+Let \(H_0\) be a finite simple graph with signs \(\epsilon_f\) on its edges. The negative edges form a spanning graph with exactly two connected components \(A,B\), counting singletons. Use the connected subgraph polynomial of \hyperref[note-cut-signs]{the sign calculation (\S\ref*{note-cut-signs})}, and real rates \(d_f\). Define \[
+             C(h)=C_{H_0}\big((\epsilon_f e^{h d_f}-1)_f\big).
+\]
+
+\Needspace{58pt}\textbf{Theorem.} If \(C(h)=O(h^5)\) at zero, then \(d_f=0\) for every edge from \(A\) to \(B\). Conversely these zero rates imply \(C(h)=0\) identically. Order four is attainable with nonzero rates.
+
+The multivariate Brown--Colbourn property fails already on the complete graph on four vertices, as shown by \href{https://arxiv.org/abs/math/0301199v2}{Royle and Sokal}. We make no general assertion of nonvanishing on a polydisk. Our point has all \(1+w_f\) equal to signs, and the rates are real.
+
+\Needspace{90pt}\subsection{2. Split the two sides}\label{cut-freeze-split-the-two-sides}
+
+In a connected spanning subgraph, group vertices according to connected components within \(A\) and separately within \(B\). For each pair of partitions with \(p\) blocks on the first side and \(q\) on the second, the contribution is \[
+          \prod_{U} C_{H_0[U]}(w(h))\,
+          C_{K_{p,q}}\big((e^{h d(U,V)}-1)_{U,V}\big),               \tag{1}
+\] where \(U\) in the product runs through all blocks, and \(d(U,V)\) sums rates between opposite blocks. Internal edges between distinct blocks on the same side must be absent. Between opposite blocks, summation over nonempty subsets gives the displayed weight because those edges all have positive sign. This proves (1). The second factor has order at least \(p+q-1\) by counting edges of a connected graph.
+
+The first factor has nonzero constant term precisely if every block is connected by negative edges. In that case its sign is \((-1)^{|A|+|B|-p-q}\) by (5) of \hyperref[note-cut-signs]{the sign calculation (\S\ref*{note-cut-signs})}. Call a split into two such blocks a connected split.
+
+In order one, \(p=q=1\) gives \(d(A,B)=0\). Thus this whole term disappears. In order two only \((2,1)\) and \((1,2)\) remain. For \(A=U\sqcup U'\) the two rates to \(B\) are \(x=d(U,B)\) and \(-x\). The cross factor is \[
+                  (e^{hx}-1)(e^{-hx}-1)=-h^2 x^2+O(h^4).
+\] Every contributing internal constant has the same sign. Vanishing therefore forces \(d(U,B)=0\) for each connected split, and likewise \(d(A,V)=0\). Take a spanning tree of each negative component, root it and split at each tree edge. The resulting subtree indicators together with the total indicator form an integral basis. Subtracting child subtrees recovers each individual vertex. Hence all row and column sums of the matrix of rates from \(A\) to \(B\) are zero.
+
+\Needspace{90pt}\subsection{3. The fourth coefficient}\label{cut-freeze-the-fourth-coefficient}
+
+The rate matrix between blocks now has zero row and column sums for \textbf{any} two partitions. If \(p=1\) or \(q=1\), the cross polynomial in (1) vanishes identically. If \(p+q=5\) and \(p,q\ge2\), the degree-four coefficient is the spanning tree sum with the rates as weights. It is zero. Indeed both side indicators lie in the kernel of the weighted Laplacian by the row and column sums. Every principal cofactor therefore vanishes. The cofactor equals the tree sum by expanding the reduced incidence matrix times the diagonal matrix of rates times the transposed reduced incidence matrix. A set of \(p+q-1\) columns has determinant zero for a cycle and absolute value one for a tree by leaf deletion.
+
+For \(p=q=2\) the block rates are \(x,-x,-x,x\), where \(x=d(U,V)\) for chosen first blocks. Put \(a=e^{hx}-1\) and \(b=e^{-hx}-1\). The four paths and the cycle together give \[
+               2a^2b+2ab^2+a^2b^2=-(ab)^2
+                           =-h^4x^4+O(h^6),
+\] using \(a+b+ab=0\). In particular this term starts at degree four even if the blocks are disconnected in the negative graph. Larger partitions cannot contribute. Once again the internal constants that survive have one sign. Thus \(d(U,V)=0\) for every pair of connected splits. Using the two tree bases, including the totals already treated, recovers every entry of the original matrix as zero. Conversely if all these entries vanish, a connected graph cannot contribute.
+
+For sharpness take two negative edges on disjoint pairs, each with rate zero, and put alternating rates \(1,-1,1,-1\) around the four positive edges joining the pairs. The only surviving term of (1) has four singletons, and its fourth coefficient is \(-1\). This example tests the graph theorem only.
+
+\Needspace{90pt}\subsection{4. A diagram testing the fourth coefficient}\label{cut-freeze-a-diagram-testing-the-fourth-coefficient}
+
+Here is a single diagram on which the fourth coefficient above is needed at the indicated signs. Take a plane tetrahedral graph with every turnback disk and band drawn on one sphere. More explicitly, draw its vertex disks disjointly and put the twists in the bands of its edges. Its plane dual is again tetrahedral. Label the edges by their dual endpoints in the order \(12,34,13,14,23,24\). Use \[
+ \begin{aligned}
+        m&=(16,45,32,-31,-31,30),\\
+        v&=(1,3,2,-2,-2,2).
+ \end{aligned}
+\] This is a knot. To check connectedness of the boundary, work on binary homology of the disk and band surface. Before twisting the intersection form is zero since the surface is planar. A half twist at an edge adds the product of the two traversal coordinates to the pairing, by crossing two parallel passages once. The three odd edges in the dual form a spanning tree. Their differences are a coordinate system on potentials modulo constants, so the form is nonsingular. The radical on a connected surface over the binary field has dimension the number of boundary components minus one by capping. This proves the assertion.
+
+Here \(\Omega=0\). The determinant of the reduced weighted Laplacian is one, even throughout the substitution \[
+     (X,Y,a,b,c,d)=(j,3j-3,2j,1-2j,1-2j,2j-2).
+\] Indeed \(a+b+c+d=0\), so trees using both \(X,Y\) sum to zero. Using only one of those edges contributes \(-X(a+c)^2-Y(a+b)^2\). The remaining four trees contribute \(abc+abd+acd+bcd=4j-2\), giving the result. By (1) and (6) of \hyperref[note-cut-signs]{the sign calculation (\S\ref*{note-cut-signs})} this gives \(|V_K(-1)|=1\) at the marked diagram.
+
+The rank \(D\) is three, and the absolute entries of \(m-16v\) sum to seven. Any short row must annihilate \(v\), since \(16-7>2D+1\). Choose \(\epsilon_f=(-1)^{v_f}\). Only \(12\) and \(34\) are negative. The four actual cross lengths sum to zero. The rates on the cross edges have all row and column sums zero, so both the linear and quadratic tests pass. But the fourth coefficient is \(-2^4\) by subsection 3. Thus the vanishing required below fails and \(V_K\ne1\). This calibrates the calculation, without claiming that other tests cannot detect this knot.
+
+\Needspace{90pt}\subsection{5. Consequence for a knot}\label{cut-freeze-consequence-for-a-knot}
+
+Take any allowed signs of \hyperref[note-cut-signs]{the preceding section (\S\ref*{note-cut-signs})} giving two components, and let \(v\) annihilate the short rows. At \(t=-1\), (2) there is zero identically in the independent variable \(z\). In (4) only choices where \(S\) connects the dual survive. Indeed the exponent is zero exactly when \(\beta(Y)=0\), and then the nullity is zero too. Up to a unit this gives \(C(h)=0\) with \(z=e^{-h}\) and \(d_f\) the sum of the \(v_e\) over the parallel class \(f\). The theorem now says that each of these sums across the cut is zero.
+
+It follows that each dual class indicator along the cycle belongs to the rational span of the short rows. In particular, if no two nonloop dual edges are parallel, each twist length on that cycle is individually fixed under all the allowed changes. If the row rank is \(a>0\), each such class total has absolute value at most \[
+                      (2D+1)\,a^{1+a/2}.
+\] Indeed solve for its indicator in a row basis using \(a\) pivot coordinates. The denominator is a nonzero integer and each numerator is bounded by \(a^{a/2}\) by the column norm bound for determinants. Apply the coefficients to the short-row inequalities. By (7) of the preceding section the signed class totals on the cycle sum to zero for \(D\ge2\).
+
+For a constant line of knots \(m+2jv\) the same conclusion about \(v\) holds without short rows if the odd graph of its class totals has two components. Use \(z=-e^{-h}\) in the line identity at \(t=-1\). Two adjacent slots with increments of opposite signs can keep their total unchanged while neither increment vanishes. No inference about an individual member of such a class follows from the graph argument.
+
+If the direction is nonzero on every dual class, the odd graph must therefore have at least three components. At a point with three components the first possible coefficient contains a signed tree sum \(xy+yz+zx\) in the three cross totals. It can vanish for nonzero totals, for example \(2,2,-1\). This does not give a curve of zeros. It explains why the first-order argument does not repeat verbatim.
+
+The sign and fourth-order arguments grew out of the project's separation and forest calculations and the connected subgraph polynomial. The identities of the ordinary polynomial, the graph reductions and the surface interpretation are paper arguments. The companion Lean file verifies the alternating square identity and recovery from the successive weighted sums with the coordinate and coefficient hypotheses explicit.

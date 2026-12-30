@@ -16,6 +16,8 @@ Working paper 01, 29 December 2026. Project directed by Caleb Barnett. Codex wro
 
 - [§188](sections/cap-plane.tex) compares capping a doubled knot with separating it. The leading maps on reduced color three [anticommute](sections/cap-signs.tex). [§190](sections/cap-intervals.tex) bounds how many cancellations can occur in each grading range. [§191](sections/cap-block.tex) gives a formal complex that still escapes. The six Lean modules and their assumptions are listed in the [review guide](REVIEW.md).
 
+- [§§192–193](sections/cap-linear.tex) give a [composition rule](sections/cap-stack.tex) for the cap comparison over the rationals. A pair of finite bars of lengths $r,s$ produces two of length $\min(r,s)$. [§194](sections/cap-path.tex) constructs a path of proposed smooth concordance homomorphisms from twice Rasmussen’s invariant to [twice the Lewark–Zibrowius invariant](sections/cap-end.tex). This is a different path from §186. The [formal obstruction](sections/cap-formal.tex) survives arbitrary connected powers. These arguments are open to review. The paper companion now checks 128 Lean files and records 544 axiom reports.
+
 ## What can one ordinary polynomial tell us?
 
 Write $J_n$ for the reduced, zero-framed colored Jones polynomial in dimension $n$. Then $J_1=1$ and $J_2=V$. We separate two questions.
@@ -259,7 +261,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 510 declarations across 122 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 544 declarations across 128 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The paper checker accepts `--jobs 3` for concurrent compilation. Each source waits for its local imports. The default uses one process and the axiom record has the same order either way.
 

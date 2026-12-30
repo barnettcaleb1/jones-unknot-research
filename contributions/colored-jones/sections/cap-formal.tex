@@ -1,0 +1,49 @@
+\papersection{The stacking obstruction}{An obstruction that survives stacking}{cap-formal}
+The tensor law allows a sharper test of the last example of §191. Can the discrepancy be carried by a formal object with both boundary dot actions, cap contractions at either end, and the same tests on all its powers? We give such objects for every positive even length. They do not supply knot diagrams. The missing condition is realization by the full local crossing complexes of an actual doubled strand.
+
+\Needspace{90pt}\subsection{1. A dotted complex}\label{cap-formal-a-dotted-complex}
+
+Work in the dotted two-strand category with dot square \(H\), over \(\mathbb Q[u,H]\). A dot has degree \((0,-2)\). Use the through and return matchings \(I,E\). Write \(X,X'\) for the top dots, \(Y\) for the bottom left dot and \(S:I\to E\), \(T:E\to I\) for the saddles of quantum degree \(-1\). By neck cutting \(TS=X+X'\) and \(ST=X+Y\). On \(E\), \(X'=X\), and the two bottom dots agree. On \(I\), \(Y=X\). Dots at fixed boundary points slide through every differential.
+
+Fix \(m\ge1\). Use a copy of \(I\) in positions \(0,2m+1\) with shifts \((0,0),(2m+1,4m)\), and a copy of \(E\) at \(j=1,\ldots,2m\) with shift \((j,2j-1)\). The first and last forward maps are \(S,T\). The internal maps are \[
+ E_j\xrightarrow{Y+(-1)^j X}E_{j+1}\quad(1\le j<2m),
+ \qquad E_{j+1}\xrightarrow{u}E_j\quad(j\text{ odd}).
+\] Call the object \(B_m(u)\). Successive forward maps compose to zero by \(Y^2=X^2\) and dot sliding. Reverse maps never compose with each other. Every return lies at one odd edge. Hence the square is \(u(Y-X)\) on returns and zero on through terms, the curvature of §188 before capping. Middle boundary terms cancel in a stack.
+
+Take the exterior algebra on \(\xi,\eta\) of bidegrees \((-3,-4),(1,2)\). Add on position \(j\) the differential \[
+ (-1)^j(u^2\xi\wedge+Z\eta\wedge),\qquad Z=(X-X')/2 .
+\] Denote the result by \(C_m(u)\). The new term squares to zero and its cross terms cancel by dot commutation. The half-difference also equals the bottom half-difference on both matchings. It acts by \(z\) on the through summand with alternating roots \((z,-z)\) at \(H=z^2\), and by zero on a cap. This last convention differs from extending the through root indiscriminately to a capped complex.
+
+At \(u\ne0\) contraction with \(\xi^*\) divided by \(u^2\) with position sign contracts the object. After inverting \(H\) on the \textbf{alternating through part}, contraction with \(\eta^*\) divided by \(z\) works instead. These are two distinct assertions. We do not invert \(Z\) on the returns.
+
+\Needspace{90pt}\subsection{2. Both ordinary caps}\label{cap-formal-both-ordinary-caps}
+
+Attach a top cap at \(u=0\). Each return contributes a free circle with labels \(a_j=1,b_j=r\), \(r^2=H\). Call the two single slots \(i_0,i_{2m+1}\). With \(Y\) the free arc dot, the first map sends \(i_0\) to \(Ya_1+b_1\). The last is the row \((1,Y)\). Internal multiplication is by \(Y+(-1)^jr\). A contraction, zero on unspecified inputs, is \[
+ b_1\mapsto i_0,\qquad b_{j+1}\mapsto(-1)^j a_j,\qquad
+ i_{2m+1}\mapsto a_{2m}.
+\] For the bottom cap use \(X\) in the endpoint formulas and internal multiplication by \(r+(-1)^j X\). The middle contraction becomes \(b_{j+1}\mapsto a_j\). In both calculations \(dh+hd=1\). In particular the terms involving the free dot on a dotted input cancel with opposite signs on successive edges. This is the calculation of CapDotted, with ground inputs and dotted outputs each indexed from zero. The exterior term vanishes at either cap. The contractions are before the remaining end is closed. Unequal weights do not extend across an ordinary stationary cup.
+
+\Needspace{90pt}\subsection{3. Check of exchange at the boundary}\label{cap-formal-check-of-exchange-at-the-boundary}
+
+This test uses two actual crossing complexes as collars on the formal object. In the order top to bottom let \[
+ P(u)=(I\xrightarrow{S}E,\ E\xrightarrow{-uT}I),\qquad
+ Q(-u)=(E\xrightarrow{T}I,\ I\xrightarrow{uS}E).
+\] The shifts in forward order are \((0,1),(1,2)\) and \((-1,-2),(0,-1)\) respectively. The squares are the signed sums of the two strand dots by the neck relations. Each crossing exchanges the two weights. We claim \[
+                 P(u)\, C_m(-u)\, Q(-u)\simeq C_m(u).
+\]
+
+First omit the exterior term. Eliminate the upper return in \(P(u)B_m(-u)\). Use the sources \(i_0,a_1,\ldots,a_{2m}\) and targets \(b_1,\ldots,b_{2m},i_{2m+1}\) of subsection 2. Reverse maps on these sources have no entry in those targets. Thus the inverse pivot is the negative of the top contraction, due to the height of the upper return. The cancellation of §192.2 applies since the square is an exterior boundary action commuting with the pivot. The resulting extra backward components, in order, are \(-u\) times \[
+                     T,\quad (-1)^j\,1\ (E_{j+1}\to E_j),\quad S .
+\] Indeed the collar saddle inserts the two labels with coefficients \(X,1\), the pivot uses only the dotted label internally, and the reverse saddle evaluates the ground label at one. The end positions give the ordinary saddles. Thus the odd reverse entries cancel and the even ones are \(-u\).
+
+Now eliminate the lower return against \(Q(-u)\). Once again all added reverse maps starting on sources land on sources. Indeed, internal backward maps preserve the ground label, the first backward map merges the ground label to the initial slot, and the last backward map starts on the last target. The bottom contraction yields the correction \(+u\) times \(T,1,\ldots,1,S\). The two tensor signs across the contraction differ by a minus sign. This restores exactly the original maps of \(B_m(u)\), and the crossing shifts cancel. The exterior term extends over both eliminations since \(Z\) passes through each collar resolution and each inverse pivot, with the position sign reversed by a contraction. On the retained through slots the identification is the identity after projection. This proves the exchange test.
+
+\Needspace{90pt}\subsection{4. Stacks and Euler discrepancies}\label{cap-formal-stacks-and-euler-discrepancies}
+
+Adjoin the identity \(I\) to any finite sum of translated \(C_m\). In a power, any term with a nonidentity factor contracts after the compatible end cap at \(u=0\) by using the outermost such factor. At invertible \(u\) use the exterior contraction. On the through part the projections tensor, since a return cannot become through in a stack. On the special cap fiber the unadorned block gives one \(v^{2m}\) arrow. In fact the first saddle lands in \(Y\), the next \(2m-1\) forward arrows take \(v\cdot1\) to \(vY\), and the terminal merge contributes \(v\). The opposite pivots are units, and the unique transfer path has coefficient \(\pm v^{2m}\). The decoration repeats this for its four labels. The proof of §§192--193 uses only the resolution types, boundary relations and heights, all present here. In particular the length stays \(2m\) in every positive power when the same \(m\) is used.
+
+The through Euler contribution of one decorated block at the origin is \[
+                        (1-t^{-2})(1-t)(1-t^{2m}).
+\] At \(m=2\) it divides the difference divisor \(M\) of §30. In fact the quotient is \[
+ -t^{-8}(t^2-1)(1+t)\Phi_5(t)\Phi_6(t)\Phi_{10}(t).
+\] Grading translations realize each signed Laurent translate. Thus arbitrary multiples of \(M\) remain possible in this algebra with every special length four, both ordinary end caps, exchange, and all connected powers. These tests alone cannot prove propagation from the first Jones color to the next. The construction neither supplies a four-ended tangle in the image of the cube functor nor checks a full system of surface maps.

@@ -6,6 +6,9 @@ Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## New starting points
 
+- **What survives capping the disk?** [§298](sections/gap-kernel.tex) compares the kernel of five-strand Burau to the kernel of capping. [§299](sections/gap-band.tex) gives a proposed formula for the binary knot Floer rank of a marked ribbon presentation. Jones detection on that presentation is equivalent to four-strand Burau faithfulness. Neither the kernel inclusion nor Jones detection is established here. [Review the geometric inputs](REVIEW.md).
+- **Can twisting detect a knot inserted on a different disk?** [§295](sections/gap-pattern.tex) gives two constructions and their precise polynomial conditions. Linear growth after a nontrivial insertion does not itself rule out the required Jones equalities.
+
 - **What stays fixed under twisting?** [§293](sections/rate-twist.tex) proposes a criterion for constant total knot Floer rank. [§294](sections/rate-fiber.tex) gives prime ribbon knots with one Jones polynomial and one total knot Floer rank but arbitrarily large Seifert genus. Bounding this rank across companions of the specified pattern at that polynomial would settle detection.
 - **What do a few satellite ranks recover?** [§292](sections/rate-barcode.tex) gives a finite formula for the lengths in the Khovanov curve of a cut double. [§290](sections/rate-hat.tex) computes the proposed leading coefficient for the hat surgery rank on iterated sums. [§291](sections/rate-branch.tex) compares coefficient growth with homology growth. [Formal coverage and review questions](REVIEW.md).
 
@@ -295,7 +298,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 972 declarations across 214 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 991 declarations across 218 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

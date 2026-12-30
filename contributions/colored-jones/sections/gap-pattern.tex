@@ -1,0 +1,49 @@
+\papersection{Two twisting disks}{A winding-one twist whose rank growth detects the inserted knot}{gap-pattern}
+The coefficient in \hyperref[note-rate-twist]{§293} is independent of the companion outside the twisting torus. We insert a knot on a second disk \textbf{inside} that torus. This gives two explicit tests. Both have constant unknot output before insertion and linear knot Floer rank growth after every nontrivial insertion. One uses a disk of algebraic intersection zero. The other recovers the ordinary Jones polynomial from a pair of nonzero twists.
+
+\Needspace{90pt}\subsection{1. The two disks}\label{gap-pattern-the-two-disks}
+
+In a disk with two stationary marked points draw disjoint slits from the points to the boundary. Close their two vertical strands by the outer edges of the rectangles swept out by the slits. Call these circles \(c,d\). Move a third point around the following word in their positive meridians and close its strand by a separate outside arc. \[
+          w_0=cdc^{-1}d^{-1}c,\qquad
+          w_1=cdc^{-1}d^{-1}cd .
+\] Here we also use the circle names for the meridians. Choose the usual based loops, each crossing just its own slit once. The outside arcs are the ordinary braid closure, with the moving point based near the boundary off the slits. Thus the closing knot \(L\) crosses the two disjoint spanning disks in exactly the indicated cyclic order, with the indicated signs.
+
+The circles form an unlink. Deleting \(d\) leaves the Hopf pair \(c,L\), since the two-strand pure braid has exponent one in the full twist. Deleting \(c\) leaves \(d,L\) an unlink for \(w_0\) and a Hopf link for \(w_1\). Tie the passages through the \(d\) disk into zero-framed parallels of a long knot \(K\), and insert \(n\) positive full twists through the \(c\) disk, allowing negative \(n\). Denote the resulting knots by \(L_{i,n}(K)\) for word \(w_i\). The operations commute. In particular \[
+    L_{i,n}(U)=U,\qquad L_{0,0}(K)=U,\qquad L_{1,0}(K)=K
+\] up to string reversal. Indeed tying into the disk amounts to replacing a neighborhood of \(d\) by the knot exterior, exchanging meridian and preferred longitude. It acts trivially on a split knot and takes a meridian of \(d\) to a copy of \(K\).
+
+\Needspace{90pt}\subsection{2. A geometric test after capping}\label{gap-pattern-a-geometric-test-after-capping}
+
+\textbf{Claim.} For either word the total hat knot Floer ranks over \(\mathbb Q\) or \(\mathbb F_2\) are bounded on an infinite set of twist indices exactly when \(K=U\). For every other \(K\) they grow linearly in \(|n|\), with positive even eventual slope over \(\mathbb Q\).
+
+Perform zero surgery on \(c\) first. This gives \(S^1\times S^2\), with \(L\) a core by the Hopf description. The circle \(d\) is still unknotted in a ball in this ambient manifold. In the solid torus \(M\) complementary to \(L\), however, \(d\) lies in \textbf{no} ball.
+
+Indeed the ambient manifold minus \(d\) has free group on \(c,d\). In the unlink exterior the zero longitude of \(c\) was already trivial, so the surgery adds no relation. The class of \(L\) is represented by \(w_i\), as read by the two disks before surgery. If \(d\) lay in a ball disjoint from \(L\), it would bound a disk in that ball by removing intersection circles with the boundary sphere from a spanning disk. Cutting along the sphere would split the group as a free product of two infinite cyclic groups. The class of \(L\) generates the factor on the punctured \(S^1\times S^2\) side since it generates ambient homology. Killing it would leave an infinite cyclic group. But killing \(w_0\) gives \(dcd^{-1}=c^2\), admitting the noncommuting affine maps \(c(x)=x+1\), \(d(x)=2x\). Killing \(w_1\) permits \(c=(12)\) and \(d=(23)\) since \((cd)^3=1\). Both contradict cyclicity.
+
+Thus \(M\setminus\operatorname{int}\nu d\) is irreducible, since any sphere bounds a ball in \(M\) which must miss \(d\). Both boundary tori are incompressible, since an irreducible manifold with a compressible torus boundary is a solid torus. Gluing in the exterior of a nontrivial \(K\) leaves an incompressible torus by the normal form for amalgamated products. Here a knot exterior has compressible boundary only for the unknot. See \href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf}{Hatcher, §§1.1--1.2 and Corollary 3.3}. The new exterior cannot be a solid torus.
+
+This is precisely the capped exterior for the twist on \(c\) after insertion. The axis \(c\) and its disk are unchanged, and the algebraic intersection is one. Thus \href{https://arxiv.org/pdf/1702.03974\#page=7}{Miller--Piccirillo, Proposition 3.5} and §293 give the claim. For \(w_0\) the rational ranks actually equal \(d_K|n|+1\) or \(d_K|n|-1\) at every index. Indeed (1) of §293 compares with the initial rank one, the ranks are odd and \(d_K\) is even. On either outward ray the sign can change only once, from plus to minus, by the adjacent inequality. Here \(d_K\) denotes the rational slope for this pattern.
+
+\Needspace{90pt}\subsection{3. What the polynomial measures}\label{gap-pattern-what-the-polynomial-measures}
+
+Put \(X=t^{-3}\) in the crossing convention of \hyperref[note-satellite-probes]{the satellite calculation (\S\ref*{note-satellite-probes})}, and write \(J_j\) for reduced color of dimension \(j\), so \(J_2=V\). There are nonzero rational functions \(B_i\) independent of \(K,n\) with \[
+\begin{aligned}
+ V_{L_{0,n}(K)}&=1+(X^n-1)B_0(J_3(K)-1),\\
+ V_{L_{1,n}(K)}&=V_K+(X^n-1)B_1(J_4(K)-V_K).
+\end{aligned}                                                    \tag{1}
+\] Indeed the \(c\) disk has three passages with algebraic sum one, so its normalized twist multipliers are \(1,X\). For \(d\) the two colors are \(1,3\) or \(2,4\). If we twist \(d\) by \(l\) instead of inserting \(K\), its two multipliers are \(1,Y_i\), raised to \(l\), with \(Y_0=t^{-2}\) and \(Y_1=t^{-3}\). This is the projector expansion of \hyperref[note-satellite-probes]{the satellite calculation, §2 (\S\ref*{note-satellite-probes})}. As both single-axis families are unknots, the bilinear expression in \(X^n,Y_i^l\) must be \[
+                1+B_i(X^n-1)(Y_i^l-1).
+\] Replacing the low and high multipliers of the second axis by their respective reduced companion values proves (1).
+
+Here is a check that the mixed coefficient survives. Change the \(d\) twist from zero to one by switching the crossings of one half of a full twist. Use the palindromic half twist \(\sigma_1\) or \(\sigma_1\sigma_2\sigma_1\), so switching the whole first half gives its inverse. Each pair \(j<k\) of passages crosses once in that half. Its final sign is \(\epsilon_j\epsilon_k\) for passage signs \(\epsilon_j\). At each switch the change of the Conway coefficient \(a_2\) equals this sign times the linking number after oriented smoothing, by the Conway skein relation. The smoothing separates the cyclic intervals between the two passages irrespective of the previous switches. If the \(c\) exponent in the first interval is \(r\), the other has exponent \(1-r\). Hence the linking number changes from its value at \(n=0\) by \(nr(1-r)\), by counting mixed crossings of the \(c\) twists.
+
+The first two \(d\) letters have signs \(+,-\) with \(r=-1\), contributing \(2n\). In the longer word the two further pairs have \(r=0,1\), contributing zero. Since either single twist axis alone gives the unknot, the mixed knot at \((n,1)\) has \(a_2=2n\). By \href{https://da.lib.kobe-u.ac.jp/da/kernel/E0034631/E0034631.pdf\#page=2}{Murakami, Theorem 2}, \(V''(1)=-6a_2\). This proves \(B_i\ne0\).
+
+\Needspace{90pt}\subsection{4. Two consequences for detection}\label{gap-pattern-two-consequences-for-detection}
+
+In the null case a single nonzero twist has polynomial one exactly when \(J_3(K)=1\). Thus detection by color three is equivalent to bounded hat rank along the polynomial-one families of this construction. Any failure gives unbounded ranks with polynomial one starting at the actual unknot.
+
+For the other word write \(V_n=V_{L_{1,n}(K)}\). For \textbf{any} \(n\ne0\), \[
+ V_K=1\quad\Longleftrightarrow\quad
+ V_{2n}-1=(1+X^n)(V_n-1).
+\] Indeed the left side minus the right side of the polynomial equality is \(-X^n(V_K-1)\) by (1). Ordinary Jones detection is therefore equivalent to bounded rank on an infinite set of indices for every family passing this two-knot test. A counterexample gives linear growth on both rays with the equality at every index. This is an interpolation of the constant term in the twist parameter. To make the entire sequence identically one requires \(J_4(K)=1\) as well. The growth criterion by itself gives no reason for this additional identity.

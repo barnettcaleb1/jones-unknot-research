@@ -1,0 +1,76 @@
+\papersection{Lifting by local twists}{Lifting an approximate equality by local twists}{move-lift}
+The \hyperref[note-finite-transfer]{finite tests (\S\ref*{note-finite-transfer})} can be fooled at every precision. How complicated must the knots that fool them be? We give a way to convert an approximate equality to an exact one without losing a specified obstruction to unknotting. This gives a proposed criterion for the full conjecture, including knots invisible to the third color.
+
+\Needspace{90pt}\subsection{1. A geometric cost}\label{move-lift-a-geometric-cost}
+
+For an even integer \(P\ge2\), write \(K\sim_P K'\) if isotopy and inserting or deleting \(P\) half twists on two adjacent strands suffice to pass between them. We allow either relative orientation, using both moves of \href{https://arxiv.org/pdf/math/0606633\#page=2}{Przytycki, Definition 0.1 and Figures 0.1 and 0.2}. The evenness keeps the endpoint matching. Write \(U\) for the unknot.
+
+Let \(d(K)\) be the \hyperref[note-power-state]{minimum state rank (\S\ref*{note-power-state})}. In a planar knot diagram smooth every crossing in either way. Subtract the resulting circle count from the crossing count plus one. Minimize over diagrams and choices of smoothings. For \(j\ge4\) put \[
+ R_j=(\mathbb Z/j!\mathbb Z)[q]/(q^{j!}-1).
+\] Consider knots satisfying both of the following conditions. \[
+          V_K=1\text{ in }R_j,\qquad
+          K\not\sim_P U\text{ for some even }2\le P\le j/2.         \tag{1}
+\] Write \(b_j\) for the minimum \(d(K)\) among these knots, with value infinity if empty. The two tests get stronger in different directions. No monotonicity of \(b_j\) is assumed.
+
+\Needspace{58pt}\textbf{Theorem (rank alternative).} The minimum is finite for all sufficiently large \(j\). Exactly one of the following holds.
+
+\begin{itemize}
+\tightlist
+\item
+  There is a counterexample to Jones detection. Then \(b_j\) is eventually constant, equal to the least state rank of any counterexample.
+\item
+  Jones detection holds. Then for all sufficiently large \(j\), \[
+                      b_j\ \ge\ c\,\frac{\log j}{\log\log j}
+  \] for an absolute constant \(c>0\).
+\end{itemize}
+
+In particular it would suffice to prove unboundedness along a subsequence. For the opposite direction even one sufficiently low-rank witness to (1) gives a counterexample by the construction below. The theorem gives neither that witness nor a proof of unboundedness.
+
+\Needspace{90pt}\subsection{2. The lift}\label{move-lift-the-lift}
+
+Put \[
+ s=\max(1,3d-3),\quad B(d)=(s+1)!\,4^{s+1}(d+1),\quad
+ W(d)=3^s4^d+2^d .
+\] \textbf{Repair lemma.} Suppose \(d(K)\le d\), \(V_K=1\) in \(R_j\), and \[
+              j>W(d),\qquad j\ge P+B(d).                         \tag{2}
+\] Then there is a knot \(K'\sim_P K\) with \(d(K')\le d\) and \(V_{K'}=1\) in the integer Laurent ring. In particular \(K\not\sim_P U\) forces \(K'\) nontrivial. No conclusion about preserving primeness or determinant is needed.
+
+\Needspace{58pt}\textbf{Proof.} Compress a witnessing state by \hyperref[note-power-state]{the wiring lemma and formula (2) of the state calculation (\S\ref*{note-power-state})}. This gives at most \(s\) independent integer twist lengths \(m_i\). Fix their parities so that all diagrams are knots with the same strand directions. Let \(D\le d\) be the all-turnback rank, \(k\) the number of turnback circles, \(k(Y)\) the count with exactly the slots in \(Y\) straightened, and \(n\) the sum of the lengths on parallel slots. Write \(u^2=q\), \(\delta=-u-u^{-1}\) and \(m(X)=\sum_{i\in X}m_i\). The cleared difference is \[
+ \begin{aligned}
+ F_m(u)&=u^{-3n}\delta^D(V_K(u^2)-1)\\
+       &=\sum_X(-1)^{m(X)}u^{-2m(X)}
+           \sum_{Y\subseteq X}(-1)^{|X|-|Y|}
+                       \delta^{|Y|+k(Y)-k}
+           -u^{-3n}\delta^D .
+ \end{aligned}                                                    \tag{3}
+\] This is the two-strand expansion of \href{https://arxiv.org/pdf/math/0605631v3\#page=3}{Champanerkar and Kofman, Proposition 2.1} with the writhe correction included. Switching a spanning forest of \(Y\) first shows that every exponent of \(\delta\) in the inner sum is between zero and twice the cycle rank of \(Y\), hence at most \(2d\). Thus before collecting like terms the total absolute coefficient mass is at most \(W(d)\), using at most \(3^s\) choices \(Y\subseteq X\). The exponents of \(u\) are integral affine forms in \(m\) with coefficients in \(\{0,-2,-3\}\) and constants of absolute value at most \(2d\). The signs are fixed by parity.
+
+Map the given congruence by \(q\mapsto u^2\) into the analogous ring with \(u^{j!}=1\). Group the expanded terms of (3) by exponent modulo \(j!\). Each coefficient sum in a group is zero modulo \(j!\), so zero over \(\mathbb Z\) by (2). To get exact vanishing it suffices to make exponents within each group equal over \(\mathbb Z\). Equating each to a representative gives a system \[
+                       A m\equiv b\pmod {j!}.
+\] There are at most \(s\) columns. Entries of \(A\) have absolute value at most four, entries of \(b\) at most \(4d\). Every minor of the augmented matrix has absolute value at most \(B(d)\) by expansion, since there is at most one column of constants.
+
+Let \(r\) be the rational rank of \(A\). Every augmented minor of size \(r+1\) vanishes modulo \(j!\) by subtracting the combination \(A m\) from the last column. The bound makes it zero over the integers. Thus the system is rationally consistent. Write \(A m-b=j!w\) with \(w\) integral. Select a nonsingular \(r\)-row, \(r\)-column pivot with absolute determinant \(D_0\). The vector \(w\) is in the rational column space. Solving on the pivot with other coordinates zero and clearing denominators gives an integral \(v\) with \(A v=D_0w\) by Cramer's rule. At rank zero take \(D_0=1\), \(v=0\).
+
+Now \(P D_0\) divides \(j!\), even if the factors share primes. Indeed \(P!D_0!\) divides \((P+D_0)!\) and \(P+D_0\le j\). Set \[
+                         m'=m-(j!/D_0)v .
+\] This preserves \(m\) modulo \(P\) and gives \(A m'=b\). Hence all the designated coefficient groups cancel exactly. Equation (3) over the Laurent domain gives \(V_{K'}=1\). The lengths changed by multiples of \(P\), so the new knot is in the same move class. The converse of the wiring lemma keeps its state rank at most \(d\). This proves the repair lemma.
+
+There is a smaller certificate on an individual diagram. It suffices to have zero integral coefficient sums for the chosen groups, rational consistency of their exact equations, and divisibility of the period of the exponents by \(P D_0\). The same proof works without the universal bounds. The proof is related to \hyperref[note-power-knots]{finite tests for fixed braid boxes (\S\ref*{note-power-knots})}. Here the number of boxes can grow, the threshold is explicit, and the corrected knot stays in the same move class.
+
+\Needspace{90pt}\subsection{3. Two ways to distinguish move classes}\label{move-lift-two-ways-to-distinguish-move-classes}
+
+\textbf{A finite third color.} The value of \(J_3\) at \(q=2\) in \(\mathbb F_{13}\) is unchanged by a \(P_0\)-move for some fixed even \(P_0\). Here is a direct proof. Adjoin \(A\) with \(A^4=2^{-1}\) in a finite field extension. The quantum dimension \(q+1+q^{-1}\) is nonzero. In the blackboard two-parallel, the four-strand braid exchanging two adjacent pairs acts by a unit in the finite Temperley--Lieb algebra on four strands, hence has finite order. Take \(P_0\) divisible by that order, by two, and by the order of the framing twist \(A^8\). The trivial summand subtracted in passing from the parallel to label two is unchanged. The writhe change is \(P_0\) or \(-P_0\). Thus the assertion holds for both moves. By \hyperref[note-finite-transfer]{the finite-test theorem (\S\ref*{note-finite-transfer})}, for every \(j\) there is a knot passing the first test in (1) with this third color unequal to one. For \(j\ge2P_0\) this proves finiteness of \(b_j\).
+
+\textbf{A knot group reading.} Every nontrivial knot fails \(K\sim_P U\) for some even \(P\). We include the reason so that the argument does not assume colored Jones detection. By \href{https://arxiv.org/pdf/0807.4891v2\#page=63}{Kronheimer and Mrowka, Corollary 7.17} the knot group admits an irreducible \(\operatorname{SU}(2)\) representation with traceless meridian. Its image is nonabelian since commuting unitary matrices are simultaneously diagonalizable. Choose two noncommuting meridian generators in a Wirtinger presentation. In the complex subring generated by the entries of all generator matrices also invert a nonzero entry of the difference of their products in the two orders. Reduction at a maximal ideal gives a finite field by the finite-generation argument of \hyperref[note-finite-transfer]{the preceding section (\S\ref*{note-finite-transfer})}. The determinant-one relations and the chosen noncommutation survive. Compare \href{https://arxiv.org/pdf/1112.0845\#page=5}{Kuperberg, Section 4}. We need no estimate on field size and use no hypothesis on primes.
+
+Let \(G\) be the finite image. The representation gives a nonconstant coloring by conjugation in \(G\). With local meridians read downwards, the crossing acts by \[
+                       (a,b)\longmapsto(aba^{-1},a)
+\] or its inverse. For an upward strand use the inverse meridian in this convention. The product \(ab\) is fixed, and the square conjugates both entries by this product. Consequently inserting \(P=2|G|\) half twists preserves all boundary colors for any inputs. Colorings correspond bijectively, by the invertible propagation along the two strands, preserving the constant colorings in the oriented convention. The unknot has only constant colorings. This proves the separation.
+
+\Needspace{90pt}\subsection{4. The alternative and its limit}\label{move-lift-the-alternative-and-its-limit}
+
+If a counterexample of least rank \(d_*\) exists, the group argument puts it in (1) for all sufficiently large \(j\). If \(d_*>0\), apply (2) at \(d_*-1\) for all sufficiently large \(j\). It holds simultaneously for \(P\le j/2\), excluding any smaller rank in (1) by minimality. The rank-zero case already gives the minimum. Hence \(b_j=d_*\) eventually.
+
+If detection holds, the repair lemma shows that at \(d=b_j\) one must have \(j\le W(d)\) or \(j<2B(d)\). The logarithm of the maximum of these bounds is \(O((d+1)\log(d+2))\), which gives the stated rate. This completes the proof.
+
+The rate separates a geometric question from the arithmetic one. Passing ever more congruences while remaining nontrivial can happen even for prime knots. What would disprove detection is doing so at bounded state rank while retaining a move obstruction in the stated range. Conversely, to prove detection it suffices to show that at each fixed rank and each fixed even \(P\), some precision forces membership in the unknot move class. The group argument proves sufficiency and the repair lemma proves necessity. The resulting question involves only a finite set of twist residues for a fixed rank, precision and move length, but membership in the unknot move class itself has not been turned into a finite test. No uniform topological simplification is proved here.

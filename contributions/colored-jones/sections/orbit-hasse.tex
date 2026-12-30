@@ -1,0 +1,41 @@
+\papersection{A single operator}{A single coefficient detects the diagonal}{orbit-hasse}
+The quotient of §205 uses every proper subgroup of the translations. We will compute it with one operator which lowers quantum filtration by at least \(Q/p\). This gives a filtration on the recovered space. The choice of filtration matters.
+
+\Needspace{90pt}\subsection{1. Interpolate the motion}\label{orbit-hasse-interpolate-the-motion}
+
+Let \(B=p^{r-1}=Q/p\). On total homology interpolate the unique polynomial of degree less than \(Q\) with values \[
+             U_x=\sum_{j=0}^{Q-1} x^j D_j,\qquad x\in k .
+\] Thus \(D_0=1\). Comparing the coefficients in \(U_x U_y=U_{x+y}\) gives \[
+ D_iD_j=
+ \begin{cases}
+ \binom{i+j}{i}D_{i+j}&i+j<Q,\\
+ 0&i+j\ge Q.
+ \end{cases}
+\] Both sides have degree below \(Q\) in each variable separately, which is essential for this comparison. Put \(D=D_B\). In particular \(D^p=0\).
+
+Each \(D_j\) preserves \(\ell\). For \(j>0\) it strictly lowers the filtration since \(U_x\) is the identity on the associated graded for all \(x\). Conjugation by \(S_c\) multiplies \(D_j\) by \(c^{-j}\). Split the filtration equivariantly under \(k^\times\), for instance by averaging projections, since \(Q-1\) is invertible in \(k\). On the summand of grade \(a\) the dilation character is \(c^a\). Every nonzero matrix entry of \(D_j\) drops grade by a positive integer congruent to \(j\) modulo \(Q-1\). In particular \[
+                    D_j F_a H\subset F_{a-j}H .
+\] This also applies at \(j=Q-1\), where the strict drop supplies the whole bound.
+
+\Needspace{90pt}\subsection{2. One operator for every stabilizer}\label{orbit-hasse-one-operator-for-every-stabilizer}
+
+\textbf{Recovery theorem.} For the words of §205, \(D\) is zero on each constant word. Its restriction to the span of each nonconstant orbit has Jordan type \((p,\ldots,p)\). Inclusion of the simultaneous invariants induces an isomorphism \[
+                 \operatorname{Br}_E H \longrightarrow
+                 \ker D/\operatorname{im}D^{p-1}
+\] preserving \(\ell\) and the dilation action. We filter the right side by the images of \(\ker D\cap F_a H\). No claim of strictness for the displayed map with the subquotient filtration on the left is required.
+
+To prove this, take a nonconstant word and write \(A<E\) for its stabilizer and \(s=|A|\). Then \(s\mid B\). After removing the orbit signs, identify the module with functions on \(k\) constant on cosets of \(A\). Choose the sign of the coordinate \(Y\) so \(U_x f(Y)=f(Y+x)\). Use the unique representative polynomial of degree less than \(Q\). On this model \(D_j\) is the Hasse derivative, the coefficient of \(x^j\) in \(f(Y+x)\). No reduction in \(Y\) is needed.
+
+The polynomial \[
+               P_A(Y)=\prod_{u\in A}(Y-u)
+\] is invariant under \(A\) and monic of degree \(s\). Its powers with exponents from zero through \(Q/s-1\) give a basis, by distinct leading degrees and the dimension \(Q/s\) of the function space. For \(d<Q\) one has \[
+                    \binom dB=\lfloor d/B\rfloor\quad\text{in } k .
+\] Indeed write \(d=vB+w\) with \(0\le w<B\) and take the coefficient of \(X^B\) in \((1+X^B)^v(1+X)^w\). Thus \(D\) kills polynomials of degree below \(B\) and lowers the degree of every other one by exactly \(B\). Its kernel has dimension \(B/s\). All Jordan blocks have length at most \(p\) and their average length is \((Q/s)/(B/s)=p\). This gives the asserted decomposition.
+
+There is also a direct proof of equality of the kernel and last image on such an orbit. Multiply by \(P_A^{(p-1)B/s}\) as functions. On a nonzero kernel vector the product still has degree less than \(Q\), and applying \(D^{p-1}\) preserves its original leading degree with a nonzero coefficient. The resulting map from the kernel to the last image is injective. The opposite inclusion follows from nilpotence. This proof only needs a polynomial model and a lift of multiplication on the low degrees. It is the version used in the Lean companion.
+
+On a constant word \(D=0\) by interpolation. The orbit computation now gives the isomorphism, since precisely the transfers in \(H^E\) go to zero and every constant word survives on both sides. The map is equivariant because dilations normalize the translations and scale \(D\).
+
+\Needspace{90pt}\subsection{3. Why the full sum fails}\label{orbit-hasse-why-the-full-sum-fails}
+
+For \(Q=p^2\) and at least two letters, consider the word equal to one letter on \(\mathbb F_p\) and a different one elsewhere. Its stabilizer has size \(p\). The full sum of translations vanishes on this entire orbit, each term occurring \(p\) times. In particular dividing the invariants only by the full sum would leave an extra class. The operator \(D_p\) removes it. For \(Q=p\) there is no intermediate stabilizer and the ordinary cyclic quotient suffices.

@@ -1,0 +1,36 @@
+\papersection{Counting gaps}{How densely can the surviving degrees cluster?}{orbit-spacing}
+Fix \(\ell\) and let \(P_b(x)=\sum_L x^L\dim N_b^{L,*}(K;k)\). Define \[
+ h=[x^\ell]P_b(x)^Q,\qquad c=[x^\ell]P_b(x^Q),\qquad u=(h-c)/p .
+\] Here \(h\) denotes a dimension just in this section. By §206, on this slice of \(H\) there are \(c\) singletons and \(u\) blocks of length \(p\). The point is to use the filtration drop without choosing any Jordan basis compatible with the filtration.
+
+\Needspace{90pt}\subsection{1. Interval bound and a sharp cost for the block model}\label{orbit-spacing-interval-bound-and-a-sharp-cost-for-the-block-model}
+
+For \(1\le m\le p\) one has \[
+            \dim(F_a H^\ell/F_{a-mB} H^\ell)\le m u+c .
+\] Indeed \(D^m\) sends the numerator into the denominator and its kernel on the entire slice has dimension \(m u+c\). Apply rank-nullity on the numerator. For \(m=1\) this says that \(B\) consecutive grades can hold at most one generator per block on average, counting the singletons as blocks. The estimate is on the surviving grades. The first page can have extra classes.
+
+For any real center \(\alpha\) it follows that \[
+ \sum_a |a-\alpha|\dim N_{bQ}^{\ell,a}(K;k)
+       \ \ge\ Bu\lfloor p^2/4\rfloor .
+\] To see this, sort the \(h\) associated grades with multiplicity as \(w_0\le\cdots\le w_{h-1}\). Whenever both indices exist and \(0<m<p\), one has \[
+                 w_{i+m u+c}-w_i\ge mB .
+\] Otherwise \(m u+c+1\) grades would fit inside \(mB\) consecutive integers. Put \(l=\lfloor p/2\rfloor\) and \(m=p-l\). Pair each \(i<lu\) with \(i+m u+c\). These are disjoint pairs between the first and the last \(lu\) indices. The sum of the two distances to any center dominates their gap, at least \(mB\). Summing uses \(lm=\lfloor p^2/4\rfloor\). The first page dominates the associated graded at each bidegree. This proves the claim. The constant is sharp for this rank and drop argument, by placing each full chain at \(0,B,\ldots,(p-1)B\) and all singletons at a median. No claim is made that this arrangement respects the other characters or comes from a knot.
+
+With \(d=\dim N_b(K;k)\), even if the center is chosen independently on every slice, summing gives the lower bound \[
+             \frac{Q}{p^2}\lfloor p^2/4\rfloor(d^Q-d).
+\] For \(p=2\) this is \(Q(d^Q-d)/4\). For \(b=1\) it is positive for every nontrivial knot. The estimate controls actual dimensions over the chosen field. It is distinct from the displacement comparison with the additive tensor degrees in §199.
+
+\Needspace{90pt}\subsection{2. In characteristic two the losses come in two sorts of pairs}\label{orbit-spacing-in-characteristic-two-the-losses-come-in-two-sorts-of-pairs}
+
+Suppose \(p=2\). Write \(\mathcal P_{bQ}(x,t)\) for the dimension polynomial of \(N_{bQ}\) in \((\ell,a)\), and \(\mathcal G(x,t)\) for that of §207 in its original, uncorrected grades. There are Laurent polynomials \(R_i,A_i\) with nonnegative integer coefficients, only finitely many nonzero, such that \[
+ \begin{aligned}
+ \mathcal P_{bQ}(x,t)={}&\mathcal G(x,t)
+    +\sum_{i\ge1}(1+xt^{-iM})R_i(x,t)\\
+    &+\sum_{i\ge0}(1+t^{-B-iM})A_i(x,t),\\
+ \sum_{i\ge0}A_i(x,1)={}&\bigl(P_b(x)^Q-P_b(x^Q)\bigr)/2.
+ \end{aligned}
+\] First count the ranks of the splitting differentials by their sources. By §204.4 their drops are positive multiples of \(M\) and \(\ell\) increases by one. This gives the first sum.
+
+Next regard \(H\) itself as a filtered space with square-zero map \(D\), preserving \(\ell\). Here is a direct justification of the second sum. On \(\operatorname{im}D\) take both the intersection filtration and the filtration by \(D(F_a H)\). These are stable under the dilations. In each character and \(\ell\) choose a basis simultaneously adapted to both flags. For two increasing flags this is done by extending bases inside each intersection from the sum of its two preceding intersections. The overlap of those two spaces is the preceding diagonal intersection, which gives the dimension count by induction. For a basis vector born at intersection grade \(v\) and image grade \(w\), choose a preimage in \(F_w\) in the source character, by projecting to that character. Then \(w-v\ge B\) and \(w-v\equiv B\bmod M\). These preimages form a filtered basis modulo \(\ker D\) since \(D\) identifies that quotient with its image equipped with the image filtration. Extend the image basis in the kernel by filtered representatives of \(G\). Together the three lists are a filtered basis of \(H\). Count each preimage and its image as a pair and use \(\operatorname{rank}(D\mid H^\ell)=u\). This proves both equalities.
+
+The second pairs remain in the same \(\ell\) degree. Treating them as ordinary Khovanov cancellations would give the wrong signs. The arithmetic constraints do not determine which pairings are induced by the knot.

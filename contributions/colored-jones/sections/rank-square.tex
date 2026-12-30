@@ -1,0 +1,48 @@
+\papersection{The common factor}{The common ideal in the two mirrors}{rank-square}
+The \hyperref[note-rank-fitting]{polygon formula (\S\ref*{note-rank-fitting})} has an exact version before convexification. Moreover, one factor occurs twice. It accounts for a part of the torsion that cannot contribute to \(\Upsilon\) at \textbf{any} parameter.
+
+\Needspace{90pt}\subsection{1. The factor and the grading}\label{rank-square-the-factor-and-the-grading}
+
+Use \(R=k[U,V]\) with \(k=\mathbb F_2\). Write \(C_0,C_1\) for the even and odd Maslov parts of the polynomial complex of §232. Keep the two gradings \((M,M-2A)\). Write \(B=E\oplus O\) for the even and odd parts of its finite torsion, and \(B'=E'\oplus O'\) for the mirror. The free quotient is the ideal \(J\subset R\) in even parity. For a finite module \(P\) put \(I(P)=\operatorname{Fitt}_0(P)\), with \(I(0)=R\), and let \(P^\vee\) denote its \(k\)-dual in negated bidegrees with transposed variable actions.
+
+\textbf{Proposed theorem.} In the \hyperref[note-rank-fitting]{duality convention (\S\ref*{note-rank-fitting})} there are identities \[
+ \begin{aligned}
+             E'&\cong E^\vee,\qquad I(E')=I(E),\\
+             I_{\mathrm{top}}(d)&= I(B)I(B')
+                      =I(E)^2 I(O) I(O').
+ \end{aligned}                                                    \tag{1}
+\] Here \(I_{\mathrm{top}}\) uses minors of size the rank over the fraction field, including the empty minor at rank zero. If the diagram convention interchanges the two variables in taking the mirror, apply basepoint exchange. It preserves Maslov parity because \(A\) is integral. We use \href{https://arxiv.org/pdf/1705.01117v2\#page=7}{Zemke's two gradings} and the polynomial homology description of \href{https://arxiv.org/pdf/1810.05125v2\#page=7}{Alishahi and Eftekhary} in the normalization of \hyperref[note-rank-mirror]{the mirror formula (\S\ref*{note-rank-mirror})}. The ideal \(J\) there has a different role from \(I(E)\).
+
+\Needspace{90pt}\subsection{2. Factoring through saturated images}\label{rank-square-factoring-through-saturated-images}
+
+Let \(S_i\subset C_i\) be the saturation of the incoming image, namely its fraction-field span intersected with \(C_i\). It lies in the cycles since the target of the next map is free. The quotient by the incoming image is exactly the torsion in that parity of homology. The submodule \(S_i\) is graded. Indeed it is the kernel of the map from cycles to Laurent homology, since inverting both variables kills exactly the torsion by §232.
+
+Here is a direct freeness argument. If \(Vx\in U S_i\) for \(x\in S_i\), then \(x=Uy\) in the free module \(C_i\) by coprimality, and \(y\in S_i\) by saturation. Thus \(V\) is injective on \(S_i/U S_i\). Lift a finite homogeneous basis modulo \((U,V)\). Its images form a basis over \(k[V]\) modulo \(U\), by repeated division by \(V\) for spanning and cancellation of \(V\) in a relation for independence. The same argument with \(U\) proves that the lifts form an \(R\)-basis. The divisions for spanning terminate because the corresponding grading is bounded above. Finiteness follows from Noetherianity.
+
+Write \[
+ d|_{C_1}=M_0N_1,\qquad d|_{C_0}=M_1N_0,
+\] where \(M_i:S_i\to C_i\) is inclusion and the \(N_i\) have degree \((-1,-1)\). Then \(\operatorname{coker}N_1=E\) and \(\operatorname{coker}N_0=O\). A star on a free map denotes \(R\)-dualization. Each \(N_i^*\) has saturated image. Indeed \(N_i\) surjects after inverting \(U\) and also after inverting \(V\), hence \(N_i^*\) is split injective in each localization. The unique fraction-field preimage of a polynomial vector in its span therefore has entries in \[
+                  R[1/U]\cap R[1/V]=R .
+\] Since \(M_i^*\) has full row rank, \(N_{1-i}^*\) identifies its source with the saturated image of the corresponding transposed differential. Consequently \(E'\) is \(\operatorname{coker}M_1^*\) and \(O'\) is \(\operatorname{coker}M_0^*\), with a shift of \((-1,-1)\) from the respective \(N_i^*\).
+
+Each minor of size the rank of \(M_iN_{1-i}\) factors as one maximal minor of each factor. All row and column choices occur independently. In the entire differential, interchanging the column blocks makes the matrix block diagonal. A nonzero minor of the full rank must use the rank of each block in both its rows and columns. This proves the product \(I(B)I(B')\), using block presentations of direct sums as in \href{https://stacks.math.columbia.edu/tag/07Z6}{the definition of Fitting ideals}. These arguments include rank zero with the stated convention.
+
+\Needspace{90pt}\subsection{3. The generically exact term}\label{rank-square-the-generically-exact-term}
+
+On the odd part there is no Laurent homology. Thus \(\ker N_1=S_1\), and writing \([a]\) for a shift adding \((a,a)\) gives a graded free resolution \[
+       0\longrightarrow S_1[-1]\xrightarrow{M_1} C_1[-1]
+       \xrightarrow{N_1} S_0\longrightarrow E\longrightarrow0.
+                                                                    \tag{2}
+\] Over the fraction field the maximal minors of \(N_1\) and the complementary maximal minors of \(M_1\) agree up to a common nonzero scalar. To see this, permute columns of the first matrix and the corresponding rows of the second, then use invertible basis changes at the two ends to obtain \((1\ P)\) and \(\binom{P}{1}\). Expansion along the identity columns or rows gives the same minors of \(P\) in complementary positions. Signs disappear over \(k\). Undoing the two end changes multiplies the lists by their respective determinants. Each original list generates the unit ideal upon inverting either variable since the relevant cokernels have finite length at the origin. Its gcd is therefore a unit. Clearing the common scalar in lowest terms shows that the scalar is a unit of \(R\). This proves the equality of the two ideals and completes the ideal part of (1).
+
+For the graded assertion, dualizing (2) computes \(\operatorname{Ext}^2_R(E,R)=E'[2]\). One can compute the same module directly. On \(R\otimes_k E\) resolve evaluation by the two commuting operators \(U-U_E,V-V_E\), where the subscripts denote the actions in \(E\). The first is injective by taking the leading \(U\) term, and its cokernel is \(k[V]\otimes_k E\) by division. There the second is injective by the same argument in \(V\), with cokernel \(E\). The two-step Koszul resolution is thus exact. Its dual has final cokernel the evaluation module for the transpose actions on \(E^\vee\), shifted up by \((2,2)\) from the top Koszul term. Hence \(E'[2]\cong E^\vee[2]\).
+
+\Needspace{90pt}\subsection{4. Where the Jones problem now sits}\label{rank-square-where-the-jones-problem-now-sits}
+
+Write \(h_P\) for the lower support of \(I(P)\) in the convention of §233. Direct sums give sums of supports. Equations (1) and \hyperref[note-rank-fitting]{the support formula (\S\ref*{note-rank-fitting})} yield \[
+        \Upsilon_K=h_O-h_{O'},\qquad
+        T_{p,q}/n=2h_E(q/n)+h_O(q/n)+h_{O'}(q/n).
+                                                                    \tag{3}
+\] Only the odd torsion is needed for the signed invariant. For \(a_2(K)\le0\), the even part alone detects triviality. Indeed \hyperref[note-rank-mirror]{the Euler identity (\S\ref*{note-rank-mirror})} gives \[
+            \dim E=\dim(R/J)+\dim O-a_2(K).
+\] If \(E=0\) then \(J=R\) and \(O=0\). The reduction by the two variables and genus detection give the unknot as there. Conversely the unknot has \(E=0\). Thus Jones detection is equivalent to forcing \(E=0\) at Jones one. The next section proves a gap in the possible size of this common factor. It does not force its vanishing.

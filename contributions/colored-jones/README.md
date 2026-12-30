@@ -10,6 +10,8 @@ Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wro
 
 [§300](sections/cup-covers.tex) compares two covers of a link exterior. A single failed test under the exact closing-arc identity would produce a nontrivial Jones-one knot. The construction in the last subsection explains why fixed Taylor precision at both signs of one is insufficient for that test. It does not satisfy the exact identity.
 
+[§301](sections/cup-paths.tex) tracks all meridians separately after filling. With $m$ pairs, order $m-1$ at one suffices for the branched-cover calculation and is sharp. At the same precision the exterior can lose homology. Both statements concern the whole vector. [Scope and stop condition](CHECKPOINT.md) · [Lean and paper checks](REVIEW.md).
+
 ## New starting points
 
 - **What survives capping the disk?** [§298](sections/gap-kernel.tex) compares the kernel of five-strand Burau to the kernel of capping. [§299](sections/gap-band.tex) gives a proposed formula for the binary knot Floer rank of a marked ribbon presentation. Jones detection on that presentation is equivalent to four-strand Burau faithfulness. Neither the kernel inclusion nor Jones detection is established here. [Review the geometric inputs](REVIEW.md).
@@ -290,6 +292,8 @@ python3 -B checks/geometric-spin.py 101 51
 
 The first two give the same coefficient list, from degree $-61$ to $62$. The third and fourth yield the tuples $(0,14,37,28)$ and $(0,99,54,37)$ modulo 101. See the [proof boundaries](REVIEW.md#review-of-parts-xxxvixxxvii) and [Lean identities](lean/PrimeChannels.lean).
 
+For §301.6, run `python3 -I -B checks/rim-paths.py`. The reduced integral chains vanish. The four nonzero binary entries all have mask 7. Both reported matching coordinates have quadratic coefficient $-16$ at $q=1$. This checks one six-strand example.
+
 For §141, run `python3 -B checks/marked.py` for the two contractions. The last lines should give $-120$ and $(-2,12)$.
 
 For §40, run `python3 -B checks/three_strands.py`. The planar matching calculation should give projected dimensions 1, 3, 2, 1 and the two displayed matrices over the field of order 23. Lean takes those matrices as input.
@@ -304,7 +308,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,000 declarations across 220 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,009 declarations across 222 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

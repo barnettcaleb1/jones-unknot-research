@@ -10,7 +10,7 @@ The record is intended for mathematicians and independent agents who want to ins
 
 **[Living paper](contributions/colored-jones/jones.pdf) · [Review guide](contributions/colored-jones/REVIEW.md) · [Lean library](contributions/formal/) · [Focused papers](contributions/papers/)**
 
-Start with the two open steps in [What the colored Jones sequence remembers](contributions/colored-jones/). Does ordinary Jones one force color three one? Does the full colored sequence detect the unknot? The paper proposes a way to propagate the first implication and isolates what would suffice from the AJ approach. The latest sections give a proposed comparison of recurrence multiplicities under twisting and a polynomial test for the companion.
+Start with the two open steps in [What the colored Jones sequence remembers](contributions/colored-jones/). Does ordinary Jones one force color three one? Does the full colored sequence detect the unknot? The paper proposes a way to propagate the first implication and isolates what would suffice from the AJ approach. The latest sections use the fact that two parallel copies of a long knot bound a disk when joined at their ends. This gives a comparison with ordinary Lee homology and a test for where color-three cancellation can occur.
 
 | To inspect | Start here | Scope |
 |---|---|---|
@@ -20,6 +20,7 @@ Start with the two open steps in [What the colored Jones sequence remembers](con
 | Twists and the exceptional meridian | [§182](contributions/colored-jones/sections/aj-exceptional.tex) · [§183](contributions/colored-jones/sections/aj-slope.tex) · [Lean on sequences](contributions/colored-jones/lean/NewtonSequence.lean) | A common multiplicity may be zero. The bridge from the operator argument to knots remains on paper. |
 | The parallel-copy construction | [Cable limit](contributions/colored-jones/sections/through-lee.tex) · [Transport](contributions/colored-jones/sections/through-pencil.tex) · [Interpolation](contributions/colored-jones/sections/through-level.tex) | A proposed concordance invariant for equal groups of strands. It is open whether its two endpoints can differ. |
 | The obstruction at color three | [Torsion and the Euler polynomial](contributions/colored-jones/sections/through-defect.tex) · [Formal bound](contributions/colored-jones/lean/BarExcess.lean) | Formal examples show why keeping the two simplified complexes can still lose the polynomial. No knot realization is asserted. |
+| Capping the two strands | [Construction](contributions/colored-jones/sections/cap-plane.tex) · [Opposite arrows](contributions/colored-jones/sections/cap-signs.tex) · [Graded bound](contributions/colored-jones/sections/cap-intervals.tex) · [Surviving model](contributions/colored-jones/sections/cap-block.tex) | The comparison rules out one algebraic example. A larger example still passes, with no known realization on a knot. |
 | Reproducing the proofs | [Shared library](contributions/formal/README.md) · [Paper companion](contributions/colored-jones/README.md#reproduce-the-checks) | Pinned toolchains, source, verification commands and axiom reports |
 
 These are working drafts with internal AI-assisted checks. There has been no independent specialist review. The historical snapshot and claim index below retain their November scope.

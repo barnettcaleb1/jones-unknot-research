@@ -14,6 +14,8 @@ Working paper 01, 29 December 2026. Project directed by Caleb Barnett. Codex wro
 
 - [§184](sections/through-lee.tex) computes a candidate stable cable invariant from the primitive Lee class. [§185](sections/through-pencil.tex) and [§186](sections/through-level.tex) interpolate between keeping and separating parallel strands. [§187](sections/through-defect.tex) identifies three contributions to the difference between color three and the square of the ordinary polynomial. Its last subsection gives formal examples where the two deformations alone miss the difference.
 
+- [§188](sections/cap-plane.tex) compares capping a doubled knot with separating it. The leading maps on reduced color three [anticommute](sections/cap-signs.tex). [§190](sections/cap-intervals.tex) bounds how many cancellations can occur in each grading range. [§191](sections/cap-block.tex) gives a formal complex that still escapes. The six Lean modules and their assumptions are listed in the [review guide](REVIEW.md).
+
 ## What can one ordinary polynomial tell us?
 
 Write $J_n$ for the reduced, zero-framed colored Jones polynomial in dimension $n$. Then $J_1=1$ and $J_2=V$. We separate two questions.
@@ -247,7 +249,7 @@ For §141, run `python3 -B checks/marked.py` for the two contractions. The last 
 
 For §40, run `python3 -B checks/three_strands.py`. The planar matching calculation should give projected dimensions 1, 3, 2, 1 and the two displayed matrices over the field of order 23. Lean takes those matrices as input.
 
-With [elan](https://github.com/leanprover/elan) and the pinned toolchain, the first command below checks six modules without Mathlib. The last command checks the full suite. The middle two commands fetch dependencies on a fresh installation.
+With [elan](https://github.com/leanprover/elan) and the pinned toolchain, the first command below checks eight modules without Mathlib. The last command checks the full suite. The middle two commands fetch dependencies on a fresh installation.
 
 ```sh
 cd lean
@@ -257,7 +259,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 472 declarations across 116 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 510 declarations across 122 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The paper checker accepts `--jobs 3` for concurrent compilation. Each source waits for its local imports. The default uses one process and the axiom record has the same order either way.
 

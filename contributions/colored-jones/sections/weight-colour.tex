@@ -1,0 +1,71 @@
+\papersection{A planar saddle}{Recovering the two colours of a saddle}{weight-colour}
+The \hyperref[note-weight-lift]{deformed polygon operations (\S\ref*{note-weight-lift})} give the old band maps modulo \(H\). This leaves an ambiguity. A split could acquire a term \(H\) times the unit. We determine its coefficient by testing an ordinary Heegaard Floer summand.
+
+\Needspace{90pt}\subsection{1. The vertex module}\label{weight-colour-the-vertex-module}
+
+For a planar vertex \(f\), let \(C_f\) be the deformed alpha-to-beta complex. Write the variables of its link pairs as \(Y_i\) with \(Y_1=X\) on the marked circle. The claimed homology, with its module structure, is \[
+      R[\{y_i\}_{i\ne1}]/(y_i^2+Hy_i),\qquad
+      y_i=Y_i+X,\quad y_1=0.                                      \tag{1}
+\] At \(H=0\), \href{https://arxiv.org/pdf/2505.01914v1\#page=26}{Nahm, Proposition 6.5 and §11.5} give a free basis over \(k[X]\) of square-free monomials in the unmarked \(Y_i\) on the top class \(1\). Lift this top cycle. After division by \(H^j\) the obstruction in the old homology has degree \(\deg(1)+j-1\). It vanishes for \(j>1\). For \(j=1\) it is a sum of point actions, all zero by the grading argument in \href{https://arxiv.org/pdf/2505.01914v1\#page=53}{the proof of Lemma 11.20}. This again gives a polynomial lift. Send the square-free basis to the corresponding multiples of the lifted cycle. The cone is acyclic by reduction modulo \(H\) and the upper grading bound of §239. This proves freeness even with extra free pairs.
+
+All \(P_i\) act alike on homology. Use a path between points in pairs \(i,1\) and weight each disk by intersection with the attaching-side boundary as in \href{https://arxiv.org/pdf/2505.01914v1\#page=16}{Nahm, §3.2}. This intersection number adds on broken disks. Counting ends with the new point weights gives the same homotopy, with the two endpoint degenerations contributing \(P_i+P_1\). This proves \(Y_i(Y_i+H)=X(X+H)\) on homology and establishes (1). The change from \(Y_i\) to \(y_i\) is triangular on the square-free basis.
+
+\Needspace{90pt}\subsection{2. Detecting mismatched colours}\label{weight-colour-detecting-mismatched-colours}
+
+Over \(k(X,H)\), (1) is the algebra of functions on choices \(\epsilon_i\in\{0,1\}\), with \(Y_i=X+\epsilon_i H\) and \(\epsilon_1=0\). Extend a colour constantly around its circle. For an edge \(f<g\) we claim that an entry can be nonzero only if the colours agree on \textbf{every segment outside the crossing balls}, including segments untouched by the band.
+
+Checkerboard colour the original projection and direct each exterior arc with black on the left. Both planar smoothings follow these directions, because around a crossing the directions alternate in and out. Order the two physical points in each ball so that selecting the point of weight \(Y_i\) as the ordinary basepoint gives this direction on the beta side of an alpha-beta diagram. This depends only on the local segment. The other choice reverses the direction. A pair active at both ends acts on both sides of the triangle, so different labels there already give a zero entry. Assume all shared labels agree.
+
+Consider the beta-to-beta complex of the edge before applying the triangle map. Specialize \[
+       H=1,\quad X=0,\quad P_i=0,\quad
+       Y_i=\epsilon_i\quad\text{for active pairs}.
+\] There is one zero weight and one unit weight per active pair. At inactive pairs choose either point to have weight zero and the other weight one. Equality of their multiplicities makes this the specialization \(P_i=0\). Thus we count precisely disks missing all selected zero points. We still use the generators in the original \(c_1=0\) summand.
+
+By \href{https://arxiv.org/pdf/2505.01914v1\#page=7}{Nahm, Remark 2.5, (2.1)}, the ordinary first Chern class for these generators is, up to overall sign, the dual of the oriented link of the beta pair. The ambient manifold is the double of the handlebody of \href{https://arxiv.org/pdf/2505.01914v1\#page=23}{§5.2}, a connected sum of copies of \(S^1\times S^2\). On an exterior segment take a transverse disk of its tube away from the crossing balls and the paired points. The feet of the additional handles may be chosen away from the test disks. Double the disk. On each side the path joining the points of a link pair follows its resolved circle cut at the ball, and the short paths at free pairs make no contribution. The two copies of the handlebody have opposite roles, so intersection with the doubled sphere is the \textbf{difference} of the directed traversals. One mismatch gives \(\pm2\). Winding the diagram does not change this pairing. The Chern class is integral even though the chain coefficients have characteristic two.
+
+Here are details justifying the use of ordinary hat homology.
+
+\begin{itemize}
+\tightlist
+\item
+  With one selected point per region the ordinary index of a periodic domain is its Chern pairing plus twice the total selected multiplicity. This follows also by placing a second point immediately beside each selected point, with both attaching systems using the short free arc, and applying Remark 2.5 and \href{https://arxiv.org/pdf/2505.01914v1\#page=8}{Lemma 2.11}. In the original diagram the index equals the total multiplicity at all paired points in our summand. Thus a nonzero periodic domain avoiding the selected points with zero ordinary Chern pairing has zero total original multiplicity and has both signs by the original admissibility.
+\item
+  Tube the selected points to a single point as in \href{https://arxiv.org/pdf/math/0512286v2\#page=43}{Ozsváth and Szabó, proof of Theorem 4.5}. Remove small disks there and glue in a punctured sphere with as many boundary circles, placing the single point in it. This adds one \(S^1\times S^2\) per excess point. The generators are unchanged. Domains missing the new point vanish on the inserted region and correspond to the old domains missing all selected points, with the same disk counts by the restriction argument there. This local argument uses no homology-sphere calculation. A connecting domain can be normalized by subtracting its constant multiplicity on the inserted region, then restricted. Thus each ordinary structure in the tubed diagram meeting the selected set lies wholly in it.
+\item
+  The detecting sphere still gives a nonzero pairing. Represent it by a periodic domain in the original diagram and subtract complementary attaching-side regions to set all selected multiplicities to zero. Each such capped region bounds a cut-handlebody ball and contains just one selected point. Extend by zero. The index is unchanged since the domain is zero at the surgery disks and the local corner data are unchanged. The ordinary index formula now gives the same nonzero pairing. Conversely a periodic domain vanishing on the inserted region with zero pairing restricts to one of index zero. This transfers weak admissibility to the tubed diagram.
+\end{itemize}
+
+By the \href{https://arxiv.org/pdf/math/0105202v4\#page=11}{ordinary calculation for \(S^1\times S^2\)} and the connected sum formula there, Theorem 1.5, every such summand has zero hat homology. The specialized beta complex is therefore acyclic at a mismatch.
+
+\Needspace{90pt}\subsection{3. Passing back to the generic entry}\label{weight-colour-passing-back-to-the-generic-entry}
+
+A zero at one point of parameter space would not suffice for a matrix coefficient. Instead lift a contracting homotopy of the \textbf{whole} specialized beta complex. Let \(d\) be the differential over its polynomial ring and \(h\) any matrix lifting that contraction. Put \(L=dh+hd\). Then \(L\) commutes with \(d\) and reduces to the identity at the point. With \(B=\operatorname{adj}(L)\) we have \[
+       \det(L)(dB-Bd)=0,\qquad
+       d\big(\det(L)hB\big)+\big(\det(L)hB\big)d=\det(L)^2 I.
+\] The first equality follows by multiplying \(dL=Ld\) by \(B\) on both sides. Thus the polynomial \(s=\det(L)^2\) kills the lifted edge class and takes value one at the test point.
+
+In the triangle map each active variable can be moved to the input if active there, or to the output if active there. In the first case move it \textbf{before} taking any coefficient in a forgotten variable. The common \(P_i\) are scalars and act as \(X(X+H)\) by §1 above. Thus the generic entry is annihilated by \(s\) evaluated at these products and \(Y_i=X+\epsilon_i H\). This is a nonzero polynomial by its value at \((X,H)=(0,1)\). The entry vanishes over the fraction field. This argument makes no flatness assumption about the specialization.
+
+\Needspace{90pt}\subsection{4. The coefficient of the unit}\label{weight-colour-the-coefficient-of-the-unit}
+
+For a merge the image of \(1\) has degree zero relative to the target unit and reduces to \(1\) at \(H=0\), so it equals \(1\). For a split the only possibilities by degree and the known reduction are \[
+                      1\longmapsto y_i+y_j+cH,\qquad c\in k .
+\] Indeed the original split is \(Y_i+Y_j\) and the two copies of \(X\) cancel. Use the full reduction over \(k[X]\) here. An output with the two new colours different admits no matching input. Such an output exists even when one of the two is marked. Its value is \((1+c)H\), so \(c=1\).
+
+Every output has at most one compatible input. The value on \(1\), the sum of the input idempotents, thus specifies the whole matrix. For a merge this is ordinary multiplication, and for a split it is comultiplication with \[
+                  \Delta(1)=y_i+y_j+H,\qquad \Delta(y)=y_i y_j .
+\] These have exactly the required values at equal and unequal colours. Use \(y_1=0\) whenever the mark is involved. The unaffected factors are identities. Since both modules are free, equality descends to \(R\). These are the reduced Bar-Natan edge maps.
+
+\Needspace{90pt}\subsection{5. Transferring to a finite complex}\label{weight-colour-transferring-to-a-finite-complex}
+
+The vertex complexes are free over \(R\), possibly of infinite rank, with free homology. They split onto that homology. Indeed if \(Z,B\) are cycles and boundaries then \(Z\cong B\oplus H(C_f)\) and \(0\to Z\to C_f\to B\to0\) is exact. Dimension shifting gives \(\operatorname{Ext}^1(B,-)=\operatorname{Ext}^3(B,-)=0\). For the last equality the two-operator free resolution of §235.3 works on any \(R\)-module, by division by the two monic operators without a finiteness assumption. Thus the images are projective. Take the required homogeneous parts of splittings for both gradings. The same argument splits the acyclic comparison cones.
+
+For clarity about reduction, on a marked factor the quotient identifying \(y_1\) with zero is free of rank one over \(k[H]\). Multiplication by \(y_1+H\) identifies it with the ideal generated by \(y_1+H\) after the compensating quantum shift. The substitution \(y\mapsto y+H\) on every circle interchanges this ideal with the ideal of the dot and preserves multiplication and comultiplication. For the latter check on \(1\) and \(y\) using the displayed formulas. Thus using the shifted dot subcomplex gives the same normalized reduced theory.
+
+Now transfer along the vertex contractions by the finite height expansion in \hyperref[note-rank-minus]{the marked argument (\S\ref*{note-rank-minus})}. Each additional off-vertex term strictly increases height, so the height-one part is unchanged on vertex homology. The degree \(-1\) in \(D\) and preservation of \(a\) modulo two give an odd change of height, including the coefficient gradings. The relative parity shift is fixed by the Euler rank. Even minus odd is one in the reduced cube and one for Maslov parity on the knot side, where the generic line is even. This finishes the proposed comparison.
+
+\Needspace{90pt}\subsection{6. What the construction would and would not identify}\label{weight-colour-what-the-construction-would-and-would-not-identify}
+
+The height filtration has only finitely many levels, so its spectral sequence converges without a completion in either variable. The contractible complements in the transfer split over \(R\). Hence setting a variable equal to zero on the resulting chain equivalence is legitimate even when that substitution is not flat. This is stronger than having an equality of homology modules before specialization.
+
+The edge calculation identifies the first differential on vertex homology. It does not transport the full quantum and homological bigrading to polynomial knot Floer homology. In particular one cannot freely identify an individual reduced Bar-Natan generator with a specified Alexander degree. The next arguments use only the surviving grading and parity, and the fact that every other contribution to the differential has strictly greater height. The geometric ingredients above remain subject to external review.

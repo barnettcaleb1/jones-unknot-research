@@ -1,0 +1,38 @@
+\papersection{The two actions}{How the two basepoint actions meet}{weight-action}
+The comparison proposes more than the \hyperref[note-weight-cost]{length inequalities (\S\ref*{note-weight-cost})}. In the height filtration the two derivative actions on hat knot Floer homology have the same first term. This is a restriction on their joint behaviour, even if the height filtration itself depends on the original diagram.
+
+\Needspace{90pt}\subsection{1. Transferring again}\label{weight-action-transferring-again}
+
+Start with the finite model of §§239--240. Split the constant height-one differential onto its homology over \(k\) using homogeneous bases. This is reduced Khovanov homology of the mirror. In the contraction the inclusions and projections have height zero and the contracting homotopy has height \(-1\) and preserves \(a\). Transfer the remaining perturbation to the surviving slots. A constant perturbation term raises height by at least three. Every term with positive polynomial degree raises it by at least one.
+
+Here finiteness requires a second argument. In a product alternating perturbations and homotopies, every constant step paired with a homotopy raises height at least two, and any other such step does not lower height. So the number of constant steps is bounded. Positive-degree steps increase the total polynomial degree. This is bounded too, because the composite has fixed collapsing degree and the finite set of source and target slots has bounded grading. Thus the usual inverse series for the contraction in \hyperref[note-rank-minus]{the first transfer (\S\ref*{note-rank-minus})} terminates over the polynomial ring.
+
+Write the result through degree one as \[
+              d=d_0+U F+V G \pmod{(U,V)^2}.
+\] On the surviving slots \(d_0\) raises height at least three. Both \(F,G\) raise height at least one. In order to contribute to their height-one part no constant perturbation is possible. There is then just one polynomial input. In that height one sees only the original Bar-Natan differential, which uses \(U+V\). Consequently \[
+                 F_{[1]}=G_{[1]}=\beta,\qquad
+                 F+G\ \text{raises height at least three}.         \tag{1}
+\] Here \(\beta\) is the map on reduced Khovanov homology obtained by lifting a cycle modulo \(H^2\), taking the Bar-Natan differential, dividing by \(H\) and reducing modulo \(H\). The equality follows by projecting the linear term on the chosen cycle representatives. The jump from one to three uses height parity.
+
+\Needspace{90pt}\subsection{2. On the abutment}\label{weight-action-on-the-abutment}
+
+Use the decreasing filtration by slots of height at least \(j\), then its image filtration on \(H(d_0)\). The latter is hat knot Floer homology with the gradings collapsed as in §239. Both \(F\) and \(G\) commute with \(d_0\) by the linear coefficients of \(d^2=0\). They induce the basepoint operators \(\Phi,\Psi\) at the origin. Indeed differentiation of any polynomial chain comparison \(i\) gives \[
+              d_U i+i d'_U=d i_U+i_U d'
+\] when \(di=id'\), and similarly for \(V\). Thus the induced derivative maps are intertwined after reduction at the origin. This is the argument of \hyperref[note-rank-fork]{the exchange calculation (\S\ref*{note-rank-fork})}, using \href{https://arxiv.org/pdf/1705.01117v2\#page=7}{Zemke, Definition 2.2 and Lemma 2.8}.
+
+The coefficient of \(U^2\) in \(d^2\) makes \(F^2\) null-homotopic for \(d_0\). Therefore \[
+            \Phi\Psi=\Phi(\Phi+\Psi)
+                  \quad\text{raises filtration at least four}.   \tag{2}
+\] In particular \(I^2-1\) raises filtration at least four by the exchange square of §227. We do not require \(I\) itself to preserve this filtration. If the product acts nontrivially, the original reduced binary Khovanov table must have two slots on one diagonal \(a-h\) with heights of the same parity at least four apart. Indeed the two derivative coefficients preserve the collapsing grading, the product preserves height parity, and passage to a subquotient cannot create an occupied filtration step. If the height-one operator \(\beta\) vanishes identically, the same proof gives separation at least six.
+
+\textbf{A rank bound.} Fix a collapsing grading and one height parity. Write \(n_h\) for the Khovanov dimensions there, and \(r\) for the rank of \(\Phi\Psi\) on the corresponding summand of the abutment. Then for every integer \(j\) \[
+               r\le \sum_{h<j} n_h+\sum_{h\ge j+4} n_h .           \tag{3}
+\] Indeed if \(P_j\) denotes the induced filtration, the image from \(P_j\) has dimension at most \(\dim P_{j+4}\) and the remaining contribution has dimension at most the codimension of \(P_j\). The associated graded of the abutment is a subquotient of the original slots at each height, proving (3). Apply the shift argument on both parities together before restricting the product, since each of the two actions exchanges parity. When \(\beta=0\) use \(j+6\) in place of \(j+4\). Neither form asks for a splitting of the abutment by height.
+
+\Needspace{90pt}\subsection{3. An obstruction which survives}\label{weight-action-an-obstruction-which-survives}
+
+The shift four is attained in the algebraic setting. Use the \hyperref[note-rank-cube]{Koszul example (\S\ref*{note-rank-cube})} with \(b=x+y\) and order the slots as \(z,x,b,c\). Assign \(h=a=0,1,3,4\) respectively. In the new basis \[
+              dz=H x+V b,\qquad dx=V c,\qquad db=H c .
+\] All height-one entries are \(H\) and the other entries jump three. At the origin \(\Phi\Psi\) sends \(z\) to \(c\). This basis change preserves Alexander parity, though it need not preserve the integral Alexander grading.
+
+Take also the conjugate copy exchanging the variables, translate both copies by the subsets of §238.3, and add the free line. Use the original polynomial gradings before the change of basis for the exchange argument. In the translated basis the height-one entries remain \(H\) and the higher jumps remain three. The opposite height parities at fixed \(a\) cancel in the Euler sum, as do the opposite Maslov parities at fixed Alexander grading. The height-one differential has only length-one bars on the added blocks. Thus even this common linear term and a nonzero product are consistent with both formal Euler polynomials being one. This example supplies neither a planar Bar-Natan cube nor a knot. It leaves the geometric realization question open.

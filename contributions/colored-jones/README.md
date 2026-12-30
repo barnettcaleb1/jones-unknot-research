@@ -6,6 +6,8 @@ Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## New starting points
 
+- **Factoring scalars.** [§244](sections/scalar-ideal.tex) tests whether a scalar on the polynomial knot complex factors through cycles. [§245](sections/scalar-line.tex) compares the torsion orders of Juhász, Miller and Zemke. These arguments are independent of Part LIX. Given the two-weight comparison, [§246](sections/scalar-origin.tex) fixes the grading, [§247](sections/scalar-height.tex) uses a path of bars to bound chain torsion, and [§248](sections/scalar-axis.tex) locates degrees forced by a difference between concordance invariants.
+
 - **Keeping the marked points separate.** [§239](sections/weight-lift.tex) and [§240](sections/weight-colour.tex) propose a deformation of Nahm’s resolution cube. If the geometric construction holds, [§241](sections/weight-minors.tex) gives a test on each determinantal ideal, [§242](sections/weight-cost.tex) charges Bar-Natan torsion for every slope change of Upsilon, and [§243](sections/weight-action.tex) bounds the rank of the product of the two basepoint maps. The last section gives a formal example of the remaining gap. [Review priorities and Lean coverage](REVIEW.md).
 
 - **What cancels under reflection.** [§235](sections/rank-square.tex) identifies an even Maslov module whose contribution disappears at every parameter of Upsilon. [§236](sections/rank-hidden.tex) proposes lower bounds on this hidden contribution at vanishing second Conway coefficient. [§237](sections/rank-cuts.tex) tests Jones coefficients using the odd quantum histogram and the individual torsion lengths. [§238](sections/rank-cube.tex) shows why adding degree tests alone can fail, even on every tensor power. [Review guide](REVIEW.md) · [Determinantal identity](lean/IdealFactor.lean) · [Interval bound](lean/Windows.lean) · [Formal example](lean/ShiftCube.lean).
@@ -280,7 +282,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 795 declarations across 178 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 813 declarations across 183 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

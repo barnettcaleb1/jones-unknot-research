@@ -1,0 +1,41 @@
+\papersection{Intervals in the torsion}{Intervals forced in Bar-Natan torsion}{scalar-axis}
+Assume §§239--240, put \(s=-s_2(mK)/2\) and write \(\tau=\tau(K)\). In reduced binary Bar-Natan homology of the mirror give \(H\) degree \(-1\) in \(D=q/2-h\). We count the individual elements of a homogeneous bar basis over \(k\), including all powers up to but excluding the length of the bar.
+
+\textbf{Proposed interval test.}
+
+\begin{itemize}
+\tightlist
+\item
+  If \(\tau>s\), each integer in \([-\tau,-s-1]\) occurs as \(D\) of a torsion element in odd height at least three.
+\item
+  If \(\tau<s\), each integer in \([-s+1,-\tau]\) occurs as \(D\) of a torsion element in even height at most minus two.
+\end{itemize}
+
+In the first case the elements can be chosen in nondecreasing height as the degree decreases. In the second they can be chosen in nonincreasing height as the degree increases. The location is additional to the numerical cost \(|s-\tau|\) in \hyperref[note-weight-cost]{§242 (\S\ref*{note-weight-cost})}. There is no assertion when the two integers are equal.
+
+\Needspace{90pt}\subsection{1. The axis pole}\label{scalar-axis-the-axis-pole}
+
+Use \hyperref[note-scalar-height]{the normalized projection (\S\ref*{note-scalar-height})} and set \(U=0\), \(H=V\). The localization used to define \(\xi,\eta\) allows this substitution with \(V\) inverted. Their pairing remains one. Let \(p_*\) be the least nonnegative integer clearing the denominator of the resulting \(\xi\). The cycle \(V^{p_*}\xi\) survives after localization, so represents a nontorsion class over \(k[V]\). Its degree \(-s-p_*\) is at most the degree \(-\tau\) of the generator of the free quotient by §246. Therefore \[
+                            p_*\ge\tau-s.
+\] For the dual the analogous bound is \(r_*\ge s-\tau\). These inequalities apply after specialization. A large pole before specialization need not survive on the axis.
+
+\Needspace{90pt}\subsection{2. Crossing a prescribed degree}\label{scalar-axis-crossing-a-prescribed-degree}
+
+Suppose \(\tau>s\). Choose an entry of the specialized \(\xi\) of pole order \(p_*>0\). Expand the inverse of \(\Delta\) in §247 by forward substitution. There must be a surviving term of that pole order. Every nonzero matrix coefficient on the axis is a monomial by the \(D\)-grading. Select such a term and follow its path, starting at \(x\) and visiting sources \(u_i\) through their targets \(v_i\). Write \(d_i\) for the signed pole order at a visited source, so the coefficient there in this term is \(V^{-d_i}\). Use \(d_{\rm prev}=0\) before the first step. At each step multiplication by a polynomial followed by division by \(V^{l_i}\) gives \[
+          d_i-d_{\rm prev}\le l_i,\qquad
+          D(u_i)=-s-d_i,\qquad D(v_i)=-s-d_i+l_i-1 .
+\] The degree follows because every step of the inverse combined with one differential has degree zero.
+
+For \(0\le j<\tau-s\), take the first step with \(d_i>j\). Regressions in the pole order are allowed. Then \[
+          1\le d_i-j\le l_i,\qquad
+          D(H^{l_i-d_i+j}v_i)=-s-j-1.
+\] This power lies inside a positive length Bar-Natan bar, since its exponent is between zero and \(l_i-1\). Here \(v_i\) is viewed back in the height-one splitting. All the sources in this path have even height at least two, giving the target height assertion. First passages through increasing thresholds occur in order.
+
+\Needspace{90pt}\subsection{3. Reversing the arrows}\label{scalar-axis-reversing-the-arrows}
+
+If \(s>\tau\), apply the path argument to the algebraic dual with opposed heights and degrees. The survivor now has degree \(s\) and the free axis degree is \(\tau\). An original bar \(u\to H^l v\) becomes \(v^*\to H^l u^*\). Its dual target has height \(-h(u)=1-h(v)\). Moreover \[
+               D(H^i u^*)=-D(H^{l-1-i}v)
+               \qquad (0\le i<l),
+\] since \(D(v)=D(u)+l-1\). Thus the dual odd targets in heights at least three give original even targets at most minus two. The dual degrees \(s-j-1\) become \(-s+j+1\), as required.
+
+The height restriction used a gap between jumps one and three. The lists of lengths alone forget that gap and the ordering. Conversely the interval test can be empty even for a large complex, for instance when \(s=\tau=0\). It gives no reason by itself why a Jones polynomial equal to one would force the complex to contract to a line.

@@ -1,0 +1,43 @@
+\papersection{Paths of bars}{Bounding chain torsion by paths of bars}{scalar-height}
+Assume §§239--240. The \hyperref[note-weight-minors]{minor bounds (\S\ref*{note-weight-minors})} sum all the exponents in a parity block. Inverting a triangular matrix gives a different bound. At a fixed height only one exponent at a time is charged, even if there are many parallel bars. Combining this observation with \hyperref[note-scalar-line]{compression to a line (\S\ref*{note-scalar-line})} gives a conditional comparison between reduced binary Bar-Natan bars and the two-variable chain torsion order.
+
+\Needspace{90pt}\subsection{1. A triangular inverse}\label{scalar-height-a-triangular-inverse}
+
+Use \(R=k[U,V]=k[X,H]\) with \(X=U\), \(H=U+V\). In the basis of \hyperref[note-scalar-origin]{§246 (\S\ref*{note-scalar-origin})} for the height-one part write its arrows as \[
+                u_i\longmapsto H^{l_i}v_i
+\] and its survivor as \(x\). Let \(h_i=h(u_i)\), so \(h(v_i)=h_i+1\). We keep the arrows with \(l_i=0\). This change of basis is homogeneous in height and quantum grading, so all other jumps of the full differential \(d\) are still odd and at least three.
+
+Let \(L\) include the source slots and \(P\) project to the target slots, each indexed by \(i\). Form the square matrix \(\Delta=P d L\). Draw an arrow \(j\to i\) for each nonzero off-diagonal entry \(\Delta_{ij}\). It implies \[
+                   h_i\ge h_j+2,\qquad h_i\equiv h_j\bmod 2 .
+\] Write \(m\) for the maximum sum of the \(l_i\) along any directed path, including singletons and the empty path. Let \(b_h\) be the maximum length of a bar whose target is at height \(h+1\), with zero for an empty set. We have \[
+             m\le \max_{\epsilon=0,1}\sum_{h\equiv\epsilon\bmod2} b_h .
+                                                                    \tag{1}
+\] The right side uses only the bigraded torsion of reduced Bar-Natan homology of the mirror. The graph and hence \(m\) can depend on all the choices of model and basis.
+
+The diagonal of \(\Delta\) consists of \(H^{l_i}\). Over \(R[1/H]\) put \(S=L\Delta^{-1}P\). For a polynomial column \(z\), solve \(\Delta y=z\) in height order. If \(m_i\) is the largest path sum ending at \(i\), then \(H^{m_i} y_i\) is integral. Indeed \(m_i\ge l_i\) and \(m_i\ge l_i+m_j\) for every incoming arrow. Multiply the equation by \(H^{m_i-l_i}\) and use the earlier rows. Thus \(H^m S\) is polynomial.
+
+We have \(S d S=S\) and \(S^2=0\). Moreover \(d S d=d\). In fact over the fraction field \(d L\) has independent columns numbering exactly the rank of \(d\), by the rank equality of §246. They form a basis of the image and \(dS\) fixes them. The resulting identity holds already in the localization. Clearing gives \[
+                            H^m\in\mathcal I(C).                    \tag{2}
+\] We used the model with the collapsed grading to get this equation. Transfer by homotopy as in §244 before separating bidegrees on the polynomial knot complex.
+
+\Needspace{90pt}\subsection{2. A bound in terms of the bar lengths}\label{scalar-height-a-bound-in-terms-of-the-bar-lengths}
+
+Write \(n,c\) for the two orders in §245. If \(m=0\), (2) detects the unknot. For \(m>0\), \[
+                   n\le 2m-1,\qquad c\le 3m-1.                    \tag{3}
+\] Indeed (2) in the monomial ideal forces \(U^m,V^m\in\mathcal I\). Every monomial of degree \(2m-1\) is divisible by one of them. Every monomial of degree \(3m-1\) is divisible by \(U^{2m}\), \(V^{2m}\) or \(U^m V^m\). Use the square inclusion of §245. If \(m=2^j-1\), all coefficients in \((U+V)^m\) are odd by the binary product formula. This gives \(n\le m\) and \(c\le 2m\). One may use any upper bound from (1) in place of \(m\) since (2) then still holds. In particular a large number of equal short bars in a single row need not increase this upper bound.
+
+\Needspace{90pt}\subsection{3. A normalized cycle and its dual}\label{scalar-height-a-normalized-cycle-and-its-dual}
+
+There is more information in the same inverse. Let \(x^*\) extract the coefficient of \(x\) and set \[
+       \Pi=1-dS-Sd,\qquad
+       \xi=\Pi x=x+Sdx,\qquad \eta=x^*\Pi=x^*+x^*dS .
+\] The plus signs use characteristic two. The two complementary summands \(dS,Sd\) are orthogonal idempotents, each of rank the number of pairs. Thus \(\Pi\) is a rank-one projection with \(d\Pi=\Pi d=0\). Since \(x^*\Pi x=1\), over the fraction field and hence over \(R[1/H]\), \[
+               \Pi=\xi\eta,\qquad \eta\xi=1 .
+\] Let \(p,r\) be the least nonnegative exponents clearing the denominators of \(\xi,\eta\) respectively. The pole order of the outer product is exactly \(p+r\), since any two worst entries give one entry with this pole and \(H\) is prime. Thus \(p+r\le m\). This is a joint bound on the two costs.
+
+Put \(s=-s_2(mK)/2\), so \(D(x)=-s\). By §246 the degrees on the knot and dual sides of \(H^p\xi,H^r\eta\) are \(-s-p,s-r\). Their coordinates on the generic line are in \(J,J'\) by §232 and have product \(H^{p+r}\). They are individually homogeneous in the collapsed grading, and \(R\) has only the unit one. Unique factorization therefore gives \[
+           H^{p+s}\in J,\qquad H^{r-s}\in J',\qquad
+           p+s\ge0,\quad r-s\ge0 .                                 \tag{4}
+\] The evaluation pairing used here is unchanged by the homotopy equivalence of the model and its dual.
+
+In \(\xi-x\) only paths with even \(h_i\ge2\) occur. Indeed \(d x\) has height at least three and the inverse proceeds forward. In \(\eta-x^*\) only paths with odd \(h_i\le-3\) occur, since the last source reaches \(x\) by a jump of at least three. Thus \(p,r\) are separately bounded by the corresponding restricted path maxima. Equations (1) and (4) use different information from the same bars. Neither equates the full complex with a direct sum of its height-one pairs.

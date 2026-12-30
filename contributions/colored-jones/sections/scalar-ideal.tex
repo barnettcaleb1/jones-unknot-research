@@ -1,0 +1,35 @@
+\papersection{Scalars and cycles}{Which scalars factor through cycles?}{scalar-ideal}
+Our question is how to measure the part of a knot complex that cannot be recovered from its generic homology line. In this section and the next we work directly over the polynomial ring. Neither section needs the proposed \hyperref[note-weight-lift]{comparison of weights (\S\ref*{note-weight-lift})}.
+
+\Needspace{90pt}\subsection{1. A linear equation}\label{scalar-ideal-a-linear-equation}
+
+Use the conventions of \hyperref[note-rank-mirror]{the mirror formula (\S\ref*{note-rank-mirror})}. Thus \(R=k[U,V]\), \(k=\mathbb F_2\), and the finite free polynomial knot complex \(C\) of a knot in \(S^3\) has differential \(d\) of bidegree \((-1,-1)\) in \((M,M-2A)\). The variables have bidegrees \((-2,0),(0,-2)\). Define \[
+       \mathcal I(C)=\{a\in R:\ d S d=a d\text{ for some matrix }S\}.
+\] This ideal can be computed by solving linear equations degree by degree. It is monomial. Indeed the assignment \(S\mapsto d S d\) is homogeneous, and distinct monomials have distinct bidegrees. For a monomial \(a\) one can take \(S\) of degree \(\deg a+(1,1)\).
+
+\textbf{Factorization criterion.} A scalar belongs to \(\mathcal I(C)\) if and only if its action on \(C\) factors up to chain homotopy through a finite free module with zero differential. Here maps may be ungraded. For a monomial they can be taken homogeneous with shifts on the intermediate summands.
+
+Write the proposed factorization as \[
+        a\,1_C=G F+dS+Sd,\qquad Fd=dG=0 .                         \tag{1}
+\] Left multiplication by \(d\) gives the matrix equation. Conversely fix a solution and set \(B_a=a\,1_C-dS-Sd\). Both \(dB_a\) and \(B_a d\) vanish. The cycles \(Z=\ker d\) are graded free. In fact they are saturated in \(C\) since \(C/Z\) embeds in a free module, and the two-variable freeness argument of \hyperref[note-rank-square]{§235.2 (\S\ref*{note-rank-square})} applies verbatim. Take \(G\) to be the inclusion in a homogeneous basis of \(Z\) and \(F\) to be \(B_a\) with target restricted to \(Z\). Injectivity gives \(Fd=0\). This proves (1), including the grading statement. The two-variable assumption matters here. For an arbitrary coefficient ring we have not supplied a free module of cycles.
+
+Transporting (1) along mutually inverse homotopy equivalences shows that the ideal depends only on the homotopy type. This also works if one forgets the bigrading on a model before transporting the equation. Transposition preserves the ideal directly. Thus for a mirror we get the same ideal, up to the convention for interchanging basepoints.
+
+\Needspace{90pt}\subsection{2. Bounds from opposite sides of each block}\label{scalar-ideal-bounds-from-opposite-sides-of-each-block}
+
+Let \(B=E\oplus O\) and \(B'=E'\oplus O'\) be the polynomial torsion of the knot and its dual, split by even and odd Maslov parity. Let \(J,J'\subset R\) be the respective homology images in the Laurent lines, identified dually as in §232. For an \(R\)-module \(L\) write \(\operatorname{Ann} L\) for its annihilator. We obtain \[
+ \begin{aligned}
+   \operatorname{Ann} E\,(\operatorname{Ann} O\cap\operatorname{Ann} O')
+        &\subseteq\mathcal I(C),\\
+   \mathcal I(C)&\subseteq
+       \operatorname{Ann} B\cap\operatorname{Ann} B'\cap JJ'.
+ \end{aligned}                                               \tag{2}
+\] For the second line, a map in homology from torsion to a free module vanishes. Apply this on both sides of duality. Over the fraction field the identity (1) on the generic line expresses \(a\) as a sum of products of coordinates of cycles and dual cycles. These coordinates are in \(J\) and \(J'\) by the unshifted description in §232 and the evaluation pairing, so the equality is in \(R\).
+
+For the first line, write either differential block as \(D=M N\) as in §235. If \(x\) kills \(\operatorname{coker}N\) and \(y\) kills \(\operatorname{coker}M^*\), lift columns and transposed rows to get \[
+         N L=x\,1,\qquad T M=y\,1,\qquad D(L T)D=xyD.
+\] The two cokernels are \(E,O'\) for the block entering even parity and \(O,E'\) for the other block, ignoring shifts. By \hyperref[note-rank-square]{duality of the even modules (\S\ref*{note-rank-square})}, \(\operatorname{Ann} E=\operatorname{Ann} E'\). Use the factors in opposite orders for the two blocks and assemble the two reverse maps into \(S\). Closure under sums proves the inclusion. This use of annihilators is distinct from taking products of Fitting ideals.
+
+\Needspace{90pt}\subsection{3. The unit}\label{scalar-ideal-the-unit}
+
+If \(1\in\mathcal I(C)\), then (2) gives \(B=0\) and \(J=R\). A cycle representing the generator splits off a free line in homology. In fact the remaining part contracts. The free cycles split as the sum of the boundaries and the chosen line, so the boundaries are projective. The surjection from chains to boundaries then splits, giving contractible pairs. Reducing modulo \((U,V)\) gives rank one in hat knot Floer homology. Genus detection as used in §232 gives the unknot. Conversely the unknot complex is a line. Thus a possible route to Jones detection is to force solvability of \(d S d=d\) from Jones one. The algebra so far gives no such implication.

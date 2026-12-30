@@ -1,0 +1,58 @@
+\papersection{Interpolating concordance invariants}{Interpolating between cable invariants}{through-level}
+Separate \(n\) parallels into \(m\) groups of size \(l\), where \(n=ml\) and \(m\ge 2\). The passage from \(m\) identical complexes to one larger parallel complex has a numerical trace on smooth concordance. It uses more than the graded Euler polynomial. We make no claim that the two endpoints are distinct for some knot.
+
+\Needspace{90pt}\subsection{1. The level of a line}\label{through-level-the-level-of-a-line}
+
+Over a field, let a finite complex in parity grading have one-dimensional total homology. Assign each basis vector a real weight \(F\). Define \[
+ \rho(C,F)=\max_{dx=0,\ x\notin\operatorname{im} d}
+                   \min_{x_i\ne0} F(i).
+\] The maximum exists since the basis is finite. The differential may move the weight in either direction. A chain map nonzero on homology with every nonzero matrix entry going from \(F\) to at least \(F+c\) raises \(\rho\) by at least \(c\). Indeed every term in the image of an optimal cycle has the required weight, and the image still represents a nonzero class. Two such maps with \(c=0\) in opposite directions suffice for equality, regardless of the homotopies.
+
+For two complexes give basis tensors the sum of the weights. Then \[
+              \rho(C\otimes C',F+F')=\rho(C,F)+\rho(C',F').             \tag{1}
+\] Tensor optimal cycles for the lower bound. For an optimal cycle \(x\) at level \(b\), separate \(x\) from the sum of the boundaries and the span of vectors of weight strictly greater than \(b\). Membership in that sum would give a better representative. A separating functional kills both spaces and is nonzero on \(x\). The product of two such functionals kills all tensor boundaries by the tensor differential formula, is nonzero on the chosen cycle and vanishes on weight strictly above the proposed sum. This proves (1) by the field Künneth theorem. The separation and the tensor certificate for specified classes are formalized in SpectralLevel. The one-dimensional hypothesis lets every nonzero class be rescaled to the specified one.
+
+\Needspace{90pt}\subsection{2. A concordance homomorphism at each parameter}\label{through-level-a-concordance-homomorphism-at-each-parameter}
+
+Use the complex of §184 over \(\mathbb C\) at \(z=1\). Give the groups the distinct \(m\)-th roots of unity as weights, constant on each group. Use the homogeneous basis of the through cube before evaluation, with the ordered marked generators and the free circles labeled \(1,X\). For \(\theta\ge0\) put \[
+ F_\theta(h,a)=2a-(1+\theta/m)h,\qquad
+ S_{m,l}(K;\theta)=\rho(C_n(K),F_\theta).                              \tag{2}
+\] We use the complexes of long knots with a fixed seam. We compare different presentations by the surface argument below.
+
+\Needspace{58pt}\textbf{Theorem.} For each \(\theta\) this defines a real homomorphism on smooth knot concordance with \[
+ \begin{aligned}
+ |S_{m,l}(K;\theta)|&\le 2n g_4(K),\\
+ S_{m,l}(K;0)&=m s_l(K),\\
+ S_{m,l}(K;\theta)&=s_n(K) \quad(\theta\ge1).
+ \end{aligned}                                                         \tag{3}
+\] The function is continuous and piecewise linear with finitely many pieces. Its graph lies on the union of the lines \[
+            b=2a-h-(h/m)\theta,\qquad
+    N_n(K)^{h,a}\ne0,\quad 2m\mid h .                                  \tag{4}
+\]
+
+\Needspace{58pt}\textbf{Proof of invariance.} A homogeneous term of degree \((0,-g')\) in \((h,a)\), of weight-polynomial degree \(j\) and \(z\)-degree \(c\), sends the underlying basis to degrees differing by \((-2j,c-j-g')\). The change in \(F_\theta\) is \[
+                     -2g'+2c+2\theta j/m .                              \tag{5}
+\] In particular the local equivalences and the homogeneous minimalization and basis changes of §185 preserve the level by maps in both directions. This also gives independence of the ordering of the groups. A connected genus-\(g\) cobordism as in §184 gives a map nonzero on the surviving line, with \(g'=ng\). Apply (5) in both directions for the genus estimate, including genus zero. This compares different cuts too, by choosing the arc on the product concordance to join the two marked points. The unknot has level zero. Stacking gives a tensor product as in §179. Use the same shading at the common seam. Projected merges and splits into the ordered marked positions use the same roots, including on reverse saddles. Marked factors have normalized degree zero. Now (1) gives additivity.
+
+At \(\theta=0\), \(F_0=-\ell\), so the splitting isomorphisms of §184 preserve it with net shift zero. The groups have no internal weight differences. In a homogeneous decomposition of the zero-weight complex over \(\mathbb Q[z]\) all nonzero pairs become contractible at \(z=1\). The change of basis and its inverse have degree zero, hence cannot decrease \(F_\theta\) for any \(\theta\). Projection to and inclusion of the sole free generator have the same property. Its weight is \(s_l(K)\) for a group of size \(l\). This proves the middle equality of (3) by (1). The argument also identifies the level at all weights zero with \(s_n(K)\) for every \(\theta\).
+
+\Needspace{90pt}\subsection{3. Transport above the threshold}\label{through-level-transport-above-the-threshold}
+
+In the symmetric model on \(N_n\) the chosen weights have elementary functions zero except at indices divisible by \(m\), since their root polynomial is \((T^m-1)^l\). Let \(e_i^*\) be those constant values. Along \(e_i=\lambda e_i^*\) at \(z=1\) the commutator identity of §185 gives \[
+ D'=[D,B],\qquad B=\sum_{m\mid i} e_i^* B_i.
+\] An entry of \(B_i\) of weight degree \(j\) and \(z\)-degree \(c\) changes \(F_\theta\) by \[
+                 2c-2+2\theta(i+j)/m .
+\] This is nonnegative for \(\theta\ge1\). The transport \(G'=GB\) from the identity is a finite sum of iterated integrals, as \(B\) strictly decreases height. Both \(G\) and its inverse preserve the lower bounds on \(F_\theta\) for \(\theta\ge1\). Indeed, for the inverse use the similar equation with derivative \(-BG^{-1}\). Since \(GDG^{-1}\) is constant, the level agrees with the zero-weight level. This proves the last equality of (3). Equivalently in (5) and in the connection bound, one can count weights in units of \(m\) after descent and retain the extra nonnegative shift \(2\theta(i/m-1)\) when \(i>m\).
+
+Here is a separate check on the support assertion. Every nonzero term in the evaluated differential on the symmetric model raises \(h\) by one modulo \(2m\). The same transport preserves \(h\) modulo \(2m\) for every \(\theta\), even when it fails to preserve lower bounds on \(F_\theta\). Thus the only surviving homology is in residue zero, since at \(\lambda=0\) it occurs in height zero. Projection of a cycle to residue zero preserves its class and removes terms. Consequently the minimum defining the optimal level is attained among the coordinates in (4). For each possible support the minimum is a continuous piecewise linear function, and the collection of supports representing a nonzero class is finite and independent of \(\theta\). Taking the maximum proves the remaining assertions. In particular all pieces have even integral slope and intercept.
+
+\Needspace{90pt}\subsection{4. Consequences and limits}\label{through-level-consequences-and-limits}
+
+For \(l=1\) we go from \(n s(K)\) to the integer computed by the \(n\)-strand cable limit. More generally \[
+ |s_n(K)-m s_l(K)|
+ \le \max\{|h|/m: N_n(K)^{h,a}\ne0,\ 2m\mid h\}.
+\] Indeed integrate the absolute slope up to one. In the absence of nonzero such heights, the two ends agree. A nonconstant graph also needs at least one intersection of distinct lines from (4) in \((0,1]\), because of the constant tail and continuity. An intersection with a different slope can only occur at \(\theta=m(2(a-a')/(h-h')-1)\).
+
+For a positive braid knot the whole graph equals \(n s(K)\). Use a positive parallel presentation in blackboard framing. Inserting the braid correction for framing zero outside the positive diagram adds only the through state, of height zero. All remaining heights are nonnegative, so (4) makes the function nonincreasing. The endpoints agree by §184. In particular the normalized functions \(S_{m,l}/(2n)\) satisfy the slice-torus conditions.
+
+All these functions vanish on \(K\#(-K)\). Thus even a proof that a knot with \(V=1\) has all these functions zero would have to be supplemented by information that survives passage to ribbon knots. The next section keeps the torsion that disappears from the localized line.

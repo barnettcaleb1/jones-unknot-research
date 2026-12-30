@@ -1,0 +1,55 @@
+\papersection{Tensoring two caps}{A tensor product at the join}{cap-stack}
+\textbf{Connected sum.} In the notation of §192 there is a bigraded equivalence \[
+ \mathcal D(K\mathbin{\#}L)\simeq
+ \mathcal D(K)\otimes_{\mathbb Q[u,v^2]}\mathcal D(L).
+\] In particular we obtain a composition rule for the lengths and graded positions of the special components of the Khovanov curve of the cut double over \(\mathbb Q\). The proof uses the polynomial change of basis before setting the intermediate dot equal to a dot on the other factor. The two restricted lattices give a proper submodule in the presence of returns in both rectangles.
+
+\Needspace{90pt}\subsection{1. What happens to the middle circle}\label{cap-stack-what-happens-to-the-middle-circle}
+
+Stack the zero-framed rectangles \(A\) above \(B\) representing the two summands. Use common weights and compatible shading. The two ends of the middle boundary have opposite signs in the two curvature formulas. With the upper crossings ordered first, the unconstrained differential is \(d_A+\Pi_A d_B\) by the planar convention of \href{https://arxiv.org/pdf/2009.03406v2\#page=15}{Gujral--Levine, §3.5 and Proposition 3.7}, after the vertex sign adjustment of §188. Crossing shifts add and there are no new crossings.
+
+On the full cap module \(C_A\) at \(w=0\), write \(b_A=Y_A-z\). Attach the lower cube by setting its marked input \(x\) equal to \(Y_A\). On a lower through resolution the input continues to the bottom. On a lower return the output is a free circle. In the return-return case the free bottom circle of \(A\) now supplies the middle circle, with its two labels. The identification uses the generator \(1\) on the marked quotient of \(B\), of degree zero. At a changing smoothing, a merge sets the output dot equal to \(Y_A\) and a split inserts \(Y+Y_A\) by neck cutting. Free-circle maps are unchanged since \(Y_A^2=z^2\). This proves the substitution on the unreduced coefficient module with the top marking retained. The two differentials agree under it since the upper maps are bottom-dot linear.
+
+Let \(\Lambda_A\) be the upper lattice. We have \[
+ b_A C_A\subset\Lambda_A,\qquad b_A\Lambda_A\subset v\Lambda_A,\qquad
+ w_A=b_A/v\ \text{ on }\Lambda_A,\qquad w_A^2=uv w_A .
+\] The first two inclusions follow from \(b_A^2=uv^2b_A\) and the basis of §192. Thus \(z+vw_A=Y_A\) and the scalar \(s\) of §192 specializes to \(z^2\). The operator \(w_A\) commutes with \(d_A\) and \(\Pi_A\).
+
+\Needspace{90pt}\subsection{2. Compare the two lattices}\label{cap-stack-compare-the-two-lattices}
+
+For each lower through slot the actual composite has coefficients in \(\Lambda_A\). For each lower return its two slots \(v\cdot1,b_B\) have coefficients in \textbf{all} of \(C_A\), since the test involves the bottom dot only. Here \(b_B=Y_B-z\). Compare with the smaller lattice using \(\Lambda_A\) for both kinds of slots. This is the lattice obtained by substituting \(w_A\) in the lower construction. It is a subcomplex. In particular a lower merge on the two return slots acts by \(v,b_A\), and the lower split has ground coefficient \(Y_A+z\) divisible as an operator by \(v\) on \(\Lambda_A\).
+
+In either complex eliminate the lower return slots as in §192. On the actual lattice the pivot from \(v\cdot1\) to \(b_B\) is \(-\Pi_A\Pi_B\) plus terms divisible by \(v\), now on \(C_A\) coefficients. The upper differential preserves the two slots. On the smaller lattice the pivot is again invertible by the same degree argument with \(w_A\) in place of \(w\). The pivot maps respect inclusion and their inverses therefore agree on the smaller targets. Both reductions retain the identical lower through part. The inclusion induces the identity on this part, with identical transferred operators by the pivot formula. It is consequently a homotopy equivalence. In particular there is no need to divide \(b_A\) by \(v\) on \(C_A\).
+
+\Needspace{90pt}\subsection{3. The signs in the tensor}\label{cap-stack-the-signs-in-the-tensor}
+
+Work on the smaller lattice. Conjugate by \(S=(-1)^{h_A h_B}\) using the original generator heights, extended linearly. Since \(S d_A S=d_A\Pi_B\) and \(S d_B S=\Pi_A d_B\), the signed differential becomes \[
+        \Pi_A d_A\otimes 1+\Pi_A Q_{{\rm full},B}(w_A).
+\] The square of the upper term is \(-ub_A\) and the lower square is \(w_A^2=ub_A\). Lower matrices with \(w_A\) substituted commute with \(d_A\) in the unsigned placement. The lower elimination extends with homotopy \(\Pi_A H_B\), whose anticommutator with the first term is zero. The lower conjugations also commute with the first term. We arrive at \[
+       \Pi_A d_A\otimes 1+
+       \Pi_A\otimes\bar D_B-\Pi_A w_A\otimes\Pi_B .
+\] Conjugate again by \(S\), using \(\Pi_B\bar D_B=-\bar D_B\Pi_B\). The result is \[
+          \Pi_A(d_A-w_A)\otimes\Pi_B + 1\otimes\bar D_B .
+\] The first factor now carries exactly its cap differential. Its contraction extends by tensoring the homotopy with \(\Pi_B\). Changing to the upper model and moving the tensor sign back to the first factor gives the usual tensor complex. Descend as in §192.4. This proves the theorem.
+
+One can check the special fiber separately. At \(u=0\), \(w_A^2=0\) and the compressed lower operator is \(D_B-w_A Z\) with \(Z=-L_B\) invertible and anticommuting with \(D_B\). Apply the diagonal map \(Z^{-a_A}\) on lower coefficients for each upper lattice generator, with \(a_A\) its half quantum degree \textbf{before} the change from \(1\) to \(v\cdot1\). The upper cube differential preserves this degree at \(u=0\), and the underlying dot lowers it by one. The diagonal map thus inserts precisely the \(Z\) on the dot term and changes the tensor sign by \((-1)^{a_A}\). This gives the same tensor comparison, using \(h_A-a_A\) for the sign in the source. The integer-power calculation is in CapSubstitution.
+
+\Needspace{90pt}\subsection{4. What a connected sum does to the special curves}\label{cap-stack-what-a-connected-sum-does-to-the-special-curves}
+
+At \(u=0\) record one free generator of bidegree \((k,2k)\) and an arrow \(X\to v^r Y\) for each special of length \(r\), in the notation of §§189--190. We count lengths in \(v\) even when working over \(\mathbb Q[v^2]\). The free degrees add. Translate each arrow in one factor by the free degree in the other. Finally, for each pair of arrows \(X\to v^r Y\), \(U\to v^s V\) with \(r\le s\), include \textbf{two} length-\(r\) arrows, starting at \[
+                    |X|+|U|,\qquad |X|+|V|.
+\] Here bars denote bidegrees. Interchange the factors when necessary. Indeed, after signs the differential in the four tensor slots is \[
+ (c,x,y,d)\mapsto(0,v^r c,v^s c,v^r y-v^s x).
+\] The homogeneous coordinate \(y'=y-v^{s-r}x\) proves the rule. The arrow displacement is \((r+1,2r)\), which recovers the shifts of the special rows by §190.
+
+For \(j\ge1\) define \(b_j(K)=1+2\#\{i:r_i(K)\ge j\}\). The resulting law is \[
+ b_j(K\mathbin{\#}L)=b_j(K)b_j(L).
+\] Indeed a pair contributes precisely when both lengths are at least \(j\). In particular the maximum length, taken to be zero for an empty list, combines by maximum. A large multiplicity in a connected sum cannot manufacture a longer special. All statements here concern the cut doubles with the specified marking.
+
+\Needspace{90pt}\subsection{5. A test for prime decomposition}\label{cap-stack-a-test-for-prime-decomposition}
+
+Here is a consequence involving actual knots. For a nontrivial knot, \(b_2=\dim N_2\) is odd and at least nine. Indeed the equality follows from even lengths and §190. Specialize at \(v=0\) and then change \(u\) from zero to one. Homology dimension cannot increase by the minor test, and after splitting, §188 gives two copies of the ordinary reduced Khovanov complex tensored together, so \[
+             b_2(K)\ \ge\ (\dim_{\mathbb Q}\widetilde{\rm Kh}(K))^2 .
+\] The ordinary dimension is odd by the Euler value at one. It exceeds one by \href{https://arxiv.org/pdf/1005.4346v1\#page=2}{Kronheimer and Mrowka, Corollary 1.3 and the rank argument after it}. We use their rank conclusion, since the integral formulation of their Theorem 1.1 alone would leave a torsion caveat.
+
+Thus a decomposition into \(n\) nontrivial summands forces \(b_2\) to be a product of \(n\) odd integers at least nine. In particular \(1<b_2<81\) or a prime \(b_2\) certifies primeness. A refinement uses the whole list. Write \(\nu(N)\) for the total number of prime factors of \(N\) with multiplicity, including \(\nu(1)=0\). For any \(j\) at most \(\nu(b_j)\) summands can have a special of length at least \(j\), since each supplies a nonunit integer factor at that threshold. These tests use homological dimensions. A lower bound on dimension gives no lower bound on the number of nonzero Euler coefficients.

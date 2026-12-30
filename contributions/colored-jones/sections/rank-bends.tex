@@ -1,0 +1,35 @@
+\papersection{Changes of slope}{A bound on changes of slope from ordinary Khovanov homology}{rank-bends}
+The \hyperref[note-rank-fitting]{two concave functions (\S\ref*{note-rank-fitting})} can lose their common changes of slope on subtraction. Their sum still records the cost. Define \[
+       \mathcal V(K)=\frac12\sum_{0<t<2}\min(t,2-t)
+              \left|\Upsilon_K'(t+)-\Upsilon_K'(t-)\right| ,
+\] summing over the finitely many breakpoints. We use the slopes of the continuous piecewise linear function of \href{https://arxiv.org/pdf/1407.1795v3\#page=2}{Ozsváth, Stipsicz and Szabó, Proposition 1.4}.
+
+\textbf{Proposed inequalities.} Put \(T=T(K)\) as in §232. With \(a=q/2\) on the \(f\) reduced binary Khovanov generators, counted with multiplicity, \[
+  |\Upsilon_K(1)|\ \le\ \mathcal V(K)\ \le\ T
+                   \ \le\ \min_{c\in\mathbb R}\sum|a-c|-(f-1).  \tag{1}
+\] The last step is the \hyperref[note-rank-minus]{weighted matching (\S\ref*{note-rank-minus})}, with its marked Floer input. The first two steps need only the Floer comparison. In particular, changes of slope of opposite signs can carry a cost even if the value at one is zero.
+
+\Needspace{90pt}\subsection{1. The exact loss}\label{rank-bends-the-exact-loss}
+
+For a piecewise linear function \(h\) let \(b_h(t)\) be the left slope minus the right slope. If \(h\) vanishes at both endpoints, then \[
+              2h(1)=\sum_{0<t<2}\min(t,2-t)b_h(t).
+\] For each breakpoint \(t\) use the function of \(x\) given by \[
+          \tfrac12\min\{x(2-t),t(2-x)\}.
+\] It vanishes at the endpoints and has slope drop one at \(t\) alone. The linear combination weighted by \(b_h(t)\) differs from \(h\) by an affine function vanishing at both ends, hence is \(h\). Evaluating at one proves the identity and the first inequality in (1).
+
+Now write \(h=h_K\), \(g=h_{mK}\) from §233. Both slope drops are nonnegative, and \(T=h(1)+g(1)\). Use the union of the breakpoints, inserting zero drops as necessary. Since \(\Upsilon_K=h-g\), \[
+           T-\mathcal V(K)=\sum_{0<t<2}\min(t,2-t)
+                        \min\{b_h(t),b_g(t)\}.
+\] Thus the middle inequality is sharp precisely when the two lower supports have disjoint sets of breakpoints in the interior. The right side gives exactly the information invisible to the signed difference at this level.
+
+\Needspace{90pt}\subsection{2. A finite certificate on any grid}\label{rank-bends-a-finite-certificate-on-any-grid}
+
+For a positive integer \(n\) sample \(H_j=n h(j/n)\) and \(G_j=n g(j/n)\) for \(0\le j\le2n\). These are integers by the monomial formulas. Define \(b_j(H)=2H_j-H_{j-1}-H_{j+1}\) at interior indices. Concavity makes these integers nonnegative. Symmetry gives \(H_{n+1}=H_{n-1}\) and similarly for \(G\). Consequently \[
+    2\sum_{j=1}^{n-1}j b_j(H)+n b_n(H)=2H_n
+\] by telescoping and \(H_0=0\). For \(Y=H-G\) the triangle inequality gives \[
+     2\sum_{j=1}^{n-1}j|b_j(Y)|+n|b_n(Y)|\le 2nT .
+\] This requires no knowledge of the locations of breakpoints. When the grid contains them all the left side is \(2n\mathcal V(K)\), since \(b_j\) then measures the actual slope drop. Such a grid exists by rationality of intersections of the defining affine functions.
+
+\Needspace{90pt}\subsection{3. Scope for detection}\label{rank-bends-scope-for-detection}
+
+At \(V_K=1\) any nontrivial example would have to pay both the cost \(\mathcal V(K)\) and the lower bound \(|\Upsilon_K(1)|+2\) from §232, so one takes their maximum. Adding them would double count torsion. The full function still vanishes on slice knots, and the two profiles can coincide. The formula explains why agreement of these polygons is weaker than the vanishing of an entire torsion module, which is the condition in §232.4.

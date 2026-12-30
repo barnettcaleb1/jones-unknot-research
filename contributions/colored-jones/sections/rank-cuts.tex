@@ -1,0 +1,64 @@
+\papersection{Quantum intervals}{Jones coefficients and the individual torsion lengths}{rank-cuts}
+The sum of the lengths in \hyperref[note-rank-minus]{the marked matching (\S\ref*{note-rank-minus})} controls total spread. We now use every initial sum of their increasing rearrangement. This gives a test for Jones one from the \textbf{odd} Khovanov histogram and the Floer lengths alone. No identification of a preferred basis on the last page is needed.
+
+\Needspace{90pt}\subsection{1. A bound from moving intervals}\label{rank-cuts-a-bound-from-moving-intervals}
+
+Let \(a=q/2\). In the reduced binary Khovanov homology of the mirror write \(P,Q\) for the multisets of \(a\) at even and odd homological height \(h\) respectively, and \(s=|Q|\). Since \(V(1)=1\) we have \(|P|=s+1\). Let \[
+ m=\tfrac12\|V_K-1\|_1,\quad
+ t_l=\sum_i\min(l,e_i),\quad
+ n_l(z)=\#\{a\in Q:z-l-2<a\le z\},
+\] where the \(e_i>0\) are the torsion exponents in \(\mathrm{HFK}'(K)\) and \(\|\cdot\|_1\) is the sum of absolute coefficients. The symbol \(m\) here is a number. Mirroring does not affect it. For integers \(l\ge0\) put \(L=l+2\) and \([x]_+=\max(x,0)\).
+
+\textbf{Proposed inequality.} Under the marked comparison of §230, for every \(l\), \[
+ \boxed{\displaystyle
+ t_l+\sum_{z\in\mathbb Z}
+     [\,2n_l(z)+{\bf1}_{0\le z<L}-s-1-m\,]_+\ \le\ sl .}      \tag{1}
+\] The sum is finite. At \(l=0\) the right side vanishes, constraining every two consecutive columns. At \(l=1\), \(t_1\) is the number of positive exponents. For \(l\) at least the largest exponent, \(t_l=T\). To test Jones one set \(m=0\). A violation then excludes Jones one. Increasing the proposed error until every inequality holds gives a lower bound on \(\|V_K-1\|_1/2\).
+
+In the nontrivial case with \(a_2=0\) we may replace \(t_l\) in (1) by \hyperref[note-rank-hidden]{the lower bound for the hidden contribution (\S\ref*{note-rank-hidden})} whenever \(l\) reaches the largest exponent. If the full Khovanov table is available, the largest exponent is at most \(T\), bounded above in §230 by the dispersion of the full table. A bound on rank alone does not furnish that dispersion.
+
+\Needspace{90pt}\subsection{2. Two valuations of each minor}\label{rank-cuts-two-valuations-of-each-minor}
+
+Use the square-zero polynomial differential \(D\) on the original Khovanov slots from §230. This requires the marked chain comparison of \href{https://arxiv.org/pdf/2505.01914v1\#page=51}{Nahm, §§11.4.1 and 11.5}, including the parity identification. Introduce a second variable \(Y\) by replacing an entry \(X^e\) from one slot to another by \[
+                    X^eY^{(b-1)/2},\qquad b=\Delta h .
+\] We have \(b\) odd, \(b\ge3\), and \(e=\Delta a-b+1\). The new matrix has degree \((1,0)\) in \((h,a)\) for variable degrees \((0,-1),(-2,-2)\) respectively. Every term of a fixed minor has the same two exponents by summing differences over its rows and columns. The same holds for each entry of the square, so the square still vanishes.
+
+Compare \(Y=1\) with \(Y=X^2\). Every minor is zero on both or on neither. A nonzero size-\(k\) minor gains at least \(2k\) in \(X\)-order. On the first specialization take the list of Smith exponents including zeros, of size \(s\) by §230. On the second let the corresponding list be \(\lambda\). For each \(k\), the sum of the \(k\) smallest entries of \(\lambda\) is at least the sum of the \(k\) smallest entries of the first list plus \(2k\). This follows by taking minima over minors, or by diagonalizing each matrix over the principal ideal ring \(k[X]\). Minima may occur on different minors.
+
+On the second specialization, every nonzero entry has exponent \(a_{\rm target}-a_{\rm source}\). There is an assignment of the \(\lambda_i\) to distinct source slots \(x_i\) and distinct target slots \(y_i\) such that \(\lambda_i=y_i-x_i\), writing a slot by its quantum index. Indeed pivot on an entry of least exponent. All other entries in its column and row can be cleared by monomial operations of nonnegative exponent. Each remaining entry keeps the difference rule since the exponents in the eliminated product add and the pivot exponent is subtracted. The pivot divides every entry of the remaining matrix. Repeat, keeping the original labels on the remaining rows and columns. This argument requires separate injectivity on rows and columns only.
+
+For any \(l\), take the indices with \(\lambda_i<L\). The lower sum bound, applied at the size of this set, gives \[
+              \sum_i [L-\lambda_i]_+ \le \sum_i [l-e_i]_+
+                           = sl-t_l .                         \tag{2}
+\] The zeros padding \(e\) contribute \(l\) on the right before the last equality. Individual inequalities \(\lambda_i\ge e_i+2\) would be too strong. For example the formal block with rows \((Y^{10},X^7Y)\) and \((X^7Y,0)\) has exponents \((0,14)\) and \((9,9)\) in the two specializations. Its source degrees can be \((0,0),(18,11)\) and its target degrees \((21,20),(3,9)\). This is a matrix example only.
+
+\Needspace{90pt}\subsection{3. Counting at a cut}\label{rank-cuts-counting-at-a-cut}
+
+For any integer \(z\) charge edge \(i\) if \(y_i\le z<x_i+L\). Its total charge is \([L-\lambda_i]_+\). For source and target inventories \(A,B\) and rank \(r\), at least \[
+       [\,r-\#A_{\le z-L}-\#B_{>z}\,]_+                         \tag{3}
+\] edges are charged here. Indeed an uncharged edge needs one of the indicated slots, which cannot serve another edge on the same side. For the full matrix \(A=B=P\sqcup Q\), this is the excess over \(s+1\) of the number of slots in \((z-L,z]\), truncated at zero.
+
+The signed histogram \(P-Q\) is the coefficient list of the Jones polynomial of the mirror in quantum indices. Subtract one slot at zero. The resulting signed list has total zero, with positive and negative masses both equal to \(m\). Its sum over any interval is at least \(-m\). Consequently the full slot count in \((z-L,z]\) is at least \(2n_l(z)+{\bf1}_{0\le z<L}-m\). Applying (2) proves (1). Only one error allowance is needed per interval, even though the interval has two ends.
+
+\Needspace{90pt}\subsection{4. Keeping the two directions}\label{rank-cuts-keeping-the-two-directions}
+
+The differential reverses \(h\) parity. Split it into the block from even to odd, of rank \(r\), and the reverse block of rank \(u=s-r\). The individual Smith lists have sizes \(r,u\). Their positive entries are the torsion exponents with the corresponding target parity. Indeed the cokernel in each parity maps onto the image of the outgoing block with kernel the homology in that parity, and that image is free. The parity agrees with Maslov parity since \(h\) modulo two is the sum of \(\delta\) and \(a\) modulo two. On the knot diagram the corresponding sum is \(M\). The comparison allows a global shift, fixed by the even free survivor on both sides. On the Khovanov side this follows from \(|P|-|Q|=1\), and on the Floer side by localizing the polynomial complex and setting \(U=V\) there.
+
+Write \(t_l^o,t_l^e\) for the two truncated sums. Using (3) with \((P,Q)\) and \((Q,P)\) respectively gives \[
+ \begin{aligned}
+ t_l^o+\sum_z[\,n_l(z)-u-{\bf1}_{z\ge L}-m\,]_+ &\le rl,\\
+ t_l^e+\sum_z[\,n_l(z)-r-{\bf1}_{z<0}-m\,]_+ &\le ul.
+ \end{aligned}                                                    \tag{4}
+\] For instance in the first bound replace \(\#P_{\le z-L}\) by its upper bound \(\#Q_{\le z-L}+{\bf1}_{z\ge L}+m\). For the second bound use \(\#P_{>z}\le\#Q_{>z}+{\bf1}_{z<0}+m\). The same \(r\) must work for all \(l\). This is an existence test. We have no claim of a diagram-independent filtration on the target.
+
+The common even torsion of §235 is visible in both directions. Write \(W=U+V\). The cone sequence on the polynomial complex gives an injection of \(E/WE\) into the even torsion of the diagonal group, and a surjection of the odd group onto \(\ker(W:E\to E)\). Indeed multiplication by \(W\) is injective on \(J\), so \(E/WE\) embeds into the even part of polynomial homology modulo \(W\). The connecting map changes parity. Each map respects \(X=U=V\). Thus \[
+         t_l^e\ge\dim_k E/(WE+U^l E),\qquad
+         t_l^o\ge\dim_k(\ker W\cap\ker U^l\text{ on }E).
+                                                                    \tag{5}
+\] Use kernels of \(X^l\) for the injection and quotients by \(X^l\) for the surjection. These dimensions agree on each finite module. More precisely, the entire odd diagonal group has length \(o+e\) since the kernel of its connecting map is \(O/WO\). The even torsion then has length \(o'+e\) by §235. These restrictions do not require choosing the exponents of the permutation term in §230 to be Smith exponents.
+
+\Needspace{90pt}\subsection{5. When the first truncated cost matters}\label{rank-cuts-when-the-first-truncated-cost-matters}
+
+Consider numerical input to (1), with no claim that a diagram realizes it. Suppose \(Q\) consists of the six indices \(-1,-1,0,1,1,10\) and the positive exponents are \(1,1,2,2\). At \(l=0\) every two consecutive columns contain at most three odd slots, so (1) permits \(m=0\). At \(l=1\) the interval ending at \(z=1\) contains five odd slots and includes zero. This cut alone contributes \([4-m]_+\). Since \(t_1=4\), we get \(4+[4-m]_+\le6\), hence \(\|V_K-1\|_1\ge4\).
+
+Under the proposed equality \(P=Q\sqcup\{0\}\) the median is zero and the total absolute deviation is 28. The scalar bound on quantum spread in §230 requires only \(12+6=18\). The first truncation thus excludes equality on input that passes that scalar test.

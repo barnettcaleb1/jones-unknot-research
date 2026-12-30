@@ -1,0 +1,67 @@
+\papersection{The cost of cancellation}{A lower bound from the part invisible to Upsilon}{rank-hidden}
+For a finite module \(P\) put \(w(P)=\dim_k P/(U+V)P\). Continue with the \hyperref[note-rank-square]{even and odd torsion modules (\S\ref*{note-rank-square})} \(E,O,O'\) and set \[
+     e=w(E),\qquad o=w(O),\qquad o'=w(O'),\qquad v=\Upsilon_K(1).
+\] Recall that \(T\) counts the total length of torsion of the unoriented minus group. Use \(\mathcal V\) from \hyperref[note-rank-bends]{the slope bound (\S\ref*{note-rank-bends})}.
+
+\textbf{Proposed theorem.} For a nontrivial knot with \(a_2(K)=0\), \[
+ \begin{gathered}
+       e\ge2,\qquad \max(o,o')\ge2,\\
+       \boxed{\quad T\ge\max\{6,\ 8-|v|,\ 4+\mathcal V(K)\}.\quad}       \tag{1}
+ \end{gathered}
+\] In particular the bound is at least eight when \(v=0\). Only the last step of the application to Khovanov homology below uses the marked comparison of §230. The Floer statement does not depend on the proposed small-rank theorem or on the preprints used in it.
+
+\Needspace{90pt}\subsection{1. A small quotient under exchange}\label{rank-hidden-a-small-quotient-under-exchange}
+
+All three finite modules in the statement possess an invertible additive map interchanging \(U,V\), induced by basepoint exchange. For any such module \(P\), \[
+             w(P)\le1\quad\Longrightarrow\quad \dim_k P=w(P).
+                                                                    \tag{2}
+\] Here is an operator proof. Put \(W=U+V\). The induced \(U\) on \(P/WP\) is nilpotent and hence zero in dimension at most one. The exchange \(S\) acts as the identity on that quotient over the binary field. For \(x\in P\), write \(Ux=Wy\). Modulo \(W^2P\), \[
+       Vx\equiv VSx=SUx=WSy\equiv Wy=Ux,
+\] using \(VP\subset WP\) for the first congruence. Thus \(WP=W^2P\), and nilpotence gives \(WP=0\). If the dimension is one, its sole Alexander degree is zero by symmetry.
+
+\Needspace{90pt}\subsection{2. Excluding a single even generator}\label{rank-hidden-excluding-a-single-even-generator}
+
+Write \(j=\dim_k R/J\) and \(j'=\dim_k R/J'\) for the two mirrors. By \hyperref[note-rank-square]{the common factor (\S\ref*{note-rank-square})}, \[
+              \dim E=j+\dim O=j'+\dim O'.                      \tag{3}
+\] If \(e\le1\), nontriviality and (2) give \(\dim E=1\). Then \(O\) is zero or one-dimensional. Also \(J=R\) or \(\mathfrak m=(U,V)\). The length-one torsion pieces are copies of \(k\) at Alexander zero.
+
+We spell out why the hat group is supported in \(|A|\le1\) with rank at most two at \(A=1\). Resolve \(k\) by the Koszul complex of \(U,V\) and tensor it with \(C\). Give the Koszul letters Alexander degrees \(-1,1\) so the differential preserves \(A\). Taking Koszul homology first gives the hat complex because \(C\) is free. Taking \(d\)-homology first bounds each final Alexander dimension by the sum of the dimensions in \(\operatorname{Tor}_i^R(L,k)\) at that degree, where \(L=H(C)\). Use the Maslov grading with the Koszul letters shifted so the total differential has degree \(-1\). There are only three possible Koszul columns in each total degree, so both filtrations are finite in that degree.
+
+The exact sequence \(0\to B\to L\to J\to0\) bounds this sum by the contributions of \(B\) and \(J\) separately. Each \(k\) at \(A=0\) contributes degrees \(0,-1,1,0\). The module \(R\) contributes only degree zero. The ideal \(\mathfrak m\) contributes \(-1,1,0\) by its presentation with columns \(U,V\) and the single relation \((V,U)\). The top bound is therefore \(1+\dim O+j=2\).
+
+By \href{https://arxiv.org/pdf/math/0311496\#page=3}{Ozsváth and Szabó, Theorem 1.2} and universal coefficients, nontriviality now forces genus one. In more detail, integral homology above degree one could in principle have torsion at odd primes. We use genus detection \textbf{over the rationals} as in \href{https://arxiv.org/pdf/2208.03307v2\#page=2}{Baldwin and Sivek, (1.1)}, and rational dimensions are at most the binary ones. In genus one \(a_2=0\) gives \(\Delta_K=1\). The rational rank at \(A=1\) is positive and even by the Euler characteristic. It must be two. But \href{https://arxiv.org/pdf/2208.03307v2\#page=3}{Baldwin and Sivek, Theorem 1.2 and Table 1} give determinant seven or nine in this case. This contradiction proves \(e\ge2\).
+
+\Needspace{90pt}\subsection{3. An extension over even cycles}\label{rank-hidden-an-extension-over-even-cycles}
+
+We need to prevent both odd widths from being small. Write \(Z_0=\ker(d|_{C_0})\). The map \[
+               f: Z_0\longrightarrow J\hookrightarrow R
+\] is the restriction of the Laurent homology coordinate of §232. If \(f\) extends to \(C_0\), the extension is a cycle on the dual complex, since it kills the boundaries in \(Z_0\). It pairs to one with the Laurent generator. Hence \(J'=R\) by duality with that generator. We may take the homogeneous part of the extension of degree zero.
+
+Two cases guarantee extension. If \(O=0\), then \(C_0/Z_0\cong S_1\) as ungraded modules in the notation of §235, so the inclusion splits. If \(\dim O=1\) and \(J\) is proper, then \(C_0/Z_0\) is the kernel of a surjection from the free \(S_1\) to \(k\). A constant change of basis makes it the direct sum of a free module and \(\mathfrak m\). Lift a basis of the free part and lifts \(x,y\) of \(U,V\) in the last summand. The only relation to respect modulo \(Z_0\) is \(Vx+Uy=0\). Its lift \(b=Vx+Uy\) belongs to \(Z_0\) and \(f(b)\in J\subset\mathfrak m\). Choose values \(a_x,a_y\) with \(Va_x+Ua_y=f(b)\). These values and arbitrary values on the free lifts extend \(f\), since the relations of \(U,V\) are generated by \((V,U)\).
+
+If \(o,o'\le1\), (2) holds on both odd modules and (3) forces both \(j,j'\) positive since \(\dim E\ge2\). The extension just proved would give \(j'=0\). Thus \(\max(o,o')\ge2\).
+
+\Needspace{90pt}\subsection{4. The resulting bounds}\label{rank-hidden-the-resulting-bounds}
+
+By §235.4, \[
+                     T=2e+o+o',\qquad v=o-o'.
+\] This gives \(T\ge6\) and \(T+|v|=2e+2\max(o,o')\ge8\). The variation argument of §234 applied to \(h_O-h_{O'}\) gives \(\mathcal V\le o+o'\). Thus the common even contribution can be added without counting any change of slope twice. This proves (1).
+
+More generally, let \(b(t)\) denote the jump of \(\Upsilon'_K\) and let \(G_x(t)=\frac12\min\{x(2-t),t(2-x)\}\). For \(x=q/n\) in the notation of §233, \[
+        T_{p,q}/n \ \ge\ 4\min(x,2-x)
+                          +\sum_{0<t<2}G_x(t)|b(t)|.
+\] Indeed \(h_E(x)\ge e\min(x,2-x)\) by concavity and the two endpoint values. Apply the same piecewise linear reconstruction as in §234 to the odd parts at \(x\).
+
+For a proposed nontrivial knot with \(V_K=1\), \hyperref[note-rank-matching]{Murakami's second derivative identity (\S\ref*{note-rank-matching})} supplies \(a_2=0\). Adding \(f-1\) to (1) gives a lower bound on \(\sum|q/2-c|\) for every center \(c\) by \hyperref[note-rank-minus]{the marked matching (\S\ref*{note-rank-minus})}. The next argument uses cancellation at individual quantum indices. It retains information about the separate torsion lengths even when the total spread is large.
+
+\Needspace{90pt}\subsection{5. Rigidity at six}\label{rank-hidden-rigidity-at-six}
+
+If \(T=6\), then \(e=2\) and the two odd widths are zero and two in some order. After mirroring if needed, take \(O=0\). Then \(J'=R\), and \(C_0\) splits over \(Z_0\) as in subsection 3. We obtain \[
+                    I(O')=J,\qquad
+                    \Upsilon_K(t)=-\min\{2,bt,b(2-t)\}
+                                                                    \tag{4}
+\] for some integer \(b\ge2\). This is a necessary condition. We make no assertion that the lower bound is attained.
+
+Indeed \(M_0\) now factors through a split inclusion \(Z_0\subset C_0\). By §235, \(O'\) is presented, up to a shift, by the transpose of \(S_0\to Z_0\). The free module \(Z_0\) has rank one more than \(S_0\) since \(Z_0/S_0=J\). Freeness follows from the same saturation argument as for \(S_0\). The signed maximal minors of this inclusion are proportional to the coordinates of \(Z_0\to J\subset R\) by cofactor expansion. Both lists have gcd one, since the quotient is free of rank one after inverting either variable and \(J\) then becomes the unit ideal. This gives the first equality in (4).
+
+The symmetric monomial ideal \(J\) has order two since \(w(O')=2\). Let \(b\) be the smallest exponent of a pure power of either variable in \(J\). If \(b=2\), the pure powers already give the required minimum since every monomial has order at least two. If \(b>2\), the only possible degree-two term is \(UV\), which divides every mixed term and has weight two. This proves the second equality by §235.4. Thus either sign of the original knot has \(|v|=2\), and a change of slope away from the center can occur only at \(2/b\) and \(2-2/b\).

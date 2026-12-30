@@ -1,0 +1,53 @@
+\papersection{The comparison cost}{The cost of comparing the seam and the cap}{signed-poles}
+Use §210 over the binary field. Write \(E=E(u,H=uw)\), \(C=C(u,w)\), \(\delta=h-a\) and \(\ell=h-2a\). For an \(\ell\)-homogeneous comparison at \(u=1\), a nonzero entry \(w^j\) in position \((y,x)\) necessarily has \(\ell(y)-\ell(x)=-2j\). Homogenize it to \(u^s w^j\) with \(s=\delta(x)-\delta(y)\), as \(|u|_\delta=1\), \(|w|_\delta=0\). This is multiplicative, so the comparison and its inverse give homogeneous Laurent chain isomorphisms. The reduction to the identity modulo \(w\) makes both triangular with diagonal one (in underlying \(\ell\)) and determinant one.
+
+Let \(P,Q\) be the maximum of \(-s\) for the forward comparison \(C\to E\) and its inverse respectively. Both are nonnegative and, except for the identity term, all entries have \(j\ge1\). Setting \(w=1\) leaves the pole orders unchanged since \(\ell\) fixes \(j\) at every position.
+
+\Needspace{90pt}\subsection{1. A free line obstruction on genuine knots}\label{signed-poles-a-free-line-obstruction-on-genuine-knots}
+
+Set \(w=1\). By §201.2 the cap has free homology \(k[u]\) with a primitive generator in \(\delta=0\), with no torsion. The seam is generically equivalent, so it too has one free summand. Write \(e\) for the generator degree of its free quotient in \(\delta\). On the free lines \(f\) has coefficient \(u^{-e}\) and \(f^{-1}\) has coefficient \(u^e\), since the units in the binary Laurent polynomial ring are powers of \(u\). The scaled maps \(u^P f,u^Q f^{-1}\) are integral. Therefore \[
+                      P\ge e,\qquad Q\ge-e .
+\]
+
+Here is a direct calculation of \(e\) on positive and negative braid knots. On evaluating \(u=w=1\) take the optimal lower bound \(\rho\) on \(-\delta\) of cycles representing the nonzero class, as in §186.1. A homogeneous entry \(u^s\) of degree-zero maps over \(k[u]\) changes \(-\delta\) by \(s\ge0\). Homogeneous pivot elimination down to powers of \(u\) and the free line, with the inverse change of basis also over \(k[u]\), gives \(\rho=-e\). The same value can be computed before minimizing the seam. At the nonzero split parameter the circle relation \(X^2=X\) has idempotents \(X,1+X\). Both self-pair with trace one, products of opposite idempotents vanish, and comultiplication duplicates each idempotent. The arc coloring proof in §184.3 works verbatim with these identities. The oriented coloring is a cycle and projection onto it is nonzero on homology. This uses ordered seam slots and the framing braid, and holds in the presence of the reverse saddles.
+
+Write \(b,c\) for braid index in the chosen diagram and crossing count, \(r=c-b+1\). For the positive braid knot all surviving chain heights are nonnegative. Indeed its doubled blackboard braid has \(4c\) positive crossings, and correcting its framing adds \(2c\) negative crossings at the cut at which only the through resolution survives, of total height zero. The oriented state in this complex has \(2b-2\) unmarked circles. Its terms have \(2a\ge4c-2c-(2b-2)=2r\). Thus \(\rho\ge r\). For a negative braid all heights are nonpositive. The analogous oriented state has \(2a\le-4c+2c+(2b-2)=-2r\), and every nonzero class must have nonzero projection to it. Thus \(\rho\le-r\) for that case.
+
+These inequalities are sharp. Since \(-\delta=(-\ell-h)/2\), the opposite bounds follow from the sign of \(h\) and \(\rho(-\ell)=\pm2r\) by §210 splitting. For the latter, maps and homotopy inverses over \(k[w]\) at \(u=1\) preserve lower bounds on \(-\ell\) after setting \(w=1\). The one-copy level is \(r\) or \(-r\) respectively. Indeed in the positive reduced braid cube the oriented generator is at height zero with no boundaries entering, and its lowest term uses \(X\) on all \(b-1\) free circles. In the negative cube all terms at height zero are cycles; using \(1\) on all free circles gives a nonzero oriented projection at maximal possible quantum index. The orientation projection bounds the level from above. Add levels on the separated tensor by §186.1.
+
+Consequently \(e=\mp r\) on these braids. In particular mirror trefoils force \(P\ge2\), and \(T(2,-(2n+1))\) force \(P\ge 2n\) for every homogeneous comparison. The positive family gives the inverse statement. This rules out a uniform pole of order one even on actual knot cubes. It does not yield a lower bound on the pole order in the slice case.
+
+\Needspace{90pt}\subsection{2. The cost at intermediate weights}\label{signed-poles-the-cost-at-intermediate-weights}
+
+Put \(F_\theta=-\ell-\theta\delta\), \(\theta\ge0\), evaluating both complexes at \(u=w=1\). Use the two optimal cycle levels \(\rho_E,\rho_C\) for this weight and put \(\Delta(\theta)=\rho_E-\rho_C\). Since a monomial contributes shift \(2j+\theta s\), \[
+ \min_{f}(2j+\theta s)\le\Delta(\theta)\le -\min_{f^{-1}}(2j+\theta s),\qquad
+ \min(0,2-\theta P)\le\Delta(\theta)\le\max(0,\theta Q-2).
+\] In particular the two paths agree at least up through \(\theta=2/\max(P,Q)\), with equality everywhere if \(P=Q=0\). This estimate uses identity reduction. On a braid of one sign the same proof as in §1, using \(F_\theta=-(1+\theta/2)\ell-\theta h/2\), gives \(\rho_E=\pm(2+\theta)r\).
+
+\Needspace{90pt}\subsection{3. An exact assignment problem after forgetting the second degree}\label{signed-poles-an-exact-assignment-problem-after-forgetting-the-second-degree}
+
+Still at \(w=1\), classify homogeneous Laurent chain isomorphisms in \(\delta\) only, without requiring the original \(\ell\)-triangular reduction. Decompose \(C\) over \(k[u]\) into its free line and arrows \(x_j\mapsto y_j\), \(\delta(x_j)=c_j\). Decompose \(E\) into its free line and arrows \(z_i\mapsto u^{r_i}t_i\) with \(\delta(z_i)=b_i\), \(r_i\ge1\). In fact the seam differential vanishes at \(u=0\) in the minimal model. The numbers of arrows agree, say \(m\). These integral changes of basis preserve the pole costs in both directions.
+
+\textbf{Claim.} Pole bounds \((P,Q)\) are possible precisely when \(P\ge e\), \(Q\ge-e\), and each \(i\) can be assigned a distinct \(j\) satisfying \[
+                     b_i-P\le c_j\le b_i-r_i+Q .
+\] This is necessary for the original comparison, where there may be further restrictions from the second degree.
+
+Order the two bases by sources, free line, targets. After inverting \(u\) the map is block triangular by the nested spaces of boundaries and cycles. Write \(S\) for the source quotient block. The boundary block is \(T=\operatorname{diag}(u^{r_i})S\) by the chain equation. A nonzero \(S_{ij}\) needs \(c_j\ge b_i-P\) and a nonzero \((S^{-1})_{ji}\) needs \(c_j\le b_i-r_i+Q\) by the pole bound on \(T^{-1}\). The diagonal of \(SS^{-1}\) implies each of the displayed intervals contains a source grade. For any subset of \(i\) split the union of their intervals into connected components \([L,R]\). On the rows and columns of the indices in each component the identity \(SS^{-1}\) factors through the coordinates \(j\) with \(L\le c_j\le R\), by the two one-sided restrictions. Thus there are at least as many such \(j\) as indices in that component. This proves Hall's condition. Conversely for a matching set \(S_{ij}=u^{c_j-b_i}\) at each chosen pair and zero elsewhere. Take the prescribed \(T\), free multiplier \(u^{-e}\) and no off-diagonal blocks. The two endpoint conditions give both pole bounds simultaneously.
+
+In particular \(r_i\le P+Q\). When the determinant is one as in §210 one additionally has \[
+   2\Big(\sum b_i-\sum c_j\Big)=\sum r_i-e,
+   \qquad \sum r_i-e\le 2mP,\qquad \sum r_i+e\le 2mQ.
+\] Indeed the determinant is \(u^{-e+\sum r_i}(\det S)^2\). The determinant equality is intrinsic to the graded dimensions here, so in this setting it also holds for the assignment constructed above.
+
+\Needspace{90pt}\subsection{4. The cost of separating the strands}\label{signed-poles-the-cost-of-separating-the-strands}
+
+Suppose a sequence of isotopies relative to the ends and \(c\) changes of mixed crossings puts the zero-framed long strands into disjoint strips, as in §§184 and 188. Count only changes, and assume the final strips have the separated markings of §210. Then \[
+       |e|\le c,\qquad r_i\le 2c,\qquad
+       |\rho_E-\rho_C|\le\max(0,\theta c-2).
+\] In particular the two levels agree through \(\theta=2/c\) when \(c>0\). They agree everywhere if \(c=0\). These statements use that specific kind of separation. No identification with the unrestricted splitting number is needed.
+
+First build a comparison in each direction, without asking that the two be mutual inverses. Use the forward sequence in the starting model, the root switch \(X\mapsto X+H\) on the separated factor, then the reverse sequence in the other model. Keep the crossing maps unnormalized. By \href{https://arxiv.org/pdf/2009.03406v2\#page=26}{Gujral and Levine, Lemma 6.2 and Remarks 6.3--6.4} as applied in §188.2, opposite maps at a changed crossing compose to \(u I\) in either order in this field. The crossing degrees give total degree \(c|u|\) since exactly \(c\) changes on the round trip go from negative to positive. All isotopy maps and the root switch are polynomial.
+
+Pass to the common minimal models and take the even part in \(v\). At \(w=0\) the two sets of elementary maps agree by §210.1 and the switch is the identity. Cancel opposite steps from the innermost pair outwards. Isotopies cancel up to integral polynomial homotopy and crossing changes contribute \(u I\). Thus the reduction is homotopic over \(k[u]\) to \(u^c I\), also after transferring through the common pivots. Lift that homogeneous homotopy constantly in \(w\) and correct the map by its boundary. No denominators have entered. Dividing by \(u^c\) now gives maps with pole at most \(c\), reducing literally to the identity. At \(u=1\) each is invertible by triangularity. They are nonzero on the localized line. Applying the separate one-sided estimates of §§1 and 2 gives the first and third inequalities.
+
+For the torsion bound return to the \textbf{original} unscaled maps before even projection and take \(v=1\). The two compositions are homotopic over \(k[u]\) to \(u^{2c}I\) by the same local relations on the full complexes, using the inverse switch and the inverse isotopies. This uses the lattice homotopies of §188.2 and requires no chain inverse for a projected comparison. The cap homology is free by §201.2. Seam torsion maps to zero there, hence is killed by \(u^{2c}\). Apply §220.3 to obtain the asserted ordinary exponents.

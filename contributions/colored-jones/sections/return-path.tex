@@ -1,0 +1,81 @@
+\papersection{Rational replacements on knots of determinant one}{Rational replacements on knots of determinant one}{return-path}
+\emph{Can a prime knot with Jones polynomial one reach the unknot by crossing changes which keep determinant one and satisfy a geometric condition at each site? We prove equivalence with Jones detection. The condition allows an unknot filling somewhere at each site. It need not be either of the two knots at that step. No Jones test is imposed on intermediate knots.}
+
+\Needspace{90pt}\subsection{1. The graph and the question}\label{return-path-the-graph-and-the-question}
+
+Work up to knot isotopy in the oriented three-sphere, and write \(U\) for the unknot. A \textbf{proper} rational tangle replacement exchanges two rational tangles with the same matching of the four points. See \href{https://arxiv.org/pdf/2110.15106v1\#page=1}{McCoy and Zentner, introduction and Lemma 1}. The exterior means the other two arcs with their boundary marking.
+
+Take the graph \(G\) of knots of determinant one. Join distinct vertices by a proper rational tangle replacement if \textbf{the same exterior has some rational filling giving \(U\)}. This last filling need not respect the matching of the move. An edge is allowed if it has one such presentation, and the next edge can use a completely different presentation. A path can equivalently use only single crossing changes with this exterior condition, as proved below.
+
+\Needspace{58pt}\textbf{Theorem.} Jones detection for knots in the three-sphere is equivalent to the following assertion.
+
+\textbf{Component condition.} Every prime knot \(K\) with \(V_K=1\) belongs to the component of \(U\) in \(G\).
+
+There is a more precise alternative if detection fails. Some prime knot with polynomial one has nonzero signature, or some such knot of signature zero has no rational replacement to \(U\), or there is an infinite component disjoint from \(U\) consisting entirely of nontrivial prime knots of signature zero with polynomial one. In the last case one can choose the component to contain two knots related by a crossing change, each a single noncoherent band move from \(U\). No knot in the chosen component admits even one proper rational replacement to \(U\) in any diagram.
+
+The restriction to primes matters for studying the graph. For example, the double cover of a nontrivial connected sum is reducible and cannot occur at a nonzero index in a nontrivial row below. Applying the criterion to a connected sum of a hypothetical example and its mirror would hide the issue.
+
+\Needspace{90pt}\subsection{2. An identity in a single exterior}\label{return-path-an-identity-in-a-single-exterior}
+
+Use \textbf{all} marked two-arc exteriors with a chosen rational filling giving \(U\). In the double branched cover, that filling exhibits the exterior as the exterior of a knot \(C\) in \(S^3\). With meridian \(\mu\) given by the chosen filling and longitude \(\lambda\), precisely the slopes \(\mu+n\lambda\) for \(n\in\mathbb Z\) have homology order one. Indeed a filling with slope \(p\mu+q\lambda\) imposes \(p[\mu]=0\) in the infinite cyclic first homology and a simultaneous sign change of \(p,q\) gives the same slope. The cover homology order is the \href{https://arxiv.org/pdf/1507.04705\#page=3}{determinant}. All such closures are knots since a link of several components has even determinant.
+
+Mark the filling ball so that the chosen return is the vertical pair \(I\) and the longitude is the cup-cap \(e\). This is possible since their slopes are neighbors and the boundary half twists lift to the two elementary shears. Use trace closure after stacking with the exterior tangle. The crossing with bracket \(AI+A^{-1}e\) fixes the longitude slope and its powers give precisely the neighbors of the longitude, indexed by \(\mathbb Z\). The exterior must have the matching of \(e\), since closing by either through matching gives a knot. Thus \(K_n\) means \(n\) half twists in the fixed marking. Compare \href{https://arxiv.org/pdf/2110.15106v1\#page=7}{McCoy and Zentner, Lemmas 11 and 12} for the matching and slope rules. The covering slope is \(\mu+\epsilon n\lambda\) for one sign \(\epsilon\), and the slope distance between two indices is \(|n-m|\). These closures form a \textbf{row}. Even and odd indices give the two different through matchings. A proper replacement in the row therefore preserves parity. Conversely a step by two can be made by one crossing change, adding a cancelling pair first if necessary. The change can be made in the box of half twists. The twists remaining outside the crossing ball can be inverted in a rational filling there to obtain \(U\). This proves the crossing-change version of the graph, deleting any repetitions of vertices.
+
+Write \(\ell\) for the linking number of the longitude closure with orientations inherited from the zero filling. Take signature negative on the right-handed trefoil. Put \[
+       Q=-t^{-1},\qquad
+       D_K(t)=t^{3\sigma(K)/2}V_K(t)-1.
+\] The two identities we need are \[
+ \sigma(K_n)=2\ell [n\ {\rm odd}],\qquad
+ D_{K_n}(t)=(Q^n-1)B(t)                                            \tag{1}
+\] with one Laurent polynomial \(B\) for the whole row. Write \([n\ {\rm odd}]\) for the parity indicator. Here are proofs, including the relative normalization.
+
+\textbf{Signature.} Use \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/gordlith.pdf\#page=2}{Gordon and Litherland, pp.~53--54, Figs. 1--2}, with the Goeritz signature minus the type II correction. Color the exterior with two white boundary regions so the longitude closure keeps them separate and \(I\) identifies them. Choose a connected projection with distinct boundary regions, adding a cancelling pair between the two arcs if needed. With one of the two grounded, order the other last. The longitude and zero matrices are respectively \[
+                  \begin{pmatrix}M&u\\u^t&c\end{pmatrix},\qquad M.
+\] Their absolute determinants are zero and one. Indeed the signed tree expansion of a grounded Goeritz determinant computes the determinant up to sign. At \(A=\exp(\pi i/4)\) precisely one-circle states contribute to the reduced bracket. With a connected projection these are the trees of the white graph, and the phase ratio for changing to a selected edge is \(i\) times its incidence sign up to a common choice of sign. All trees have the same size. The homology orders computed above therefore give the two asserted absolute determinants.
+
+Thus \(c-u^t M^{-1}u=0\). For a general closing diagram the remaining degrees of freedom glue at this same terminal. Eliminating the interior white regions of the exterior adds just the block \(M\) to the matrix for the closure with \(e\) in place of the exterior. If the closing diagram identifies the terminals, the split is immediate. The latter closure is an unknot with curls for each integer index. In subtracting its signature the corrections inside the closing diagram cancel, since \(e\) and the exterior have the same matching. The change from index zero is therefore entirely in the type II correction inside the exterior. For even \(n\) the orientations there are unchanged. For odd \(n\) one arc reverses, interchanging types I and II at the mixed crossings. At a crossing of old writhe sign \(s\) the incidence is \(s\) for type II and \(-s\) for type I. Hence the correction changes by \(-s\) in either case. The total change is \(-2\ell\), giving the first identity in (1).
+
+\textbf{Bracket.} Use \(t=A^{-4}\) and \(d=-A^2-A^{-2}\). Correct the exterior by the writhe unit for the zero closure and write the resulting vector as \(xI+y e\). Its reduced trace is \(dx+y=1\). The longitude closure has reduced bracket \(x+dy\), zero at the primitive eighth root, hence \(d\) divides \(x\) in \(\mathbb Z[A^{\pm1}]\) since \(d\) is associated to \(A^4+1\). The crossing acts by \(-A^{-3}\) on \(e/d\) and by \(A\) on \(I-e/d\). Divide by \((-A^{-3})^n\) for the twists. This is the writhe correction there, as can also be seen on the closure with \(e\) in place of the exterior. The reduced trace is now \(1+(Q^n-1)B\) with \(B=(d^2-1)x/d\). Reversing one exterior arc at odd indices changes the exterior writhe by \(-4\ell\). Thus the trace with the original exterior normalization is \(t^{3\ell [n\ {\rm odd}]}V_{K_n}\), giving (1). In particular \(B\) belongs to \(\mathbb Z[t^{\pm1}]\). Indeed it is a Laurent polynomial in \(A\) and the equation for \(n=1\) gives it as a rational function of \(t\). Neither computation requires a second Jones equality.
+
+A knot satisfies \(D_K=0\) exactly if \(\sigma(K)=0\) and \(V_K=1\). For the forward direction the vanishing gives a monomial, and \(V'_K(1)=0\) removes the exponent. In particular the signature is constant across every edge of \(G\), and \textbf{at a nontrivial vertex with zero difference every possible incident row has \(B=0\)}. Its index cannot be zero, and \(Q^n-1\) is nonzero in the Laurent ring. Hence every knot in every such row has zero difference. The nontriviality condition is indispensable because all rows meet at \(U\).
+
+There is a related check away from the vanishing case. In \(G\) with \(U\) deleted, each component either has zero difference everywhere or has nonzero difference everywhere. In the latter case the differences at any two vertices have ratio a product of integer powers of binomials \(Q^a-1\) with \(a\ne0\), by (1). Every root away from zero and the roots of unity keeps its multiplicity. At any vertex with \(D_K\ne0\), each single replacement to \(U\) has slope distance at most the span of \(D_K\), since the binomial in (1) divides it.
+
+\Needspace{90pt}\subsection{3. A component that cannot reach the unknot}\label{return-path-a-component-that-cannot-reach-the-unknot}
+
+Put \[
+       R(K)=\dim_{\mathbb F_2} I_*(\Sigma_2(K);\mathbb F_2),
+\] the total rank of ordinary instanton Floer homology of the oriented double branched cover. In particular \(R(U)=0\). If a row has any nontrivial member, \(C\) is nontrivial. Otherwise all the covers are \(S^3\), which forces all members to be unknots. By \href{https://arxiv.org/pdf/2410.21248v2\#page=13}{Daemi, Miller Eismeier and Lidman, Lemma 4.2 and Corollary 4.3}, \[
+                R(K_n)=|n|r,\qquad r=R(K_1)>0.                     \tag{2}
+\] Indeed the covers are the reciprocal surgeries on \(C\). The lemma splits the positive and negative surgery groups into shifted copies for the respective unit surgeries and identifies the two unit ranks. The corollary gives positivity. Each nonzero member is nontrivial and prime by the irreducibility argument in \hyperref[note-switch-propagate]{the switch calculation, subsection 2 (\S\ref*{note-switch-propagate})}. It uses the reciprocal fillings of a nontrivial knot in \(S^3\) and does not require an assumption about other Jones values.
+
+Suppose a row with \(B=0\) and \(r>0\) exists. Among all such rows minimize the exponent \(b=\nu_2(r)\) of two in the positive integer \(r\). Start at its vertex \(K_1\). We claim the following conditions persist through any finite path from there: \[
+               K\ne U,\qquad D_K=0,\qquad \nu_2(R(K))=b.             \tag{3}
+\] They hold initially. Present the next edge using any permitted exterior, with \(K\) at index \(m\) in that new row. Since \(K\ne U\), the new row has positive factor \(r'\) in (2). By (1) its coefficient \(B'\) vanishes. Now \[
+                 b=\nu_2(|m|)+\nu_2(r'),\qquad \nu_2(r')\ge b .
+\] Thus \(m\) is odd and \(\nu_2(r')=b\). The other endpoint also has odd index, so (1) and (2) give all of (3) there. This reasoning does not identify the surgery knots of two successive exteriors.
+
+The component is disjoint from \(U\), and all its members are prime. It contains every odd index of the selected row, infinitely many distinct knots already by (2) on positive odd indices. The members \(K_{-1},K_1\) are distinct by \href{https://arxiv.org/pdf/2410.21248v2\#page=14}{Daemi, Miller Eismeier and Lidman, Theorem 4.4}. They differ at a single crossing whose knot smoothing is \(K_0=U\). Replacing a crossing by this smoothing is a band move preserving one component, hence noncoherent. A single proper rational replacement to \(U\) would itself supply an edge to \(U\), impossible anywhere in the component.
+
+\Needspace{58pt}\textbf{Proof of the theorem.} Detection implies the path condition immediately. If detection fails, there is a prime counterexample. Indeed the Jones polynomial multiplies under connected sum, so every prime factor of a knot with polynomial one has Laurent unit polynomial and therefore polynomial one. A prime counterexample of nonzero signature is separated from \(U\) by signature. One without any rational replacement to \(U\) is isolated by definition of the edges. In the remaining case the counterexample lies at a nonzero index of a row through \(U\) and has signature zero. Equation (1) forces the row to have \(B=0\). The argument of (3) gives a prime counterexample in a component disjoint from \(U\), possibly a different knot. The proof changes the witness. A path for a particular knot does not by this argument certify that knot as trivial.
+
+\Needspace{90pt}\subsection{4. Two consequences and a limit}\label{return-path-two-consequences-and-a-limit}
+
+First, under the same existence assumption one can instead minimize the positive \textbf{integer} \(r\) among rows with \(B=0\). For every \(n\ne0\) in that row, the largest slope distance of any single rational replacement of \(K_n\) to \(U\) is exactly \(|n|\). Indeed an alternative has index \(m\) in a row with \(B'=0\) by (1), so \[
+                       |m|r'=|n|r,\qquad r'\ge r .
+\] The original presentation attains the bound. This is a maximum over all presentations of \textbf{one} move. It is not the length of a shortest path. If we minimize first \(\nu_2(r)\) and then \(r\), the same maximum statement holds for every odd \(n\) of that selected row. An alternative presentation of this knot has an odd index and the same valuation of its factor by (3). It therefore has factor at least \(r\). This does not minimize the integer factor in every other row meeting the component.
+
+Second, it suffices for detection to prove both statements below.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every prime knot of polynomial one has signature zero and some rational replacement to \(U\).
+\item
+  Every prime knot of polynomial one that is a single noncoherent band move from \(U\) belongs to its component in \(G\).
+\end{enumerate}
+
+Indeed a nontrivial prime in the first statement would supply the row used in (3), and the resulting \(K_1\) contradicts the second. Both requirements are necessary under detection. Neither is proved here. In particular the first requires finding an actual tangle decomposition, and neither the instanton rank nor the parity of the fillings produces one.
+
+The companion proof samples (1) at \(t=-1/(k+2)\), \(k\ge0\). These values determine whether a Laurent polynomial vanishes by the polynomial root bound. Lean checks propagation through arbitrary overlaps, the minimum argument, the component criterion and the single-move bound for minimum \(r\). The formulas for knots, the interpretation of rational slopes, primeness and the identification of the samples with the knot invariant are paper inputs.

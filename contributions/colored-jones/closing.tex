@@ -392,6 +392,11 @@ In the companion library \texttt{Jones.Shadow.Extreme}, \texttt{Shadow.diagram\_
 
 For \Sec{cup-paths}, \texttt{CrossingGauge} checks the two-by-two coordinate change and its inverse, including the row quotients and cancellation at consecutive opposite labels. \texttt{PairLog} checks passage to the finite exponential and the paired subspace with the indicated hypotheses. The support and folding arguments, comparison with word transport and covering-space statements are on paper. \texttt{rim-paths.py} checks the one diagram of subsection 6.
 
+\result{Part LXIX}{Finite tests.}
+For \Sec{finite-transfer}, \texttt{ProbeIdeal} proves the identity of ideals needed for the connected-sum step in the form of a membership, given the multiplicative probes, period or unit, and factorization where used. The restriction by determinant is on paper. \texttt{finite\_probe.py} checks the three fixed pairs using \texttt{watson.py}. Neither check proves the simultaneous choice. The interpolation, finite braid images, use of the classification of finite simple groups, and prime replacement are paper arguments.
+
+For \Sec{move-lift}, \texttt{ProbeLift} checks factorial divisibility and the correction in additive groups given the error and a scaled integral preimage. Construction of that preimage by minors, the state compression in \Sec{power-state}, the coloring and finite third-color arguments, and the asymptotic alternative are on paper. No Lean theorem decides the move relation or Jones detection.
+
 \subsection{A test of the shared diagram library}
 The separate library's file \texttt{Jones.Polynomial} starts with a signed two-strand word $w$. Put $n=\sum w_i$, $e^2=\delta e$ and $\delta=-A^2-A^{-2}$. Use the two crossing elements $A+A^{-1}e$ and $A^{-1}+Ae$. Multiply their product's trace, with $\operatorname{tr}(1)=\delta$ and $\operatorname{tr}(e)=1$, by $(-A^{-3})^n$. This is the usual writhe normalization of the braid closure in \href{https://doi.org/10.1016/0040-9383(87)90009-7}{Kauffman's bracket convention}. The equality test for one is insensitive to mirroring.
 

@@ -1,0 +1,177 @@
+\papersection{Finite tests at one}{What finite tests can force on the fiber of one}{finite-transfer}
+Suppose we could deduce the third color at each finite precision from finitely many ordinary Jones tests at the unknot. Taking all precisions would prove implication A. There is an exact obstruction to this strategy. The examples proving it are knots. Which knot to use depends on the whole list of tests.
+
+\Needspace{90pt}\subsection{1. The quantifiers}\label{finite-transfer-the-quantifiers}
+
+Use reduced zero-framed invariants \(V=J_2\), \(f=J_3\) with \(q=A^{-4}\). A finite test is a homomorphism from \(\Lambda=\mathbb Z[q^{\pm1}]\) to a finite commutative ring with identity. It specifies a unit at which to evaluate. This includes Taylor coefficients modulo an integer by evaluating at a unit plus a nilpotent. A finite list \(S\) is equivalent to one test into a product. Write \(V_K\equiv_S1\) for agreement with one in all the tests. Define \[
+ \begin{aligned}
+ I(S)&=(f_K-1\mid V_K\equiv_S1,\ V_K\ne1\text{ in }\Lambda),\\
+ M&=-q^{-10}(q^2-1)^4\Phi_4(q)\Phi_5(q)\Phi_6(q)\Phi_{10}(q).
+ \end{aligned}
+\] The parentheses denote an ideal in \(\Lambda\).
+
+\Needspace{58pt}\textbf{Theorem (finite tests).} We have \[
+                         \bigcap_{S\text{ finite}} I(S)=(M).       \tag{1}
+\] More precisely, for any finite target ring \(R\) with \(q\mapsto t\in R^\times\), the smallest of the extended ideals \(I(S)R\) exists and equals \((M(t))\). Both conclusions still hold if we require prime knots of determinant greater than one. They also hold without restrictions beyond \(V_K\equiv_S1\).
+
+Thus finitely many ordinary tests at one force \(f_K(t)=1\) for all knots if and only if \(M(t)=0\). Even though we only ask for information at the unknot, this gives exactly the same divisor as for \hyperref[note-dubrovnik-ideal]{all pairs with equal ordinary polynomial (\S\ref*{note-dubrovnik-ideal})}. The obstruction in (1) concerns ideals of errors. It does not say every multiple occurs as a single error.
+
+For example take \(t=2\) in \(\mathbb F_{13}\). Its order is twelve, so \(M(t)\ne0\). Given \emph{any} finite list of ordinary tests, one can find a prime knot passing all of them with third color different from one in this field. Its determinant alone distinguishes its ordinary polynomial from one over the integers.
+
+We first show that \(M\) suffices. The converse will need three ingredients. Connected sums turn a difference into two errors at one. The mirrored three-braid construction supplies equal ordinary values. A finite group argument makes this common value invertible at all the requested tests without losing a prescribed nonvanishing in the divided difference.
+
+\Needspace{90pt}\subsection{2. One sufficient ordinary test}\label{finite-transfer-one-sufficient-ordinary-test}
+
+Let \(n\) be the characteristic of the nonzero target ring and \(k\) the order of \(t\). Set \(L=\operatorname{lcm}(24,k)\). Use one ordinary test at the class of \(Y\) in \[
+       \mathbb Z[Y^{\pm1}]/(8n,(Y^L-1)^{26}).
+\] The defining polynomial is monic with unit constant term, so the ring is finite. We prove that agreement of \emph{any} two ordinary polynomials here forces their third colors to agree modulo \(M(t)\) in \(R\).
+
+Take the difference of the two Dubrovnik polynomials at \(z=x-x^{-1}\). Divide in the variable \(a\) by \(a^4P\) from \hyperref[note-dubrovnik-ideal]{the difference ideal (\S\ref*{note-dubrovnik-ideal})}. Here \(P=u(u-z)(u^2-(z^3+3z)^2)\) and \(u=a-a^{-1}\). The divisor is monic of degree eight with unit constant term, so the remainder has degree below eight even for a Laurent dividend. Its values at \[
+                  1,\ -1,\ x,\ -x^{-1},\ x^3,\ -x^3,\ x^{-3},\ -x^{-3}
+\] are the original differences. The first four vanish. The last four are differences of ordinary values or of their squares at \(x^{\pm4}\) or \(x^{\pm2}\), by the four specializations and \(x\mapsto-x^{-1}\) there. All eight values belong to \((8n,(x^L-1)^{26})\), since \(x^L-1\) divides \(x^{jL}-1\) for each indicated \(j\).
+
+The Vandermonde determinant is a Laurent unit times \(8B\). Three pairs at equal exponents give the factors two. The other twenty-five pairs give a product \(B\) of monic binomials \(x^j\pm1\) with \(j\in\{1,2,3,4,6\}\), each dividing \(x^L-1\). For every remainder coefficient \(b\), the adjugate gives \[
+                 8Bb=8nU+(x^L-1)^{26}W .
+\] Modulo eight the monic power is regular, so \(8\) divides \(W\). Cancel eight. Modulo \(n\) we can cancel \(B\) because it too is monic and divides \((x^L-1)^{25}\). Hence \(b\) belongs to \((n,x^L-1)\). Now substitute \(x=t^{-1},a=x^2\). The remainder disappears and \(P\) becomes \(M(t)\). No inverse of a root difference in the target was required.
+
+Taking one knot to be the unknot proves the upper bound in every finite target. For (1) take the targets \(\Lambda/(M,n)\) for all integers \(n\ge2\). The quotient by \(M\) is free of finite rank over \(\mathbb Z\) by its two extreme coefficients. Thus the intersection of these kernels is \((M)\).
+
+\Needspace{90pt}\subsection{3. Turning a pair into two knots that pass}\label{finite-transfer-turning-a-pair-into-two-knots-that-pass}
+
+Let \(C,D\) be knots with common ordinary polynomial \(v\) of determinant greater than one. Suppose \(v\) takes unit values throughout \(S\). Choose \(r\ge1\) such that \(v^r\equiv_S1\). Connected sums give \(C^{\# r}\) and \(C^{\#(r-1)}\#D\), each with determinant \(|v(-1)|^r>1\). By multiplicativity, \[
+ f_D(f_C^r-1)-f_C(f_C^{r-1}f_D-1)=f_C-f_D.                    \tag{2}
+\] Consequently \(f_C-f_D\in I(S)\). Neither third color has to be a unit.
+
+Use \hyperref[note-whole-circle]{the six-strand plat (\S\ref*{note-whole-circle})} with matching \((16)(23)(45)\) at both ends, following \href{https://personal.math.ubc.ca/~liam/files/preprint.pdf\#page=7}{Watson, Figure 7 and Section 8}. For a three-braid \(\alpha\) whose permutation moves strand one, let \(C,D\) have middle words \(g(\alpha)\) and \(\sigma_3g(\alpha)\sigma_3^{-1}\) respectively, where \(g\) replaces \(\sigma_j\) by \(\sigma_j\sigma_{6-j}^{-1}\). Recall the properties proved there. They are knots of writhe zero, their ordinary polynomials agree, and \[
+     v_\alpha=V_{L(\alpha)}(q)V_{L(\alpha)}(q^{-1}),\qquad
+     G_\alpha=(f_C-f_D)/M\in\Lambda.                             \tag{3}
+\] Here \(L(\alpha)\) joins strands two and three at both ends and returns strand one outside. If \(G_\alpha\ne0\), the determinant of \(v_\alpha\) exceeds one. Indeed the determinant-one case in subsection 4 there reduces to \(\sigma_1^{\pm1}\) up to end twists and central powers, giving a constant family. Mirroring both knots leaves \(v_\alpha\) fixed and sends \(G_\alpha\) to \(G_\alpha^*(q)=G_\alpha(q^{-1})\).
+
+Fix any maximal ideal \(\mathfrak m\) of \(\Lambda\) and write \(Q\) for the image of \(q\) in its residue field of characteristic \(p\). This field is finite. Indeed a field finitely generated as a ring has positive characteristic, since otherwise Zariski's lemma over \(\mathbb Q\) would put the generators in a number field with only finitely many denominator primes, whereas all primes are invertible. Apply the same lemma over the prime field.
+
+\textbf{Simultaneous choice.} There is such an \(\alpha\) with \(v_\alpha\) a unit throughout \(S\) and at least one of \(G_\alpha(Q),G_\alpha^*(Q)\) nonzero.
+
+Given this assertion, (2) puts \(M\) times a collection of Laurent polynomials in \(I(S)\), with no maximal ideal containing the entire collection. Their ideal is the unit ideal, proving the lower bound. The proof of simultaneous choice occupies the next four subsections.
+
+\Needspace{90pt}\subsection{4. Two kinds of finite braid images}\label{finite-transfer-two-kinds-of-finite-braid-images}
+
+\textbf{The ordinary tests.} To check invertibility, reduce each test modulo each maximal ideal of its finite ring. For each resulting field value \(x\) of \(q\) include both \(x\) and \(x^{-1}\). We need the cup contraction giving \(V_{L(\alpha)}\) to be nonzero in all these fields. Pass to finite extensions and take \(A^{-4}=x\). In the basis of cups at \(12,23\), the generators divided by \(A\) act by \[
+          \begin{pmatrix}-x&b\\0&1\end{pmatrix},
+          \qquad \begin{pmatrix}1&0\\b&-x\end{pmatrix},
+          \qquad b=A^{-2},\quad b^2=x .                        \tag{4}
+\] This follows from \(A I+A^{-1}e_j\). Apply the word matrix to the second basis vector and close by the row \((1,-A^2-A^{-2})\). Cutting the outside return first gives the reduced contraction with no division by a circle value. Writhe and omitted crossing factors are units. Thus vanishing depends only on the projective image.
+
+Let \(d\) be the projective generator order. It is the order of \(-x\) unless \(x=-1\), when the generator is a nontrivial transvection and \(d\) is the residue characteristic. For \(d\le4\) the image is solvable. Indeed the center acts by scalars by (4), so the images of \(\sigma_1\sigma_2\sigma_1\) and \((\sigma_1\sigma_2)^{-1}\) yield a triangle quotient of type \((2,3,d)\), with product in the appropriate order a generator. For \(d=2,3,4\) these spherical groups are the dihedral group of order six, \(A_4,S_4\). For \(d=6\) we have \(x^2+x+1=0\), and (4) has a common invariant line.
+
+For \(d=5\) or \(d\ge7\), the image is nonsolvable, with nonabelian simple normal subgroup \(T\) equal to \(A_5\) or \(\operatorname{PSL}_2(s)\) for a field size \(s\ge4\). Its centralizer is trivial and the quotient by \(T\) is abelian. Here and below we use \href{https://arxiv.org/pdf/1112.1999v4\#page=3}{Faber, Theorems A, B, C and 8.1} for finite projective groups on a line. Indeed a common line in (4) would require \((1+x)^2=x\), and the matrices do not commute projectively. They cannot lie in a dihedral group since elements of order above two there commute. The remaining small solvable possibilities have no such order. For the projective linear groups the simple subgroup has index at most two, with trivial centralizer already by the two opposite unipotent subgroups.
+
+\textbf{The target.} We need a finite image \(H\) of the braid group that preserves \(G_\alpha(Q)\), including when \(M(Q)=0\). To preserve \(G_\alpha^*(Q)\) instead, use the following construction at \(Q^{-1}\). This replacement will leave the order analysis unchanged.
+
+Lift \(A\) with \(A^{-4}\) reducing to \(Q\) to a discrete valuation ring of a number field, enlarging the finite residue field if needed. For example start with a root of unity of the order of the desired residue of \(A\) and vary the lift by multiples of \(p\). Avoid the finitely many zeros of \(M\) and of denominators and basis determinants in the generic calculation. Write \(q=A^{-4}\) for the lift.
+
+The braid action on three strands of label two splits by total label \(0,2,4,6\) with multiplicities \(1,3,2,1\). This follows by fusing the first pair through labels \(0,2,4\) as in \hyperref[note-joint-trace]{the three-strand calculation (\S\ref*{note-joint-trace})} and \href{https://msp.org/pjm/1994/164-2/pjm-v164-n2-p07-p.pdf\#page=5}{Masbaum and Vogel}. The only blocks of interest have the following generator eigenvalues. \[
+ \begin{array}{c|c|c}
+ \text{total label}&\text{dimension}&\text{eigenvalues}\\ \hline
+ 4&2&-q,\ q^{-1}\\
+ 2&3&q^2,\ -q,\ q^{-1}
+ \end{array}                                                     \tag{5}
+\] On the three-dimensional block the full twist acts by \(q^4\), the total twist \(q^{-2}\) divided by the three individual twists. In (3) the other triple acts by the inverse transpose under the nested cup pairing. Indeed sliding across those cups takes the generator on the first triple to the reversed-index generator on the second, and \(g\) uses its inverse. Thus no independent second set of blocks is needed.
+
+Each block has a stable lattice, even if the displayed fusion basis becomes singular on reduction. To see this, the cabled action on six ordinary strands has integral matrices on the diagram algebra for every braid and its inverse. By naturality the fixed cable projectors commute through the braid. The entries in any fixed fusion block are fixed linear combinations of entries in this algebra, with bounded denominators independent of the word. The span of all translates of a basis is therefore contained in one fractional lattice. It is finite free over the valuation ring and stable under inverses as well.
+
+In these bases (3) is a fixed contraction of the matrices and their inverses, with fixed denominators including \(M(q)\). Reduce the lattice actions modulo a power of the maximal ideal strictly deeper than the denominator loss in the contraction. Equality in this finite image \(H\) then implies equality of the reduced \(G\) by integrality of (3). This step uses zero writhe for both plats. It never divides by \(M(Q)\).
+
+The kernel from \(H\) to the product of the projective images of the absolutely irreducible composition factors of the residual blocks is solvable. Successive congruence kernels are abelian, and on a residual composition series the kernel acts by upper block triangular matrices with scalar diagonal blocks. A finite field extension suffices to form these series. Each block in (5) can contribute at most one nonsolvable factor.
+
+\Needspace{90pt}\subsection{5. Which ordinary readings can be changed independently?}\label{finite-transfer-which-ordinary-readings-can-be-changed-independently}
+
+We give the finite group argument, including the restriction on the dimension needed here. Work over an algebraically closed field of positive characteristic.
+
+\textbf{Small dimensions.} Let \(G\) be the nonsolvable projective image of a finite irreducible linear group of dimension \(b=2\) or \(3\). Then \(G\) has a nonabelian simple normal subgroup \(T\) with trivial centralizer and solvable quotient.
+
+Indeed, the representation is primitive. A permuted direct sum would consist of \(b\) lines and give a solvable monomial group. Choose a minimal nontrivial normal subgroup \(N\) in \(G\). It is a product of isomorphic simple groups. For this standard fact, take a minimal normal subgroup of \(N\) and all its conjugates in \(G\). Distinct ones centralize each other, their product is \(N\), and on adding a new one its intersection with the product so far is trivial or the whole new subgroup. This gives a direct product, whose factors must be simple by minimality inside \(N\).
+
+The inverse image of \(N\) acts irreducibly. Indeed the translates of any simple submodule span the whole module, so restriction is semisimple. The isotypic components are permuted and hence there is just one. Primality of \(b\) and nontrivial projective action give irreducibility.
+
+If \(N\) is abelian, commutators of lifts give a nondegenerate alternating pairing into the \(b\)th roots of unity, by determinants and Schur's lemma. Thus \(N\) is elementary abelian of exponent \(b\) and the field characteristic differs from \(b\). Lifts of distinct elements are independent in the endomorphism space since their characters under conjugation by \(N\) are distinct. Hence \(|N|\le b^2\), with equality by nondegeneracy. Its projective centralizer in \(G\) equals \(N\). Indeed any centralizing element gives a commutator character, realized by an element of \(N\), and their quotient centralizes the lifts linearly. This embeds \(G/N\) into the solvable group \(\operatorname{GL}_2(\mathbb F_b)\), a contradiction. For \(b=3\) one can see solvability by the projective action on four points.
+
+For nonabelian factors, distinct factors commute even on lifting since scalar commutators give characters of perfect groups. Restriction to a lifted factor is again isotypic, now because the other factors commute with it and the whole lift of \(N\) acts irreducibly. Prime dimension again gives irreducibility. There is no room for another nontrivial factor by Schur's lemma. Thus \(N=T\) is simple, with trivial projective centralizer by the same character argument. Finally \(G/T\) embeds in the outer automorphism group of \(T\). Here we use the \href{https://homepages.math.uic.edu/~smiths/talkv.pdf\#page=25}{Schreier consequence of the classification of finite simple groups, Smith, Section 2}.
+
+\textbf{Joint image.} Form the finite image \(E\) on the permutation, the ordinary readings (4), and \(H\). Retain as coordinates all nonsolvable ordinary projective images and the nonsolvable projective composition factors of the target. Call their simple normal subgroups \(T_i\). The terminal derived subgroup \(E^\infty\) maps onto every \(T_i\) since each is perfect and the quotient solvable. Its image in their product is a product of diagonal simple groups, allowing isomorphisms in the coordinates. To see this, induct on the number of factors. The kernel on forgetting the last coordinate projects onto a normal subgroup of the last simple group. If full, it splits off that group. If trivial, the last coordinate is a surjective homomorphism from the previous product, hence an isomorphism from one factor, since the factors commute.
+
+Call an ordinary coordinate linked if it shares a diagonal with a target coordinate. In such a pair the \emph{full} projective images agree as marked groups under an isomorphism. Indeed the diagonal is preserved by conjugation by each braid, so the two induced automorphisms of the simple group agree under that identification. The projective images embed in the automorphism groups because the centralizers are trivial. In particular the two generator orders must agree.
+
+Start with a seed \(\alpha_0\) of exponent sum \(e\), moving strand one. Leave all linked and all solvable readings alone. At every remaining ordinary coordinate we can arrange the image of \[
+                         \alpha_{\rm ref}=\sigma_1\sigma_2^{e-1}
+\] without changing \(H\) or the permutation. Indeed \(\alpha_{\rm ref}\alpha_0^{-1}\) belongs to the braid commutator subgroup. Its images at those coordinates belong to their \(T_i\) by the abelian quotient in subsection 4, and agree under the diagonal identifications by the same conjugation argument. In \(E^\infty\) take the preimage of the product of just these free diagonals and then take the terminal derived subgroup of this preimage. It still surjects onto their product since that product is perfect. It kills \(H\) since the preimage has solvable image in \(H\), and kills the other solvable coordinates and permutation. Lift an element giving the desired differences and multiply the seed on the left. This argument needs no splitting of a congruence extension.
+
+The cup closure of \(\alpha_{\rm ref}\) is the unknot by removing end curls. Hence the new braid is good at every changed reading. It remains to choose a seed good at the unchanged ones and with nonvanishing \(G\) at the target. For the mirror version select \(Q^{-1}\) at the outset.
+
+\Needspace{90pt}\subsection{6. Only one possible conflict}\label{finite-transfer-only-one-possible-conflict}
+
+Here is the order calculation that makes three seeds sufficient. We need to know what can accompany a link of order five. At most two target coordinates can occur. Put \(h=\operatorname{ord}(Q)\).
+
+\textbf{Claim.} If five is linked, any linked ordinary order above six is ten. In that case \(h=10\), \(p\) is odd, and the order-ten coordinate comes from the block of size two in (5).
+
+For the size-two block the projective order is the order of \(-Q^2\) when the eigenvalues differ. At a repeated eigenvalue the order divides \(p\). In the size-three block, an irreducible reduction has among its eigenvalue ratios \(-Q,-Q^2,Q^3\). If reducible with a nonsolvable constituent, the omitted line has eigenvalue \(\lambda\) on both generators since they are conjugate. The full twist imposes \(\lambda^6=Q^4\). Thus the possible ratios in the remaining pair, up to inversion, are \[
+ \begin{array}{c|c|c}
+ \lambda&\text{restriction}&\text{ratio}\\ \hline
+ Q^2&h\mid 8&-Q^2\\
+ -Q&h\mid 2&Q^3\\
+ Q^{-1}&h\mid 10&-Q .
+ \end{array}                                                    \tag{6}
+\] These statements concern eigenvalues on composition factors and do not require semisimplicity.
+
+If five comes from size three acting irreducibly, \((-Q)^5=(-Q^2)^5=1\) gives characteristic two and \(h=1\) or \(5\). At \(h=1\) even a full Jordan block has order at most four. At \(h=5\) the other block has order five. In (6) the first row can only give five with repeated eigenvalues in characteristic five, in which case the size-two block also has order at most five. In the middle row order five requires a transvection in characteristic five, and the other block has ratio \(-1\). In the last row, order five either comes from a transvection at \(Q=-1\) in characteristic five, or \(-Q\) has order five. The latter gives \(h=5\) in characteristic two or \(h=10\) in odd characteristic, as claimed.
+
+Suppose instead that five comes from the size-two block. Then \(h=20\) in odd characteristic, \(h=5\) in characteristic two, or \(h=4\) and \(p=5\) in the repeated case. At \(h=5\) in characteristic two the three eigenvalues are distinct with fifth-root ratios. At \(h=20\) no row of (6) applies. At \(h=4\) only the first row can apply, with repeated eigenvalue in the remaining pair. The only possible order above six is therefore twenty on the irreducible triple, allowing a size-two Jordan block when \(p=5\).
+
+This last order cannot be linked. An ordinary element of order twenty from (4) is semisimple and conjugate to its inverse within its projective image. Indeed the nonsolvable possibilities are projective linear or special linear by the classification used above. In their standard realization an element of composite order twenty is semisimple. Swap its two eigenlines in the split case, or use field conjugation in the quadratic extension in the nonsplit case. The centralizer of a linear representative has all determinants by diagonal matrices or the finite-field norm, so the conjugator can be chosen with determinant one. Thus a linked size-three generator would have its eigenvalue multiset invariant under \(z\mapsto c/z\) for some scalar \(c\). With three entries, inversion pairs two leaving the third with square their product, unless all entries are fixed. In the latter case all ratios have order at most two. The square condition in (5) requires \[
+                         Q^4=-1,\qquad Q=1,\qquad\text{or}\quad Q^5=-1 .
+\] None holds at \(h=20\) or at \(h=4,p=5\). This proves the claim.
+
+\Needspace{90pt}\subsection{7. The three seeds}\label{finite-transfer-the-three-seeds}
+
+For \(D=5,7,11\) take \(\alpha_D=\sigma_1^2\sigma_2^{-(D-3)/2}\sigma_1\). All move strand one. Write \(v_D,G_D\) for (3) and \(y_j=q^j+q^{-j}\), \(c=y_1\). The needed Laurent polynomials are \[
+ \begin{aligned}
+ v_5&=q^{-4}\Phi_{10}^2,\qquad G_5=1,\\
+ v_7&=9-7y_1+6y_2-4y_3+2y_4-y_5,\\
+ G_7&=q^3-q^2-q+1-q^{-2},\\
+ v_{11}&=17-15y_1+13y_2-10y_3+7y_4-4y_5+2y_6-y_7 .
+ \end{aligned}
+\] The coefficients of \(G_{11}\) in ascending degrees \(-7\) through \(9\) are \[
+              (1,-2,-1,2,-1,-4,2,2,-4,-1,3,-2,-1,1,0,-1,1).
+\] Here are reproducible calculation details. Start the matching at \(P=(16)(23)(45)\). For each signed crossing \(j\) of sign \(\epsilon\), branch with weight \(A^\epsilon\) on the old matching and \(A^{-\epsilon}\) on joining positions \(|j|,|j|+1\) and their former partners. When already paired, the second term gets an extra circle factor \(\delta=-A^2-A^{-2}\). Close against \(P\), using \(\delta\) for each cycle. Divide the result by \(\delta\) for \(V\). For the two-parallel, double each cup with reversed partner order and replace a positive crossing \(j\) by the indices \((2j,2j-1,2j+1,2j)\), inverting for the negative crossing. From the absolute evaluation subtract one and divide by \(\delta^2-1\) for \(f\), by the trivial and label-two splitting. The framing is zero. The accompanying calculation checks both contractions and \(f_C-f_D=MG_D\) for these three pairs.
+
+If no order five is linked, use \(D=5\). The only zeros of \(v_5\) over fields occur at order \(d=5\) in (4), since \(\Phi_{10}(x)=\Phi_5(-x)\), including the transvection when \(x=-1\) in characteristic five. This also handles the solvable coordinates.
+
+When five is linked we use the following reductions modulo the indicated cyclotomic polynomials. The column index is the order of the \emph{ordinary argument} \(x\), distinct from the generator order \(d\). Evaluate \(c\) at \(x\). \[
+ \begin{array}{c|c|c|c|c}
+       &1,3,4,6&2&5&10\\ \hline
+ v_7   &1&49&5-7c&c^2\\
+ v_{11}&1&121&7-8c&1
+ \end{array}                                                     \tag{7}
+\] These entries follow by \(y_{j+1}=cy_j-y_{j-1}\). The first two columns suffice for the solvable cases since at \(x=-1\) the solvable orders here have characteristic two or three. The transvection of order five is harmless as well. At order ten \(c^2-c-1=0\). At order five \(c^2+c-1=0\), and the two norms of the entries are \(11,41\) respectively. In particular only an ordinary reading of characteristic eleven at \(x\) of order five can obstruct \(D=7\). Its generator order is ten.
+
+If such a reading is linked with five also linked, subsection 6 places this order ten in the size-two block with \(h=10\). The ordinary matrices descend projectively to \(\mathbb F_{11}\) by rescaling one basis vector in (4), since \(x\) has order five. Their nonsolvable projective image has simple normal subgroup \(\operatorname{PSL}_2(11)\) by Faber, including Theorem A(1). The target factor must have the same simple normal subgroup. Its field size \(s\), a power of \(p\), satisfies \[
+                   s(s^2-1)/\gcd(2,s-1)=660 .
+\] Only \(s=11\) works, by monotonicity separately on odd and even integers. In particular \(p=11\). Conversely if \(p=11\) and \(h=10\), a linked obstruction to \(D=11\) at \(x\) of order five would have characteristic \(41\). The identical descent there gives simple subgroup \(\operatorname{PSL}_2(41)\). Its order lies strictly between those for sizes \(11\) and \(121\), so no power of eleven works.
+
+Consequently when five is linked use \(D=7\) except at \(p=11,h=10\), where we use \(D=11\). It remains to choose whether to mirror. The choice of linked coordinates could itself depend on the target lift. To avoid circularity, choose the seed by this fixed rule before forming the joint image. At \(p=11,h=10\) take \(11\), elsewhere take \(7\), and choose the target orientation for that seed as follows. If the resulting joint image has no linked five, switch to \(5\) at the same lift.
+
+The two orientations of \(G_7\) cannot vanish simultaneously over any field, since \[
+ \begin{aligned}
+ G_7-G_7^*&=(q-q^{-1})(c^2-2),\\
+ G_7+G_7^*&=c^3-2c^2-4c+6 .
+ \end{aligned}
+\] At either sign of one the value is \(-1\). At \(c^2=2\) the sum is \(2-2c\), impossible to annul in odd characteristic, and in characteristic two \(c=0\) returns to one. For \(G_{11}\) at order ten the sum and the difference divided by \(q-q^{-1}\) reduce to \(17-9c\) and \(-14+9c\). Their sum is three, nonzero in characteristic eleven. Thus we have a seed and orientation preserving nonvanishing. Apply subsection 5. We have simultaneous choice, proving the unrestricted theorem.
+
+\Needspace{90pt}\subsection{8. Prime knots and the exact fiber}\label{finite-transfer-prime-knots-and-the-exact-fiber}
+
+For a fixed finite target, apply \hyperref[note-joint-prime]{the prime representative construction (\S\ref*{note-joint-prime})} to the two sums in (2) with both colors and all tests, including the target. If a test uses \(q\) instead of \(A\), adjoin \(A\) by \(A^4=q^{-1}\). This finite free extension is faithful, and the reduced evaluations are preserved even at zero circle values by the division argument there. The winding-one pattern preserves the Alexander polynomial, hence also the determinant. This proves the target assertion with prime knots of determinant greater than one.
+
+To recover the Laurent ideal assertion with the same restriction let \(I\) be the restricted ideal for a fixed \(S\). If \(M\notin I\), choose a maximal ideal containing \((I:M)\). The class of \(M\) remains nonzero after localization there. By Krull intersection on the finite module \(\Lambda/I\) localized there, some power of the maximal ideal still separates \(M\) from \(I\). The corresponding quotient of \(\Lambda\) by that power is finite, by the finite residue field and finite generation of each successive layer. This contradicts the target assertion. This proves (1) in all versions.
+
+\textbf{Boundary of the result.} The \hyperref[note-joint-lift]{integral completion (\S\ref*{note-joint-lift})} concerns stable Taylor coefficients. It does not require agreement in an arbitrary list of finite quotient rings. Here the target is any one finite evaluation of \(f\), including singular and nonreduced cases. We characterize the ideal of errors, without prescribing each error separately.
+
+The exact hypothesis \(V_K=1\) imposes all tests on a \emph{single} knot. For any fixed \(t\) with \(M(t)\ne0\), apply the theorem successively to the ordinary tests modulo \((j!,q^{j!}-1)\), \(j\ge2\). Every finite test factors through these eventually. Passing to a subsequence, the third color at \(t\) is constant and different from one. Yet every knot in this sequence has determinant greater than one. Thus taking ideals after imposing exact equality cannot be interchanged without proof with intersecting the finite-test ideals. In fact such an interchange for the unrestricted knot sets would disprove A, since the latter intersection is nonzero. The argument gives no failure of A. It leaves open methods using the entire polynomial over an infinite ring, bounds depending on the knot, or extra geometric information.

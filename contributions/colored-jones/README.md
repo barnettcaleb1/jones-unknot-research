@@ -6,6 +6,8 @@ Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## Research checkpoint
 
+[The prism test, §308.7](sections/cut-ports.tex) gives a fifteen-crossing diagram of the unknot where every Reidemeister simplification must at some point raise the diagram rank above six. This rules out keeping that rank bounded by its initial value throughout. [What to change](CHECKPOINT.md) · [Two formal steps](lean/Prism.lean)
+
 [What would change our position on detection?](CHECKPOINT.md) · [Corrections and attribution](CORRECTIONS.md)
 
 [§306](sections/cut-signs.tex) gives a geometric consequence of ordinary Jones equality under an explicit sign condition on a diagram. [§307](sections/cut-freeze.tex) fixes the sums of parallel twist lengths on the resulting cycle. The disk calculation takes place in the four-ball. See the [review questions](REVIEW.md) for the difference between this and simplifying the knot.
@@ -300,6 +302,8 @@ python3 -B checks/geometric-spin.py 101 51
 
 The first two give the same coefficient list, from degree $-61$ to $62$. The third and fourth yield the tuples $(0,14,37,28)$ and $(0,99,54,37)$ modulo 101. See the [proof boundaries](REVIEW.md#review-of-parts-xxxvixxxvii) and [Lean identities](lean/PrimeChannels.lean).
 
+For §308.7 run `python3 -I -B checks/prism.py`. One path through the planar prism gives both the descending unknot and the alternating control. Their determinants are 1 and 1805. One pair of exterior bases gives the ranks 6 and 7 before and after the toggle. Existence for every required deletion is proved on paper.
+
 For §302.7, run `python3 -B checks/finite_probe.py`. The three lines should confirm both contractions and the stated residues for $D=5,7,11$. The argument extending these calculations to an arbitrary list of tests is a paper proof.
 
 For §301.6, run `python3 -I -B checks/rim-paths.py`. The reduced integral chains vanish. The four nonzero binary entries all have mask 7. Both reported matching coordinates have quadratic coefficient $-16$ at $q=1$. This checks one six-strand example.
@@ -318,7 +322,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,032 declarations across 228 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,034 declarations across 229 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

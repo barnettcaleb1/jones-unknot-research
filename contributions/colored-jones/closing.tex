@@ -14,6 +14,8 @@ There is also a closed three-manifold formulation. For a knot with Jones polynom
 
 For two copies of a putative counterexample, \Sec{sum-surgery} shows that concentration at \emph{any} finite nonzero slope would suffice. For more copies, \Sec{sum-growth} forces both ranks to grow exponentially with the number of copies. We have no bound from Jones one in the other direction. The numerical comparison in \Sec{sum-cutoffs} cannot create a contradiction simply by tensoring a pair of lists that already satisfies the tests.
 
+The growth base is only part of the information. The operators in \Sec{rate-hat} govern the leading coefficient, and the rank samples in \Sec{rate-barcode} recover all special lengths. Neither calculation supplies ordinary Jones control of the ranks. In \Sec{rate-fiber} even the total knot Floer rank stays fixed under arbitrary changes of framing. The question is whether one bound holds across all companions in that restricted fiber.
+
 The height moment in \Sec{plane-moment} gives a different target, conditional on the comparison in \Sec{weight-lift} and \Sec{weight-colour}. When the second Conway coefficient is zero the proposed bound in \Sec{plane-separate} puts a nontrivial knot at least two units away from zero. The issue is to use the origin of the bars in resolutions of one planar diagram. Even keeping both local supports described in \Sec{plane-charge} allows complete cancellation in the two Euler polynomials.
 
 There is also a homological test on the first implication. By \Sec{cable-balance}, any $K$ with $V=1$ and $J_3\ne1$ forces both sectors of the parallel splitting sequence for successive sums of $K\#(-K)$ to incur exponential costs. These sums are ribbon. The cost can come from even-page arrows, from signed cancellation lost in changing filtrations, or both. At fixed ordinary values other than one even a ribbon assumption does not bound these quantities.
@@ -370,6 +372,10 @@ The construction from a knot, the local presentations and orders, the proof that
 \result{Part LXV}{Connected sums and surgery.}
 \texttt{BarPairing} verifies the height calculation and the arithmetic for counting the two kinds of pairs. \texttt{PrefixTensor} checks the prefix inequalities and strictness tests. \texttt{SumParity} proves the concentration test given the parity identifications. \texttt{LayerGrowth} verifies monotonicity and the recurrences for one or both signs in each factor. For the growth rate, \texttt{BarPairing} checks the multiplicative counts and additive correction. The homotopy estimate and limit are on paper.\par
 \texttt{DoubleRank} proves the arithmetic of the bounds $65$ and $81$. In particular \texttt{twenty} assumes the implications from the cyclic presentations and from descent to the squared variables. All chain identifications, the signed series, the compatible minors, the finite module estimates, the surgery projection and the descent itself are paper proofs. No geometric claim here has been checked end to end in Lean.\par\endgroup
+
+\begingroup\raggedright
+\result{Part LXVI}{Limits, recovery and twisting.}
+\texttt{HatRate} verifies the numerical estimate after splitting off regular modules, the axis limit and the normalized surgery limit under the stated profiles. \texttt{BranchRate} checks the bracket contraction and both root limits from numerical bounds. \texttt{BarcodeRank} proves finite recovery in the presence of an unknown affine term. \texttt{TwistRank} derives the stable intercept and zero-slope criterion from ranks of exact triangles. The topology of the capped pattern, the axis algebra, curve and tensor identifications, analytic inputs to the bounds and the concordance argument remain paper proofs.\par\endgroup
 
 \begingroup\raggedright
 \result{Companion to the random crossings section}{The comparison at 43 crossings.}

@@ -1,0 +1,49 @@
+\papersection{Cap lengths}{Recovering cap lengths from ordinary satellite ranks}{rate-barcode}
+For cut doubles we can recover more than the exponential growth rate in \hyperref[note-rate-branch]{the branch calculation (\S\ref*{note-rate-branch})}. The ranks of the untwisted Whitehead doubles of successive connected powers determine every special length, with multiplicity. The zero-parallels suffice as well. This uses the cap tensor law and makes no assumption that the lengths coincide.
+
+\Needspace{90pt}\subsection{1. An exact rank formula}\label{rate-barcode-an-exact-rank-formula}
+
+Fix a field and a knot \(K\) in \(S^3\). Put \(C_m=\#^m K\) for \(m\ge1\). Write \(T_K\) for the cut zero-framed double, with \(T_K(p/q)=Q_{-p/q}\cup T_K\) as in \href{https://arxiv.org/pdf/2208.13612v2\#page=15}{Lewark--Zibrowius, Definition 3.9, Remark 3.10 and Lemma 3.12}. The meridional cap gives the unknot. The slope zero closure is the two-component parallel with linking zero. In this convention the positive and negative untwisted Whitehead doubles have slopes \(1/2\) and \(-1/2\) respectively by \href{https://arxiv.org/pdf/2208.13612v2\#page=17}{their Remark 3.15}.
+
+Use the Khovanov multicurve in \hyperref[note-cap-intervals]{§190.4}. Denote by \(\kappa\) the integer slope of its unique length-one rational component, signed so that its distance to the slope test is \(|p-q\kappa|\). This sign refers to the test parameter, with the minus sign on the exterior tangle already included. Write \(r_i\) for the positive even lengths of its specials of slope \(\infty\), measured in \(v\), not \(v^2\). Define \[
+ b_j=1+2\#\{i:r_i\ge j\},\qquad
+ A_m=\frac12\sum_{j:b_j>1}(b_j^m-1),\qquad D=b_1=\dim N_2(K).
+\] Here \(N_2\) is the through homology of \hyperref[note-through-symmetric]{§179} with the chosen coefficients.
+
+\textbf{Proposed formula.} For a fixed finite slope in lowest terms with \(q>0\), set \(R_{p/q}(m)=\dim\widetilde{\mathrm{Kh}}(T_{C_m}(p/q))\). Then \[
+ R_{p/q}(m)=qA_m+|p-qm\kappa|+2[p=qm\kappa].                     \tag{1}
+\] Indeed concatenation of the long knots adds their framings, so the cut doubles stack with zero framing, as in \href{https://arxiv.org/pdf/2208.13612v2\#page=17}{Lewark--Zibrowius, proof of Lemma 3.12(c)}. The tensor argument of \hyperref[note-cap-stack]{§193.4} multiplies every \(b_j\) and adds the free degrees, hence adds the rational slopes. A simultaneous sign reversal of the slope coordinate leaves this additivity unchanged. Over a field of positive characteristic use \hyperref[note-cap-integer]{§200.4} on free models before the field reduction and then split the one-variable complexes over the field. At a pair of positive arrows of lengths \(r,s\) the tensor contributes two of length \(\min(r,s)\), and tensoring with the free line retains the other length. Thus the sum of all lengths on \(C_m\) is the sum of its threshold counts, namely \(A_m\).
+
+For the rational arc pairing use \href{https://arxiv.org/pdf/2602.23442v1\#page=35}{Kotelskiy--Watson--Zibrowius, proof of Lemma 6.4}, rotating the test arc to slope zero. The specials contribute their lengths times \(q\), the distance from \(\infty\). The rational component contributes its distance unless parallel, in which case it contributes two. This proves (1). In particular \[
+ R_0(m)=A_m+m|\kappa|+2[\kappa=0],\qquad
+ R_{\pm1/2}(m)=2A_m+|1\mp 2m\kappa|.
+\] For the unknot the straight tangle has \(\kappa=0\), no specials and \(D=1\). The three ranks are \(2,1,1\).
+
+\Needspace{90pt}\subsection{2. Inverting the rank sequence}\label{rate-barcode-inverting-the-rank-sequence}
+
+For nontrivial \(K\), \(D>1\) by \hyperref[note-cap-stack]{§193.5} over the rationals, and by reduction of the free integral through complex in other characteristics. Let \(r_*\) be the shortest special length. Exactly \(r_*\) of the \(b_j\) are \(D\), so \[
+              \lim_{m\to\infty}R_{p/q}(m)/D^m=qr_*/2 .
+\] The remaining terms in (1) are affine in \(m\) for all sufficiently large \(m\), and for the three slopes above they are affine already on \(m\ge1\). Thus with \(\Delta R(m)=R(m+1)-R(m)\), \[
+       \Delta^2 R_{p/q}(m)=\frac q2\sum_{j:b_j>1}(b_j-1)^2 b_j^m       \tag{2}
+\] on the same range. This includes the empty sum for the unknot.
+
+The largest remaining base is the limit of consecutive ratios in (2) whenever the sequence is nonzero. Divide by its \(m\)th power and take the limit to obtain the coefficient. Dividing this coefficient by \(q(b_j-1)^2/2\) recovers the multiplicity of that base. Subtract and repeat until no terms remain. Sorting the bases in decreasing order and appending ones recovers \((b_j)\), so the number of specials of length \(j\) is \((b_j-b_{j+1})/2\). Equivalently, the infinite Hankel matrix with entries \(\Delta^2R_{p/q}(M+i+j)\), \(i,j\ge0\), for any \(M\) in the affine range, has rank equal to the number of distinct special lengths. Indeed each distinct base contributes one positive multiple of the outer square of its power column, and the first rows form a Vandermonde matrix. Once the lengths are known, the residual linear growth gives \(|\kappa|\). For either labeled clasp the constant in the nonzero-slope absolute value also distinguishes the two signs when \(\kappa\ne0\). These recoveries leave the individual grading shifts undetermined.
+
+\textbf{Finite version.} No limit is required to recover the lengths. For either fixed clasp let \(u=R_{\pm1/2}(1)\), and put \(s=\lfloor(u-1)/4\rfloor\). Then the first \(s+2\) ranks from that same clasp suffice. Indeed \(A_1\) is a sum of lengths at least two, so \(u\ge 1+4\,\#\{i\}\). The only possible bases greater than one are \(3,5,\ldots,2s+1\). The first \(s\) second differences give a square Vandermonde system with an extra nonzero base factor in each column since we start at \(m=1\). This allows zero coefficients for absent bases, with no need to know which bases occur. At \(s=0\) the list is empty. For the zero-parallel take \(s=\lfloor R_0(1)/2\rfloor\) instead. This argument uses the positivity and even lengths in the first rank bound, and distinctness of the candidate bases for interpolation.
+
+\Needspace{90pt}\subsection{3. Comparison with the diagonal Floer lengths}\label{rate-barcode-comparison-with-the-diagonal-floer-lengths}
+
+Now take \(\mathbb F_2\). Let \(\ell_j\) count the positive bars of length at least \(j\) on the knot Floer diagonal \(U=V=s\) for \(K\), as in \hyperref[note-sum-growth]{§286.3}. Put \(f_j=1+2\ell_j\). We claim \[
+       \sum_{j:b_j>1}(b_j^{2m}-1)
+       \ \ge\ \sum_{j:f_j>1}(f_j^{4m}-1)
+                   \qquad(m\ge1).                                \tag{3}
+\] Using a mirror pair removes the linear terms from both sides.
+
+Indeed let \(L=C_m\#\overline{C_m}\) where the bar denotes the mirror. Reflection of a diagram preserves total reduced rank by duality and negates the slope test. Applying (1) to the powers of \(K\) and its mirror and using subsection 2 therefore shows that the mirror preserves the length list and negates \(\kappa\). Thus \(L\) has rational slope zero and total special length \(A_{2m}\). Its positive Whitehead double has rank \(1+2A_{2m}\).
+
+Put \(B=L\# L^r\), with \(r\) denoting string orientation reversal. By \hyperref[note-sum-whitehead]{§288.1--3} the same Whitehead rank is at least \(1+4w(B)\). Here we only use the positive surgery lower bound and the comparison with diagonal width. Reversal preserves the diagonal counts, and mirroring interchanges target parities while preserving lengths. The free degrees of the mirror pair cancel, so \(\Upsilon_B(1)=0\). By \hyperref[note-sum-weight]{§283} and \hyperref[note-sum-growth]{§286.3}, \[
+       2w(B)=T(B),\qquad
+       2T(B)=\sum_{j:f_j>1}(f_j^{4m}-1).
+\] In fact \(B\) contains \(4m\) factors with the same diagonal counts and the threshold bases multiply. Combining the bounds gives (3).
+
+Consequently the nonincreasing list \((b_j)\) is lexicographically at least \((f_j^2)\), with both lists extended by ones. Otherwise at the first differing position the larger base on the right would dominate all remaining terms on the left for large \(m\). In particular \(D\ge(\dim\widehat{\mathrm{HFK}}(K))^2\). If equality holds for a nontrivial knot, the shortest special is at least as long as the shortest positive diagonal Floer bar. The comparison does not assert an entrywise matching or a map between individual bars. All the inequalities are equalities for the unknot with empty lists of positive bars.

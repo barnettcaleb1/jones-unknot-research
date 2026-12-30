@@ -1,0 +1,64 @@
+\papersection{Three growth rates}{Three growth rates on the same branch sets}{rate-branch}
+Fix a strong inversion of a knot \(K\) in \(S^3\). We compare ordinary Jones coefficients and reduced Khovanov rank on the branch links for the surgeries of \hyperref[note-sum-growth]{§286.3}. The two rates depend on the marked quotient. The Floer rate depends only on \(K\).
+
+\Needspace{90pt}\subsection{1. Markings and the statement}\label{rate-branch-markings-and-the-statement}
+
+Use the preferred quotient \(T\) of \href{https://arxiv.org/pdf/2104.13592v1\#page=2}{Kotelskiy--Watson--Zibrowius (KWZ), Figure 3 and pp.~2--3}. Rotate the picture for vertical stacking. The exterior pairing \(e\) caps the two top points together and the two bottom points together. It fills the meridian \(\infty\) and gives the unknot. The pairing \(I\) joins the ends straight through and fills the Seifert longitude \(0\). The test of slope \(p/q\) uses the exterior \(Q_{-p/q}\) in their gluing convention.
+
+Write \(d=-A^2-A^{-2}\), \([T]=aI+be\) and \(u=a+db\). Here \(u\) is the reduced bracket of the unknot cap, hence a signed Laurent monomial. Define \[
+ J=a/u,\qquad M=\max_{|A|=1}|J(A)|,\qquad
+ \rho=\dim\widehat{\mathrm{HFK}}(K).
+\] Call the marked quotient \textbf{flat} if \(J=1\). Let \(N\) be the dimension of its through homology, defined below. Use \(\mathbb F_2\) for homology and ordinary integer coefficients for Jones polynomials, with \(V_U=1\).
+
+Stack \(m\) copies without intervening twists and close at a fixed finite nonzero slope \(p/q\), with \(q>0\) and \(\gcd(p,q)=1\). Denote the branch link by \(L_m\). Write \(\|V\|_1\) for the sum of the absolute values of the coefficients. \textbf{Proposed growth formulas.} \[
+\begin{aligned}
+ \lim_{m\to\infty}\|V_{L_m}\|_1^{1/m}&=M,\\
+ \lim_{m\to\infty}(\dim\widetilde{\mathrm{Kh}}(L_m))^{1/m}&=N,\\
+ \lim_{m\to\infty}(\dim\widehat{\mathrm{HF}}(\Sigma(L_m)))^{1/m}&=\rho .
+\end{aligned}
+\] Here \(\Sigma\) denotes the double branched cover. We have \(N\ge\max(M,\rho)\), and \(M=1\) exactly for a flat quotient.
+
+\Needspace{90pt}\subsection{2. Why the slope stays fixed}\label{rate-branch-why-the-slope-stays-fixed}
+
+The cover of each gluing disk branched over its two points is an annulus with meridional core. Gluing along these annuli forms the exterior of \(C_m=\#^m K\), as seen by cutting a connected sum along its decomposing spheres with knot neighborhoods removed. The outer rim still lifts to meridians. To check the longitude use the \href{https://arxiv.org/pdf/1507.04705\#page=3}{determinant of the branched cover}, computed by the absolute reduced bracket at \(\zeta=\exp(\pi i/4)\). Since \(\Sigma(T(0))=S^3_0(K)\), the bracket \(da+b\) vanishes there. Hence \(d\mid b\) since \(A^4+1\) is the minimal polynomial. The zero closure has two components since knots have odd determinant. Thus \(T\) has through connectivity, with no closed components by the unknot cap.
+
+The stack has coefficients \[
+ a_m=a^m,\qquad b_m=b\sum_{i=0}^{m-1}a^iu^{m-1-i},\qquad a_m+db_m=u^m
+\] by \(e^2=de\). In particular \(d\mid b_m\). The straight closure still has determinant zero, specifying the unique slope with infinite first homology after filling. This proves \(\Sigma(L_m)=S^3_{p/q}(C_m)\) and gives the last limit by §286.3.
+
+\Needspace{90pt}\subsection{3. Counting the through generators}\label{rate-branch-counting-the-through-generators}
+
+Retain only through resolutions in the tangle cube. Use the usual Khovanov labels on free circles and a single label on each open arc. Merging into an arc kills the dot and splitting off an arc inserts a dotted circle. Equivalently take the through sector after delooping and killing all positive-length paths in the tangle algebra. The graded Euler characteristic is \(a\) up to a monomial and sign, since the circle factor becomes \(d\) at quantum variable \(-A^{-2}\). Thus \(M\le N\). The stack has through rank \(N^m\). Indeed every factor must resolve through, no new circle appears at any join, and the surviving edge maps are precisely those of the tensor complex.
+
+Independently, \(N\ge\rho\) by \href{https://arxiv.org/pdf/0807.1432\#page=32}{Grigsby--Wehrli, Proposition 5.20}. This is their non-backtracking complex for an admissible balanced tangle in \(D^2\times I\) with two points on each end disk. Mirroring dualizes the cube and preserves total rank, see also \href{https://arxiv.org/pdf/0907.4375\#page=3}{their annular convention, Theorem 1.1}. The suture separating the disks lifts to two oppositely oriented meridians by the annulus description above. The sutured Floer target therefore has rank \(\rho\) by \href{https://arxiv.org/pdf/math/0601443\#page=19}{Juhász, Example 2.4 and Proposition 9.2}.
+
+For the middle limit use only the curve count in \hyperref[note-cap-intervals]{§190.4}. Each stack has an unknot cap. By \href{https://arxiv.org/pdf/2109.14049v1\#page=11}{Kotelskiy--Lidman--Moore--Watson--Zibrowius, Lemma 2.10 and proof of Theorem 1.2}, the binary Khovanov multicurve consists of one \(r_1(k_m)\) and specials of slope \(\infty\). Indeed the cap has rank one, so just one curve contributes, with length and distance one. Use the lengths \(r_i\ge2\) of the specials in the convention of \href{https://arxiv.org/pdf/2602.23442v1\#page=19}{KWZ, Theorems 3.19 and 3.22}. Pairing with the rational test arc gives \[
+ \dim\widetilde{\mathrm{Kh}}(L_m)=q\sum_i r_i+
+ \begin{cases}
+ |p-qk_m| & p\ne qk_m,\\
+ 2 & p=qk_m .
+ \end{cases}
+\] See \href{https://arxiv.org/pdf/2602.23442v1\#page=35}{KWZ, proof of Lemma 6.4} for the parallel case.
+
+For clarity, passing from Bar--Natan to Khovanov by the cone of \(S^2-D\) doubles the augmented through count since this map augments to zero. In the standard models of \href{https://arxiv.org/pdf/2602.23442v1\#page=17}{KWZ, Definition 3.12 and Corollary 3.16} the augmented differential vanishes. Each special contributes four through generators, two per row separated by \(r_i+1\) homological degrees. The integer rational component contributes two, with \(|k_m|\) consecutive return positions in each copy of the \href{https://arxiv.org/pdf/1910.14584v2\#page=31}{integer braid complex, KWZ, Example 4.27}. Thus \(2N^m=2+4\#\{i\}\). The original stack diagram has \(O(m)\) crossings, bounding the homological range of both augmented sectors including the cone shifts. Consequently each \(r_i\) and \(|k_m|\) is \(O(m+1)\). We obtain \[
+ q(N^m-1)+1\le\dim\widetilde{\mathrm{Kh}}(L_m)\le O((m+1)N^m).
+\] This proves the middle limit. Neither the tensor square for cut doubles nor a common length for the specials is needed.
+
+\Needspace{90pt}\subsection{4. The coefficient rate}\label{rate-branch-the-coefficient-rate}
+
+Write \([Q_{-p/q}]=\alpha I+\beta e\) in the exterior marking. Then \(|\alpha(\zeta)|=q\) by pairing with \(e\), since the two solid tori glue at distance \(q\). The reduced bracket pairing has diagonal \(d\) and off-diagonal \(1\). Up to a signed Laurent monomial it gives \[
+ d V_{L_m}(A^{-4})\doteq (d^2-1)\alpha J^m+\alpha+d\beta .
+\] Now \(J\equiv1\bmod d^2\). By Parseval, \(M\ge1\), with equality only for a signed monomial since the coefficients are integers. Its value and derivative at \(\zeta\) then force \(J=1\). In this case all closures have the Jones polynomial of the corresponding closure of \(I\) up to units, so the norm is constant and positive.
+
+If \(M>1\), the right side has span \(O(m+1)\) and circle maximum \(O(M^m)\). Its coefficient norm is at most \(O(\sqrt{m+1}\,M^m)\) by Parseval and Cauchy--Schwarz. Dividing out \(d\) costs at most another linear factor by the coefficient recursion for \(1+A^4\). Conversely evaluate at any circle point with \(|J|>1\) and \(d(d^2-1)\alpha\ne0\). The resulting absolute value has growth base \(|J|\), a lower bound on the lower limit of the coefficient rate. Such points approach a maximizer. This proves the first limit.
+
+\Needspace{90pt}\subsection{5. What the gap detects}\label{rate-branch-what-the-gap-detects}
+
+For \(|p|=1\) the links are knots and the closure of \(I\) is an unknot, since the rational filling has distance one from \(0\). Thus \(J=1\) implies \(V_{L_m}=1\) for all \(m\), using the value one and derivative zero of a knot polynomial at one. Even infinitely many such equalities force \(J=1\) by the limit. For nontrivial \(K\) we have \(\rho>1\), so flatness is equivalent to \textbf{Jones rate one with strictly larger Khovanov rate}. An assumption \(V_K=1\) on the upstairs knot alone gives no such implication by this argument.
+
+A strict gap alone is weaker. Indeed \(M=N\) precisely when some unit complex number \(z\) makes all \((-1)^h z^j\) agree on the through homology support in homological and quantum degrees \((h,j)\). This is equality in the triangle inequality, since \(-A^{-2}\) runs over the circle.
+
+For an example join the vertical two-braids \(X^2\) and \(X^{-3}\) side by side, connecting the adjacent top ends and the adjacent bottom ends, with \(X=AI+A^{-1}e\). The cap closes the product after rotating the second braid by a half turn, giving the unknot. The cover is therefore the exterior of a strongly invertible filling core. End twists to set the longitude multiply \(a,u\) by units. Before these twists put \(a_j=A^j\), \(b_j=((-A^{-3})^j-A^j)/d\). The horizontal join gives \[
+ a=d a_2a_{-3}+a_2b_{-3}+b_2a_{-3}
+   =A^{-7}(x^4-x^3-1),\qquad x=A^4 .
+\] Parseval gives \(M>1\). Equality with three would require \(x^3=1\) and \(x^4=-1\), which is impossible. Since \(N\) is odd and \(N\ge M\), here \(N\ge3>M>1\).

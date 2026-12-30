@@ -14,6 +14,8 @@ Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wro
 
 [§302](sections/finite-transfer.tex) asks how much finitely many congruences at the ordinary unknot value force about the third color. [§303](sections/move-lift.tex) asks how complicated the knots passing those congruences must be. The proposed alternative reaches full Jones detection through finite knot group colorings. The direction of growth is undecided. [What would resolve it](CHECKPOINT.md#what-to-try-next) · [Dependencies and checks](REVIEW.md).
 
+[§304](sections/six-transport.tex) shows why bounding the bridge count cannot replace bounding the rank in §303. A transposition coloring survives six half twists and is compatible with arbitrary finite precision and trivial Alexander module. [§305](sections/plat-alternant.tex) gives a signed identity on actual prime knots for every bounded degree of coefficient products. An identity among knots still leaves the original detection question open.
+
 ## New starting points
 
 - **What survives capping the disk?** [§298](sections/gap-kernel.tex) compares the kernel of five-strand Burau to the kernel of capping. [§299](sections/gap-band.tex) gives a proposed formula for the binary knot Floer rank of a marked ribbon presentation. Jones detection on that presentation is equivalent to four-strand Burau faithfulness. Neither the kernel inclusion nor Jones detection is established here. [Review the geometric inputs](REVIEW.md).
@@ -312,7 +314,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,015 declarations across 224 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,025 declarations across 226 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

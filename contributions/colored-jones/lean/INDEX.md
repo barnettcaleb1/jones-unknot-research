@@ -2,7 +2,7 @@
 
 [Proof boundaries](../REVIEW.md) · [Build instructions](../README.md#reproduce-the-checks) · [Axiom transcript](audit.txt)
 
-1015 selected declarations in 224 modules. Each name links to its statement. Read the surrounding section variables and hypotheses before applying a result to a knot. The middle column lists direct imports from this companion only.
+1025 selected declarations in 226 modules. Each name links to its statement. Read the surrounding section variables and hypotheses before applying a result to a knot. The middle column lists direct imports from this companion only.
 
 For a machine-readable copy with line numbers, imports and axiom dependencies run `python3 index.py --json` here. Regenerate this page with `python3 index.py --write` after updating the transcript. The index check reads source and saved reports. Use `check.py` to recompile the proofs.
 
@@ -150,6 +150,8 @@ For a machine-readable copy with line numbers, imports and axiom dependencies ru
 | [PhaseSeparation](PhaseSeparation.lean)<br>Frequency isolation for limiting amplitudes | — | [`Jones.PhaseSeparation.isolated`](PhaseSeparation.lean#L13) · [`Jones.PhaseSeparation.half_turn`](PhaseSeparation.lean#L42) |
 | [PlaneKoszul](PlaneKoszul.lean)<br>A formal complex supported at both points | — | [`Jones.PlaneKoszul.regularComputes`](PlaneKoszul.lean#L39) · [`Jones.PlaneKoszul.frobeniusChange`](PlaneKoszul.lean#L69) · [`Jones.PlaneKoszul.cone`](PlaneKoszul.lean#L92) · [`Jones.PlaneKoszul.chart`](PlaneKoszul.lean#L102) · [`Jones.PlaneKoszul.signedCost`](PlaneKoszul.lean#L113) |
 | [Plat](Plat.lean)<br>The integral commutator calculation | — | [`Jones.Plat.adj_inverse`](Plat.lean#L41) · [`Jones.Plat.entries`](Plat.lean#L69) · [`Jones.Plat.lower_left`](Plat.lean#L77) · [`Jones.Plat.invariant`](Plat.lean#L89) · [`Jones.Plat.bound`](Plat.lean#L106) |
+| [PlatAlternant](PlatAlternant.lean)<br>Alternation for families of plat measurements | — | [`Jones.PlatAlternant.det_zero_of_factor`](PlatAlternant.lean#L19) · [`Jones.PlatAlternant.alternant`](PlatAlternant.lean#L35) · [`Jones.PlatAlternant.identity_vanishes`](PlatAlternant.lean#L52) |
+| [PlatTransport](PlatTransport.lean)<br>Six half twists and the two actions of a cabled commutator | — | [`Jones.PlatTransport.cross_iterate`](PlatTransport.lean#L22) · [`Jones.PlatTransport.six`](PlatTransport.lean#L38) · [`Jones.PlatTransport.cross_product`](PlatTransport.lean#L19) · [`Jones.PlatTransport.commute`](PlatTransport.lean#L42) · [`Jones.PlatTransport.balanced`](PlatTransport.lean#L53) · [`Jones.PlatTransport.middle_label`](PlatTransport.lean#L66) · [`Jones.PlatTransport.off_diagonal`](PlatTransport.lean#L69) |
 | [PointCharge](PointCharge.lean)<br>Two local signed lengths from the Hilbert function | [HeightMoment](HeightMoment.lean) | [`Jones.PointCharge.between`](PointCharge.lean#L58) · [`Jones.PointCharge.slots`](PointCharge.lean#L18) · [`Jones.PointCharge.charges`](PointCharge.lean#L31) · [`Jones.PointCharge.residue`](PointCharge.lean#L42) · [`Jones.PointCharge.diagonal`](PointCharge.lean#L49) |
 | [Power](Power.lean)<br>Short representatives of a nonzero multiple in a finite product of residue rings | — | [`Jones.Power.same_interval`](Power.lean#L17) · [`Jones.Power.short_multiple`](Power.lean#L30) |
 | [PowerDensity](PowerDensity.lean)<br>Spacing from bounds on pairwise overlaps | — | [`Jones.PowerDensity.separated_card`](PowerDensity.lean#L21) · [`Jones.PowerDensity.card_le_spacing_add_sum`](PowerDensity.lean#L51) · [`Jones.PowerDensity.card_le_spacing_add_mul`](PowerDensity.lean#L66) |

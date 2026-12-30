@@ -1,0 +1,56 @@
+\papersection{Signed identities for prime knots}{Signed identities among knots that resist six half twists}{plat-alternant}
+A test may read \emph{every coefficient}, with weights that are not periodic in the exponent. We give an exact identity controlling all such tests of bounded polynomial degree. The number of bridges in the intermediate plats can now depend on the degree.
+
+\Needspace{90pt}\subsection{1. Statement and direction of the obstruction}\label{plat-alternant-statement-and-direction-of-the-obstruction}
+
+Fix \(R\ge2\), \(d\ge1\) and take the reduced zero-framed \(J_2,\ldots,J_R\). For a knot \(K\) define \(T_{R,d}(K)\) to be the list of Laurent polynomials \[
+                     \prod_{a=1}^b J_{r_a}(K;q_a),
+         \qquad 0\le b\le d,\quad 2\le r_a\le R.                   \tag{1}
+\] The variables are independent, including when two indices agree. The empty entry is one. A polynomial test of degree at most \(d\) with values in an abelian group here means an additive functional on this list, applied after (1). This allows any weighting of coefficient monomials with repetition. Only finitely many terms contribute on each input.
+
+\Needspace{58pt}\textbf{Theorem.} Fix also a finite list of finite-ring tests on \(V\) and a finite-type cutoff \(h\). There are prime knots \(L_i\), with integer weights \(c_i\) of sum one, such that \[
+                       T_{R,d}(U)=\sum_i c_i T_{R,d}(L_i).         \tag{2}
+\] Each \(L_i\) has \(\Delta=1\), admits a meridional surjection onto \(S_5\) with transposition labels, and agrees with \(U\) on the prescribed finite-ring and finite-type tests. No \(L_i\) is six-move equivalent to \(U\).
+
+Consequently a polynomial test that vanishes on all such prime knots must also vanish at the unknot. The reverse implication would have quite different force. The integer quadratic test \[
+                  \sum_j \big([q^j](V_K-1)\big)^2
+\] vanishes at \(U\) and is nonzero at every knot with \(V_K\ne1\). Nothing in (2) forces a separate term to have value zero. The signs matter.
+
+\Needspace{90pt}\subsection{2. A matrix with unknots precisely on its diagonal}\label{plat-alternant-a-matrix-with-unknots-precisely-on-its-diagonal}
+
+First omit primeness. Use \hyperref[note-six-transport]{the six-move construction (\S\ref*{note-six-transport})}, retaining its tests. Write \(M=|I|\) and \(M'=|J|\) for the two extension-set sizes. The subgroup constructed there realizes every even permutation of \(\Omega\).
+
+Put \(s=R^{2kd}+1\), where \(2k\) is the strand count. For sufficiently large \(k\) and \(m=\min(M,M')\) we have \(2^m\ge s\) and \(n=|\Omega|\ge M+M'+2\). Indeed \(m\ge 10^{k-4}/120\), \(M,M'\le10^k\) and \(n\ge10^{2k-8}/120^2\). Select \(2m\) points of \(\Omega\) and divide them into \(m\) pairs. Choose \(s\) distinct sets \(S_i\) taking one point from each pair. Within these \(2m\) points take \(I_i=S_i\) and let \(J_i\) be its complement. Enlarge \(I_i,J_i\) by fixed disjoint sets outside the selected points to sizes \(M,M'\) respectively. They are disjoint for the same \(i\). For \(i\ne j\) there is a point of \(S_i\) outside \(S_j\), so \(I_i\cap J_j\) is nonempty.
+
+Choose a permutation taking \((I,J)\) to \((I_i,J_i)\). Two spare points allow us to adjust parity. Lift it to a braid \(u_i\) in the subgroup of subsection 4 of the preceding section. Let \(K_{ij}\) be the plat obtained by reading \(u_i\) and then \(u_j^{-1}\) from top to bottom. On the diagonal this is an unknot by cancellation. Off the diagonal the gluing test is exactly \(I_i\cap J_j\ne\varnothing\), so the knot group surjects onto \(S_5\) with the required meridians. Every entry has zero Alexander module and passes all the prescribed tests because the concatenation is in the same subgroup.
+
+\Needspace{90pt}\subsection{3. The rank argument}\label{plat-alternant-the-rank-argument}
+
+For each list of colors in (1) form the Laurent matrix \[
+                 B_{ij}=\prod_{a=1}^b J_{r_a}(K_{ij};q_a).
+\] For one color \(r\) the cut between the braids factors the entry through a space of dimension at most \(r^{2k}\) over a rational function field. Indeed at generic \(A\) with \(q=A^{-4}\), label each strand by the image of the Jones--Wenzl projector on \(r-1\) fundamental strands. That image has dimension \(r\). In the fundamental cup model quotient by adjacent cup lines. Ordering the two basis letters using the cup relation leaves \(r\) monomials, independent since each sorting contributes the same power determined by its inversion count. The projector kills the cup lines and induces identity on the quotient. The cut meets \(2k\) bundles. Cups and the first braid give one vector, while caps and the inverse second braid give a functional, including division by the quantum dimension. These are the generic cabling rules of \href{https://msp.org/pjm/1994/164-2/pjm-v164-n2-p07-p.pdf\#page=3}{Masbaum and Vogel, Sections 1 and 2}. The signed pair crossing counts vanish on each braid, so the zero-framing convention introduces no mixed factor.
+
+Tensor the factorizations with independent variables. The rank is at most \(R^{2kd}<s\), also for the constant matrix in the empty case. The determinant vanishes over the function field and hence over the integral Laurent ring by injectivity. No projector has been specialized.
+
+For \(\pi\in S_s\) put \(K_\pi=\mathbin{\#}_{i=1}^s K_{i,\pi(i)}\). Reduced colored Jones polynomials multiply under connected sum by the scalar action of a cut knot on a generic simple color. Expanding all determinants gives \[
+                  \sum_{\pi\in S_s}\operatorname{sgn}(\pi)
+                            T_{R,d}(K_\pi)=0.                      \tag{3}
+\] Only the identity permutation gives \(U\). Every other permutation uses at least one off-diagonal knot. Retain its surjection and map the other summands cyclically to the subgroup generated by the common meridian, conjugating to match the gluing. This gives the required surjection on the connected sum. The Alexander polynomial and the ordinary finite-ring tests are multiplicative. Finite-type agreement survives since connected sum with a fixed knot preserves the filtration by crossing differences. Moving the nonidentity terms to the right proves (2) without primeness.
+
+\Needspace{90pt}\subsection{4. A single pattern for the entire identity}\label{plat-alternant-a-single-pattern-for-the-entire-identity}
+
+Choose the winding-one pattern \(P\) of \hyperref[note-joint-prime]{the prime construction (\S\ref*{note-joint-prime})} for the given tests and cutoff \emph{before} choosing \(k\). It satisfies \(P(U)=U\). That construction takes finite tests at units \(A\), so first make the injective extensions adjoining \(A^4=q^{-1}\).
+
+For every companion \(K\) and \(r\le R\), \(J_r(P(K))\) is a fixed finite linear combination of \(J_l(K)\) with coefficients in \(\mathbb Q(A)\), including the constant \(J_1\). To see this, take the generic colored pattern in the skein of the solid torus. Resolving gives finitely many parallels of the core. Passing to the basis of closures of projectors is triangular with diagonal one by the identity term in each projector. Evaluating these on the zero-framed companion and dividing by the pattern's quantum dimension gives the claimed linear expression. Framing corrections are fixed since the embedding uses the zero longitude. Take \(R'\) at least two bounding every \(l\) used.
+
+Apply (3) with \(R'\) and the same degree \(d\). Multilinearity in the independent variables now gives (3) with the entries replaced by \(T_{R,d}(P(K_\pi))\). The identity again descends to integral Laurent polynomials. Every nonidentity term is prime with the prescribed tests and Alexander polynomial by the pattern theorem.
+
+The surjection persists. In the pattern exterior inside the solid torus the homology in degree one is free on the pattern meridian and the outer longitude, by viewing the exterior as that of the pattern and axis in the sphere. The outer meridian is the pattern meridian in homology by winding one. Abelianize this piece and send the two generators to the meridian and zero longitude in the companion group. These commute and the map agrees on the outer torus with inclusion into the companion exterior. Gluing with identity on that exterior gives a meridian-preserving epimorphism to the companion group. This completes (2), with the sum of weights given by the empty entry.
+
+\Needspace{90pt}\subsection{5. Reading all coefficients over a finite field}\label{plat-alternant-reading-all-coefficients-over-a-finite-field}
+
+Fix a finite field \(F\) and finitely many polynomial tests \(P_i\) of the colored coefficients, as in subsection 1, with values in \(F\). There exists \textbf{one} prime knot satisfying all the other conditions of the theorem and giving the unknot value of every \(P_i\) simultaneously. Indeed the indicator \[
+               \prod_i\left(1-(P_i-P_i(U))^{|F|-1}\right)
+\] is again a polynomial test, by concatenation of the variable lists, of some finite degree chosen before the construction. If every knot on the right of (2) failed at least one test the indicator would give \(1=0\).
+
+For example, one can prescribe the unknot sums modulo a prime of the ordinary coefficients on each of finitely many arbitrary subsets of the integers, together with weighted correlations between ordinary and third-color coefficients. The subsets need have no regularity. This conclusion uses a common finite field and a finite list. Equality of entire Laurent polynomials modulo a prime would require control of unboundedly many coefficient positions. The determinant argument gives no such conclusion. Nor does it bound the smoothing rank needed for \hyperref[note-move-lift]{the lift to exact equality (\S\ref*{note-move-lift})}.

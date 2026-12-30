@@ -1,0 +1,34 @@
+\papersection{Residue support}{How much of the quantum grading must change?}{orbit-width}
+A dimension bound on the split space does not say whether the generators could all lie at one quantum degree. The orbit formula answers a stronger question even within a single \(\ell\) slice.
+
+\Needspace{90pt}\subsection{1. Full residue support}\label{orbit-width-full-residue-support}
+
+\Needspace{58pt}\textbf{Theorem.} For any fixed \(n\ge2\) a knot is nontrivial if and only if \(N_n\) has some \(\ell\) slice containing every residue of \(a\) modulo \(n\). In that case at least \(n-1\) distinct slices have this property. On each of these slices the ranges of \(h\) and of \(h-a\) have widths at least \(2(n-1)\) and \(n-1\) respectively.
+
+\Needspace{58pt}\textbf{Proof.} For the unknot the through generator is alone. Otherwise \(N_1\) has rank \(d>1\) by \href{https://arxiv.org/pdf/1005.4346v1\#page=2}{Kronheimer and Mrowka, Corollary 1.3 and the proof of Theorem 1.1}. Its Euler sum at one is one. Hence there are letters of both parities. Choose two with degrees \(l_0\ne l_1\). For \(0<j<n\), take \(j\) consecutive copies of the first and then \(n-j\) copies of the second. There is only one exit from the first run around the circle. A rotation fixing the word must fix that exit, hence is the identity. This step is in Lean in \texttt{OrbitPeriod}.
+
+Apply §198 with \(m=n\), \(b=1\). The orbit contributes once to every residue on the slice \(j l_0+(n-j)l_1\). The slices are distinct, and a nonzero limit group requires a nonzero first-page group there. Finally \(h=\ell+2a\) and \(h-a=\ell+a\). This proves the bounds.
+
+Thus if \(J_{n+1}=1\) for a nontrivial knot, at least \(n-1\) different nonzero values of \(a\) must carry generators of both height parities in \(N_n\). For each nonzero residue choose a representative in one full slice and use vanishing of the Euler coefficient at that exact exponent. This last statement assumes triviality in \textbf{that color}. Ordinary Jones equality supplies it only for \(n=1\), where the bound is empty.
+
+\Needspace{90pt}\subsection{2. A test on proposed filtered models}\label{orbit-width-a-test-on-proposed-filtered-models}
+
+Put \(A(x,t)=\sum_{L,a}\dim N_1^{L,a}x^Lt^a\). A model for splitting the double that leaves precisely the split tensor in its original additive degrees, with every additional summand disappearing, would have \[
+                 A(x,-1)^2=P_1(-x^2)
+\] by the difference of the two residue counts. At \(x=i\) this implies that the positive integer \(d\) is a square in the Gaussian integers, hence a square in the integers. For example the formal input consisting of a line and two pairs of opposite parities with matching \(a\) has Euler polynomial one if the line is at zero. Its rank five excludes this prescription for the double. This test leaves the rank-one input of §196 untouched.
+
+\Needspace{90pt}\subsection{3. Two separate lower bounds on the special curves}\label{orbit-width-two-separate-lower-bounds-on-the-special-curves}
+
+In §190.4 each special of the doubled tangle contributes two through generators joined by a bar of even length \(r\). The two \(a\) values differ by \(r\), so we can count specials by this common parity. Let \(s_0,s_1\) be the two counts, including multiplicities. The remaining generator at \((h,q)=(k,2k)\) contributes to the even part since \(k\) is even. Work over the rationals, extending to \(\mathbb C\) for exchange. With \(R_j\) from §198 for \(b=1,m=2\), the exact count is \[
+                      s_j=\frac{d^2-1}{4}+R_j(1),\qquad j=0,1.
+\] Indeed the limit ranks are \((d^2+1)/2\) and \((d^2-1)/2\), using \(P_1(-1)=1\). Each first-page rank adds \(2R_j(1)\) to its limit rank. Equating these ranks to \(2s_0+1\) and \(2s_1\) proves the claim. Equivalently the distinct-letter pairs each contribute to both limit ranks, while equal-letter pairs contribute according to their sign. The count and rank comparison are formalized in OrbitDouble. In particular collapse forces a perfectly even division between the two kinds of specials. The total rank bound alone does not give the separate bounds.
+
+\Needspace{90pt}\subsection{4. A quantitative obstruction for all parallels together}\label{orbit-width-a-quantitative-obstruction-for-all-parallels-together}
+
+Consider any bijection between a homogeneous word basis of \(N_1^{\otimes n}\) and homogeneous basis elements of the limit page. It need not preserve \(\ell\). Give words uniform probability. Let \(S\) be the sum of the original \(a\) degrees and \(Y\) the \(a\) degree assigned by the bijection. For every nontrivial knot, \[
+          \mathbb E |Y-S|\ \ge\ n/4-O_K(\sqrt n).
+\] In fact for every sequence \(c_n=o(n)\) of nonnegative numbers the fraction with \(|Y-S|\le c_n\) tends to zero.
+
+To see this, write \(\mu,\sigma^2\) for the mean and variance of one letter's \(a\) degree. Then \(\mathbb E|S-n\mu|\le\sigma\sqrt n\). Each orbit of full size contributes uniformly modulo \(n\) to \(Y\). The number of words of smaller period is at most \(\sum_{r=1}^{\lfloor n/2\rfloor}d^r\), by specifying their initial block. Thus the law of \(Y\) modulo \(n\) is within \(O(d^{-n/2})\) in total variation of uniform. For uniform residues the expected circular distance to \(n\mu\) is \(n/4+O(1)\), by integrating the distance over the circle and rounding to the nearest integer. Replacing the uniform law costs \(O(nd^{-n/2})\). The triangle inequality proves the bound. For the second claim, discard words with \(|S-n\mu|>n^{3/4}\), of probability at most \(\sigma^2/\sqrt n\). The remaining short displacements require \(Y\) to lie within \(c_n+n^{3/4}\) of \(n\mu\), an interval meeting \(o(n)\) residues.
+
+This is a restriction on the induced grading, independent of the choice of splitting maps. It still permits cancellation at equal exponents between different \(\ell\) slices. Finding a restriction on those cancellations remains necessary for the Jones question.

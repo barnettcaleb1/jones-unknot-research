@@ -1,0 +1,34 @@
+\papersection{The orbit formula}{Cyclic sieving of the surviving quantum degrees}{orbit-character}
+Fix \(n=bm\) as in §197. Let the alphabet be a homogeneous basis of \(N_b\), with a letter's degree equal to its \(\ell\) value. Put \(P_b(x)=\sum_L x^L\dim N_b^{\ell=L}\). A word of length \(m\) has degree equal to the sum of its letter degrees. Each orbit of words under rotation has a stabilizer of size \(s\) dividing \(m\). Set \[
+ e(L)=\begin{cases}L/2&L\text{ even},\\0&L\text{ odd}.\end{cases}
+\]
+
+\textbf{Orbit formula.} Fix \(L\) and a residue \(j\) modulo \(m\). The total dimension on the limit page at \(\ell=L\) and \(a\equiv j\bmod m\) is \[
+ B_{j,L}=\#\{\text{rotation orbits of degree }L\text{ with }j\equiv e(L)\pmod s\}.
+\] Here \(s\) is taken separately for each orbit. In particular for some Laurent polynomial \(R_j\) with nonnegative integral coefficients, \[
+ \sum_{L}\sum_{a\equiv j\bmod m} x^L\dim N_{bm}^{L,a}
+       =\sum_L B_{j,L} x^L+(1+x)R_j(x).
+\] The first superscript here is \(\ell\). The last term records the ranks of departing differentials by their source degrees. Each arrow preserves the residue by §197 and raises \(\ell\) by one.
+
+\Needspace{90pt}\subsection{1. Removing the scalar ambiguity}\label{orbit-character-removing-the-scalar-ambiguity}
+
+By transporting bases around the cycle in §197 we may arrange that all the individual maps but one are identities. Absorb the common scalar into the remaining map \(A\). Then \(T^m=A^{\otimes m}\), since a full cycle of graded permutations has sign one. Each product of \(m\) eigenvalues of \(A\), with repetitions allowed, must equal one by unipotence. Taking a constant tuple and changing just its last entry proves that all eigenvalues equal a common \(\mu\) with \(\mu^m=1\).
+
+Triangularize \(A\) within each degree. Filter words by the sum of the indices of their letters in the resulting ordered basis. The graded operator for this filtration is \(\mu\) times the signed rotation. Thus traces and algebraic multiplicities are computed by this signed rotation with its scalar. This filtration need have no relation to the quantum filtration.
+
+Take the alternating trace of \(T\) in \(\ell\). On the first page it is \(J_{bm+1}(K;\zeta)\) by §179.1 since \(h\) and \(\ell\) have the same parity. This equals one by Habiro's expansion in \href{https://people.mpim-bonn.mpg.de/stavros/publications/descendants.colored.jones.pdf\#page=4}{Garoufalidis and Kashaev, §2.2, equation (2)}. Indeed \(\zeta^{bm+1}+\zeta^{-bm-1}=\zeta+\zeta^{-1}\), so every nonconstant summand vanishes. Alternating trace passes unchanged to homology and through either finite filtration. On words only constant words contribute. For a letter of degree \(l\) the rotation sign is \((-1)^{(m-1)l}\) and the Euler sign is \((-1)^{ml}\). The result is \(\mu P_b(-1)=\mu\), using the same expansion at one. Hence \(\mu=1\).
+
+\Needspace{90pt}\subsection{2. Turning graded signs into an ordinary count}\label{orbit-character-turning-graded-signs-into-an-ordinary-count}
+
+An orbit of size \(r=m/s\) consists of rotations of an \(s\)-fold repetition of a block of length \(r\) and degree \(D=L/s\). Rotation by \(r\) moves a block past \(s-1\) copies. Its sign is \((-1)^{(s-1)D}\). This is \(\zeta^{r e(L)}\). In fact if \(s\) is odd, \(s\) divides \(e(L)\), and if \(s\) is even, \(e(L)=sD/2\). On this orbit the operator divided by \(\zeta^{e(L)}\) is an ordinary cyclic permutation after rescaling the word vectors consecutively. The product of the rescaling ratios is one. Its eigenvalues are the \(r\)th roots of unity, each once. Undoing the division gives precisely the congruence in the formula.
+
+The multiplicities computed this way are the multiplicities on the associated graded of the quantum filtration by block triangularity. There the return map is scalar on each grade. This proves the formula without matching the two bases of \(H\). The sign congruence is checked in Lean in \texttt{OrbitPeriod}. The independent argument in \texttt{OrbitSupport} lifts a phase from a full orbit modulo an invariant subspace and finds it in a filtration with scalar graded action.
+
+In the terminology of \href{https://doi.org/10.1016/j.jcta.2004.04.009}{Reiner, Stanton and White, §1}, this gives cyclic sieving. The polynomial \[
+          \sum_{j\bmod m} B_{j,L} X^{[j-e(L)]_m}
+\] with least nonnegative exponents, evaluated at \(\zeta^k\), counts the degree-\(L\) words fixed by rotation by \(k\). With the signs left in place, if \(d=m/\gcd(m,k)\) the graded trace of \(T^k\) is \[
+          \sum_{j,L}\zeta^{kj} B_{j,L}x^L
+                = P_b\big((-1)^{d-1}x^d\big)^{m/d}.
+\] Indeed a fixed word is constant on each of \(m/d\) cycles of length \(d\). The graded sign is the sign of the induced permutation on positions bearing odd letters. In particular at \(m=2\) the polynomials for the even and odd residues are respectively \[
+                  \frac{P_b(x)^2\ \pm\ P_b(-x^2)}2 .
+\] This calculation concerns the top annular summand. It requires no identification of the return map on other annular summands.

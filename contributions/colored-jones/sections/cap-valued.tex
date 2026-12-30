@@ -1,0 +1,28 @@
+\papersection{Valued levels}{Giving a cost to denominators}{cap-valued}
+There are two ways a cycle can improve its least weight. It can clear a coordinate, or it can make the coefficient very divisible by a fixed prime. A denominator has the opposite effect. We allow both operations over the rationals and vary the cost of the latter. This gives a finite calculation even when the weights are real.
+
+\Needspace{90pt}\subsection{1. A normalized level}\label{cap-valued-a-normalized-level}
+
+Write \(C\) for the evaluated complex, \(F_i\) for a real weight on each basis element, and \(\nu_p\) for the additive order normalized by \(\nu_p(p)=1\). Fix a prime \(p\) and \(\lambda\ge0\). At \(u=v=1\) work over \(\mathbb Q\) with its distinguished integral generator \(g\) up to sign, and define \[
+  \rho_{p,\lambda}(C,F)=\max_{dy=0,\,[y]=g}
+                 \min_{i:y_i\ne0}\left(F_i+\lambda\,\nu_p(y_i)\right).
+\] The generator normalization is necessary. The minimum ignores zero coefficients also when \(\lambda=0\). An integral comparison sending \(g\) to \(\pm g\) and having nondecreasing weight on each nonzero entry cannot decrease the optimum. This follows by the valuation inequality term by term. Apply in both directions to the concordance and homogeneous comparisons.
+
+\Needspace{90pt}\subsection{2. A formula in minors}\label{cap-valued-a-formula-in-minors}
+
+Let \(B\) have columns an integral basis of boundaries, \(b\) columns in total. Let \(x\) represent \(g\) integrally. For a full column rank matrix \(A\) of width \(r\) define \[
+ m(A)=\min_{|I|=r,\det A_I\ne0}
+      \left(\sum_{i\in I} F_i+\lambda\,\nu_p(\det A_I)\right).
+\] The empty determinant is one. Then \[
+                 \rho_{p,\lambda}=m([B,x])-m(B).
+\] Indeed for any lift \(y=x+Bc\), expansion of the last column on a minimizing row set of \([B,x]\) gives the upper bound by the nonarchimedean inequality. For equality take a minimizing \(I\) of \(B\) and clear the \(I\)-coordinates of \(x\), giving \(y=x-B B_I^{-1}x_I\). Its remaining entries are signed minors on \(I\cup\{j\}\) divided by \(\det B_I\), proving the lower bound.
+
+\Needspace{90pt}\subsection{3. Duality and tensor products}\label{cap-valued-duality-and-tensor-products}
+
+There is a useful normalized dual functional. Choose \(j\) attaining the minimum for the cleared \(y\) and set \[
+             \varphi(z)=(z_j-B_jB_I^{-1}z_I)/y_j .
+\] This kills boundaries and takes \(x\) to one. Its coefficients satisfy \(F_i\le\rho_{p,\lambda}+\lambda\nu_p(\varphi_i)\) for all nonzero entries. For \(j\) there is equality. For \(i\in I\) use the minor of \(B\) replacing row \(i\) by \(j\) and minimality of \(I\). Two such functionals tensor to a normalized functional killing tensor boundaries. Their coefficient inequalities add, proving the upper tensor bound. A pair of optimal cycles gives the lower bound. Use the ordinary sign convention so the second-factor differential is on the right of the parity operator on the first. This proves additivity for the integral cap family.
+
+The tensor class is primitive by §201 and the integral tensor equivalence. No filtration on the differential is required. Indeed if the signed tensor differential is \(d\otimes 1+\Pi\otimes d'\), the first dual kills the first term and the second dual kills the second. The dual factors need no parity assumption.
+
+Lean checks a version over any field with an additive cost on nonzero products and the nonarchimedean inequality on nonzero sums in ValuedLevel. Instead of determinants it clears one least-cost coordinate of each successive boundary direction by a projection that does not lower levels. The resulting representative and dual certify optimality. The formal tensor result uses the signed differential of SpectralLevel. The minors formula and the application to the integral lattice are on paper.

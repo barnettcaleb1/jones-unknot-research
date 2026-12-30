@@ -1,0 +1,213 @@
+\papersection{Half-turns and tangle collisions}{A half-turn test for Jones detection and the cost of a tangle collision}{half-turn}
+Suppose a single knot closure has Jones polynomial one. On six ends this gives an integral reflection that exchanges the two states. The issue is whether the reflection is a braid matrix. There is no prescribed bound on a braid realizing it. We reduce detection through three bridges to this image question and a scalar test on symmetric knots. We also prove a conditional amplification statement for arbitrarily many bridges. Two motions chosen before seeing either tangle suffice.
+
+\Needspace{90pt}\subsection{1. Statements}\label{half-turn-statements}
+
+Put \(2m\) points on an equator of a sphere, in cyclic order. A rational \(m\)-tangle is a ball containing \(m\) simultaneously boundary-parallel arcs, considered up to isotopy fixing the boundary. Use the two standard tangles \[
+       w=(12)(34)\cdots(2m-1,2m),\qquad
+       b=(23)(45)\cdots(2m,1).
+\] Use the same letters for their vectors. Take \(m\) odd, \(m\ge3\). Let \(J\) rotate through \(m\) places about the polar axis. Thus \(Jw=b\). Write \(D(T)\) for the union of \(T\) and its reflected copy on the other side of the sphere rotated by \(J\). Equivalently, identify the balls by reflection in their common boundary before drawing both systems on one sphere, and take \(T\) against \(JT\).
+
+If connected, \(D(T)\) is strongly positive amphicheiral. Indeed, in the unit three-sphere the map \[
+                  (x,y,z,s)\longmapsto(-x,-y,z,-s)
+\] is an orientation-reversing involution interchanging the two balls \(s\ge0\) and \(s\le0\). It preserves the knot and its fixed points miss the knot, since the marked points have \(z=s=0\). Its restriction preserves the orientation of the circle, as an orientation-reversing circle map would have a fixed point.
+
+We use the reduced bracket, so one circle has value one. Put \(R=\mathbb Z[A^{\pm1}]\), \(\bar A=A^{-1}\), \(d=-A^2-A^{-2}\). Use the pairing conjugate linear in the first entry, obtained by reflecting the first diagram before gluing. A projective vector is its line over \(\mathbb Q(A)\). A \textbf{collision} means two distinct marked rational tangles with the same projective vector.
+
+\textbf{Amplification theorem.} Fix the odd bridge count \(m\). There exist two pure boundary motions \(f_0,f_1\), both extending over \(b\), with the following property. Standardize one member of a collision to \(b\), and call the other \(T\). For at least one \(i\) the knots \[
+                             D(f_i^n T)                               \tag{1}
+\] have Jones polynomial one for every \(n\ge0\), and, for all sufficiently large \(n\), are hyperbolic of bridge number exactly \(m\). Their Seifert genera grow at least linearly in \(n\). Even the distance of the displayed Heegaard splitting in the double branched cover grows at least linearly. The choice of \(i\) and the entrance time can depend on \(T\).
+
+In particular, a bound of any size on the genera of hyperbolic knots of this special form with bridge number three and Jones polynomial one would imply \href{https://arxiv.org/pdf/1401.7259v2\#page=23}{Kwon's Conjecture 4.10}. This uses far less than recognition of all three-bridge unknots. The \hyperref[note-three-tangles]{two specified closures (\S\ref*{note-three-tangles})} instead give a bounded list of tests on the original tangle, without the additional geometry of (1).
+
+\textbf{Reflection theorem.} Now take \(m=3\). Write \(p_i\) for the crossingless matching that keeps the \(i\)th pair of \(w\) and changes the other two pairs. In the basis \(w,p_1,p_2,p_3,b\) define \[
+                       k(a)=a_w-a_b,\qquad z=d^2.
+\] Let \(\Gamma\) be the projective image of the orientation-preserving sphere mapping class group on these five matchings. For any rational tangle whose closure with \(w\) is a knot of Jones polynomial one, normalize its vector \(v\) by \(\langle w,v\rangle=1\). Then \[
+             R_v x=x-(w-v)\frac{\langle w-v,x\rangle}{z-1}            \tag{2}
+\] is an integral unitary involution. Jones detection for all knots with at most three bridges is equivalent to the conjunction of the next two assertions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Image.} For every such \(v\), the projective class of \(R_v\) belongs to \(\Gamma\).
+\item
+  \textbf{Symmetric case.} For every rational three-tangle \(T\) with vector \(a\), if \(k(a)\) is a Laurent unit then \(D(T)\) is an unknot.
+\end{enumerate}
+
+One may replace the first assertion in this equivalence by the orbit condition \([w-v]\in\Gamma[w-b]\). The latter uses just the action on lines. No claim of an algorithm for either image problem is intended. Failure of either assertion on an actual diagram would disprove detection. Neither assertion has been established here. Subsection 8 reduces the target further to a genus bound and one zero coefficient. Subsection 9 gives a single extra scalar test for the full conjecture, again with a genus bound.
+
+\Needspace{90pt}\subsection{2. The reflection and the scalar test}\label{half-turn-the-reflection-and-the-scalar-test}
+
+The ordinary bracket matrices act by isometries. The turnback is self-adjoint and the inverse crossing is obtained by interchanging \(A\) and \(A^{-1}\). The action is projective on the marked sphere. A path of one end around the others is a scalar, since the other strands together meet its single return in a one-strand skein. Equivalently, an isotopy of the unframed sphere action changes just the boundary framings, which act by scalar twists. A change of framing is a unit of norm one. The absolute value at \(A=1\) of a reduced bracket is \(2^{c-1}\) for \(c\) components, by crossing changes and the unlink calculation. A knot with a unit bracket has Jones polynomial one, by its value and first derivative at one.
+
+The diagonal entries of the reduced Gram matrix are \(z\). The \(w,b\) entry is one. Each \(p_i\) pairs to \(d\) with either \(w\) or \(b\), and distinct \(p_i\) pair to one. This follows by counting circles. In particular \[
+        \langle w-b,x\rangle=(z-1)k(x),\qquad
+        Jx=x-(w-b)k(x),
+\] since the planar half-turn fixes each \(p_i\). We choose this representative of the projective rotation. Every rational vector \(a\) in diagram framing has norm \(z\) by isometry. Thus the bracket of the symmetric gluing is \[
+                 \langle a,Ja\rangle=z-(z-1)k(a)\overline{k(a)}.      \tag{3}
+\] If \(k(a)\) is a unit, the bracket is one, so the gluing has a single component and Jones polynomial one. Conversely, if the knot has polynomial one this bracket is a unit, and it is fixed by the bar. It is therefore \(1\) or \(-1\). Setting \(z=1\) in (3) gives \(1\), excluding the latter.
+
+The normalization for (2) multiplies a diagram by a unit, so \(\langle v,v\rangle=z\). Write the conjugated coefficients of \(w-v\) as \(x,y_1,y_2,y_3,c\), and set \(s=\sum_i y_i\). The single closing equation gives \(zx+ds+c=z-1\). The other entries of the row \(\langle w-v,-\rangle\) are \[
+ \begin{aligned}
+ x+ds+zc&=(z-1)(1+c-x),\\
+ d(x+c)+s+(z-1)y_i&=(z-1)(d-dx-s+y_i).
+ \end{aligned}
+\] Hence the divided row is integral. It takes \(w,v\) to \(1,-1\) respectively, and the difference has norm \(2(z-1)\). Substitution proves that (2) exchanges the vectors, squares to the identity and preserves the pairing. It has a one-dimensional negative space and four-dimensional fixed space. Conjugating by an isometry transports the formula to the two transported vectors. Rescaling the difference by any nonzero scalar over the field leaves the reflection unchanged when written with the factor \(2\) divided by its norm. Consequently the orbit condition is exactly conjugacy to \(J\) in \(\Gamma\).
+
+\Needspace{90pt}\subsection{3. Two motions independent of the unknown tangle}\label{half-turn-two-motions-independent-of-the-unknown-tangle}
+
+We prove the geometric assertion that supplies (1). The construction adapts an earlier disk-avoidance argument in this project. The uniform choice of two maps comes from a product of twists of one sign.
+
+Let \(F\) be the double cover of the sphere branched at the marked points, of genus \(g=m-1\ge2\). The branched covers \(B,W,P\) of the balls with \(b,w,T\) respectively are marked handlebodies. For example, a ball with trivial arcs can be drawn as a product of an interval with a marked disk. Its cover is the analogous product with a surface. Write \(\mathcal D_X\) for the curves on \(F\) bounding compressing disks in \(X\), \(\Lambda_X\) for their closure in projective measured lamination space, and \(L_X\) for the kernel on rational first homology from \(F\) to \(X\).
+
+The Lagrangians \(L_B,L_W\) are complementary by Mayer--Vietoris applied to the branched cover of the unknot \(b\cup w\). If \(T\) is distinct from \(b\), the marked identification between \(B\) and \(P\) cannot extend over the handlebodies. Indeed, lift a boundary map carrying \(b\) to \(T\). If the identically marked handlebodies are equivalent, this lift extends over \(B\). It commutes with the deck involution, so it belongs to the hyperelliptic handlebody group by \href{https://arxiv.org/pdf/1507.01671v2\#page=12}{Hirose and Kin, subsection 2.6, pp.~12--13}. By their Theorems 2.8 and 2.11 it descends into the group extending over the trivial arcs. This would give equivalence relative to the boundary by the Alexander trick. The intersection statement on p.~12 is important for \(g>2\).
+
+\textbf{Claim.} There are two lifts \(f_0,f_1\) of pure motions extending over \(b\), both pseudo-Anosov with both endpoints outside \(\Lambda_W\), such that for every \(P\) different from \(B\) in the marked sense at least one of the maps has both endpoints outside \(\Lambda_P\).
+
+We first construct a pure motion whose action on \(H_1(F;\mathbb Q)\) has, for every positive power, neither a nonzero invariant isotropic subspace of dimension below \(g\) nor a nonzero proper invariant symplectic subspace.
+
+In the complement of the arcs impose the relations that all meridians square to one. This gives the free product of \(g+1\) groups of order two on \(x_0,\ldots,x_g\). The even subgroup is \(\pi_1 B\) since branching fills the parity cover along the lifted squares. It is free on \(x_i x_0\), \(i>0\), as is also seen by adjoining to that free group an involution inverting each generator. Call the corresponding homology classes \(e_i\) and put \(e_0=0\).
+
+Exchanging whole pairs permutes the \(x_i\). Passing a cup around a single end of another pair conjugates just \(x_i\) by \(x_j\). For adjacent pairs with the first cup at positions 1 and 2 use \(\sigma_2\sigma_1^2\sigma_2\). The first block shifts the cup to positions 2 and 3. The full word is \(r_1s_1\) in \href{https://www.stephentawn.info/files/Hilden.pdf\#page=11}{Tawn, section 5, p.~1287}, since \[
+   (\sigma_2\sigma_1\sigma_3^{-1}\sigma_2^{-1})
+   (\sigma_2\sigma_1\sigma_3\sigma_2)=\sigma_2\sigma_1^2\sigma_2.
+\] It preserves the system, as does the whole-pair exchange \(s_1\). With the meridian action \((a,b)\mapsto(aba^{-1},a)\) the first block sends \((x_i,x_i,x_j)\) to \((x_j,x_i,x_i)\) and the second conjugates the two copies by \(x_j\). A whole-pair passage uses the same move on both ends. For \(i>0\) conjugating gives \(e_i\mapsto 2e_j-e_i\). Taking \(j=0\) gives a sign, so we can add twice any other basis element. These computations use based lifts, fixed near a base disk.
+
+A cyclic permutation followed by a shear now gives \[
+        e_i\mapsto e_{i+1}\ (i<g),\qquad e_g\mapsto e_1+4e_g.
+\] The polynomial \(x^g-4x^{g-1}-1\) has a unique outside root and no unit-circle roots by Rouché's theorem. A monic integral factor with all roots strictly inside is impossible by the constant term. Further, no two distinct roots can have equal positive powers, since Galois conjugation taking the first to the outside root would put the second there too. Thus every power has irreducible characteristic polynomial on this quotient.
+
+Take a positive power making the motion pure, making the determinant on the quotient positive, and killing the torsion in the finitely generated multiplicative group of all the homology eigenvalues. The diagonal blocks on \(F\) are \(C^{-\mathsf T}\) on \(L_B\) and \(C\) on the quotient. For \(g>2\) the two irreducibles remain distinct on every power by counting outside roots. Hence the only proper nonzero rational invariant subspaces are the two primary spaces. Each is isotropic, since its pairing would otherwise give a nonzero intertwiner to its inequivalent dual.
+
+For \(g=2\) use an eigenbasis for \(C\) with eigenvalues \(\lambda,\lambda^{-1}\) where \(\lambda>1\), and the dual basis for the meridians. Postcompose with an even power of the Dehn twist about the lift of a short arc of \(b\). This is a pure boundary twist on the two ends downstairs. The lifted arc bounds a disk by lifting a bridge disk and is nonseparating since the complementary disk has other branch points. Its class \(v_0\) in \(L_B\) has both entries nonzero as neither eigenline is rational. In a symplectic splitting this adds, up to twist sign, \(2jv_0v_0^{\mathsf T}C\) to the upper right block for exponent \(2j\). Avoid at most two choices of \(j\) to make both off-diagonal entries nonzero. These entries connect equal eigenvalues, so each eigenvalue has one size-two Jordan block, also on every positive power. Its two real eigenlines together span \(L_B\). A nonzero proper rational invariant subspace must have one copy of each eigenvalue and therefore equals \(L_B\).
+
+\Needspace{90pt}\subsection{4. How to exclude extensions of powers}\label{half-turn-how-to-exclude-extensions-of-powers}
+
+Here is the reason for arranging torsion-free multiplicative eigenvalue group. If a surface map \(f\) has this property and \(f^r\) extends across a marked handlebody \(X\) for some \(r>0\), then \(f\) extends across \(X\).
+
+Write \(\pi=\pi_1F\), \(G=\pi_1X\) and \(I,J_0\) for the respective augmentation ideals over \(\mathbb Q\). Use the kernels of \[
+               \mathbb Q[\pi]/I^l\longrightarrow \mathbb Q[G]/J_0^l.
+\] The based action on the source is finite dimensional. Indeed \(I^j/I^{j+1}\) is a quotient of the \(j\)th tensor power of first homology, by multiplying differences \(x-1\) and using \(xy-1=(x-1)+(y-1)+(x-1)(y-1)\). Its eigenvalues are therefore in the same torsion-free group. On this spectrum the \(r\)th power map is injective with nonzero derivative. The operator is a polynomial over \(\mathbb C\) in its \(r\)th power. Interpolate the Taylor polynomials of the local inverses at the powered eigenvalues up to the largest block size minus one using the Chinese remainder theorem. Thus each kernel, preserved by the power, is preserved by the operator and its inverse. Basepoint choices do not affect these two-sided ideals.
+
+The free group \(G\) separates elements by the quotients here. Substitute \(1+X_i\) for the free generators in noncommuting power series. For a nonempty reduced syllable word with successive indices \(i_1,\ldots,i_h\) and exponents \(n_j\ne0\), the coefficient of \(X_{i_1}\cdots X_{i_h}\) is \(\prod n_j\). Adjacent indices differ, so only taking one letter per syllable contributes. The coefficient vanishes on \(J_0^{h+1}\). Applying this test to images of \(f(u)-1\) and \(f^{-1}(u)-1\) for \(u\in\ker(\pi\to G)\) proves that \(f\) preserves the group kernel. A complete meridian system maps to curves bounding disks by \href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf\#page=49}{Dehn's lemma}. Make the disks disjoint by innermost-circle surgeries. Cutting leaves a ball by the connected compressed boundary and irreducibility. Extending over the disks and ball gives the assertion.
+
+Now let \(a_1,\ldots,a_g\) be the lifts of the shadows of any \(g\) of the short arcs of \(b\). They are a complete system since the complement of the shadow neighborhoods has two remaining branch points and thus lifts connectedly. For \[
+                       D_0=\prod_{j=1}^g T_{a_j}^{2}
+\] postcompose the motion of subsection 3 by \(D_0^s\). The diagonal blocks are unchanged. In genus two the two relevant entries vary affinely from nonzero values, so discard at most two integers. In every genus discard at most one further integer to avoid preserving \(L_W\). Indeed a nonzero power of \(D_0\) cannot preserve \(L_W\), as its shear from this complementary Lagrangian to \(L_B\) has full rank. Choose any two distinct remaining integers for \(f_0,f_1\).
+
+No power of either map preserves \(L_W\), by the same polynomial argument on ordinary homology. Each map has infinite order. Preservation of a nonseparating essential curve by a power would preserve a rational line. For a separating curve a further power would preserve a proper symplectic summand. Thus both maps are pseudo-Anosov by the Nielsen--Thurston classification.
+
+If some positive power of each extended over \(P\), both maps would extend, and so would their quotient \(f_1 f_0^{-1}\), a nonzero power of \(D_0\). By \href{https://arxiv.org/pdf/math/0604358\#page=2}{McCullough, Theorem 2} the boundary multitwist must be realized by disk and annulus twists whose boundary circles lie in the indicated isotopy classes. These classes are disjoint, essential and distinct. Their exponents are determined independently, for example by testing a dual curve to each member of the cut system. Join two classes when an annulus runs between them. An annulus contributes opposite exponents at its ends in the oriented boundary. Every connected component must therefore have a disk, since the prescribed exponents are nonzero and all of one sign. Along annuli the boundary curves are freely homotopic up to inversion in \(P\), so they all bound disks there. The complete system then identifies \(P\) with \(B\) under the marking, a contradiction.
+
+It remains to exclude partial extensions. By \href{https://arxiv.org/pdf/1011.0021v1\#page=1}{Biringer, Johnson and Minsky, Theorem 1.1}, a pseudo-Anosov endpoint in the disk limit set would imply that some power extends over a nontrivial compression body inside the marked handlebody with exterior boundary \(F\). A handlebody with this boundary would be the whole marked handlebody. We already excluded that case for \(W\) and, for at least one map, for \(P\).
+
+If there is negative boundary of genera \(g_j>0\), build the compression body from their products by joining them along a tree of one-handles and adding \(r=g-\sum g_j\) more one-handles. The first homology map from \(F\) is onto with isotropic kernel of dimension \(r\), generated by the extra meridians. Indeed each extra handle contributes one generator to the body and two dual classes on the boundary. Positive \(r\) would give an invariant isotropic subspace of forbidden dimension. If \(r=0\), there must be at least two negative components since the product is excluded. The isomorphism on first homology identifies their images with proper symplectic summands of the connected sum surface, individually preserved by a power. This too is impossible. This proves the claim.
+
+\Needspace{90pt}\subsection{5. Linear separation and the knots it gives}\label{half-turn-linear-separation-and-the-knots-it-gives}
+
+Choose \(f\) from the two motions with repelling endpoint outside \(\Lambda_P\). Its attracting endpoint \(p\) belongs to \(\Lambda_B\) by iterating any meridian. For a lift \(\widehat J\) of \(J\) we have \(\widehat Jp\in\Lambda_W\), so \(\widehat Jp\ne p\). Choose a closed neighborhood \(U\) of \(p\) disjoint from \(\widehat JU\) and missing the repeller.
+
+Use compact projective measured lamination space and \href{https://arxiv.org/pdf/1512.00829v2\#page=1}{north-south dynamics, Bell and Schleimer, p.~1}. The zero-intersection set of \(p\) consists of \(p\) alone. Indeed it is closed and invariant, and backward iteration of another point would put the repeller there, contrary to positive intersection of the two invariant laminations. By compactness there is an open neighborhood \(V\) of \(p\) such that any point having zero intersection with any member of \(V\) belongs to the interior of \(U\). Project the closed zero-intersection relation restricted in the second coordinate to the complement of that interior.
+
+Take \(M>0\) with \(f^M U\subset V\) and \(N\) with \(f^n\Lambda_P\subset U\) for \(n\ge N\). For \(n\ge N+kM\) the initial disk set \(f^n\mathcal D_P\) lies in \(f^{kM}U\). Following a disjointness edge from \(f^{jM}U\) for \(j\ge1\) takes us inside \(f^{(j-1)M}U\), by pulling back the edge. In particular the first \(k\) steps stay in \(U\), as \(f^MU\subset U\) by zero self-intersection. At the opposite end the first \(k\) reverse steps stay in \(\widehat JU\). Thus in the curve graph of \(F\), \[
+     d_F(f^n\mathcal D_P,\widehat J f^n\mathcal D_P)\ \ge\ 2k+1
+                     \qquad(n\ge N+kM).                             \tag{4}
+\] This is a distance in the actual branched cover of (1). The choice of deck lift does not affect the disk sets.
+
+The argument so far applies to every marked \(T\ne b\). When \([T]=[b]\) in the skein space, the proportionality is a Laurent unit. Indeed the vectors of rational tangles are primitive columns of invertible Laurent matrices. Applying either motion preserves the line \([b]\). The bracket of (1) is then the unit-norm rescaling of \(\langle b,Jb\rangle=1\). Evaluation at \(A=1\) proves connectivity, and the Jones polynomial is one.
+
+For large \(n\) the genus \(g\) splitting in (4) is minimal by \href{https://arxiv.org/pdf/math/0501140\#page=20}{Scharlemann and Tomova, Corollary 4.5, p.~612}, since its distance exceeds \(2g\). A smaller bridge presentation would lift to a smaller genus, proving the exact bridge number. The ordinary loop distance of the displayed bridge sphere is at least the distance in (4). Indeed every essential loop on the marked sphere lifts to essential curves. If the two sides each contain an odd number of marks, each lifts to a surface of positive genus with one boundary. For even counts the two lifts of the loop together separate connected surfaces with two boundary components, so both are nonseparating. Disjointness is preserved and a disk missing the arcs lifts to disks.
+
+Use \href{https://arxiv.org/pdf/2105.00631v2\#page=4}{Iguchi and Koda, equation (2) and Theorem 1.3}. Their loop distance \(d_{\rm loop}\) gives hyperbolicity for \(d_{\rm loop}\ge5\), and \(d_{\rm loop}\le2d_{\rm BS}\) for the arc and curve distance of Bachman and Schleimer. By \href{https://arxiv.org/pdf/math/0308297v1\#page=13}{Bachman and Schleimer, Corollary 6.1} a knot in the three-sphere has \(d_{\rm BS}\le2g(K)+1\) for this bridge sphere. Thus \(4g(K)+2\ge2k+1\), proving amplification. These comparisons use the distances specified in the citations.
+
+\Needspace{90pt}\subsection{6. From symmetric detection to faithfulness}\label{half-turn-from-symmetric-detection-to-faithfulness}
+
+Suppose all doubles at this bridge count with Jones polynomial one are unknotted. Then no collision is possible by (1). Moreover the projective sphere representation is faithful.
+
+To see this, any element of its kernel preserves every marked rational tangle by absence of collisions. Its permutation fixes every matching since any prescribed endpoint matching is realizable. It fixes each individual pair by intersecting all matchings containing that pair, using \(2m\ge6\). So it fixes every point of the marking.
+
+For finiteness use the geometric construction (4) with any rational \(T\) having endpoint matching \(b\) but distinct from \(b\). For example twist twice by a half twist on neighboring points belonging to different pairs. Its lift is a squared twist about a meridian of \(W\) with nonzero class, which cannot preserve the transverse \(L_B\). The closure (1) remains connected since the motion is pure. This gives a bridge sphere of loop distance at least five. The kernel element extends on both sides, so belongs to the restriction of the Goeritz group, finite by \href{https://arxiv.org/pdf/2105.00631v2\#page=2}{Iguchi and Koda, Theorem 0.1}.
+
+Here are the two facts about periodic sphere classes that finish this argument and the next. A pure periodic class is trivial. A periodic class permuting all \(2m\) points in disjoint transpositions is conjugate to \(J\). Indeed the spherical braid group maps onto the mapping class group with order-two kernel generated by the full twist. Thus periodic classes lift to torsion. By \href{https://msp.org/agt/2008/8-2/agt-v8-n2-p04-s.pdf\#page=2}{Gonçalves and Guaschi, Theorem 1.1 and (1--1)}, such a braid is conjugate to a power of a rotation braid with one moving cycle of length \(l=2m,2m-1\) or \(2m-2\), whose \(l\)th power is the full twist. Purity forces that exponent to be a multiple of \(l\). A fixed-point-free permutation requires \(l=2m\) and the product of transpositions requires exponent \(m\) modulo \(2m\). This proves both facts, and in particular triviality of the kernel.
+
+\Needspace{90pt}\subsection{7. What the image question buys}\label{half-turn-what-the-image-question-buys}
+
+For necessity, assume Jones detection through three bridges. Then (3) gives the symmetric assertion. For a knot as in (2), apply uniqueness of the three-bridge decomposition of the unknot, as in \hyperref[note-three-tangles]{the three-tangle argument, subsection 6 (\S\ref*{note-three-tangles})} using \href{https://arxiv.org/pdf/1006.1026v1\#page=2}{Otal's theorem as recorded by Ozawa after Theorem 1.2}. There is a marking change preserving the closing arcs and taking \(b\) to the input. The standard model allows either a side exchange or a reversal of ambient orientation if necessary, by exchanging the balls and rotating to swap the alternating systems, or reflecting across the equatorial plane in both balls. Normalize the matrix of the marking change to fix \(w\). It then sends \(b\) to \(v\) exactly by the unit pairing with \(w\). This proves the orbit assertion, hence the image assertion.
+
+Conversely suppose the two assertions hold. By (3), subsection 6 applies. Take a preimage of \([R_v]\). It has order two by faithfulness. To see the permutation, first relabel by a motion preserving \(w\) so that the endpoint matching of the other side is \(b\). This is possible by following the single cycle, ordering pairs and switching the two ends of each pair as needed. As above, after normalizing to fix \(w\) the operation conjugates (2).
+
+At \(A=1\) the new \(v\) equals \(b\). In fact a crossing and its inverse act identically there. Thus a braid acts through its permutation, and a pure braid carrying the reference tangle to the input exists by correcting the endpoint stabilizer on the reference side. The unit pairing fixes the specialization of the framing scalar. Since \(z-1=3\), the specialized reflection is \(J\). Comparing projectively is valid at one because the two integral matrices are invertible over \(R\) and a scalar relating them must be a unit. Distinct endpoint matchings give distinct lines there. Pairing against a copy of the first gives absolute value \(4\) for that matching and at most \(2\) for the other, and both states have equal nonzero norm. As in subsection 6, the permutation action on all matchings is faithful. Therefore the preimage permutes the six marks in three transpositions.
+
+It follows that \([R_v]=[\rho(g)J\rho(g)^{-1}]\) for some boundary map \(g\). If we assume the orbit version this conjugacy is already given. In both cases the input tangle has the same projective vector as \(gJg^{-1}w\), since (2) sends \(w\) to \(v\). The absence of collisions makes these actual tangles equivalent. Change both sides of the sphere by \(g^{-1}\). The original knot becomes \(D(g^{-1}w)\), hence is unknotted by (3) and the symmetric assertion. Presentations with fewer bridges may first be perturbed to three. This proves the reflection theorem.
+
+\textbf{Scope.} The same argument at a fixed odd \(m\) splits detection through \(m\) bridges into detection on the doubles \(D(T)\) and the following requirement on the projective action. For every rational input giving polynomial one against \(w\), there must be a sphere word sending \([w]\) to the input line, squaring projectively to the identity, and permuting the marks in disjoint transpositions without fixed points. Necessity follows by conjugating \(J\) by a change preserving \(w\). For sufficiency use subsection 6, the periodic classification and the same gluing. With more than six ends we have no formula picking such a matrix from the one equality. Already on ten ends the half-turn exchanges several pairs of basis matchings, so (2) cannot represent it.
+
+The useful feature on six ends is the specific matrix forced on an unknot. A norm equation alone has not put that matrix in the braid image. Even projective faithfulness would give uniqueness of a lift, leaving existence open. Likewise, (3) tests one signed difference of coefficients. We have no proof that a unit difference controls disk distance or forces the symmetric gluing to be trivial. These are the outstanding mathematical steps. All checks are internal. The reflection algebra and the distance bound from the dynamical hypotheses have Lean companions. The realization and topology are paper arguments.
+
+\Needspace{90pt}\subsection{8. A smaller target for an actual proof}\label{half-turn-a-smaller-target-for-an-actual-proof}
+
+There is another way to use amplification. It needs neither the full image assertion nor recognition of all the symmetric knots. Write \(H_w\) for the \textbf{geometric} subgroup extending over the three closing arcs \(w\).
+
+\textbf{One coefficient criterion.} Detection through three bridges is equivalent to the following two statements together.
+
+\begin{itemize}
+\tightlist
+\item
+  Among the hyperbolic three-bridge knots \(D(T)\) of polynomial one, Seifert genus is bounded.
+\item
+  Whenever the knot \(w\cup T\) has polynomial one, some \(h\in H_w\) makes the coefficient of \(p_2=(16)(25)(34)\) in the bracket vector of \(hT\) zero.
+\end{itemize}
+
+In the first assertion one may restrict further to \([T]=[b]\). In the second there is no centering requirement and no bound on word length. Compare \hyperref[note-three-tangles]{the earlier target of four simultaneous tests (\S\ref*{note-three-tangles})}. The target here is one vanishing coefficient over the Laurent ring. We need no formula for the other four coefficients.
+
+Necessity follows by detection and uniqueness of the unknot splitting. For sufficiency the first assertion implies absence of collisions at six ends by (1). Apply the marking change in the second assertion. Draw the circle around the first three consecutive points. Of the five basis matchings only \(p_2\) has all three strands passing to the opposite side. On the other four a full twist on these points acts by a common scalar. Indeed, each has a short cup there. The turnback subspace is spanned by diagrams starting with the cup at 12 or 23, and sliding it past the free strand leaves two curls of the same sign. In the convention \(\sigma_i=A I+A^{-1}e_i\) this is \(A^{-6}\). One can also use the action of \(\sigma_1\sigma_2\) on \(x,e_2x\) with \(e_1x=dx\). It takes \(x\) to \(e_2x\) and \(e_2x\) to \(-A^{-4}x-A^{-2}e_2x\), so its cube acts by \(A^{-6}\). The other cup follows by exchanging 1 and 2 in the generator indices.
+
+Consequently the twist preserves both tangle lines. Absence of collisions makes it preserve both actual tangles. The lifted circle on the genus-two surface is separating, with a punctured torus on each side, since each disk downstairs has three branch points. The square of the downstairs twist lifts to one twist about the lifted circle, as the covering of its annulus has degree two. Either lift extends over each handlebody since the deck map does. \href{https://arxiv.org/pdf/math/0604358\#page=1}{McCullough, Theorem 1} makes the lifted circle a disk boundary on both sides.
+
+These two disks suffice. Cutting each handlebody gives two solid tori. In each punctured torus there is one primitive meridian slope from each handlebody. The two Lagrangians are integrally complementary, by Mayer--Vietoris and the determinant-one condition in \hyperref[note-return-path]{the determinant calculation (\S\ref*{note-return-path})}. Each splits into the direct sum of its two meridian lines. Hence the two slopes on each punctured torus have intersection of absolute value one. The standard pair \(w,b\) has the same property for the same circle by the short cups and the standard unknot closure.
+
+On each punctured torus choose an orientation-preserving map, fixed on its boundary, sending the ordered pair of unoriented slopes to the corresponding standard pair. Choose signs to make both bases positive and realize the integral change of basis by the two elementary Dehn twists. Slopes determine isotopy classes as in \hyperref[note-three-tangles]{the disk argument, subsection 4 (\S\ref*{note-three-tangles})}. Glue the two maps. The resulting genus-two mapping class extends on the closing side and identifies the other handlebody with the standard one since it carries complete meridian systems to complete systems. Every genus-two class descends, and the two handlebody identifications descend by Hirose and Kin, as in subsection 3. Thus the original knot is an unknot.
+
+In particular the two issues can be separated even in a negative answer. A genuine input on which the coefficient can never be killed is already a counterexample by necessity. If nontriviality persists despite the vanishing coefficient, then the geometric twist conclusion must fail. The resulting collision produces (1). No argument here forces a vanishing coefficient or bounds genus in the stated family.
+
+\Needspace{90pt}\subsection{9. One additional scalar at any bridge count}\label{half-turn-one-additional-scalar-at-any-bridge-count}
+
+There is a version of subsection 8 for the full problem. The second test is a single polynomial even though the number of coordinates grows. Take \(m\ge3\) of either parity. Use rational tangles without closed strands. Let \(\tau\) twist the first three points by one full positive turn. The normalized isometry \(U=A^6\rho(\tau)\) fixes \(w\). For \(h\) extending over the actual system \(w\) let \(x_h\) be the vector of \(hT\) in any diagram framing.
+
+\textbf{Criterion.} Jones unknot detection is equivalent to the conjunction of the following two statements.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Bounded genus.} For each fixed odd \(m\ge3\), the Seifert genera of hyperbolic knots \(D(T)\) with bridge number \(m\) and Jones polynomial one are bounded. The bound can depend on \(m\). It suffices to consider \([T]=[b]\) and any unbounded set of odd bridge counts.
+\item
+  \textbf{Existence of a twist.} If \(w\cup T\) is a knot with Jones polynomial one, there is such an \(h\) with \[
+                     \langle x_h,U x_h\rangle=d^{m-1}.              \tag{5}
+  \]
+\end{enumerate}
+
+The left side of (5) is the reduced bracket of a twisted gluing to the mirror, times \(A^6\). The normalization matters. This gluing generally has several components. The hypothesis concerns the knot against \(w\). Repeating the test against \(w\) after twisting gives nothing, since \(\langle w,U x_h\rangle=\langle w,x_h\rangle\) identically. Equation (5) changes the other side too.
+
+\textbf{Why equality gives a fixed vector.} The matching form is positive definite for \(A\) on a small unit-circle arc about \(\mathrm i\) for each fixed \(m\). Indeed at \(d=2\) twice the Gram matrix is the ordinary Gram matrix of indicator functions on binary colorings of the \(2m\) points. For each matching require opposite colors on every matched pair. The inner product counts two choices per cycle in the union. The functions are independent. Test the coloring with \(+1\) at each opening end and \(-1\) at each closing end of a noncrossing matching \(\pi\). If the function for \(\sigma\) takes value one there, at every prefix the height of \(\pi\) is at most that of \(\sigma\). Completed pairs of \(\sigma\) contribute nothing and open ones at most one. The heights determine the matching, so the test matrix is triangular with diagonal one in a linear extension of this order. Positivity persists by continuity.
+
+Since \(\langle x_h,x_h\rangle=d^{m-1}\), equation (5) makes \((U-I)x_h\) have zero norm. It vanishes on this arc and hence identically. Conversely a fixed vector gives (5). Equivalently every coordinate with no internal pair among the first three points vanishes. Indeed \(U\) is the identity on the span of matchings with an internal pair by subsection 8, and acts by \(A^{12}\) on the quotient since each turnback term creates an internal pair. On six ends (5) asks precisely for the zero in subsection 8.
+
+\textbf{Obtaining a sphere.} The genus bound excludes all collisions at the specified odd counts by subsection 5. To exclude a collision with any smaller number of arcs, append disjoint short cups in a common empty boundary collar to both tangles. Proportionality is preserved by this skein operation. An equivalence after adding the arcs gives one before adding them by deleting the arcs with the new endpoints.
+
+Assume (5) and replace \(T\) by \(hT\). The twist preserves its actual marked tangle by absence of collisions. We explain why the twisting circle \(c\) bounds a disk meeting exactly one strand once. This is the single-circle part of an earlier project argument about simultaneous twists.
+
+Remove open tube neighborhoods of the trivial arcs from the ball, giving a handlebody. An extension of the twist over the arcs can be taken to preserve these neighborhoods by uniqueness of regular neighborhoods relative to the end disks. Take the twist fixed on the end disks. On each tube annulus the restriction is, up to isotopy fixing its boundary, a power of a twist on the core. Thus on the whole boundary we have a multitwist about \(c\) and some subset of the tube cores. The cores give a meridian basis of the first homology of the exterior, by straightening the trivial arcs.
+
+The class of \(c\) has one nonzero entry of absolute value one for each strand with just one end among the first three. The two ends of a complete pair contribute opposite signs. Thus it has either one or three such entries. In particular \(c\) is essential and cannot bound a disk in the exterior. The only possible parallelism to a core occurs with one entry. Even then cutting the boundary along \(c\) and that core gives two surfaces with two boundary circles each and genera \(1,m-2\). Neither is an annulus. After dropping zero twists, the curves are essential and pairwise nonparallel and each exponent matters, as can be tested using a dual curve to a cuff of a pants decomposition.
+
+By \href{https://arxiv.org/pdf/math/0604358\#page=1}{McCullough, Theorem 1}, \(c\) must cobound an annulus with a twisting core. Homology rules out three entries. Cap the annulus with a meridian disk of the removed tube to get the required disk. On the \(w\) side a corresponding disk is already visible. The two disks give a sphere meeting the knot twice.
+
+\textbf{Descent.} Cutting a trivial tangle on such a disk leaves trivial systems on the two sides. To see this, put disjoint bridge disks transverse to the cutting disk, with boundary shadows transverse to \(c\). The sole strand puncture of the cutting disk is the endpoint of an intersection interval whose other endpoint lies on \(c\). Thus no intersection circle encloses the puncture. Replace subdisks of bridge disks using innermost disks on the cutting disk, pushing off slightly, until only intervals remain. These cut each bridge disk into disks. For each strand segment the adjacent piece is a bridge disk since its other boundary lies on the cutting disk and the old shadows. In the one pierced strand the two segments are separated by the interval from the puncture. The resulting disks are disjoint.
+
+Cap each side of the sphere by its cone, taking the cone on the two punctures as cap arc and the cone on \(c\) to complete the bridge sphere. The cone on either cutting disk with its radial half-strand is a collar with a straight continuation after rounding, preserving triviality. The three original points and the new endpoint give a two-bridge presentation. The other \(2m-3\) points and the new one give an \((m-1)\)-bridge presentation. The original knot is the connected sum of the two capped knots, allowing trivial summands. Both have Jones polynomial one, by multiplicativity, Laurent units and the normalization at one.
+
+Subsection 8 handles bridge counts at most three using these same assumptions. Induction on bridge count now proves sufficiency. Conversely detection gives the genus bound vacuously. Uniqueness of the unknot splitting gives a closing-side change to the shifted matching \(b\), whose first three ends contain a cup, proving (5) for all \(m\).
+
+\textbf{What is missing.} The argument gives a descent from an exact second scalar, with collision control. It does not deduce (5) from the first scalar. The genus statement isolates the separate problem of recognizing the geometry of a line stabilizer. On a collision the two vector lines of (1) already look like the alternating reference pair, so the scalar test alone would miss the discrepancy. Neither assertion of the criterion is proved here.

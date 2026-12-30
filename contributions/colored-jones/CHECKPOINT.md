@@ -2,9 +2,36 @@
 
 **Decision, 30 December 2026.** The goal remains a proof or a verified counterexample for knots in the three-sphere. We have neither. Much of the paper explains what follows *after* acquiring more information than one Jones polynomial. The immediate question is where that additional information could come from.
 
-## Reassessment after the first exact recovery test
+## Decision after the audit and the joint test
 
-**Keep the goal. Change the test for continuing a line of research.** The December AI audit sampled the paper through §203. Its criticism about replacing the hypothesis stands even after the work on six ends. A proof about a sequence of colors, all closures, an operator, or a knot with a known rational unknot filling has to explain why the single ordinary Jones polynomial supplies its extra input. I would keep those results as tools. I would stop extending them on their own.
+**Keep the goal. Stop treating a new reduction as evidence that a solution is close.** Claude's audit covered the draft through §203. The strongest later change is a candidate descent starting with the *ordinary* polynomial and one specified extra test. We have not found a way to obtain the extra test. This remains a low-confidence route to a full solution.
+
+### What to pursue
+
+Take a knot in bridge position. Draw one half as the standard closing arcs $w$. The other half is a system $T$ of trivial arcs with a possibly very complicated marking. Its bracket vector $x$ can be calculated from its diagram. The Jones polynomial supplies a single pairing against $w$. It does not give all the entries of $x$.
+
+[§314.9](sections/half-turn.tex) separates two issues in the full conjecture.
+
+1. Can we move the ends, by a motion extending over the actual closing arcs, so that a full twist of the first three points preserves the other half's vector up to the specified framing? There is a single scalar test. Glue that half to its mirror with the twist inserted. Its reduced bracket, multiplied by $A^6$, should be $d^{m-1}$ for $m$ bridges and $d=-A^2-A^{-2}$. This is the new equality we need to get from $V=1$.
+2. Does that fixed vector imply fixed arcs? A sufficient test uses hyperbolic knots formed by gluing one half to its mirror after a half-turn of the entire sphere. At each fixed odd bridge count bound the Seifert genus among such knots with polynomial one. The bound can depend on the bridge count and can be arbitrarily large. A collision of two marked rational tangles would violate the bound, by a pair of fixed motions that drive up distance. This is a conditional argument. We have no collision.
+
+The two together give a sphere meeting the knot twice. Cutting it apart replaces the knot by two knots with polynomial one, each with fewer bridges. This gives an actual induction. On six ends the first step is simply to kill the coefficient of $(16)(25)(34)$ as an entire Laurent polynomial. A second entrance to this problem is the integral reflection in §314.2. A certificate that it cannot come from a braid for an actual input would refute detection.
+
+### Where to spend the next effort
+
+I would start with the first question on six ends. Try to recover a disk meeting one arc from the compatibility of *overlapping* three-point cuts. The desired output is one orbit meeting the hyperplane where the indicated coefficient vanishes. Test any proposed simplification against the unknot in [§313](sections/one-label.tex), on which restricting the moving label failed for the earlier closure target. The finite controls in [§311](sections/signature-shift.tex) must not substitute for exact equality. A method that works equally for the collision examples must explicitly leave the second question open.
+
+The previous joint pairing does not yield an obstruction from its determinantal ideals. With unit pivot $\langle w,\beta b\rangle=1$, the map on the second argument
+$$
+ [y]\longmapsto \beta y-\beta b\langle w,\beta y\rangle
+$$
+identifies the module modulo $Rb$ with the kernel of $\langle w,-\rangle$ over the Laurent ring. The inverse sends $a$ to $[\beta^{-1}a]$. The remaining pairing is fixed up to this integral change of coordinates. Any useful obstruction here must remember which changes come from the actual arcs.
+
+**Stop rule.** Do not expand the paper or the Lean library just to preserve more consequences of the same missing hypothesis. Require a proposed argument to produce a move, a new constraint on the exact orbit of an actual input, an independent certificate of failure, or a correction. A conditional argument should explain how it reduces the work still needed. For this test, if all the information survives replacing the closing-arc group by arbitrary isometries, check that this replacement has not erased the problem. If the argument only works after assuming a second trivial closure or equality of extra colors, park it.
+
+## Previous test after one-label recovery
+
+These earlier tests motivated the change of direction above. Colored results remain useful where their extra input can be justified on actual knots.
 
 ### What actually moved
 
@@ -13,7 +40,7 @@
 * [§312](sections/three-tangles.tex) isolates one missing operation. On a knot drawn with three bridges, alter the arcs on one side without changing the knot so that one specified extra full-twist closure also has polynomial one. The question allows choosing which of three extra tests to pass. Even an affirmative answer leaves recovering the other tests, recognizing the tangle, and passing to more bridges.
 * [§313](sections/one-label.tex) recovers an arbitrarily long word when only one label moves. It also gives an actual unknot where **no** choice of that label can work, even with unlimited passes. Every first step strictly increases both affected spans. The input for reconstruction is the *open state*, computable from the diagram. The ordinary polynomial gives its norm relation and the interpretation of the target. It does not force the target to be accessible by this procedure.
 
-### The next bet
+### The joint test proposed after §313
 
 I would put the effort into finding a constraint that uses the way a **single classical knot** realizes all the different cuts of one diagram. A Laurent vector meeting the norm equation can be studied without ever mentioning how the strands join. That is the information most in danger of being lost.
 

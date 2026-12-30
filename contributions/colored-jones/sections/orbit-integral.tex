@@ -1,0 +1,31 @@
+\papersection{Torsion and first order}{Torsion orders visible in the first splitting differential}{orbit-integral}
+There is an integral consequence even before we separate the strands. Use \(n\) parallel copies and the integral through complex \((C,d)\) of §179. Write the ordered splitting differential as \[
+                        d+\sum_{i=1}^n w_i A_i .
+\] Here \(A_i\) has degree \((-1,-1)\) in \((h,a)\) and anticommutes with \(d\). Since only differences of weights occur, \(\sum_i A_i=0\).
+
+\textbf{Torsion bound.} Let \(p\) be prime, \(v=\nu_p(n)\), and let \(t_v\) count the cyclic \(p\)-primary summands of the integral through homology with orders among \(p,p^2,\ldots,p^v\), with multiplicity over all bidegrees. Use \(t_0=0\). For weights in a field of characteristic \(p\), the first differential of the splitting spectral sequence satisfies \[
+              \operatorname{rank}d_1\le 2t_v .
+\] It vanishes if the weights sum to zero. In particular it vanishes for all weights if \(p\) does not divide \(n\). For two strands over the binary field only direct summands of order two can contribute to this bound. A cyclic summand of order four alone cannot do so.
+
+\Needspace{90pt}\subsection{1. An integral exchange homotopy}\label{orbit-integral-an-integral-exchange-homotopy}
+
+Fix \(i\) and \(j\). Move strand \(i\) to slot \(j\) by an exchange movie. Weight that strand by \(u\), the others by zero. Before and after transport the differentials are \(d+uA_i\) and \(d+uA_j\). Only the local weighted Reidemeister maps of §204.2 are needed. They are polynomial, so no distinctness or invertibility of the weights is required. At zero the signed movie has the action of the identity on homology over the integers and over every \(\mathbb Z/m\) by the same integral two-crossing computation. The sign comes from the straight term, before changing coefficients.
+
+Here is why this suffices for an integral chain homotopy. In each quantum degree decompose the bounded free source into free lines and elementary pairs \(de=mf\) for \(m>0\), by Smith reduction on cycles and boundaries. Let \(T\) be the constant map minus the identity. On a free line its value is a boundary. On an elementary pair write \(Te=b\) and \(Tf=c\), so \(db=mc\). For \(m>1\) the class of \(b\) modulo \(m\) is zero in homology since \(e\) is a cycle there. Hence \(b=dz+my\) integrally. For \(m=1\) take \(z=0\) and \(y=b\). Now \(c=dy\) by torsion-freeness of the chain groups. Sending \(e\) to \(z\) and \(f\) to \(y\) gives the required homotopy on this pair.
+
+With \(K\) this homotopy, subtract \((d+uA_j)K+K(d+uA_i)\) from the movie. The result has the form \(I+uC_{ij}+\cdots\). The chain map equation to first order gives \[
+ d C_{ij}-C_{ij}d=A_i-A_j,\qquad
+ d C_i-C_i d=n A_i,\qquad C_i=\sum_j C_{ij}.
+\] Each \(C_i\) has degree \((-2,-1)\) in \((h,a)\). Consequently the induced maps \([A_i]\) on ordinary homology agree over every field, and \(d_1=(\sum_i w_i)[A_i]\). This proves the vanishing statements.
+
+\Needspace{90pt}\subsection{2. Keeping track of elementary divisors}\label{orbit-integral-keeping-track-of-elementary-divisors}
+
+In the same integral bases, delete from the mod-\(p\) homology calculation the two entries of each pair whose multiplier is prime to \(p\). Each such pair is contractible over the field. The free generators and both endpoints of every other pair are a basis for homology after reduction. The matrix of \([A_i]\) on this basis is the corresponding submatrix of \(A_i\) reduced modulo \(p\).
+
+Call a remaining pair small if its multiplier has \(p\)-adic order at most \(v\). Each contributes one cyclic primary summand counted by \(t_v\). Consider a matrix entry from a column other than the lower endpoint \(e\) of a small pair to a row other than the upper endpoint \(f\) of a small pair. In the equation \(nA_i=d C_i-C_i d\) both terms in this entry are divisible by \(p^{v+1}\). The relevant incoming and outgoing multipliers are zero or have order at least \(v+1\). Since \(\nu_p(n)=v\), the entry of \(A_i\) vanishes modulo \(p\). Thus the matrix is supported on the union of \(t_v\) columns and \(t_v\) rows. This gives the rank bound. The same argument separately bounds each bidegree by the number of those source columns and target rows.
+
+\Needspace{90pt}\subsection{3. What the binary operator measures}\label{orbit-integral-what-the-binary-operator-measures}
+
+For \(n=2\) take weights \((1,0)\) in characteristic two. Let \(\beta\) denote the Bockstein for reduction from \(\mathbb Z/4\) to \(\mathbb F_2\). The reduction of \(C_1\) is a chain map and induces an operator \(C'\) on ordinary binary through homology. Then \[
+                        d_1=\beta C'+C'\beta .
+\] Indeed, for an integral lift \(x\) of a binary cycle write \(dx=2z\). Then \(d C_1x=2(A_1x+C_1 z)\), proving the identity on reduction. This describes the first differential on the original homology by means of an exchange coefficient. It does not identify \(C'\) there with the interpolation coefficient \(D\) on the deformed total homology of §206. We do not require independence of \(C'\) from the normalizing homotopy. Higher differentials can still occur when the first one is zero.

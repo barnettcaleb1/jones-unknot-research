@@ -1,0 +1,34 @@
+\papersection{Exact phases}{Exact phases on the separated tensor}{orbit-brauer}
+Let \(V=N_b(K;k)\) and \(H\) be the total homology of §204. Write \(V^{L,a}\) for its one-block counterpart in degrees \(\ell=L\) and \(a\). Take a basis homogeneous in these two degrees. Denote by \(Z_c\) the one-block grading multiplier \(c^a\).
+
+\textbf{Normalization theorem.} There is an \(\ell\)-graded identification \(H\simeq V^{\otimes k}\) in which each translation \(U_x\) acts by graded permutation of the slots. The dilation \(S_c\) acts by the graded permutation \(i\mapsto c^{-1}i\) and \(Z_c\) in every slot. There is no remaining scalar.
+
+\Needspace{90pt}\subsection{1. Transport from the zero slot}\label{orbit-brauer-transport-from-the-zero-slot}
+
+In §204 split once with the zero slot outermost. After undoing a graded permutation, the individual invertible maps of a pure tensor of maps are determined projectively. Indeed the tensor product of endomorphism spaces identifies with the endomorphisms of the tensor product, and one can contract all but one factor by linear forms nonzero on both expressions. Equivalently, a nonzero pure tensor determines its factor lines by flattening. Since the maps have degree zero, composition with a graded permutation just relabels them.
+
+Use the factor of \(U_i\) from zero to \(i\) to transport the basis of slot zero, making an arbitrary scalar choice for each transport. Transport preserves \(\ell\). In these new bases each letter's \(a\) label is read in slot zero, with no assertion of preservation of \(a\) by the transports. The group law \(U_xU_i=U_{x+i}\) says that in the new bases every factor of \(U_x\) is projectively the identity. The common scalar is one since \(U_x^p=1\) and \(k\) has characteristic \(p\). The relation \(S_c U_i=U_{c^{-1}i}S_c\) now identifies all individual maps of \(S_c\) projectively with its map at zero. This last map is \(Z_c\) projectively by §204. There may still be a common scalar \(\lambda_c\) multiplying the whole tensor.
+
+\Needspace{90pt}\subsection{2. A determinant in place of the trace}\label{orbit-brauer-a-determinant-in-place-of-the-trace}
+
+For an even automorphism take the determinant on even \(\ell\) divided by that on odd \(\ell\), denoted by \(\operatorname{sdet}\). In this calculation dimensions and exponents are integers even when the determinants lie in \(k\). Multiplicativity in short exact sequences allows passage to the associated graded. It also allows passage from a page to the next page. The quotient by the cycles maps isomorphically to the boundaries with opposite parity, so their determinants cancel.
+
+The integer Euler polynomial of the first page in §204 is \(J_{bQ+1}(K;t)\) by §179.1. It is independent of the coefficient field by the integral cube count. For every color \(n\) we have \(J_n(K;1)=1\) and \(J_n'(K;1)=0\). Indeed in \href{https://people.mpim-bonn.mpg.de/stavros/publications/descendants.colored.jones.pdf\#page=4}{Habiro's expansion as given by Garoufalidis and Kashaev, §2.2, (2)} the constant summand is one and every higher one contains a factor with a double zero at one. Consequently \[
+ \operatorname{sdet}(S_c\mid H)
+   =c^{\sum_{\ell,a}(-1)^\ell a\dim N_{bQ}^{\ell,a}}
+   =1 .
+\] Likewise \(\operatorname{sdet}(Z_c\mid V)=1\). Tensoring an even map with an identity raises its graded determinant to the superdimension of the other space, as is seen by splitting into even and odd copies. Here that superdimension is always one.
+
+If \(V\) has \(o\) odd generators, its total dimension is \(d=2o+1\). On two slots a graded swap exchanges \(d(d-1)/2\) pairs and negates \(o\) diagonal entries. Its graded determinant equals its ordinary determinant since the two parity determinants are signs. The exponent of \(-1\) is \(2o(o+1)\), even. Thus all graded permutations have graded determinant one. The scalar \(\lambda_c\) contributes exactly \(\lambda_c\), again by superdimension one. This proves the theorem even when ordinary trace calculations give zero.
+
+\Needspace{90pt}\subsection{3. Removing the nonconstant words}\label{orbit-brauer-removing-the-nonconstant-words}
+
+Write \(E=(k,+)\). Take the Brauer quotient \[
+ \operatorname{Br}_E H =
+ H^E\Big/\sum_{R<E}\operatorname{Tr}_R^E H^R,\qquad
+ \operatorname{Tr}_R^E v =\sum_{x\in E/R}U_xv .
+\] Here \(R\) runs over proper subgroups. We recall the permutation-module argument, as in \href{https://arxiv.org/pdf/2512.18150v1\#page=14}{Boltje and McHugh, §§5.5--5.6}. The stabilizer of a basis word acts trivially on its line, since it is a \(p\)-group acting by scalars. By transporting one representative vector around the orbit one obtains an ordinary permutation basis on it. A nonconstant word has proper stabilizer. Its invariant orbit sum is a transfer from that stabilizer. For a constant word the coefficient of any transfer is zero because \([E:R]\) vanishes in \(k\). Exactly the constant words survive.
+
+For \(v\) of degree \(L\), the map \(v\mapsto[v^{\otimes Q}]\) identifies \(V^{L,*}\) linearly with \((\operatorname{Br}_E H)^{QL}\). Translations fix this tensor since a permutation of \(p\)-power order has positive sign for odd \(p\) and the signs disappear for \(p=2\). On expansion only constant words remain and their coefficients are the original coordinates raised to \(Q\), hence unchanged. There are no other \(\ell\) degrees in the quotient.
+
+Set \(e=(Q-1)/2\) for odd \(p\) and \(e=0\) for \(p=2\). On a constant word of label \((L,a)\) the dilation character is \(c^{a+eL}\). Indeed the tensor multiplier is \(c^{Qa}=c^a\). For a generator of \(k^\times\) the permutation fixes zero and cycles the \(Q-1\) remaining positions, contributing \((-1)^L\) for odd \(p\). This establishes the character on the entire cyclic group. The shift will matter when one compares the two parities.

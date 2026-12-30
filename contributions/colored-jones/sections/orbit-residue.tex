@@ -1,0 +1,32 @@
+\papersection{Graded recovery}{Recovering the two gradings and testing Jones cancellation}{orbit-residue}
+Put \(M=Q-1\), and take \(e=M/2\) for odd \(p\) and zero for \(p=2\). With the filtration of §206 define \[
+ G^{\ell,a}=\operatorname{gr}_a\bigl(\ker D/\operatorname{im}D^{p-1}\bigr)^\ell.
+\] These are subquotients of the associated grades of \(H\), hence of the original through homology \(N_{bQ}\). In fact the kernel and image carry their intersection filtrations, and passing to associated grades is exact for a subspace and its quotient with the induced filtrations.
+
+\Needspace{90pt}\subsection{1. The small color from the large one}\label{orbit-residue-the-small-color-from-the-large-one}
+
+\textbf{Graded recovery.} The only surviving degrees have \(\ell=QL\). In each such degree, for any integer \(j\), \[
+ \sum_{a\equiv j+eL\bmod M}\dim G^{QL,a}
+       =\sum_{a_0\equiv j\bmod M}\dim N_b^{L,a_0}(K;k).
+\] Indeed the left side counts the multiplicity of character \(c^{j+eL}\) in the filtered quotient, since each associated grade has character \(c^a\) and the dilation group has order prime to \(p\). By §§205--206 this character on the diagonal has exactly the multiplicity on the right. In odd characteristic the heights of corresponding letters satisfy \[
+           QL+2a\equiv L+2a_0\pmod {2M}.
+\] The extra half period in \(a\) is needed for this congruence.
+
+At fixed \(p\) one may take \(r\) arbitrarily large without changing the ranks of the small color, by extension of scalars. A known interval for its quantum indices of diameter less than \(M\) therefore gives recovery of the full bigrading. This uses the filtered translation action on the deformed homology. The statement supplies no algorithm for reconstructing that action from a list of ranks of \(N_{bQ}\).
+
+For \(b=1\) a diagram with \(n\) crossings suffices for the bound \(|a_0|\le 2n\). Each resolution has at most \(n+1\) circles by smoothing the crossings one at a time, with at most \(n\) free labels. The through label contributes one and is removed in \(q-1\). The shift from the number of one resolutions has magnitude at most \(n\), and the crossing normalization has magnitude at most \(2n\). This proves the bound including the crossingless diagram.
+
+\Needspace{90pt}\subsection{2. A precise cancellation question}\label{orbit-residue-a-precise-cancellation-question}
+
+The signed Laurent polynomial \[
+             \sum_{L,a}(-1)^L t^{a-eL}\dim G^{QL,a}
+             \equiv J_{b+1}(K;t)\pmod{t^M-1}
+\] follows by summation. The sign is the parity of the recovered letter, which is particularly important in characteristic two where \(QL\) is even for every letter.
+
+Take \(b=1\) and \(M>4n\). Count a basis with multiplicities in the displayed \(G\) groups. Then \(V_K=1\) \textbf{if and only if} one can set aside one even-\(L\) letter of corrected residue \(a-eL=0\bmod M\) and pair all other letters with opposite \(L\) parity and equal corrected residue. Indeed the residue counts are signed differences of two nonnegative integers. No distinct exponents in \([-2n,2n]\), including zero, coincide modulo \(M\). Thus agreement with one in the quotient ring is equivalent to equality of Laurent polynomials.
+
+For a nontrivial knot there must be at least one such pair if \(V_K=1\). By \href{https://arxiv.org/pdf/1005.4346v1\#page=2}{Kronheimer and Mrowka, Corollary 1.3 and the argument for Theorem 1.1} the reduced rational rank exceeds one, and base change on the integral reduced complex gives at least that rank over \(k\). In fact the required number of pairs is \((\dim N_1(K;k)-1)/2\). In odd characteristic their two raw quantum indices must differ by \(M/2\) modulo \(M\). Any hypothetical counterexample must realize such separations for arbitrarily large \(Q\) at each fixed odd prime.
+
+\Needspace{90pt}\subsection{3. What remains open}\label{orbit-residue-what-remains-open}
+
+Even exact recovery of these multiplicities does not preclude cancellations. For example a formal alphabet in degrees \((L,a_0)=(0,0),(2,1),(3,1)\) has polynomial one. Its constant words admit the pairing above, with the last two residues separated by half a period at odd primes. This is a test of the character argument alone. It asserts no knot realization. To establish detection by this method one needs a restriction on which paired classes can survive the filtered geometric maps. A rule that only computes the diagonal of a permutation tensor for an arbitrary graded alphabet cannot provide that restriction.

@@ -1,0 +1,162 @@
+\papersection{Changing signature while preserving prescribed Jones derivatives}{Changing signature while preserving prescribed Jones derivatives}{signature-shift}
+\emph{The obstruction in the replacement graph survives arbitrarily precise measurements at roots of unity. We can keep three bridges, fix the signature at eight, and match the unknot at every point of a finite list. We construct the change on five strands before choosing the rest of the knot.}
+
+\Needspace{90pt}\subsection{1. A test of the proposed strategy}\label{signature-shift-a-test-of-the-proposed-strategy}
+
+Let \(V\) be the ordinary Jones polynomial with value one on the unknot \(U\). A jet of order \(r\) at \(\xi\) consists of the value and first \(r\) derivatives there.
+
+\Needspace{58pt}\textbf{Theorem.} Choose finitely many complex roots of unity with arbitrary finite jet orders and a finite-type cutoff \(h\). There is a sequence of knots \(K_s\), \(s\in\mathbb Z\), with \(K_0=U\), satisfying \[
+  \sigma(K_s)=8s,\qquad \det K_s=1,\qquad
+  V_{K_s}^{(j)}(\xi)=V_U^{(j)}(\xi)
+        \quad(0\le j\le r_\xi).                                  \tag{1}
+\] They agree with \(U\) on all finite-type invariants through degree \(h\). Each \(K_s\) with \(s\ne0\) is prime of bridge number exactly three. They belong to pairwise different components of the \hyperref[note-return-path]{replacement graph (\S\ref*{note-return-path})}. One braid, raised to the power \(s\), works for the entire sequence.
+
+Here is the stronger local assertion. In a five-strand box start with the identity. We can insert a pure braid \(\beta\) that shifts the signature by eight for \textbf{every exterior giving a knot}. The full bracket of \(\beta\) agrees with that of the identity to the prescribed orders at every \(A\) over the listed roots under \(t=A^{-4}\). We may also require \(\beta\) to lie in any prescribed finite-index subgroup of the five-strand braid group. In particular we can add any finite list of ordinary evaluations in finite rings at units. Indeed adjoining an invertible fourth root of an inverse by a monic relation gives a finite free extension, and braid operators and their inverses act on a finite diagram module there.
+
+The change of signature is detected in a central extension of a symplectic group. The feature we need is that a specific nonzero central element belongs to every subgroup of finite index. This will also allow us to set Taylor coefficients to zero over the integers.
+
+\Needspace{90pt}\subsection{2. The signature as a central coordinate}\label{signature-shift-the-signature-as-a-central-coordinate}
+
+Use the integral Burau representation \(b\) of \(B_5\) at \(-1\), reduced to the rank-four symplectic lattice. In the convention with unreduced generator block \(\left(\begin{smallmatrix}2&-1\\1&0\end{smallmatrix}\right)\), the alternating coordinate sum has invariant kernel with basis \(e_i+e_{i+1}\), and the constant line is an invariant complement. Use \href{https://arxiv.org/pdf/2409.09612v1\#page=4}{Banerjee and Huxford, Propositions 2.2 and 2.5} for the symplectic description.
+
+Write \(\Gamma=\operatorname{Sp}_4(\mathbb Z)\) and form the central extension \(E\) on pairs \((g,a)\in\Gamma\times\mathbb Z\) with product \[
+         (g,a)(l,c)=(gl,a+c-\operatorname{Meyer}(g,l)).
+\] Choose the sign of the cocycle to agree with the signature convention. By \href{https://www.numdam.org/item/10.24033/bsmf.2496.pdf\#page=4}{Gambaudo and Ghys, Theorem A and p.~544}, \[
+         f(\alpha)=(b(\alpha),\sigma(\widehat\alpha))
+\] is a homomorphism, using ordinary braid closure with parallel orientations. The class of this cocycle is, up to sign, four times the class of the universal covering extension. Consequently the inverse image \(\widetilde\Gamma\) of \(\Gamma\) in the universal cover of \(\operatorname{Sp}_4(\mathbb R)\) maps to \(E\) over \(\Gamma\), taking a generator of the covering kernel to \(z^{\pm4}\) where \(z=(I,1)\). Indeed with normalized sections, the cocycles differ after that multiplication by the coboundary of an integral function. Adjusting the central coordinate by that function gives the map.
+
+\textbf{Central step.} If \(H\le E\) projects to a subgroup of finite index in \(\Gamma\), then \(z^8\in H\). For every nonzero integer \(n\), the subgroup \(H\langle z^n\rangle\) has finite index in \(E\), at most \(|n|\) times the index of its projection. Its inverse image has finite index in \(\widetilde\Gamma\). By \href{https://publications.ias.edu/sites/default/files/35_ExtensionsCentrales.pdf\#page=1}{Deligne, p.~203, including rank two} that inverse image contains the square of the covering generator. Thus \(z^{8+nk}\in H\) for some integer \(k\) depending on \(n\). The exponents giving elements of \(H\) form a subgroup of \(\mathbb Z\). This subgroup is nonzero by taking \(n=16\). Taking \(n\) equal to its positive generator gives the assertion. This avoids assuming \(H\) itself of finite index.
+
+\Needspace{90pt}\subsection{3. Retaining the projection through commutators}\label{signature-shift-retaining-the-projection-through-commutators}
+
+Include \(-1\) in the list. Over each of the other roots impose equality to the identity at order zero in the entire Temperley--Lieb diagram algebra, for all four choices of \(A\). Let \(L\) be the intersection of these kernels with the pure braid group. A common even power \(m>0\) of every braid generator lies in \(L\). Indeed a crossing satisfies \[
+                (X-A)(X+A^{-3})=0
+\] with distinct roots of unity at these points. Normality gives the normal closure of these powers.
+
+By \href{https://arxiv.org/pdf/2409.09612v1\#page=8}{Banerjee and Huxford, Theorem 5.1 and subsection 5.2}, \(b(L)\) contains \(T_v^{2m}\) for every vector \(v\) in the lattice, where \(T_v=I+v\omega(v,\cdot)\) for the symplectic form \(\omega\). We use also the generation statement there that all \(T_v^{2m}\) together generate the principal congruence subgroup of level \(2m\).
+
+This property persists with an increased even exponent at every finite stage of the derived series. Suppose the exponent is \(l\). For a primitive \(v\), choose \(u,w\) perpendicular to \(v\) with \(\omega(u,w)=1\), possible by completing \(v\) to a symplectic basis. Write \[
+   S_u=T_{v+u}^l T_v^{-l}T_u^{-l}
+       =I+l\big(v\omega(u,\cdot)+u\omega(v,\cdot)\big).
+\] The increments of \(S_u,S_w\) square to zero. Their products in the two orders are \(\pm l^2v\omega(v,\cdot)\) and all triple products vanish. Thus \(S_u S_w S_u^{-1} S_w^{-1}=T_v^{2l^2}\). Multiples of \(v\) are included since \(T_{kv}=T_v^{k^2}\). This proves the induction.
+
+Take \(L_0=L^{(j)}\) in the derived series with \(j\ge1\) and \(2^j>h\). Then \(b(L_0)\) has finite index in \(\Gamma\). For \textbf{every} finite-index subgroup \(C\) of \(B_5\) the projection of \(f(L_0\cap C)\) still has finite index. The central step gives \[
+                       z^8\in f(L_0\cap C).                         \tag{2}
+\] All elements of \(L_0\) have zero signed crossing counts on each pair of strands, since these counts are additive on pure braids. This ensures zero writhe with any choice of orientations.
+
+The depth gives the finite-type claim. In the pure braid group ring with augmentation ideal \(I\), an element of \(L^{(j)}\) differs from one by an element of \(I^{2^j}\). Indeed if \(x-1\in I^a\) and \(y-1\in I^b\), the difference \(xy-yx\) lies in \(I^{a+b}\), which gives the claim for their commutator. A pure braid can be undone by crossing changes, by passing the first strand over all others and continuing in order. Thus each difference from the identity is a sum of single crossing differences. An exterior closing the strands into a knot sends products of \(2^j\) such differences into the span of alternating sums with at least \(2^j\) marked crossings.
+
+\Needspace{90pt}\subsection{4. The singular value and all derivatives}\label{signature-shift-the-singular-value-and-all-derivatives}
+
+Replace \(L_0\) in (2) by \(L_0\cap\ker b\). This costs nothing since \(z^8\) projects to \(I\). At \(A^4=-1\) the full bracket operator is now also the identity. The crossing eigenvalues alone do not establish this.
+
+To verify it use the tensor basis \(0,1\), \(s=A^{-2}\) and \(q=-s\). Take cup \(|01\rangle+q|10\rangle\) and cap \(\langle10|+q^{-1}\langle01|\). They satisfy both straightening identities and give circle value \(q+q^{-1}\). Bending all inputs to outputs is invertible. The lexicographically first supported word of each noncrossing matching tensor has a zero at each opening and a one at each closing. These words are distinct since the matching can be read off with a stack. Their coefficients are units, proving injectivity also at this value of \(A\).
+
+Divide the crossing by \(A\). At \(s^2=-1\) it acts as identity on \(00,11\) and by \(\left(\begin{smallmatrix}2&s\\s&0\end{smallmatrix}\right)\) on \(10,01\). Conjugate by the diagonal giving a binary word the product of \(s^{i-1}\) over its occupied positions \(i\). The new block is the integral Burau generator above. Its determinant is one, so this is exactly the action on the full exterior algebra of the unreduced module. The unreduced action is trivial on \(\ker b\), and the removed powers of \(A\) cancel by zero writhe.
+
+Now refine (2) one integer coordinate at a time. At each chosen \(A_0\) use the integral coefficients of the diagram expansion at \(A=A_0+X\) in a fixed integral basis of \(\mathbb Z[A_0]\). Work in increasing Taylor degree for that point. Once lower coefficients agree with the identity, each coordinate \(p\) at the next positive degree is additive under multiplication. This follows by multiplying two elements of the form \(1+X^kD+O(X^{k+1})\) even though the diagram product itself involves \(A\). Its vanishing cuts out a subgroup.
+
+Suppose (2) holds for the subgroup satisfying all earlier conditions and every \(C\). Fix such a \(C\). For every nonzero \(n\), an attainable value of \(p\) on the fiber over \(z^8\) inside this intersection is divisible by \(n\). Indeed further intersect \(C\) with the kernel of the \textbf{whole} truncated representation modulo \(n\), a finite-index subgroup because the truncated coefficient ring is finite. The induction hypothesis supplies the required element.
+
+If the attainable set is a singleton its value must therefore be zero. Otherwise choose attainable \(a\ne b\) and then \(c\) divisible by \(a-b\). With witnesses \(x,y,w\) the element \[
+                 w(xy^{-1})^{-c/(a-b)}
+\] is in the same fiber and has coordinate zero. This proves (2) for the new subgroup and still for every \(C\). Finish the finite list and take a witness \(\beta\). This argument uses integral Taylor coefficients and never infers equality from analytic convergence.
+
+\Needspace{90pt}\subsection{5. From one braid to prime knots}\label{signature-shift-from-one-braid-to-prime-knots}
+
+To compare any fixed exterior before and after insertion, put the composite in tangle trace position. Regard the exterior as a tangle from five points to five points by leaving parallel collars for the closing arcs. Equivalently, the trace of a product glues the two boundary spheres with their ten marked points. Give the strands of the pure braid the signs \(c_i=\pm1\) induced by the knot orientation. The exterior is then also of type \((c,c)\).
+
+Apply \href{https://arxiv.org/pdf/2104.02993v3\#page=3}{Merz, Theorem 1.1 and pp.~34--36} with one color and character \(-1\). Its boundary condition holds since \(\sum c_i\) is odd. The last two entries of the Maslov index coincide. Indeed the braid goes second and its relation is the graph of the identity, since \(b(\beta)=I\) and a meridian and its inverse have the same character here. Hence the signature difference is that of the pure braid closure with these orientations. This equals the parallel-orientation value eight. Reversing a component changes signature by twice its linking number with the rest up to sign, by \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/gordlith.pdf\#page=2}{Gordon and Litherland, pp.~53--54}, and every pair has linking zero. Taking \(\beta^s\) multiplies the shift by \(s\).
+
+Closing the diagram expansion preserves the congruences. Use the reduced closure, with \(k\) circles contributing \((-A^2-A^{-2})^{k-1}\), so there is no division by a zero circle value. The writhe is unchanged and \(t=A^{-4}\) has nonzero derivative. This proves all the Jones tests in (1).
+
+Use \(\beta^s\) on the first five of six strands. Close with the noncrossing pairs \((12),(34),(56)\) above and \((23),(45),(61)\) below. The different matchings give one component and for the identity an unknot. Each side is a trivial three-arc system, so the bridge number is at most three. For \(s\ne0\) the signature excludes the unknot. A two-bridge knot of determinant one is the unknot, by the numerator-one case of \href{https://arxiv.org/pdf/math/0212011v2\#page=3}{Schubert's classification in Kauffman and Lambropoulou, Theorem 2}. In fact the two solid tori of the branched cover have meridians of distance the absolute numerator, giving this determinant. By \href{https://arxiv.org/pdf/math/0111032v1\#page=4}{Schubert's bridge formula in Schultens, Theorem 1} a composite of bridge number three would have two nontrivial two-bridge summands. Their determinants multiply to one, which is impossible. This proves primeness. Different signatures separate the vertices by the signature formula in the \hyperref[note-return-path]{replacement argument (\S\ref*{note-return-path})}.
+
+\Needspace{90pt}\subsection{6. Which exact equality could work?}\label{signature-shift-which-exact-equality-could-work}
+
+\Needspace{58pt}\textbf{Proposition.} On pure five-braids in \(\ker b\) with zero pairwise linking, a nonzero signature shift is incompatible with exact projective identity of the full Laurent bracket operator.
+
+\Needspace{58pt}\textbf{Proof.} Return to the tensor calculation before specializing \(s\). The all-zero word is fixed by each divided generator. On the subspace of words with exactly one occupied position, the changing block before and after the diagonal conjugation is \[
+  \begin{pmatrix}1-s^2&s\\ s&0\end{pmatrix}
+  \quad\longmapsto\quad
+  \begin{pmatrix}1-t&t\\ 1&0\end{pmatrix},
+  \qquad t=s^2.
+\] This is the unreduced Burau representation, now as a Laurent matrix. A projective identity must act as the identity after division, by the all-zero word. In particular the reduced Burau matrix is the identity as well.
+
+Take \(\gamma=\sigma_1\sigma_2\sigma_3\sigma_4\). By the \href{https://arxiv.org/pdf/math/9803138v1\#page=1}{Burau formula recorded by Morton, introduction}, the Alexander polynomial of an ordinary five-braid knot closure is, up to a unit, the determinant of one minus the reduced Burau matrix divided by \(1+t+t^2+t^3+t^4\). Thus \(\widehat{\beta\gamma}\) would have the same Alexander polynomial as \(\widehat\gamma\), the unknot, since the latter braid destabilizes four times.
+
+A knot with unit Alexander polynomial has signature zero. For a Seifert matrix \(S\), the forms \((1-\omega)S+(1-\bar\omega)S^T\) are nonsingular on the unit circle away from \(1\), by factoring out \(1-\bar\omega\) and using the Alexander determinant. For \(\omega=e^{i\theta}\) and \(\theta\) positive and small, division by \(\theta\) gives a form near \(i(S^T-S)\), nonsingular with eigenvalues in opposite pairs. The signature stays zero up to \(\omega=-1\). This contradicts the shift for the exterior given by \(\gamma\) and proves the proposition.
+
+\Needspace{90pt}\subsection{7. Four Jones equalities recover a column}\label{signature-shift-four-jones-equalities-recover-a-column}
+
+Adjoin a straight sixth strand. Use the free Laurent module of the five noncrossing matchings of six points, with \(p=(12)(34)(56)\) above and \(q=(23)(45)(61)\) below. Write \(d=-A^2-A^{-2}\). Over \(\mathbb Q(A)\) use the Hermitian pairing obtained by reduced closure with the involution \(\bar A=A^{-1}\) on the first entry. A diagram with \(k\) circles contributes \(d^{k-1}\). Reflection gives the adjoint of a braid as its inverse, so the braid action preserves the pairing.
+
+\textbf{Four closures.} Take any six-strand braid taking the endpoint matching \(p\) to itself as a permutation. Write \(v\) for its action on \(p\) multiplied by the writhe correction for closure with \(q\). This multiplier has norm one. The following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The braid preserves the line of \(p\) over \(\mathbb Q(A)\).
+\item
+  We have \(v=p\).
+\item
+  The four knots obtained using the bottom diagrams \(qD\), with \[
+              D=1,\ \sigma_1^2,\ \sigma_3^2,\ \sigma_5^2,
+  \] all have Jones polynomial one.
+\end{enumerate}
+
+Indeed, the braid and its inverse have Laurent entries, so a multiplier on that basis line is a Laurent unit. Pairing with \(q\) then gives a monomial since \(\langle q,p\rangle=1\). For a knot \(V(1)=1\) and \(V'(1)=0\), forcing the normalized multiplier to be one. For the second implication, all four closures of \(p\) are unknots by pulling the twists into adjacent cups. The extra diagrams are pure, so the signs of the strands on the original braid do not change. Its writhe correction is therefore the same in the four comparisons, and the additional crossing signs in each \(D\) agree with the ones for the closure of \(p\).
+
+For the converse let \(e_i\) be the turnback on adjacent positions and \(r_i=qe_i\) for \(i=1,3,5\). Since \(\sigma_i^2=A^2I+(1-A^{-4})e_i\), the four equalities give orthogonality of \(v-p\) to \(q\) and the three \(r_i\). These four matchings together with \(p\) are the full basis. The Gram entries are \(d^2\) on the diagonal, \(1\) between \(p\) and \(q\) or between distinct \(r_i\), and \(d\) in every other position. This follows by counting common pairs.
+
+Write \(a,b\) for the \(p,q\) coefficients of \(v-p\). Subtracting the equations from any two \(r_i\) shows that their coefficients agree, since \(d^2-1\ne0\). Write \(x\) for the common value. Then \[
+          a+d^2 b+3dx=0,\qquad d(a+b)+(d^2+2)x=0.
+\] Thus \(d^2 b=2a\) and \(dx=-a\). Set \[
+           c=p+2q/d^2-(r_1+r_3+r_5)/d .
+\] We have \(v=(p-c)+(1+a)c\). Here \(p-c\) is orthogonal to \(c\), and \(\langle c,c\rangle=(d^2-1)(d^2-2)/d^2\) is nonzero. Equality of the norms of \(v\) and \(p\) gives \((1+a)\overline{(1+a)}=1\). Consequently \(1+a\) is a Laurent unit. Now \(d^2 b=2a\) with \(b\) Laurent forces \(a\) to have at least a double zero at every \(A^4=-1\) unless it vanishes identically. A nonconstant monomial minus one has only simple zeros there. A constant vanishing there is zero. This proves \(v=p\).
+
+The last step uses Laurent integrality. Over the rational function field the norm alone would allow another phase on \(c\). In particular the fourth comparison and the fifth missing coordinate play different roles.
+
+\textbf{Where the argument stops.} For the five-strand insertions of subsection 5, a nonzero shift with this exact column would give counterexamples by the first closure alone. The Burau obstruction uses the full open operator and does not decide the column problem. Going the other way, we have no implication from the one ordinary Jones equality to the three extra equalities. The simultaneous approximations in subsection 4 work even for the full operator, where exact equality is impossible.
+
+\Needspace{90pt}\subsection{8. Three exact tests and arbitrary finite precision can still fail}\label{signature-shift-three-exact-tests-and-arbitrary-finite-precision-can-still-fail}
+
+\textbf{Sharpness for the specified four closures.} Keep the original closure and any two of the three extra tests. All three can have polynomial one, with the original knot actually an unknot, while the omitted test is a knot of unknotting number one. We can require the full open operator to agree with the identity at every prescribed root and derivative order as in subsection 1. This is a separate construction from the signature shift.
+
+Omit the twist at positions \(5,6\). Cyclic rotation by two positions on the six-point disk permutes the three optional tests and preserves both \(p\) and \(q\). Equivalently conjugate by the corresponding disk rotation braid, which transports the half twists about the boundary edges. Put \[
+ S=\sigma_2^{2m},\quad T=(\sigma_3\sigma_4)^6,\quad g_0=[S,T],
+ \qquad g_{j+1}=[[[[g_j,S],S],T],T]
+\] where \([a,b]=aba^{-1}b^{-1}\) and \(m>0\) is divisible by the orders of the listed roots. Use \(g_j\) on \(p\) and read rows from the left. All \(g_j\) are commutators of pure braids, so the oriented writhe contribution is zero. Each generator \(S,T\) extends across the closing arcs \(q\) up to framing. For \(S\) pull the twist into the pair \((23)\). For \(T\) slide each full twist on \((345)\) through the return \((45)\). A simultaneous rotation of a disk containing this cup and strand leaves a twist on the one remaining strand and framing twists on the cup. Thus with \(q\) the knot stays the unknot.
+
+Write the same letters for braid operators divided by \(A\) to their exponent sum. Over the rational function field we have \[
+ S=I+(t^{2m}-1)P,\qquad T=I+(t^6-1)(I-Q),\qquad P=e_2/d,
+\] \[
+ Q=I-\frac{d}{d^2-1}(e_3+e_4)
+       +\frac{e_3 e_4+e_4 e_3}{d^2-1}.
+\] Both \(P,Q\) are idempotents. The expression for \(Q\) kills \(e_3,e_4\) on either side by \(e_i^2=de_i\) and \(e_i e_{i\pm1}e_i=e_i\). A normalized full twist on three strands is the identity modulo the turnbacks and acts by \(t^3\) on either turnback by sliding past its cup, as in the \hyperref[note-root-commutator]{triple twist computation (\S\ref*{note-root-commutator})}. Squaring gives \(T\).
+
+On the row span of \(q,r_1,r_3\) the operator \(T\) is scalar, since each row has a cup on \((34)\) or \((45)\). This span is preserved by \(S\), since \(qe_2=dq\) and \(r_1e_2=r_3e_2=q\). Hence \(g_0\) and all its iterates fix the three rows. This gives the three exact Jones equalities.
+
+At a listed point \(t\ne-1\) the projector \(P\) is regular and \(S=I\). At \(t=-1\) use \(Q\) instead, since \(d^2-1=-1\) there and \(T=I\). Although the other projector need not be regular, the braid and its inverse always are. Thus \(g_0-I\) vanishes to order at least one at each point. For invertible regular matrices, \[
+            [a,b]-I=(ab-ba)a^{-1}b^{-1}.
+\] Orders of the differences from the identity add as lower bounds. Each round increases the order by at least two at each chosen point. The same proof works in the diagram algebra. The pure group ring argument of subsection 3 also puts \(g_j-1\) in the augmentation power \(2+4j\).
+
+\textbf{The fourth closure.} Take \(h=t-1\) and the branch \(A\to1\), and let \(P_0,Q_0\) denote the projectors there. Write \(\{X,Y\}=XY-YX\) for the additive commutator. The first differences of \(S,T\) have coefficients \(2mP_0,6(I-Q_0)\). Put \(L=\{P_0,Q_0\}\). For either \(E=P_0,Q_0\), \[
+             \{\{L,E\},E\}=L.
+\] Indeed \(ELE=(I-E)L(I-E)=0\) by idempotence. Using the commutator formula first for \(g_0\) and then four times per round gives \[
+       g_j=I-(12m)^{2j+1} h^{2+4j}L+O(h^{3+4j}).
+\] The direction survives the closure. We have \(Qp=0\), \(Pp=r_5/d\), \(e_3r_5=p\) and \(e_4r_5=q\). Substituting in \(Q\) gives \[
+ \langle r_5,Q r_5\rangle=d^2-2,\qquad
+ \langle r_5,Lp\rangle=-(d^2-2)/d\big|_{d=-2}=1.
+\] For the omitted twist the \(q\) term is unchanged, and the \(r_5\) term has coefficient \(1-t=-h\). The extra writhe correction is one at \(A=1\) since this is a square. Thus the knot \(K'_j\) at that test satisfies \[
+          V_{K'_j}(t)-1=(12m)^{2j+1}h^{3+4j}+O(h^{4+4j}).
+\] It is nontrivial and switching one crossing of the final square removes the square and gives the original unknot. This proves the claim. Conjugating the six-point construction preserves the open congruences as well.
+
+This failure is in a fixed presentation. Since the word extends over \(q\), it can be undone on that side without changing the knot. It would therefore be a mistake to use the example against an argument allowed to choose a new presentation before testing the three additional equalities.
+
+\Needspace{90pt}\subsection{9. Scope and provenance}\label{signature-shift-scope-and-provenance}
+
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/stoim2.pdf\#page=2}{Stoimenow, Theorem 1} already realizes prescribed admissible signatures and finite-type data on prime knots. Compare \href{https://users.math.msu.edu/users/kalfagia/RTW4.pdf\#page=2}{Kalfagianni, Theorem 1.2} for equal colored values at prescribed roots in her normalization. Our assertion concerns simultaneous ordinary derivatives, including the determinant point, with three bridges and a common local insertion. The central-extension strategy comes from the project's \href{https://github.com/barnettcaleb1/jones-unknot-research/blob/e90ce6873f1b00b71f5ad29343093ad261c271f9/archive/work/global_design/g2_finite_coinvariants.md}{November genus-two discussion} of \href{https://msp.org/agt/2001/1-1/agt-v1-n1-p03-p.pdf\#page=16}{Kasahara's Problem 6.2}. Here we work directly with the signature cocycle and the full open diagram algebra. No answer to that problem or claim of priority is intended.
+
+Even an adaptive procedure using only these measurements and stopping after finitely many on \(U\) would see the same answers on a prime knot of signature eight. It cannot certify the signature from that transcript. A procedure that knows the diagram size may ask enough questions to recover the whole polynomial. And although one braid works for all \(s\) in (1), the braid can change with the test list. The proof gives no one nontrivial knot passing every precision. Whether the exact Laurent equality forces zero signature remains open.

@@ -1,0 +1,51 @@
+\papersection{The signed count}{What the signed intersections of two arcs measure}{gap-arcs}
+Use a disk \(D\) with five marked points. Let \(p,q\) be simple arcs with \textbf{four different} marked endpoints and interiors avoiding the marks. The following two measurements take place on different surfaces.
+
+\begin{itemize}
+\tightlist
+\item
+  On the disk, lift the arcs with endpoints deleted to the infinite cyclic cover of the punctured disk defined by sending all positive meridians to one. The Laurent polynomial \(I_t(p,q)\) counts crossings of a fixed lift of \(p\) with translates of a fixed lift of \(q\), with orientation signs and with weight \(t^k\) for translate \(k\). Choices of orientations and lifts change a signed monomial. Exchanging the roles inverts the variable up to such a factor.
+\item
+  On the sphere formed by attaching an \textbf{unmarked} disk to the boundary, minimize the number of interior crossings fixing all five marks. Call the result \(i_S(p,q)\). Write \(i_D\) for minimization before capping. The distinction was essential in \hyperref[note-rate-fiber]{§294}.
+\end{itemize}
+
+\Needspace{90pt}\subsection{1. The family and two experiments}\label{gap-arcs-the-family-and-two-experiments}
+
+Take a level disk with these five strands. Just below this level join the two ends of \(p\) by a boundary-parallel bridge following \(p\), with the other three strands continuing down. Just above it do the same with \(q\) and continue the remaining strands up. Close by three-strand braid collars to get a knot \(P\) in a solid torus. Only collars giving a knot are allowed. There is a returning string at each face and one through string. It suffices to match the through end on one face to a return on the other, so every pair of arcs admits such a closure. Orient for winding one. Indeed two of the three seam passages have the same sign and the third the opposite sign.
+
+Let \(K_n=P_n(U)\) use the usual unknotted solid torus and \(n\) meridional full twists. There are two tests.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Two distinct \(K_n\) have identical Jones polynomials exactly when \(I_t(p,q)=0\). In this case the polynomial is independent of \(n\).
+\item
+  Their total hat knot Floer ranks are bounded on an infinite set exactly when \(i_S(p,q)=0\). The growth coefficient is \(8i_S(p,q)\).
+\end{enumerate}
+
+We prove the first here and the second in the next section. Neither test depends on the choice of collars subject to the knot condition. If the first holds, \(i_S\) is even. Indeed \(I_1\) counts signed intersections, and interior intersection parity does not change under homotopy of arcs relative to the distinct endpoints and avoiding the other marks, even on the sphere.
+
+\Needspace{90pt}\subsection{2. The one-cup module}\label{gap-arcs-the-one-cup-module}
+
+Use \(x=A^{-2}\), \(t=x^2\) and \(D_0=-A^2-A^{-2}\). Write \(h\) for the coefficient of \(z^3\) in the annular bracket, where a contractible circle is worth \(D_0\) and \(z\) denotes a core. In the cut with three ends on each outer face, any state with a return at one of those faces contributes zero to \(h\). In the five-to-three partial matching module, modulo states with fewer than three surviving strands, there are just four basis states \(c_j\), cups at consecutive positions \(j,j+1\). The contraction \(\ell_j\) at these positions takes values \(D_0,1,0\) on \(c_i\) according as \(|i-j|\) is zero, one or larger. A positive crossing divided by \(A\) acts by \[
+              S_j=1+x c_j\ell_j.
+\] These assertions follow by smoothing the crossing and following the strings. The outer braids contribute only units in the all-through quotient. Transport a short cup by a braid carrying its shadow to \(p\) and transport a short cap by the inverse for \(q\). The resulting \(c_p,\ell_q\) give \(h\) up to a Laurent unit as \(\ell_q c_p\). The half twist of shadow \(p\) acts by \(1+x c_p\ell_p\) with the same transport and its inverse. Compare \href{https://arxiv.org/pdf/2609.11084v2\#page=3}{Ren, §2.2} and \hyperref[note-bigelow-pattern]{§154}.
+
+In the cyclic cover of the meridian bouquet let \(e_i\) be lifted meridian edges with common initial vertex. The cycles \(u_i=e_i-e_{i+1}\) form a basis of first homology since the chain boundary is \(t-1\) times summation. The positive Artin move on meridians \(g_j,g_{j+1}\) takes them to \(g_j g_{j+1}g_j^{-1},g_j\). Thus it sends \[
+     e_j\longmapsto(1-t)e_j+t e_{j+1},\qquad e_{j+1}\longmapsto e_j .
+\] It adds \(t u_j\) to \(u_{j-1}\), adds \(u_j\) to \(u_{j+1}\) when present, and sends \(u_j\) to \(-t u_j\). Consequently \(c_i\mapsto x^i u_i\) intertwines the normalized action with reduced Burau. Inverting all crossings throughout just changes conventions.
+
+\Needspace{90pt}\subsection{3. The intersection test}\label{gap-arcs-the-intersection-test}
+
+Represent the cycle for \(p\) by the lifted figure eight about its ends, traversing the two meridians oppositely. This is the transported difference cycle up to a unit, since an access path contributes just a common deck translate. For the half twist about \(q\) use the local insertion in \href{https://arxiv.org/pdf/math/9904100\#page=4}{Bigelow, proof of Theorem 1.4, pp.~400--401}. A transverse passage across the shadow acquires a figure eight about the two endpoints of \(q\). Reversing a passage reverses this insertion, and moving its lift translates it by the same amount. The two parallel long sides of the first figure eight run oppositely one deck step apart. No endpoint of \(q\) is an endpoint of \(p\). Thus the total inserted class is, up to a signed deck unit and possibly inversion of the variable, \[
+           (1-t)I_t(p,q)\,[\text{lifted figure eight for }q].
+\] This last cycle is a transported basis element up to a unit. It follows over the Laurent fraction field that the half twist of \(q\) fixes the cycle for \(p\) precisely when \(I_t(p,q)=0\). By the rank-one formula this is \(\ell_q c_p=0\). The same reasoning gives \(\ell_p c_q=0\) simultaneously.
+
+\Needspace{90pt}\subsection{4. Evaluation on the unknot}\label{gap-arcs-evaluation-on-the-unknot}
+
+Write the annular bracket as \(b z+h(z^3-2z)\), using the closures of the one- and three-strand projectors. The three-strand full twist acts by \(A^{-6}\) on the first sector and \(A^6\) on the second. For the latter just take the all-through smoothing. For the former, on the two one-cup states the normalized product \(S_1S_2\) has trace \(-t\) and determinant \(t^2\), hence its cube is \(t^3\) times the identity. Restoring \(A^6\) gives the first scalar.
+
+The writhe changes by \(-2\) per positive full twist. The writhe factor cancels the first scalar and leaves \(t^{-3}\) on the second. With original writhe \(w\), putting \(z=D_0\) and dividing by \(D_0\) gives \[
+   V_{K_n}-V_{K_0}=(-A^3)^{-w}(t^{-3n}-1)(D_0^2-2)h .
+\] This proves the first test since distinct exponents give distinct monomials. It makes no claim about the common value. An actual unknot at one index will be built separately.

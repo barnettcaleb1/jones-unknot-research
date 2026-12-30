@@ -1,0 +1,43 @@
+\papersection{Capping and Burau}{A kernel inclusion and the growth of ranks}{gap-kernel}
+Let \(\rho\) be reduced Burau on \(B_5\) over \(\mathbb Q(t)\), and let \[
+    C:B_5\longrightarrow \operatorname{Mod}(S^2,5)
+\] extend a disk homeomorphism by the identity on a cap and then forget the cap. Only the five original marks are retained, allowed to permute. In particular a loop of a strand around the other four can disappear. The question here is whether \textbf{every} Burau kernel element disappears.
+
+\textbf{Proposed equivalence.} The following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\ker\rho\subseteq\ker C\).
+\item
+  For every pair as in \hyperref[note-gap-arcs]{§296}, \(I_t(p,q)=0\) implies \(i_S(p,q)=0\).
+\item
+  For every such marked knot family, equality of the Jones polynomials at two distinct indices implies bounded total hat knot Floer rank along an infinite set of indices, for either field of \hyperref[note-rate-twist]{§293}.
+\end{enumerate}
+
+In (3) one can equivalently require constant ranks everywhere for both fields. A failure allows arbitrarily large growth coefficients among families with one fixed Jones polynomial per family. The polynomial may vary with the family. The argument does not decide the inclusion.
+
+\Needspace{90pt}\subsection{1. From commuting operators to disjoint arcs}\label{gap-kernel-from-commuting-operators-to-disjoint-arcs}
+
+Let \(H_p,H_q\) be the positive half twists. If \(I_t=0\), the two transported contractions of \hyperref[note-gap-arcs]{§296.3} vanish. In the product of the operators \(1+x c_p\ell_p\) and \(1+x c_q\ell_q\) the cross term vanishes in both orders. Thus the commutator lies in \(\ker\rho\). Under (1), the capped half twists commute, so their squares commute. The squares twist about the two boundary circles of the thickened shadows.
+
+Those circles have geometric intersection \(4i_S\) by \hyperref[note-gap-sphere]{§297.3}. If it were positive, twisting the second circle about the first would change its isotopy class, since its intersection with its image is the square of that intersection. In detail, call the circles \(P,Q\) and let \(L=i(P,Q)>0\). By \href{https://euclid.nmu.edu/~joshthom/teaching/ma589/farbmarg.pdf\#page=86}{Farb--Margalit, Propositions 3.2 and 3.4}, \(i(T_P Q,Q)=L^2\) and \(i(T_Q^m T_P Q,P)\ge |m| L^3-L\). Commutation would make the latter intersection equal to \(L\) for every \(m\). Thus (1) implies (2).
+
+\Needspace{90pt}\subsection{2. Finding a test for a moved arc}\label{gap-kernel-finding-a-test-for-a-moved-arc}
+
+Suppose \(\rho(\beta)=1\). Specializing at one gives the permutation action on differences of basis vectors. This action is faithful on permutations, so \(\beta\) fixes the marks individually. If \(C(\beta)\ne1\), there is an arc \(a\) with distinct endpoints whose class is moved. Indeed take the edges of a triangulation of the sphere with the five marks as vertices, for instance a triangular bipyramid. Fixing all their classes would allow one to fix the edges simultaneously and then isotope to the identity across the complementary disks. This is the \href{https://euclid.nmu.edu/~joshthom/teaching/ma589/farbmarg.pdf\#page=76}{Alexander method, Farb--Margalit, Proposition 2.8}. The edges have distinct endpoint pairs, disjoint interiors and no induced edge reversal.
+
+Join the remaining three points by an embedded tree of two edges missing \(a\). Draw this and \(a\) inside the disk. This is possible by moving their union off an interior point of the cap and shrinking the vacated cap by an isotopy relative to the marks. If the moved arc can avoid each edge it can avoid the tree simultaneously. For example, straighten the disjoint edges and the moved arc to ideal geodesics on the punctured sphere. A small regular neighborhood of the tree then has complementary disk with just the two endpoints of \(a\) marked, where there is only one class joining them. This contradicts motion of \(a\).
+
+Thus for one edge \(q\) we have \(i_S(\beta a,q)>0\). In the disk the vector for \(\beta a\) agrees up to a unit with that of \(a\), and \(\ell_q c_a=0\) by disjointness. Hence \(I_t(\beta a,q)=0\) by §296. This contradicts (2), proving (2) implies (1). The two tests of §§296--297 and the existence of a knot closure for each pair give the equivalence with (3).
+
+\Needspace{90pt}\subsection{3. Amplification if the inclusion fails}\label{gap-kernel-amplification-if-the-inclusion-fails}
+
+Suppose \(I_t(p,q)=0\) but \(L=4i_S(p,q)>0\). Set \(g=H_p^2 q\) and \(p_m=H_g^{2m}p\). Endpoints stay fixed. The Burau image of \(H_g\) equals that of \(H_q\) by the commutation in subsection 1. It fixes \(c_p\), so \(I_t(p_m,q)=0\).
+
+Use \(P,Q,G\) for the boundary circles of the neighborhoods on the sphere. Then \(G=T_P Q\) for a Dehn twist \(T_P\), so \(i(G,Q)=L^2\) and \(i(G,P)=L\). The two-sided twist estimate of \href{https://euclid.nmu.edu/~joshthom/teaching/ma589/farbmarg.pdf\#page=88}{Farb--Margalit, Proposition 3.4} gives \[
+       4i_S(p_m,q)=i(T_G^m P,Q)\ \ge\ |m|L^3-L.
+\] The slopes of §297 are therefore unbounded if even one is positive under the polynomial constraint. This amplifies a hypothetical discrepancy, without creating one from the known example of \hyperref[note-rate-fiber]{§294}, whose commutator already dies after capping.
+
+\textbf{Scope.} The two arc tests adapt the kernel argument in \href{https://arxiv.org/pdf/math/9904100\#page=4}{Bigelow, Theorem 1.4}. In the present test the signed count remains on the disk while geometric intersections are measured after capping. A nontrivial kernel on the disk alone does not decide the inclusion. Even an example violating it would still need a Jones value of one to address unknot detection.

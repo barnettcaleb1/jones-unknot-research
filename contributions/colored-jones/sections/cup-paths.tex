@@ -1,0 +1,136 @@
+\papersection{Independent meridians}{Independent meridians from a single Jones vector}{cup-paths}
+The first cover in \hyperref[note-cup-covers]{§300} treats all components alike. We can separate the components if we fill along the squares of meridians. There is a specific price for the filling. What is left to detect in the exterior is the homology spanned by the lifted branch curves.
+
+\Needspace{90pt}\subsection{1. Statement}\label{cup-paths-statement}
+
+Take the plat \(L\), the \(m\) cups \(P\), the vector \(w\), and the meridians \(x_a\) of \hyperref[note-cup-covers]{§300}. Assume the projective identity there, or just its Taylor expansion through degree \(m-1\) at \(t=A^{-4}=1\) in the matching basis, using the local branch at \(A=\mathrm i\). Here projective agreement means equality modulo \((t-1)^m\) after multiplying one vector by a series with nonzero constant. The permutation preserves the pairs. Indeed, specialize the bracket at \(A=\mathrm i\) where a crossing divided by \(\mathrm i\) acts by the ordinary swap on spin halves. The image of \(w\) is the product of alternating pairs. Up to nonzero scalars its nonzero entries assign opposite bits to each pair. The only pairs forced to have opposite bits in every such assignment are the original pairs.
+
+We may multiply on the cup side by motions of the standard system to make the braid pure. Flips within a pair and exchanges of neighboring pair disks realize the required permutations. They preserve both the actual arcs and their framed bracket line. Read the pure braid from the cups towards the remaining ends. Pull the far pair rims back through the braid and read them in the free group of the initial arc exterior. This gives the presentation of \hyperref[note-cup-covers]{§300} viewed from this side. Either side can be used since the inverse preserves the same line to the same order.
+
+Put \[
+ R=\mathbb Z[s_1,\ldots,s_m]/(s_a^2),\qquad
+ M=\bigoplus_{a=1}^m (R/(s_a))\,b_a .
+\] Assign \(x_a\) displacement \(1+s_a\) and vector \(b_a\). If \(t(u)\) denotes displacement, extend by the path rule \[
+        v(uv')=v(u)+t(u)v(v'),\qquad v(u^{-1})=-t(u)^{-1}v(u).
+\]
+
+\Needspace{58pt}\textbf{Proposition.} For each moved rim word \(r_j\) we have \(v(r_j)=0\) in \(M\) over the integers. Let \(Y\) be the double cover of the sphere \(S^3\) branched along \(L\), and \(Y_1\) the connected cover given by the kernel of reduction to binary first homology of \(Y\). Then \[
+           b_1(Y;\mathbb F_2)=m-1,\qquad
+           b_1(Y_1;\mathbb F_2)=1+(m-2)2^{m-1}.                   \tag{1}
+\] In fact these homology groups agree with those of the corresponding graphs in subsection 5, including the marking.
+
+We build on the project's earlier comparison of the largest tensor supports with squarefree terms of the Gassner representation. Here only the action on one vector is given. For background compare \href{https://arxiv.org/pdf/math/9806035v1\#page=41}{Kirk, Livingston and Wang, Theorem 9.1} on the finite type of Taylor coefficients and \href{https://arxiv.org/pdf/1405.3062v2\#page=19}{Meilhan and Suzuki, Theorems 5.5 and 5.6} on the universal invariant under prior Milnor vanishing assumptions. We do not need injectivity on trees, which already fails with six distinct labels by \href{https://arxiv.org/pdf/1507.04454v1\#page=2}{Meilhan and Suzuki, Theorem 1.2}.
+
+\Needspace{90pt}\subsection{2. Retaining the most widely supported terms}\label{cup-paths-retaining-the-most-widely-supported-terms}
+
+We work over the rationals until the end of subsection 4. Strip the scalar \(A\) from positive crossings and \(A^{-1}\) from negative ones. In the binary tensor basis the positive operator \(T\) is identity on \(00,11\) and on \(10,01\) is \[
+                       \begin{pmatrix}1-t&t\\1&0\end{pmatrix}.
+\] Indeed \(e=A^2(T-I)\) on that block is \(A^2(-t,1)^\top(1,-1)\) and zero otherwise. Its square is \(d e\). In \(e_{12}e_{23}e_{12}\) the middle contraction and the last one on \((-t,1)^\top\otimes |b\rangle\) return that vector with multiplier \(A^4t=1\) for either bit \(b\). The reverse relation is identical. Stacking the reflected caps under a cup identity gives the diagram identity on the product of the odd \(e_i\). Its image is spanned by the product of the columns \((-t,1)^\top\). This justifies using this tensor model even with a truncated identity.
+
+Track the original strand labels, undoing each swap of positions. Transpose the operators, so the factors now multiply from left to right in crossing order. A positive crossing of left label \(i\) over right label \(j\) gives \((P_{ij}T)^\top\) in the order \(i,j\), with \(P_{ij}\) the swap. Traversing the crossing back gives its inverse. Since the whole braid is pure, the transposed product \(U\) preserves the transposed cup line on the left to the given precision. Each factor starts at identity. Put \(u=t-1\).
+
+Split each two-dimensional site's matrix algebra into scalars and traceless matrices, and call the set of traceless factors the support. Expand \[
+                \log U=\sum_{r\ge1}u^r L_r .
+\] Every term of \(L_r\) has support size at most \(r+1\). Indeed the logarithm of one factor uses at most two sites in every positive degree. The Baker--Campbell--Hausdorff expansion uses brackets, and a nonzero bracket must share at least one site. All terms conserve the number of occupied bits. At order \(r\), retain just the terms \(X_S\) on supports \(S\) of size \(r+1\). For this operation only first-order local terms and brackets overlapping at precisely one site can contribute. Such brackets are traceless at the common site because they take a commutator there.
+
+Label the endpoints of a pair \(a\) as \(a^+,a^-\) in order. Assign signs \(+1,-1\) respectively. For every set \(B\) of \(r+1\) pairs, \(r<m\), we have the tensor identity \[
+               \sum_{\pi:S\ \simeq\ B}
+                 \left(\prod_{i\in S}\epsilon_i\right)\pi_*X_S=0.     \tag{2}
+\] Here \(\pi\) forgets which endpoint of each pair was chosen and the sum chooses one endpoint over each member of \(B\).
+
+To prove (2), change basis separately at one site of each pair to make the transposed cup independent of \(t\). The change is diagonal with constant term identity. Its conjugation preserves support and leaves \(X_S\) unchanged since lower degrees cannot have this support. The constant cup product is a left eigenvector of the logarithm modulo \(u^m\). Project its image at order \(r\) to the symmetric covectors on the pairs in \(B\) and the alternating lines elsewhere. At least one occupied operator site is needed on each pair in \(B\). This forces exactly the terms of (2). On a single alternating pair a traceless matrix on the first site gives a symmetric covector, and the same matrix on the second gives its negative. The first map is injective by nondegeneracy of the alternating form. Its tensor product is injective too. This proves (2).
+
+\Needspace{90pt}\subsection{3. A change of coordinates at each crossing}\label{cup-paths-a-change-of-coordinates-at-each-crossing}
+
+First keep independent variables \(z_i\) at all \(2m\) endpoints with \(z_i^2=0\). Use the module with row \(i\) taken modulo \(z_i\), just as for \(M\). For a number-conserving top tensor \(X_S\) define a matrix on \(S\) by taking its block on the states with one occupied bit and subtracting its vacuum value times identity. Denote this matrix by \(C_S\). Map \(X_S\) to the operator with entries \[
+                      \left(\prod_{k\in S\setminus\{i\}}z_k\right)
+                            (C_S)_{ij},\qquad i,j\in S,             \tag{3}
+\] and zero elsewhere. An off-diagonal entry contains \(z_j\), so the action is well defined. The operator has degree \(|S|-1\).
+
+Taking the leading supports with rule (3) respects logarithmic brackets. First, when \(S\) is enlarged by spectator sites, the one-occupation block minus vacuum extends by zero. This makes restriction of commutators compatible with the subtraction. For supports meeting only at \(a\), matrix multiplication in the common enlarged space uses only the intermediate index \(a\). In (3) the product of the two monomials then gives exactly the union monomial with the output site omitted. For at least two common sites, every term of the product either repeats a variable or contains the output variable, giving zero. This agrees with dropping the smaller support. Disjoint supports commute. These facts prove the bracket assertion, including brackets in which one input has already dropped below maximal support.
+
+Here is the benefit. At a tracked positive crossing the first coefficient on \(10,01\) is \[
+                         \begin{pmatrix}0&-1\\0&1\end{pmatrix}
+\] and the other two states contribute zero. The diagonal part on the whole tensor is \((1-n_i)n_j\), where \(n\) projects to occupation one. Its two-site traceless part is \(-(n_i-1/2)(n_j-1/2)\). The off-diagonal transfer is already traceless on both sites. Thus the one-occupation diagonal minus vacuum on this top part is \(1/2\) on both positions. Rule (3) and exponentiation give \[
+                     S_{ij}=\begin{pmatrix}
+                      1+z_j/2&-z_j\\0&1+z_i/2
+                     \end{pmatrix}.
+\] The exponential terminates after the linear term since the increment has square zero in the row quotient. By the bracket assertion, applying (3) to the successive maximal supports of \(\log U\) gives precisely the logarithm of the product of the \(S_{ij}\) and inverse factors in crossing order.
+
+For comparison follow the actual meridian words through the crossing. The pair \(x_i,x_j\) becomes \(x_i x_j x_i^{-1},x_i\) in positional order. Keeping word vectors as columns in label order, the update multiplies on the right by \[
+                        F_{ij}=\begin{pmatrix}1&-z_j\\0&1+z_i\end{pmatrix}
+\] by the path rule. For an order \(\sigma\) of the strands let \(G_\sigma\) be diagonal, with entry at label \(l\) equal to the product of \(1+z_a/2\) over all \(a\) preceding \(l\). If \(\sigma'\) is the order after the crossing, then \[
+                         F_{ij}G_{\sigma'}=G_\sigma S_{ij}.             \tag{4}
+\] The common preceding factors cancel and \((1+z_i/2)^2=1+z_i\). The inverse identity covers the return crossing. This concrete change of basis avoids an undetermined comparison of two monodromies.
+
+\Needspace{90pt}\subsection{4. Passing from the logarithm to actual paths}\label{cup-paths-passing-from-the-logarithm-to-actual-paths}
+
+Substitute \(z_{a^+}=s_a,\ z_{a^-}=-s_a\) in the endpoint module. Let \(P_*\) duplicate each input coordinate on its two rows, and let \(D\) subtract the second row of each pair from the first. Then \(\ker D=\operatorname{im}P_*\). Write \(L\) for the logarithm of the product of the \(S_{ij}\) with their indicated signs.
+
+We have \(D L P_*=0\). Indeed a support using both ends of one pair contributes zero to (3), by either a square or the output modulus. For every surviving support, substitution supplies the sign of each chosen endpoint except the output. The subtraction by \(D\) supplies the remaining sign. The matrix \(C_S\) is linear in \(X_S\) and respects relabeling, so the sum vanishes by (2). Degrees \(r\ge m\) are already zero.
+
+Consequently \(L\) preserves the paired subspace and so does its finite exponential. The initial and final diagonal changes in (4) agree. They act as identity in the substituted row module since each preceding complete pair contributes one and the extra factor at a second endpoint disappears modulo its variable. Thus the actual word matrix \(F\) satisfies \(D F P_*=0\).
+
+A rim around a far pair is a product of successive meridians. Its vector uses the two corresponding columns of \(F\) with weights \(1,1+s_a\) for that pair. The second weight gives exactly the same result as one since the input coordinate is taken modulo \(s_a\). In the initial ball the consecutive endpoint generators represent \(x_b,x_b^{-1}\). The latter has vector \(-(1-s_b)b_b=-b_b\) in its row. Thus \(D\) is exactly the substitution into the initial ball. Conjugating a rim multiplies its vector by a unit since it has displacement one. This proves \(v(r_j)=0\) with rational coefficients. All path entries were integral, and the squarefree row modules are free abelian, so this is an integral equality. Only now do we reduce modulo two.
+
+\Needspace{90pt}\subsection{5. What the filling kills}\label{cup-paths-what-the-filling-kills}
+
+Work in \[
+                       W=F_m/\langle\!\langle x_a^2\rangle\!\rangle
+                            = C_2*\cdots*C_2 .
+\] Its even subgroup \(E\) is free on \(x_ax_1\) for \(a>1\), by eliminating the odd generator \(x_1\) which acts on those generators by inversion. The map to the binary displacement group \((C_2)^m\) on \(E\) is its binary abelianization onto the even subspace. The branched double cover \(Y\) is obtained from the parity cover of the exterior by filling the lifted meridian squares. Thus its group is \(E\) modulo the rim words and their odd conjugates. This follows also by taking the even kernel after imposing the rim and square relations on \(F_m\). The normal closure in the whole group uses two cosets of the even subgroup.
+
+The rim words have displacement zero in the binary group. In the graph of all binary displacements the relation \(x_a^2\) identifies the two directed lifts along coordinate \(a\) as opposite traversals of one edge. Over \(\mathbb F_2\) the chain module therefore has row \(a\) taken modulo \(1+x_a=s_a\), exactly the module used above. What remains is the ordinary cube graph. It covers the graph of two vertices with \(m\) edges between them, with even displacements acting as deck group. Its Betti number is \[
+                 m2^{m-1}-2^m+1=1+(m-2)2^{m-1}.
+\] Every lifted rim, including its odd translates, has zero chain by the calculation above. Attaching these relations preserves the entire first homology of the graph. This proves (1).
+
+\textbf{The remaining test.} The degree \(2^m\) cover \(X_1\) of the ordinary exterior in \hyperref[note-cup-covers]{§300} is the complement in \(Y_1\) of the lifted branch curves \(C\). Let \(c\) be their number and \(q\) the dimension spanned by their classes in binary first homology of \(Y_1\). Then \[
+                D_1=m2^{m-1}-c+q.                                   \tag{5}
+\] Indeed the exact sequence of the pair \((Y_1,X_1)\) adds one meridian per curve, with relations given by intersections of closed surfaces with the curves. These have rank \(q\) by binary Poincaré duality. Now use (1). Each of the \(m\) original components has at most \(2^{m-1}\) lifts, with equality when its longitude has no displacement outside its own coordinate.
+
+In fact all pairwise linkings vanish here. Return to (2) in degree one. Each crossing between distinct pair labels contributes the off-diagonal transfer computed in subsection 3, or the negative inverse-direction term. For pure braids the algebraic counts with either label passing over the other agree, since their relative order returns. Their common value is half the signed count between the two endpoint strands. Adding the two directions, including the traceless diagonals, gives \(I-P_{ij}\) up to a scalar matrix. After the endpoint signs in (2), the coefficient of this nonzero traceless interaction is the linking of the two closed components, oriented forward on each first strand and backward on each second. Thus it vanishes. Equivalently the linear terms of the path equations already give this vanishing.
+
+It follows that \(c=m2^{m-1}\), so \(D_1=q\). A nonzero lifted branch class under the exact hypothesis would therefore suffice to disprove Jones detection. Neither the homology of \(Y_1\) by itself nor the scalar Jones polynomial of a knot proves that such a class exists.
+
+\textbf{Sharpness at one.} For \(m\ge 2\) the order \(m-1\) in the assertion about \(Y_1\) is best possible. For \(m\ge3\) even that order cannot force \(D_1=0\) for the exterior. These are tests at \(+1\) alone.
+
+Use \(m\) active strands with \(m\) stationary returns as in \hyperref[note-cup-covers]{§300.4}, so the open vector bends to the ordinary braid operator. Let \(A_i\) be the positive full twist of active strands \(i,i+1\). Put \(S_2=A_1\) and \(S_j=[S_{j-1},A_{j-1}]\) for \(3\le j\le m\). Use \([a,b]=aba^{-1}b^{-1}\). Since each normalized pair twist starts at identity, \(S_m\) agrees through order \(m-2\), and \([S_m,A_1]\) through order \(m-1\).
+
+In the binary path calculation before filling, \(A_i\) has linear increment \[
+ U_i=u_i v_i,\qquad
+ u_i=s_{i+1}b_i+s_i b_{i+1},\qquad v_i=b_i^*+b_{i+1}^* ,
+\] by conjugation by the product of the two meridians. The degree \(m-1\) increment of \(S_m\) for \(m\ge3\) is \[
+ C=u_1(s_3\cdots s_m)v_{m-1}
+             +u_{m-1}(s_1\cdots s_{m-2})v_1 .
+\] Indeed disjoint edges give zero products. Appending the next bracket extends only the two ordered chains, with \(v_i u_{i+1}=s_{i+2}\) and \(v_{i+1}u_i=s_i\). In row one, column \(m\) this gives \(s_2\cdots s_m\), also correct for \(m=2\) from \(U_1\). It survives after imposing \(s_1=0\) on row one. The ordinary closure identifies each meridian with its braid image, so this is a nonzero lifted relation on the cube graph. Its homology drops.
+
+For the repeated edge, degree \(m\) is \(CU_1+U_1 C\), and there are no higher terms in the binary ring. For \(m\ge4\) this is \[
+                  (s_1\cdots s_m)(b_1+b_2)v_{m-1}.
+\] Here \(v_{m-1}u_1=v_1u_{m-1}=0\) and \(v_1u_1=s_1+s_2\). For \(m=3\) direct multiplication gives \(s_1s_2s_3\) times the matrix with ones off the diagonal and zeros on it. Every deck translation fixes these columns. Hence \(D_1=1\) for \(m\ge4\) and \(D_1=2\) for \(m=3\), although (1) holds.
+
+The stated orders of agreement are exact. On the one-occupation block the linear increment of \(A_i\) is \(I-P_{i,i+1}\). In the leading bracket for \(S_m\) only the forward product can move position \(m\) to one. Its last column is \(\pm(b_1-b_2)\), by induction since the preceding bracket kills \(b_m\). Bracketing again with the first edge for \(m\ge3\) multiplies that column by \(\pm2\). The nonzero off-diagonal entry excludes a scalar in each case.
+
+\Needspace{90pt}\subsection{6. A control for the omitted terms}\label{cup-paths-a-control-for-the-omitted-terms}
+
+The two conclusions about covers cannot by themselves settle the question in the exterior. We give a plat with the full parity result (2) of \hyperref[note-cup-covers]{§300} and even the integral reduced path vanishing above, but with \(D_1=2\). Its bracket first fails projective agreement at order two at \(t=1\).
+
+Take three pairs labelled \(1,2,3\) with unprimed and primed endpoints in that order within each pair. Let \(Z_{ii'j}\) be the full twist on the indicated triple, and \(A_{ik}\) the full twist on the indicated pair. To specify the words, move the listed labels in order to the leftmost positions by successive positive adjacent swaps to the left, perform the twists there and undo the approach. Read products in time order. Put \[
+ C(i,j;k)=[Z_{ii'j}^2,A_{ik}],\qquad
+                         \beta=C(2,1;3) C(2,3;1).
+\] Here the commutator reads first factor, second factor and then their inverses in that order. All linking numbers vanish by commutation in the abelianization. At \(t=-1\) both squared full twists on triples act trivially by \hyperref[note-cup-covers]{§300.4}, hence so does the normalized word. The proof of the parity statement of that section only needs the matching and that specialization.
+
+For the integral reduced calculation write \(x=s_i,y=s_j,z=s_k\), let \(c_a=b_a+b_{a'}\) on endpoint columns, let \(\Pi\) denote signed projection to pair rows, and put \(p_{ab}=b_a-b_b\) in pair coordinates. At first order a full twist on a set \(J\) has increment on column \(a\) in that set \[
+         \Big(\sum_{b\in J}z_b\Big)b_a-z_a\sum_{b\in J} b_b ,
+\] zero elsewhere, by conjugation by the meridian product. Here \(z_{a},z_{a'}\) specialize to \(s_a,-s_a\). The tracked approach starts at identity. Let \(L\) be twice this increment for the triple and \(T\) the increment for the pair. The quadratic commutator contribution on duplicated input is \[
+ \Pi(LT-TL)P_*=
+  2z(y b_i-x b_j)p_{ik}^{\top}
+       -2y(z b_i-x b_k)p_{ij}^{\top}.
+\] Indeed \(Lc_i=2y c_i,\ Lc_j=-2y c_i\), and \(Tb_i=-Tb_k=z b_i-x b_k\). Extracting the product of the two variables other than the output label in each row gives \(2(p_{ij}p_{ik}^{\top}-p_{ik}p_{ij}^{\top})\). These terms cancel on exchanging \(j,k\), and the row quotient has no higher degree.
+
+For the full binary calculation, the squared triple starts instead with the quadratic term \[
+                  U b_a=z_a y(b_i+b_{i'}+b_j)\qquad (a=i,i',j)
+\] by the squared-product calculation of \hyperref[note-cup-covers]{§300.4}. In particular \(UP_*=0\). Hence \(\Pi(UT-TU)P_*=xyz\, b_j p_{ik}^{\top}\). At this first nonzero degree, corrections of positive degree in the input and output identifications do not contribute. Adding both words gives, over the binary ring, \[
+          s_1s_2s_3\big(b_1 p_{23}^{\top}+b_3 p_{21}^{\top}\big).
+\] Its column span has dimension two and every deck translation fixes it. This is the claimed defect.
+
+Finally, at \(t=1\) the linear terms of the squared triple and the pair in the normalized spin action are twice the sum of \(I-P\) over the three edges and \(I-P_{ik}\), respectively. In their commutator applied to the cups, project to symmetric factors on pairs \(i,k\) only. Only the internal edge \(ii'\) contributes. Edges through \(j\) have a traceless factor there after removing the scalar. Up to sign the result is twice \((I+P_{ii'})P_{ik}w(1)\), nonzero since swapping the two labels changes the pairing and leaves a nonzero two-pair symmetric part. The other commutator has a different pair of symmetric factors and cannot cancel this projection. The companion check evaluates both the integral paths and the matching vector directly. This example excludes deducing vanishing of the branch classes from the two intermediate homology conclusions alone.

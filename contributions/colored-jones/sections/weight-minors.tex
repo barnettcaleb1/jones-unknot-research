@@ -1,0 +1,37 @@
+\papersection{Minors in the filtration}{What survives in a filtered determinant}{weight-minors}
+Assume the \hyperref[note-weight-lift]{two-weight comparison (\S\ref*{note-weight-lift})}. We obtain constraints in \(k[U,V]\), before choosing any line in the coefficient plane. In particular they see some missing monomials which are invisible to the lower convex boundary.
+
+\Needspace{90pt}\subsection{1. A determinant which cannot change}\label{weight-minors-a-determinant-which-cannot-change}
+
+Use the finite free model in §240. Let \(D_\epsilon\) be the full differential block with \textbf{target} parity \(\epsilon\), even or odd. Here the matrix letter \(D\) is separate from the grading. Write \(A_\epsilon\) for its part raising height by one and \(I_j(M)\) for the ideal of size-\(j\) minors of \(M\), with \(I_0=R\).
+
+Fix a minor and subtract the sum of its column heights from the sum of its row heights. This number is the same for every permutation. If it equals \(j\), every nonzero term of the determinant must use only jumps of size one. Otherwise the corresponding determinant of \(A_\epsilon\) vanishes. Thus \[
+                      I_j(A_\epsilon)\subseteq I_j(D_\epsilon).       \tag{1}
+\] This reasoning applies to matrices with arbitrary entries in a commutative ring.
+
+The generic ranks in (1) are equal. Indeed both full complexes have generic homology of dimension one, by the Laurent calculation of §232 and \href{https://arxiv.org/pdf/2208.13612v2\#page=18}{Lewark and Zibrowius, Theorem 3.16} for the reduced Bar-Natan complex. The two block ranks sum to half the difference between the chain rank and one on each side. Neither can decrease by (1). Call the common ranks \(r_\epsilon\).
+
+Take the Smith exponents of \(A_\epsilon\) over \(k[H]\) in increasing order, including zeros for unit entries and stopping at \(r_\epsilon\). These really are powers of \(H\) by the quantum grading. Write \(b_{\epsilon,j}\) for the sum of the first \(j\) exponents and \(B_\epsilon=b_{\epsilon,r_\epsilon}\). The nonzero exponents are exactly the bar lengths in homology of parity \(\epsilon\). Indeed the cokernel maps onto the next image, free over this principal ideal domain, with kernel the homology. In particular its torsion is the homology torsion. Equation (1) gives \[
+                       (U+V)^{b_{\epsilon,j}}\in I_j(D_\epsilon).    \tag{2}
+\]
+
+\Needspace{90pt}\subsection{2. Translation to the knot matrix}\label{weight-minors-translation-to-the-knot-matrix}
+
+Let \(d_\epsilon\) denote the corresponding block in a minimal bigraded polynomial knot complex. Set \(z_\epsilon=r_\epsilon-\operatorname{rank} d_\epsilon\). Then \[
+          I_j(D_\epsilon)=I_{\max(j-z_\epsilon,0)}(d_\epsilon)
+                    \qquad (0\le j\le r_\epsilon).                 \tag{3}
+\] To see this, cancel constant unit entries in the folded complex by homogeneous changes of basis. Each pivot removes a contractible pair. After cancellation a graded homotopy equivalence between minimal complexes reduces to an isomorphism modulo \((U,V)\), where both differentials vanish. It is already invertible over \(R\). Indeed the graded slots on both sides now have the same degrees up to the comparison shift, so the determinant is homogeneous of degree zero with nonzero constant term. Here the collapsing grading and parity suffice. Reinstating \(z_\epsilon\) identity pivots in this block and zero rows or columns from the opposite block gives (3) by expansion of minors. In particular the right side is a monomial ideal, since in the original two gradings each determinant of \(d_\epsilon\) is zero or a monomial.
+
+\textbf{Binary test.} Put \(b=b_{\epsilon,j}\). For every integer \(i\) obtained by keeping any subset of the one bits of \(b\), \[
+             U^i V^{b-i}\in I_{\max(j-z_\epsilon,0)}(d_\epsilon).     \tag{4}
+\] Indeed in characteristic two each one bit at place \(l\) gives the factor \(U^{2^l}+V^{2^l}\) in (2). Each resulting monomial must belong separately. Testing just the pure powers would miss this distinction. For example \((U^3,V^3)\) contains both pure cubes but misses \(U^2 V\), so it cannot serve for \(b=3\). This example illustrates an ideal test and makes no assertion about realization by a knot.
+
+\Needspace{90pt}\subsection{3. The common factor}\label{weight-minors-the-common-factor}
+
+At full rank use \hyperref[note-rank-square]{the common factor calculation (\S\ref*{note-rank-square})}. In the notation there the incoming even block is \(M_0N_1\) and the incoming odd block is \(M_1N_0\). Thus \[
+   \begin{aligned}
+             (U+V)^{B_e}&\in I(E)I(O'),\\
+             (U+V)^{B_o}&\in I(E)I(O),\\
+             (U+V)^{B_e+B_o}&\in I(E)^2 I(O) I(O').
+   \end{aligned}                                                    \tag{5}
+\] At Jones one the goal is to show that \(E=0\). The inclusions alone give this if one of the two lengths vanishes, since a product containing one as an element has only unit ideal factors and \(I(E)=R\) forces \(E=0\). A signed cancellation of the two lengths does not suffice.

@@ -1,0 +1,49 @@
+\papersection{Three torsion lengths}{Three torsion lengths and a cost for changes of slope}{weight-cost}
+Assume §§239--240. Write \(B\) for the total length of the torsion in reduced binary Bar-Natan homology of the mirror of \(K\), \(P\) for the corresponding length of the polynomial knot complex at \(U=0\) over \(k[V]\), and \(T\) for its length at \(U=V\) over \(k[U]\). These are lengths of torsion in homology \textbf{after specializing the complexes}. Exchanging the two points gives the other axis version of minus knot Floer homology. Use subscripts \(e,o\) for parity of the receiving generator. These letters for lengths are local to this section.
+
+Put \(v=\Upsilon_K(1)\), \(\tau=\tau(K)\) and \(s=-s_2(mK)/2\), with \(s_2\) the binary Rasmussen invariant and \(mK\) the mirror. Define \[
+      W=\frac12\sum_{0<t<2}|1-t|\,|\Delta\Upsilon'_K(t)|
+\] where the jump is right minus left. Thus \(W+\mathcal V\) is half the unweighted variation of slope, using \hyperref[note-rank-bends]{the earlier slope bound (\S\ref*{note-rank-bends})}.
+
+\textbf{Proposed bounds.} For every knot, \[
+ \begin{aligned}
+ B&\ge P+|s-\tau|,\\
+ P&\ge T+2(c(E)-e)+W\ \ge\ T+|\tau+v|.
+ \end{aligned}                                                      \tag{1}
+\] Here \(E\) is the even module of §235, \(e=w(E)\) and \(c(E)\) is the least exponent of a pure \(V\) power in its zeroth Fitting ideal. Use zero for the unit ideal. In particular any nontrivial knot with \(a_2=0\), including a hypothetical Jones counterexample, must satisfy \[
+ \begin{aligned}
+ B&\ge\max\{6,\,8-|v|,\,4+\mathcal V\}+W+|s-\tau|,\\
+ B&\ge 4+\tfrac12\sum_{0<t<2}|\Delta\Upsilon'_K(t)|+|s-\tau|.
+ \end{aligned}                                                      \tag{2}
+\] The second line displays a consequence of the first. The term \(W\) can charge for paired changes of slope even when \(\tau+v=0\).
+
+\Needspace{90pt}\subsection{1. A comparison at every cutoff}\label{weight-cost-a-comparison-at-every-cutoff}
+
+For either target parity, list the Smith exponents for the diagonal, the axis and Bar-Natan, padding with leading zeros to the common rank of §241. All three lists exist at this rank. Indeed the monomial ideal in \hyperref[note-weight-minors]{the comparison of minors, (3) (\S\ref*{note-weight-minors})} contains a pure \(V\) power at full rank by (2) there. Thus neither specialization drops rank. At every size \(j\) the sum of the first \(j\) diagonal exponents is the least total degree in this ideal. After diagonal substitution each monomial generator survives. The sum on the axis is the least exponent of a pure \(V\) power. This is at least the former sum and at most \(b_{\epsilon,j}\) by (2) there.
+
+Writing the respective lists as \(t_i,p_i,b_i\), for every integer \(l\ge0\) we get \[
+            \sum_i\min(t_i,l)\le\sum_i\min(p_i,l)
+                                   \le\sum_i\min(b_i,l).
+\] For a sorted list of size \(r\) the expression is the minimum over \(0\le j\le r\) of the initial sum plus \((r-j)l\). At large \(l\) this gives \(T_\epsilon\le P_\epsilon\le B_\epsilon\). It does not order individual bars.
+
+\Needspace{90pt}\subsection{2. The signed differences}\label{weight-cost-the-signed-differences}
+
+For a finite module \(L\) of §235 let \(h_L\) be the lower support function of \(I(L)\) as in §233. Then \(h_L(1)=w(L)\) and \(h_L'(0+)=c(L)\), since sufficiently near zero a pure \(V\) power realizes the minimum. Using §241.3 at full rank gives \[
+ \begin{array}{ll}
+ T_e=e+w(O'),& T_o=e+w(O),\\
+ P_e=c(E)+c(O'),& P_o=c(E)+c(O).
+ \end{array}
+\] Since \(\Upsilon_K=h_O-h_{O'}\) and its initial slope is \(-\tau\) by \href{https://arxiv.org/pdf/1407.1795v3\#page=2}{Ozsváth, Stipsicz and Szabó, Proposition 1.6}, we have \[
+             T_e-T_o=-v,\qquad P_e-P_o=\tau .
+\] For the remaining difference use \href{https://arxiv.org/pdf/2208.13612v2\#page=18}{Lewark and Zibrowius, Theorem 3.16 and Definition 3.17}. The free slot has height zero and \(a=s_2(mK)/2\). A bar of length \(l\) has arrow \(H^l\) of height one, with target index \(a\) larger than the source index by \(l\). In the derivative of the Euler sum in \(t^a\) at one, it contributes \(l\) times the sign of the target. The Euler sum, obtained by setting \(H=0\) on chains, is the reduced Jones polynomial up to inversion of \(t\). Its derivative vanishes. Hence \(B_e-B_o=s\).
+
+If both parity totals increase, the increase of their sum is at least the absolute change of their difference. This gives \(B\ge P+|s-\tau|\) and \(P\ge T+|\tau+v|\).
+
+\Needspace{90pt}\subsection{3. Recovering the contribution away from the midpoint}\label{weight-cost-recovering-the-contribution-away-from-the-midpoint}
+
+Let \(b_L(t)\) be the nonnegative slope drop of \(h_L\) at \(t\). Since \(h_L\) is symmetric and concave with zero ends, \[
+        c(L)-w(L)=\sum_{0<t<1}(1-t)b_L(t)
+                  =\frac12\sum_{0<t<2}|1-t|b_L(t).
+\] For the first equality subtract the integral of its derivative over \([0,1]\) from its initial slope. Apply this to the two odd modules. Their drops sum at each point to at least \(|\Delta\Upsilon'_K(t)|\). This proves the stronger bound on \(P\) in (1), retaining both copies of the even term. Also \(W\ge|\tau+v|\) by the same integration applied to the signed function. On a grid of spacing \(1/n\) through the breakpoints the calculation uses only integer second differences of the samples scaled by \(n\). The left-half weights for indices \(1,\ldots,n-1\) are \(n-1,\ldots,1\) after clearing the denominator.
+
+Finally apply \hyperref[note-rank-hidden]{the diagonal length bound, (1) (\S\ref*{note-rank-hidden})} to obtain (2). A Jones counterexample would have \(a_2=0\) by the second derivative at one. The inequalities put a lower bound on what signed Jones cancellation must conceal. They supply no upper bound on what a diagram can conceal.

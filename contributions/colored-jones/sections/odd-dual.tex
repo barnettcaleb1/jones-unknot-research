@@ -1,0 +1,42 @@
+\papersection{Mirror exact sequence}{A canonical map between the odd torsion modules}{odd-dual}
+In \hyperref[note-rank-square]{the common ideal (\S\ref*{note-rank-square})} the even torsion is dual to its mirror. In odd parity the free Laurent generator intervenes on both sides. Work over \(R=k[U,V]\), \(k=\mathbb F_2\), with the two gradings and mirror identification of §235. Write \([a]\) for addition of \((a,a)\), \(*\) for the graded \(R\)-dual and \(\vee\) for the graded \(k\)-dual in opposite degrees.
+
+\textbf{Proposed theorem.} For the odd torsion \(O,O'\) and the unshifted ideals \(J,J'\) of the knot and mirror there is a natural exact sequence \[
+ 0\longrightarrow (R/J')[-1]\longrightarrow O^\vee
+   \xrightarrow{\lambda_C} O'\longrightarrow (R/J)^\vee[1]
+   \longrightarrow0 .
+\] The mirror map is \(\lambda_C^\vee\) under biduality. This is an assertion about the polynomial complex alone.
+
+\Needspace{90pt}\subsection{1. A residue convention for finite modules}\label{odd-dual-a-residue-convention-for-finite-modules}
+
+Write subscripts \(U,V\) for inversion of the indicated variable and \(\operatorname{res}\) for the coefficient of \(U^{-1}V^{-1}\) in a Laurent polynomial. Suppose \[
+             0\longrightarrow P\longrightarrow Q
+               \longrightarrow T\longrightarrow F\longrightarrow0
+\] is a graded free resolution of a finite module supported at the origin. Then \[
+             F^\vee=\big(\operatorname{coker}(Q^*\to P^*)\big)[-2].
+\] Indeed, lift a class to \(t\in T\), and lift \(t\) to \(q_U,q_V\) in the two localizations of \(Q\). Their sum lies in \(P_{UV}\). Pair with \(p^*\in P^*\) by taking \(\operatorname{res} p^*(q_U+q_V)\). Changing either lift adds a term regular in one variable, and adding a global lift in \(Q\) twice changes nothing. A restriction from \(Q^*\) gives zero. The residue has input bidegree \((2,2)\), giving the shift.
+
+If all pairings vanish, multiplying each dual basis vector by arbitrary monomials shows \(q_U+q_V\in P_U+P_V\). Correct the two lifts by those summands. They then agree in \(Q_U\cap Q_V=Q\), so the original class was zero. The dimensions agree by the Koszul computation of §235.3. The pairing commutes with maps of resolutions by applying the maps to the lifts.
+
+\Needspace{90pt}\subsection{2. Restriction to the saturation}\label{odd-dual-restriction-to-the-saturation}
+
+Set \(A=C_0\), \(Z=\ker(d|_A)\) and \(S=S_0\subset Z\) as in §235. All three are free by saturation. For the dual complex the corresponding flag in \(A^*\) is \[
+          S'=Z^\perp\subset Z'=S^\perp\subset A^*.
+\] Indeed the dual cycles kill the incoming image and hence its saturation. The saturated dual boundaries are the polynomial functionals annihilating the kernel, by linear algebra over the fraction field. The first resolution below uses \(N_0\) of §235 and the second uses restriction. \[
+ \begin{aligned}
+ 0&\longrightarrow Z[-1]\longrightarrow A[-1]\longrightarrow
+      S_1\longrightarrow O\longrightarrow0,\\
+ 0&\longrightarrow Z'[-1]\longrightarrow A^*[-1]\longrightarrow
+      S^*[-1]\longrightarrow O'\longrightarrow0 .
+ \end{aligned}
+\] Thus \(O^\vee\) is the cokernel of \(A^*\to Z^*\) shifted by \([-1]\). Restriction \(Z^*\to S^*\) gives \(\lambda_C\). Chain maps carry both cycles and saturations into their counterparts. Restricting the dual maps therefore commutes with this construction, including under changes of complex by homotopy equivalence.
+
+Write \(f:Z\to J\subset R\) for the Laurent coordinate of \hyperref[note-rank-mirror]{the mirror formula (\S\ref*{note-rank-mirror})}, with kernel \(S\). Every functional killing \(S\) is \(r f\) for some \(r\in R\). Indeed \(J^*=R\) by localizing at each variable and intersecting. Such a functional extends to \(A\) precisely for \(r\in J'\), since extensions are dual cycles and evaluation on the Laurent generator reads their mirror coordinate. This gives the claimed kernel. The unshifted cokernel is \(\operatorname{Ext}^1_R(J,R)\) by \(0\to S\to Z\to J\to0\). It equals \(\operatorname{Ext}^2_R(R/J,R)=(R/J)^\vee[2]\). Restoring \([-1]\) gives the displayed sequence.
+
+\Needspace{90pt}\subsection{3. Transposition}\label{odd-dual-transposition}
+
+Represent elements of \(O^\vee,(O')^\vee\) by \(z\in Z^*\) and \(z'\in(Z')^*\). Extend them locally to \(\alpha_U,\alpha_V\) in the localizations of \(A^*\) and \(\beta_U,\beta_V\) in those of \(A\). The extensions exist by the resolutions and their mirrors. Pairing the restriction of \(z\) with \(z'\) gives \[
+ \operatorname{res} z'(\alpha_U+\alpha_V)
+   =\operatorname{res}\alpha_U(\beta_V)
+   =\operatorname{res} z(\beta_U+\beta_V).
+\] Here \(\alpha_U+\alpha_V\) kills \(Z\), and \(\beta_U+\beta_V\) kills \(Z'\). The discarded terms lie in \(R_V\) and \(R_U\) respectively. The last expression is the mirror pairing, proving the transpose assertion without a choice of splitting.

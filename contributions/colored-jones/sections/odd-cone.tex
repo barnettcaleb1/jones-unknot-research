@@ -1,0 +1,49 @@
+\papersection{Ranks of surgeries}{Recovering the two parities from a surgery formula}{odd-cone}
+Let \(K\subset S^3\) and \(p,q\) be relatively prime positive integers. Let \(r_0(p/q),r_1(p/q)\) denote the even and odd dimensions of the reduced plus group of \(S^3_{p/q}(K)\) over \(\mathbb F_2\), summed over all spin-c structures. We use the absolute parity in which the infinite towers are even. Write \(b_K(x)=r_0(x)+r_1(x)\) for a positive slope \(x\). Keep \(E,O,J\) and the numbers \(N_i\) of \hyperref[note-odd-costs]{§271}.
+
+The following is a reorganization of \href{https://arxiv.org/pdf/1206.5577v2\#page=9}{Ni and Zhang, preprint v2, Proposition 3.6 and Corollary 3.7} using \href{https://msp.org/agt/2017/17-4/agt-v17-n4-p01-s.pdf\#page=13}{Gainullin, Corollary 14 and Propositions 15--16}. We use their positive surgery formulas. No general surgery calculation is being claimed here.
+
+For \(1\le d\le s=N_0\), set \(\nu_d=\min\{i\ge0:N_i<d\}\) and \(\ell_d=2\nu_d-1\). These are positive integers, with \(\ell_d\) odd. The list is empty for \(s=0\). With \([x]_+=\max(0,x)\) we obtain \[
+ \boxed{\begin{aligned}
+ r_1(p/q)&=q\dim E,\\
+ r_0(p/q)&=q\dim O+\sum_{d=1}^s[q\ell_d-p]_+ .
+ \end{aligned}}                                                    \tag{1}
+\]
+
+\Needspace{90pt}\subsection{1. Passage from the polynomial complex}\label{odd-cone-passage-from-the-polynomial-complex}
+
+Write \(W=UV\) in this section. The Alexander slice \(C_i\) of \(C\) is the standard complex \(C^\infty\{I\le0,\ J_{\rm fil}\le i\}\) over \(k[W]\), in the notation of \href{https://arxiv.org/pdf/2008.01836v1\#page=22}{Hom, §4.1} for the polynomial slice. Here \(I,J_{\rm fil}\) denote the two integer filtrations to distinguish the second from the ideal \(J\). For a basis element \(x\), send \[
+     U^a V^b x\longmapsto [x,-a,i-b],\qquad A(x)-a+b=i .
+\] The difference of the two indices is \(A(x)\) in the order second minus first. Multiplication by \(W\) lowers both by one. The multiplicities at the two marked points lower the respective indices in the differential, so this identification respects the maps. Inverting \(V\) on the slice removes the second bound, and inverting both variables gives the Laurent complex.
+
+In Laurent homology choose the origin of the \(W\) coordinate at \(V^i\), allowing integer \(i\). The vertical half-space \(I\le0\) has image \(k[W]\) by §232.2. For \(i\ge0\) the slice has image \(W^{N_i}k[W]\). For \(i<0\) the first monomial in \(R\) on the diagonal is \(U^{-i}=W^{-i}V^i\). Thus in general the exponent is \[
+            V_i=\max(0,-i)+N_{|i|}.
+\] To see that this is the usual exponent of the vertical map on plus towers, take the quotient \(A_i^+=C^\infty/W C_i\). The factor \(W\) makes both inequalities strict in the denominator. On Laurent homology the two towers are quotients by \(W^{1+V_i}k[W]\) and \(W k[W]\). The natural map is multiplication by \(W^{V_i}\) in standard tower coordinates. The horizontal exponents satisfy \(H_i=V_{-i}\) by exchange.
+
+The connecting homomorphism identifies the quotient of \(H(A_i^+)\) by its tower with the kernel of the map from \(H(W C_i)\) to Laurent homology. This kernel consists of the finite torsion \(E_i\oplus O_i\) multiplied by \(W\). The latter multiplication is even, while the connecting map reverses parity. Indeed the Laurent generator \(V^i\) has even first grading, fixing the tower convention of \href{https://msp.org/agt/2017/17-4/agt-v17-n4-p01-s.pdf\#page=10}{Gainullin, p.~1926}. Thus the reduced part from the slice has odd dimension \(\dim E_i\) and even dimension \(\dim O_i\).
+
+\Needspace{90pt}\subsection{2. What the cone adds}\label{odd-cone-what-the-cone-adds}
+
+By the positive mapping cone calculation quoted above, the reduced groups of the slices contribute as graded vector spaces, together with finite tower pieces. No splitting as modules is required. For residue \(0\le i<p\) the slice indices are \(\lfloor(i+ph)/q\rfloor\), \(h\in\mathbb Z\). Thus each index occurs exactly \(q\) times across all residues. The tower pieces are even. In each residue the surviving tower fixes parity, and adjacent tower terms in the kernel computation are related by powers of an even variable. The slice summands use that same parity convention.
+
+By \href{https://msp.org/agt/2017/17-4/agt-v17-n4-p01-s.pdf\#page=15}{Gainullin, Proposition 16} the total contribution of the finite tower pieces is \[
+   qj-\sum_{i=0}^{p-1}\max\left\{
+    N_{\lfloor i/q\rfloor},N_{-\lfloor(i-p)/q\rfloor}\right\},
+   \qquad j=N_0+2\sum_{i>0}N_i=\sum_d\ell_d .
+\] Indeed the sequence \(N\) reaches level \(d\) on the interval \(|i|<\nu_d\). At level \(d\) the maximum in the sum counts the union of the residues \[
+                     i<q\nu_d\quad\text{or}\quad i\ge p-q(\nu_d-1).
+\] The second endpoint uses the ceiling of \((p-i)/q\). There are \(\min(p,q\ell_d)\) residues in the union, including when the two ends overlap. Subtraction gives (1).
+
+\Needspace{90pt}\subsection{3. What ranks alone recover}\label{odd-cone-what-ranks-alone-recover}
+
+Define \(B(x)=b_K(p/q)/q\) for \(x=p/q>0\). Then \[
+ B(x)=\dim E+\dim O+\sum_d[\ell_d-x]_+ .
+\] For every integer \(h\ge1\), \(B(h)-B(h+1)\) counts the lengths strictly greater than \(h\). The total count is \(2(B(1/2)-B(1))\). Hence all \(N_i\) are determined, since \(N_i\) counts lengths strictly greater than \(2|i|\). The first surviving monomial on every diagonal determines \(J\). The constant term after subtracting the displayed sum recovers \(\dim E+\dim O\), and their difference follows given \(a_2\) by §232.4.
+
+In particular for \(n\ge1\) all lengths satisfy \(n\ell_d\ge1\). Thus \[
+ b_K(1/n)=n(2\dim E+a_2)-s,\qquad
+ s=b_K(1/2)-2b_K(1).                                      \tag{2}
+\] The mirror has the same \(\dim E\) and \(a_2\) with \(s'\) in place of \(s\). The bound (3) of §271 is therefore the following test using only four total reduced ranks and \(a_2\). \[
+ 2\left(\sum_{L=K,mK}\big(b_L(1/2)-2b_L(1)\big)\right)^2
+       \le b_K(1/2)-b_K(1)+a_2(K).
+\] Sum the two contributions even when the knot is amphicheiral. Ranks on the mirror can equivalently be taken on negative surgeries of the original knot by orientation reversal.

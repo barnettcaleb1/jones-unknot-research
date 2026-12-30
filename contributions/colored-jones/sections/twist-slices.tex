@@ -1,0 +1,59 @@
+\papersection{Twist fillings}{Where twisting can give the unknot}{twist-slices}
+\emph{The polynomial calculation leaves whole affine lattices to check. There is a uniform bound on how many levels of a twist parameter one needs to avoid to rule out the unknot, once twists along disks and annuli have been removed.}
+
+\Needspace{90pt}\subsection{1. Twisting along an unlink}\label{twist-slices-twisting-along-an-unlink}
+
+Let \(K,C_1,\ldots,C_s\) be a link in \(S^3\) with \(s\ge1\). The circles \(C_i\) together form an unlink. Allow arbitrary \(\ell_i=\operatorname{lk}(K,C_i)\). Orient the ambient sphere and use oriented meridians and preferred longitudes \(\mu_i,\lambda_i\) of the circles. Reversing a circle reverses both coordinates. Denote by \(K(n)\) the image of \(K\) under fillings along \[
+                         \mu_i+n_i\lambda_i,\qquad n\in\mathbb Z^s.
+\] This is again a knot in the sphere, by twisting on disjoint spanning disks for the unlink. In particular an ordinary twist box at fixed parity gives one such coordinate, up to a choice of sign. The crossing disk has two punctures of total sign \(0\) or \(\pm2\). Fixing one coefficient first gives a family of the same kind. The other spanning disks survive unchanged, so the preferred framings and the linking numbers with the new knot are unchanged.
+
+Write \(E\) for the link exterior. Call the system \textbf{reduced} if none of the three moves below applies. All disks and annuli are properly embedded in \(E\), so they miss all the other components.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(\lambda_i\) bounds a disk, a disk twist changes \(n_i\) by one and leaves the marked knot torus alone. Reset \(n_i\) to zero and delete that input.
+\item
+  If \(\lambda_i\) cobounds an annulus with the knot meridian \(\mu_K\), twist along the annulus. This again changes \(n_i\) by one. The induced twist at the knot preserves its meridian, so extends over the knot neighborhood carrying the core to itself. Reset \(n_i\) to zero and delete it.
+\item
+  If two input longitudes \(\lambda_i,\lambda_j\) on distinct tori cobound an annulus, twisting along it changes \((n_i,n_j)\) by \((1,-1)\) or its negative. Rotate the circle factor through one turn across a product neighborhood of the annulus. The two induced twists have opposite signs in the boundary orientations, and reversing a longitude reverses its dual coordinate too. Thus retain \(n_i+n_j\) and delete the other input at zero. Compare \href{https://arxiv.org/pdf/math/0412511v4\#page=14}{Martelli, §3}.
+\end{itemize}
+
+The homeomorphisms extend over the corresponding fillings, preserving knot type. In these formulas use the oriented surgery coordinates above, converting any diagram conventions first.
+
+\textbf{Slice theorem.} In a reduced system there are sets \(B_i\subset\mathbb Z\), each empty or of diameter at most twelve, with \[
+                K(n)=U\quad\Longrightarrow\quad n_i\in B_i
+                   \quad\text{for some }i.                                      \tag{1}
+\] Here \(U\) denotes the unknot. The sets can depend on the exterior. The test below does not need their locations. Compare \href{https://web.math.ucsb.edu/~mgscharl/papers/simult.pdf\#page=3}{Scharlemann, Theorem 0.5} for a sharper row and column theorem under two crossing disk hypotheses.
+
+\Needspace{90pt}\subsection{2. Geometric pieces}\label{twist-slices-geometric-pieces}
+
+A splitting sphere would cut off a nonempty unlink on the side missing \(K\). Its components have disjoint spanning disks in that ball, by removing intersection circles with the sphere from spanning disks of the unlink. This would give a forbidden longitude disk. Thus \(E\) is irreducible. Its boundary is incompressible since an irreducible manifold with compressible torus boundary is a solid torus, whereas there are at least two boundary components.
+
+Use a minimal torus decomposition into finite volume hyperbolic and Seifert pieces by \href{https://arxiv.org/pdf/1205.0202v3\#page=13}{geometrization and JSJ, Aschenbrenner, Friedl and Wilton, Theorem 1.14}. Every cutting torus separates in the sphere, so the adjacency graph is a tree. Leave its edges and the knot torus unfilled. Every piece retains a boundary torus.
+
+In a hyperbolic piece take simultaneous disjoint horocusps with shortest translations at least \(0.99\). Indeed, start with sufficiently small cusps of equal shortest length and expand equally to first contact. The volume bounds the expansion. Over a bounded interval of expansion the boundary fundamental regions sweep compact sets in the universal cover. Proper discontinuity leaves only finitely many relative translates to check, so first contact is attained. In upper half space put one tangent horoball at infinity at height one. The other has Euclidean diameter one. Its distinct translates by the first cusp lattice have disjoint interiors, so every nonzero translation has length at least one. Equal shortest lengths give the same bound on all cusps before a slight shrinking.
+
+For each input on this piece take \(B_i\) to consist of coefficients with Euclidean slope length at most \(2\pi\). For two such coefficients \[
+          0.99|n_i-n_i'|\le\|(n_i-n_i')\lambda_i\|\le4\pi .
+\] Thus the integer difference has absolute value at most twelve. Off these sets \href{https://arxiv.org/pdf/math/0612138v4\#page=2}{Futer, Kalfagianni and Purcell, Theorem 1.1} gives hyperbolicity after simultaneous partial filling. The remaining boundary tori inject on fundamental groups.
+
+\Needspace{90pt}\subsection{3. A Seifert piece with one remaining torus}\label{twist-slices-a-seifert-piece-with-one-remaining-torus}
+
+A Seifert piece in \(S^3\) has orientable planar base. An orientation reversing curve would lift to a Klein bottle. A nonseparating simple closed curve in an orientable base would lift to a torus meeting a closed curve once. Both are impossible in the sphere. Compare \href{https://arxiv.org/pdf/math/0506523v5\#page=9}{Budney, proof of Proposition 3.2}.
+
+Recall the elementary group calculation for such a base with \(b\ge1\) boundary circles. Off the cone disks the fibration is a product. The regular fiber \(h\) is central, the cone disk relations are \(x_j^{a_j}h^{b_j}=1\) with \(a_j\ge2\), and the product of the base boundary loops including the \(x_j\) is one for compatible choices of sections. The fiber has infinite order by mapping to additive \(\mathbb Q\) with \(h\mapsto1\), \(x_j\mapsto-b_j/a_j\) and one free boundary chosen to balance the sum. Modulo the fiber the group is the free product of the cone cyclic groups and a free group of rank \(b-1\). For \(b\ge2\) every boundary section has infinite order there, as seen by forgetting cones. For \(b=1\) with at least two cones this follows from the cyclically reduced product of the cone generators. In either situation each boundary torus therefore injects.
+
+\textbf{Leaf lemma.} Suppose a Seifert piece \(P\) has \(r\ge1\) input tori and precisely one further boundary torus \(T\). In a reduced system \(r=1\), there is at least one old cone point and the input longitude is not a fiber.
+
+Forget every link component except the \(r\) inputs on \(P\). Their exterior is \(P\) capped along \(T\) by the whole opposite side \(V\) of that torus in \(S^3\). Its group is free of rank \(r\). The torus injects on the \(P\) side. If it also injected on the \(V\) side, the amalgam would contain \(\mathbb Z^2\), impossible in a free group. The opposite side is irreducible since the torus is connected and any sphere on that side bounds a ball missing the torus there. Thus \(V\) is a solid torus by the \href{https://pi.math.cornell.edu/~hatcher/3M/3Mfds.pdf\#page=60}{Loop Theorem and compression}.
+
+If the meridian of \(V\) is transverse to the fiber, the Seifert structure extends over it. The infinite central fiber is impossible when \(r\ge2\). It is also impossible if \(r=1\) and the input longitude is a fiber, since that longitude dies in the exterior of one unknot. Thus in either of those cases the meridian kills the fiber. The input fibers are then null in unlink homology and so have longitude slopes. For \(r\ge2\) a base arc between inputs gives a forbidden vertical annulus. For \(r=1\) killing \(h\) gives the free product above with a free factor of rank one. No cone is possible since the result is infinite cyclic.
+
+Finally \(r=1\) with no cones would give \(T^2\times I\) even without the longitude assumption. A collar contradicts minimality if \(T\) is a cutting torus. Otherwise this is the entire exterior. The inclusion of the input torus on first homology then has determinant \(\pm\ell_i\) in meridian coordinates, so \(|\ell_i|=1\). The product carries the longitude to a slope \(p\mu_K+q\lambda_K\). Comparing meridian coefficients gives \(p=\pm\ell_i\) and \(q\ell_i=0\). Thus the product supplies the forbidden annulus to the knot meridian. This proves the lemma.
+
+\Needspace{90pt}\subsection{4. Completion of the slice theorem}\label{twist-slices-completion-of-the-slice-theorem}
+
+At an input where the longitude is a regular fiber take \(B_i\) empty. The distance of every filling slope from the fiber is one. Otherwise take \(B_i\) where the distance is at most one. This distance is the absolute value of a nonconstant integral affine function, so the diameter is at most two. Outside these sets all fillings are transverse and extend the fibration. A distance greater than one adds a cone of that order.
+
+With two or more surviving boundaries the group calculation gives injection. With just one and at least one input the leaf lemma supplies one old and one new cone, so injection still holds. Pieces without inputs have their original incompressible boundaries. Gluing back along the tree by amalgamated products preserves the injection of the knot torus. The exterior of \(U\) has compressible boundary. This proves (1).

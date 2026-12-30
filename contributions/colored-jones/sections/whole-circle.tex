@@ -1,0 +1,121 @@
+\papersection{Growth on the whole circle}{Growth on the unit circle at fixed Jones polynomial}{whole-circle}
+Among knots with at most three bridges, a single ordinary polynomial allows unbounded growth of the third color on the unit circle. In a class of examples from Watson, there is a sharp transition at the first absolute moment. We give the growth constants, reduce the entire class at a fixed determinant to finitely many twist families, and apply the \hyperref[note-joint-signs]{proper divisibility test (\S\ref*{note-joint-signs})} to arbitrary products of the families through determinant 25.
+
+\Needspace{90pt}\subsection{1. The family and the bound}\label{whole-circle-the-family-and-the-bound}
+
+Number six strands from the left. For a three-braid \(\alpha\) let \(g(\alpha)\) replace each \(\sigma_j\) by \(\sigma_j\sigma_{6-j}^{-1}\), respecting products. With the first factor uppermost, put \[
+ K_n(\alpha)=\operatorname{pl}_P(\sigma_3^n g(\alpha)\sigma_3^{-n}),
+ \qquad P=(16)(23)(45),\qquad n\in\mathbb Z.                    \tag{1}
+\] Use \(P\) at both ends. This is the mirrored construction in \href{https://personal.math.ubc.ca/~liam/files/preprint.pdf\#page=7}{Watson, Figure 7 and §8} with opposite integer twists. We use ordinary \(V\) and reduced \(f_n=J_3(K_n(\alpha))\) in zero framing, with \(q=A^{-4}\) and positive braid generator \(A I+A^{-1}e_j\). The determinant means \(|V(-1)|\).
+
+\Needspace{58pt}\textbf{Theorem.} Assume the permutation of \(\alpha\) moves strand one. Then (1) consists of knots with a common \(V\). Put \(x=q+q^{-1}\), \(r=-q^2\). There is a constant \(C\in16\mathbb Z\) and there are three fixed Laurent polynomials \(R_0,R_+,R_-\) over \(\mathbb Q\) such that \[
+          f_n=C\,\frac{r^n+r^{-n}-2}{x}
+                        +R_0+R_+r^n+R_-r^{-n}.                  \tag{2}
+\] If \(C=0\) even the sums of absolute coefficients stay bounded. Otherwise, with \(N=|n|\to\infty\) and normalized Haar measure on the circle, \[
+ \begin{aligned}
+  \#\operatorname{supp}f_n&=2N+O(1),\qquad
+  \sum_j|[q^j] f_n|=2|C|N+O(1),\\
+  \|f_n\|_1&=\frac{2|C|}{\pi}\log N+O(1),\qquad
+  \|f_n\|_2^2=2 C^2 N+O(1),\\
+  \|f_n\|_\infty&=2|C|N\max_{u>0}\frac{\sin^2 u}{u}+O(1).
+ \end{aligned}                                                  \tag{3}
+\] The moments \(\int |f_n|^p\) for \(0<p<1\) and the logarithmic Mahler measure \(\int\log|f_n|\) are bounded even when \(\alpha\) varies at \textbf{fixed determinant}. The smallest determinant allowing unbounded first absolute moment in this class is 25. At that determinant \(C=16\) occurs on the single ordinary fiber \(V=q^{-4}\Phi_{10}^2\). At determinant one every knot in (1) is an unknot.
+
+\Needspace{90pt}\subsection{2. Two moving channels}\label{whole-circle-two-moving-channels}
+
+The mirror pairs of positions are \((16),(25),(34)\). After passing to these three pairs, \(P\) joins pairs two and three, joining the two members of pair one to one another. The same description holds after any number of twists at \(34\). Identify the two ends using the middle permutation. The two edges on the three pairs now form a path exactly when the permutation of \(\alpha\) moves one. Lifting the path gives two copies joined at their ends, a single circle. If the edges coincide the two members of pair one already close a component. In the knot case orient the two copies oppositely along the path. Within the middle braid the reflected crossings cancel in writhe because corresponding strand directions are opposite on both strands. The two twist boxes have antiparallel strands and opposite exponents. The writhe is therefore zero. Reflection across the vertical midline in the diagram, keeping overpasses over, gives the mirror with twist index \(-n\), so \(f_{-n}(q)=f_n(q^{-1})\).
+
+Work first at a generic parameter. Insert the decomposition of the two middle strands at both ends of \(g(\alpha)\) into simple channels, using the same color on all six strands. The trivial channel projector on the pair is the turnback divided by the circle value of that color. It sends \(P\) to a multiple of the nested matching \(B=(16)(25)(34)\). Each \(\sigma_j\sigma_{6-j}^{-1}\) fixes \(B\) from either side, by sliding a crossing around the cups and cancelling its inverse. Thus terms mixing the trivial channel and any other channel vanish. Indeed after sliding, the other projector kills the middle cup of \(B\).
+
+For ordinary color this leaves only diagonal terms and all twist factors cancel. For color three the crossing eigenvalues on labels \(0,2,4\) are \(q^2,-q,q^{-1}\) as in \hyperref[note-dubrovnik-ideal]{the difference ideal calculation (\S\ref*{note-dubrovnik-ideal})}. Only labels \(2,4\) can mix. Their ratio is \(r\), so \(f_n\) is a linear combination of \(1,r^n,r^{-n}\) with fixed coefficients. The generic identity below then holds in \(\mathbb Q(q)\), regardless of degeneracies at specializations.
+
+Write \(d=(f_1+f_{-1})/2-f_0\) and \(e=(f_1-f_{-1})/2\). The three values at \(0,1,-1\) give \[
+ f_n=f_0+d\,\frac{r^n+r^{-n}-2}{r+r^{-1}-2}
+             +e\,\frac{r^n-r^{-n}}{r-r^{-1}}.                   \tag{4}
+\] Here \(r+r^{-1}-2=-x^2\). The difference divisor just cited gives \(f_1-f_0=M G\) with integral Laurent \(G\), where \[
+          M=-(x^2-4)^2 x(x-1)(x^2-x-1)(x^2+x-1).
+\] As \(r-r^{-1}=q^{-2}-q^2\) divides \(M\), the coefficient of the last numerator in (4) is Laurent. Also \(d=M(G(q)+G(q^{-1}))/2\) is polynomial in \(x\) and divisible by \(x\). The constant \[
+           C=-\left.\frac{d}{x}\right|_{x=0}
+             =-16\operatorname{Re}G(\mathrm i)
+             =-\tfrac12\operatorname{Re}(f_1'-f_0')(\mathrm i)    \tag{5}
+\] is a multiple of 16 since \(G(\mathrm i)\) is a Gaussian integer. Removing \(C/x\) from \(-d/x^2\) leaves a polynomial. This proves (2).
+
+\Needspace{90pt}\subsection{3. The first absolute moment}\label{whole-circle-the-first-absolute-moment}
+
+For \(N>0\) each of \((r^N-1)/x\) and \((r^{-N}-1)/x\) has \(N\) terms of absolute coefficient one by geometric division, since \(1-r=qx\). Their exponents are respectively the positive and negative odd integers of absolute value below \(2N\). The last three terms in (2) change only boundedly many coefficients by bounded amounts. This proves the coefficient assertions and the second moment by Parseval.
+
+Write \(q=\mathrm i e^{\mathrm i t}\). The absolute value of the first term of (2) is \[
+                       2|C|\,\frac{\sin^2(Nt)}{|\sin t|}.
+\] It has period \(\pi\) and is even. On \(0<t\le\pi/2\) replacing \(1/\sin t\) by \(1/t\) costs a bounded error uniformly. Scaling by \(u=Nt\) proves the supremum formula, since the maximum is attained at a finite positive argument. The first moment is \[
+ \frac{4|C|}{\pi}\int_0^{N\pi/2}\frac{\sin^2 u}{u}\,du+O(1).
+\] On \([1,\infty)\) use \(2\sin^2 u=1-\cos(2u)\) and integrate the cosine term by parts to obtain (3). For \(0<p<1\) the majorant given by a constant times \(1+|\sin t|^{-p}\) is integrable. The logarithmic integral is bounded above by the moment bound and below by zero by Jensen's formula and integrality. These bounds so far may depend on \(\alpha\).
+
+\Needspace{90pt}\subsection{4. Varying the three-braid}\label{whole-circle-varying-the-three-braid}
+
+\textbf{Reduction.} At determinant \(D^2\) there are at most \(\varphi(D)\) families (1) up to unframed isotopy for all twist indices simultaneously. Only odd positive \(D\) occur.
+
+For \(n=0\) the plane separating the two triples, completed by the point at infinity, cuts the knot at the two outer arcs. The result is a connected sum of a knot \(L\) and its mirror. To make \(L\), use \(\alpha\) with a cup on \(23\) at each end and an outside return on strand one. Its determinant \(D\) is odd by \(V_L(-1)\equiv V_L(1)=1\bmod 2\).
+
+Use the homomorphism from three-braids given by \[
+ \sigma_1\longmapsto U=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+ \qquad
+ \sigma_2\longmapsto W=\begin{pmatrix}1&0\\-1&1\end{pmatrix},
+ \qquad \alpha\longmapsto\begin{pmatrix}a&b\\c&h\end{pmatrix}.
+\] Then \(D=|b|\). Indeed specialize \(A=e^{\pi\mathrm i/4}\) so the circle value vanishes. In the space of three ends with one surviving strand use the cup at \(12\) and \(\mathrm i\) times the cup at \(23\) as basis. Dividing each positive crossing by \(A\) gives \(I-\mathrm i e_j\), with matrices exactly \(U,W\). Closing against the cup at \(23\), after removing the last circle before specialization, selects the first coordinate. The input is the second basis vector up to phase, and all writhe and braid scalars have modulus one.
+
+Projectively the kernel is generated by the full twist \(Z=(\sigma_1\sigma_2)^3\). To see this, modulo \(Z\) the elements \(\sigma_1\sigma_2\sigma_1\) and \(\sigma_1\sigma_2\) generate and have orders dividing two and three by the braid relation. Their matrix images generate a free product of these orders. On the real projective line the actions are \(S(t)=-1/t\) and \(T(t)=1/(1-t)\). Both \(T,T^2\) take the negative half-line into proper subintervals of the positive half-line. Since \(S\) exchanges the half-lines, any alternating product beginning with a nonidentity power of \(T\) and ending in \(S\) carries the positive half-line into a proper subset. This detects every mixed cyclically reduced word after cyclic permutation. The braid relation also shows \(Z\) is central, proving the kernel assertion.
+
+Both of the following changes preserve the knot in (1) for every \(n\).
+
+\begin{itemize}
+\tightlist
+\item
+  Remove a factor of \(Z\) in \(\alpha\). In the mirrored braid this contributes opposite full twists on the two triples. On the sphere of six endpoints the two supporting disks are complementary up to an empty annulus. A full twist is a Dehn twist on the enclosing circle, by rotating the inner disk once. Thus the two boundary maps cancel up to isotopy relative to the points. This gives an unframed isotopy after capping. In detail, carry the caps along the endpoint motion by a homeomorphism of the ball. If the final boundary map is isotopic to identity relative to the endpoints, extend that isotopy over a collar, then isotope the resulting boundary-fixed ball map to identity by the Alexander trick.
+\item
+  Remove a power of \(\sigma_2\) at either end of \(\alpha\). On the four inner points of the adjacent twisted cap this acts by opposite crossings at the two outer pairs. The tangle there is rational. On its two-dimensional bracket space the left and right turnbacks have identical actions, as is seen on the two planar matchings. Hence the opposite crossings act by identity. Both resulting tangles are rational and equality of brackets gives isotopy by \href{https://arxiv.org/pdf/2005.08162v2\#page=16}{Sikora, Corollaries 19--20}. The outside arc \(16\) is disjoint from this ball.
+\end{itemize}
+
+Choose the matrix sign so \(b=D\). Right multiplication by powers of \(W\) reduces \(a\) modulo \(D\). For each residue coprime to \(D\) the relation \(ah-Dc=1\) determines \(h\) modulo \(D\), and left multiplication by powers of \(W\) reduces \(h\) without changing \(a,b\). Then \(c\) is determined. The two isotopies and the kernel assertion give the reduction, hence also uniformity of the bounds for \(p<1\) and the logarithmic integral.
+
+For the residues \(\pm1\) use \(\sigma_1^{\pm D}\), allowing the matrix sign. Here the mirrored braid commutes with \(\sigma_3\), so the family is constant, a sum of \(T(2,D)\) and its mirror. Indeed in each half of the index-zero diagram the free third strand with its two cups supplies the second outside return for the two-braid. This covers \(D=1,3\), including the unknot assertion.
+
+\Needspace{90pt}\subsection{5. The sharp example}\label{whole-circle-the-sharp-example}
+
+Take \(\alpha=\sigma_1^2\sigma_2^{-1}\sigma_1\) with matrix \(\left(\begin{smallmatrix}3&5\\1&2\end{smallmatrix}\right)\). This is the braid in \href{https://personal.math.ubc.ca/~liam/files/preprint.pdf\#page=7}{Watson's Kanenobu diagram}. The two initial values give exactly the \hyperref[note-dubrovnik-ideal]{comparison of the Kwon pair (\S\ref*{note-dubrovnik-ideal})}, \[
+ V=q^{-4}\Phi_{10}^2,\qquad f_1-f_0=-M,\qquad
+ f_0(\zeta)=169,\qquad (\partial^2\log f_0)(1)=32,               \tag{6}
+\] where \(\zeta=e^{2\pi\mathrm i/3}\) and \(\partial=q\,d/dq\). Here are direct arithmetic details, so no identification by knot tables is required. With \(y_j=q^j+q^{-j}\), the contractions give \[
+ \begin{aligned}
+ f_0={}&27-12y_1-13y_2+22y_3-9y_4-10y_5+14y_6\\
+       &-4y_7-5y_8+6y_9-y_{10}-2y_{11}+y_{12},\\
+ f_1={}&25-11y_1-12y_2+20y_3-7y_4-10y_5+12y_6\\
+       &-2y_7-6y_8+5y_9-2y_{11}+y_{12}.
+ \end{aligned}
+\] To reproduce these two contractions take the signed word \((1,1,-2,1,-5,-5,4,-5)\) alone and then between \(3,-3\). Start with \(P\). For a letter of sign \(\epsilon\) at \(j\) add \(A^\epsilon\) times the current matching and \(A^{-\epsilon}\) times the matching joining \(j,j+1\) and joining their old partners. If already paired, keep the matching in the second term and multiply by \(\delta=-A^2-A^{-2}\). Close with \(P\) and multiply by \(\delta\) for each alternating cycle of the two matchings. The result divided by \(\delta\) gives \(V\). For \(f\) double each arc with nested parallels and replace letter \(\epsilon j\) by \(\epsilon\) times \((2j,2j-1,2j+1,2j)\). Subtract one from the resulting absolute bracket and divide by \(\delta^2-1\) by the tensor square decomposition. These are the steps in the companion check \texttt{checks/watson.py}. The two rows differ by \(-M\). In the first row the coefficient sums modulo three are \(113,-56,-56\) and the sum weighted by squared exponent is 32, giving (6) since \(f_0(1)=1\) and \(f_0'(1)=0\).
+
+Thus \(C=16\) by (5). The estimate (3) proves sharpness at determinant 25. Both rows are reciprocal, so \(e=0\) and \[
+        f_n=f_0-Ms_n,\qquad
+        s_n=\frac{r^n+r^{-n}-2}{r+r^{-1}-2}.                    \tag{7}
+\] This is the square in \hyperref[note-joint-two-seeds]{the two-seed test (\S\ref*{note-joint-two-seeds})} since \(r=(\mathrm i q)^2\). For \(D=5\) the remaining residue besides \(\pm1\) and \(3\) is \(2\). Changing every crossing of \(\alpha\) to its inverse conjugates its matrix by \(\operatorname{diag}(1,-1)\) and hence negates the chosen residue after sign adjustment. The resulting family consists of mirrors with \(n\) negated, with unchanged \(V\) and \(f_n\) by (7).
+
+\Needspace{90pt}\subsection{6. Products through determinant 25}\label{whole-circle-products-through-determinant-25}
+
+\Needspace{58pt}\textbf{Proposition.} Allow arbitrary finite connected sums of knots (1) whose individual determinants are at most 25. For two such sums with equal ordinary polynomial, divisibility of third colors implies equality of third colors. In particular the \hyperref[note-joint-signs]{proper divisibility criterion (\S\ref*{note-joint-signs})} has no witness in this class.
+
+First consider only (7) with \(n\ge0\). Each \(f_n\) has a noncyclotomic irreducible factor. Indeed \(M(\zeta)=18\) and \(r(\zeta)=e^{\pi\mathrm i/3}\), so \[
+    s_n(\zeta)\in\{0,1,3,4\},\qquad
+    f_n(\zeta)\in\{169,151,115,97\}.
+\] Each possible \(f_n(\zeta)\) has a prime divisor \(p\ge13\). Suppose all factors of \(f_n\) were cyclotomic up to a Laurent unit. Reducing at any prime over \(p\), some \(\Phi_j\) in the product vanishes at the reduction of \(\zeta\), of order three. Thus \(j=3p^a\) with \(a\ge1\). Indeed removing the \(p\)-part of an index preserves the root set modulo \(p\) by the cyclotomic quotient formula and Frobenius. The factors of \(q^k-1\) for \(p\nmid k\) have disjoint root sets by separability. Index three itself would force \(f_n(\zeta)=0\).
+
+By \hyperref[note-joint-two-seeds]{the cyclotomic derivative formula (\S\ref*{note-joint-two-seeds})}, this factor alone contributes \[
+      (\partial^2\log\Phi_{3p^a})(1)
+        =\frac{8p^{2a-2}(p^2-1)}{12}\ge112 .
+\] All other cyclotomic contributions are positive, and the Laurent unit contributes zero. But (6) and the fourth-order vanishing of \(M\) at one give 32 for the whole product. This proves the claim.
+
+For distinct nonnegative \(n,m\), all nonzero roots of \(f_n-f_m\) are roots of unity by (7). Indeed after multiplying \(s_n-s_m\) by \(r+r^{-1}-2\) the numerator factors as \((r^n-r^m)(1-r^{-n-m})\). Thus each \(f_n\) has a factor occurring at no other index. Divisibility between products forces the multiplicity of every index in the divisor to be at most its multiplicity in the dividend. Equal lengths force equality.
+
+Finally, equality of ordinary polynomials fixes the numbers of summands at \(D=3\) and \(D=5\) by evaluating determinants. The \(D=3\) summands have identical polynomials in both colors. Within \(D=5\) the torus sums have ordinary breadth 10 while (6) has breadth 8. For example on \(T(2,5)\) the two ordinary channels give \(q^2(1+q^2-q^3+q^4-q^5)\) up to inversion, by closing the fifth power of \(AI+A^{-1}e_1\) and removing the writhe. Additivity of breadth fixes the two counts separately. Cancel the common third colors of the torus sums and apply the equal-length result to (7).
+
+\textbf{Scope of the bounds.} If one nonempty ordinary fiber of all knots had bounded \(\int |J_3|^p\) for some \(p>0\), propagation would follow. For a fixed member \(L\) and \(V_K=1\), the sums \(L\mathbin{\#}K^{\#m}\) remain in that fiber. A nonconstant \(J_3(K)\) has modulus greater than one on an open arc by Parseval and integrality, since a Laurent monomial is excluded by its value one and derivative zero at one. Shrink the arc to avoid the zeros of \(J_3(L)\). The moments then grow exponentially.
+
+The same sufficiency holds for bounded logarithmic Mahler measure by additivity. Indeed zero logarithmic measure of an integral Laurent polynomial forces all its nonzero roots onto the circle by Jensen's formula applied also to the reversal. For each such root \(\lambda\ne1\) the contribution to \((\partial^2\log J_3)(1)\) is \(-\lambda/(1-\lambda)^2>0\), while \(V_K=1\) forces zero by the difference divisor. The bounds here apply to (1). A general connected sum with \(K\) need not admit this presentation. Even the growth example at determinant 25 has \(V\ne1\), leaving the general implication open.

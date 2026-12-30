@@ -1,0 +1,62 @@
+\papersection{The framing threshold}{The first nonzero dotted annulus}{cable-threshold}
+\Needspace{90pt}\subsection{1. The two-strand splitting threshold}\label{cable-threshold-the-two-strand-splitting-threshold}
+
+Let \(K\) be an oriented knot. In unreduced rational Khovanov homology of the coherent cable \(L_m=K_{2,2m}\), let \(D_m(K)\) be the dotted annulus cup. The annulus is a strip with framing \(m\) whose boundaries have opposite induced orientations. Put a dot at a fixed boundary edge of the undotted cup \(A_m\) from \hyperref[note-cable-exchange]{the exchange calculation (\S\ref*{note-cable-exchange})}. Equivalently add half a local handle, by neck cutting. On passing from opposite to coherent orientations the degrees of \(A_m,D_m\) become \((2m,6m)\) and \((2m,6m-2)\) respectively. We use \(h=|\nu|-n_-\) and \(q=|\nu|+n_+-2n_-+\deg(\text{labels})\), with label degrees \(1,-1\). Reversing one component switches the mixed signs, of coherent sum \(2m\). It only requires shifts and vertex sign changes on the cube.
+
+\Needspace{58pt}\textbf{Theorem.} There is a finite integer \(d(K)\) with \[
+ D_m(K)\ne0\quad\Longleftrightarrow\quad m\ge d(K).
+\] It depends only on smooth concordance and satisfies \[
+\begin{gathered}
+ d(U)=0,\qquad d(K)+d(\bar K)\le1,\\
+ d(K_-)\le d(K_+)\le d(K_-)+4,\qquad |d(K)|\le4u(K).
+\end{gathered}
+\] Here \(\bar K\) denotes the mirror, \(K_\pm\) are related by the indicated crossing change and \(u\) is unknotting number. Write \(r_j=\dim_{\mathbb Q} Kh(K_{2,j})\). Then \[
+ r_{2m}-r_{2m-1}=2\,\mathbf{1}_{\{m\ge d(K)\}},\qquad
+ r_{2m}-r_{2m+1}=2\,\mathbf{1}_{\{m\le-d(\bar K)\}}.       \tag{1}
+\]
+
+\textbf{Relation to a question of Ren.} This gives the case \(n=2\) of \href{https://web.stanford.edu/~qren18/papers/Khovanov_homology_and_smooth_4_manifolds__thesis_.pdf\#page=40}{Ren's thesis, Conjecture 1.6.6(1), pp.~31--32} with the consecutive thresholds \(N_-=d(K)-1\), \(N_+=d(K)\). Ren expressly anticipates an easy argument for two strands. The conjecture asks for thresholds independent of \(n\). This proof has a one-dimensional source and gives no such uniformity.
+
+Indeed the horizontal map of Ren's (1.21), Theorem 1.6.4 there, comes from \href{https://doi.org/10.1007/s00209-022-03163-9}{Gorsky--Wedrich, Theorem 5.1 and Corollary 6.4}. At \(n=2\) it sends the empty-link generator to the symmetrized dotted cup. Symmetrization fixes \(D_m\) since the only negative exchange line is in a different bidegree. Thus above the threshold the horizontal map is injective, so the connecting map from the bottom is zero. Below it the horizontal map vanishes. The invariant middle term has rank \(r_{2m}-1\), the top left has rank one and the bottom has rank \(r_{2m-1}\). Counting dimensions in the triangle gives the first equality of (1). Mirror duality gives the other. For previous use of these triangles at the framed unknot see \href{https://arxiv.org/pdf/2611.10885v1\#page=15}{Ren and Yang, Lemma 4.1 and §4.1}.
+
+\Needspace{90pt}\subsection{2. Transporting vanishing}\label{cable-threshold-transporting-vanishing}
+
+A negative geometric full twist along a disk of algebraic intersection \(p\) with \(K\) gives \(K'\). Then \[
+ D_m(K)=0\quad\Longrightarrow\quad D_{m-p^2}(K')=0. \tag{2}
+\] Use \href{https://arxiv.org/pdf/2402.10452v3\#page=53}{Ren--Willis, §6.11, Proposition 6.18} for ordinary Khovanov maps in punctured \(\mathbb{CP}^2\). Attach the \(+1\) handle on the disk boundary. The core traces an annulus \(C\). A nearby framed parallel is carried to a parallel with framing \(m-p^2\), by the linking-number change for a negative full twist (each intersection of \(K\) with the disk pairs with each intersection of the parallel, with signs). Take two opposite parallel sections in this normal disk bundle, with opposite orientations. Their union is a cobordism of class zero, since the two sections represent opposite relative classes. Its induced map in the opposite orientations has degree zero.
+
+Composing this doubled cobordism with the input annulus gives the output annulus pushed into the output collar. Indeed \(C\times[-1,1]\) with its output face omitted has an annular boundary portion consisting of precisely the other three faces. In annulus coordinates \(S^1\times I\) on \(C\), round the three sides of the rectangle in \(I\times[-1,1]\) and isotope the resulting arc to the output edge pushed inward, fixing the end collars. The product is an isotopy rel boundary. A dot travels as half a local handle. By functoriality the map takes the input dotted annulus class to the output one up to sign. The empty ambient \(\mathbb{CP}^2\) contributes a unit by the direct construction just before Proposition 6.18 with zero intersections with the projective line. Indeed the pushed-in annulus lies in a boundary collar and the extra input label is a generator of \(Kh(\varnothing)\). This proves (2). An ordinary concordance works the same way without a framing change, in both directions.
+
+In particular one strand gives \(D_m=0\Rightarrow D_{m-1}=0\) on the same knot. Define \[
+ d(K)=\min\{m:D_m(K)\ne0\}.
+\] This threshold exists, is invariant under smooth concordance and satisfies \[
+ d(U)=0,\qquad d(K_-)\le d(K_+)\le d(K_-)+4,\qquad |d(K)|\le4u(K).
+\] For \(U\), the dotted zero-framed annulus gives \(X\otimes X\ne0\) and \(D_{-1}=0\) since the coherent negative Hopf has no class at \((-2,-8)\) (already absent in the cube). For the two comparison inequalities use (2) on two antiparallel strands to turn \(K_-\) into \(K_+\) with \(p=0\), and on two parallel strands to turn \(K_+\) into \(K_-\) with \(|p|=2\). Both pictures are obtained by choosing which pair of adjacent endpoints of the crossing ball forms the top of the twist rectangle. These implications also propagate nonemptiness and properness of the zero set in both directions along an unknotting sequence. The absolute bound follows by iteration.
+
+\Needspace{90pt}\subsection{3. Mirrors}\label{cable-threshold-mirrors}
+
+The dotted cup and its dual dotted cap cannot both vanish. To see this use \href{https://arxiv.org/pdf/math/0411447\#page=6}{Khovanov's Frobenius system 5, Proposition 6} with \(h=0\), \(X^2=T\) over \(\mathbb Q[T]\). Work with the opposite orientations, and take fixed movies of the undotted cup \(A\) and cap \(B\). Reduction modulo \(T\) gives the ordinary maps. Apply the two dots at the \textbf{same} seam edge. On the chain complex their composite is exactly \(X^2=T\). Thus the scalar composite on the empty link is \[
+             B X X A = T BA \equiv \pm2T\pmod {T^2},
+\] by the ordinary torus evaluation. No invariance assertion for a dotted movie is needed.
+
+If \(D_m(K)\) and \(D_{-m}(\bar K)\) were both zero, the reduced cup and cap with one dot each would both induce zero on ordinary homology. For the cap use mirror duality of the cube and the Frobenius pairing. The two maps modulo \(T\) are therefore null-homotopic, since we are over a field. Lift their homotopies arbitrarily to the finite free complexes and subtract the corresponding homotopy boundaries. Both new maps have entries divisible by \(T\). Their composite has not changed on homology of the empty link, a contradiction. Taking \(m=d(K)-1\) gives \(d(\bar K)\le 1-d(K)\).
+
+\Needspace{90pt}\subsection{4. The interval in the rank sequence}\label{cable-threshold-the-interval-in-the-rank-sequence}
+
+By (1), as \(m\) increases the difference \(r_{2m+1}-r_{2m-1}\) is \(-2\), then \(0\), then \(2\), with the middle case exactly on \[
+                          d(K)\le m\le -d(\bar K).
+\] For equality in the mirror bound the middle interval is empty. The mirror bound excludes a zero step with both dotted classes zero.
+
+Combine \hyperref[note-cable-exchange]{the exchange calculation (\S\ref*{note-cable-exchange})} with \hyperref[note-cable-dots]{the two dots, subsection 2 (\S\ref*{note-cable-dots})}. At framing \(m\), put \(P=(1-\sigma)/2\), with image the annulus line. For \(B'=X_1-\sigma X_1\sigma\), one has \((B')^2=\pm2X_1X_2\) and \(B'\) switches the exchange sectors. Its factor out of the line is nonzero exactly when \(D_m(K)\ne0\), since \(X_1\) lowers \(q\) and \(B' A_m=2X_1 A_m\). Its factor into the line is nonzero exactly when \(D_{-m}(\bar K)\ne0\) by mirror duality. The composite through a one-dimensional space is nonzero if both factors are nonzero. The other composite, starting and ending on the line, is zero by quantum degree. Consequently \[
+ \operatorname{rank}_{Kh(L_m)}(X_1X_2)=1
+ \quad\Longleftrightarrow\quad
+ d(K)\le m\le -d(\bar K).
+\] In checking this argument at nonzero framing shift the degrees in the dot calculation by \((2m,6m)\). Thus two adjacent odd ranks agree exactly where the product of the marked dots on the intermediate even cable is nonzero.
+
+\Needspace{90pt}\subsection{5. Contact bound}\label{cable-threshold-contact-bound}
+
+The cable support argument of \href{https://arxiv.org/pdf/2402.10452v3\#page=19}{Ren--Willis, §3, especially Lemma 3.1}, based on \href{https://arxiv.org/pdf/math/0508649v3\#page=3}{Ng, Theorem 1}, yields the immediate estimate \[
+ d(K)\ge \overline{tb}(K)+1 .
+\] Indeed take a Legendrian representative with \(tb=m\) and a small Reeb parallel. Its contact framing agrees up to homotopy with the Reeb framing, by rotating the nonzero normal vector in the frame given by the contact normal to the knot and the Reeb direction. Thus the two parallel components have mutual linking \(m\) and each has \(tb=m\). Their coherently oriented union represents \(L_m\) with \(tb=4m\), using the two cross terms of the linking number with a parallel. Ng bounds \(q-h\) below by \(4m\) for every homology generator. The class \(D_m\) would have \(q-h=4m-2\), so vanishes. Concordance invariance allows the maximum over concordant representatives on the right. For a positive braid close the usual increasing-\(x\) front by nested return arcs. All braid crossings are positive (draw the overstrand with the required slope), each return has two cusps and there are no other crossings. Its \(tb\) is \(w-s=2g-1\) where \(s\) is the strand count, giving \(d(K)\ge2g\).
+
+The support bound uses \(q-h\). The ordinary Jones Euler characteristic groups terms by \(q\). One cannot extract the required support bound from \(J_2=1\) simply by applying Ng's Corollary 2.

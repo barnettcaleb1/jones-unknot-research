@@ -1,0 +1,32 @@
+\papersection{A single angle cutoff}{Testing one action in a filling}{regulator-cut}
+The following argument isolates the precise analytic hypothesis. It needs only a smooth function of the angle of one core. We first deduce the conclusion for an arbitrary fixed skein in the torus collar from the single insertion formula. We will then use \hyperref[note-regulator-double]{separation of actions (\S\ref*{note-regulator-double})} to isolate the desired character.
+
+\Needspace{90pt}\subsection{1. Analytic input (P)}\label{regulator-cut-analytic-input-p}
+
+Use the unitary invariant at shifted positive integer levels \(k\), in the marking of the \hyperref[note-transport-filling]{surgery test (\S\ref*{note-transport-filling})}. Fix a closed oriented manifold and a framed knot in it. For \(f\in C_c^\infty(0,\pi)\) insert the function \(f\) of its holonomy angle by the spectral prescription of \href{https://hexagonmath.org/pdf/2612.02653v1\#page=54}{Peng, Proposition 11.5}. In \href{https://hexagonmath.org/pdf/2612.02653v1\#page=4}{Peng, page 4}, the sign is \(c=-C_Y\) modulo one. Thus on \(E\cup(-E')\) our closed value for two matched fillings is \(-(c-c')\) modulo one. We assume the following portions of that preprint, including its local density calculation.
+
+\begin{itemize}
+\tightlist
+\item
+  There is an expansion with finitely many frequencies \(\exp(2\pi i k c)\), in descending rational powers of \(k\) with polynomial logarithms, locally finite above any order. At each action \(c\) the coefficients are distributions supported on the angles of characters at that action.
+\item
+  In an angle interval in which only one character at that action occurs, if it is an isolated acyclic irreducible, its contribution starts at power zero with no logarithm and coefficient \(b f(\alpha)\) at its angle \(\alpha\), where \(b\ne0\). This uses the local clean rule in \href{https://hexagonmath.org/pdf/2612.02653v1\#page=48}{Theorem 10.5, (10.4)}, the constant phase of Lemma 11.1 and the proof of Proposition 11.5. The conjugation orbit is clean and connected, with positive torsion density and constant phase. Other actions in the same interval may be singular.
+\end{itemize}
+
+No general claim about the analytic validity of that preprint is made here. The support and isolated-orbit statements are both essential. Expansion of an unmarked invariant would not give them.
+
+At a given power and logarithmic order, uniqueness follows by removing higher terms, dividing by the current monomial, multiplying by the inverse of the chosen phase and averaging over consecutive integer levels. Every other frequency averages to zero. Local finiteness justifies descending to any fixed order, even past singular terms.
+
+\Needspace{90pt}\subsection{2. A fixed boundary operator from a single cutoff}\label{regulator-cut-a-fixed-boundary-operator-from-a-single-cutoff}
+
+Use integral surgery on \(K\) with filling slope \(\gamma=n\mu+\lambda\). Then \(\mu\) is a core parallel, up to orientation. Let \(z\) be a fixed Laurent boundary skein with classical function \(z_0\) at \(t=-1\). Transfer it across the gluing pairing onto the cutoff solid torus. This means the linear transpose for the bilinear gluing pairing, with the same marking and with the order reversed if necessary. We claim that in the isolated situation its leading coefficient becomes \[
+       b f(\alpha)\,z_0(\mu=e^{i\alpha},\ \gamma=1).
+\] The arguments on the right denote eigenvalues, simultaneous inversion being understood.
+
+To check this, work in a basis diagonalizing \(\mu\) on the solid-torus side. Write \(\theta_j=\pi j/k\) for \(1\le j<k\). By \href{https://arxiv.org/pdf/1107.1645\#page=8}{Charles and Marché I, Theorem 2.1}, the vacuum has coordinates \(d_k\sin\theta_j\) for a common nonzero factor by the \(S\) matrix. The cutoff multiplies these by \(f(\theta_j)\). The operators of \(\mu,\gamma\) are multiplication by \(-2\cos\theta_j\) and the negative sum of the shifts by one. The third slope \(\gamma+\mu\) is given by conjugating the latter by a twist, possibly inverse according to orientation. The two shifted entries acquire factors \(\exp(\pm i\theta_j+O(1/k))\) with a common correction exponential analytic in \(1/k\), from the ratio of adjacent twist eigenvalues. Scalar framing anomalies cancel in conjugation.
+
+These three curves generate the torus skeins over the Laurent ring. Indeed smoothing two slopes of intersection one expresses one diagonal by their product and the other diagonal with unit coefficients. Starting with the basis triangle and passing across edges of the Farey tessellation gives every primitive slope. Parallel products and the empty diagram span the rest.
+
+For a fixed product there are now only bounded shifts \(j\mapsto j+d\). On a fixed compact subinterval of \((0,\pi)\) divide the resulting vector by \(d_k\sin\theta_j\). Each term has a uniform Taylor expansion there in \(1/k\), using the translated function \(f(\theta_j+\pi d/k)\) and the ratio of the two sines. Off any slightly larger interior interval the vector is zero for large \(k\), so endpoint conventions cause no error. The constant terms for the three operators are \(-2\cos\theta,-2,-2\cos\theta\), respectively. They multiply because a bounded shift changes a smooth function by \(O(1/k)\). Thus the coefficient of order zero is the asserted classical restriction times \(f\). All Taylor coefficients are fixed smooth functions supported in the support of \(f\).
+
+Termwise gluing is sufficient. The norm of the error vector through order \(m\) is \(O(k^{-m-1})\) by the unit vacuum norm. The exterior has polynomially bounded norm. For example color the core of an original solid torus by dimension \(j\) and present \(K\) as a fixed braid with \(b'\) strands. Unitarity bounds the quantum trace by the quantum dimension of the tensor power, at most \(O(k^{b'})\) by the sine formula. There are fewer than \(k\) coefficients, and a change of marking is unitary. Equivalently one can use fixed Heegaard genus. Take \(m\) arbitrarily large and apply (P) to each fixed coefficient function separately. At our action only the zeroth one can contribute at power zero. This proves the claim without assuming an expansion uniform in \(f\) or in the surgery slope.

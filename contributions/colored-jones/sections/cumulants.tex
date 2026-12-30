@@ -1,0 +1,47 @@
+\papersection{Differential order}{Differential order of a satellite operation}{cumulants}
+\emph{For a knot pattern, the coefficient of degree \(k\) of the satellite operation uses at most \(k\) derivatives of its input at the classical image of the annular variable. The argument works before evaluating on a companion.}
+
+\Needspace{90pt}\subsection{1. Statement}\label{cumulants-statement}
+
+Use the \hyperref[note-winding-one]{annular conventions (\S\ref*{note-winding-one})}, with \(q=e^h\), \(A=-e^{-h/4}\), \(y=-x/2\), \(w\) the winding of \(P\), and \(u=T_w(y)\). Define the polynomials at each power of \(h\) by \[
+  Q_j(y,h)=\sum_{i=0}^j\binom ji(-u)^{j-i}S_P(y^i).
+\] Then \(Q_0=1\) and \(Q_j\in h^j\mathbb Q[y][[h]]\) for \(j\ge1\). For every polynomial \(f\), \[
+      S_P f=\sum_{j\ge0}\frac{Q_j}{j!} f^{(j)}(u).                     \tag{1}
+\] The factors \(u\) in the definition of \(Q_j\) sit outside \(S_P\). The formula for \(f\) is Taylor expansion in a separate input variable and extension of \(S_P\) by linearity, so the sum terminates. The order estimate also allows taking the \(h\)-adic completion. In particular \([h^k]S_P\) on \(h\)-independent arguments is a differential operator of order at most \(k\) along \(y\mapsto T_w(y)\). For \(|w|=1\) and \(H_P\ne0\), \([h^k](S_P-1)^k\) has order exactly \(k\), with leading derivative coefficient \(H_P^k\). This last assertion follows immediately from the first derivative.
+
+\Needspace{90pt}\subsection{2. Cumulants of annular sublinks}\label{cumulants-cumulants-of-annular-sublinks}
+
+On an oriented annular link with component set \(I\), let \(B_D\) for \(D\subseteq I\) be the skein of that sublink with the \textbf{total} writhe correction \((-A^3)^{-\operatorname{wr}}\), with \(B_\emptyset=1\). Use commuting variables \(z_i\) subject to \(z_i^2=0\) and \(z_D=\prod_{i\in D}z_i\). Define \(\kappa_D\) by \[
+       Z=\sum_{D\subseteq I} B_D z_D,\qquad
+       \log Z=\sum_{\emptyset\ne D\subseteq I}\kappa_D z_D.
+\] The series terminate by nilpotence. Exponentiation gives \(B_D=\sum_\pi\prod_{C\in\pi}\kappa_C\) over set partitions of \(D\). If a link is divided into two nonempty groups in separated height layers then \(\kappa_I=0\). Indeed every sublink skein is a product of the two layers by annular stacking, their mutual linking numbers are zero, and \(Z\) factors accordingly.
+
+For \(m=|I|\ge1\) we claim that
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\kappa_I=O(h^{m-1})\).
+\item
+  \([h^{m-1}]\kappa_I\) depends only on the oriented windings and pairwise linking numbers in the marked solid torus embedded in \(S^3\).
+\item
+  For \(m\ge2\) this leading coefficient is zero if all pairwise linking numbers are zero.
+\end{enumerate}
+
+\Needspace{58pt}\textbf{Proof.} For \(m=1\) use \(B_{\{i\}}(0)=-2T_{w_i}(y)\). For \(m\ge2\) take a mixed crossing of \(i,j\). In the skein triple the oriented smoothing merges \(i,j\) into one component \(p\). Write \[
+   Z_\pm=R+z_i U+z_j V+z_iz_j W_\pm,\qquad Z_0=R+z_p W_0.
+\] Here the coefficients use variables of the remaining components only, and \(R\) has constant term \(1\). The skein relation gives \(W_+=q^2 W_-+cW_0\), where \(c=q(q^{1/2}-q^{-1/2})\). The coefficient of \(z_i z_j\) in \(\log Z_\pm\) is \(W_\pm/R-UV/R^2\) and that of \(z_p\) in \(\log Z_0\) is \(W_0/R\). Since \(U/R,V/R\) are the respective single-variable coefficients, taking the remaining variables gives \[
+  \kappa_I^+ =q^2\kappa_I^-+c\,\kappa_{(I\setminus\{i,j\})\cup\{p\}}^0
+   +(q^2-1)\sum_{D\sqcup E=I,\ i\in D,\ j\in E}\kappa_D\kappa_E.      \tag{2}
+\] Both terms following \(q^2\kappa_I^-\) have order at least \(m-1\) by induction. Order the components by height by changing mixed crossings only. The final cumulant vanishes, and (2) can be used in either direction since \(q\) is invertible. This proves the order claim.
+
+At order \(m-1\), \(q^2\) multiplying \(\kappa_I^-\) can be replaced by \(1\). The increment from negative to positive is then the leading coefficient of the merged cumulant plus twice the sum of products of leading coefficients in the split terms. By induction, this depends only on the windings and linking numbers \textbf{other than} \(\operatorname{lk}(i,j)\). Indeed merging adds the winds and adds the linking numbers with every spectator, and the two separated sets never contain both \(i,j\).
+
+To see the independence of diagrams explicitly, fix an ordering of the pairs. For each pair in turn switch its crossings as needed to place the designated upper component above the other. Crossing changes in other pairs cannot disturb these choices. During this step the increment just computed is constant for the pair, and the signed number of switches equals its linking number change, from its initial value to zero. The linking numbers of other pairs are unchanged. Working back from the layered diagram proves claims 2 and 3. This induction does not require the merged component to be a parallel or an unknot.
+
+\Needspace{90pt}\subsection{3. Apply the estimate to zero parallels}\label{cumulants-apply-the-estimate-to-zero-parallels}
+
+Take \(j\) parallels of \(P\) in its zero framing with like orientations. All sublink skeins with \(i\) components equal \(S_P(x^i)\), since each pair has linking zero. Replace each \(z_i\) in \(Z\) by \(-z_i/2\), and multiply by \(\prod_i(1-u z_i)\). The coefficient of \(z_I\) in this modified series is exactly \(Q_j\). Its logarithm has singleton coefficients \(-B_{\{i\}}/2-u=O(h)\) and every higher coefficient \((-1/2)^{|D|}\kappa_D=O(h^{|D|})\). Exponentiation adds the orders on each partition to at least \(j\), proving (1).
+
+For the analogous problem after filling the solid torus, compare \href{https://arxiv.org/pdf/math/9809129v4\#page=10}{Cochran and Melvin, equations (7)--(8) and Theorems 2.2--2.5}, including the parallel-copy estimate credited there to Ohtsuki. They work with a scalar alternating sublink sum. The centering above retains the variable \(y\), and its order bound need not equal the stronger scalar bound at a filling. No external input on sublink divisibility is required in (2).

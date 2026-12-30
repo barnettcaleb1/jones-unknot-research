@@ -1,0 +1,43 @@
+\papersection{Powers at a common point}{Simultaneous variation at powers of one argument}{joint-jetring}
+For a finite list of dimensions we now use a \textbf{common} argument and its powers. The arithmetic input will still be the single-factor strong approximation theorem of \hyperref[note-joint-trace]{the trace calculation (\S\ref*{note-joint-trace})}. The additional issue is to separate different powers of one generator and allow derivatives at all of them.
+
+\Needspace{90pt}\subsection{1. The open matrices}\label{joint-jetring-the-open-matrices}
+
+Fix \(d\ge3\) and a finite set \(E\) of distinct positive integers. Put \(a=b^d\) with \(b>1\) rational sufficiently close to one. Use the distinguished block in dimension \(d\) simultaneously at the arguments \[
+        A_k=(a(1+z))^k,\qquad k\in E,\qquad
+        R=(\mathbb Z/p^e)[z]/(z^{h+1}).
+\] Here \(e\ge1\) and \(h\ge0\). For all sufficiently large primes \(p\), independently of \(e,h\), the determinant-normalized image of \(F\) is \[
+                     \prod_{k\in E}\mathrm{SL}_d(R).
+\] To normalize as before use \(b^k(1+z)^{k/d}\) as the \(d\)th root of \(A_k\). The root with prescribed constant term exists uniquely by solving successive coefficients with invertible derivative \(d\) at one. Rational denominators of matrices are units once their constant terms are units. All normalizing scalars disappear on commutators.
+
+\Needspace{90pt}\subsection{2. Separating the residual groups}\label{joint-jetring-separating-the-residual-groups}
+
+Modulo \((p,z)\) each projection is surjective by the \hyperref[note-joint-trace]{single-factor proof (\S\ref*{note-joint-trace})}. On the first generator \(x\) the eigenvalues in a channel basis are \[
+         b^{k(d e_l-\sum_i e_i)},\qquad e_l=4l(l+1)-2(d-1)(d+1).
+\] Write \(X_k\) for this matrix. Conjugation by \(X_k\) sends \(I+E_{1,0}\), with indices beginning at zero, to its \(\lambda_k\)th power, where \(\lambda_k=b^{8dk}\bmod p\). For \(k<k'\) this number is absent from the spectrum of conjugation by \(X_{k'}\) on all matrices. Indeed over the rationals the positive exponent differences in the latter are at least \(8dk'\), and one can discard finitely many primes for all the inequalities.
+
+For completeness, every proper normal subgroup of \(\mathrm{SL}_d(\mathbb F_p)\) is central in this range. A nonscalar element moves a line. The group acts doubly transitively on lines by extending two independent vectors to a basis and correcting the determinant at a third vector. A normal subgroup moving a line is transitive since its orbits form an invariant partition. Its product with a line stabilizer is then the whole group. The abelian subgroup of transvections \(I+v\phi\) with \(v\) fixed spanning that line and \(\phi(v)=0\), including the identity, is normal in the stabilizer. Its conjugates generate the whole group. Modulo the transitive normal subgroup all those conjugates have the same image, so the quotient is abelian and therefore trivial by perfectness.
+
+Adjoin factors in increasing order. If the joint image were proper at the next step, a common nontrivial quotient of the earlier product and the new group would identify the generator images. Some earlier factor \(k\) has nontrivial image. Its transvection \(I+E_{1,0}\) survives by centrality of the kernel. Lift that image to a matrix \(U\) in the new group at \(k'\). Then \(U^p=cI\) lies in its central kernel. Since \(c^p=c\), the matrix \(u=c^{-1}U\) is a nonidentity unipotent lift of the same element. Thus \[
+                   X_{k'}uX_{k'}^{-1}=u^{\lambda_k}.
+\] The equality first holds up to a central scalar. Both sides are unipotent, forcing the scalar to be one. Take the integer power representative of \(\lambda_k\). For \(N=u-I\), conjugation acts on \((N)/(N^2)\) in \(\mathbb F_p[N]\) by \(\lambda_k\). This is a one-dimensional subquotient as \(N\) is nonzero nilpotent. Its eigenvalue contradicts the spectral separation. This proves the full residual product without needing a classification of its automorphisms.
+
+\Needspace{90pt}\subsection{3. The two directions in the local ring}\label{joint-jetring-the-two-directions-in-the-local-ring}
+
+Let \(\mathfrak m=(p,z)\). In the layer \(\mathfrak m/\mathfrak m^2\) both \(p\) and \(z\) may occur. Omit a direction when its class is zero. The leading matrix differences from identity add in this layer. They have trace zero and are stable under conjugation by the full residual product.
+
+For the \(p\) direction lift a single residual transvection in one factor, the identity elsewhere. Take the \(p\)th power. In the chosen factor the result is \(I+pE\) modulo \(\mathfrak m^2\) by the same sum of powers of degrees zero through two as in \hyperref[note-joint-trace]{the prime-power calculation (\S\ref*{note-joint-trace})}. In that calculation the first perturbation may be any matrix over \(\mathfrak m\), since the conjugate sum only acts on its class modulo \(\mathfrak m^2\). The other factors contribute nothing. Thus all pure \(p\) directions occur.
+
+For the \(z\) direction take the \((p-1)\)st power of the joint first generator. The constant matrix is identity modulo \(p\) after powering, so derivatives of a changing channel basis cancel in this layer. Subtract the available \(p\) corrections. The remaining \(z\) coefficient in factor \(k\) is conjugate to \[
+                  -k\,\operatorname{diag}\left(e_l-\frac1d\sum_i e_i\right).
+\] It is nonscalar modulo every remaining prime after finitely many exclusions. Conjugate by a lift of an elementary transvection in that basis in one factor alone and subtract. This produces a nonzero multiple of a single matrix unit in that factor. Powers, conjugates and sums give all traceless matrices there as in the prime-power calculation.
+
+Higher layers are generated by commutators. For \(i,j\ge1\) a commutator of perturbations in degrees \(i,j\) has leading correction \(UV-VU\) modulo degree \(i+j+1\) for leading matrices \(U,V\) including their coefficients. The monomials \(p^a z^b\) of total degree \(r\) span \(\mathfrak m^r/\mathfrak m^{r+1}\), and the traceless matrix algebra is perfect as a Lie algebra by the elementary matrix brackets with a third index. Inductively this gives every traceless correction in every factor at every layer. The ideal is nilpotent. Matching any proposed element successively from the residue group proves subsection 1.
+
+\Needspace{90pt}\subsection{4. Freezing earlier information}\label{joint-jetring-freezing-earlier-information}
+
+These groups are perfect by elementary row reduction over the local ring. Their reduction kernels are solvable. The argument of \hyperref[note-joint-context]{the independence lemma (\S\ref*{note-joint-context})} still permits all the smaller matrix measurements and any additional fixed finite quotient \(B\) of \(F\) with \(p\nmid |B|\). In fact, after killing the solvable kernels in a common quotient, the small side is a subquotient of a product of the smaller field groups and \(B\). The \(p\)-subgroup class bound is unchanged. As before one can work at any prescribed lower central depth at least two.
+
+Consequently the two trace prescriptions of \hyperref[note-joint-trace]{the closure argument (\S\ref*{note-joint-trace})} hold simultaneously at every \(A_k\) in the entire ring \(R\), with arbitrary prescribed values for the knot and its reverse mirror. The proof applies to any finite set of dimensions \(d\ge3\) by taking \(a\) to be a common power of sufficiently high divisibility and working in increasing order of \(d\). At each new dimension keep the matrices of all earlier dimensions at all arguments fixed. These are smaller matrix measurements. The primes excluded still do not depend on \(e\) or \(h\).
+
+We can also put any fixed list of colored finite-ring tests, in unrestricted dimensions, into the auxiliary finite quotient \(B\) by \hyperref[note-joint-trace]{the finite-image argument (\S\ref*{note-joint-trace})}. In that case the prime threshold can depend on that list. This differs from \hyperref[note-joint-hierarchy]{the previous theorem (\S\ref*{note-joint-hierarchy})}, where one may name the higher prime before specifying any lower tests.

@@ -1,0 +1,85 @@
+\papersection{Nonlinear equations}{Ruling out short nonlinear equations}{joint-avoid}
+The denominator of a quadratic degree detects the difference between two shifts. It can lose combinations with the same total shift, for instance \(f_n f_{n+2}\) and \(f_{n+1}^2\). We now use the bounded error in the degree. Its values at different primes can be varied independently by changing just the integer \(n\).
+
+\Needspace{90pt}\subsection{1. The order of the quantifiers}\label{joint-avoid-the-order-of-the-quantifiers}
+
+\Needspace{58pt}\textbf{Theorem.} Fix \(R\ge0\) and \(b\ge2\). Under all the geometric, integral finite-type and finite-ring requirements in \hyperref[note-joint-period]{the preceding construction (\S\ref*{note-joint-period})}, there exists one knot \(L\) such that no nonzero polynomial over \(\mathbb Q(t,M)\) with at most \(b\) monomials vanishes at \[
+                \big(f_n,f_{n+1},\ldots,f_{n+R}\big),
+         \qquad f_i=J_i(L;t^4),\quad M=t^{2n},
+\] for infinitely many positive indices \(n\). Both the polynomial and its coefficients may be chosen \textbf{after} the knot is known. There is no bound on the powers in a monomial, or on the numerator and denominator of a coefficient. The same conclusion holds for Laurent monomials by multiplying through by a common monomial.
+
+The knot may be taken from a family with bridge number bounded in terms of \(b\) and the finite-type cutoff alone, independently of \(R\). The assertion concerns reduced colors. For signed unreduced colors an equation valid on infinitely many indices restricts to infinitely many indices of one parity. On that parity each shifted entry is a nonzero scalar in \(\mathbb Q(t,M)\) times the reduced entry. This gives the same conclusion.
+
+For example with a fixed bound on total degree, take \(b\) at least the number of possible monomials. This rules out any such formula with a bounded interval of shifts. Every individual sequence still has some linear recurrence by \href{https://arxiv.org/pdf/math/0309214v3\#page=3}{Garoufalidis and Lê}.
+
+\Needspace{90pt}\subsection{2. Sums of spanning sets}\label{joint-avoid-sums-of-spanning-sets}
+
+\textbf{Lemma.} Let \(S_1,\ldots,S_H\) be nonempty subsets of a finite-dimensional rational vector space \(V\), each affinely spanning \(V\). Then \[
+                S_1+\cdots+S_H=\{x_1+\cdots+x_H:x_i\in S_i\}
+\] is not covered by \(H\) proper affine hyperplanes.
+
+Suppose the product \(P\) of their affine equations vanishes on all the sums. Choose \(u_i,v_i\in S_i\) and apply the \(H\) differences \(F(x)\mapsto F(x+u_i)-F(x+v_i)\) at zero. The result is zero because every term is a value at a sum of the indicated kind. If \(\lambda_j\) are the nonzero linear parts, this difference equals \[
+                   \sum_{\pi}\prod_{i=1}^H\lambda_{\pi(i)}(u_i-v_i)
+\] summed over all permutations. Indeed in expanding the alternating sum every step must occur, once each since there are only \(H\) factors. Multilinearity and affine spanning give vanishing for all choices of difference vectors in \(V\). Taking all vectors equal to a vector \(x\) outside the finitely many kernels gives \(H!\prod_j\lambda_j(x)\ne0\). Such an \(x\) exists over the infinite field. This proves the lemma. Fewer hyperplanes cause no problem, by fixing unused summands and translating.
+
+\Needspace{90pt}\subsection{3. Residue classes provide the spanning sets}\label{joint-avoid-residue-classes-provide-the-spanning-sets}
+
+Use \(H=\binom b2\) distinct odd primes \(p>R+1\) avoiding \(h\) in \hyperref[note-joint-period]{the periodic construction (\S\ref*{note-joint-period})}. There the choices of \(d,h\) can be made before choosing the primes. Put \[
+         z_p(n)=4 g_p\big(2^d(n-1)+1\big),\quad
+         S_p=\{(z_p(n+i))_{i=0}^R:n\bmod p\}.
+\] Each \(z_p\) is rational, nonconstant and \(p\)-periodic, since \(2^d\) is invertible modulo \(p\). For a primitive \(p\)th root \(\xi\) the sum \(\sum_{j=0}^{p-1}z_p(j)\xi^j\) is nonzero. Otherwise its polynomial is a multiple of \(1+X+\cdots+X^{p-1}\) by irreducibility, making the data constant.
+
+An affine relation would make \(\sum_i u_i z_p(n+i)\) constant with rational \(u_i\) not all zero. Multiplying by \(\xi^n\) and summing over \(n\bmod p\) gives \(\sum_i u_i \xi^{-i}=0\). This is impossible since \(R<p-1\). Hence \(S_p\) affinely spans \(\mathbb Q^{R+1}\). The Chinese remainder theorem realizes every point of \(\sum_p S_p\) at arbitrarily large \(n\).
+
+\Needspace{90pt}\subsection{4. Where a proposed equation must fail}\label{joint-avoid-where-a-proposed-equation-must-fail}
+
+Combine equal monomials first, so that their exponent vectors \(e\) are distinct. Clear coefficient denominators. Each resulting coefficient is nonzero for all large \(n\) and has \(t\)-degree \(2a_e n+b_e\) there. Let \(x(n)=\sum_p(z_p(n+i))_{i=0}^R\). By (4) in \hyperref[note-joint-period]{the degree calculation (\S\ref*{note-joint-period})}, the degree of the term with exponent vector \(e\) is \[
+         2a_e n+b_e+\sum_{i=0}^R e_i
+                      \big(A(n+i)^2+B(n+i)+C_0\big)+e\cdot x(n).
+\] For each pair of terms, if the quadratic or linear coefficients differ, the degrees differ for all sufficiently large \(n\) since \(x(n)\) stays bounded. Otherwise equality of degrees requires \(x(n)\) to lie in a proper affine hyperplane with normal \(e-e'\). There are at most \(H\) such hyperplanes. By the lemma and the Chinese remainder theorem, there is a progression of arbitrarily large indices avoiding all of them. The term of largest degree is unique there, so the proposed sum is nonzero.
+
+This argument gives a progression, whereas the theorem excludes vanishing even on an infinite subsequence elsewhere. That last inference uses \hyperref[note-joint-sparse]{subsection 2 of the support calculation (\S\ref*{note-joint-sparse})}. After denominators are cleared, every Taylor coefficient of the expression at \(t=1\) is a polynomial in the index \(n\). Infinitely many exact zeros would give zero on every progression. This proves the theorem.
+
+\textbf{Boundary of the obstruction.} The proof makes the bounded periodic term useful even when the unknown coefficients absorb all constant offsets. It says nothing about polynomial relations restricted to \(V=1\). The knots constructed here have a specified finite order of contact with one. A proof using the exact identity as an essential hypothesis would bypass this obstruction.
+
+\Needspace{90pt}\subsection{5. Comparing colors that grow at different rates}\label{joint-avoid-comparing-colors-that-grow-at-different-rates}
+
+\textbf{Affine input theorem.} Replace the interval of shifts by any fixed list of \(k\ge1\) distinct integer affine functions \[
+             r_i(n)=a_i n+b_i,\qquad a_i>0.
+\] The conclusion of subsection 1 holds, with a bridge bound allowed to depend on \(k\) as well as on \(b\) and the cutoff. We take \(n\) sufficiently large for all colors to be positive. For example, one can include \(n\), \(2n-1\) and \(2n+1\) in the same equation.
+
+A single cyclic translate argument no longer applies to this list. We vary the numerator that determines the position of the nearest odd integer in the pretzel degree. The resulting Fourier equations separate translations first and dilations second.
+
+Use \(H=\binom b2\) blocks. In each block choose one prime \(p\) for each \(u=1,\ldots,k\). All primes across all blocks are distinct, greater than \(k\), prime to \(2h\) and as large as required below. Replace the corresponding pretzel by \[
+                P_{p,u}=P(-1-2hu,1+hu,1+h(p-u)).
+\] Use the same \(h\) and doubling count \(d\) throughout. The finite ring and filtration proofs are unchanged. The signed determinant expression now equals \(-1-4hu-h^2u(p+u)\), and each summand still gives a strictly negative second Conway coefficient.
+
+For clarity put \(G_p(x)=\min_{v\ {\rm odd}}(2x-pv)^2\). In the \hyperref[note-joint-period]{degree computation (\S\ref*{note-joint-period})}, the hypothesis \(|r|>s\) still holds, and \(s+t'-2=hp\). The upper unreduced degree in the variable of Lee and van der Veen at dimension \(l\) is \[
+    2h(u+u^2/p)l^2+(2-4hu)l+hp/2-2-\frac{h}{2p}G_p(ul).
+\] The adequate lower end has the same coefficient \(-2(2+hp)\) as before. Thus the reduced breadth in \(q\) has quadratic coefficient \(1+h(p+u+u^2/p)/2\) and periodic part \(-hG_p(ul)/(8p)\) up to a constant. After the doublings and conversion to \(t\), the vector contributed by this prime is a nonzero rational multiple of \[
+     \big(G_p(u(A_i n+B_i))\big)_{i=1}^k,\qquad
+          A_i=2^d a_i,\quad B_i=2^d(b_i-1)+1,
+\] up to constants. The degree outside the periodic part remains polynomial.
+
+\textbf{One block spans.} Suppose a rational linear form with coefficients \(w_i\) is constant on the sum of the \(k\) sets of values contributed by one block. By varying one residue at a time it is constant separately at each prime. Define \[
+         D=\operatorname{lcm}_i A_i,\qquad d_i=D/A_i,\qquad t_i=d_iB_i .
+\] Take \(p>kD\) and a primitive \(p\)th root \(\xi\). Multiply the asserted constant by \(\xi^{uDn}\) and sum over \(n\bmod p\). In term \(i\) change variables to \(x=u(A_i n+B_i)\), so the multiplier becomes \(\xi^{d_i x-u t_i}\). The cyclic second difference of \(G_p\) is \[
+      G_p(x+1)-2G_p(x)+G_p(x-1)=8-8p\,{\bf1}_{x=0},
+\] as follows from \(G_p(x)=(2x-p)^2\) on \(0\le x<p\). At frequency \(d_i\) this gives the Fourier sum \(8p/(2-\xi^{d_i}-\xi^{-d_i})\). Consequently \[
+          \sum_i\frac{w_i X^{-u t_i}}{2-X^{d_i}-X^{-d_i}}=0
+                         \quad\text{at }X=\xi .                  \tag{1}
+\] Clear the denominators and multiply by a power of \(X\). The degree is bounded by \(2k\max_i|t_i|+2\sum_i d_i\), independently of \(w\). Choose every prime with \(p-1\) greater than this bound. Irreducibility of the cyclotomic polynomial promotes (1) to an identity over \(\mathbb Q(X)\), one for each \(u\) even though the corresponding primes differ.
+
+These identities are the first \(k\) positive power sums with weights \(w_i/(2-X^{d_i}-X^{-d_i})\) at nonzero nodes \(X^{-t_i}\). Group equal nodes and use the Vandermonde determinant. Each group has weight zero. Within one group the \(d_i\) are distinct, since equality of both \(d_i,t_i\) would repeat an affine function. The factors \[
+            (2-X^{d_i}-X^{-d_i})^{-1}=-X^{d_i}/(1-X^{d_i})^2
+\] have distinct orders at zero. Taking the lowest surviving power forces all \(w_i=0\). This proves the spanning assertion.
+
+Apply subsection 2 to the \(H\) block sums. The proof of subsection 4 goes through with a polynomial in \(r_i(n)\) in each coordinate, since substitution of an affine index preserves Taylor polynomiality. For the signed convention again fix parity when removing the quantum dimensions, then use polynomiality of the resulting reduced equation. The construction has \(kH\) pretzels, giving the stated bridge bound.
+
+\Needspace{90pt}\subsection{6. Preserving prescribed information about another knot}\label{joint-avoid-preserving-prescribed-information-about-another-knot}
+
+\textbf{Local consequence.} Given any knot \(K_0\), a finite-type cutoff and a finite list of finite-ring observations as in subsection 1, we can retain the data of \(K_0\) and exclude the same equations as in subsection 5. We can keep the Alexander polynomial and smooth concordance class of \(K_0\) exactly. Here we allow connected sums and make no claim of a genus-one or prime representative.
+
+Take \(K_0\#L\). Its reduced degrees add. The degree of \(K_0\) agrees eventually with a polynomial on each class of some fixed period by \href{https://arxiv.org/pdf/1005.4580v4\#page=3}{Garoufalidis, Theorem 1.1(a)} applied to the \(q\)-holonomic sequence. The colors are nonzero since the reduced value at one is one. Passing between variables or subtracting the degree of the quantum dimension preserves eventual quasi-polynomiality. Choose the new primes coprime to this period. On one fixed progression modulo the period all the old degree contributions at the affine inputs are polynomial, and the new residues still range independently. This gives a progression of nonvanishing as before. Taylor polynomiality again excludes an infinite set of zeros anywhere. Multiplicativity, sliceness and the filtration estimate for \(L-U\) give the other claims.
+
+For instance, take the \hyperref[note-joint-integral]{integral approximants (\S\ref*{note-joint-integral})} with \(V-1\) of order \(N+1\) and color-three fifth coefficient \(640\). Use cutoff at least \(N+1\). At stage \(N\) one can exclude all equations of at most \(N\) terms on the union of the first \(N\) lists in any enumeration of the finite affine lists. The new knots retain the ordinary order and converge to the very same integral finite-type limit as before. There is no inference that the limit itself lacks a recurrence. Each exclusion uses a degree at infinity, which is not controlled by agreement to finite order at one.

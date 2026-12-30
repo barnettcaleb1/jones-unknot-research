@@ -1,0 +1,57 @@
+\papersection{Reading one color from closed manifolds}{Reading an individual color from closed manifolds}{torus-moments}
+What survives if we take a closed manifold invariant, adding together the values of every color in its surgery formula? At prime order the different multiplicities in the sum are enough to label every color, even in the presence of coincidences.
+
+\Needspace{90pt}\subsection{1. One operation on knots}\label{torus-moments-one-operation-on-knots}
+
+Let \(p\) be an odd prime, \(\xi=\exp(2\pi i/p)\) and \(m=(p-1)/2\). For \(s\ge0\) let \(K^{\# s}\) be the connected sum of \(s\) copies of \(K\), using the unknot at \(s=0\). Consider ordinary normalized values \[
+                 a_s=\tau_p^{SO(3)}(S^3_0(K^{\# s})).
+\] The \hyperref[note-gal-cgp]{zero-surgery sum (\S\ref*{note-gal-cgp})} gives \[
+       a_s=\sum_{i=1}^m w_i \lambda_i^s,\qquad
+       w_i=\frac{2-\xi^i-\xi^{-i}}p,\qquad \lambda_i=J_i(K;\xi).
+                                                                    \tag{1}
+\] Indeed reduced colors multiply, and opposite residues are identified. Every \(w_i\) is positive in the given embedding and \(a_0=1\). Even at a repeated value of \(\lambda_i\) there is no cancellation of weights. Every \(\lambda_i\) is nonzero by reduction modulo \(\xi-1\).
+
+\Needspace{58pt}\textbf{Theorem.} The values \(a_s\) for \(0\le s<2m\) determine every labelled \(\lambda_i\). Moreover let \[
+                 M_p=\left.(1-Z)\sum_{s\ge0} a_s Z^s\right|_{Z=1},
+                                                                    \tag{2}
+\] where the evaluation is by rational continuation. For every integer \(k\) prime to \(p\), \[
+       -\operatorname{Tr}_{\mathbb Q(\xi)/\mathbb Q}(\xi^{-k} M_p)
+         =\begin{cases}
+                1 & J_{|k|}(K;\xi)=1,\\
+                0 & \text{otherwise}.
+           \end{cases}                                             \tag{3}
+\] In particular \(V_K=1\) identically if and only if the trace test with \(k=2\) gives one at infinitely many primes.
+
+For comparison \href{https://www.preprints.org/manuscript/202612.2191}{Joha, Proposition 6.3a} reconstructs the first \(m\) colors using \(m\) reciprocal surgeries in arithmetic progression with step prime to \(p\). The operation here keeps slope zero and varies the number of summands. The index \(s\) counts summands, without changing the framing.
+
+\Needspace{58pt}\textbf{Proof.} Group (1) by distinct values \(\lambda\) and put \(w(\lambda)=\sum_{\lambda_i=\lambda} w_i\). Then the generating function is \(\sum_\lambda w(\lambda)/(1-\lambda Z)\). It has numerator degree less than \(m\) and denominator degree at most \(m\) with denominator one at zero. Two such functions agreeing in the first \(2m\) coefficients coincide by cross multiplication. Partial fractions determine each node and total weight.
+
+To decode a weight, use \(\operatorname{Tr}(\xi^a)=p\,\mathbf1_{p\mid a}-1\). For any subset \(S\) of the chosen representatives and \(p\nmid k\), \[
+       -\operatorname{Tr}\left(\xi^{-k}\sum_{i\in S}w_i\right)
+                 =\sum_{i\in S}\left(\mathbf1_{i=k}+\mathbf1_{i=-k}\right),
+                                                                    \tag{4}
+\] with comparisons modulo \(p\). This recovers exactly the members of each block. Equation (2) picks the weight at \(\lambda=1\). The ordinary polynomial conclusion follows since a nonzero Laurent polynomial cannot vanish at infinitely many roots.
+
+\Needspace{90pt}\subsection{2. How much dimension is lost?}\label{torus-moments-how-much-dimension-is-lost}
+
+The \(m\) by \(m\) matrix \((a_{r+s})_{0\le r,s<m}\) has rank equal to the number of distinct nodes. Factor it as the rectangular Vandermonde matrix on those nodes times the diagonal weight matrix times the transpose of the first matrix. The first map has full column rank and the last full row rank. No positivity of the complex bilinear form itself is required.
+
+If every color is one this rank is always one. Otherwise, for all sufficiently large primes it is \[
+                             (p-1)/2-\delta_K                         \tag{5}
+\] for a fixed integer \(\delta_K\ge0\). Indeed \hyperref[note-torus-colors]{the collision theorem (\S\ref*{note-torus-colors})} gives the same finite rational pairs at every such prime. To define \(\delta_K\), group all directions in that finite list by equality of their formal series. Delete direction zero and identify opposite directions. For each remaining nonempty block add its cardinality minus one. Distinct rational directions up to sign remain distinct up to sign outside a finite set of primes. There are no further identifications. In particular a failure of propagation from the ordinary color would require \(\delta_K\ge1\). A positive defect by itself does not specify which colors coincide.
+
+\Needspace{90pt}\subsection{3. Which projections have an integral lift?}\label{torus-moments-which-projections-have-an-integral-lift}
+
+Assume some color is nontrivial. Let \(\mathcal D\) consist of the \textbf{positive rational} directions \(r\) satisfying \(B(h,rh)=1\) in the notation of the collision theorem. It contains one and is finite. Then at every sufficiently large prime \[
+                    p M_p=\sum_{r\in\mathcal D}(2-\xi^r-\xi^{-r}),   \tag{6}
+\] with rational exponents reduced modulo \(p\). These terms have disjoint pairs of nonzero residues.
+
+A single element of the integral Habiro ring gives the values \(p M_p\) by matched evaluation at infinitely many primes \textbf{if and only if} every member of \(\mathcal D\) is an integer. Sufficiency follows from (6). For necessity the Taylor series of such an element must equal \[
+                      \sum_{r\in\mathcal D}(2-q^r-q^{-r}).           \tag{7}
+\] Indeed the rational exponents are \(p\)-integral for all sufficiently large primes, so their binomial expansions evaluate at \(\xi\) to the powers in (6), by continuity from integer exponents. A first differing Taylor coefficient would be a unit at all sufficiently large primes. Its term would dominate the tail, contrary to the assumed equality.
+
+If \(r\) is not an integer, choose a prime \(\ell\) at which \(r\) has negative valuation. Apply a polynomial with integer coefficients in \(q\,d/dq\) killing all the distinct exponents of (7) except \(r\). Use the product of the linear factors for the others with denominators cleared. The operator preserves integral Taylor coefficients at one. It leaves a nonzero rational multiple of \(q^r\). But the coefficient \(\binom rj\) has \(\ell\)-adic valuation \(jv_\ell(r)-v_\ell(j!)\) tending to minus infinity, impossible.
+
+The real size of (2) makes the same distinction. If the directions are integral, \(p^3 M_p\) tends to \(4\pi^2\sum_{r\in\mathcal D} r^2\). If a reduced fraction \(a/b\) with \(b>1\) occurs, then \(M_p\) has order \(1/p\) with upper and lower bounds by positive constants times \(1/p\). In fact its representative divided by \(p\) is \(a/(bp)+j/b\) modulo one with \(j\) nonzero modulo \(b\) for all large \(p\). Hence that one nonnegative numerator in (6) stays bounded away from zero. If all colors are one, the separate answer is \(M_p=1\).
+
+This gives a closed-manifold description of the missing implication. When the rank grows as in (5), does the Fourier coefficient in (3) for \(k=2\) eventually vanish? The identification of the coefficient does not imply its vanishing. The case of constant rank one still requires detection by the full sequence.

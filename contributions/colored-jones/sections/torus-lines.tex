@@ -1,0 +1,59 @@
+\papersection{Multiplicative lines}{Integral series on multiplicative lines}{torus-lines}
+We ask when two dimensions that vary independently can give the same value. The key fact about an integral power series works in any number of variables. A nonlinear cone of exceptional directions would be possible for a series over the rationals. Integrality makes every component of this cone linear.
+
+\Needspace{90pt}\subsection{1. Directions and rational subspaces}\label{torus-lines-directions-and-rational-subspaces}
+
+Work over a number field \(E\). Allow a finite set of rational primes to be inverted in its integers, giving a ring \(R\). Take \[
+          F\in R[[X_1,\ldots,X_n]],\qquad
+          [a](T)=\big((1+T)^{a_i}-1\big)_{i=1}^n .
+\] A direction \(a\) over a characteristic-zero extension of \(E\) is a zero direction if \(F([a](T))=0\) as a formal series. A rational subspace means a linear subspace defined over \(\mathbb Q\). Its integral lattice has a basis extendible to a basis of \(\mathbb Z^n\), since the quotient is torsion free. If the columns of a matrix \(B\) give such a lattice basis for \(V\), the corresponding formal subtorus is parametrized by \[
+                1+X_i=\prod_j(1+U_j)^{B_{ij}}.
+\] A different basis changes variables invertibly. Write \(F|_V\) for the restricted series. This is zero exactly when all directions in \(V\) are zero directions. Indeed after the invertible formal logarithm change of coordinates these directions are ordinary lines and each homogeneous part can be tested separately.
+
+\Needspace{58pt}\textbf{Theorem.} The zero directions are a finite union of rational subspaces. More generally let \(F_1,\ldots,F_s\) be such series. Then \[
+      \left\{(a,c):\sum_{i=1}^s c_i F_i([a](T))=0\right\}
+           =\bigcup_{V\in\mathcal V} V\times
+              \left\{c:\sum_i c_i F_i|_V=0\right\}                    \tag{1}
+\] for some finite list \(\mathcal V\) of rational subspaces. The equations on \(c\) in each product are linear over \(E\).
+
+For Laurent polynomials this rationality of the exponential tangent cone is \href{https://arxiv.org/pdf/0902.1250v1\#page=16}{Dimca, Papadima and Suciu, Lemma 4.3}. Their proof groups a finite support by equal exponents. The argument here uses integrality to handle infinite support.
+
+For example \(\log(1+X_1)\log(1+X_2)-\log(1+X_3)^2\) has a quadratic cone of zero directions. Its coefficients need denominators at infinitely many primes.
+
+\Needspace{90pt}\subsection{2. Detecting a second direction}\label{torus-lines-detecting-a-second-direction}
+
+For a vector \(b\) let \(\partial_b=\sum_i b_i(1+X_i)\partial_{X_i}\). Suppose \(a\) is algebraic and \(F([a])=0\). Take a Galois number field containing \(E\) and every \(a_i\). For \textbf{every} automorphism \(\sigma\) over \(\mathbb Q\) we claim \[
+                         (\partial_{\sigma a} F)([a])=0.             \tag{2}
+\] There is no requirement that \(\sigma\) fix the coefficients of \(F\).
+
+Choose arbitrarily large unramified primes \(p\) and a prime above each with Frobenius \(\sigma\), avoiding all fixed denominators. This uses \href{https://arxiv.org/pdf/1803.02823\#page=1}{Chebotarev as stated by Thorner and Zaman, §1.1}, choosing a prime above \(p\) within its orbit. Modulo that prime, \[
+                          \partial_a^p=\partial_{\sigma a}.
+\] Indeed the coordinate operators commute, and each satisfies \(D_i^p=D_i\) by applying it to powers of \(1+X_i\) and using Fermat's theorem. Testing on polynomials suffices by continuity. After \(T=e^z-1\) the vanishing hypothesis is equivalent to \((\partial_a^lF)(0)=0\) for every \(l\ge0\). For fixed \(j\) reduce the identity with \(l=p+j\). It gives \[
+                     (\partial_a^j\partial_{\sigma a} F)(0)
+                                 \equiv0.
+\] This fixed algebraic number reduces to zero infinitely often, so equals zero. Varying \(j\) proves (2).
+
+There is also a coefficient check, useful for tracking denominators. For \(u=a_i\) and \(0\le l\le j<p-1\), removing \(p\) from the denominator gives \[
+             p\binom{u}{p+l}\equiv (u-u^p)\binom ul
+                        \equiv(u-\sigma u)\binom ul .               \tag{3}
+\] The first \(p\) numerator factors give \(u^p-u\), and the denominator after removing \(p\) gives \(-l!\) by Wilson's theorem. Multiply the coefficient of \(T^{p+j}\) in \(F([a])\) by \(p\). Only monomials with one selected factor of degree at least \(p\) can contribute modulo the prime. There is at most one such factor. Formula (3) replaces it by \((u-\sigma u)(1+T)^u\) at degree lowered by \(p\). Summing the choices gives \([T^j](\partial_{a-\sigma a}F)([a])\) in the reduction. This proves the same conclusion since \(\partial_a\) differentiates along the original line.
+
+Apply (2) again to the differentiated series. It is still integral away from finitely many primes. We obtain vanishing for every mixed derivative in the directions \(\sigma a\). In logarithmic coordinates these are ordinary constant directional derivatives. Taylor's formula gives vanishing on the span of \(\{\sigma a\}\). This is the smallest rational subspace containing \(a\). Its equations can be put into unique reduced row echelon form, which is fixed by Galois.
+
+\Needspace{90pt}\subsection{3. Getting one finite list}\label{torus-lines-getting-one-finite-list}
+
+In (1) the left side is algebraic. Each coefficient is a polynomial in the entries of \(a,c\), and the ideal generated by these polynomials is finitely generated. Work first over \(\overline{\mathbb Q}\). Let \(D\) be one irreducible component and \(V\) the smallest rational subspace containing its projection to the \(a\) coordinates.
+
+We need a dense set of algebraic points of \(D\) at which the smallest rational subspace containing the individual \(a\) is already \(V\). We include the argument since avoiding a countable union of closed sets by uncountability would not give algebraic points.
+
+Choose any nonempty principal open of \(D\). Its coordinate ring \(S\) can be defined over a number field \(L\) by adjoining the inverse of the defining function. Use \href{https://stacks.math.columbia.edu/tag/00OW}{Noether normalization} to make \(S\) finite integral over a polynomial ring \(L[z_1,\ldots,z_d]\). Choose a basis of the finite field extension of fractions. The matrices for multiplication by the \(n\) coordinate functions \(a_i\) have one common polynomial denominator. For every rational linear form \(\ell\) not identically zero on \(V\), multiplication by \(\ell(a)\) has nonzero determinant. After clearing denominators its numerator has degree bounded by one fixed \(B\), independently of \(\ell\). Increase \(B\) to bound the common denominator as well, with \(B\ge1\).
+
+Choose an algebraic number \(\theta\) of degree over \(L\) larger than \((B+1)^d\) and specialize \(z_i=\theta^{(B+1)^{i-1}}\). No nonzero polynomial over \(L\) of those degrees vanishes there, by uniqueness of base-\((B+1)\) expansion. There is a point above this specialization by integrality. At that point every specified \(\ell(a)\) is nonzero. Indeed the characteristic polynomial of its multiplication matrix gives a relation in the localized ring with nonvanishing constant term. If \(d=0\) the same argument uses constant matrices. This proves the density assertion.
+
+At each of these points apply subsection 2 to the single series \(\sum c_i F_i\), adjoining the algebraic \(c_i\) to the coefficient field. The relation holds on \(V\). The condition on \(c\) is closed, so it holds on all of \(D\). This places \(D\) in the corresponding product on the right of (1). The reverse inclusion is by definition. There are finitely many irreducible components, so (1) follows. Polynomial ideal containment up to radical gives the same equality over every characteristic-zero extension.
+
+\Needspace{90pt}\subsection{4. A finite rank test}\label{torus-lines-a-finite-rank-test}
+
+Suppose the \(F_i\) are linearly independent over \(E\). There is a finite list of \textbf{proper} rational subspaces and an integer \(B\) such that outside this list the first \(B+1\) coefficients of the one-variable series \(F_i([a])\) give a matrix of column rank \(s\). The same assertion holds after reduction at \textbf{every} sufficiently large residue characteristic, for every \(a\) over the residue field. Only these initial coefficients are reduced.
+
+Indeed the locus of smaller rank is the common zero locus of all maximal minors, so finitely many suffice. Formula (1) identifies it with the union of those \(V\) admitting a nonzero relation. The full space admits none. For the reduction, take products of one defining linear form from each listed subspace, using all choices from finite systems of equations. Their simultaneous vanishing defines the union. A power of each product lies in the ideal of the finite minors by the \href{https://stacks.math.columbia.edu/tag/00FS}{Nullstellensatz}. Exclude the primes in the denominators of these identities and take \(p>B\). This proves the implication we will use. The converse follows by restricting the minors to each subspace before reducing. For an empty union use the product one.

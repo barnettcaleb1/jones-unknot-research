@@ -1,0 +1,63 @@
+\papersection{A uniform integral estimate}{Uniform control of cancellation on the circle}{spectral-growth}
+Several terms of an algebraic sum can have identical modulus on an entire arc. When several integer exponents vary, a sequence can approach a direction of exact cancellation arbitrarily slowly. We prove an estimate that allows both phenomena. It uses logarithmic differentiation on a fixed curve. It will let us compare an observed Mahler measure with a function of the braid spectra.
+
+\Needspace{90pt}\subsection{1. Statement}\label{spectral-growth-statement}
+
+Let \(X\) be a compact connected Riemann surface, \(t\) a nonconstant meromorphic function and \(\nu\) the lift of probability measure on \(|t|=1\), averaging over the sheets. Use nonzero meromorphic functions \(u_1,\ldots,u_b\) whose divisors are linearly independent over \(\mathbb Q\). Write \(u^a=\prod_l u_l^{a_l}\). Fix nonzero meromorphic \(c_1,\ldots,c_s\). Consider \[
+               F_i=c_i u^{a_i},\qquad
+               P=\sum_{i=1}^s F_i,\qquad a_i\in\mathbb Z^b .
+\] Vary all the vectors \(a_i\) independently. Require that no nonempty subsum vanish identically, including the whole sum. No separation of the vectors is assumed.
+
+\Needspace{58pt}\textbf{Theorem.} There are \(\epsilon>0\) and \(C<\infty\) depending only on the fixed data for which \[
+ \int \left(\frac{\max_i |u^{a_i}|}{|P|}\right)^\epsilon d\nu+
+ \int \left(\frac{|P|}{\max_i |u^{a_i}|}\right)^\epsilon d\nu\le C.       \tag{1}
+\] Thus \(\log|P|-\max_i\log|u^{a_i}|\) has bounded norm in every finite \(L^p\), \(p\ge1\). In particular the set where cancellation costs \(h>0\) units of logarithmic size has measure at most \(C e^{-\epsilon h}\). The constants are existential.
+
+An identically vanishing subsum could consist of the two fastest terms with opposite coefficients. These must first be deleted. Also the divisor independence matters. Powers of a constant phase of infinite order can approach one with arbitrarily small error on the entire curve.
+
+\Needspace{90pt}\subsection{2. Logarithmic derivatives on a fixed curve}\label{spectral-growth-logarithmic-derivatives-on-a-fixed-curve}
+
+Put \(D=d/dt\). If \(f\) is a nonzero meromorphic function of pole degree at most \(N\), \(N\ge1\), then for \(0<p<1\), \[
+               \int |Df/(N f)|^p\,d\nu=O_{X,t,p}(1).                     \tag{2}
+\]
+
+Here are details, including the dependence on the degree. Fix a smooth metric. First \(\|df/f\|_{L^1(X)}=O_X(N)\) for area measure. Otherwise divide such forms by their area \(L^1\) norms along a sequence where these norms divided by \(N\) tend to infinity. On any fixed relatively compact coordinate disc with coordinate \(z\) subtract the simple poles \[
+                 \sum_{a}\operatorname{ord}_a(f)\frac{dz}{z-a}
+\] in that disc, divided by the same norm. Their total \(L^1\) norm on a smaller closed disc tends to zero, since the integral of \(|z-a|^{-1}\) there is uniformly bounded and the total absolute order is at most \(2N\). The remaining holomorphic forms have bounded local \(L^1\) norms, hence are uniformly bounded with all derivatives on smaller discs by the mean value and Cauchy estimates. A finite cover and a subsequence give convergence in area \(L^1\) to a global holomorphic one-form of norm one. Yet \(df/f=2\partial\log|f|\) is orthogonal to every holomorphic form \(\eta\) in the sense that \[
+                   \int_X(df/f)\wedge\overline\eta=0.
+\] Indeed integrate \(2d(\log|f|\,\overline\eta)\) outside small discs around the divisor. The boundary terms tend to zero, since their size is \(O_f(r|\log r|)\) at radius \(r\). The same orthogonality holds in the limit, impossible by pairing the limit with itself. This proves the area bound.
+
+Around each point over the circle use a coordinate with \(t=t_0\exp(i z^e)\), where \(e\) is the local degree. Subtract the same simple poles on an outer coordinate disc. By the area bound the holomorphic remainder before normalization is \(O(N)\) on an inner disc. The lifted circle consists locally of straight rays with measure a constant multiple of \(|z|^{e-1}|dz|\). Rotate one of the lines to the real axis. Separate zeros and poles, then separate the points \(a\) by half-plane. For the points with \(\operatorname{Im}a\le0\), put \[
+                 S(z)=\frac{i}{N}\sum_a\frac{m_a}{z-a},\qquad
+                 m_a=|\operatorname{ord}_a f|.
+\] It has positive real part in the upper half-plane when the sum is nonempty, and \(|S(i)|\le2\). For \(0<p<1\), the positive harmonic function \(\operatorname{Re}(S^p)\) dominates \(\cos(\pi p/2)|S|^p\). Mapping the disc to the half-plane with center going to \(i\), use the mean value property and Fatou's lemma to obtain \[
+              \int_{\mathbb R}|S(x)|^p\frac{dx}{\pi(1+x^2)}
+                  \le 2^p/\cos(\pi p/2).
+\] Reflection gives the other half. Passing from \(d/dz\) to \(D\) costs \(O(|z|^{1-e})\) on this line. Its \(p\)th power times the measure density is bounded for \(0<p<1\). Summing the finitely many contributions proves (2), even for poles on the integration contour.
+
+\Needspace{90pt}\subsection{3. Eliminating separated terms}\label{spectral-growth-eliminating-separated-terms}
+
+Call a sequence of functions controlled here if for some \(p>0\) its \(p\)th absolute moments for \(\nu\) are bounded. A finite sum or product of controlled sequences is controlled by decreasing \(p\) and using Hölder. A sequence of quotients of meromorphic functions in fixed finite dimensional spaces, with numerator and denominator converging in those spaces to nonzero functions, is controlled together with its reciprocal. To see this clear fixed poles on each of finitely many coordinate discs. Near a zero of order \(k\) of a limiting denominator, the nearby denominators are the product of \(k\) linear factors and a holomorphic unit bounded away from zero on a smaller disc. This follows from the argument principle on an outer circle and the maximum principle for the quotient and its inverse. Use Hölder and the uniform line integral of \(|x-a|^{-p}\) for \(p<1\) on bounded intervals. This also proves the assertion for the numerator. Pole degrees of these quotients are bounded, since fixed spaces have common pole bounds and total zero degree equals total pole degree. We retain finite dimensional quotient representations when taking products, derivatives, sums and differences, checking that their limits are nonzero when an inverse is needed.
+
+Suppose along a sequence that all pairwise distances \(\|a_i-a_j\|\) tend to infinity. Allow each \(c_i\) now to be a varying quotient as above times an arbitrary nonzero scalar depending on the sequence index. We prove that eventually \(P\ne0\) and each marked ratio \(F_i/P\) is controlled \textbf{after passage to a subsequence}. More precisely every sequence of this kind admits such a subsequence. The one-term claim is immediate.
+
+Mark \(i\). Subtract \(a_i\) from all the vectors, leaving all ratios unchanged. Choose a fixed farthest index \(k\) on a subsequence, and set \(L=\|a_k\|\to\infty\). Apply the additive operator \[
+        T(f)=L^{-1}\big(Df-(DF_k/F_k)f\big)
+\] to \(P\). It kills term \(k\). For \(j\ne k\) put \(L_j=\|a_j-a_k\|\), and write \[
+ T(F_j)=F_j(L_j/L) B_j,\qquad
+ B_j=\sum_l \frac{a_{jl}-a_{kl}}{L_j}\frac{Du_l}{u_l}
+             +\frac1{L_j}\left(\frac{Dc_j}{c_j}-\frac{Dc_k}{c_k}\right).
+\] Pass to a subsequence so the finitely many directions converge. Each \(B_j\) has a finite dimensional quotient representation with nonzero limit. Indeed the scalar in each \(c\) disappears and the last term tends to zero in this representation. The first term has nonzero limit since a real linear dependence of the logarithmic differentials gives the same dependence of the divisors by residues. Rational independence implies real independence for this integer matrix.
+
+The induction hypothesis applies to the \(s-1\) surviving terms, with the possibly small numbers \(L_j/L\) absorbed as scalars. In particular \(T(P)\ne0\) eventually on this subsequence, so \(P\ne0\), and \(T(F_i)/T(P)\) is controlled. Now \(P\) and \(F_k\) have pole degrees \(O(L)\) by the common translation of the vectors and the bounded degrees of the coefficients. Thus \(T(P)/P\) is controlled by (2). The choice of the farthest term makes \(L_i/L=1\), so \[
+                 \frac{F_i}{P}
+                  =\frac1{B_i}\frac{T(F_i)}{T(P)}\frac{T(P)}{P}
+\] is controlled. A further subsequence for each of the finitely many marks proves the induction. The scalar freedom only enters the claim about \(F_i/P\). An unbounded inverse scalar would obstruct a conclusion about \(u^{a_i}/P\) at this step.
+
+\Needspace{90pt}\subsection{4. Returning to arbitrary exponents}\label{spectral-growth-returning-to-arbitrary-exponents}
+
+Go back to the fixed coefficients. From any sequence extract one where each pairwise difference is constant or has norm tending to infinity. Group indices with constant differences. Within each group one can factor out the monomial of a representative. The remaining coefficient is \textbf{fixed and nonzero} by the subsum assumption. The representatives are pairwise separated as in subsection 3. Apply its conclusion, then divide by each group's fixed coefficient and restore the fixed relative factors within the group. Each ratio \(u^{a_i}/P\) is controlled on a common subsequence.
+
+This implies a single uniform bound for some positive exponent. Otherwise for each integer \(n\ge1\) take an example with first integral in (1) at exponent \(1/n\) exceeding \(n\). The extracted subsequence has a bound at a fixed exponent \(p>0\), impossible since \(x^{1/n}\le1+x^p\) eventually on \(x\ge0\). The reverse ratio is at most \(\sum_i|c_i|\), which has some finite positive moment by local factorization. This proves (1).
+
+The elimination is related to the Wronskian method of \hyperref[note-multiplicity-cost]{the multiplicity bound (\S\ref*{note-multiplicity-cost})}. Here the target is an integral over a contour. Estimating just the divisor of a determinant would allow its scalar to become small. Choosing which term to kill at each step keeps the marked term at full scale.

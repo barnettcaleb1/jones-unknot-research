@@ -1,0 +1,49 @@
+\papersection{Products of moving colors}{Independence among colors of one knot}{torus-products}
+\Needspace{90pt}\subsection{1. Relations involving few colors}\label{torus-products-relations-involving-few-colors}
+
+Let \(K\) have at least one reduced colored polynomial different from one. Fix a positive integer \(s\). There is a finite set \(E_s\subset\mathbb Q\), depending on \(K\) and \(s\), with the following property.
+
+For every sufficiently large prime \(p\), every \(m=p^b\) with \(b\ge1\) and every primitive \(m\)-th root \(\zeta\), take at most \(s\) positive dimensions \(n_i\) distinct modulo \(m\) up to sign. In any relation \[
+                 \prod_i J_{n_i}(K;\zeta)^{e_i}
+                       =\text{a root of unity},\qquad e_i\in\mathbb Z,
+                                                                    \tag{1}
+\] every dimension with \(e_i\ne0\) is congruent to an element of \(E_s\) modulo \(m\). There is \textbf{no bound} on the exponents \(e_i\). The right side is necessarily one. The relations are exactly the formal identities among the exceptional dimensions, read as rational directions.
+
+The same support conclusion holds over \(\mathbb Q(q)\) for distinct positive integer dimensions. In that case each active dimension belongs to \(E_s\) itself. We do not assert that one set works for every \(s\).
+
+\Needspace{90pt}\subsection{2. The polynomial degrees in the logarithm}\label{torus-products-the-polynomial-degrees-in-the-logarithm}
+
+Put \(B(h,z)=\mathcal J_K(e^h,e^z)\) as in \hyperref[note-torus-colors]{the collision theorem (\S\ref*{note-torus-colors})}. Its series in \(e^h-1,e^z-1\) is integral with constant one and zero linear part by the first factor in every positive Habiro term. Put \[
+                       P_j(r)=[h^j]\log B(h,rh).
+\] These even polynomials have unbounded degrees. Suppose otherwise. Then \(\log B(h,z)\) would have bounded degree in \(z\). In multiplicative variables the series \(G=\partial_z\log B\) is integral, since it is the Euler derivative of a unit divided by that unit. A fixed power of the Euler operator in the second variable kills \(G\). Modulo every large prime the \(p\)-th power of this operator is the operator itself. Thus \(\partial_zG=0\) modulo each such prime and therefore in characteristic zero. Evenness of \(\log B\) gives \(G=0\). Since \(B(h,h)=1\), this would give \(B=1\), contrary to the hypothesis.
+
+Only integrality of the logarithmic derivative entered this argument. The formal logarithm can itself have unbounded denominators.
+
+\Needspace{90pt}\subsection{3. Comparing affine inputs}\label{torus-products-comparing-affine-inputs}
+
+Suppose \[
+                      \sum_i e_i P_j(a_i r+b_i)
+\] is constant in \(r\) for every \(j\), where \(a_i,b_i\) are rational, \(a_i\ne0\), and the inputs are distinct up to sign. We claim that all \(e_i=0\). By evenness take all \(a_i>0\). For each distinct slope \(a\) write \[
+                         M_k(a)=\sum_{a_i=a} e_i b_i^k .
+\] We show by induction on \(k\) that every \(M_k(a)\) is zero. Take \(P_j\) of degree \(D>k\) and compare coefficients of \(r^{D-k}\). Terms of degree below \(D\) in \(P_j\) involve only earlier moments and vanish in the sum. Dividing out the leading coefficient and \(\binom Dk\) leaves \[
+                             \sum_a a^{D-k}M_k(a)=0.
+\] The same computation starts the induction at \(k=0\). As \(D\) grows through an unbounded sequence, a largest positive \(a\) with nonzero coefficient would dominate after division by \(a^{D-k}\). Hence every coefficient vanishes. Within each slope the \(b_i\) are distinct. Vandermonde inversion now gives the claim.
+
+\Needspace{90pt}\subsection{4. Applying the relation lattice}\label{torus-products-applying-the-relation-lattice}
+
+Apply \hyperref[note-torus-relations]{the relation theorem (\S\ref*{note-torus-relations})} to the units with logarithmic coordinates \(B(h,z_i)\), with a common \(h\) and separate \(z_i\). Use the exponent vector \((1,n_1,\ldots,n_l)\), \(l\le s\). Consider each rational space on its finite list that meets \(h=1\). The others cannot occur modulo all sufficiently large primes. Take the slice \(h=1\) and record all \textbf{constant} coordinate values on it in \(E_s\). Use the union for \(1\le l\le s\) and include their negatives. The finite linear systems specialize correctly as in the collision theorem.
+
+For a relation at the specified point, choose a space given by (1) of the relation theorem. The identity on this space gives the zero sum of the corresponding formal logarithms. No two color coordinates on its slice can be identically equal up to sign since the given dimensions are distinct modulo sign. If there are nonconstant coordinates, restrict to a rational affine line in the slice keeping every varying coordinate nonconstant and those inputs distinct up to sign. Indeed avoid the finitely many hyperplanes of equality in choosing a starting point, then the finitely many kernels in choosing a direction. The identity along this line gives the constant sums in subsection 3, after moving constant inputs to the other side. Hence every varying coordinate has exponent zero.
+
+The remaining relation is an identity of series on rational directions. Conversely such an identity evaluates at the prescribed root, since rational exponents are \(p\)-integral after finitely many exclusions and their binomial series give the indicated powers. Distinct rationals in the list stay distinct on reduction. This proves the assertion at roots. For the statement over \(\mathbb Q(q)\) specialize a fixed relation at arbitrarily large primes. A fixed integer congruent into a fixed rational list at infinitely many primes must itself belong to that list.
+
+\Needspace{90pt}\subsection{5. An alternative on the locus of ordinary equality}\label{torus-products-an-alternative-on-the-locus-of-ordinary-equality}
+
+If \(K\) has \(V_K=1\) and some higher color differs, all positive connected powers \(K^{\# d}\) also have ordinary polynomial one. For any fixed \(s\) and \textbf{any} \(s\) distinct integer dimensions above a threshold depending on \(K,s\), the vectors \[
+                       \big(J_{n_i}(K^{\# d};q)\big)_{i=1}^s
+                       \qquad(d=1,2,\ldots)
+\] are Zariski dense in the \(s\)-dimensional torus over \(\mathbb Q(q)\). Indeed different Laurent monomials evaluate on \(K\) to distinct nonzero nodes by the support assertion. A Laurent polynomial vanishing on the powers therefore has all coefficients zero by the Vandermonde determinant on those nodes. For \(b\) monomials, the first \(b\) positive powers already suffice. At prime power orders the same proof works outside \(E_s\) for dimensions distinct up to sign.
+
+Consequently propagation from ordinary equality is equivalent to the following condition. For each knot with \(V_K=1\), there is some fixed \(s\ge1\) and there are tuples of \(s\) distinct dimensions with minimum tending to infinity such that on each tuple the positive connected powers satisfy some nonzero polynomial equation over \(\mathbb Q(q)\). The equation may depend on the knot and tuple. The forward implication uses \(J_n=1\) and the reverse implication follows from density. This concerns powers of one knot. The \hyperref[note-joint-differential]{earlier independence theorem (\S\ref*{note-joint-differential})} used a different knot for each test and required \(V_K\ne1\).
+
+This alternative makes a particular proof strategy testable. An identity among a fixed number of high colors, even with coefficients and degree varying, would suffice if it persisted under connected powers of knots with ordinary value one. The hypothesis of ordinary equality gives an equation at dimension two only.

@@ -1,0 +1,48 @@
+\papersection{Adaptive patterns}{Allowing the pattern to change at each step}{winding-detect}
+\emph{At winding zero a change of local coordinate can obscure some colors. In even dimensions a denominator at the prime two protects the coefficient needed for descent. This lets one choose among patterns of different windings without prescribing an order in advance.}
+
+\Needspace{90pt}\subsection{1. A test on the crossing polynomial}\label{winding-detect-a-test-on-the-crossing-polynomial}
+
+Let \(P\) be a winding-zero knot pattern. Write \(z=y^2-1\). The \hyperref[note-winding-one]{first derivative (\S\ref*{note-winding-one})} has the form \(H_P(y)=B(z)\) with \(B(0)=0\), since each \(T_{2a}\) is even. In this section require \[
+             b=B'(0)\ne0,\qquad B(z)/b\in\mathbb Z_{(2)}[z],        \tag{1}
+\] where \(\mathbb Z_{(2)}\) allows odd denominators. For instance a nonzero multiple of \(1-T_2\) satisfies (1). The two same-sign crossings of an untwisted Whitehead clasp each separate windings \(1,-1\), and the remainder of the two oppositely directed longitudinal arcs can be drawn without crossings. Curls for framing contribute zero. This gives \(H_P=\pm(1-T_2)\). Composing by first taking an odd winding \((p,1)\) cable of the companion and then the Whitehead double replaces \(y\) in this polynomial by \(T_p(y)\), by the constant and linear terms of the two operators. Now \(T_p(y)^2-1=zU_{p-1}(y)^2\), with the square polynomial in \(z\) having integer coefficients and constant term \(p^2\). This gives nonlinear examples of (1) fixing the unknot.
+
+Let \(s=B(z)/b\) and let \(z=Z(s)=s+O(s^2)\) be the inverse series. Its coefficients are in \(\mathbb Z_{(2)}\) by successive coefficient comparison. For every \(m\ge1\) and \(i\ge1\), \[
+         [s^i]\,v_{2m}(\sqrt{1+Z(s)})\ne0,\qquad v_n=U_{n-1}/n.   \tag{2}
+\] Indeed the double-angle formula gives \[
+ v_{2m}(\sqrt{1+z})=\sqrt{1+z}\,v_m(1+2z).
+\] By \hyperref[note-winding-expand]{the Taylor formula (\S\ref*{note-winding-expand})}, the coefficient of \(z^j\) in the second factor is \[
+      \frac{4^j}{(2j+1)!}\prod_{a=1}^j(m^2-a^2).
+\] This is integral at two since \(\nu_2((2j+1)!)\le2j\), by summing the counts of multiples of powers of two. Its constant term is one. The coefficients \(\binom{1/2}{j}\) of the first factor have strictly decreasing valuations \(-j-\nu_2(j!)\). After substitution only \(j=i\) can attain the lowest valuation in degree \(i\), and its multiplier is one. This proves (2). For odd dimensions the square root factor is absent and this reasoning fails.
+
+\Needspace{90pt}\subsection{2. What one step costs}\label{winding-detect-what-one-step-costs}
+
+Start with \(K,L\) having different colored sequences. Use \(\mu,k,\ell\) from \hyperref[note-winding-expand]{the winding bound (\S\ref*{note-winding-expand})}. Apply \(P\) satisfying (1) to both, writing primes for the output data. We claim \[
+   \mu+1\le\mu'\le\mu+k,\qquad 1\le k'\le\mu'-\mu\le k.             \tag{3}
+\] Moreover, if the \textbf{input} agrees in any even dimension, then \(k'<k\).
+
+By \hyperref[note-winding-zero]{the highest derivative calculation (\S\ref*{note-winding-zero})} the evaluation difference on \((y-1)^j\) after insertion vanishes below order \(\mu+j\) and its coefficient there is \[
+                        j!\,\ell(H_P^j).
+\] Constants give zero. For \(j=k\) the coefficient is nonzero because \(H_P\) has a simple zero at \(1\) and \(\ell\) detects degree \(k\) in \(y-1\). This proves the bounds on \(\mu'\) and ensures the new sequences differ. The output leading functional kills all positive powers with \(j>\mu'-\mu\), giving the bound on \(k'\) by the finite Taylor description.
+
+If \(k'=k\), then \(\mu'=\mu+k\). Thus \(\ell\) kills \(1,H_P,\ldots,H_P^{k-1}\) and detects \(H_P^k\). Modulo \((y-1)^{k+1}\) these powers through \(k\) form a basis since \(s\) has an invertible linear term. Therefore \(\ell(f)\) is a fixed nonzero multiple of \([s^k]f(\sqrt{1+Z(s)})\). Equation (2) shows that the inputs already differ at order \(\mu\) in every even dimension.
+
+\textbf{Consequence.} Along an arbitrary sequence of these winding-zero operations, matched between the two inputs, at most \(k-1\) stages admit agreement in an even dimension. At a stage of degree \(d\), at most \(d-1\) such dimensions can agree because \(p(1)=0\). Hence at most \(\binom{k}{2}\) pairs of stage and even dimension agree. Eventually \(k\) stabilizes at some \(k_\infty\ge1\), and the order of the ordinary difference then grows by exactly \(k_\infty\) per stage. The linear simultaneous bound for \hyperref[note-whitehead-all]{Whitehead towers (\S\ref*{note-whitehead-all})} also handles odd dimensions and uses more information.
+
+\Needspace{90pt}\subsection{3. A single adaptive condition}\label{winding-detect-a-single-adaptive-condition}
+
+\Needspace{58pt}\textbf{Theorem.} Universal propagation from \(V=1\) to every color is equivalent to the following local statement. For each \(K\) with \(V_K=1\) there is at least one pattern \(P\) with \(P(U)=U\) and \(V_{P(K)}=1\) from the following list.
+
+\begin{itemize}
+\tightlist
+\item
+  Any pattern with absolute winding at least two.
+\item
+  Any winding-zero pattern satisfying (1).
+\item
+  One fixed absolute-winding-one pattern satisfying either hypothesis of \hyperref[note-winding-flow]{the iteration theorem (\S\ref*{note-winding-flow})}, for example the Mazur pattern.
+\end{itemize}
+
+If the colored sequence is the unknot's, the satellite formula gives ordinary equality for every pattern fixing the unknot. Conversely suppose propagation fails. Starting from such a knot compare with the unknot and choose a successful operation at every step. Distinctness persists. The degree \(k\) never increases by (3) and the nonzero-winding rule. Every winding-zero step strictly lowers it since ordinary equality holds at the input. After the last such step, or from the beginning if there is none, the polynomial \(D\) of \hyperref[note-winding-expand]{the winding bound (\S\ref*{note-winding-expand})} must vanish at all subsequent product windings. Only finitely many strict increases of absolute winding are possible. Hence the tail would repeat the fixed winding-one pattern indefinitely with ordinary equality, contradicting its iteration bound.
+
+Thus a failure distinguishable by some higher color entails a failure simultaneously resistant to the whole list. The fixed pattern in the last clause matters. Allowing arbitrary winding-one patterns would include the identity. We have no argument so far that even one listed operation must preserve ordinary polynomial one. A possible knot invisible to \emph{all} colors would still require a separate argument.

@@ -1,0 +1,80 @@
+\papersection{A basis from two doubles}{A basis from two consecutive Whitehead doubles}{torus-basis}
+\Needspace{90pt}\subsection{1. From one discrepancy to independent colors}\label{torus-basis-from-one-discrepancy-to-independent-colors}
+
+Take two knots with different colored Jones sequences. In a matching tower of untwisted Whitehead doubles we may choose the common clasp sign at each step. Denote the knots at stage \(a\) by \(K_a,L_a\), starting at stage zero. Put \[
+                    f_{a,n}(q)=J_n(K_a;q)/J_n(L_a;q).
+\] Let \(k\) be the degree in the squared dimension of the first Taylor coefficient distinguishing the original sequences, as in \hyperref[note-whitehead-all]{the simultaneous separation theorem (\S\ref*{note-whitehead-all})}.
+
+\Needspace{58pt}\textbf{Theorem.} After at most \(2(k-1)\) steps with chosen signs and two further steps with arbitrary signs, take this and the next stage. Call their indices \(a\) and \(a+1\). Every later consecutive pair works as well, regardless of the subsequent signs.
+
+\begin{itemize}
+\tightlist
+\item
+  All the \(f_{a,n},f_{a+1,n}\) for \(n\ge2\) are jointly multiplicatively independent in \(\mathbb Q(q)^\times\) modulo constants.
+\item
+  At every sufficiently large prime \(p\), put \(m=(p-1)/2\) and take the dimensions \[
+                              2,3,\ldots,m,p .
+  \] For a primitive \(p\)-th root \(\zeta\), the resulting \(2m=p-1\) values at the two stages are jointly multiplicatively independent modulo roots of unity. In the local field \(\mathbb Q_p(\zeta)\) their logarithms form a basis over \(\mathbb Q_p\). The prime bound can be taken uniform for all the consecutive pairs in this continuation.
+\end{itemize}
+
+The last dimension represents the residue zero. It belongs to the reduced sequence even though it is absent in the ordinary surgery sum. If \(L_0\) is the unknot then \(L_a\) is always the unknot. In particular a single discrepancy anywhere in the sequence gives two fixed knots with the stated basis property. We also describe its complex consequence.
+
+\Needspace{90pt}\subsection{2. Choosing signs to reach degree one}\label{torus-basis-choosing-signs-to-reach-degree-one}
+
+Use \(z=v-1\) and \(q=v^2\). Write \(\mu_i,k_i\) for the first order and its degree at stage \(i\). The \hyperref[note-whitehead-transfer]{descent calculation (\S\ref*{note-whitehead-transfer})} gives \(1\le k_{i+1}\le k_i\). The degree \(k_{i+1}\) and order \(\mu_{i+1}\) are independent of the \textbf{immediate} sign at \(i\). Indeed at each row \(l\) that sign changes the multiplier of the new Habiro difference by a unit of value \((-1)^l\) at \(v=1\). The order is the smallest weighted order of the rows and the degree is the largest index attaining it.
+
+Suppose \(k_i=k_{i+1}=d>1\). If also \(k_{i+2}=d\), the first distinguishing polynomial at \(i+1\) has to be proportional to \[
+                          C_d(x)=\prod_{r=1}^d(x-(2r-1)^2).
+\] In the basis \(B_l(x)=4^l\prod_{r=1}^l(x-r^2)\) the two coordinates at \(l=d,d-1\) of \(C_d\) are nonzero. The top one follows from monicity. For the second, after matching top coefficients subtract the sums of the roots. The odd squares have strictly larger sum for \(d>1\).
+
+Changing the sign at \(i\) reverses exactly one of these two coordinates of the new leading polynomial. They cannot be proportional to the specified pair for both choices. Thus one sign forces \(k_{i+2}<d\) regardless of the following sign. An immediate decrease also persists. After at most \(2(k-1)\) steps the degree is one and stays one. This is an existence argument using the data of the two knots. No fixed universal sequence of signs is required.
+
+\Needspace{90pt}\subsection{3. The first coefficient with free color}\label{torus-basis-the-first-coefficient-with-free-color}
+
+Once degree one has been reached, the order increases by exactly one at each step by the descent calculation. Suppose the current order is \(\mu\). Two steps later the difference of the first Habiro coefficients has order \(\mu\) and \textbf{every higher index} has strictly larger order by \hyperref[note-gal-band]{the two-step calculation (\S\ref*{note-gal-band})}, with its \(k=1\) and \(l=0\).
+
+Equivalently, for all pairs of stages in the theorem, with \(T=q-1\), \[
+ \frac{\mathcal J_{K_a}(q,y)}{\mathcal J_{L_a}(q,y)}
+       =1+c_a T^{s_a}(y+y^{-1}-2)+O(T^{s_a+1}),\qquad
+                  s_a=\mu_a-2,\qquad s_{a+1}=s_a+1.                \tag{1}
+\] Indeed \(s_a\) is the order two steps earlier, hence positive. Both knots are doubles and have Alexander polynomial one. Thus each joint series starts with one and all its coefficients in \(T\) are symmetric Laurent polynomials by \hyperref[note-gal-factorial]{the factorial argument (\S\ref*{note-gal-factorial})}. Division preserves these properties and \(c_a\) is a nonzero integer.
+
+In the next row of index one, only Habiro indices one and two enter. The coefficient of index one in the basis change is \(d_{11}=u_1+u_3\), of constant term four, and the multiplier \(-\omega_{\epsilon,1}\{1\}\) starts with \(\pm T\). The coefficient at index two in the input difference has strictly higher order. Thus \[
+                             c_{a+1}=\pm4c_a .                     \tag{2}
+\] For a uniform prime bound it therefore suffices to exclude two and prime divisors of the first \(c_a\).
+
+\Needspace{90pt}\subsection{4. Exact orders in dimension}\label{torus-basis-exact-orders-in-dimension}
+
+For a stage in the theorem suppress the stage index and put \(s=s_a\), \(c=c_a\). The coefficient of \(T^{s+l}\) in \(\log f_n(1+T)\) is a polynomial in \(n^2\) of degree at most \(\lfloor l/2\rfloor\). Indeed expand the logarithm of the free-color ratio first and substitute \(y=(1+T)^n\). Each monomial \(y^u\) contributes \(\binom{nu}{r}\) in degree \(r\) of its substitution. The symmetry removes all odd powers of \(n\). For \(l=2j\), \(j\ge1\), the coefficient of \(n^{2j}\) comes solely from (1) and equals \[
+                                  \frac{2c}{(2j)!}.                 \tag{3}
+\]
+
+Take distinct positive dimensions \(n_0=1,n_1,\ldots,n_d\). For each \(1\le j\le d\) take integral weights on the first \(j+1\) nodes \(n_i^2\) annihilating powers of degree below \(j\) with nonzero \(j\)-th moment \(M_j\). For example take the last row of the inverse of the matrix with rows indexed by nodes and columns by powers \(0,\ldots,j\), multiplied by its determinant. The last weight is nonzero by the smaller Vandermonde determinant. The resulting products satisfy \[
+          G_j=\prod_{i=0}^j f_{n_i}^{w_{ji}},\qquad
+          G_j(1+T)-1=\frac{2cM_j}{(2j)!} T^{s+2j}
+                                  +O(T^{s+2j+1}).                   \tag{4}
+\] The logarithm calculation gives the same first coefficient for the difference. All the products have integral Taylor series since the original polynomials are integral and have value one at one. At the next stage the orders are \(s+2j+1\). All \(2d\) orders are distinct, proving independence of the products by taking the least order used in a relation. The change of exponents is triangular and invertible over the rationals after dropping dimension one. This proves joint multiplicative independence for arbitrary finite sets of dimensions.
+
+\Needspace{90pt}\subsection{5. A local basis}\label{torus-basis-a-local-basis}
+
+Choose \(p\) as in (2) and take \(d=m\), listing \(n_i=i+1\) for \(0\le i<m\) and \(n_m=p\). The squared nodes are distinct modulo \(p\). All the \(M_j\) and last weights above are \(p\)-units, and \((2j)!\) is a unit since \(2j\le p-1\). The coefficient in (4) is therefore a unit. With \(\pi=\zeta-1\), \(v_\pi(\pi)=1\), this gives \[
+                          v_\pi(G_j(\zeta)-1)=s+2j .               \tag{5}
+\] This remains valid when \(s+2j\) exceeds the ramification index. Every earlier term is exactly zero over the integers. Every later term has higher valuation.
+
+The local logarithm preserves this valuation. For \(v_\pi(u)>1\) the terms \(u^l/l\) with \(l\ge2\) have strictly larger valuation than \(u\), since \((p-1)v_p(l)\le l-1\). The logarithm is additive on products by convergence of its formal identity. For the two stages the valuations of the logarithms fill precisely \[
+                             s+2,\ldots,s+p .
+\] They are distinct modulo \(p-1\). Multiplication by a nonzero element of \(\mathbb Q_p\) adds a multiple of \(p-1\) to a valuation, so a nonzero linear combination has a unique least term. This gives a basis of the field, of degree \(p-1\). In fact the logarithms generate \(\pi^{s+2}\mathbb Z_p[\zeta]\) over \(\mathbb Z_p\). In an expansion of any element of this ideal no scalar coefficient can have negative valuation, since it would give a term of valuation less than \(s+2\) with no possible cancellation at the minimum. The change of generators from (4) has determinant a \(p\)-unit. Hence the same statements hold for the initial ratios. The local logarithm kills torsion, proving the second independence assertion.
+
+One global consequence is that at either stage at least one of the \(m\) values is not a global unit. The cyclotomic field is totally imaginary of degree \(2m\), so its unit rank is \(m-1\) by \href{https://math.mit.edu/classes/18.785/2015fa/LectureNotes14.pdf\#page=6}{Dirichlet's unit theorem}. With the unknot for the comparison, all values are algebraic integers. At least one has absolute norm greater than one, with a prime divisor different from \(p\).
+
+\Needspace{90pt}\subsection{6. Complex phases at many levels simultaneously}\label{torus-basis-complex-phases-at-many-levels-simultaneously}
+
+Use the member of the consecutive pair with \textbf{odd} \(s_a\). For each of any finite set of allowed primes choose one primitive root in \(\mathbb C\). Form a vector from the phases \(f_{a,n}(\zeta)/|f_{a,n}(\zeta)|\) at all the indicated dimensions and all these primes. Then its positive integer powers are equidistributed on the full product of circles. These powers are the same phase observations for connected powers of the pair of knots.
+
+Indeed complex conjugation acts on local series by \(\pi\mapsto-\pi/(1+\pi)\). The leading terms in (5) are odd, so \(G_j/\overline{G_j}-1\) has the same valuation, with leading coefficient doubled. The logarithms for this one stage still have distinct valuations modulo \(p-1\). The ratios to the conjugates are therefore multiplicatively independent modulo torsion, first for \(G_j\) and then for the original coordinates.
+
+This holds jointly across the primes. In a putative product equal to one, each prime's factor belongs both to its cyclotomic field and to the compositum for the remaining primes. Their intersection is rational by the cyclotomic degree formula. Each factor has complex absolute value one and so would equal \(\pm1\), already excluded for a nonempty dependence at one prime. Squaring turns the phases into the ratios to the conjugates. Hence every nonconstant character has mean zero along the positive powers by the geometric sum. Approximation by trigonometric polynomials proves equidistribution.
+
+For the other member, with \textbf{even} \(s_a\), the same leading coefficient argument for \(G_j\overline{G_j}\) gives multiplicatively independent absolute values at each single prime. Here we make no assertion of independence of absolute values between different primes.
+
+Thus the full colored equality of two knots is equivalent to the absence of a common sequence of untwisted Whitehead operations producing the phase behavior above at all sufficiently large primes. For equal sequences every ratio is one throughout. For unequal sequences the same fixed finite choice works simultaneously. The missing step for ordinary detection is to constrain these phases from equality of the ordinary polynomial before doubling. It does not follow from the leading coefficient computation.

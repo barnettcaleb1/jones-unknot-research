@@ -1,0 +1,68 @@
+\papersection{A measure on odd dimensions}{A positive measure on odd dimensions}{odd-measure}
+We will put a bilinear form on the algebra of colored Jones sequences. Its values are computed by zero surgery, without coloring a link in the closed manifold. At the first nonzero order it has a discrete probability measure. The choice of opposite clasps, and the order of taking the connected sum and the two doubles, are important.
+
+\Needspace{90pt}\subsection{1. The result}\label{odd-measure-the-result}
+
+Fix two untwisted Whitehead operations of opposite signs in \hyperref[note-whitehead-transfer]{the doubling convention (\S\ref*{note-whitehead-transfer})}, and write \(D=W_{-\epsilon}W_\epsilon\). For a knot \(K\) put \[
+                  Z(K)=\tau\big(S^3_0(DK);0\big).
+\] This is Ohtsuki's series at the pole zero as in \hyperref[note-gal-energy]{the zero-surgery calculation (\S\ref*{note-gal-energy})}, reexpanded in \(z=v-1\), where \(q=v^2\). In particular \(Z(U)=1\) for the unknot \(U\). All the surgery knots have genus at most one by the clasped annulus and have Alexander polynomial one.
+
+Use the commutative algebra of finite formal linear combinations of knots over \(\mathbb R((z))\) with product connected sum and identity \(U\). Extend \(Z\) and the sequence \(J=(J_n)_{n\ge1}\) by linearity. We expand the polynomials at \(q=(1+z)^2\). Then \(J\) is an algebra map for pointwise multiplication. If \(J(A)\ne0\), write \[
+       J_n(A)=z^\mu P(n^2)+O(z^{\mu+1}),\qquad P\ne0,                 \tag{1}
+\] where the order \(\mu\) is the first order seen in any positive dimension. Existence of a \textbf{single polynomial} \(P\) follows from the Habiro expansion. At each fixed order only finitely many indices contribute, and substituting \((1+z)^{2n}+(1+z)^{-2n}\) gives even polynomials in \(n\).
+
+\Needspace{58pt}\textbf{Theorem.} The functional \(Z\) descends to the image of \(J\). There are fixed probabilities \(w_n>0\), \(n=0,1,\ldots\), decreasing at least exponentially in the sense of an exponential upper bound, such that for (1) \[
+          Z(A)=z^\mu\,\ell(P)+O(z^{\mu+1}),\qquad
+          \ell(P)=\sum_{n\ge0} w_n P\big((2n+1)^2\big).               \tag{2}
+\] Order the real Laurent series field by the sign of the first nonzero coefficient. Then \(Z(AB)\) defines a positive definite inner product on the image of \(J\). In particular \[
+             \operatorname{ord}_z Z(A^2)=2\mu                         \tag{3}
+\] with positive first coefficient. We allow cancellation in (2) for a general \(P\).
+
+\Needspace{90pt}\subsection{2. How two doubles act at the first order}\label{odd-measure-how-two-doubles-act-at-the-first-order}
+
+Use \(C_0=1\) and \(C_i(x)=\prod_{b=1}^i(x-(2b-1)^2)\). Write \(P=\sum_i a_i C_i\). We compute the entire first coefficient with the color variable free. Set \(h(y)=y+y^{-1}-2\). We claim \[
+  \mathcal J_{D A}(q,y)=
+      z^\mu\sum_{i\ge0} a_i(-16)^i(i!)^2 h(y)^i+O(z^{\mu+1}).        \tag{4}
+\] Here each knot is doubled individually before extending linearly. For \(J(A)=0\) the entire output vanishes by the triangular determination of the Habiro coefficients from the colors and the satellite transform. This already gives descent by the constant-term formula below.
+
+For (4) let \(x_{b,j}\) be the \(j\)-th Habiro coefficient after \(b\) doublings of \(A\), with \(H_0\) extended linearly too. The order of \(z^{2j}x_{0,j}\) tends to infinity with \(j\), since the scalar coefficients in the finite combination have a common lower bound on order. The minimum is precisely \(\mu\). Indeed the terms at the minimum give a combination of the basis \(B_j(x)=4^j\prod_{l=1}^j(x-l^2)\) with nonzero highest coordinate, by \hyperref[note-whitehead-transfer]{the leading matrix calculation (\S\ref*{note-whitehead-transfer})}. These coefficients, transformed from the \(B\) to the \(C\) basis, are the \(a_i\).
+
+For the first double, use (2) of that calculation. After rescaling, the change of basis from \(B\) to \(C\) is exactly the reduction of the matrix \(z^{2i-2j}d_{ji}\) at zero. Thus \[
+         x_{1,i}=z^{\mu-i}\big(\eta_{\epsilon,i}2^i i!a_i+O(z)\big),
+      \qquad \eta_{\epsilon,i}=(-1)^i\omega_{\epsilon,i}(1).
+\] In row \(i\) of the second double the contribution through index \(j\) has order at least \[
+          i+2(j-i)_++\mu-j=\mu+|j-i|
+\] by \hyperref[note-gal-band]{the two-step estimate (\S\ref*{note-gal-band})}. Only \(j=i\) can contribute in order \(\mu\). Its change of basis entry has constant term \(4^i\) by comparison of the two top coefficients. The second row multiplier starts with \(\eta_{-\epsilon,i}2^ii!z^i\). Since \(\eta_{\epsilon,i}\eta_{-\epsilon,i}=(-1)^i\), the product of the constants is \((-16)^i(i!)^2\). Index zero is fixed and does not mix with positive indices. The free-color Newton factor of index \(i\) specializes to \(h^i\). Summation is legitimate at each order, since the last doubling includes a factor of order \(i\) multiplying a row with a common lower order bound. This proves (4).
+
+By \hyperref[note-gal-cgp]{the surgery formula at pole zero (\S\ref*{note-gal-cgp})}, \[
+              Z(A)=-\tfrac12[y^0]\,h(y)\mathcal J_{D A}(q,y).
+\] The constant term of \(h^{i+1}\) is \((-1)^{i+1}\binom{2i+2}{i+1}\) by expanding \(y^{-i-1}(y-1)^{2i+2}\). Consequently \[
+                \ell(C_i)=16^i(i!)^2\binom{2i+2}{i+1}/2.             \tag{5}
+\] With equal clasps this calculation inserts \((-1)^i\) into (5).
+
+\Needspace{90pt}\subsection{3. An explicit probability measure}\label{odd-measure-an-explicit-probability-measure}
+
+For \(0\le t\le4\) let \(r=r(t)\in[0,1)\) satisfy \(t=r/(1-r)^2\). Define \[
+     g_n(t)=(1-r(t))r(t)^n,\qquad
+     w_n=2g_n(4)-\frac14\int_0^4g_n(t)\,dt.                          \tag{6}
+\] Although we subtract a probability measure, \textbf{each weight is strictly positive}. Put \(R=r(4)\) and \(b=1/(1-R)\). Then \(b(b-1)=4\). Substituting \(s=1/(1-r)\) gives \[
+       \tfrac14\int_0^4 g_0(t)\,dt
+           =\tfrac14\int_1^b(2-1/s)\,ds
+           < (b-1)/2 = 2/b=2g_0(4).
+\] The integral for index \(n\) is bounded by \(R^n\) times the integral for zero. This proves positivity and \(w_n\le2(1-R)R^n\). The weights sum to one by the geometric series.
+
+The product of differences of odd squares gives \[
+        C_i((2n+1)^2)=4^i(2i)!\binom{n+i}{2i}.
+\] For \(n\ge i\) the factors after removing \(4^i\) multiply to \((n+i)!/(n-i)!\), and below \(i\) one factor is zero. The expectation of the binomial coefficient under \(g_n(t)\) is \[
+       (1-r) r^i\sum_{j\ge0}\binom{2i+j}{2i}r^j
+                       = r^i/(1-r)^{2i}=t^i .
+\] The summation follows by differentiating the geometric series \(2i\) times. All these series converge uniformly on the specified interval by the exponential bound. Applying (6) gives \[
+       4^i(2i)!\,4^i\left(2-\frac1{i+1}\right)
+                        =16^i(i!)^2\binom{2i+2}{i+1}/2.
+\] Thus (6) represents (5) and proves (2). Finally \(J(A^2)\) has leading polynomial \(P^2\) and order \(2\mu\). A nonzero polynomial cannot vanish at all odd squares. Positivity at every one of them proves (3) and the inner product assertion.
+
+\Needspace{90pt}\subsection{4. At fixed prime levels}\label{odd-measure-at-fixed-prime-levels}
+
+For finite \textbf{rational} linear combinations the leading coefficient in (2), if nonzero, gives the exact valuation of the same combination of normalized ordinary \(SO(3)\) invariants at every sufficiently large prime \(p\). Take \(v\) a primitive \(p\)-th root, use \(q=v^2\) in each surgery, and normalize the valuation of \(v-1\) to one.
+
+Indeed specialize the last doubling first. Its Habiro coefficients of index \(i\ge p\) vanish by the factorial, and the coefficients of every index \(i<p\) are integral locally for large \(p\). Through any fixed order, (4) remains valid on specialization modulo the next power of \(v-1\). There are only finitely many rows relevant through that order, all later ones being divisible by higher powers, and the coefficients in those finitely many rows are Laurent polynomials. In \hyperref[note-torus-phases]{the root projection (\S\ref*{note-torus-phases})} only the constant term of \(h\) times the fixed leading polynomial in (4) contributes for \(p>\deg P+1\). This proves the assertion after excluding prime divisors of the leading coefficient and denominators. No equality of the full finite invariant with a Habiro evaluation of the perturbative series is used.

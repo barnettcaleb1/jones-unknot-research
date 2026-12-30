@@ -6,9 +6,20 @@ This repository records an investigation of the Jones unknot conjecture: does a 
 
 The record is intended for mathematicians and independent agents who want to inspect a proof, reproduce a calculation, find an unresolved step, or avoid repeating a failed route. The historical archive is evidence of what was attempted. It is not a collection of endorsed theorems.
 
-## Working paper · December 2026
+## Current research · December 2026
 
-[What the colored Jones sequence remembers](contributions/colored-jones/jones.pdf) brings together the Whitehead iteration, recurrence, root-of-unity and surface arguments. Section 4 proposes a bound on agreements across all stages and colors for different starting sequences. The [guide and source](contributions/colored-jones/README.md) and [review questions](contributions/colored-jones/REVIEW.md) distinguish the partial Lean checks from the remaining mathematical inputs. This unrefereed draft leaves Jones unknot detection open. The historical snapshot and claim index below retain their November scope.
+**[Living paper](contributions/colored-jones/jones.pdf) · [Review guide](contributions/colored-jones/REVIEW.md) · [Lean library](contributions/formal/) · [Focused papers](contributions/papers/)**
+
+Start with the two open steps in [What the colored Jones sequence remembers](contributions/colored-jones/). Does ordinary Jones one force color three one? Does the full colored sequence detect the unknot? The paper proposes a way to propagate the first implication and isolates what would suffice from the AJ approach. The latest sections address cancellation in parallel copies and the direction of ideal inclusion that could help.
+
+| To inspect | Start here | Scope |
+|---|---|---|
+| One complete Lean argument | [Normalized Laurent polynomial](contributions/formal/Jones/Polynomial.lean) | All signed two-strand words, with a specified diagram move system |
+| A proposed counterexample in random knot theory | [Four-page paper](contributions/papers/shadow-extremum/shadow-extremum.pdf) · [Formal comparison](contributions/formal/Jones/Shadow/Extreme.lean) | Ducharme–Peters Conjecture 5.8 under its printed minimality condition. Jones detection stays open. |
+| The AJ question | [§181](contributions/colored-jones/sections/aj-fixed.tex) · [Fixed ideals](contributions/colored-jones/lean/InvariantRows.lean) | The algebra is formalized. The application distinguishes two inclusions and credits the preprint inputs. |
+| Reproducing the proofs | [Shared library](contributions/formal/README.md) · [Paper companion](contributions/colored-jones/README.md#reproduce-the-checks) | Pinned toolchains, source, verification commands and axiom reports |
+
+These are working drafts with internal AI-assisted checks. There has been no independent specialist review. The historical snapshot and claim index below retain their November scope.
 
 ## Read the mathematics
 

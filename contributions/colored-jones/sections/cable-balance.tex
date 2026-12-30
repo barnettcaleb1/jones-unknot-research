@@ -1,0 +1,60 @@
+\papersection{Two costs of cancellation}{Two independent costs of a failure in color three}{cable-balance}
+The two copies of a knot can cancel in two different ways. Classes can disappear in splitting. Even if none disappear, classes of opposite sign at the same split degree can lie in different degrees on the cable. Here we measure these effects separately, first on a knot, then on its connected sums. We use rational homology throughout. None of the upper bounds needed for general propagation is assumed.
+
+\Needspace{90pt}\subsection{1. A signed comparison}\label{cable-balance-a-signed-comparison}
+
+We return to framing zero. Keep \(T\), \(l\) and the two half-quantum degrees \(a,b\) of \hyperref[note-cable-exchange]{the exchange calculation (\S\ref*{note-cable-exchange})}. Put \(x=t+t^{-1}\), write \(V=J_2(K)\) and write \(p=J_3(K)\). The unreduced Euler polynomial of the cable is \[
+                         C(t)=1+(1+x)p(t)
+\] by splitting the tensor square of the two-dimensional representation into the trivial and three-dimensional summands. The quantum dimension of the latter is \(1+x\). In the \(T\)-sector \(\epsilon=\pm1\), write \(C_\epsilon\) for the signed polynomial in \(t^a\) on the first page and \(B_\epsilon\) for the signed polynomial in \(t^b\) after separation. The sign on both is \((-1)^l\), which equals \((-1)^h\) for two components. Using even and odd \textbf{exponents} gives \[
+\begin{aligned}
+ C_+ &= C_{\rm even}-1,& C_- &= C_{\rm odd}+1,\\
+ B_\epsilon&=\tfrac12\big((2+x)V(t)^2-\epsilon x V(t^2)\big).
+\end{aligned}                                                    \tag{1}
+\] Indeed the exceptional line belongs to the minus sector. On the split side the exchange trace receives contributions only from diagonal tensors. The sign on a self-pair is \(-(-1)^h\) since the original knot has odd quantum degree. This gives the second term in (1). In particular when \(V=1\) the two split answers are \(1\) and \(1+x\).
+
+For each \(l,\epsilon\), let \(m^l_{ab}\) count the joint dimensions of the two filtrations on the total homology. More precisely take the double difference of \(\dim(F_a\cap G_b)\) with \(F\) the increasing cable filtration and \(G\) the increasing split filtration in that space. This number is nonnegative. It is the dimension of the intersection modulo the sum of the two preceding intersections. Its margins are the dimensions of the two associated gradeds. Set \[
+ M_{ab}=\sum_l(-1)^l m^l_{ab},\qquad
+ L_\epsilon=\tfrac12\sum_b\left(\sum_a|M_{ab}|-\left|\sum_a M_{ab}\right|\right).
+\] Thus \(L_\epsilon\) counts the loss of cancellation in each split degree, after all cancellation within each cell. It is a nonnegative integer. We fix the separation isomorphism throughout. The bounds hold for every choice as in the exchange calculation.
+
+Let \(E_\epsilon\) be the sum of ranks of even-page arrows in this sector and \(O_\epsilon\) the analogous odd sum. Then \(O_+=0\), \(O_-\le1\) since any odd arrow uses the line at \(a=0\). Write \(\|f\|_{\rm c}\) for the sum of absolute coefficients. We have \[
+ \boxed{\quad
+ \|C_\epsilon\|_{\rm c}\le\|B_\epsilon\|_{\rm c}
+                    +2(L_\epsilon+E_\epsilon+O_\epsilon).\quad}       \tag{2}
+\] Indeed the column sums give \(B_\epsilon\), and the row sums give what remains of \(C_\epsilon\) at the limit. The absolute sum of the latter is at most \(\sum_{ab}|M_{ab}|\). Each page arrow removes a pair with opposite signs, at cable degrees \(a\) and \(a-r\) on page \(r\). Restoring the pair costs at most two. For an improved bound one can replace \(E_\epsilon\) by half the absolute coefficient sum of the combined signed contributions of the even arrows.
+
+\Needspace{90pt}\subsection{2. Small losses force propagation}\label{cable-balance-small-losses-force-propagation}
+
+\Needspace{58pt}\textbf{Proposition.} Suppose \(V=1\). Then \(p=1\) follows from \[
+               L_++E_+\le2,\qquad L_-+E_-+O_-\le1.                 \tag{3}
+\] In particular it suffices that within each sector and split degree all nonzero \(M_{ab}\) have one sign, and that the even arrows have zero combined signed contribution in each sector. The \hyperref[note-cable-dots]{dot test (\S\ref*{note-cable-dots})} gives one sufficient condition on the arrows.
+
+\Needspace{58pt}\textbf{Proof.} The \hyperref[note-dubrovnik-ideal]{difference divisor (\S\ref*{note-dubrovnik-ideal})} gives \((t^2-1)^4\mid p-1\). Taking Euler derivatives \((t\partial_t)^j\) at \(1,-1\) for \(0\le j\le3\) gives equality of the exponent moments through degree three in each parity separately. Thus \(C_+\) agrees in those moments with \(1\) and \(C_--1\) with \(x\). The latter polynomial \(C_--1\) has only odd exponents, so subtracting the constant decreases the coefficient norm by one.
+
+For an integral Laurent polynomial with coefficient sum \(s\), the total negative mass is \((\|f\|_{\rm c}-s)/2\). By (2) and (3) the negative masses in \(C_+\) and \(C_--1\) are at most two and one respectively. Move those negative terms to the comparison side of each moment equality. On each side in either comparison there are now at most three exponents, counted with multiplicity. Pad both sides with zeros to size three. The first three power sums determine the cubic with these roots by Newton's identities. Hence both comparisons are identities of polynomials. By (1), \(p=1\).
+
+\Needspace{90pt}\subsection{3. A counterexample would require exponential growth in both sectors}\label{cable-balance-a-counterexample-would-require-exponential-growth-in-both-sectors}
+
+\Needspace{58pt}\textbf{Theorem.} Suppose \(V=1\) and \(p\ne1\). Form the ribbon knots \[
+                      R_n=\#^n(K\mathbin{\#}(-K)),
+\] where \(-K\) is the reverse mirror. Apply (1) to their zero-framed parallels. Then for \textbf{each} sign \[
+ \liminf_{n\to\infty}
+       \big(1+L_\epsilon(R_n)+E_\epsilon(R_n)\big)^{1/n}
+        \ \ge\ \max_{|t|=1}|p(t)|^2\ >7 .                         \tag{4}
+\] There is no odd arrow on these cables. In particular to prove ordinary-to-third propagation, it would suffice to bound this lower growth rate by seven in just one of the two sectors for each such ribbon sequence with \(V_K=1\). This sufficient condition is open.
+
+\Needspace{58pt}\textbf{Proof.} For the usual ribbon disk, take a cut of \(K\) as an arc properly embedded in the unit three-ball. Intersect its product with the fourth coordinate line with the round four-ball. Arrange radial ends and generic squared radius along the arc. The boundary is the double across the equatorial sphere, \(K\#(-K)\). Squared radius on the disk is the sum of the squared radius along the arc and the square of the fourth coordinate. Thus its interior critical points have index at most one. Boundary connected sums give the required disks. Only sliceness is required, for the vanishing of \(O_\epsilon\) by concordance.
+
+By multiplicativity and reversal, \(R_n\) has ordinary polynomial one and third color \(F(t)^n\), where \(F(t)=p(t)p(t^{-1})\). This is nonnegative on the unit circle. Its maximum is strictly greater than seven. Indeed \(p-1\) is nonzero in at least one parity. In that parity all four moments through order three vanish. By the same cubic argument there are at least four positive and four negative terms, counted with multiplicity. Thus \(\|p\|_{\rm c}\ge7\). The mean of \(F\) is the sum of squared integer coefficients of \(p\), at least seven. It is strictly less than the maximum since a nonmonomial has a nonzero extreme autocorrelation coefficient.
+
+Take \(t\) arbitrarily close to a maximum, with \(F(t)>1\) and \(1+x\ne0\). If \(F(t)-F(-t)\) is not identically zero, we can also require unequal values with \(F(t)>F(-t)\), or interchange the points and require \(1-x\ne0\) as well at the initial point. The two parity projections of \((1+x)F(t)^n\) are \[
+              \tfrac12\big((1+x)F(t)^n\pm(1-x)F(-t)^n\big).
+\] For both signs the larger base dominates with a nonzero coefficient. If the two functions agree identically, the two prefactors after combination are \(1\) and \(x\), and we choose \(x\ne0\). Constants in (1) do not affect this growth. Each absolute value is bounded by the corresponding coefficient norm up to an additive constant. Apply (2), with fixed \(B_\epsilon\), and let the chosen points approach a maximum. This proves (4).
+
+\Needspace{90pt}\subsection{4. Why the ordinary value matters}\label{cable-balance-why-the-ordinary-value-matters}
+
+Even on ribbon knots at a single fixed ordinary polynomial, one cannot expect the two costs to stay bounded. Take \(W_n\) from \hyperref[note-whole-circle]{the sharp Watson example (\S\ref*{note-whole-circle})}, subsection 5, and form \(W_n\#(-W_n)\). Here the ordinary polynomial is \((t^{-4}\Phi_{10}^2)^2\), independent of \(n\). For each sign the split answer is therefore fixed and there is no odd arrow.
+
+Write \(f_n=J_3(W_n)\) and use the variable \(x=t+t^{-1}\). Choose \(t\) on the unit circle with argument \(\pi/2-\pi/(2n)\). Then \(x=2\sin(\pi/(2n))\), \((-t^2)^n=-1\) and the same power condition holds at \(-t\). In (7) of that calculation \(s_n=4/x^2\). The displayed initial polynomial gives \(f_0=1+O(x)\) and the divisor is \(M=16x-16x^2+O(x^3)\). Hence at these points \[
+              f_n=-64/x+65+O(x).
+\] Both \(f_n\) and \(f_0\) are reciprocal, so the ribbon third color is \(f_n^2\). The two sectors of (1) are the even part of \((1+x)f_n^2\) and one plus its odd part under \(x\mapsto -x\). They have leading terms \(4096/x^2\) and \(-4224/x\), respectively. By (2), \(L_++E_+\) grows at least quadratically and \(L_-+E_-\) at least linearly in \(n\). This comparison does not distinguish the contributions of the two costs. In particular a proof of (3) using only ribbon geometry or only constancy of the ordinary polynomial would need additional input.

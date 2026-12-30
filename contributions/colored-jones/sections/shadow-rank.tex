@@ -1,0 +1,55 @@
+\papersection{Random crossings}{Concentration under random crossing changes}{shadow-rank}
+\emph{Fix a planar immersion of one circle with ordinary double points. On this shadow choose independent fair crossings. The same two crossing sets that give an invertible matrix of determinants give a bound for the probability of any specified Jones polynomial.}
+
+\Needspace{90pt}\subsection{1. A quadratic observable}\label{shadow-rank-a-quadratic-observable}
+
+Write \(a_2\) for the coefficient of \(z^2\) in the Conway polynomial of a knot. With \(s_i\) the oriented crossing signs, \(\Gamma\) the binary interlacement matrix read as zeros and ones, and \(C\) independent of the choices, \[
+       V''(1)=-6a_2,\qquad
+       a_2=C+\frac14\sum_{i<j}\Gamma_{ij}s_i s_j.                    \tag{1}
+\] For the second equality apply the Conway skein relation at two crossings. The mixed difference is the constant term after both oriented smoothings. This is one for alternating visits and zero otherwise, as the second smoothing must rejoin the components split by the first. See \href{https://doi.org/10.5169/seals-60429}{Lannes, Proposition 4.2.4}. All third differences vanish and simultaneous reversal of the signs preserves \(a_2\), eliminating linear terms.
+
+For the first equality use \[
+        t^{-1}V_+-tV_-=(t^{1/2}-t^{-1/2})V_0 .
+\] At one, the value for \(c\) components is \((-2)^{c-1}\). One derivative shows \(V'(1)=0\) on knots. On two components the difference of derivatives is \(-3\) at an intercomponent crossing and zero at a self-crossing, by substituting the component counts. Thus the two-component derivative is \(-3\) times linking number. Two derivatives on knots now give the difference \(-6\operatorname{lk}(K_0)\), and the difference of \(a_2\) is \(\operatorname{lk}(K_0)\) by the Conway relation. Both expressions vanish at the unknot, proving (1).
+
+In bits \(x_i=(1-s_i)/2\), the polynomial is integral since its multilinear coefficients are integer differences. Its polar matrix modulo two is \(\Gamma\). Write \(2g\) for its rank, twice the genus given by the \hyperref[note-state-smoothing]{oriented smoothing (\S\ref*{note-state-smoothing})} in this diagram. Let \(D\) denote the minimum state rank of this shadow.
+
+\textbf{Parity.} For any integer \(c\), \[
+          \Pr(a_2\equiv c\bmod 2)\le \frac12+2^{-g-1}.
+\] Square the mean of \((-1)^{a_2}\). For fixed difference \(z\) of two independent inputs the average of the product vanishes unless \(\Gamma z=0\), since the exponent is affine with linear part \(\Gamma z\). The kernel fraction is \(2^{-2g}\).
+
+Take the size-\(D\) sets \(I,J\) of the \hyperref[note-state-cut]{crossing cut (\S\ref*{note-state-cut})} and fix the remaining signs. Any rectangle of constant parity in the resulting array has at most \(2^D\) entries. Indeed the spans of row differences and column differences are orthogonal under \(\Gamma[I,J]\), by taking a mixed difference over the rectangle. The two dimensions therefore sum to at most \(D\), and each index set lies in one affine translate of its difference span.
+
+\Needspace{90pt}\subsection{2. The largest atom}\label{shadow-rank-the-largest-atom}
+
+Let \(p=\Pr(a_2=c)\), still allowing the signs off \(I,J\) to be fixed. Then \[
+             p^4\le \frac{2-2^{-D}}{D+1}.                           \tag{2}
+\] Write \(Q(x,y)\) for (1) in the two blocks of bits. By Cauchy--Schwarz over \(y\), with \(x'\) an independent copy of \(x\), \[
+           p^2\le \Pr\big(Q(x,y)=Q(x',y)\big).
+\] The difference is affine in \(y\). Its integral coefficient vector reduces to \(\Gamma[I,J]^t(x+x')\) modulo two. By nonsingularity its number \(B\) of odd entries has the binomial distribution with \(D\) fair trials.
+
+An affine equation on \(b\) fair bits with nonzero coefficients has probability at most \[
+            b_b=2^{-b}\binom b{\lfloor b/2\rfloor}.
+\] Flip bits to make all weights positive. Solutions are an antichain, and a random maximal chain meets any given member of size \(j\) with probability \(1/\binom b j\). Summing proves the bound, including \(b=0\). Apply it to the odd entries, conditioning on the others. The sequence satisfies \(b_{2j+1}=b_{2j+2}=b_{2j}(2j+1)/(2j+2)\), whence \(b_b^2\le1/(b+1)\) by induction on even indices and monotonicity. Thus \[
+             p^4\le (\mathbb E b_B)^2\le\mathbb E(1+B)^{-1}
+                 =\int_0^1 ((1+t)/2)^D\,dt .
+\] This proves (2). It survives averaging over all remaining signs and applies to any fixed Jones polynomial by (1).
+
+A sharper asymptotic \(O(D^{-1/2})\) for \(D>0\) follows from \href{https://arxiv.org/pdf/2312.13826v1\#page=3}{Kwan and Sauermann, Theorem 1.1}. A nonzero determinant term in the mixed block gives \(D\) vertex-disjoint quadratic terms. Pinning any \(D-1\) signs leaves at least one such term, verifying their robust dependence hypothesis. The elementary bound (2) will give an explicit threshold.
+
+\Needspace{90pt}\subsection{3. The next binary digit}\label{shadow-rank-the-next-binary-digit}
+
+\Needspace{58pt}\textbf{Proposition.} If \(g\ge4\) then for every \(c\) \[
+            \Pr(a_2\equiv c\bmod 4)\le126/256.                      \tag{3}
+\]
+
+Choose a nonsingular principal eight-by-eight submatrix \(A\) of \(\Gamma\). This exists by pivoting on off-diagonal pairs in the alternating form, since each Schur complement stays alternating and has rank two less. Fix all other bits. Write \(Q=a_2-c\) as an integral multilinear polynomial on these eight bits. Modulo two put \[
+            h=(1+Q)\binom{Q}{2}.
+\] For all integers, including negative ones, this is the indicator of \(Q=2\bmod4\). In the Boolean ring \(x_i^2=x_i\), it has degree at most six. Indeed expand the binomial coefficient of a sum as the sum of individual binomial coefficients plus all unordered cross products. For a Boolean monomial \(m\), \(\binom{am}{2}=m\binom a2\). In degree four only disjoint pairs of quadratic terms contribute. Thus the degree-six coefficient on any six indices is the sum over perfect matchings of the products of the entries of \(A\) on the three edges. Each matching occurs three times, according to its distinguished edge from the first factor.
+
+Let \(S\) be the support of \(h\). Over the binary field, \[
+            |S|=0,\qquad \sum_{x\in S}x=0,\qquad
+            \sum_{x\in S}xx^t=A^{-1}.                              \tag{4}
+\] Indeed a sum over all eight bits extracts the full monomial. This gives the first two equalities and the zero diagonal. For distinct \(i,j\) the second moment is the matching sum on the complementary six indices. This is the matching cofactor formula for the inverse. To see it directly, multiply \(A\) by the matrix of these sums with zero diagonal. Each diagonal entry is the full matching sum, equal to one because its square is \(\det A\) by cancellation of longer permutation cycles in inverse pairs. Off the diagonal one obtains the matching sum with one index copied onto another, which vanishes by pairing matchings that exchange the two copies. Matchings joining the copies have zero weight.
+
+Hence the support spans all eight coordinates and has a nontrivial dependence given by summing all rows. Its size is even, so it contains at least ten points. By the parity argument on this same block at most \(136\) points have even \(Q\). Removing the ten points gives (3) for every fixing and therefore unconditionally. The distinction between an integer value and a residue will matter in the next section.

@@ -1,0 +1,63 @@
+\papersection{Periods at the other embeddings}{When one action determines all conjugate volumes}{regulator-period}
+Suppose two flat connections contribute at exactly the same frequency in a quantum invariant. Gluing gives a closed manifold on which their difference has integral action. We will use that integral as a test at every complex embedding, including embeddings at which the connections cease to be unitary. A second application concerns an instanton invariant of a homology sphere.
+
+\Needspace{90pt}\subsection{1. External inputs and conventions}\label{regulator-period-external-inputs-and-conventions}
+
+Let \(Y\) be closed and oriented and let \(\rho\) take values in \(\mathrm{SL}_2(\mathbb C)\). Use the sign convention \[
+ C_Y(\rho)=-\frac{\widehat c(\rho)}{4\pi^2}
+ =-\frac{1}{8\pi^2}\int_Y
+ \operatorname{Tr}\!\left(A\wedge dA+\frac23 A\wedge A\wedge A\right)
+ \quad\bmod\mathbb Z .
+\] Here \(A\) is a flat connection in a global section, which exists by 2-connectivity. By \href{https://arxiv.org/pdf/1111.2828v2\#page=2}{Garoufalidis, D. Thurston and Zickert (GTZ), (1.1)--(1.3)}, the imaginary part is \(-\operatorname{Vol}(\rho)/(4\pi^2)\), with signed representation volume. For a compact connection this \(C_Y\) is the negative of the instanton normalization used below.
+
+We use \href{https://hexagonmath.org/pdf/2612.03158v1\#page=1}{B. Mares, Theorem 1 and equation (1)} as an external arithmetic input, denoted (R). For any embedding of a number field \(F\) its rational Bloch group has a normalized regulator into \(\mathbb C/\mathbb Q\). Every representative of the regulator of a nonzero class is transcendental. We use the rational Bloch group of that paper, with \(x\wedge y=x\otimes y-y\otimes x\) over \(\mathbb Q\). Tensoring the five-term presentation of \href{https://arxiv.org/pdf/0910.4005v3}{Zickert, Definition 2.2} with \(\mathbb Q\) removes sign torsion and gives this convention. Only the number field case is needed. The \href{https://hexagonmath.org/2612.03158v1}{version record} describes a Lean verification. We have not rerun that external proof. The comparison to the action in this section is a separate argument.
+
+\textbf{Period theorem.} Suppose the matrices of \(\rho\) belong to \(F\). There is a single rational Bloch class \(\beta\) over \(F\) whose regulator at every embedding is \(C_Y\) of the corresponding representation modulo \(\mathbb Q\). Assuming (R), an algebraic representative at just one embedding forces \(\beta=0\). Then the action is rational at every embedding and all signed volumes vanish. This works also for a rational linear combination of the actions of finitely many such representations of possibly different closed manifolds, using a common field and taking the same combination of classes and of volumes. Rational combinations of actions here are taken modulo \(\mathbb Q\).
+
+\Needspace{90pt}\subsection{2. Comparing the logarithm formulas}\label{regulator-period-comparing-the-logarithm-formulas}
+
+By \href{https://arxiv.org/pdf/1111.2828v2\#page=7}{GTZ, Theorem 1.14 and §13} the representation gives an extended Bloch class over \(F\). The boundary hypothesis is empty. Take \(\beta\) to be its ordinary projection tensored with \(\mathbb Q\). At any chosen embedding write its image in the complex extended group as a signed sum of flattenings. The projected symbols can be taken over the embedded field by GTZ (13.1)--(13.2). Subdivide to genuine simplices, choose one generic decorated lift per vertex and extend equivariantly. The forbidden determinant conditions are finitely many proper algebraic conditions because a simplex has distinct vertex orbits. To avoid branch cuts one may enlarge to a finite Galois field and choose algebraic columns with nonreal cross-ratios at the chosen embedding. These conditions are open dense on complex labels and algebraic points are dense. All embeddings extend. Rational Bloch classes inject under this enlargement by \href{https://arxiv.org/pdf/0910.4005v3}{Zickert, Proposition 4.11 and Corollaries 7.14--7.15} on the extended group, its projection and descent.
+
+Fix \(\tau=2\pi i\) and write \(x=\log z/\tau\), \(y=\log(1-z)/\tau\) with principal branches. Set \[
+ r=\frac{\operatorname{Li}_2(z)+\frac12\log z\log(1-z)}{2\pi^2}.
+\] Use \(2p\) and \(-2q\) for the two integer indices in the order and signs of GTZ §3.1. Their flattening is \((\tau(x+p),\tau(y-q))\). In the regulator formula (3.6) the second index enters with the opposite sign. Thus \[
+ \frac{R_{\rm GTZ}([z;2p,-2q])}{2\pi^2}
+       = r-qx-py-pq-\frac1{12}.
+\] In particular the two linear corrections have the same sign. Compare the rational flattening in \href{https://hexagonmath.org/pdf/2612.01585v1\#page=3}{S. Krisman, Theorem B and Appendix B}, also cited by Mares. The logarithmic correction agrees for his shifts \((p,-q)\). We need only the formula for the extended class of a representation and use no motivic identification.
+
+All sums below include the coefficients of the symbols. The extended wedge condition of \href{https://arxiv.org/pdf/1111.2828v2\#page=12}{GTZ, (3.5)}, after scaling both tensor factors by \(1/\tau\) as rational-linear maps, gives \[
+ \sum (x+p)\wedge(y-q)=0,\qquad
+ \sum x\wedge y=-1\wedge\sum(qx+py).
+\] For a representative \(R\) of the Mares regulator at this embedding, his equation (1) now reads \[
+ \begin{aligned}
+ 1\wedge(-2R)
+   &=\sum (x\wedge y+1\wedge r)\\
+   &=1\wedge\sum(r-qx-py)\\
+   &=1\wedge\frac{\widehat c(\rho)}{2\pi^2}
+     =1\wedge(-2C_Y(\rho)).
+ \end{aligned}
+\] Here rational terms vanish and GTZ (1.16) identifies the sum of the extended regulator values with \(\widehat c\). The kernel of \(u\mapsto1\wedge u\) is precisely \(\mathbb Q\). Contract the first tensor factor with any rational-linear functional taking \(1\) to \(1\). This proves the comparison. Applying (R) proves the remaining statements by linearity. The computation never applies a field automorphism to numerical logarithms or the integral.
+
+\Needspace{90pt}\subsection{3. Arbitrary complex representations}\label{regulator-period-arbitrary-complex-representations}
+
+\textbf{Corollary.} Under (R), if the closed action of an arbitrary complex representation has an algebraic representative, every field conjugate of the representation has signed volume zero.
+
+Indeed on the variety of representations of the closed manifold the action is constant on each irreducible component. Along a smooth path the derivative is the integral pairing of the infinitesimal variation with curvature, hence zero. A family of connections along a path can be obtained by suspension and trivializing over the interval. Any two points of an irreducible complex variety are joined by a piecewise smooth path, allowing passage through singular strata. See also GTZ §1.
+
+Choose an irreducible component through the representation. It is defined over \(\overline{\mathbb Q}\) because the representation variety is of finite type over \(\mathbb Q\). Choose an algebraic point on that component. A field automorphism takes both points to the same conjugate component. The result follows from the period theorem for the algebraic point and constancy on both components. This argument needs no continuity of the field automorphism and makes no assertion about regulator injectivity on the entire complex Bloch group.
+
+Without (R) the comparison still holds. The inference from a rational value at one embedding to zero volume at another uses (R).
+
+\Needspace{90pt}\subsection{4. Rational relations between frequencies}\label{regulator-period-rational-relations-between-frequencies}
+
+There is also a converse if one knows the volumes at every embedding. This is a direct corollary of \href{https://hexagonmath.org/pdf/2612.03158v1\#page=2}{Mares, Corollary 2, (2) and Lemma 3 (Borel)} after the comparison above.
+
+Take a finite list of representations \(\rho_j\) of closed manifolds \(Y_j\). For each choose an algebraic representative on the same irreducible representation component as in subsection 3. Choose one number field \(F\) containing the entries of the chosen matrices. Form the real vector \(v_j\) of signed volumes of these algebraic points, indexed by \textbf{all} embeddings of \(F\). Then, under (R), for any \(m_j\in\mathbb Q\), \[
+ \sum_j m_j C_{Y_j}(\rho_j)\ \text{has an algebraic lift}
+ \quad\Longleftrightarrow\quad
+ \sum_j m_j C_{Y_j}(\rho_j)=0\bmod\mathbb Q
+ \quad\Longleftrightarrow\quad
+ \sum_j m_j v_j=0 .
+\] Indeed every embedding extends to an automorphism of \(\mathbb C\). The component argument gives the forward implications. For the converse form the sum of the rational Bloch classes in \(F\). Its Bloch--Wigner volumes are the entries of the summed vector by the imaginary part comparison. Borel's theorem makes the class zero if all these entries vanish. The comparison then gives zero modulo \(\mathbb Q\).
+
+For compact characters this identifies the rational relations among actions modulo rational shifts. For example, take integer \(m_j\) and let \(\xi\) be the product of the corresponding powers of \(\exp(2\pi i C_{Y_j})\). The vector sum vanishes exactly when \(\xi\) is a root of unity. Otherwise on every positive-step arithmetic progression of levels the mean of \(\xi^k\) tends to zero by the geometric sum formula. This distinguishes two possible tests of interference. A single nonzero coordinate of the volume difference suffices to rule out coincidence even on a progression. Equal volume vectors alone leave a torsion phase undetermined. We retain the integral period in the next section to bound this ambiguity.

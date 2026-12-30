@@ -1,0 +1,78 @@
+\papersection{Independent values in genus one}{Independent higher colors on genus-one knots}{joint-hierarchy}
+Fix an untwisted Whitehead pattern \(W\) of either sign. For each dimension \(n\ge2\), choose the positive rational point \(q_n=a_{2n-1}^{-4}\) of \hyperref[note-joint-trace]{the matrix construction (\S\ref*{note-joint-trace})}. We discard finitely many primes in each dimension, independently of the tests below.
+
+\Needspace{58pt}\textbf{Theorem.} Fix \(m\ge2\) and any finite-type degree \(D\). Specify finitely many reduced Jones tests in dimensions at most \(m\), at units of arbitrary finite commutative rings. Also choose finitely many positions \((n,p)\) with \(n>m\) and \(p\) a remaining prime for \(n\). At each such position specify any precision \(e\ge1\) and \textbf{any} element \(y_{n,p}\in\mathbb Z/p^e\). There is a single knot \(L\) with all the following properties.
+
+\begin{itemize}
+\tightlist
+\item
+  Every finite-type invariant through degree \(D\), with values in any abelian group, takes its unknot value on \(L\). Every specified test in dimensions through \(m\) returns one.
+\item
+  At the higher positions \(J_n(L;q_n)=y_{n,p}\bmod p^e\) simultaneously. The same prime may occur at several dimensions.
+\item
+  \(L\) is prime, of Seifert genus one and unknotting number one, smoothly doubly slice, with \(\Delta_L=1\) and \(V_L\ne1\).
+\end{itemize}
+
+The variable knot can always be taken in the form \[
+              L=W(C),\qquad C=K_u\#(-K_u),
+\] where \(K_u\) is a three-strand closure from \hyperref[note-joint-context]{the insertion construction (\S\ref*{note-joint-context})} and \(-K\) denotes the reverse mirror. No bound on word length is asserted. The points \(q_n\) can depend on \(n\).
+
+\Needspace{90pt}\subsection{1. The triangular calculation}\label{joint-hierarchy-the-triangular-calculation}
+
+Use the notation \(v=A^{-2}\), \(q=v^2\) and the polynomials \(N_i,S_i\), factors \(F_i\) and evaluations \(T_i\) of \hyperref[note-whitehead-transfer]{the Whitehead transform (\S\ref*{note-whitehead-transfer})}. For clarity the two formulas needed here are \[
+ \begin{aligned}
+ J_{2s+1}(C)&=\sum_{i=0}^s T_i(C)N_i(u_{2s+1}),\\
+ J_n(W(C))&=\sum_{i=0}^{n-1}(-1)^i\omega_{\epsilon,i}\{i\}!\,T_i(C) S_i(u_n).
+ \end{aligned}
+\] The corresponding triangular maps are invertible over the rational function field. Since \(W(U)=U\), subtraction gives a fixed matrix \(c\) such that \[
+ J_n(W(C))-1=\sum_{i=0}^{n-1} c_{n,i}\big(J_{2i+1}(C)-1\big).
+\] The last coefficient at \(n=h+1\) is \[
+ c_{h+1,h}=(-1)^h\omega_{\epsilon,h}\{h\}!\,
+       \frac{S_h(u_{h+1})}{N_h(u_{2h+1})}
+   =(-1)^h\omega_{\epsilon,h}\{h\}!\frac{\{2h+1\}}{\{h+1\}}.
+\] Indeed the numerator of the middle ratio is \(\{2h+1\}!/\{h+1\}\) and the denominator is \(\{2h\}!\) by multiplying the factors. At the chosen rational point all factors involved are nonzero. Remove primes dividing their numerators or denominators and those excluded in the matrix construction at dimension \(2n-1\). Thus in every prescribed ring \(\mathbb Z/p^e\) the last coefficient is a unit. Holding the shorter odd colors fixed permits every value in row \(n\) by changing just the last input.
+
+\Needspace{90pt}\subsection{2. Lower tests, including singular arguments}\label{joint-hierarchy-lower-tests-including-singular-arguments}
+
+One cannot divide by the diagonal entries at arbitrary input tests. Instead put \(v=A^{-2}\) and fix an input test with characteristic \(M\) and with \(A\) of order \(k\), adjoining \(A\) freely if necessary as in \hyperref[note-joint-trace]{the preceding section (\S\ref*{note-joint-trace})}. A sufficient condition is \[
+ J_{2s+1}(K_u;A^{-4})=1\quad(0\le s<m)
+       \quad\text{in}\quad
+ R=(\mathbb Z/M)[A^{\pm1}]/\big((A^k-1)F_{m-1}\big).
+\] Here \(F_j=\prod_{b=2}^{2j+1}\{b\}\) with \(F_0=1\). Unit extreme coefficients make the ring finite. The ideal is invariant under inversion, so the reverse mirror satisfies the same tests. Reduced colors multiply under connected sum, by cutting the simple strand at a generic point and then using Laurent integrality. Thus the same congruences hold for \(C\).
+
+For \(i<m\), the annular polynomial \(S_i\) uses only even highest weights up to \(2i\) by parity and monicity of the core basis. Thus the unreduced difference \(\mathcal F_C(S_i)-\mathcal F_U(S_i)\) vanishes in \(R\). This difference equals \(F_i(T_i(C)-T_i(U))\), with integral Laurent \(T_i\) by the change of basis in the Whitehead transform. As \(F_i\mid F_{m-1}\), cancel \(F_i\) before evaluation using its unit leading coefficient over \(\mathbb Z/M\). This gives \(T_i(C)=T_i(U)\) modulo \(A^k-1\). The second formula of subsection 1 now returns one in all requested lower dimensions. All the sufficient tests on \(K_u\) have identity degree at most \(2m-1\).
+
+\Needspace{90pt}\subsection{3. Reserving a proof that the ordinary polynomial is nontrivial}\label{joint-hierarchy-reserving-a-proof-that-the-ordinary-polynomial-is-nontrivial}
+
+Let \(B\) be the joint finite group image of the tests of subsection 2 in their contextual algebras. Put \(b=\max(2,D+1)\). Choose an auxiliary good prime \(r\) for the distinguished matrix of dimension three with \(r\nmid |B|\). At this prime we can prescribe \(J_3(K_u;q_2)=0\bmod r\) while keeping \(B\) at identity and \(u\in\gamma_b F\).
+
+To see this, include alongside \(B\) the smaller matrices of color three modulo \(r\). After projecting away \(B\), every \(r\)-subgroup on this smaller side is abelian by its matrix sizes at most two. The kernel of projection has order prime to \(r\), so the same holds before projection and in quotients by Sylow lifting. Every nontrivial quotient of \(\mathrm{SL}_3(\mathbb F_r)\) retains a nonabelian \(r\)-subgroup by \hyperref[note-joint-context]{the independence argument (\S\ref*{note-joint-context})}. Thus the joint image with the distinguished group is a product. Its \(\gamma_b\) still contains the entire distinguished group with identity on the other side. The closure trace gives zero as claimed.
+
+Keep this one extra color-three test for the rest of the proof. Then \(J_3(C;q_2)=0\bmod r\). The row \(n=2\) gives \(V_L(q_2)=1-c_{2,1}\ne1\bmod r\). This auxiliary prime can depend on the lower tests. Fixing it first would let a lower test demand exactly the value we need to avoid.
+
+\Needspace{90pt}\subsection{4. Independent prescription}\label{joint-hierarchy-independent-prescription}
+
+Process the requested dimensions in increasing order. In the step for \(n\) put \(d=2n-1\). At all current primes, freeze the odd inputs of \(C\) below \(d\) in the corresponding rings by keeping the evaluations of \(K_u\) at \(q_n\) and \(q_n^{-1}\) in those dimensions. Keep all tests from subsections 2 and 3, and all input evaluations used for earlier rows, including the earlier last inputs. These are finite lists with identity degrees strictly below \(d\). In particular the saved auxiliary test has degree at most three and \(d\ge5\).
+
+By \hyperref[note-joint-trace]{the two trace prescriptions (\S\ref*{note-joint-trace})}, append a word in \(\gamma_b F\) preserving all these contextual measurements. For each current prime one can simultaneously choose \[
+                J_d(K_u;q_n)=x_p,\qquad J_d(-K_u;q_n)=1
+                   \pmod {p^e}.
+\] Use the current fixed partial row \(H_p=1+\sum_{i<n-1}c_{n,i}(J_{2i+1}(C)-1)\) and take \(x_p=1+(y_{n,p}-H_p)c_{n,n-1}^{-1}\). This makes the required companion input \(x_p\cdot1\). Subsection 1 gives precisely the target. No condition is used on the still higher coordinates. This induction is valid also for an empty target list.
+
+\Needspace{90pt}\subsection{5. Returning to knots}\label{joint-hierarchy-returning-to-knots}
+
+Each \(u\) obtained above belongs to \(\gamma_b F\). The difference of a two-strand full twist and the identity is one crossing difference. The commutator identity of \hyperref[note-joint-prime]{the prime pattern construction (\S\ref*{note-joint-prime})} thus puts \(K_u-U\) in the integral filtration \(\mathcal V_b\), as in \href{https://msp.org/pjm/1996/174-1/pjm-v174-n1-p08-p.pdf\#page=2}{Stanford, Theorem 1}. Mirror reversal and fixed connected sum preserve this filtration. Change first one summand and then the other to get \(C-U\in\mathcal V_b\).
+
+A fixed zero-framed satellite operation preserves \(\mathcal V_b\) as well. At each of the \(b\) crossing sites use the two ribbon replacements with a local compensating curl of opposite sign on each resolution, so the contribution to writhe is the same. Fix the common framing outside. After taking parallels with the pattern, the two local tangles at each site have the same strand connections. They differ by crossing changes and isotopy relative to the boundary, since crossing changes allow passage to a common descending tangle. Telescoping each difference separately retains at least one crossing difference in each of \(b\) disjoint balls. This proves the finite-type assertion integrally.
+
+The one-twist spin gives smooth double sliceness of \(C\) by \href{https://arxiv.org/pdf/1312.1934v3\#page=5}{Zeeman and Sumners, as in Friedl and Orson, Corollary 2.4}. The product-annulus argument of \hyperref[note-joint-prime]{the prime pattern construction (\S\ref*{note-joint-prime})} only needs \(W(U)=U\) for the double-slice conclusion and works at winding zero. Winding zero also gives \(\Delta_L=1\) by \hyperref[note-weighted-satellite]{Seifert's formula (\S\ref*{note-weighted-satellite})}.
+
+The Whitehead pattern has its usual annulus with a clasp band, a genus-one surface. Switching a clasp crossing cancels the clasp pair, leaving the boundary of the strip cut open along a transverse interval, an unknot. Since subsection 3 excludes the unknot, both genus and unknotting number equal one. Genus one gives primeness by \href{https://doi.org/10.1007/978-3-642-45813-2}{Schubert's additivity of Seifert genus}. For this last step intersect a minimal genus surface with a decomposing sphere. There is one intersection arc. An innermost circle on the sphere away from that arc either gives a compression contradicting minimality or can be eliminated by disk replacement. After removing circles the two sides are spanning surfaces of the summands on capping their boundary arcs along the sphere, and their genera sum to one. One summand bounds a disk.
+
+\Needspace{90pt}\subsection{6. The discontinuity}\label{joint-hierarchy-the-discontinuity}
+
+Restrict to these prime genus-one knots. Give this set the topology in which neighborhoods fix finitely many lower tests and finite-type values. At the unknot data, even on fixing all finite-type values up to a chosen degree, \textbf{every higher residue remains possible} in every such neighborhood. More formally, adjoin the unknot, or take the closure of the joint data in the product of the discrete measurement spaces. Over the lower coordinates of the unknot the latter closure contains the full product \[
+             \prod_{n>m}\prod_{p\ \mathrm{good\ for}\ n}\mathbb Z_p
+\] in the displayed higher coordinates. Each finite residue modulo \(p^e\) is a discrete coordinate. Compatible lists over all precisions carry the usual \(p\)-adic topology. This uses the theorem on each finite set of coordinates at its largest requested precisions. Every compatible tuple can be approximated this way. It need not come from a single knot. Indeed a classical value at any of our rational points is rational.
+
+Consequently a procedure with access only to these lower measurements, making finitely many adaptive queries on the unknot, cannot recover even one designated higher residue on this class with the unknot adjoined. Fix its query transcript there and request a different higher value. The same argument excludes a finite decision for \(V=1\) from such queries, since the constructed ordinary polynomial is nontrivial. This restriction concerns finite observations. Supplying a Laurent polynomial exactly or giving access to the knot diagram changes the problem.

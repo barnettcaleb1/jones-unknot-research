@@ -1,0 +1,67 @@
+\papersection{The norm of minus one}{A norm equation for the compact arc}{trace-four}
+The \hyperref[note-regulator-real]{critical point test (\S\ref*{note-regulator-real})} asks for an arc of irreducible \(\mathrm{SU}(2)\) characters on a field conjugate of a geometric component. We give an equivalent arithmetic question in the function field of the original component. The result is a dichotomy. Either the reduced norm represents every nonzero rational function, or even rational functions of the meridian alone give infinitely many independent obstructions. A single test value, \(-1\), separates these cases.
+
+\Needspace{90pt}\subsection{1. One equation, with the field specified}\label{trace-four-one-equation-with-the-field-specified}
+
+Keep the \hyperref[note-regulator-real]{setting of the critical point test (\S\ref*{note-regulator-real})}, subsection 1. In particular \(K\) is hyperbolic with Alexander polynomial one, \(k\) is the field of definition of the chosen geometric linear character curve and \(X\) is its smooth geometrically integral projective model. Write \(F=k(X)\). Let \(\mathcal A\) be the generic quaternion algebra of \href{https://arxiv.org/pdf/1706.00952v3}{Chinburg, Reid and Stover (CRS), §§2--3}. Let \(U\) be a meridian in the generic group image and \(W\) any element for which \[
+            d=\operatorname{tr}(UWU^{-1}W^{-1})-2\ne 0 .
+\] Write \(f=\operatorname{tr}U\), \(B=4-f^2\). Such a \(W\) exists. Take a second meridian with distinct parabolic fixed point at the complete lift. After conjugation and a common choice of sign their matrices there are upper and lower unipotents with off-diagonal entries \(1,u\) where \(u\ne0\). The commutator defect is \(u^2\) by multiplication. Also \(B\) is nonzero in \(F\) by nonconstancy of the meridian trace.
+
+\Needspace{58pt}\textbf{Theorem.} The following conditions are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  No field conjugate of this curve has an arc of irreducible compact characters.
+\item
+  \(\operatorname{Nrd}(\mathcal A^\times)=F^\times\).
+\item
+  \(-1\) is a reduced norm.
+\item
+  With \(p,s,r,t\in F\) one can write \(d=p^2+r^2+B(s^2+t^2)\).
+\item
+  The element \(d\) is a sum of finitely many squares in \(F(\sqrt B)\).
+\end{enumerate}
+
+In (5) four squares suffice. The field in (4) is the full function field, even if both traces generate a smaller field. In (5) using a square root of \(f^2-4\) instead would lose the real sign test. These conditions are independent of the choice of \(W\) with \(d\ne0\).
+
+If the conditions fail, the image of \(\mathbb Q(f)^\times\) in \(F^\times/\operatorname{Nrd}(\mathcal A^\times)\) has infinite dimension over \(\mathbb F_2\).
+
+\Needspace{90pt}\subsection{2. The algebraic calculation}\label{trace-four-the-algebraic-calculation}
+
+Inside \(\mathcal A\) set \(I=2U-f\) and \(J=UW-WU\). Both have trace zero. Cayley--Hamilton gives \[
+              I^2=-B,\qquad J^2=d,\qquad IJ+JI=0 .
+\] Indeed \(J=(UWU^{-1}W^{-1}-1)WU\) has determinant \(-d\), and \(\operatorname{tr}(IJ)=0\) by cyclicity. For two traceless matrices the anticommutator equals their trace pairing times the identity, by polarizing Cayley--Hamilton. The four elements \(1,I,J,IJ\) are orthogonal with nonzero diagonal entries under the trace pairing. In this basis the norm is \[
+           x^2+B y^2-d(z^2+B w^2).
+\] In particular changing \(W\) can only change \(d\) by a factor of the form \(u^2+Bv^2\). The elements anticommuting with \(I\) are exactly \((u+vI)J\), and their squares are \((u^2+Bv^2)d\).
+
+We write condition 4 explicitly as \[
+                  d=p^2+r^2+B(s^2+t^2).                             \tag{W}
+\] Suppose the norm of \(x+yI+zJ+wIJ\) is \(-1\) and put \(e=z^2+B w^2\). If \(e\ne0\), multiplication gives \[
+          d=\frac{(xz-B yw)^2+z^2+B((xw+yz)^2+w^2)}{e^2}.
+\] If \(e=0\), use \(x^2+B y^2=-1\) in \(d=((d+1)/2)^2-((d-1)/2)^2\). This proves (4) from (3). Conversely in (W) one of the two pairs has nonzero norm, say \(a=r^2+B t^2\ne0\) after exchanging pairs. A solution of the norm equation is \[
+          (x,y,z,w)=a^{-1}(pr+Bst,sr-pt,r,t).
+\] This gives the equivalence over any characteristic-zero field with these parameters. Clearly (2) implies (3) and (4) implies (5).
+
+On a compact arc, away from finitely many zeros and poles, \(B>0\) and \(d<0\). Indeed meridians are noncentral there and the unitary commutator has trace at most two. An expression in (5) specializes to a sum of real squares by choosing a real square root away from the exceptional points. This is impossible, proving (5) implies (1) in the numbered list.
+
+On an open subarc the nonconstant meridian trace varies monotonically. The real algebra there is Hamiltonian, so a reduced norm cannot be negative. For each rational \(c\) strictly inside this range take \(f-c\). Every nonempty product of finitely many distinct such factors changes sign at a simple zero on the subarc, so it cannot be a norm. Squares of scalars are norms. This proves the assertion on dimension.
+
+\Needspace{90pt}\subsection{3. The local and global input}\label{trace-four-the-local-and-global-input}
+
+It remains to deduce surjectivity from the absence of compact arcs. For every place \(v\) of \(k\) put \(F_v=k_v(X)\), extending the constants before taking the function field. We show that \(\mathcal A\) splits over every \(F_v\).
+
+By \href{https://arxiv.org/pdf/1706.00952v3\#page=42}{CRS, Theorems 1.2 and 1.5, applied as at the beginning of §5.4}, the generic class extends to an Azumaya algebra on a regular projective model over the full ring of integers of \(k\). The hypothesis on the Alexander polynomial is used here.
+
+At a finite place, any closed point of \(X_{k_v}\) extends over the valuation ring of its residue field by properness. This ring is a complete discrete valuation ring with finite residue field. The specialized Azumaya algebra is split there. Indeed its reduction is a matrix algebra by the finite division ring theorem. Lift a rank-one idempotent by iterating \(e\mapsto 3e^2-2e^3\) from any lift. This squares the error ideal and converges, including at places over two. The left ideal generated by the lift is a direct summand and hence free over the local ring. Left multiplication identifies the algebra with the endomorphisms of this ideal since it does so modulo the maximal ideal and the free ranks are equal. Thus the Brauer class evaluates to zero at all closed points of the local curve. By \href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0007/PPN356556735_0007.pdf\#page=129}{Lichtenbaum, Theorem 4 and the end of §6}, these evaluations detect the Brauer group of a smooth proper geometrically connected curve over a \(p\)-adic field. This gives splitting over \(F_v\).
+
+At each real place, \href{https://arxiv.org/pdf/1706.00952v3\#page=36}{CRS, Theorem 5.6 and §5.4} give one Brauer sign on each real circle and detection by those signs. This includes the case with no real points. A Hamiltonian circle would supply a compact arc on its nonsingular affine part. Hence every sign is split. At a complex place the quadratic norm form is isotropic. For instance bound the poles of its coefficients by a divisor \(D\). Substituting four functions from the Riemann--Roch space of \(nP\) for a point \(P\) gives \(4n+O(1)\) variables and at most \(2n+O(1)\) homogeneous equations in the space for \(2nP+D\). Over the algebraically closed constant field the projective dimension theorem gives a nonzero solution for large \(n\). An isotropic quaternion norm excludes division.
+
+If \(\mathcal A\) is split over \(F\) we are done. Otherwise it is a central division algebra of index two. For every \(a\in F^\times\) the equation \(\operatorname{Nrd}(x)=a\) defines a torsor for \(\mathrm{SL}_1(\mathcal A)\) with a point over every \(F_v\). By \href{https://www.sciencedirect.com/science/article/pii/S0022314X0300009X}{Parimala and Preeti, Proposition 3.1}, valid for square-free index on the function field of a smooth geometrically integral curve over a number field, this torsor has an \(F\)-point. The authors credit the reduced-norm principle to earlier work of Colliot-Thélène using Merkurjev--Suslin and Kato. This proves (2).
+
+\Needspace{90pt}\subsection{4. The consequence for detection}\label{trace-four-the-consequence-for-detection}
+
+The test is for the union of field conjugates. \href{https://arxiv.org/pdf/1706.00952v3\#page=8}{CRS, Conjecture 1.9} asks for the canonical component itself. The norm test can work even when a locally trivial Brauer class might be globally nonzero. Proving only that the generic algebra is division does not provide an obstruction to the norm equation.
+
+Under precisely the external inputs (R) and (P) of the \hyperref[note-regulator-visible]{geometric factor argument (\S\ref*{note-regulator-visible})}, a hyperbolic knot with all reduced colors equal to one would therefore have to satisfy (W) for every such pair on each geometric curve. One proof that a single commutator defect does not admit the indicated expression would exclude this possibility for that knot. The equivalence above is unconditional. A general failure of the expression is unknown, and no implication from the ordinary color alone is used here.

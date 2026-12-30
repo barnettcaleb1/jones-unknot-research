@@ -1,0 +1,31 @@
+\papersection{The sign twist}{The sign twist and a traceless pair}{state-pair}
+The two points with traceless meridian and central longitude have an extra symmetry. We compute its action on the \textbf{selected} state. In a small fiber it forces addition of two leading terms even though neither term is known in isolation from the colored sequence.
+
+\Needspace{90pt}\subsection{1. Extending the half-period identity}\label{state-pair-extending-the-half-period-identity}
+
+Write \(\tau\) for twisting a representation by the central sign of the abelianization. On the meridian cylinder it is \[
+                \tau(\alpha,\beta)=(\pi-\alpha,-\beta).
+\] The two fixed points have angles \((\pi/2,j\pi)\), \(j=0,1\). We use the torus representatives \(x_j=\lambda/4+j\mu/2\) in \href{https://arxiv.org/pdf/1107.1645\#page=8}{CM I coordinates}. For a product \(C\) of spectral tests on framed knots in \(E\), write \(\tau C\) for the same tests with each trace argument multiplied by \((-1)^l\), where \(l\) is the linking number of that test knot with \(K\). Let \(v_C\) denote the state with this insertion, keeping the level \(k\) implicit. We claim the exact identities \[
+        T^*_{\lambda/2}v_C=-v_{\tau C},\qquad
+        v_{\tau C}(x_j)=(-1)^{jk}v_C(x_j).                          \tag{1}
+\]
+
+For the first identity use the proof of \href{https://arxiv.org/pdf/1107.1646\#page=10}{CM II, Proposition 2.1} with the extra framed link. In their signed annular basis \(T_l\) the fusion recursion gives \[
+                     T_{k-l}=T_{k-1}T_l-T_kT_{l-1}.
+\] The \(T_k\) insertion is negligible in the exact reduced theory, that is, it evaluates to zero. One may take a polynomial in parallels for every spectral function at a fixed level. Separating the zero-framed \(T_{k-1}\) parallel from \(T_l\) costs no sign, since their linking is zero. Separating it from a monomial of the extra tests costs one minus sign per crossing change with an ordinary strand by the transparent idempotent calculation there. The parity equals the total linking with those strands. The separated \(T_{k-1}\) evaluates to one. Hence the coefficient for \(k-l\) is the coefficient for \(l\) with exactly the indicated substitutions. The spectral interpolation works also at the negatives of the trace values since the spectrum \(-2\cos(\pi l/k)\) is symmetric. The sign for the complementary colors is positive with empty insertion by the displayed fusion identity, also by oddness and Proposition 2.1. The last line following the transparency calculation in the arXiv text appears to have a stray minus sign. Translation shifts the torus basis by \(k\) and the antisymmetric basis by the negative of index reversal. This proves the first identity.
+
+For \(y=\lambda/2\) and \(x=x_j\) one has \(x+y=-x+w\), \(w=2x+y\) a lattice vector. By \href{https://arxiv.org/pdf/1107.1645\#page=9}{CM I (5)}, lattice periodicity and alternation, the value at \(x\) after translation is \[
+           -\exp(-ik\omega(y,x))\,v_C(x)=-(-1)^{jk}v_C(x)
+\] since \(\omega(\mu,\lambda)=4\pi\). This proves the second identity. The argument through (1) uses no asymptotic assumption.
+
+\Needspace{90pt}\subsection{2. A pointwise obstruction}\label{state-pair-a-pointwise-obstruction}
+
+Assume the \hyperref[note-state-calibrate]{conditional regular wave conclusions (\S\ref*{note-state-calibrate})}. At one of \(x_j\) suppose all irreducible lifts are regular, and any abelian lift has the ordinary nonvanishing Alexander condition. For a knot this last condition is automatic there since \(\Delta_K(-1)\) is odd. The selected state for \(\tau\rho\) may use \(\tau C\) if that for \(\rho\) uses \(C\).
+
+\textbf{Conditional test.} If the irreducible lifts at this point form one nonempty orbit under \(\tau\), the knot has infinite Habiro support. More generally the conclusion holds if there is an orbit isolated from every other irreducible orbit by the square of its Chern--Simons phase at the point.
+
+Indeed take \(k=2n\). On such levels a two-element orbit contributes twice either term by (1), while a singleton contributes itself. In a fixed frame of \(L\) at the point let \(z\) be the unit complex phase for one representative. The two squares agree by (1) and the nonzero leading terms, or by \href{https://arxiv.org/pdf/1107.1646\#page=16}{CM II, Lemma 3.2}. After division by \(k^{3/4}\) the orbit contributes a nonzero constant times \((z^2)^n\) to leading order. The abelian term is lower order. By averaging against the inverse frequency the leading sum cannot tend to zero if that orbit is isolated. But a bounded-norm state has pointwise norm \(O(k^{1/2})\) by the diagonal bound for the holomorphic projection kernel in \href{https://arxiv.org/pdf/1107.1645\#page=43}{CM I, §7}. Finite Habiro support gives such a norm bound by \hyperref[note-double-arc]{the double identity (\S\ref*{note-double-arc})}. This proves the test.
+
+If \(\Delta_K=1\), the twist has no fixed irreducible character. Indeed the commutator subgroup of the knot group is perfect. Its abelianization is the Alexander module with square Seifert presentation \(tV-V^T\) of unit determinant, obtained by cutting the cyclic cover along the Seifert surface and subtracting the two pushoffs. A conjugator implementing a fixed character would be noncentral since it changes the meridian matrix to its negative. It centralizes the entire commutator image, which must therefore lie in a circle and so is trivial. The representation would be abelian.
+
+There is a related classical observation. By \href{https://arxiv.org/html/0801.3819v3\#S4.SS1}{Kitayama, Proposition 4.2} the twist reverses the torsion orientation on the regular irreducible locus. Hence if a source circle is preserved its turning number is zero. Indeed the twist has derivative \(-I\) on the target and so preserves the velocity winding, whereas reversing the parameter negates that winding. For \(\Delta_K=1\) the absence of fixed irreducibles implies that every regular source circle is exchanged with a different one, since an orientation-reversing circle involution has fixed points. The classical observation by itself gives no turning parity on the exchanged circles. The next argument distinguishes symmetry of the \textbf{image} from symmetry of a source circle.

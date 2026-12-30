@@ -1,0 +1,86 @@
+\papersection{Large shift spans}{Large recurrence order at genus one}{joint-period}
+A rational quadratic coefficient in the degree can force a large separation between two shifts. The bounded periodic part of the same degree will also obstruct nonlinear equations in \hyperref[note-joint-avoid]{the next section (\S\ref*{note-joint-avoid})}. Both pieces can be retained through arbitrarily many untwisted Whitehead doublings.
+
+\Needspace{90pt}\subsection{1. Order without any restriction on the coefficients}\label{joint-period-order-without-any-restriction-on-the-coefficients}
+
+Use \(q=t^4\) and \(M=t^{2n}\). Allow arbitrary coefficients in \(\mathbb Q(t,M)\). The order is the largest shift minus the smallest shift in a nonzero homogeneous linear relation on the sequence in dimension \(n\).
+
+\Needspace{58pt}\textbf{Theorem.} Fix a nonnegative finite-type cutoff and a finite list of reduced colored Jones measurements at units of finite commutative rings. There exist prime, smoothly doubly slice knots of genus one and unknotting number one, with Alexander polynomial one, matching the unknot in all these measurements and all finite-type invariants through the cutoff, over arbitrary abelian groups. Their ordinary polynomial differs from one. Among them the minimum order is unbounded, even with bridge number bounded in terms of the cutoff alone.
+
+If we allow the bridge number to vary, the minimum order on such knots of crossing number at most \(c\) can be at least \[
+                         \exp(\eta\sqrt{c\log c})
+\] for some \(\eta>0\) and all sufficiently large \(c\). The constant may depend on the prescribed tests. These statements hold for both the reduced and the signed unreduced sequence. The second is obtained from the first by a scalar sequence with nonzero rational shift ratios, so their minimum orders agree. This strengthens the linear part of \hyperref[note-joint-sparse]{the support obstruction (\S\ref*{note-joint-sparse})} in the direction of order. The more general result there allows derivatives and changes of argument.
+
+\textbf{Degree test.} Suppose the maximum \(t\)-degree of a sequence is \[
+                          A n^2+B n+O(1)
+\] with \(A\in\mathbb Q\) and a single \(B\). A coefficient in \(\mathbb Q(t,M)^\times\) has degree \(2a n+b\) for large \(n\), where \(a,b\in\mathbb Z\). Indeed the largest meridian exponent dominates in each of numerator and denominator. At shift \(i\) the linear coefficient of the resulting degree is \(B+2Ai+2a_i\). If one is strictly largest, the sum cannot vanish for large \(n\). Hence for two distinct shifts \(i,j\), \[
+                         A(j-i)=a_i-a_j .                          \tag{1}
+\] In particular some difference of shifts is a multiple of the reduced denominator of \(A\). This comparison also works on any unbounded set of indices. It is the elementary leading-degree condition for a recurrence. No identification with a classical boundary slope is required.
+
+\Needspace{90pt}\subsection{2. An input with a controlled periodic term}\label{joint-period-an-input-with-a-controlled-periodic-term}
+
+Fix a positive even integer \(h\). For each odd integer \(p>1\) coprime to \(h\), take the three-box pretzel \[
+               P_p=P(-1-2h,\,1+h,\,1+h(p-1)).
+\] A box parameter denotes the number of signed half twists. We only need breadth, which is unchanged on taking the mirror. We claim the reduced \(q\)-breadth in dimension \(n\) is eventually \[
+ w_p(n)=a_p n^2+b_p n+g_p(n),\qquad
+ a_p=1+\frac h2(p+1+1/p),\qquad
+ g_p(n)=\text{constant}-\frac{h}{8p}
+                 \min_{v\ {\rm odd}}(2n-pv)^2 .                  \tag{2}
+\] All constants are rational. In particular \(g_p\) is nonconstant and \(p\)-periodic. The denominator of \(a_p\) is exactly \(p\).
+
+Here are the degree conventions and the verification. In \href{https://arxiv.org/pdf/1602.04546v1\#page=4}{Lee and van der Veen, Theorem 1.7(2)}, the variables are dimension \(n\) and \(v=A_{\rm br}^{-1}\) with \(A_{\rm br}\) the bracket variable. The parameters \(r,s,t'\) of that theorem are all odd, \(r<-1<1<s,t'\) and \(|r|>s\). The unreduced upper \(v\)-degree is \[
+            2h(1+1/p)n^2+(2-4h)n+c_p(n).
+\] Substitute \(s+t'-2=hp\) in their formula. Completing the square gives \[
+ c_p(n)=hp/2-2-\frac{h}{2p}\min_{v\ {\rm odd}}(2n-pv)^2.
+\] Indeed the nearest-odd-integer distance for \(2(t'-1)n/(s+t'-2)\) is that for \(2n/p\) by reflection and translation by \(2n\). This exhibits the smaller period directly. The two large coefficients also follow from \href{https://arxiv.org/pdf/1807.00957v2\#page=4}{Garoufalidis, Lee and van der Veen, Theorem 1.2(a)} with \(s(\mathbf q)=-h-h/p\).
+
+For the other end, in the standard three-box diagram resolve the two positive boxes vertically and the negative box horizontally. This is a uniform bracket state since the crossing types are opposite. There are two exterior state circles. One runs directly between the two vertical boxes, and the other uses the two horizontal ends of the negative box. The two strands at each vertical crossing belong to different circles. The negative box gives a chain through \(2h\) internal circles back to the outer circle at its two ends. None of its edges is a loop. This state is adequate.
+
+We use \href{https://arxiv.org/pdf/1601.03307v3\#page=7}{Kalfagianni, Theorem 3.2}, whose degrees in the fourth power of \(v\) are multiplied by four in that theorem. The adequate end has an integral quadratic coefficient in \(v\), so it must be the lower end. Its leading coefficient is \(-2(2+hp)\), since the two vertical boxes supply the negative oriented crossings. One can orient the two disks joined by the three odd bands so that the strands are antiparallel in every box. In the convention with \(P(1,1,1)\) the left trefoil this reverses the braid signs in those boxes. The same theorem gives a single polynomial at this end, with no periodic term. Subtract the unknot breadth \(4(n-1)\) in \(v\) and divide the resulting breadth by four. This proves (2). The argument uses only the denominator, positivity and the periodic part in (2).
+
+\Needspace{90pt}\subsection{3. Preserving the period}\label{joint-period-preserving-the-period}
+
+Use a nonempty finite set \(I\) of pairwise coprime choices of \(p\) as above. Take \[
+                  T=\mathop{\#}_{p\in I} P_p,\qquad C=T\#(-T)
+\] with reverse mirror \(-T\). The maximum reduced \(q\)-degree of \(C\) is the sum of the breadths (2). Write \(W\) for the negative-clasp untwisted operation in \hyperref[note-aj-correspondence]{the satellite formula (\S\ref*{note-aj-correspondence})}. Its action on the maximum reduced \(q\)-degree \(d(n)\) has the following simple form whenever \(d(n)=a n^2+b n+O(1)\) with \(a>1/8\): \[
+                d_W(N)=d(2N-1)+(N^2+N-2)/2                         \tag{3}
+\] for all sufficiently large \(N\).
+
+For comparison see \href{https://arxiv.org/pdf/1811.11673v2\#page=4}{Baker, Motegi and Takata, §2}. We give the argument because the period-at-most-two hypothesis of their Theorem 1.6 is unavailable here. In \hyperref[note-aj-transfer]{the finite sum (2) (\S\ref*{note-aj-transfer})} put \(\ell=0\) and rename the inner index \(k\). For \(0\le k\le j<N\), the factors \(C_j(q^N),K_{jk},[2k+1]\) have respective degrees \[
+     jN+j(j+1)/2,\qquad
+     -\big(j(j+1)+k(k+1)\big)/2,\qquad k .
+\] For the first term use \(i<N\) in every factor. For the second use degree \(i(i+1)/2\) for \((q)_i\). Degrees here are numerator degree minus denominator degree. Thus the summand has degree \[
+                     jN+d(2k+1)-k(k-1)/2.
+\] The last two terms together have quadratic coefficient \(4a-1/2>0\), constant linear coefficient and bounded remainder in \(k\). They eventually increase strictly, and their values eventually beat the finitely many early ones. Consequently the maximum is unique at \(j=k=N-1\). There can be no cancellation there. This proves (3), and the new quadratic coefficient is \(4a+1/2\).
+
+Take \(d\ge1\) iterations, writing \(L=W^d(C)\) and now using \(d\) only for the iteration count. The maximum \(t\)-degree of \(J_n(L;t^4)\) has the form \[
+        A n^2+B n+C_0+
+        4\sum_{p\in I} g_p\big(2^d(n-1)+1\big).                    \tag{4}
+\] The denominator of \(A\) is exactly \(\prod_{p\in I}p\). The initial sum of the \(a_p\) has this denominator by coprimality. Iteration multiplies by four and adds a half each time, and conversion to \(t\) multiplies by four. These operations preserve all the odd denominator factors and leave no others. By (1) every recurrence has two distinct shifts congruent modulo this entire product.
+
+\Needspace{90pt}\subsection{4. The topology and the input tests}\label{joint-period-the-topology-and-the-input-tests}
+
+The number \(d\) can be fixed first. For the integral Vassiliev filtration \(\mathcal V_r\) on knots, the untwisted operation satisfies \[
+                     W(\mathcal V_r)\subset\mathcal V_{r+1},
+                     \qquad r\ge1 ,
+\] where we extend the operation linearly. In a cube of \(r\) changes in the companion, compensate the local framing in each ball by opposite curls as in \hyperref[note-joint-hierarchy]{the filtration argument (\S\ref*{note-joint-hierarchy})}. Reserve the clasp away from these balls. In the doubled cube switch this one extra crossing. Every knot on the switched face is the unknot, so that face contributes zero to the alternating sum since \(r>0\). In each of the original balls the two cabled replacements have identical strand connections. A sequence of crossing changes and isotopies connects them relative to the boundary, by passing to a common descending tangle. Telescoping leaves a sum of cubes with at least one marked change per ball as well as the fixed clasp change. This gives the inclusion integrally. Since \(C-U\in\mathcal V_1\) and \(W(U)=U\), choosing \(d\) at least the cutoff suffices.
+
+For the finite rings use \hyperref[note-joint-hierarchy]{the lower-test argument (\S\ref*{note-joint-hierarchy})}, once per doubling. It suffices that \(T\) and its reverse mirror match finitely many tests at units in finite rings, independent of \(I\). For each \(P_p\) the three twist numbers differ from \((-1,1,1)\) by multiples of \(h\). The reference diagram closes the integral sum \(-1+1+1\) to the unknot. By \hyperref[note-power-knots]{continuity for braid powers (\S\ref*{note-power-knots})} there is a common even multiple \(h\) that works for all \(p\), including the mirror tests. More explicitly, use full twists on parallel strands and the scalar framing correction in the enlarged finite rings that retain the quantum dimension before division. Make \(h/2\) divisible by the orders of all these invertible elements. The knot products then retain the tests by multiplicativity. This choice permits every odd prime outside a fixed finite set.
+
+For the ordinary color we have the sharper identity \[
+                          \operatorname{ord}_{q=1}(V_L-1)=d+2 .
+\] Indeed the two disks and three odd bands give genus at most one for \(P_p\). Its determinant is \[
+                |rs+rt'+st'|=1+4h+h^2(p+1).
+\] For example the signed checkerboard graph in the pretzel presentation has two vertices joined by three paths of lengths \(|r|,s,t'\), with constant sign along each path. A spanning tree retains one path and deletes one edge from each other path. The signed sum up to global sign gives the displayed expression by the \hyperref[note-state-cut]{checkerboard determinant formula (\S\ref*{note-state-cut})}. The result exceeds one and is \(1\bmod 4\). Since \(\Delta_{P_p}(-1)=1-4a_2(P_p)\) in the symmetric normalization and the determinant is its absolute value, all these Conway coefficients are strictly negative. They add under sums and are unchanged by reverse mirror. Thus the first Habiro coefficient \(H_1(C)\) is nonzero at one by the inverse Alexander formula. The first-row computation in \hyperref[note-aj-gonality]{the gonality argument (\S\ref*{note-aj-gonality})}, subsection 3, now gives the stated order, since each iteration raises the order of \(H_1\) by exactly one.
+
+Finally \(C\) is smoothly doubly slice, and each \(W\) preserves this property. The last doubling gives Alexander polynomial one, genus at most one and unknotting number at most one. The ordinary order just proved gives nontriviality, hence both numbers are one and the knot is prime. The geometric inputs are exactly those in \hyperref[note-joint-hierarchy]{the genus-one construction (\S\ref*{note-joint-hierarchy})}, subsection 5.
+
+\Needspace{90pt}\subsection{5. Complexity}\label{joint-period-complexity}
+
+For one \(p\) going to infinity these diagrams have bounded bridge number. For instance, place each of the three twist boxes vertically with monotone strands. Outside the boxes only a fixed number of arcs are needed, with a bounded number of maxima. Pass to the sum with the reverse mirror. Each doubling can be made by taking two parallels and inserting one local clasp. The change to zero framing can be placed on monotone strands by twisting a band in a small vertical cylinder. Thus the number of maxima stays bounded in terms of \(d\).
+
+For a quantitative estimate instead use all primes \(\sqrt{x}<p\le x\), with \(x\) a sufficiently large even integer so these primes avoid \(2h\). A diagram has at most a constant times \(\sum p\) crossings for fixed \(h,d\). Indeed a blackboard double multiplies crossing number of a diagram by four, and the compensating number of full twists is bounded by its original crossing count.
+
+For completeness, \(\sum_{\sqrt{x}<p\le x}\log p\) is bounded below by a positive constant times \(x\). The integer \(\binom{x}{x/2}\ge 2^x/(x+1)\) has valuation at most \(\lfloor\log_p x\rfloor\) at each prime, by the factorial formula. The small primes contribute at most \(\sqrt x\log x\) to its logarithm. Conversely \(\sum_{p\le x}\log p=O(x)\) by summing the estimate on dyadic intervals from \(\prod_{n<p\le2n}p\mid\binom{2n}{n}\le4^n\). Thus there are \(O(x/\log x)\) primes in our interval, and \(\sum p=O(x^2/\log x)\). Choose \(x\) even just below a sufficiently small constant times \(\sqrt{c\log c}\). The diagram fits the crossing bound, whereas (1) and (4) give the asserted lower bound on shift span.
+
+This estimate counts the interval of shifts. It does not say how many of them actually occur. The proof uses properties of the quantum sequence alone and imposes no AJ equality.

@@ -1,0 +1,69 @@
+\papersection{Zero winding}{The highest derivatives at winding zero}{winding-zero}
+\emph{At winding zero the classical satellite operation is evaluation at one. The coefficient of its highest possible derivative in degree \(m\) is the \(m\)-th power of the first variation. In the parallel-copy calculation the factorial comes from the cycle decompositions of permutations.}
+
+\Needspace{90pt}\subsection{1. The formula}\label{winding-zero-the-formula}
+
+Use the \hyperref[note-winding-one]{annular conventions (\S\ref*{note-winding-one})}, so \(A=-e^{-h/4}\), \(y=-x/2\) for the zero-framed core \(x\), and \(S_P\) uses the zero framing of the pattern in the marked solid torus. Let \(P\) be a \textbf{knot} pattern of winding zero. Put \[
+ H_P(y)=[h]S_P(y)=\frac12\sum_c s_c(1-T_{2a_c}(y)),
+\] where \(s_c\) is the oriented crossing sign and \(a_c,-a_c\) are the windings after oriented smoothing, as in the first derivative formula. For every \(m\ge0\), \[
+ S_P((y-1)^m)=h^m m!\,H_P(y)^m+O(h^{m+1}).                       \tag{1}
+\] In particular the coefficient of \(f^{(m)}(1)\) in \([h^m]S_P f\) is \(H_P^m\), and no higher derivative occurs. This follows by expanding \(f\) in powers of \(y-1\). Formula (1) allows \(H_P=0\). It gives no assertion of multiplicativity of \(S_P\).
+
+\Needspace{90pt}\subsection{2. A trace calculation with a cut}\label{winding-zero-a-trace-calculation-with-a-cut}
+
+Add curls away from the puncture to make the blackboard writhe zero, and take \(m\) labeled blackboard parallels. Each sublink of \(i\) copies represents \(S_P(x^i)\). Use a planar diagram of the annulus cut along the left horizontal ray from the puncture, with all strands crossing the cut locally vertical. At a crossing draw the two local strands as a braid, allowing the chosen knot orientation to disagree with the upward direction on either strand. No global braid presentation is required.
+
+On a two-dimensional space use the cup with coefficient matrix \(U\), the cap with coefficient matrix \(U^{-1}\), and the upward seam operator \(g\) given by \[
+ U=\begin{pmatrix}0&A\\-A^{-1}&0\end{pmatrix},\qquad
+ g=\operatorname{diag}(z,z^{-1}).
+\] Here \(z\) is an indeterminate. The two straightening identities are matrix inversion. The contraction of the cup and cap is \(-A^2-A^{-2}\). The identity \(gUg^{\mathsf T}=U\) and its cap version allow moving the cut across extrema. The operator \(g\otimes g\) commutes with the crossing operators below. A simple core with \(g\) on its left leg evaluates to \(-A^2z-A^{-2}z^{-1}\). Resolving all crossings and evaluating the resulting circles therefore computes the annular polynomial at \[
+ y_h=(A^2z+A^{-2}z^{-1})/2,\qquad y_0=(z+z^{-1})/2.
+\] Equivalently one can reverse the seam convention and replace \(z\) by \(z^{-1}\). A leading coefficient obtained after substitution determines the corresponding polynomial in \(y\). Indeed substitution at \(y_0\) is injective by the highest Laurent power of \(z\), so successive vanishing through order \(m-1\) after substitution implies the same vanishing before substitution. Only \(y_0\) enters the remaining coefficient at order \(m\).
+
+Write \(e\) for cup composed after cap, \(\tau\) for the flip, and \(\sigma=A I+A^{-1}e\) for one crossing, with inverse \(A^{-1} I+A e\). Both crossings are \(-\tau\) at \(h=0\). Following the strands through the crossing factors out this constant operator. In the basis \(11,12,21,22\), \[
+ R=-\tau\sigma=
+ \begin{pmatrix}
+ e^{-h/4}&0&0&0\\
+ 0&e^{h/4}&e^{-h/4}-e^{3h/4}&0\\
+ 0&0&e^{h/4}&0\\
+ 0&0&0&e^{-h/4}
+ \end{pmatrix}.
+\] With \(H=\operatorname{diag}(1,-1)\), \(E=e_{12}\) and \(F=e_{21}\) this gives \[
+ R=I+h r+h^2 r_2+O(h^3),\qquad
+ r=-\tfrac14 H\otimes H-E\otimes F.                              \tag{2}
+\] The inverse crossing gives \(\tau R^{-1}\tau\), with first term \(-r^{21}\) in degree one, where the superscript exchanges the two factors. For either crossing the diagonal entries in degree two are all \(1/32\).
+
+Choose corresponding basepoints on every parallel and transport insertions along the oriented strand at \(h=0\). Seam passages give conjugations by powers of \(g\). Reversing the local reading direction at a bend acts by \[
+ X\longmapsto U(0) X^{\mathsf T} U(0)^{-1}
+       =\operatorname{tr}(X)I-X.
+\] In particular this fixes the identity and negates traceless matrices. Transport preserves the normalized trace and the form \(B(X,Y)=\operatorname{tr}(XY)/2\). Since the total winding is zero, the holonomy around each copy is the identity. Thus relative to its empty value a component with insertions has the normalized trace of their transported product. To see the normalization, cut the component at its basepoint. All constant flips simply follow the strands. The alternating cup and cap matrices identify the return map up to a scalar sign with the product along the strand, with a seam traversed backwards contributing \(g^{-1}\). Closing gives the trace, and the same sign occurs with no insertions. The untouched value of a single copy is \(-2\) by the classical annular evaluation. The signs of mixed constant flips contribute \(+1\) for each pair, since each original crossing gives two mixed crossings for that pair.
+
+\Needspace{90pt}\subsection{3. The terms of least degree}\label{winding-zero-the-terms-of-least-degree}
+
+Expand \(S_P((y-1)^m)\) as a sum over sublinks. For a retained copy the factor \(-1/2\) normalizes its untouched value to one. Every omitted copy gives the factor \(-1\). A choice of positive-order local terms that misses a copy thus cancels against the choice omitting it. Indeed removal of that copy just deletes strands followed through constant flips, and the mixed signs cancel as above.
+
+Charge \(j\) to each endpoint of a degree \(j\) crossing term, counting both endpoints even on the same copy. Charge \(2j\) to the copy containing a degree \(j\) cup or cap term. The total charge in degree \(k\) is \(2k\). A copy with charge one has just one traceless factor from (2) or its inverse-crossing version, and its trace vanishes. Consequently every contributing copy has charge at least two, so \(k\ge m\).
+
+At \(k=m\) every copy has charge exactly two. A first derivative of a cup or cap alone has zero trace after factoring out its constant tensor. For instance \(U'(0)U(0)^{-1}=-H/4\), and differentiating the inverse gives the corresponding traceless cap insertion. The remaining possibilities are first-order crossings, or a degree-two crossing term between two distinct copies. Draw a vertex for each copy and an edge for each first-order crossing. A self-crossing gives a loop, and a degree-two mixed term is represented by a double edge. Every vertex has degree two. Thus the connected components are loops, double edges and simple cycles of length at least three.
+
+\Needspace{90pt}\subsection{4. The common tensor and the repeated crossing}\label{winding-zero-the-common-tensor-and-the-repeated-crossing}
+
+At each original crossing \(c\) let \(r_c\) be its degree-one tensor transported to the common basepoint frames, ordering its two local strands once and for all. For two distinct labeled copies, each can run on either of the two local strands. The sum over their mixed crossings is therefore the same tensor for every pair, \[
+ C=\sum_c(r_c+r_c^{21}).
+\] In the cable grid the path to an insertion differs from the uncabled path only by constant flips and parallel displacement. If two insertions occur in the same grid on a copy, their order does not matter since \(B\) is symmetric.
+
+Conjugation by \(g\) fixes \(H\) and rescales \(E,F\) inversely. The \(H\otimes H\) coefficient of \(r_c\) is \(-1/4\) times the braid sign times the product of the two direction signs, by (2) and the bend rule. Up to a single overall crossing convention this is \(-s_c/4\). Its sum vanishes by zero writhe. Symmetry now gives \[
+ C=b(E\otimes F+F\otimes E).
+\] Use \(B\) also for the linear functional \(X\otimes Y\mapsto B(X,Y)\). A loop has weight \(\sum_c B(r_c)=B(C)/2\). The one-copy calculation above has no other surviving term of degree one. The \hyperref[note-winding-one]{first derivative formula (\S\ref*{note-winding-one})} therefore gives \[
+       B(C)/2=H_P(y_0),\qquad b=2H_P(y_0),                        \tag{3}
+\] since \(B(E,F)=1/2\). This identification fixes the sign by the same crossing convention as the annular polynomial.
+
+For a double edge it is essential to include using \textbf{one physical mixed crossing twice}. Write \[
+ \mathcal B(X\otimes Y,X'\otimes Y')=B(X,X')B(Y,Y').
+\] For (2), \(\mathcal B(r,r)=1/16\), since \(B(H,H)=1\), \(B(H,E)=B(H,F)=0\) and \(B(E,E)=B(F,F)=0\). This also holds for \(-r^{21}\) and after transport. On the other hand the normalized trace of \(r_2\) is \(\operatorname{tr}(r_2)/4=1/32\) for either sign. This is exactly \(\mathcal B(r,r)/2\). Thus summing over unordered pairs of distinct mixed crossings and adding their single-crossing degree-two terms gives \(\mathcal B(C,C)/2\), including the diagonal with its correct factor.
+
+\Needspace{90pt}\subsection{5. Counting cycles}\label{winding-zero-counting-cycles}
+
+Put \(p=H_P(y_0)\). Contracting one leg of \(C\) by \(B\) gives the operator \(L\) on the traceless matrices defined by \(X\otimes Y\mapsto (Z\mapsto X B(Y,Z))\), extended linearly. By (3) its eigenvalues on \(E,F,H\) are \(p,p,0\). A loop contributes \(p\), and a double edge contributes \(\operatorname{tr}(L^2)/2=p^2\). On a simple cycle of length \(\ell\ge3\) all unordered pairs of incident copies are distinct, so the choices of physical crossings for the edges are independent. Contraction around the cycle yields \(\operatorname{tr}(L^\ell)=2p^\ell\).
+
+There is one permutation cycle for a loop or a double edge on its specified vertices, and exactly two orientations of any longer undirected cycle. Thus the weight of each labeled graph is \(p^m\) times the number of permutations giving that graph. Summing gives \(m!p^m\). The empty graph gives one for \(m=0\). The injectivity argument in §2 now proves (1) in the annular skein.

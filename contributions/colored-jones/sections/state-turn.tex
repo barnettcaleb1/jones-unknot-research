@@ -1,0 +1,33 @@
+\papersection{The turning number}{The turning number of a compact character circle}{state-turn}
+The leading term in the \hyperref[note-state-calibrate]{calibrated wave (\S\ref*{note-state-calibrate})} is a section on the \textbf{source} of the restriction map. It must come back to the same value after a circuit of the source, even if it changes sign after a circuit of the image. This distinguishes two kinds of multiple covering that an analysis at one boundary point would treat alike. This section retains the conditional analytic hypotheses of \hyperref[note-state-select]{interior selection (\S\ref*{note-state-select})}.
+
+\Needspace{90pt}\subsection{1. A parity restriction}\label{state-turn-a-parity-restriction}
+
+Let \(C\) be a circle of regular irreducible compact characters of a knot exterior. Use eigenangles \((\alpha,\beta)\) of meridian and longitude, choosing the meridian eigenvalue with \(0<\alpha<\pi\) and the longitude eigenvalue on that same eigenline. These coordinates map into the open cylinder with \(\beta\) modulo \(2\pi\). Indeed a central meridian is impossible by normal generation. Write \(\gamma:C\to (0,\pi)\times S^1\) for restriction. It is an immersion. Define the turning number to be the degree of its normalized velocity in this trivialization of the tangent bundle.
+
+\textbf{Conditional theorem.} The turning number of \(\gamma\) is even.
+
+The meridian choice removes all Weyl ambiguities. Over the cylinder \(L\) has the lattice transitions of CM I and the half-form line is trivial with constant squaring identification by \href{https://arxiv.org/pdf/1107.1645\#page=8}{CM I (4)--(5)}. The Chern--Simons section on \(C\) is single-valued and parallel. Fix a constant unit half-form, with square a constant complex linear covector \(\nu\). Divide the selected state along the arc by its exact Chern--Simons section to the \(k\)th power and its positive prefactor, and take the leading coefficient \(s\) in that half-form frame. On overlaps these coefficients agree by the selection lemma. Thus \(s\) is a smooth nowhere zero function on \(C\), with all constant phases included in \(s\).
+
+Choose an oriented parameter \(u\) lifted from a circle coordinate. The calibrated torsion law says \[
+          s(u)^2\,\nu(\gamma'(u))=\xi\, T_E(\partial_u),\qquad
+                             \xi\in\mu_4,                           \tag{1}
+\] using positive density on the right. The root \(\xi\) is constant by continuity. Hence the winding number of \(\nu(\gamma')\) is minus twice that of \(s\). The real-linear identification by \(\nu\) changes the turning number at most by a sign. This proves the assertion without requiring injectivity of the restriction.
+
+\Needspace{90pt}\subsection{2. A connected multiple cover}\label{state-turn-a-connected-multiple-cover}
+
+Suppose \(\gamma\) factors as an \(m\)-fold connected covering of a parametrized immersed circle \(\gamma_0\) followed by that immersion. Write \(r\) for the turning number of \(\gamma_0\) and \(\omega\) for the parallel transport multiplier of \(L\) in one circuit of \(\gamma_0\). Then \(\omega^m=1\) and \(mr\) is even. Choose an interval on the image on which the full exterior fiber consists just of these \(m\) lifts and which avoids the abelian image.
+
+\textbf{Conditional visibility test.} The interval is visible if \(r\) is even or the order of \(\omega\) is even. In particular this holds for every odd \(m\), and for every embedded homologically essential \(\gamma_0\) regardless of \(m\).
+
+Indeed measure \(u\) in turns of the base circle and label the lifts by \(u+j\) with \(0\le j<m\). The phase of \(s\) acquires the factor \((-1)^r\) per turn by (1), since the torsion density is positive while the argument of the covector changes by \(\pm 2\pi r\). The Chern--Simons multiplier contributes \(\omega^k\) per turn. Thus up to common phase the combined leading coefficient at the point is \[
+                 \sum_{j=0}^{m-1} \big((-1)^r\omega^k\big)^j
+                                                   |s(u+j)|.        \tag{2}
+\] The leading sum is strictly positive along an arithmetic progression of levels whenever \(\omega^k=(-1)^r\) is solvable, precisely the stated alternatives. For all these levels the separate wave phases can be chosen to differ by their constant unit ratios throughout a small chart, by uniqueness of their extensions to infinite order. Hence the squared norm localized to any smaller interval grows at least as a positive constant times \(k\). For example integrate on a transverse tube of radius \(k^{-1/2}\) over a compact subinterval where the leading sum is bounded below. The squared prefactor is of order \(k^{3/2}\) and the Gaussian is bounded below on this tube. This proves visibility also in the sense of the \hyperref[note-double-phase]{square formula (\S\ref*{note-double-phase})}, excluding a finite Habiro expansion.
+
+For an essential embedded base circle lift it to a map \(c:\mathbb R\to\mathbb R^2\) with \(c(t+1)-c(t)\) a fixed nonzero period. Its velocity is homotopic through nonzero periodic vector fields to that constant period by the secants \((c(t+v)-c(t))/v\) for \(0<v\le1\). Embeddedness prevents a zero for \(v<1\). Therefore \(r=0\).
+
+In the remaining case put \(d=\operatorname{ord}(\omega)\), which is odd. Vanishing of (2) for every residue class of \(k\) then requires \[
+              \sum_{j\equiv l\bmod d} (-1)^j |s(u+j)|=0
+                                      \qquad (0\le l<d)              \tag{3}
+\] by inversion of the finite Fourier transform. This is a balance of densities at distinct points of one source circle. Several source circles above the same image may instead cancel one another. A loop obtained by switching branches at crossings in the boundary image need not be the image of any one source circle. Neither of these possibilities is ruled out by the test.

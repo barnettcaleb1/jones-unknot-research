@@ -1,0 +1,51 @@
+\papersection{Cyclic rank}{When does first order give the exact multiplicity?}{transport-cyclic}
+The \hyperref[note-transport-series]{series comparison (\S\ref*{note-transport-series})} has a counterpart for a finite meridian lattice. It gives a relation-lifting criterion for \href{https://hexagonmath.org/pdf/2612.00050v3\#page=26}{Nguyen's Conjecture D1, §7.1} in the semisimple setting. It also shows why a property of the marked vector coming from topology would matter.
+
+\Needspace{90pt}\subsection{1. A local formula for the exponent}\label{transport-cyclic-a-local-formula-for-the-exponent}
+
+Let \(R=\mathbb C(M)[[h]]\) and \(\sigma(M)=(1-h)^2 M\), \(\sigma(h)=h\), with complex constants fixed. This is the completed shift for \(h=1+t\). Let \(S\) be a finite free \(R\)-module with a bijective \(\sigma\)-semilinear operator \(L\) and a vector \(b\). Assume the reduction of \(L\) is semisimple over an algebraic closure. Let \(\beta\) be a monic minimum polynomial on \(b\) over the fraction field, coefficients on the left. We assume that its coefficients are integral in \(R\) and its constant coefficient is a unit. These hypotheses hold in particular given such a generator before completion. Extension to a larger coefficient field preserves the minimum order by the ordinary matrix rank of the first consecutive iterates.
+
+At a generic meridian point \(M_0\ne0\) split the distinct nonzero residual eigenvalues into branches \(\lambda_i(w)\), \(w=\log(M/M_0)\). Put \(\tau=2\log(1-h)\), so \(\sigma\) acts by translation by \(\tau\) in \(w\). This translation on formal series is well defined \(h\)-adically. We use the field extension to \(\mathbb C((w))((h))\). For matrices and vectors below take entries in \(\mathbb C[[w,h]]\) by avoiding poles. This is possible even for countably many rational coefficients, since the base field is uncountable. For the algebraic functions involved in diagonalizing the classical matrix avoid ramification and the zeros of the denominators and determinants as well.
+
+After changing frame, \(L\) acts in block \(i\) by \(\lambda_i(w)\sigma\) on each coordinate. Write \(b_i\) in that frame as a column of functions \(\Psi_{i,a}\). Then the exponent \(m_i\) of \(\lambda_i\) in \(\beta\bmod h\) satisfies \[
+               m_i=\dim_{\mathbb C((h))}
+                             \operatorname{span}_a\{\Psi_{i,a}\}.      \tag{1}
+\] The right side takes the span of the \textbf{coordinate functions}, with coefficients independent of \(w\). In contrast, the rank of first-order generation in this block is \[
+               d_i=\dim_{\mathbb C}
+                             \operatorname{span}_a\{\Psi_{i,a}\bmod h\}.
+                                                                         \tag{2}
+\] Thus the two ranks are equal precisely when every constant relation at order zero lifts to one with coefficients in \(\mathbb C[[h]]\) to all orders.
+
+\Needspace{90pt}\subsection{2. Constructing the frame}\label{transport-cyclic-constructing-the-frame}
+
+First diagonalize modulo \(h\). At step \(l\ge1\), conjugating by a change of basis \(I+h^l C\) replaces an off-diagonal block of the order-\(l\) matrix by itself plus \((\lambda_i-\lambda_j)C_{ij}\). Indeed the new matrix is the inverse frame times the old matrix times the shifted frame, and the shift is the identity modulo \(h\). The eigenvalue differences are units, so induction removes all inter-block terms.
+
+Within one block divide by \(\lambda_i\) and write the matrix as \(A=I+h A_1+\cdots\). To obtain the claimed frame solve \[
+                          A\sigma(G)=G.
+\] At first order this is \(2G_0'=A_1G_0\), solvable in formal series with \(G_0(0)=I\). Each next step is an inhomogeneous equation with the same left side \(2G_l'-A_1G_l\) and known right side. The constant coefficient in \(w\) can be chosen arbitrarily at each step. This constructs the invertible frame. Two such frames differ by an invertible \(\sigma\)-constant matrix, which has entries independent of \(w\) by induction using the first term \(-2h\) of \(\tau\).
+
+\Needspace{90pt}\subsection{3. Counting the full rank}\label{transport-cyclic-counting-the-full-rank}
+
+The rank of all iterates over the extended field is at most the sum of the right sides of (1), since a constant relation in a block persists under \(\lambda_i\sigma\). This rank is \(\deg\beta\). It therefore suffices to prove the lower bound in each block.
+
+Expand \(\beta\) as in \hyperref[note-transport-rank]{the weighted initial equation (\S\ref*{note-transport-rank})}, using \(F=L-\lambda_i\) and peeling the symbol one order at a time through order \(m_i\) in the skew polynomial ring. The classical coefficient field here is \(\mathbb C((w))\), so division by \(L-\lambda_i\) at a classical root is ordinary polynomial division. In the block \(F/h\) reduces to \(-2\lambda_i d/dw\). The initial equation for the reductions of the saturated span of \(\Psi_{i,a}\) is consequently nonzero of order at most \(m_i\). The derivative argument proves the lower bound. Since the sum of all \(m_i\) is at most \(\deg\beta\), both inequalities are equalities. This also rules out any additional roots.
+
+\Needspace{90pt}\subsection{4. Counting first order}\label{transport-cyclic-counting-first-order}
+
+Take the saturation \(H\) in \(S\) of the span of the iterates of \(b\). It is invariant under \(L\) and its inverse. Its reduction embeds in that of \(S\), since it is saturated. Let \(Q\) be the squarefree product of the distinct residual factors of \(L\) and lift it to any integral operator \(\widehat Q\). The reduction of \(\widehat Q/h\) on \(S\) is defined since \(Q\) annihilates the residual operator. It preserves the reduction of \(H\), again by saturation.
+
+In block \(i\) the divided action is of the form \[
+        -2\lambda_i Q'(\lambda_i)\frac{d}{dw}+c_i(w)
+\] on each coordinate, where the prime here means derivative in the polynomial variable. In a power \(L^n\) the \(n\) translations differentiate the input with coefficient \(-2n\lambda_i^n\) at order one. Derivatives of the intervening eigenvalues and the lift corrections only contribute to the scalar term. The derivative coefficient is nonzero. The smallest subspace over the branch field stable under this action and containing the projected residue of \(b\) is the span of the vectors of successive derivatives. Over \(\mathbb C((w))\) its dimension is (2) by the derivative argument. The dimension agrees before field extension. Indeed the span of the iterates is stable under the product rule, and ranks of finite lists are unchanged under extension. The projections commute with the divided action in the displayed block coordinates. This verifies the comparison to the divided cyclic dimension of \href{https://hexagonmath.org/pdf/2612.00050v3\#page=6}{Nguyen, Theorem 1.4} when his lattice hypotheses and identification with the localized peripheral generator hold.
+
+For the relation-lifting assertion take the kernel of the map from a free \(\mathbb C[[h]]\)-module on the coordinates of the block to their series span. This kernel is saturated because the target is torsion-free. Its reduction therefore injects into the relations of the leading functions. The difference in dimensions is exactly \(m_i-d_i\) by (1) and (2).
+
+\Needspace{90pt}\subsection{5. A distinction from an abstract lattice}\label{transport-cyclic-a-distinction-from-an-abstract-lattice}
+
+Take \(S=R^2\) and the componentwise operator \(L=\sigma\), with \[
+                          b=(1,1+hM)^t.
+\] The classical algebra can be taken as the reduced product of two copies of \(\mathbb C(M)\) with longitude \(1\) on each, and \(\bar b\) its unit. After an integral diagonal frame change \(b\) itself is the unit vector of this product lifted over \(R\). The transformed longitude multiplies the second shifted coordinate by \((1+h\sigma(M))/(1+hM)\). The original coordinates show \[
+         \beta=(L-1)(L-(1-h)^2),\qquad m=2,\qquad d=1 .
+\] Indeed the two iterates are independent over the fraction field, the two functions being combinations of \(1,M\) with distinct shift eigenvalues. Their reductions coincide. The relation \((1,-1)\) at order zero does not lift.
+
+This example is an abstract difference module. It does not give a knot or disprove D1 for knots. It shows that reducedness, a free lattice and a unit vector in the classical algebra alone cannot supply the missing lifting property. For geometric sheets \hyperref[note-transport-rank]{the torsion test (\S\ref*{note-transport-rank})} gives an independently defined source of the leading functions. Identifying all the sheets with a full generic meridian lattice requires a comparison theorem or extra hypotheses.

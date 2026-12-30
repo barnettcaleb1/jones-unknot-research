@@ -30,7 +30,7 @@ def validate(path):
         targets = {}
         for page in doc:
             links = page.get_links()
-            if page.number >= 3:
+            if page.number >= 9:
                 require(any(l.get('page') == 1 for l in links), f'No contents link on p. {page.number+1}')
             for link in links:
                 if link['kind'] == fitz.LINK_URI:
@@ -39,10 +39,12 @@ def validate(path):
                 else:
                     require(0 <= link.get('page', -1) < len(doc), f'Bad link on p. {page.number+1}')
                     internal += 1
-                    if page.number in [1,2]:
+                    if page.number in [1,2,3,4,5,6,7,8]:
                         targets[link.get('nameddest')] = link['page']
+        require('References and source versions' in doc[8].get_text() and
+                'Introduction and main results' in doc[9].get_text(), 'Contents overflow or introduction moved')
         pages = [targets.get('section.'+str(i+1), -1) for i in range(len(sections))]
-        require(min(pages) >= 3 and sorted(set(pages)) == pages, 'Check contents links')
+        require(min(pages) >= 9 and sorted(set(pages)) == pages, 'Check contents links')
         require(all(1 <= b[2] <= len(doc) for b in doc.get_toc()), 'Bad bookmark')
         print(f'{len(doc)} pages, {len(sections)} sections, {internal} internal links checked, {web} web links counted.')
         return (doc.get_toc(), [page.get_text() for page in doc], pages)

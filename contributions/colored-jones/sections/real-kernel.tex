@@ -1,0 +1,64 @@
+\papersection{Total positivity}{Total positivity for Whitehead doubling}{real-kernel}
+For one clasp and a positive real parameter, the reduced colored Jones polynomial of the double in dimension \(n\) is a convex combination of the polynomials of the companion in dimensions \(1,3,\ldots,2n-1\). We prove a determinant property that also controls cancellation between rows.
+
+\Needspace{90pt}\subsection{1. The kernel}\label{real-kernel-the-kernel}
+
+Use \(q=v^2>1\), \(Q=q^{-1}\), and \(W=W_-\) in the \hyperref[note-whitehead-transfer]{iteration convention (\S\ref*{note-whitehead-transfer})}. The row multiplier in that transform is \(v^{-i(i+3)/2}\{i\}!\) with \(\{i\}=v^i-v^{-i}\). Put \(N=n-1\).
+
+\Needspace{58pt}\textbf{Theorem.} There is a lower triangular matrix \(K\) independent of the companion \(C\) with \[
+   J_{N+1}(WC;q)=\sum_{s=0}^N K_{Ns}\,J_{2s+1}(C;q),\qquad
+   \sum_s K_{Ns}=1.                                                \tag{1}
+\] Every minor on increasing rows \(N_a\) and increasing columns \(s_a\) is nonnegative. It is positive exactly when \(s_a\le N_a\) for all \(a\). In addition there is a constant \(\gamma_Q>0\) independent of both indices such that \[
+                    K_{Ns}\ge \gamma_Q Q^{N-s},\qquad s\le N .      \tag{2}
+\]
+
+Entrywise positivity is visible in \href{https://arxiv.org/pdf/math/0508138v4\#page=5}{Zheng, (2.7) and (2.9)}, taking his kernel parameter \(t=Q\) and twist zero. One must track the mirror when assigning the companion argument. We derive (1) directly in our conventions. Our purpose is to factor the kernel into two matrices for which \textbf{all} the indicated minors can be controlled. The opposite clasp follows by mirroring the knots and inverting the variable. We make no stochasticity claim for that clasp on the same half-line.
+
+\Needspace{90pt}\subsection{2. A finite difference}\label{real-kernel-a-finite-difference}
+
+Write \((b;Q)_i=\prod_{a=0}^{i-1}(1-bQ^a)\) and \(p_i=(Q;Q)_i\). Put \(u_j=v^j+v^{-j}\). Interpolation at the distinct nodes \(u_{2s+1}\) in the odd-color expansion of the iteration formula gives the input in row \(i\) as a divided difference. Multiplying by the row multiplier and the output Newton factor gives \[
+ K_{Ns}=\sum_{i=s}^N
+ \frac{v^{-i(i+3)/2}\{i\}!\prod_{a=1}^i\{n+a\}\{n-a\}}
+      {\prod_{0\le l\le i,\,l\ne s}\{s+l+1\}\{s-l\}}.               \tag{3}
+\] Indeed \(u_{2s+1}-u_{2l+1}=\{s+l+1\}\{s-l\}\). Applying the transform to constant input leaves only index zero, giving the row sum.
+
+Let \(M=N-s\), \(b=Q^{s+1}\) and \(c=Q^{N+s+2}\). The first summand of (3) is \[
+ U=\frac{1-Q^{2s+1}}{1-Q^{N+1}}\,
+        \frac{p_s p_{N+s+1}}{Q^{sM}p_M p_{2s+1}}.
+\] The ratio of the summand at \(i+1\) to the one at \(i\) is \[
+ \frac{Q(1-Q^{i+1-n})(1-Q^{i+1})(1-Q^{n+i+1})}
+      {(1-Q^{i+1-s})(1-Q^{s+i+2})}.
+\] Define \(f(Q^j)=(b;Q)_j/(b^2;Q)_j\), \(g(Q^j)=(c;Q)_j\) and \(\partial F(x)=(F(x)-F(Qx))/x\) on the geometric grid. We get \[
+    K_{Ns}/U=\sum_{j=0}^M
+        \frac{(Q^{-M};Q)_j Q^j}{p_j} f(Q^j)g(Q^j)
+                      =\partial^M(fg)(1).                          \tag{4}
+\] For the last identity the grid shift \(E\) gives \(\partial^M=x^{-M}\prod_{a=0}^{M-1}(1-Q^{-a}E)\). The coefficient of \(E^j\) in the product is \(Q^j(Q^{-M};Q)_j/p_j\), by multiplying the factors successively.
+
+The product rule is \(\partial(fg)=(\partial f)(Eg)+f(\partial g)\). Since \(\partial E=QE\partial\), iteration gives \[
+ \partial^M(fg)(1)=
+ \sum_{k=0}^M\frac{p_M}{p_kp_{M-k}}
+         \frac{b^k(b;Q)_k}{(b^2;Q)_k}\,c^{M-k}(c;Q)_k .             \tag{5}
+\] In detail, the Gaussian coefficients satisfy the recursion with terms at \(k-1\) and \(Q^k\) times the term at \(k\). The two differentiated factors are \(\partial^k f(1)\) and \(\partial^{M-k}g(Q^k)\). The former follows by induction from \(\partial^k f(Q^a)=b^k(b;Q)_k(b;Q)_a/(b^2;Q)_{a+k}\) and the latter from \(\partial g=cg\).
+
+\Needspace{90pt}\subsection{3. Two triangular factors}\label{real-kernel-two-triangular-factors}
+
+Define lower triangular matrices with entries \[
+        A_{Nl}=Q^{(N+1)(N-l)}\frac{p_{N+l+1}}{p_{N-l}},\qquad
+        B_{ls}=\frac{p_l}{p_{l-s}p_{l+s+1}}
+\] on and below the diagonal. Substitution of \(l=s+k\) in (5) and cancellation of factorials give \[
+           K_{Ns}=\frac{Q^N}{1-Q^{N+1}}(AB)_{Ns}
+                         Q^{-s}(1-Q^{2s+1}).                       \tag{6}
+\] In particular the term \(l=N\) in (6) proves (2) with \(\gamma_Q=(1-Q)p_\infty^2\), where \(p_\infty=\prod_{i\ge1}(1-Q^i)>0\). All row and column factors outside \(AB\) are positive.
+
+Divide each row in either factor by its first entry. Put \(d_j=Q^{-j}+Q^j\) and \(x_l=Q^{-l-1}\). The resulting entries are \[
+ \frac{A_{Nl}}{A_{N0}}=\prod_{j=1}^l(d_{N+1}-d_j),\qquad
+ \frac{B_{ls}}{B_{l0}}=\prod_{j=1}^s\frac{x_l-Q^{-j}}{x_l-Q^j}.     \tag{7}
+\] These formulas include the zeros above the diagonal. For either factor, the minor on any \(r\) rows and the \textbf{first} \(r\) columns is positive. For \(A\) it is a Vandermonde determinant at increasing nodes. For \(B\) clear the positive row denominator \(\prod_{j=1}^{r-1}(x_l-Q^j)\). The \(r\) functions are now polynomials of degree at most \(r-1\). The determinant is a fixed scalar times a Vandermonde, and evaluating on rows \(0,\ldots,r-1\) shows that the scalar is positive.
+
+\Needspace{90pt}\subsection{4. Why the initial minors suffice}\label{real-kernel-why-the-initial-minors-suffice}
+
+Here is the elimination argument for a lower triangular matrix \(T\) of size \(d+1\) with these positive initial minors. At step \(j\) clear column \(j\) from bottom to top by subtracting multiples of the preceding row. Before that step, the active row \(i\ge j\) is a combination of original rows \(i-j,\ldots,i\), with coefficient one on row \(i\), vanishing on columns \(0,\ldots,j-1\). This holds by induction since the preceding row is still unchanged at the current step. The combination is unique by the initial minor hypothesis. Its entry at column \(j\) is the ratio of the initial minor of size \(j+1\) on these rows to the initial minor of size \(j\) on the first \(j\) of them, by the same row operation in the determinant. The empty determinant is one. Thus all elimination multipliers are positive.
+
+Read the operations backwards. Starting with a positive diagonal matrix we now add positive multiples of a preceding row. Each elementary matrix has nonnegative minors. On an ordered set of row indices we may stay put or move one index from \(i-1\) to \(i\) if that site is free when row \(i\) is changed. Either choice contributes positively to the corresponding minor by Cauchy--Binet. To reach targets \(N_a\) from \(s_a\le N_a\), take the sources in decreasing order. At reversed step \(j=s_a\), the operations act in order \(i=j+1,\ldots,d\), allowing this source to reach \(N_a\). Larger sources have already reached strictly larger targets. A source \(d\) is stationary. This supplies one positive term. If any \(s_a>N_a\), the first \(a\) chosen rows can reach at most \(a-1\) of the chosen columns in the determinant, numbering the chosen rows from one.
+
+Apply this proof to every finite initial truncation of \(A\) and \(B\). In the expansion of a feasible minor of \(AB\), the intermediate set equal to the chosen columns already gives a positive term. This proves the theorem.

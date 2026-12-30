@@ -1,0 +1,72 @@
+\papersection{Cyclotomic fields}{Cyclotomic fields from integral series}{gal-field}
+A single nonconstant Taylor term puts an upper bound on the order of the group fixing a value at a high prime. Several terms taken together give a bound independent of the series. This arithmetic fact applies both to unified invariants and to sequences that agree with their Taylor expansions only to growing precision.
+
+\Needspace{90pt}\subsection{1. Euler moments}\label{gal-field-euler-moments}
+
+Let \(P(q)\in\mathbb Z[[q-1]]\) be nonconstant. Write \[
+          M_r=(q\,d/dq)^r P(1)=r![x^r]P(e^x),\qquad
+          S=\{r\ge1:M_r\ne0\}.
+\] Here the operator acts before evaluation. All \(M_r\) are integers. The set \(S\) is nonempty since \(e^x-1\) has linear coefficient one.
+
+\textbf{Lemma.} The greatest common divisor \(g\) of \(S\) equals two if \(P(q^{-1})=P(q)\), and one otherwise.
+
+\Needspace{58pt}\textbf{Proof.} For any prime \(\ell\) and \(r\ge1\), \[
+                    M_{r+\ell-1}\equiv M_r\pmod\ell.                \tag{1}
+\] Truncate \(P\) through degree \(r+\ell-1\) in \(q-1\). Write this polynomial as \(\sum c_j q^j\). The two moments are the corresponding sums of \(c_j j^{r+\ell-1}\) and \(c_j j^r\). Fermat's theorem gives (1), including the case \(\ell\mid j\) since \(r>0\).
+
+Fix \(d\in S\). Every prime \(\ell\nmid M_d\) has \(d+\ell-1\in S\) and hence is one modulo \(g\). Every prime divisor of \(4g|M_d|-1\) has this property. Their product with multiplicities is both one and minus one modulo \(g\), so \(g\mid2\). Finally, all positive odd moments vanish exactly when \(P(e^x)\) is even, which by the invertible change of variable means \(P(q^{-1})=P(q)\). This proves the lemma.
+
+The proof produces a finite list with greatest common divisor \(g\). Start with \(d\), include \(d+\ell-1\) for the prime divisors of \(4d|M_d|-1\), and include one odd index when needed. The gcd of the first indices divides two by the same argument.
+
+\Needspace{90pt}\subsection{2. A uniform field theorem}\label{gal-field-a-uniform-field-theorem}
+
+Let \(n=p^b\), \(b\ge1\), let \(\xi\) be a primitive \(n\)-th root, and put \(\pi=\xi-1\) and \(e=\varphi(n)\). Use the valuation with \(v_\pi(\pi)=1\). The cyclotomic polynomial \(\Phi_n(1+T)\) is Eisenstein at \(p\), since it reduces to \(T^e\) with constant term \(p\) before reduction. Thus \(p\) is totally ramified and \(v_\pi(p)=e\).
+
+Suppose \(U_n\in\mathbb Z[\xi]\) satisfies the following condition uniformly in \(b\). For each fixed \(R\ge1\) and all sufficiently large primes \(p\), \[
+                  U_n\equiv P(\xi)\pmod{\pi^{R+1}}.                \tag{2}
+\] Here a formal series at \(\xi\) is evaluated in the local completion. Only a polynomial truncation enters (2).
+
+\Needspace{58pt}\textbf{Theorem.} For every sufficiently large prime \(p\) and \textbf{every} \(b\ge1\), the stabilizer of \(U_n\) in \((\mathbb Z/n)^\times\) has order dividing \(g\). In particular, \[
+\begin{aligned}
+ P\text{ not invariant under inversion}&\ \Longrightarrow\
+                    \mathbb Q(U_n)=\mathbb Q(\xi),\\
+ U_n\text{ real and }P\text{ invariant}&\ \Longrightarrow\
+                    \mathbb Q(U_n)=\mathbb Q(\xi+\xi^{-1}).
+\end{aligned}                                                      \tag{3}
+\] All realness assumptions here refer to the actual number. Symmetry of the approximating series alone does not give that hypothesis for arbitrary approximations.
+
+\Needspace{58pt}\textbf{Proof.} Choose finitely many \(r\in S\) with greatest common divisor \(g\), let \(R\) be their maximum, and discard primes \(p\le R+1\) and prime divisors of the selected moments and of the first nonconstant Taylor coefficient. Increase \(R\) if necessary to include the first order \(d=\min S\). By (2), \[
+                       v_\pi(U_n-P(1))=d.
+\] If \(H\) fixes \(U_n\), the intermediate extension from the fixed field to \(\mathbb Q(\xi)\) is totally ramified of degree \(|H|\). Thus \(|H|\mid d\). In particular reduction modulo \(p\) is injective on \(H\), since the kernel is a \(p\)-group and \(p>d\).
+
+Represent an element of \(H\) by \(a\), acting by \(\xi\mapsto\xi^a\). Its application to (2) preserves the ideal \((\pi^{R+1})\), so \(P(\xi^a)\equiv P(\xi)\) there. Modulo \(p\) and \(\pi^{R+1}\) the local ring is exactly \(\mathbb F_p[T]/T^{R+1}\) with \(\xi=1+T\), by the reduction of \(\Phi_n\). In this ring change variables by \(1+T=\exp(x)\) truncated at degree \(R\). All relevant factorials are invertible. We obtain \[
+              (a^r-1)M_r=0\bmod p\quad (1\le r\le R).
+\] Consequently \(a^g=1\bmod p\). This bounds \(|H|\) by divisibility by \(g\). In the real case inversion belongs to \(H\), proving (3).
+
+One could stop after the first nonconstant term. The substitution then only requires \(a^d=1\bmod p\). It is the integrality at \emph{other} primes in (1) that reduces this exponent to one or two.
+
+\Needspace{90pt}\subsection{3. Unified invariants}\label{gal-field-unified-invariants}
+
+For an element of the integral Habiro ring let \(P\) be its Taylor expansion at one and \(U_n\) its value at \(\xi\). At prime-power orders these agree in the local field. Indeed polynomial representatives converge at once modulo arbitrarily high powers of \(q-1\) and modulo \(\Phi_n(q)\), since both divide sufficiently late products \((q;q)_j\). Taylor expansion at one is injective by \href{https://arxiv.org/pdf/math/0605314v1\#page=3}{Habiro, §1.2, (1.2)}. Thus for a nonconstant element condition (2) is automatic. Invariance of \(P\) under inversion now implies invariance of the element, and hence realness at every root.
+
+\textbf{Corollary.} For an integral homology sphere with nonconstant unified invariant, the Witten--Reshetikhin--Turaev values generate the full cyclotomic field at every power of every sufficiently large prime, unless its unified invariant is fixed by inversion. In that case they generate the maximal real subfield at those same orders.
+
+This follows with the root parameter and normalization of \href{https://arxiv.org/pdf/math/0605314v1\#page=3}{Habiro, Theorem 1.2 and (1.5)}. A constant element gives the constant one. This criterion concerns the invariant of the sphere, with no assertion that it recognizes a manifold or determines its orientation.
+
+\Needspace{90pt}\subsection{4. Coincidences between different series}\label{gal-field-coincidences-between-different-series}
+
+Suppose two sequences satisfying (2) with nonconstant integral series \(P,Q\) have Galois conjugate values at infinitely many distinct primes, allowing a different exponent and power of the prime each time. Compare at the same order within each pair.
+
+\Needspace{58pt}\textbf{Proposition.} There are coprime nonzero integers \(u,v\) with \[
+                          P(q^v)=Q(q^u).                            \tag{4}
+\] If both sequences are actual evaluations of integral Habiro elements, (4) also suffices for conjugacy at every order coprime to \(uv\).
+
+\Needspace{58pt}\textbf{Proof.} Write \(M_r,N_r\) for the respective moments. As in subsection 2, through any fixed order and for all sufficiently large primes of coincidence we have \(M_r\equiv a_p^r N_r\bmod p\), including order zero. Thus the constant terms agree and the positive supports coincide. For each active \(r\) put \(D_r=M_r/N_r\). For any finite integer relation \(\sum z_r r=0\) we have \[
+                            \prod D_r^{z_r}=1.
+\] Indeed this is true modulo infinitely many primes outside the numerators and denominators involved. Choose a finite linear combination \(\sum z_r r=g\) and put \(\lambda=\prod D_r^{z_r}\). Applying the relation to each active \(s\) minus \(s/g\) copies of that combination yields \(D_s=\lambda^{s/g}\).
+
+If \(g=1\) take \(u/v=\lambda\). If \(g=2\), choose \(d\) in the common support. For every sufficiently large odd prime \(\ell\), including primes outside the coincidence set, (1) for both series gives \[
+            1\equiv D_{d+\ell-1}/D_d=\lambda^{(\ell-1)/2}\pmod\ell.
+\] Thus \(\lambda\) is a square in \(\mathbb Q\). To see this directly, write its square class as a signed squarefree integer \(D\). If \(D\) has an odd prime divisor, use the Chinese remainder theorem to take a positive odd number \(m\) congruent to one modulo eight, a nonzero nonsquare at one such divisor and one at the other odd divisors. Also take \(m\) prime to every exceptional prime by prescribing one at the remaining odd exceptions. Quadratic reciprocity gives the Jacobi symbol \((D/m)=-1\), whereas each prime divisor of \(m\) gives symbol one. The nonsquare cases \(D=-1,2,-2\) use instead an odd residue class modulo eight giving symbol minus one. This proves the assertion. Choose \(u/v\) a square root of \(\lambda\).
+
+All Taylor coefficients in exponential coordinates now agree in (4). For Habiro elements both substitutions preserve the completion, since \(1-q^j\) divides \(1-q^{vj}\) and likewise for \(u\). Taylor injectivity and the power automorphisms at the indicated orders prove the converse. For approximate sequences the implication proved here goes only from conjugacy to (4).

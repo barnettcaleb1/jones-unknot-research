@@ -1,0 +1,89 @@
+\papersection{Alexander lower bounds}{An Alexander lower bound on the prime Galois mean}{gal-cyclic}
+Use the notation and Fourier formula (1) of \hyperref[note-galois-mean]{the Galois mean argument (\S\ref*{note-galois-mean})}. The finite-level statistic is \(T_p\) for \(p>3\) prime. We use the coefficientwise Melvin--Morton--Rozansky theorem (MMR) and the integral Habiro expansion as in \hyperref[note-global-constraint]{the genus argument (\S\ref*{note-global-constraint})}, and the knot case of \href{https://arxiv.org/pdf/1701.07818v3\#page=2}{Detcherry--Kalfagianni--Yang, v3, Theorem 1.1(2)}.
+
+\Needspace{58pt}\textbf{Theorem.} Suppose the symmetric normalized Alexander polynomial \(\Delta\ne1\) has breadth \(h=2d\). For every prime \(p>3\) not dividing the extreme coefficients, \[
+ T_p\ge \frac{p-1}{2h}.
+\] More strongly, for sufficiently large primes with implicit constants depending only on \(\Delta\),
+
+\begin{itemize}
+\tightlist
+\item
+  If some root of \(\Delta\) is not a root of unity, then \(T_p\gg_\Delta p^2/\log p\).
+\item
+  If all roots are roots of unity and some is repeated, then \(T_p\gg_\Delta p^2\).
+\end{itemize}
+
+We obtain a linear lower bound when \(\Delta\) is a squarefree product of cyclotomic factors. All these cases already have a nontrivial colored sequence by MMR. The additional information is a growth rate obtained from the Alexander polynomial alone. No positive bound of this type follows from this argument for \(\Delta=1\).
+
+\Needspace{90pt}\subsection{1. A sum of column variances}\label{gal-cyclic-a-sum-of-column-variances}
+
+For any knot take the finite Laurent polynomial \[
+ R(t,X)=(X-X^{-1})\sum_{j=0}^{p-1}H_j(t^2)
+ \prod_{a=1}^j(X^2+X^{-2}-t^{2a}-t^{-2a})
+\] and reduce modulo \(t^p-1,X^p-1\) to an integer array \(v_{ib}\), the exponents indexed by \(\mathbf Z/p\). Put \(S(X)=R(1,X)\), with coefficients \(S_b=\sum_i v_{ib}\). Substitution \(X=t^n\) gives the folded coefficient row of \(F_n\) for \(1\le n<p\) since the factor \(a=n\) kills all longer terms, and gives zero at \(n=0\). Opposite colors give opposite rows. By the earlier Fourier formula twice the color sum is the squared norm summed over \(n\bmod p\). For pairs of terms with distinct \(X\) exponents there is exactly one \(n\) causing their \(t\) exponents to agree after this substitution. For equal \(X\) exponents the count is \(p\) for identical terms and zero otherwise. Since \(\sum_b S_b=0\) this gives \[
+ 2(p-1)T_p=p\sum_{ib}v_{ib}^2-\sum_b S_b^2
+    \ \ge\ \sum_b |s_b|(p-|s_b|),                         \tag{1}
+\] where \(s_b\) is the centered representative of \(S_b\bmod p\). Indeed in each column the left side is unchanged by subtracting any common integer from its entries. Make the column sum \(s_b\) and use \(\sum_i w_i^2\ge|\sum_i w_i|\) for integers.
+
+Put \(B_p=\sum_b |s_b|(p-|s_b|)/(2(p-1))\). We have the sharper statement \[
+           T_p\in B_p+\frac{2p}{p-1}\mathbb Z_{\ge0}.
+\] Indeed \(\sum_i w_i^2-|s_b|\) is even and opposite columns are negatives, with column zero identically zero. Equality at the lower bound requires the centered columns to consist solely of zeros and copies of \(\operatorname{sign}(s_b)\). For \(s_b=0\) this means the zero column. These conditions are also sufficient.
+
+\Needspace{90pt}\subsection{2. One cyclic recurrence}\label{gal-cyclic-one-cyclic-recurrence}
+
+Over \(\mathbf F_p[X]/(X^p-1)\), MMR gives \[
+       \Delta(X^2) S(X)= X-X^{-1}.
+\] Indeed \(\sum_j H_j(1)(Z+Z^{-1}-2)^j=1/\Delta(Z)\) in the completion at one, and \((Z-1)^p=0\) at \(Z=X^2\) in this ring. Here \(\Delta(1)=1\). Reindexing by \(Z=X^2\) is invertible because \(p\) is odd. Define \[
+ D(Z)=Z^d\Delta(Z)=\sum_{i=0}^h D_i Z^i,\qquad
+ H(Z)=Z^{-d}X S(X)=\sum_{j\bmod p} y_j Z^j .
+\] Multiplication by the monomial and reindexing permute the \(s_b\) modulo \(p\). We have \[
+      D(Z)H(Z)=Z-1 \pmod {Z^p-1}.
+\] Exclude primes dividing \(D_0D_h\). With windows \(x_j=(y_j,\ldots,y_{j-h+1})^t\) this reads \[
+ x_j=U x_{j-1}+(\mathbf 1_{j=1}-\mathbf 1_{j=0})e,\qquad
+ U=\begin{pmatrix}
+ -D_1/D_0&\cdots&-D_{h-1}/D_0&-D_h/D_0\\
+ 1&\cdots&0&0\\
+ &\ddots&&\vdots\\
+ 0& &1&0
+ \end{pmatrix},\quad e=e_1/D_0.                            \tag{2}
+\] We use the same symbols for these rational data and their reductions. The matrix is invertible, with characteristic polynomial \(Z^hD(1/Z)/D_0\). The vector \(e\) is cyclic by the subdiagonal ones. From \(x_1\) follow \(p-2\) homogeneous steps to \(x_{p-1}\), then the two exceptional steps. This gives \[
+             (I-U^p)x_1=(I-U)e.
+\] Since \(D(1)=1\), \(I-U\) is invertible, and \(I-U^p=(I-U)^p\) in characteristic \(p\). Thus \(x_1\) is the image of \(e\) by an invertible matrix commuting with \(U\). In particular every \(x_j\), \(1\le j\le p-1\), is cyclic. These \(p-1\) windows are nonzero, and each entry occurs in at most \(h\) windows. There are at least \((p-1)/h\) nonzero residues. Each costs at least \(p-1\) in (1), proving the linear bound.
+
+\Needspace{90pt}\subsection{3. Long intervals of small residues}\label{gal-cyclic-long-intervals-of-small-residues}
+
+Suppose some root is not a root of unity. Use centered integer lifts \(\widetilde y_j\) and the corresponding lifted windows. Take a fixed \(0<\delta<1/(2\sum_i |D_i|)\). In a consecutive interval inside \(1,\dots,p-1\) with \(|\widetilde y_j|\le\delta p\), all internal homogeneous steps using only entries of that interval hold \textbf{exactly} over the rationals. Indeed the lifted recurrence sum is a multiple of \(p\) of absolute value less than \(p\). Omitting its first \(h-1\) positions gives an orbit \[
+       w_i=U^i w_0\in\mathbf Z^h,\qquad 0\le i\le m,
+       \qquad \|w_i\|_\infty\le p ,
+\] where the original interval length was \(m+h\). Intervals shorter than \(2h\) need no estimate. The matrix \(B_0=[w_0,\dots,w_{h-1}]\) has nonzero determinant by cyclicity modulo \(p\).
+
+If the characteristic polynomial of \(U\) is not integral, no full lattice is preserved in the sense \(U L\subset L\). Otherwise the matrix in a lattice basis would be integral. Consequently the successive lattices \(\sum_{i=0}^j\mathbf Z w_i\), for \(j=h-1,\ldots,m\), are strictly increasing, since equality at any step would imply preservation. The initial index in \(\mathbf Z^h\) is \(|\det B_0|\le h! p^h\), and it at least halves at every step. Thus \(m=O_\Delta(\log p)\).
+
+If the characteristic polynomial is integral, \(U\) has complex spectral radius \(\rho>1\). Indeed if all roots had modulus at most one the monic integral characteristic polynomials of the powers would have bounded coefficients, so the powers of each nonzero eigenvalue would belong to a finite set, contrary to the hypothesis. Write \(B_j=[w_j,\ldots,w_{j+h-1}]\) for \(j=m-h+1\). Then \(U^j=B_j B_0^{-1}\) has entries \(O_h(p^h)\) by the adjugate formula and the nonzero integer determinant. As \(\rho^j\le\|U^j\|_\infty\) in the operator norm, again \(m=O_\Delta(\log p)\).
+
+Therefore at least \(\gg_\Delta p/\log p\) entries have centered magnitude \(>\delta p\). Each costs \(\gg_\Delta p^2\) in (1). This proves the claimed estimate without any Diophantine approximation theorem.
+
+\Needspace{90pt}\subsection{4. A repeated root of unity without noncyclotomic roots}\label{gal-cyclic-a-repeated-root-of-unity-without-noncyclotomic-roots}
+
+Now all eigenvalues of \(U\) are roots of unity. Choose \(k>0\) divisible by their orders. Then \(N=U^k-I\) is nilpotent and nonzero, the latter since the companion matrix has minimal polynomial equal to its characteristic polynomial and has a repeated root. Choose a fixed integral row \(\ell\) with \(\ell N^2=0\) and \(\ell N\ne0\), using the last two nonzero steps of a nilpotent chain and clearing denominators. Exclude further finitely many primes so the nonzero row remains nonzero. By cyclicity, some \(0\le i<h\) satisfies \(\ell NU^i x_1\ne0\). For \(0\le a\le\lfloor(p-2-i)/k\rfloor\), \[
+        \ell x_{1+i+ak}=\ell U^i x_1+a\,\ell N U^i x_1.
+\] These \(\gg_\Delta p\) residues are distinct. A fixed positive proportion have centered magnitude \(\gg_\Delta p\) by counting integers of smaller absolute value. Thus the corresponding windows have a coordinate of centered magnitude \(\gg_\Delta p\), since \(\ell\) is fixed integral. Each coordinate occurs at most \(h\) times, giving \(\gg_\Delta p\) such entries. Apply (1).
+
+\textbf{Scope.} The cyclic inverse gives a lower bound. It leaves the excess over the minimum undetermined. In the squarefree cyclotomic case \(U^k=I\) and the homogeneous windows may remain periodic and small. For \(\Delta=1\) the forced array \(X-X^{-1}\) costs exactly one after normalization. Consequently this argument gives no growing lower bound in the case needed for detection by all colors.
+
+\textbf{Squarefree cyclotomic case.} Here the lower bound \(B_p\) itself has order exactly \(p\). In fact \(U\) is integral and \(U^k=I\) for a fixed \(k\). The integrality follows because all roots are algebraic integers and \(D\) is primitive since \(D(1)=1\), hence \(D_0=D_h=\pm1\). For primes coprime to \(k\), the eigenvalues of \(U^p\) permute those of \(U\), so \(\det(I-U^p)=\det(I-U)=\pm1\). The cyclic vector \(x_1\) thus lifts to a bounded integral vector depending only on \(p\bmod k\). The remaining homogeneous windows repeat periodically. The omitted coefficient \(y_0\) is in \(x_1\) since \(h\ge2\). All centered entries are therefore bounded for large \(p\). The claim follows from (1) and the nonzero window count. This places no upper bound on \(T_p\).
+
+\Needspace{90pt}\subsection{5. Cassels heights and rational values}\label{gal-cyclic-cassels-heights-and-rational-values}
+
+Fix a primitive \(p\)-th root \(\zeta\). Let \(\beta_b=\sum_i v_{ib}\zeta^i\). Orthogonality in the color coordinate in the Detcherry--Kalfagianni--Yang formula gives directly \[
+ TV_p(E_K,\zeta)=\tfrac12\sum_b|\beta_b|^2
+              =\sum_{1\le b\le(p-1)/2}|\beta_b|^2.
+\] Indeed opposite columns are negatives and the zero column vanishes. In particular this value is an algebraic integer. Averaging gives \[
+ T_p=\sum_{1\le b\le(p-1)/2}\mathcal M(\beta_b),
+\] where \(\mathcal M\) denotes the Cassels height, the mean squared absolute value of all conjugates. The one-column variance identity and lower bound in (1) are classical arithmetic. See \href{https://arxiv.org/pdf/2007.00270v1\#page=10}{McKee--Oh--Smyth, \emph{The Cassels heights of cyclotomic integers}, v1, Lemma 14 and the following minimization, pp.~10--11}. The knot input here is to identify the forced residues of these columns with an Alexander inverse and use their joint recurrence.
+
+In the terminating case and at all sufficiently large primes the same expression reads \(TV_p(E_K,\zeta)=\sum_{a>0}|f_a(\zeta^2)|^2\) with the fixed finite Laurent list from \hyperref[note-galois-mean]{the finite expansion (\S\ref*{note-galois-mean})}. Since \(T_p=(pC-1)/(p-1)\), rationality of the TV value at infinitely many prime levels in this case forces \(C=1\) and every color trivial. Indeed rational algebraic integers are integers, and \(p-1\) cannot divide a fixed nonzero \(C-1\) at infinitely many levels.
+
+More generally when \(\Delta=1\), rationality at a single prime gives \(T_p=1\bmod p\) by (1) and \(S=X-X^{-1}\). Hence rational values \(o(p)\) along any unbounded prime subsequence already force all colors trivial. Compare \href{https://arxiv.org/pdf/1711.03251\#page=19}{Detcherry--Kalfagianni, \emph{Quantum representations and monodromies of fibered links}, v3, Corollary 6.1 and Proposition 6.2} on integrality of mapping-torus TV values. Those results use periodicity or exponential growth hypotheses, respectively.
+
+In fact rationality and \(TV_p=o(p)\) on an unbounded prime subsequence imply triviality of every color even without assuming \(\Delta=1\). A rational value is its own mean, so the linear lower bound first gives \(\Delta=1\). The congruence then gives value one eventually. Use the rigidity at a single level from \hyperref[note-galois-mean]{the preceding argument (\S\ref*{note-galois-mean})}, or the fact that each fixed color now agrees with one at infinitely many primitive roots.

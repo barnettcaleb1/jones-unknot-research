@@ -1,0 +1,61 @@
+\papersection{Mixing the two parameters}{Mixing the quantum and color parameters}{torus-grid}
+The \hyperref[note-torus-towers]{uniform theorem (\S\ref*{note-torus-towers})} reduces moving equalities to rational linear equations. Can one exchange the roles of the Jones parameter and the free color, as one can in some elementary Laurent polynomials? For knots we prove that even a partial mixing forces termination of the Habiro expansion.
+
+\Needspace{90pt}\subsection{1. Two independent parameters}\label{torus-grid-two-independent-parameters}
+
+Use the reduced series \(\mathcal J_K(q,y)\) of \hyperref[note-global-constraint]{the genus calculation (\S\ref*{note-global-constraint})} as a formal series at \((1,1)\). In particular \(J_n(K;q)=\mathcal J_K(q,q^n)\). Take knots \(K,L\) and integers \(a,b,c,d,e,f\) with \(acde\ne0\).
+
+\Needspace{58pt}\textbf{Theorem.} Suppose the following identity holds as a germ at \((U,V)=(1,1)\), \[
+ F(U,V)=\mathcal J_K(U^a,U^b V^c)
+       =\mathcal J_L(V^d,U^e V^f).                                  \tag{1}
+\] Then both Habiro expansions terminate. In particular both Alexander polynomials are one and both sequences have recurrence order one by \hyperref[note-aj-rank]{the recurrence criterion (\S\ref*{note-aj-rank})}.
+
+This covers any invertible rational linear change in logarithmic coordinates in which the second quantum coordinate is independent of the first. Use the two quantum coordinates as the new coordinates and scale to clear all denominators. In the proof the two independent coordinates let us specialize at roots of different prime orders. It is important to justify that the two resulting rational functions agree at their intersection.
+
+\Needspace{90pt}\subsection{2. The two specializations}\label{torus-grid-the-two-specializations}
+
+Take primes \(p,r\) sufficiently large compared to all six integers and both genera. Let \(\xi,\eta\) be primitive roots of orders \(p,r\), respectively. Write \(N_{K,\xi}\) for the shifted ADO numerator at \(\xi\). Restriction of (1) to \(U=\xi\) in the \(p\)-adic topology gives the Taylor series at \(V=1\) of \[
+ R_\xi(V)=\frac{N_{K,\xi^a}(\xi^b V^c)}{\Delta_K(V^{cp})}.
+\] Indeed in each block of \(p\) Newton factors one vanishes at \(V=1\). Consequently the specialization from the integral Taylor expansion agrees coefficientwise with the Newton specialization, by taking finite truncations and then limits. Formula (2) of the genus calculation applies in the completion at \(y^p+y^{-p}-2=0\), which contains this Taylor expansion. At \(V=\eta\) in the \(r\)-adic topology we likewise obtain \[
+ S_\eta(U)=\frac{N_{L,\eta^d}(U^e\eta^f)}{\Delta_L(U^{er})}.
+\] These Laurent numerators and denominators have exponent sizes \(O(p)\) and \(O(r)\) respectively. Here the genus bound is essential. The numerators have cyclotomic integer coefficients by the Newton formula with its denominator multiplied out. The coefficients for each choice of primitive roots are Galois conjugate.
+
+To compare the two specializations, write \[
+           F(U,1+Z)=\sum_{j\ge0} f_j(U)Z^j,\qquad D(U)=\Delta_L(U^e).
+\] Then \(f_j(U)\) is a rational function with denominator dividing \(D(U)^{2j+1}\) and integral Laurent numerator after using this denominator. To see this, use the second expression in (1) and \href{https://people.mpim-bonn.mpg.de/stavros/publications/printed/asymptotics_of_the_colored_jones_function_of_a_knot.pdf\#page=4}{Rozansky rationality in Garoufalidis and Lê, Theorem 1.6}. The order-\(l\) coefficient in the logarithm of the quantum variable has denominator dividing \(\Delta_L(y)^{2l+1}\). The identification with the joint Taylor series follows by testing \(y=q^n\) as in \hyperref[note-gal-energy]{the energy calculation (\S\ref*{note-gal-energy})}. Changing to \(Z\) and substituting \(y=U^e(1+Z)^f\) adds at most \(j-l\) to the pole exponent. Finally the Taylor expansion of \(D^{2j+1} f_j\) at one is integral. A rational-coefficient Laurent polynomial with this property has integer coefficients, by multiplying by a monomial and translating back.
+
+\Needspace{90pt}\subsection{3. Comparing across primes}\label{torus-grid-comparing-across-primes}
+
+We claim that in the cyclotomic field \[
+                              R_\xi(\eta)=S_\eta(\xi).                \tag{2}
+\] First, the coefficients of \(R_\xi(1+Z)\) are \(f_j(\xi)\). This follows by \(p\)-adic specialization since \(D(1)=1\). These are equalities of algebraic numbers. Similarly in the expansion at \(U=1\), for each \(N\ge1\), \[
+           S_\eta(U)\equiv\sum_{j<N} f_j(U)(\eta-1)^j
+                             \pmod{(\eta-1)^N}.                      \tag{3}
+\] This congruence is over the \(r\)-adic integers of the cyclotomic field of \(\eta\). It uses the original integral two-variable expansion. Multiplying (3) by \(D(U)^{2N}\Delta_L(U^{er})\) gives a congruence of Laurent polynomials. Indeed after a monomial shift, the Taylor coefficients and the ordinary coefficients are related by integral invertible translation.
+
+Use a place above \(r\) at which \(D(\xi)\) is a unit. If \(p=r\) this follows from reduction at one. Otherwise, the reduction of \(\xi\) may be chosen among all \(p-1\) primitive roots of order \(p\) in the algebraic closure of the residue field. The cyclotomic automorphisms at \(p\) are independent of those at \(r\) by the Chinese remainder theorem. A fixed nonzero Laurent polynomial \(D\) cannot vanish at all those roots once \(p\) is large. Moreover \(\Delta_L(\xi^{er})\) reduces to \(D(\xi)^r\).
+
+At this place we can set \(U=\xi\) in the cleared congruence and divide back by units. The partial sums on the right now converge to \(R_\xi(\eta)\), since the denominator of \(R_\xi\) is a unit at \(V=1\) and the numerator is integral at the place. The left side is \(S_\eta(\xi)\) to increasing precision. This proves (2). No substitution of \(\xi\) into an arbitrary \(r\)-adic series about one was made.
+
+\Needspace{90pt}\subsection{4. Rational interpolation}\label{torus-grid-rational-interpolation}
+
+Use all roots of sufficiently large prime orders up to \(N\) in each variable. Their number divided by \(N\) tends to infinity by the prime number theorem, counting all conjugates. After clearing negative exponents, each row and column on this grid is a quotient of polynomials of degrees at most \(D_0=C N\) with integral \(C\ge1\) independent of \(N\). No chosen denominator vanishes at the grid points by subsection 3.
+
+Set \(d_0=4D_0\) and \(m=d_0+D_0+1\). Select \(m\) rows and \(m\) columns. Seek polynomials \(P,Q\) of bidegrees at most \((d_0,d_0)\) satisfying \[
+         P(\xi,V)=R_\xi(V)Q(\xi,V),\qquad
+         P(U,\eta)=S_\eta(U)Q(U,\eta) .
+\] It suffices to impose \(P=R_\xi(\eta)Q\) at the \(m^2\) intersections. Each cleared equation on a line has degree at most \(m-1\), so those point equations give the full identities by (2). Since \(2(d_0+1)^2>m^2\), there is a nonzero solution over the algebraic numbers. If \(Q=0\), then \(P\) vanishes on the selected rows and thus identically, which is excluded. The identities extend to every other row by its \(m\) intersections with the selected columns, and similarly to every column. This uses the cross-multiplied equations even where \(P,Q\) both vanish.
+
+Take \(N\) through successive doublings. Two successive quotients coincide since their cross difference has degree at most \(12CN\) in \(U\) and vanishes identically on every common row. For all large \(N\) there are more than \(12CN\) such rows. Thus one fixed reduced fraction \(P/Q\) works on infinitely many rows. Cancelling a common factor can discard only finitely many vertical lines.
+
+It follows that \(QF=P\) formally at \((1,1)\). For each \(j\) the coefficient of \((V-1)^j\) in the difference is a rational function of \(U\) by subsection 2, regular and zero on infinitely many rows. This proves the assertion without any complex convergence of \(F\).
+
+\Needspace{90pt}\subsection{5. Why the expansion terminates}\label{torus-grid-why-the-expansion-terminates}
+
+Take coprime polynomials \(P,Q\) as above. There is a nonzero polynomial \(A(U)\) in their ideal by Bézout over the rational function field in \(U\). Set \[
+                          U=W^c,\qquad V=W^{an-b}
+\] for positive integers \(n\). Now \(F=J_n(K;W^{ac})\) is Laurent. The formal identity is a Laurent polynomial identity, so \(Q(W^c,W^{an-b})\) divides the fixed \(A(W^c)\). If \(Q\) has two different powers of \(V\), the span of this specialization tends to infinity. In fact its monomials have exponents \(ci+(an-b)j\), distinct for large \(n\) and with differences growing in absolute value for distinct \(j\). Therefore \(Q\) is a single power of \(V\) times a polynomial in \(U\). Interchanging variables and using \(V=W^e\), \(U=W^{dn-f}\) for \(L\) gives the analogous conclusion in \(U\). Thus \(Q\) is a monomial up to a scalar.
+
+Hence \(P/Q\) is Laurent. Now substitute \(U=q^{1/a}\) and \(V=q^{-b/(ac)}y^{1/c}\). At every order in \(q-1\), the result is supported on a single fixed finite set of rational powers of \(y\). Each coefficient is also rational in \(y\) by Rozansky rationality. Hence only integral powers remain, by invariance under multiplying \(y^{1/|c|}\) by a primitive \(|c|\)-th root. The coefficients are symmetric under inversion of \(y\) and have a common degree bound in \(y+y^{-1}\).
+
+Finally the Newton polynomials are monic in \(y+y^{-1}\). At \(q=1\) they become powers of \(y+y^{-1}-2\). Thus all \(H_j(1)\) past the common bound vanish. Inductively at each order in \(q-1\) subtract the contributions of the finitely many lower derivatives, still within the degree bound. Comparison of powers gives vanishing beyond the same bound for the next derivatives. Each \(H_j\) is Laurent, so the tail vanishes identically. The argument interchanging \(K,L\) gives the other termination.

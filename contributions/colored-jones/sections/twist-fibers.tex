@@ -1,0 +1,43 @@
+\papersection{Knot types}{How often can a knot type recur?}{twist-fibers}
+\emph{The exceptional sets for the unknot have a qualitative counterpart for every knot. This distinguishes an algebraic cancellation among twist parameters from a geometric one.}
+
+\Needspace{90pt}\subsection{1. Fibers of the twist construction}\label{twist-fibers-fibers-of-the-twist-construction}
+
+Use the \hyperref[note-twist-slices]{surgery coordinates (\S\ref*{note-twist-slices})}. A \textbf{block} is a nonempty subset of the input indices. Consider the sets of integral solutions of \[
+            \sum_{i\in I_j}n_i=c_j\qquad (1\le j\le k),                              \tag{1}
+\] where the blocks \(I_j\) are pairwise disjoint. Indices outside the blocks are free and \(k=0\) is allowed.
+
+\Needspace{58pt}\textbf{Theorem.} For each knot type \(L\) the fiber \(\{n:K(n)=L\}\) is a finite union of sets (1). For the unknot at most \(13^s s!\) sets suffice.
+
+For one parameter compare \href{https://www.jstage.jst.go.jp/article/jmath1948/44/2/44_2_199/_pdf\#page=12}{Kouno, Motegi and Shibuya, Theorem 3.2} and \href{https://arxiv.org/pdf/1506.04455v2\#page=2}{Baker and Motegi, §1.1}. In the proof the finite covering by coordinate levels for general \(L\) is a consequence of a filling theorem of Martelli. Only for the unknot do we use the numerical estimate.
+
+\Needspace{90pt}\subsection{2. Doubling along the knot boundary}\label{twist-fibers-doubling-along-the-knot-boundary}
+
+In a reduced system with at least one input we claim that the fiber lies in finitely many coordinate levels \(n_i=c\). Otherwise for each positive integer \(j\) we could choose a point of the fiber with every \(|n_i|>j\).
+
+Glue \(E\) to an oppositely oriented copy of itself along the knot torus by the identity. The resulting compact manifold has \(2s\) torus boundaries. It is irreducible by gluing irreducible manifolds along an incompressible torus, using the innermost circle argument. The seam and all boundary tori inject by the amalgamated product. Fill both copies with the same vector in the sequence. The closed result is always the double of the exterior of \(L\), since a homeomorphism to this exterior can be used identically on both sides.
+
+The slopes converge in every coordinate to the corresponding longitude and never take the limiting value. Thus the sequence is essential in \href{https://arxiv.org/pdf/math/0412511v4\#page=10}{Martelli, §2.9, Theorem 2.5}. With a constant closed output neither strict approach to the limiting volume nor unbounded growth of the second invariant is possible. Hence one limiting slope bounds a disk or two on distinct tori cobound an annulus.
+
+The disks are impossible. The annulus is incompressible since a compression would give disks. Minimize its intersection with the seam. Every intersection circle is essential on both surfaces, by incompressibility and removal of innermost disk pairs using irreducibility. An annulus missing the seam is excluded by reduction. Otherwise a subannulus between one end and the first intersection joins \(\lambda_i\) in one copy to a primitive \(p\mu_K+q\lambda_K\) on the knot torus.
+
+In the free meridian basis of \(H_1(E)\) the preferred longitudes satisfy \[
+             [\lambda_i]=\ell_i[\mu_K],\qquad
+             [\lambda_K]=\sum_j\ell_j[\mu_j].
+\] Consequently \(p=\pm\ell_i\) and \(q\ell_j=0\) for all \(j\). If \(q=0\), primitivity gives a meridian, so the subannulus gives precisely the second deletion in the definition of reduction. Otherwise every linking number is zero, \(p=0\) and \(|q|=1\). Extending the annulus into the two solid tori makes \(K\) a zero-framed parallel of \(C_i\) in the complement of the other inputs. Push \(K\) along this annulus to a close parallel. This is the unlink, since the disjoint spanning disks of the input unlink give the zero framing. This contradicts reduction and proves the claim.
+
+\Needspace{90pt}\subsection{3. Induction and affine restrictions}\label{twist-fibers-induction-and-affine-restrictions}
+
+With no inputs the fiber is empty or a point. Otherwise use either deletion or the merger whenever possible. Pulling back (1) under deletion leaves one variable free. Under merging, one index in a block expands to a disjoint pair or both variables are free. If the family is reduced, restrict to each of the finitely many coordinate levels just proved, fill that input, and recurse. Pullback from a level adds a singleton block. For \(L=U\) there are at most \(13s\) choices by the \hyperref[note-twist-slices]{slice theorem (\S\ref*{note-twist-slices})}, giving the bound by induction.
+
+Now restrict the inputs to integral affine functions \(n_i(x)\) on \(\mathbb Z^r\). Apply the two deletions, the merger and fillings at constant coefficients until no operation applies. The remaining labels are sums on disjoint blocks. If no labels remain, the family is constant. Every constant filling used in this procedure specifies one equation (1) on the original independent parameters. On their common solution set the same geometric moves still work in order and give the same knot. Thus a constant family obtained this way lies in a set (1) of that type.
+
+Otherwise the system is reduced with all labels nonconstant. The coordinate level assertion in §2 confines each fixed knot type to finitely many proper affine hyperplanes in the parameters. For example choose an integral direction \(v\) avoiding the kernels of the nonzero linear parts of all original subset sums. One can take \((1,T,\ldots,T^{r-1})\) since only finitely many integer roots of nonzero polynomials are forbidden. On every line \(x+tv\) each knot type occurs only finitely often. In particular such a family cannot be constant.
+
+\Needspace{90pt}\subsection{4. A sufficient condition for failure of detection}\label{twist-fibers-a-sufficient-condition-for-failure-of-detection}
+
+Apply this to a fixed knot wiring and parity in the \hyperref[note-power-state]{polynomial reduction (\S\ref*{note-power-state})}. Call the integral points of a rational affine subspace a flat, provided they are nonempty. Use surgery coordinates. The locus \(V=1\) is a finite union of flats. Maximal flats are among those in the list, since no flat is a finite union of proper subflats. To see the last assertion, parametrize by an integer lattice basis and choose a line avoiding the finitely many linear kernels as above.
+
+\textbf{Corollary.} If a maximal flat in this locus cannot be described by (1), it supplies infinitely many distinct nontrivial knot types with \(V=1\).
+
+Indeed, if the knot were constant the reduction in §3 would contain the flat in a set (1) of that same type, hence still in the locus. Maximality forces equality. In the other case every knot type on the chosen line has finite multiplicity, including \(U\). This proves the assertion. A point always has form (1). Even a positive dimensional flat of form (1) could require a separate topological test. The criterion gives no example by itself.

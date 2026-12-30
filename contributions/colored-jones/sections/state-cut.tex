@@ -1,0 +1,63 @@
+\papersection{Crossing cuts}{State rank from two disjoint sets of crossings}{state-cut}
+\emph{The rank optimized over the states of a fixed knot diagram controls both smoothing paths to the unknot and the rank of a matrix of crossing switches. The argument supplies no propagation of the Jones identity along either path.}
+
+\Needspace{90pt}\subsection{1. Two trees}\label{state-cut-two-trees}
+
+Let a knot diagram have crossing set \(E\), \(n=|E|\), connected black checkerboard graph \(G\) and cycle matroid \(\mathcal M\). Include an edge in \(H\subseteq E\) when the chosen smoothing follows the boundary of its black band. Write \(r\) for graphic rank, \(r^*\) for dual rank and \(k(H)\) for the number of state circles. Set \(D=\min_H(n+1-k(H))\). This is the \hyperref[note-power-state]{state rank (\S\ref*{note-power-state})} of this diagram, before taking the minimum over diagrams.
+
+\textbf{Claim.} For spanning trees \(T,U\) of \(G\), \[
+ D=\min_H\big(r(H)+r^*(E\setminus H)\big)
+  =\max_{T,U}|T\setminus U|.                                               \tag{1}
+\] In fact the boundary of a regular neighborhood of the spanning subgraph on \(H\) has \(k(H)=1+r(E)+|H|-2r(H)\) circles by Euler characteristic on the sphere. Use \(r^*(E\setminus H)=n-|H|+r(H)-r(E)\). By \href{https://deltadbu.github.io/UCAS_algorithm_course/Lectures/Edmonds1971.pdf\#page=9}{Edmonds, Matroids and the greedy algorithm (1971), p.~135, (77) and (79)}, the minimum equals the maximum size of a set independent in both matroids. This means a forest whose removal leaves \(G\) connected. Every \(T\setminus U\) works, and any such forest extends to a tree \(T\) and is avoided by another tree \(U\). Thus (1) holds.
+
+For the optimization of state-circle counts see \href{https://doi.org/10.1007/s10255-021-1020-1}{Jin, Ge, Cheng and Lin} and \href{https://doi.org/10.1007/s10878-018-0249-y}{Ma, Wu and Jin}. Our use of (1) is to select disjoint switches with a nonsingular mixed matrix.
+
+Choose maximizing trees and put \(I=T\setminus U\), \(J=U\setminus T\). They are disjoint, each of size \(D\). Fix any minimizing state \(H\). The conditions for equality in (1) imply that \(I\cap H\) is a basis of \(H\) and \(I\setminus H\) is a dual basis of \(E\setminus H\). The same holds for \(J\), or indeed for any set of size \(D\) independent in both matroids. Every such set extends to a pair, since the construction of \(T,U\) from the forest above realizes it exactly as their difference.
+
+\Needspace{90pt}\subsection{2. Principal minors and crossing cuts}\label{state-cut-principal-minors-and-crossing-cuts}
+
+All matrix operations here are over \(\mathbb F_2\). Let \(C\) be the reduced incidence matrix of \(G\). The parity of the number of one-circle states of any link diagram is one exactly for knots. Indeed at \(A=1\) all crossing weights are one, every extra circle contributes \(-2\), and the absolute value of the bracket with one circle normalized to one is \(2^{c-1}\) for a \(c\)-component link, by switching to the unlink. One-circle states of our original diagram are precisely trees. Hence \(\det(CC^t)=1\) by the tree theorem. Define \[
+       P=C^t(CC^t)^{-1}C,\qquad B_H=P+\operatorname{diag}(\mathbf1_{E\setminus H}).
+\] Write \(B[S]\) for a principal submatrix. Smoothing the crossings of \(S\) as prescribed by \(H\) and leaving all others in place gives a knot exactly when \(\det B_H[S]=1\). To see this, write \(Z=\operatorname{diag}(z_e)\). The determinant lemma and Cauchy--Binet give \[
+ \det(1+ZP)=\det(C(1+Z)C^t)=\sum_{T\text{ tree}}\prod_{e\in T}(1+z_e).
+\] Thus \(\det P[S]\) counts trees containing \(S\) modulo two. Expanding the added diagonal by multilinearity gives inclusion-exclusion for containing \(S\cap H\) and avoiding \(S\setminus H\). This counts exactly the one-circle completions of the partial smoothing.
+
+Let \(\Gamma\) be the zero-diagonal matrix indicating pairs of crossings whose visits alternate on the knot. Its off-diagonal entries equal those of \(P\). Indeed take the state prescribing oriented smoothings everywhere. Every one-crossing smoothing then has two components, so the corresponding \(B\) has zero diagonal. Smoothing two crossings gives a knot exactly when the visits alternate, since the first smoothing separates the two visits to the second crossing exactly in that case. The two-by-two determinant proves the assertion. Compare \href{https://arxiv.org/pdf/0709.2933v1\#page=3}{Shtylla, Traldi and Zulli, Theorem 2 and final remark}.
+
+\textbf{Claim.} With arbitrary binary diagonal matrices \(L\), \[
+   D=\min_L \operatorname{rank}(\Gamma+L)
+    =\max_{S\subseteq E}\operatorname{rank} \Gamma[S,E\setminus S].
+                                                                            \tag{2}
+\] Indeed \(P\) projects onto the cut space along the cycle space. The kernel of \(B_H\) is the direct sum of cycles supported on \(H\) and cuts supported on \(E\setminus H\), of dimensions \(|H|-r(H)\) and \(r(E)-r(H)\). This gives \(\operatorname{rank}B_H=n+1-k(H)\) for every \(H\). The off-diagonal rectangles are unchanged by \(L\), giving one inequality.
+
+For the other, return to minimizing \(H\). There is exactly one tree compatible with the prescriptions on \(I\). The edges \(I\cap H\) span \(H\) and \(G-(I\setminus H)\) is connected. Replacing \(H\) in the latter graph by \(I\cap H\) preserves connectivity and leaves \(r(E)\) edges. In any compatible tree, no further edge of \(H\) can occur, so this tree is forced. The same holds on \(J\). Thus \(B_H[I]\) and \(B_H[J]\) are invertible. The rows on \(I\) span all rows since \(\operatorname{rank} B_H=D\). Restrict them to the columns \(J\) and use invertibility on \(J\) to see that \(\Gamma[I,J]=B_H[I,J]\) is invertible. This attains (2). For a specified cut \(S\) its rank is \(r(S)+r(E\setminus S)-r(E)\). Indeed the vectors supported on \(S\) whose projections under \(P\) are also supported there are the sum of the cycles and the cuts supported there. Their dimensions are \(|S|-r(S)\) and \(r(E)-r(E\setminus S)\). Subtraction gives the formula. Equivalently, this rank measures the spread of \(|T\cap S|\) over spanning trees, by extending forests on the two sides.
+
+\Needspace{90pt}\subsection{3. Smoothing paths}\label{state-cut-smoothing-paths}
+
+Smoothing all of either \(I\) or \(J\) as prescribed gives a knot of diagram rank zero. Indeed for every partial smoothing on \(S\) giving a knot, the maximum number of state circles is unchanged, because \(H\) is still available and every completion is an original state. The rank therefore drops by exactly \(|S|\). Rank zero gives a disk state surface and hence an unknot.
+
+On each of \(I,J\) one can reach that endpoint in steps of one or two crossings with a knot after each step. In the invertible symmetric principal matrix choose a nonzero diagonal pivot if available. Otherwise choose a nonzero off-diagonal entry and use its invertible two-by-two principal block. The Schur complement is again symmetric and invertible. At every step the determinant of the whole prefix is the product of the pivot determinants, so the principal-minor criterion applies.
+
+If both signs at a crossing have \(V=1\), the smoothing giving a knot has \(V=1\) as well. With \(u,v\) the two bracket resolutions, the first oriented for the positive crossing, writhe normalization gives \[
+       A u+A^{-1}v=A^6(A^{-1}u+A v).
+\] Hence \(u=(-A^2-A^{-2})v\), and the positive bracket is \(-A^3v\). Thus \(v\) is a unit, and the smoothed knot has \(V=1\) by \(V(1)=1\) and \(V'(1)=0\). At a counterexample of least state rank, in a diagram attaining it, any such crossing admitting a one-crossing step must consequently smooth to the unknot. Neither choice of path guarantees equality at the switched crossing.
+
+\Needspace{90pt}\subsection{4. The switch matrix}\label{state-cut-the-switch-matrix}
+
+Take arbitrary disjoint sets \(I,J\) for the moment. Let \(M_{S,T}=V_{K_{S\cup T}}(-1)\) for \(S\subseteq I,T\subseteq J\), switching exactly those crossings from fixed signs. For a finite set \(I\) write \(W_I(S,X)=(-1)^{|S\cap X|}\). Put \(p_i=P_{ii}\), and \(D_I(S,S)=(-1)^{\sum_{i\in S}p_i}\) with zero off the diagonal. Then \[
+      N=2^{-|I|-|J|} W_I D_I M D_J W_J
+      \quad\text{is integral},\qquad
+      \operatorname{rank}_{\mathbb F_2}(N\bmod 2)
+          =2^{\operatorname{rank}_{\mathbb F_2} \Gamma[I,J]}.                         \tag{3}
+\]
+
+Give each edge weight \(w_e=1\) if inclusion uses the \(A\) smoothing, and \(-1\) otherwise. At \(A^4=-1\) only trees survive, and inclusion contributes the relative factor \(A^{2w_e}=w_e A^2\). Thus \(|V(-1)|=|\tau|\) for the signed tree sum \(\tau=\sum_R\prod_{e\in R}w_e\), where \(R\) runs over trees. Switching a set \(S\) changes \(\tau\) by the factor \((-1)^{\sum_{i\in S}p_i}\) modulo four, by expanding the sign changes and counting trees containing each edge. Every knot has \(V(-1)\equiv1\bmod4\) because \(V(1)=1\) and \(V'(1)=0\). Those two identities follow by crossing changes from the oriented skein relation. Thus \(D_I M D_J\) is the corresponding matrix of signed tree sums up to one global sign. Walsh orthogonality gives integral signed counts in \(N\) grouped by the two exact intersections of a tree with \(I,J\).
+
+Modulo two, summing over supersets on each side is an invertible triangular operation changing these counts to \(\det P[S\cup T]\). In characteristic two the determinant of a symmetric matrix counts only involution terms, since each other permutation cancels with its inverse. Group the transpositions crossing from \(S\) to \(T\) by their endpoint sets \(X,Y\). Their weight sum is \(\det P[X,Y]\) because every entry equals its square. The internal factors are \(\det P[S\setminus X]\) and \(\det P[T\setminus Y]\). Thus the inclusion matrix equals \[
+   U_I\left(\bigoplus_{k\ge0}\bigwedge^k P[I,J]\right)U_J^t,\qquad
+   U_I(S,X)=\mathbf1_{X\subseteq S}\det P[S\setminus X].
+\] The two outside matrices are unit triangular, with the empty determinant one. The middle rank is the sum of the binomial coefficients of \(\operatorname{rank}P[I,J]\), proving (3).
+
+In particular for the disjoint sets from (1), \(\det N\) is odd. Since \(W_I^2=2^D\,1\) and similarly for \(J\), the exact two-adic valuation is \[
+                              v_2(\det M)=D\,2^D.
+\] Consequently the matrix of ordinary Laurent polynomials is invertible over \(\mathbb Q(t)\), whatever signs were fixed off these sets. A rectangle of entries all equal to one can have row and column counts summing to at most \(2^D+1\), by restricting a set of independent rows to the complement of the rectangle's columns. The rank argument concerns the entire switch experiment. A single central entry equal to one remains compatible with it.

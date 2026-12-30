@@ -1,0 +1,45 @@
+\papersection{Coherent addition}{Coherent addition of the torsion densities}{double-phase}
+Use the hypotheses and the conditional input of \hyperref[note-double-arc]{the doubled exterior (\S\ref*{note-double-arc})}. Assume there is at least one irreducible lift. Put \(d=\max d_i\). In sums below use only \(i\) with \(d_i=d\). We give the formula with a probe \(p\) in \(E\) as well as for the empty skein. Denote the resulting state by \(u_k(p)\) and the classical negative-trace evaluation of the probe by \(p_0\).
+
+\Needspace{90pt}\subsection{1. Density on a fiber}\label{double-phase-density-on-a-fiber}
+
+Write \(\mathcal D\) for the line of absolute densities. Let \(L=T_x I\) and \(U_i\) be the tangent to \(F_i(x)\) at a lift. The absolute adjoint cohomological torsion of \(E\) defines a positive element \[
+              \tau_i\in\mathcal D(U_i)^{\otimes 2}\otimes\mathcal D(L).
+\] In fact \(H^1(E)\) is an extension of \(L\) by \(U_i\). In \(H^2(E)\) restriction onto \(H^2(T)\) is surjective since \(H^0(E)=0\). Its kernel is \(U_i^*\) by duality and the sequence of the pair. Use the oriented torus and unit invariant axis for the generator of \(H^2(T)\). This gives the displayed line in the convention of \href{https://hexagonmath.org/pdf/2612.02653v1\#page=47}{Peng §10.3}. Set \[
+                 m_i(p,x)=\int_{F_i(x)}p_0\,\sqrt{\tau_i/|dx|}.
+\] For a point fiber this is evaluation times the square root of the torsion coefficient. In particular \(m_i(1,x)>0\).
+
+In (2) of the preceding section, \(H^1(D)\) has successive pieces the invariant axis, \(U_i,U_j\) and \(L\). Its dual \(H^2(D)\) has pieces \(H^1(T)/L\), \(U_i^*,U_j^*\) and the diagonal \(H^2(T)\). Under the pairing the first quotient is dual to \(L\) by torus intersection. The diagonal \(H^2(T)\) pairs with the gluing direction. These assertions follow by representing the connecting map by the derivative of a cutoff times a collar representative and integrating across the collar. The pairings on the two vertical kernels are those of the respective halves by relative duality.
+
+Consequently the square root of the closed torsion is the gluing angle density times \[
+            \sqrt{\tau_i/|dx|}\,\sqrt{\tau_j/|dx|}\,|dx|.             \tag{1}
+\] To check the determinant, take the short exact sequence of cellular cochains for the gluing. On the common cells a diagonal lift and a lift on just one side for the difference have absolute determinant one. Cancel coboundaries and their preimages. In the remaining exact sequence use the same diagonal and difference bases on \(L\) and \(H^2(T)\), with the basis dual to \(L\) for \(H^1(T)/L\). The torus torsion contributes one. Its axis complex has the ordinary cell bases, and on the perpendicular plane an invertible holonomy difference occurs twice with opposite powers in the two-step torus complex. This gives the square of (1) in the cohomology density line, including the two dual copies of the gluing direction. Compare the diagonal regular calculation of \href{https://ems.press/content/serial-article-files/36776\#page=19}{Frohman and Kania-Bartoszynska, §4}.
+
+\Needspace{90pt}\subsection{2. The square formula}\label{double-phase-the-square-formula}
+
+\textbf{Conditional theorem.} There are constants \(\eta_i\in\mu_8\), the eighth roots of unity, such that, writing \(e(a)=\exp(2\pi i a)\), \[
+ \frac{\|B_k u_k(p)\|^2}{k^{d+1}} =
+ C_d\int_I |\chi(x)|^2
+       \left|\sum_i \eta_i e(kc_i)m_i(p,x)\right|^2 |dx|+o(1),
+ \qquad C_d=\frac{\pi^3}{(2\pi^2)^{d+2}}.                           \tag{2}
+\] The constants work simultaneously for a fixed finite system of probe knots and all polynomials in their parallels. One may include extra prescribed probes in the system. With \(p=1\) only the boundary cutoff is needed in the statement.
+
+Indeed \href{https://hexagonmath.org/pdf/2612.02653v1\#page=47}{Peng, Theorem 10.5, (10.4)} and the dimension computation give (2) with the square temporarily replaced by \[
+       \sum_{i,j}\zeta_{ij} e(k(c_i-c_j))m_i(p,x)\overline{m_j(p,x)},
+                      \qquad \zeta_{ij}\in\mu_8.                   \tag{3}
+\] The phase is constant on each connected pair family by \href{https://hexagonmath.org/pdf/2612.02653v1\#page=50}{Lemma 11.1}. Insert the reflected conjugate probe on the second side. In (10.4) the based kernel has dimension \(r=2d+5\). The group volume is \(2\pi^2\), the irreducible orbit volume \(\pi^2\), and the gluing circle has length \(\pi\) since its parameter has unit speed on the invariant axis and period \(\pi\) after taking the central quotient. Thus \(C_d\) is as displayed. All lower-dimensional pairs have strictly smaller order. The remaining issue is compatibility of the phases.
+
+It suffices to arrange that the fixed system of probe traces separates exterior characters. Such a finite system exists. Write generators as unit quaternions. Traces of generators and products of two and three generators recover the real parts, the Gram matrix of their imaginary parts and their oriented triple products by quaternion multiplication. These determine the configuration up to rotation even in lower rank, where an isometry can be extended with either choice of determinant. Represent the finitely many words by disjoint framed knots, used together with their reflected copies. Their polynomials approximate any continuous function on the compact union of the fibers at a fixed \(x\) by Stone--Weierstrass.
+
+Take integers \(k\to\infty\) for which all \(e(kc_i)\) tend to one. Such integers follow by taking large differences in a convergent subsequence in the compact torus. For every fixed \(p\) the integral of (3) in this limit is real and nonnegative since it comes from a squared norm. By continuity and arbitrarily small bump products this holds pointwise. At a chosen \(x\) approximate arbitrary complex constants separately on the different fibers. Each \(m_i(1,x)\) is positive, so the vectors of integrals are dense in the whole coordinate space. We conclude that \((\zeta_{ij})\) is Hermitian positive semidefinite. Its diagonal is one, and equality holds in every two-column Cauchy--Schwarz inequality. In a Gram representation all the vectors are therefore parallel. Choosing a base index \(b\) gives \[
+                 \zeta_{ij}=\zeta_{ib}\,\overline{\zeta_{jb}}.
+\] This proves (2). The auxiliary probes certify the phases. Recovering the probes themselves from the colored sequence is unnecessary.
+
+\Needspace{90pt}\subsection{3. Consequences}\label{double-phase-consequences}
+
+Averaging (2) over the levels replaces its square by \[
+                 \sum_{c}\left|\sum_{i:c_i=c}\eta_i m_i(p,x)\right|^2.
+                                                                        \tag{4}
+\] Thus for the empty probe even one singleton action among the maximal fibers gives a positive averaged lower bound after localizing there. A single connected maximal fiber gives a positive lower bound at \textbf{every} sufficiently large level for a cutoff nonzero along the arc. So does linear independence of the functions \(m_i(1,x)\) on the support, by compactness of the possible phases. Since the cutoffs are bounded, the same lower bounds apply up to constants to \(\|u_k\|^2/k^{d+1}\). In any of these cases finite Habiro support is impossible.
+
+For a boundary skein \(z\) the inserted state is \(z_k u_k\). All terms of (2) acquire the common factor \(|z_0(x)|^2\) in the integrand. Hence any operator killing all the states has symbol zero wherever (4) for \(p=1\) is positive. The \hyperref[note-transport-rank]{two symmetrizations (\S\ref*{note-transport-rank})} carry this conclusion to a classical factor of the primitive recurrence on a varying-meridian arc. No assumption about a one-dimensional \textbf{exterior} component is required.

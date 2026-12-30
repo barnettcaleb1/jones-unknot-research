@@ -1,0 +1,44 @@
+\papersection{Vertical divergence}{Transport through a compression body}{transport-compress}
+Use the notation of \hyperref[note-transport-cut]{the transverse cut (\S\ref*{note-transport-cut})}. To pass the transport equation from handlebodies to \(M\), we control separately the vertical directions of \(p:B\to X(S)\) and the motions coming from \(S\). Only the vertical calculation uses changing fillings.
+
+\Needspace{90pt}\subsection{1. The volume in a fiber}\label{transport-compress-the-volume-in-a-fiber}
+
+Put \(G=\mathrm{SL}_2(\mathbb C)\) and choose a frame at a point on each \(S_i\). A one-handle is an edge between two feet, with the ends allowed to lie on the same component. Choose paths to the feet from the framed points. After choosing local representatives of the base characters, the remaining parameters are one matrix in \(G\) per edge, modulo changes by stabilizers at the vertices. For a boundary torus use a diagonal frame after ordering the eigenlines. Its stabilizer is the diagonal torus. For all other components the stabilizer is the center. At an irreducible total representation the only residual automorphisms form the global center. Local choices of slices suffice throughout.
+
+Let \(\nu\) be the product of Haar volumes on the edge groups divided by the volumes of these infinitesimal stabilizers. This means contraction with the fundamental vectors of a chosen volume-one basis of their Lie algebras, then descent to a local quotient. Use \(\mathrm{diag}(1,-1)\) at each torus. All groups used for this quotient are unimodular. In these local coordinates we have, up to a constant, \[
+                 T_B = p^*\Omega_S\,\nu,                           \tag{1}
+\] where \(\Omega_S\) is product symplectic volume on the smooth boundary locus. The right side denotes the determinant product with a vertical volume, so it does not require any choice of horizontal lift.
+
+To verify (1), collapse the product collars and keep the relative one-cells. If there are \(e\) edges, the relative cochains consist just of \(\mathfrak g^e\) in degree one, using translation to trivialize tangent vectors of \(G\). The exact sequence is \[
+       0\to H^0(S)\to\mathfrak g^e\to H^1(C)\to H^1(S)\to0,
+       \qquad H^2(C)\simeq H^2(S).
+\] The first arrow is infinitesimal change of the endpoint frames. Determinants give precisely the quotient stated above. On the higher genus components use \href{https://arxiv.org/pdf/1804.07504v2\#page=1}{Witten's formula}. On a torus diagonalize the adjoint action. Each of the two nontrivial weight complexes has maps \[
+     \mathbb C \xrightarrow{(r,s)^t}\mathbb C^2
+                      \xrightarrow{(-s,r)}\mathbb C,
+\] where \(r,s\) are the weight eigenvalues minus one and are not both zero. Its torsion is constant, by choosing a preimage of \(1\) under the second map as the second column alongside the first map. With the same diagonal generator in degree zero and for pairing degree two, the invariant line supplies \(d\log u\wedge d\log v\) up to a constant. This is the surface volume for the eigenvalues \((u,v)\).
+
+\Needspace{90pt}\subsection{2. A relation on the cutting surface}\label{transport-compress-a-relation-on-the-cutting-surface}
+
+Suppose \(b+\epsilon b'\) dies in \(C\). On the boundary of \(C\) the cutting surface has orientation \(-\Sigma\). We use the field \(X_b\) on the oppositely oriented \(\Sigma=\partial H\). It is vertical on \(B\) by coisotropy. Fill every \(S_i\) with a marked handlebody \(H_i\). Their union with the one-handles is a handlebody \(H_*\) with boundary \(-\Sigma\). On the locus under discussion its characters in \(B\) form \[
+                    B_*=p^{-1}\left(\prod_i X(H_i)\right),
+\] where each factor is viewed by boundary restriction. Indeed the extensions impose just the disk relations on those surface groups. The one-handle data remain free. The torsion volume on \(B_*\) is the product of a base volume with \textbf{the same} vertical volume \(\nu\). Use the preceding cellular argument with \(H_i\) in place of each \(S_i\). Restriction identifies the stabilizers, and degree two now vanishes. On a solid torus the resulting base volume can contain an eigenvalue factor. Regardless of the marking this factor is constant on each fiber.
+
+For a vertical field divergence uses just the vertical derivatives of its coefficients and of the density. The two divergences therefore agree at every point of \(B_*\). Since the first-order relation persists in \(H_*\), the \hyperref[note-transport-handle]{handlebody formula (\S\ref*{note-transport-handle})} gives \[
+              2b'|_{B_*}=\operatorname{div}_{T_B}X_b|_{B_*}.
+\] These are rational functions on the indicated open part of \(B\), by the cellular determinants and algebraic bracket. The possible signs of local torsion volumes disappear on taking the logarithmic derivative. The \hyperref[note-transport-handle]{density lemma (\S\ref*{note-transport-handle})} applies to the base and hence to its inverse image. Indeed a nonempty open set in the total space projects onto a set containing a nonempty Zariski open in the base by the submersion property and constructibility. This proves the second line of (5) of the cut argument.
+
+\Needspace{90pt}\subsection{3. A boundary motion}\label{transport-compress-a-boundary-motion}
+
+For any pushed multicurve function \(\widetilde f\) the restriction to \(B\) is \(p^*f\). In particular \(d\widetilde f\) kills \((TB)^\perp\). This proves tangency of its Hamiltonian vector and, since the surface form on \(B\) is pulled back, projection to \(X_f\).
+
+For one simple curve use \href{https://www.math.umd.edu/~wmg/InvariantFunctions.pdf\#page=26}{Goldman's cut and reglue description, §4}. The change is supported across its collar, disjoint from the feet. It induces the corresponding change on \(S_i\), and leaves the edge holonomies fixed in the frames at their ends. Changes in the paths from the chosen points to those ends, or restoring the chosen representatives on \(S_i\), introduce only left and right translations on the edge groups depending on the base. This can also be seen by representing the flat connection on each \(S_i\) cut along the curve. Its copies on the two sides are identified by a centralizer element, with the original connections retained on the cut surface. Transport down an edge itself never meets the cut. The frame changes identify the old and new stabilizer actions, preserving their volumes. On a torus this uses the continuous choice of eigenline and constant-length generator. The translations preserve product Haar volume, and hence the quotient vertical volume. The base flow is Hamiltonian and preserves \(\Omega_S\). By (1) the divergence on \(B\) is zero.
+
+For a multicurve the product rule gives a sum of these fields multiplied by functions of the other disjoint curves. The differentiated coefficients vanish along the corresponding fields by disjointness. Linearity proves the last line of (5) for our lift. This completes the \hyperref[note-transport-cut]{proof of first-order transport (\S\ref*{note-transport-cut})}.
+
+\Needspace{90pt}\subsection{4. Multiple sheets}\label{transport-compress-multiple-sheets}
+
+Suppose two sheets immerse onto the same smooth curve in a torus character surface. In a coordinate \(x\) on the curve write their volumes as \(t_i(x)\,dx\) and the common Hamiltonian field as \(v(x)\partial_x\). For each actual first-order relation we have \[
+                  -2 f'=v'+v t_i'/t_i
+\] with ordinary derivatives of the one-variable functions on the right. If \(v\) is generically nonzero, the two torsion volumes are proportional. If the ratio varies, every such principal relation must vanish at least twice on the curve. Indeed its differential vanishes there, since its Hamiltonian field is zero and the surface is symplectic. If the boundary image has larger dimension, the same calculation says the ratio is constant along each of the induced Hamiltonian flows.
+
+This says nothing yet about a polynomial obtained by cancelling a power of \(t+1\) from a skein relation. Cancellation of that scalar in the skein module would require justification. Nor does the calculation force an equation detected only by filling the exterior to satisfy the same first-order identity.

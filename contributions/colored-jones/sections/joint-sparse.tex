@@ -1,0 +1,69 @@
+\papersection{The cost of a recurrence}{The cost of a recurrence chosen for each knot}{joint-sparse}
+\href{https://arxiv.org/pdf/math/0309214v3\#page=3}{Garoufalidis and Lê, Theorem 1} prove that the colored Jones sequence of every knot is \(q\)-holonomic. Could one bound the order and the number of terms in the meridian simultaneously on simple geometric inputs? A separate recurrence is allowed for every knot, so the absence of a single universal equation would not decide this.
+
+\Needspace{90pt}\subsection{1. A lower bound with unrestricted exponents}\label{joint-sparse-a-lower-bound-with-unrestricted-exponents}
+
+Use \(q=t^4\), \(M=t^{2n}\) and forward shift \(L\). Fix any integers \(R\ge0\) and \(S\ge1\). There is a prime smoothly doubly slice knot of genus and unknotting number one, with \(\Delta=1\) and \(V\ne1\), on which \textbf{every} nonzero homogeneous linear recurrence on a positive tail has either shift span greater than \(R\) or more than \(S\) distinct meridian powers in at least one shift coefficient. This holds for the reduced and the signed unreduced sequences on the same knot. The coefficients are Laurent polynomials in \(M\) over \(\mathbb Q(t)\). For rational coefficients in \(M\), count the powers after clearing denominators. The statement holds for every choice of nonzero clearing.
+
+There is no bound on the sizes or spacings of the allowed exponents. The knot may also be required to agree with the unknot on all finite-type invariants through a prescribed degree and on any fixed finite list of finite-ring tests.
+
+For the signed sequence multiply the shifted reduced entry by the signed quantum dimension. After removing its common sign and denominator the multiplier in column \(l\) is, up to sign, \[
+                    t^{2l}M-t^{-2l}M^{-1}.
+\] It doubles the number of powers at most, and preserves nonzero coefficients. Translating the index to make the smallest shift zero also preserves the number of powers. Thus it is enough to exclude reduced recurrences with shifts \(0,\ldots,R\) and at most \(2S\) powers per coefficient.
+
+\Needspace{90pt}\subsection{2. A more general assertion}\label{joint-sparse-a-more-general-assertion}
+
+Form the finite list \(X(n)\) of measurements \[
+         (q\,d/dq)^j J_{n+l}(K;q^k),\qquad
+         0\le l\le R,\quad k\in E,\quad 0\le j\le h
+\] for a fixed finite set \(E\) of nonzero signed integers. Choose any finite list of distinct monomials \(f_1,\ldots,f_b\) in the entries of \(X\), possibly including the constant. Given \(s_0\ge1\), the same geometric and finite restrictions allow a knot with \textbf{no} equation on infinitely many positive indices \[
+             \sum_{i=1}^b P_i(t,M) f_i(X(n))=0                    \tag{1}
+\] where some \(P_i\) is nonzero and the union of the meridian supports has size at most \(s_0\). Subsection 1 follows by taking \(E=\{1\}\), \(h=0\), just the linear coordinates, and \(s_0=2S(R+1)\).
+
+An equation on infinitely many indices would hold at every \(n\ge2\). To see this, clear scalar denominators in \(t\) and expand at \(t=e^x\). Each coefficient in \(x\) is a polynomial in \(n\). Indeed by \hyperref[note-color-interpolation]{Habiro interpolation (\S\ref*{note-color-interpolation})} the summand at index \(i\) in each reduced entry before differentiation starts in degree at least \(2i\). Each Taylor coefficient uses finitely many summands, and expansion of each exponential gives polynomials in \(n\). Terms beyond the dimension vanish identically at that dimension, so the same formulas apply even at early indices. Any fixed derivative uses only finitely many further orders. Products and powers of \(M\) preserve polynomiality. A polynomial zero on an infinite set is zero everywhere, and the expansion is injective on Laurent polynomials.
+
+\Needspace{90pt}\subsection{3. Sampling a block of colors}\label{joint-sparse-sampling-a-block-of-colors}
+
+Select \(b\) integer input points \(x_a\) making the matrix \(B_{ai}=f_i(x_a)\) invertible over \(\mathbb Q\). Such points exist by linear independence of distinct monomials and polynomial interpolation on an integer grid. Use the color indices \[
+             n_j=2+2(R+1)j,\qquad 0\le j<b s_0.
+\] The intervals \([n_j,n_j+R]\) are disjoint. In consecutive groups of \(s_0\) indices prescribe \(X(n_j)=x_a\) throughout the group for point \(a\), at the common specialization \(q=q_0\bmod p\) of \hyperref[note-joint-differential]{the interpolation theorem (\S\ref*{note-joint-differential})}. Take \(p>h\) preserving \(\det B\ne0\). The conversion from Taylor data to the specified derivatives there is invertible. We obtain one knot and one specialization \textbf{before} choosing any meridian exponents.
+
+Suppose a support \(I\subset\mathbb Z\) of size \(1\le s\le s_0\) is proposed. On the sampled progression \[
+                   M=t^{2 n_j}=q^{1+(R+1)j}.
+\] Over \(\mathbb Q(t)\) the coefficient sequences on this progression with support in \(I\) form the solution space of the monic constant-coefficient recurrence with characteristic polynomial \[
+                 \prod_{a\in I}\big(Z-q^{(R+1)a}\big).
+\] The roots are generically distinct. Their Vandermonde matrix is invertible, and each initial scalar \(q^a\) is nonzero. Use as basis the solutions with the first \(s\) values equal to the standard coordinate columns. These solutions have Laurent-integral entries in \(q\) by forward recursion.
+
+Build the matrix of (1) on the sampled rows in this basis. Its columns are the products of one basis solution and one monomial measurement. The entries can be specialized at \(q_0\bmod p\) without dividing by any Vandermonde factor. We claim it has full column rank at that point. Indeed a relation there gives sequences \(g_i(j)\) solving the \textbf{same} specialized monic recurrence, with arbitrary initial data the putative relation coefficients. For each \(a\) the sequence \[
+                          \sum_i B_{ai}g_i(j)
+\] vanishes on the block for \(a\). The block length is at least \(s\), and the recurrence has unit constant term. Propagating in both directions makes that sequence zero everywhere on the nonnegative integers. Invert \(B\). All \(g_i\) vanish, so all their initial data vanish. This proves the rank claim. It remains valid if all the characteristic roots coalesce in the field.
+
+A nonzero minor at the chosen specialization is nonzero over \(\mathbb Q(q)\) and hence over \(\mathbb Q(t)\). Thus the proposed generic coefficient sequences are zero, which by generic Vandermonde independence forces each Laurent coefficient to vanish. There is no need for a bound on the exponents or for another knot when the support changes.
+
+\Needspace{90pt}\subsection{4. Scope for the AJ problem}\label{joint-sparse-scope-for-the-aj-problem}
+
+For example the minimum, over all nonzero annihilators, of the larger of shift span and maximum coefficient support size is unbounded on this restricted class. In particular one cannot bound the two sides of a rectangular search for an annihilator using just genus, unknotting number, Alexander polynomial, any fixed number of finite-type degrees and finitely many congruences.
+
+The proof leaves open a low-order relation with many meridian terms. It gives no lower bound for the number of irreducible factors remaining at \(t=-1\). A bound on the complexity of the recurrence specifically on the locus \(V=1\) could still be useful.
+
+\Needspace{90pt}\subsection{5. A finite decision for each knot}\label{joint-sparse-a-finite-decision-for-each-knot}
+
+There is also a converse algorithmic result. Given one knot and bounds \(R,S\), one can compute \textbf{all inclusion-minimal supports} of linear annihilators in this range, up to common translation of the two exponents. There are only finitely many. Here support means the pairs of shift and meridian exponents with nonzero coefficient over \(\mathbb Q(t)\). Translation in the meridian multiplies the equation by a common unit. Translation of shifts reindexes the tail and rescales each meridian column by a nonzero power of \(t\). Normalize the minimum shift and one chosen meridian exponent to zero.
+
+\textbf{Fixed exponents.} We explain the test used at the leaves. Use one effective recurrence of the knot as in \href{https://arxiv.org/pdf/math/0309214v3\#page=3}{Garoufalidis and Lê, Theorems 1 and 2}. It suffices to have any such recurrence with a known starting index and computable initial values. For the columns \[
+                     t^{2na_i}J_{n+l_i}(K;t^4)
+\] with fixed \(a_i,l_i\) obtain recurrences by shift and multiplication by the exponential. An effective common left multiple gives a single recurrence for all the columns. Explicitly over \(\mathbb Q(t,M)\) with shift acting by \(M\mapsto t^2M\), for operators of orders \(u,v\) solve for two left multipliers of orders at most \(v,u\) making their products equal. There are \(u+v+2\) scalar unknowns and at most \(u+v+1\) equations. The leading term rule excludes zero products for nonzero multipliers. Iterate and clear denominators. Beyond a computable index the leading coefficient and all necessary denominators do not vanish, since distinct \(M\) powers give disjoint intervals of \(t\) exponents at sufficiently large \(n\). Thus a finite prefix from \(n=2\) through the start of forward propagation determines dependence by linear algebra. Tail dependence agrees with prefix dependence by subsection 2. For signed unreduced columns the same test applies after removing the common sign and multiplying each column by its quantum dimension.
+
+\textbf{The parameter step.} Choose any list of shifts from \(0,\ldots,R\) with multiplicities at most \(S\) and minimum zero. For the possible meridian exponents keep an injective affine lattice parametrization \[
+                       a_i=c_i+v_i\cdot z,\qquad z\in\mathbb Z^r.
+\] Initially one exponent is fixed at zero and all the others are free. At rank zero apply the fixed test, exclude duplicate support pairs and check independence after each single deletion.
+
+At positive rank the vectors \(v_i\) fall into at least two groups of equal vectors, by injectivity and the fixed zero exponent. Within each group test independence at the fixed offsets \(c_i\). A dependence eliminates the whole branch for a minimal support since all columns of that group pick up the same factor at each row. With independent groups introduce independent variables \(X_1,\ldots,X_r\) and replace \(t^{2na_i}\) by \(t^{2nc_i}X^{n v_i}\). We claim the resulting columns are independent over \(\mathbb Q(t,X)\).
+
+Indeed clear denominators in a putative relation. The \(X\) exponents have the form \(nv_i+w\), with \(w\) from a fixed finite set. Different slopes can coincide at most once for each choice of offsets. For all sufficiently large \(n\), equating coefficients at each exponent gives separate tail relations over \(\mathbb Q(t)\) within the groups. These are zero by the fixed test. This proves the claim, including for the signed convention.
+
+Find a nonvanishing maximal minor by increasing the finite row prefix. The search terminates by the independence just proved. Collect its Laurent monomials in \(t,X\). For it to vanish after \(X_j=t^{2z_j}\), some two distinct monomials must have equal exponents after substitution. Thus for two exponent pairs \((b,w),(b',w')\) one has \[
+                      b-b'+2(w-w')\cdot z=0.
+\] Equal \(w\) cannot contribute after collection. Each remaining equation gives either no lattice points or an affine lattice of strictly smaller rank by integral row reduction. Recurse over this finite list of lattices, using an injective parametrization each time. The dimension drops on every branch, and every minimal support is retained on some branch until it is tested at rank zero. Remove repetitions. At each accepted support the scalar relation is unique up to scale by minimality.
+
+There are finitely many initial shift lists. A nonminimal support contains a minimal one with no increase of either bound. This decides existence as well, and increasing the two bounds together computes the minimum cost in subsection 4. The argument uses no estimate on the meridian degree of a minimum-cost operator. It does not estimate the running time.

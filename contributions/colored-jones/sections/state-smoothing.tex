@@ -1,0 +1,85 @@
+\papersection{Lines of twists}{Restrictions on lines of constant Jones polynomial}{state-smoothing}
+\emph{A line of twists with constant polynomial has two different tests. One reads the determinant at minus one. The other retains the full dependence on the twist parameter before specializing at one. The second test has a binary form and excludes even a line of knots with Alexander polynomial one.}
+
+\Needspace{90pt}\subsection{1. The two-strand response}\label{state-smoothing-the-two-strand-response}
+
+Fix a marked diagram of a knot \(K\). At each crossing in a set \(F\) put the two strands in a rectangle in which they are antiparallel. Thus the turnback \(e\) gives the oriented smoothing and the straight pair \(I\) gives the knot smoothing. Write \(s_i=\pm1\) for the oriented crossing sign. Replace crossing \(i\) by a row of signed length \(s_i+2x_i\), where the signs count oriented writhe. Let \(K(x)\) be the resulting knot. Use \(t=A^{-4}\), \(d=-A^2-A^{-2}\) and writhe factor \(-A^3\). Let \(\Gamma\) be the binary interlacement matrix on all the crossings, with zero diagonal. For a subset \(S\) let \(r(S)=\operatorname{rank}_{\mathbb F_2}\Gamma[S]\).
+
+For a positive crossing in this rectangle the bracket is \(A^{-1}I+A e\). On \(e/d\) it acts by \(-A^3\), and on \(I-e/d\) by \(A^{-1}\). After correcting writhe these eigenvalues are \(1,-t\). Consequently for any integral direction \(x\) supported exactly on \(F\), \[
+ V_{K(nx)}(t)=\sum_{R\subseteq F}c_R(A)t^{2n x(R)},\qquad
+ x(R)=\sum_{i\in R}x_i,                                             \tag{1}
+\] where \(c_R\) is the evaluation at the base diagram with the second projector chosen precisely on \(R\), including the original normalized eigenvalues. These coefficients are regular at \(A=1\).
+
+Suppose the left side is independent of \(n\) for infinitely many integers, in the sense of one and the same polynomial. Then the sum of coefficients at each nonzero frequency vanishes, and the zero-frequency sum equals the common polynomial. Indeed after clearing denominators, supports of the different translated Laurent polynomials are disjoint for sufficiently large \(|n|\). The same conclusion follows from as many consecutive samples as there are distinct subset sums, by Vandermonde interpolation. In particular the common polynomial is \(V_K\).
+
+\Needspace{90pt}\subsection{2. A binary code at one}\label{state-smoothing-a-binary-code-at-one}
+
+Keep a formal variable \(z\) in place of \(t^{2n}\), and only then specialize the coefficients of (1) at \(A=1\). The resulting Laurent polynomial is \[
+ P_x(z)=\sum_{S\subseteq F}2^{-r(S)}
+         \prod_{i\in S}(1-z^{x_i})\prod_{i\in F\setminus S}z^{x_i}.         \tag{2}
+\] To derive this identity, at each marked crossing let the normalized base crossing act with weight \(z^{x_i}\) and the projector \(e/d\) with weight \(1-z^{x_i}\). The sum is exactly the normalized crossing with its second eigenvalue weighted by \(z^{x_i}\). The term with projectors on \(S\) is the normalized oriented smoothing divided by \(d^{|S|}\). All remaining crossing signs are unchanged. If its component count is \(k\), its Jones value at one is \((-2)^{k-1}\), so the quotient is \(2^{-r(S)}\) by the following count.
+
+Take one abstract disk whose boundary travels along the knot and attach an orientable band at the paired visits for each site in \(S\). The surface is connected and orientable. Its boundary runs exactly along the components of the oriented smoothing. Its first homology has a basis given by the band cores closed through the disk by chords. The mod-two intersection pairing on that basis is \(\Gamma[S]\). The radical has dimension \(k-1\), as the boundary classes generate it with their single sum relation. Thus \(|S|-r(S)=k-1\) and \(r(S)\) is even. This argument uses an abstract surface, regardless of the embedding of the bands.
+
+\textbf{Parity obstruction.} If (1) is constant and \(r=r(F)>0\), then \[
+           \sum_{v\in\operatorname{im}\Gamma[F]}
+                     z^{\sum_{i\in F}x_i v_i}=0
+                     \quad\text{in }\mathbb F_2[z^{\pm1}].           \tag{3}
+\] Use representatives zero and one for the entries of \(v\) in the integral exponents. In particular neither the positive nor the negative support of \(x\) is a word of this binary code. If either were, it would be the unique maximizer or minimizer of the weight over the entire binary cube. Thus a one-sign direction can have only pairwise noninterlacing active chords.
+
+Indeed constancy gives \(P_x=1\). Multiply (2) by \(2^r\) and reduce modulo two. Only sets \(S\) with \(r(S)=r\) survive. These are precisely those whose columns span the column space of \(\Gamma[F]\). To see this, quotient the coordinate space by the radical of the alternating form. Full restricted rank means the coordinate vectors in \(S\) span this nondegenerate quotient, and conversely. The indicator of this condition modulo two is the number of codewords vanishing on \(S\) modulo two. In fact restriction of the code to \(S\) is injective exactly when those columns span, by symmetry. Otherwise its kernel has even order. Summing first over codewords leaves a factor \(z^{x_i}\) at each nonzero coordinate and \(z^{x_i}+(1-z^{x_i})=1\) at each zero coordinate. This proves (3).
+
+For all sites active, this code is the binary cycle space of the Seifert graph. In the disk construction the coordinates of each boundary class record which bands it traverses an odd number of times, hence are the corresponding rows of the vertex-edge incidence matrix of that graph. The image of the symmetric matrix is the orthogonal complement of this radical.
+
+\textbf{Rank two.} If \(r=2\), the active columns, viewed in the two-dimensional quotient above, fall into at most three nonzero classes. Ignore zero columns. Write \(X,Y,Z\) for the sums of the direction coordinates on the three classes, using zero for absent classes. Then \(P_x=1\) if and only if at most one of \(X,Y,Z\) is nonzero. Indeed \(r(S)=2\) just when \(S\) meets two distinct nonzero classes. The total weight of all terms in (2) before inserting the rank factors is one. Inclusion-exclusion for meeting at most one class therefore gives \[
+             P_x=\tfrac14+\tfrac34\big(
+              z^{X+Y}+z^{Y+Z}+z^{Z+X}-2z^{X+Y+Z}\big).
+\] For equality to one, the three pair sums as a multiset must be \(0,X+Y+Z,X+Y+Z\). This is the asserted condition. It is sufficient only for this specialization.
+
+\Needspace{90pt}\subsection{3. The determinant and inertia}\label{state-smoothing-the-determinant-and-inertia}
+
+Take the connected black checkerboard graph with reduced incidence matrix \(C\) and Tait weights \(w_i=1\) when inclusion uses the \(A\) smoothing, \(-1\) otherwise. Set \(W=\operatorname{diag}(w_i)\), \(L=CWC^t\), \(\tau=\det L\). Assume \(|V_K(-1)|=1\). The tree expansion at \(A^4=-1\) gives \(|\tau|=1\), because the loop value vanishes and the relative factor for inclusion is \(A^{2w_i}=w_i A^2\). Let \(p_i\) denote the parity of the number of trees containing \(i\). Inclusion gives a knot smoothing exactly when \(p_i=1\), by counting one-circle completions at \(A=1\) modulo two. In particular \(s_i=(-1)^{p_i}w_i\). Put \(D=\operatorname{diag}(p_i)\) and \[
+                  B=C^tL^{-1}C-WD .
+\] This symmetric integral matrix reduces to \(\Gamma\) modulo two. Indeed \(C^t(CC^t)^{-1}C\) modulo two has diagonal \(p\) and interlacement off the diagonal by the principal-minor calculation in the \hyperref[note-state-cut]{state-rank argument (\S\ref*{note-state-cut})}.
+
+\textbf{Determinant identity.} For arbitrary integral twist parameters, extending by zero off \(F\), \[
+                V_{K(x)}(-1)/V_K(-1)
+                      =\det(I+2\operatorname{diag}(x)B).             \tag{4}
+\] At \(A^4=-1\) the turnback satisfies \(e^2=0\). Hence the signed row of length \(m\) has bracket \(A^{-m}(I+m A^2e)\), also for negative \(m\). The common factor for changing \(m\) by \(2x_i\) cancels under writhe normalization since \(A^{-8x_i}=1\). Each signed tree term for a tree \(T\) therefore gets multiplied by \[
+                   \prod_{i\in T\triangle p}(1+2s_i x_i),
+\] identifying \(p\) with its support. These are exactly the edges using the turnback.
+
+For diagonal \(Z=\operatorname{diag}(z_i)\), Cauchy--Binet gives \[
+ \tau^{-1}\sum_T\prod_{i\in T}w_i(1+z_i)
+   =\det(I+ZQ),\qquad Q=WC^tL^{-1}C .
+\] Toggling the membership of all edges in \(p\) replaces the rows indexed by \(p\) of \(Q\) by the same rows of \(I-Q\). Indeed a row \(e_i^t+z_iQ_i\) becomes \((1+z_i)e_i^t-z_iQ_i\) by interchanging the absent and present weights. The new matrix is \(D+(I-2D)Q\). Left multiplication by \(\operatorname{diag}(s_i)\) turns it into \(B\). Substitution proves (4).
+
+\textbf{Inertia bound.} For a constant line let \(b_+,b_-\) count the two signs of its direction on \(F\). Then \[
+                  r(F)\le\operatorname{rank}_{\mathbb Q} B[F]
+                           \le 2\min(b_+,b_-).
+\] In fact both the positive and negative inertia of \(B[F]\) are at most \(\min(b_+,b_-)\). Take \(H=\operatorname{diag}(x_F)^{-1}\). By (4) the determinant of \(H+yB[F]\) is its nonzero constant term for all real \(y\). Thus the inertia is fixed. Letting \(y\) tend to both infinities, or testing on definite subspaces of \(B[F]\), proves the assertion. The first inequality follows by reduction modulo two. If every active direction coordinate has one sign, \(B[F]=0\), hence the determinant is constant on all twists of those sites independently.
+
+For full support the rank of \(B\) actually equals \(r(F)\). Over the rationals \(Q\) is a projection and \(B=W(Q-D)\). Thus its kernel is the direct sum of cycles on \(p^c\) and elements of \(W\operatorname{im} C^t\) supported on \(p\). Their dimensions agree with their mod-two counterparts by the field-independence of incidence ranks. In particular the rank is twice the genus of the Seifert surface of this diagram by the disk count. Moreover \[
+                    \operatorname{sgn} B
+                       =\operatorname{sgn} L-\sum_{i\in p}w_i .
+\] Indeed eliminate the first block of \(\left(\begin{smallmatrix}-L&C\\ C^t&-WD\end{smallmatrix}\right)\) to get signature \(-\operatorname{sgn}L+\operatorname{sgn}B\). Eliminating the block \(-W_p\) instead leaves \(\left(\begin{smallmatrix}-C_{p^c}W_{p^c}C_{p^c}^t&C_{p^c}\\ C_{p^c}^t&0\end{smallmatrix}\right)\), of signature zero since shifting the second coordinate removes the upper left block. So with all sites active, at least \(g+|\operatorname{sgn} B|/2\) sites of each sign are required.
+
+\Needspace{90pt}\subsection{4. A line invisible to the entire Alexander polynomial}\label{state-smoothing-a-line-invisible-to-the-entire-alexander-polynomial}
+
+Take the standard odd three-column pretzel \(P(-2c+1,-2c-1,c)\) with \(c=1-2n\). The base \(P(-1,-3,1)\) is unknotted. In the numerator of the three vertical twist tangles the two opposite unit columns can be made adjacent by cyclic rotation and cancel as integral tangles. The remaining single vertical twist tangle has numerator an unknot.
+
+The two-disk surface with three odd half-twisted bands is orientable, since orienting one disk fixes the opposite choice on the other consistently along all three bands. Tracing the knot visits the three columns cyclically twice, passing in opposite directions on each column. The surface therefore has genus one. For odd columns \(a,b,c\) the unsigned determinant is \(|ab+ac+bc|\). Indeed the checkerboard graph with three bundles of parallel edges forming a triangle has weights uniform in each column and signed bundle sums \(a,b,c\) up to common sign. A spanning tree uses two different bundles. Here the determinant is one for every \(n\). The normalized Alexander polynomial for a genus-one knot has the form \(1+h(t+t^{-1}-2)\) with \(h\) integral by the two-by-two Seifert determinant. Its absolute value at minus one is \(|1-4h|\), equal to the determinant. Thus \(h=0\).
+
+Choose one site in each column. By the traversal order the three active chords interlace pairwise. The oriented crossing increments are \((2,2,-1)\) in units of full twists up to global sign. The binary code for the active triangle is the even-weight code on three bits. Its weights for this direction are \(0,4,1,1\) up to global sign. Equation (3) fails. In fact the rank-two formula gives a nonconstant response directly. Hence even a line through the unknot with Alexander polynomial one throughout need not have constant Jones polynomial. This argument makes no assertion that every individual member fails.
+
+\Needspace{90pt}\subsection{5. What a smoothing can and cannot inherit}\label{state-smoothing-what-a-smoothing-can-and-cannot-inherit}
+
+At a crossing write \(K_+,K_-\) for the two knots, \(S\) for the smoothing giving a knot and \(\ell\) for the linking number of the oriented smoothing. Direct elimination of the two bracket resolutions gives \[
+                  (1-t)t^{3\ell}V_S=V_{K_+}-tV_{K_-}.               \tag{5}
+\] Indeed the crossing factors on the oriented and other smoothing are \(A,A^{-1}\) for the positive sign and reversed for the negative sign. Subtracting the normalized values as displayed kills the oriented resolution. The remaining writhe on reorienting to \(S\) changes by \(-4\ell\), giving the factor \(t^{3\ell}\).
+
+Minimize the pair (state rank, crossing count) lexicographically among counterexample diagrams, if any. Every nonempty partial smoothing giving a knot and polynomial one must then be an unknot. Indeed changing the maximizing state to agree with the prescription at \(s\) sites loses at most \(s\) circles, and the crossing count drops by \(s\). This applies even outside the chosen maximizing state. In particular, by (5), any crossing switch retaining polynomial one gives such an unknot smoothing, with \(\ell=0\) by differentiating after division by \(1-t\).
+
+\textbf{Limitation.} Even \(\ell=0\), unit determinant at the switch and forced decrease of diagram rank do not imply that the knot smoothing has polynomial one. Take the \(r\)th untwisted Whitehead double of the trefoil and switch a clasp crossing to obtain a diagram of the unknot. Use this unknot as the central diagram. The calculation in \hyperref[note-aj-gonality]{the gonality argument (\S\ref*{note-aj-gonality})}, local part 3, works with the initial trefoil since its index-one Habiro coefficient is nonzero at one. Hence the switched polynomial differs from one to order exactly \(r+2\) at one and at least \(r\) at minus one. Equation (5) forces \(\ell=0\). The knot smoothing differs to order exactly \(r+1\) at one and at least \(r\) at minus one. Thus all three determinants are one for \(r\ge1\).
+
+To force this to be a rank-lowering step, use the rectangle where the knot smoothing is a turnback. Add a canceling pair in that row, keeping the original crossing marked. The knot, switch and smoothing remain unchanged after the pair is canceled. In every maximum-circle state all three sites must turn back. The three turnbacks supply two internal circles. Any mixed assignment gives the same boundary connection with fewer circles, and using all through smoothings can gain at most one exterior circle. The marked smoothing therefore reduces diagram state rank by one. These examples use nonminimal diagrams of the unknot. They do not contradict a theorem requiring minimality over all diagrams.

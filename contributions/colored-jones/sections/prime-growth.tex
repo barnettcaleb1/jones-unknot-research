@@ -1,0 +1,56 @@
+\papersection{Uniform growth under a winding-one operation}{What survives passage to a prime satellite?}{prime-growth}
+The \hyperref[note-multiplicity-cost]{multiplicity criterion (\S\ref*{note-multiplicity-cost})} used connected powers. It is reasonable to suspect that the growth detected there is an artifact of factoring composite knots. We show that logarithmic growth persists through \textbf{every} winding-one pattern, uniformly even if the meridional twist is chosen separately on each power. Applying the \hyperref[note-bigelow-pattern]{five-strand construction (\S\ref*{note-bigelow-pattern})} will give a test for propagation among prime ribbon knots.
+
+\Needspace{90pt}\subsection{1. The annular expansion}\label{prime-growth-the-annular-expansion}
+
+Fix a pattern \(P\) of absolute winding one. Use the \hyperref[note-winding-one]{normalized annular basis (\S\ref*{note-winding-one})} \(b_j\) with \(q=A^{-4}\) and write \(P_n\) for insertion with \(n\) meridional twists. All knot invariants are reduced and zero framed. For each fixed dimension \(d\ge 2\) there are rational functions \(c_j\) regular at \(A=-1\) such that \[
+ J_d(P_n(C))=\sum_{j\in S} c_j A^{(j^2-d^2)n}J_j(C),\qquad
+ c_j(-1)={\bf1}_{j=d}.                                             \tag{1}
+\] Here \(S\) is the finite set of indices with nonzero coefficient. Each has \(j\equiv d\bmod 2\) and \(j-1\le w(d-1)\) for any cut with \(w\) passages.
+
+Indeed expand the pattern applied to \(b_d\) in the \(b_j\). Resolve at most \(w(d-1)\) passages, with the stated parity by winding modulo two. At \(A=-1\) crossings can change freely, the twist is trivial and the pattern is homotopic to a core, with either orientation. Equivalently the operation there substitutes the first Chebyshev polynomial for the core coordinate. This proves the specialization including regularity, since the dimensions used for normalization are nonzero.
+
+One positive meridional twist acts on \(b_j\) by \(\theta_j=(-1)^{j-1}A^{j^2-1}\). Indeed on the projected cable the \(j-1\) curls give \((-A^3)^{j-1}\) and the \((j-1)(j-2)\) crossings contribute \(A\) apiece, since the projector kills turnbacks. The twist changes the pattern framing by the square of the winding number. A portion of sign \(\epsilon_i\) and a parallel portion of sign \(\epsilon_k\) change their linking contribution by \(\epsilon_i\epsilon_k\), including the self terms. The total is one. Correct the output by \(\theta_d^{-1}\) and use parity to obtain (1).
+
+\Needspace{90pt}\subsection{2. The exact rate}\label{prime-growth-the-exact-rate}
+
+Write \(m(f)\) for the logarithmic Mahler measure, integrating with probability measure on the circle. We may use either \(A\) or \(q\) for a function of \(q\). Fix two knots \(K,L\), put \(R_j=J_j(K)\) and set \[
+ T_{n,r}=J_d(P_n(L\mathbin{\#} K^{\# r})),\qquad r\ge1.
+\] Group the indices in (1) by equality of Laurent polynomials \(R_j\). Retain a base \(R\) in \(\mathcal R_n\) exactly when \[
+                 B_{R,n}=\sum_{j:R_j=R} c_j J_j(L) A^{(j^2-d^2)n}
+\] is nonzero as a rational function. In particular \(R_d\in\mathcal R_n\) for every \(n\) by evaluation at \(-1\).
+
+\Needspace{58pt}\textbf{Theorem.} Uniformly for all \(r\) and all integers \(n\), \[
+ m(T_{n,r})=r\int\max_{R\in\mathcal R_n}\log |R|+O(1)
+               \ \ge\ r\,m(J_d(K))-O(1).                          \tag{2}
+\] The difference of the integrands, including the factor \(r\), has bounded norm in every fixed finite \(L^p\), \(p\ge1\). In fact the exponential of a fixed positive multiple of its absolute value has bounded integral. The constants may depend on \(P,d,K,L\). A group of size \(s\) can disappear for at most \(s-1\) different twist values.
+
+\Needspace{58pt}\textbf{Proof.} The last assertion follows by a determinant. At \(s\) distinct exceptional integers the coefficient vector would be in the kernel of \((A^{(j^2-d^2)n})_{n,j}\). Ordering both sets of exponents increasingly gives a unique term of highest degree by strict rearrangement.
+
+By connected-sum multiplication, the ungrouped terms have the form \(h_j A^{a_j n}R_j^r\) with \(h_j=c_j J_j(L)\) fixed and \(a_j=j^2-d^2\). The functions \(A^2\) and the \(R_j\) generate a multiplicative group injecting into divisors on the projective line. Indeed each has value one at \(A=-1\), so the only constant product is one. Lift a basis of the resulting free abelian group of divisors. These fixed generators meet the hypotheses of \hyperref[note-spectral-growth]{the integral estimate (\S\ref*{note-spectral-growth})}.
+
+For \(|n|\) sufficiently large no nonempty subsum vanishes, uniformly in \(r\). Otherwise take a fixed offending subsum along a sequence with \(|n|\to\infty\). Every pair of its exponent vectors separates. To see this, evaluate the logarithmic derivative of the ratio of their variable parts at \(-1\) using \(A\,d/dA\). It equals \((a_i-a_j)n\) because all reduced knot colors have derivative zero at one. It is a fixed linear functional of the exponent difference and is unbounded in absolute value. Subsection 3 of the integral estimate now gives nonvanishing. This proves (2) and the integral estimates in this range, since the twists have modulus one on the circle.
+
+For the finitely many remaining twists use the grouped coefficients \(B_{R,n}\). Distinct bases have distinct divisors by normalization. Thus all exponent differences separate as \(r\) grows. Apply the same argument. Finitely many leftover polynomials are nonzero by their value at one and cause no problem by local factorization.
+
+For just the lower bound, delete identically zero subsums in any order. No deletion touches \(d\) by (1). Apply the integral estimate to the finitely many possible remaining lists. This also gives, for some \(\epsilon>0\), \[
+                     \sup_{n,r}\int
+       \left|\frac{J_d(K)^r}{T_{n,r}}\right|^\epsilon<\infty .
+\] No separation among companion colors is needed here.
+
+\Needspace{90pt}\subsection{3. A prime ribbon test for propagation}\label{prime-growth-a-prime-ribbon-test-for-propagation}
+
+Use the fixed multiplier \(F\) and the pattern \(P\) of the \hyperref[note-bigelow-pattern]{five-strand construction (\S\ref*{note-bigelow-pattern})}. For any \textbf{fixed ribbon knot} \(L\) define \[
+ G_L(N)=\max\{m(J_3(X)): X\text{ prime ribbon},\
+                  V_X=F V_L,\ \operatorname{cr}(X)\le N\},
+\] with the empty maximum zero. Here \(\operatorname{cr}\) is minimum crossing number. One may take \(L=U\), so the prescribed polynomial has determinant one.
+
+\textbf{Corollary.} If for even one \(L\) the lower limit of \(G_L(N)/N\) is zero, then \(V_K=1\) implies \(J_3(K)=1\) for every knot. The bound is a sufficient condition. We do not prove it or assert its necessity on the whole prescribed fiber.
+
+Suppose instead \(V_K=1\) and \(J_3(K)\ne1\). Then \(m(J_3(K))>0\) by \hyperref[note-whole-circle]{the whole-circle argument (\S\ref*{note-whole-circle})}, subsection 6. Set \(H=K\mathbin{\#}(-K)\) with \(-K\) the reversed mirror. This classical ribbon construction can be seen by taking a proper knotted arc in a ball and crossing it with an interval. The boundary in the doubled ball is \(H\). Round the product with a strictly convex height in the interval direction, for instance use the sublevel of \(|x|^2+s^2\) on the arc times the real line with the endpoints radial at \(|x|=1\). The disk has no interior maximum of this radius and its boundary is the doubled arc. Thus \(H\) is ribbon. It has \(V_H=1\) and \(m(J_3(H))=2m(J_3(K))\).
+
+The knots \[
+                 X_{r,n}=P_n(L\mathbin{\#}H^{\#r})
+\] are ribbon by appending the one-birth, one-saddle movie. The companions are nontrivial by the positive growth of the measure on the connected sums. Hence the \hyperref[note-bigelow-prime]{prime satellite argument (\S\ref*{note-bigelow-prime})} applies at every twist and \(V_{X_{r,n}}=FV_L\) exactly. Equation (2) gives \(m(J_3(X_{r,n}))\ge2r\,m(J_3(K))-O(1)\). For \(n=0\) a fixed long diagram for each summand with framing corrected locally gives at most \(D+Er\) crossings, since the number of parallel passages is fixed. Taking \(r=\lfloor (N-D)/E\rfloor\) for all large \(N\) contradicts the proposed lower limit.
+
+One may restrict the maximum to knots obtained by one ribbon birth and one saddle above \(L\) summed with a knot and its reversed mirror. Indeed a connected power of \(H\) is of this form. No bound on the topological complexity of that summand follows from the argument.

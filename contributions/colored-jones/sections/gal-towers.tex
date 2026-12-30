@@ -1,0 +1,74 @@
+\papersection{Fields of Turaev--Viro values}{The field of a Turaev--Viro value}{gal-towers}
+\Needspace{90pt}\subsection{1. Dichotomy}\label{gal-towers-dichotomy}
+
+Use the normalization of \hyperref[note-gal-gap]{the growth theorem (\S\ref*{note-gal-gap})}. The primitive argument \(t\) has order \(m\), the Jones variable \(q=t^2\) has order \(n=m/\gcd(2,m)\), and \(W_m(t)\) denotes the Turaev--Viro value of the exterior at this argument. In particular for odd \(m\) we use \(TV_m(E_K,t)\).
+
+\Needspace{58pt}\textbf{Theorem.} If \(\Delta_K=1\), exactly one of the following happens.
+
+\begin{itemize}
+\tightlist
+\item
+  Every reduced color of \(K\) equals one and \(W_m(t)=1\) at all the indicated levels.
+\item
+  For every sufficiently large prime \(p\) and every \(b\ge1\), whenever \(n=p^b\), \[
+                 \mathbb Q(W_m(t))=\mathbb Q(q+q^{-1}).             \tag{1}
+  \]
+\end{itemize}
+
+For an \textbf{arbitrary} knot apply the theorem to the exterior of one untwisted Whitehead double \(WK\). The first case is then equivalent to triviality of all colors of the original \(K\). In particular, failure to generate the full real subfield for even one exponent at each of infinitely many different primes suffices for this conclusion. No upper bound on the size at any embedding is needed.
+
+\Needspace{90pt}\subsection{2. Two norms at a root}\label{gal-towers-two-norms-at-a-root}
+
+Write \(\xi=t^2\) and \(f_i\) as in \hyperref[note-gal-energy]{the zero-surgery test (\S\ref*{note-gal-energy})}. Extend the indices by \(f_{-i}=-f_i\), setting even coefficients to zero. At the root the coefficients are finitely supported. We must distinguish \[
+ \begin{aligned}
+       Z_K(\xi)&=\tfrac12\sum_{i\in\mathbb Z}|f_i(\xi)|^2,\\
+       W_m(t)&=\tfrac12\sum_{a\bmod m}
+                          \left|\sum_{i\equiv a\bmod m}f_i(\xi)\right|^2.
+ \end{aligned}                                                       \tag{2}
+\] The first expression uses the original frequencies in (4) of that section. The second is \hyperref[note-gal-gap]{the Fourier formula (\S\ref*{note-gal-gap})}, (2) there. To check it, specialize (3) of the zero-surgery test to \(X=t^l\) for \(l\) running over residues. Terms with Habiro index at least \(m\) vanish there, even when they contribute to the first expression. Reducing the Laurent polynomial modulo \(X^m-1\) sums coefficients in each residue. Parseval gives exactly the second expression. In particular \(W_m(t)\in\mathbb Z[\xi]\) and is real, since opposite coefficients have opposite signs and any self-opposite residue has zero coefficient.
+
+\textbf{Lemma.} With \(C\) as in \hyperref[note-gal-factorial]{the factorial theorem (\S\ref*{note-gal-factorial})} and \(B=\lfloor(n-1)/(2C)\rfloor\), \[
+                   W_m(t)-Z_K(\xi)\in
+                         (\xi;\xi)_B\mathbb Z[\xi].                    \tag{3}
+\] Indeed the difference in (2) is half the sum of products with distinct indices \(i,j\) congruent modulo \(m\). Pair \((i,j)\) with \((-i,-j)\) to remove the half without any division in the integer ring. Two distinct odd indices in the same residue differ by at least \(\operatorname{lcm}(2,m)=2n\). Hence at least one has absolute value at least \(n\). The corresponding term must come from Habiro index \(k\) with \(2k+1\ge n\), so carries the indicated product. Inversion preserves that ideal. This proves (3).
+
+\Needspace{90pt}\subsection{3. Proof of the dichotomy}\label{gal-towers-proof-of-the-dichotomy}
+
+Take \(n=p^b\). Every factor in (3) is divisible by \(\pi=\xi-1\). The finite evaluation \(Z_K(\xi)\) agrees with substitution in the Taylor series in the local field, by the two truncations used in the zero-surgery proof. Since \(B\to\infty\) uniformly in \(b\) as \(p\to\infty\), we have condition (2) of \hyperref[note-gal-field]{the field theorem (\S\ref*{note-gal-field})}. The series is symmetric under inversion and has constant term one. If it is nonconstant we obtain (1). If it is constant, the zero-surgery test gives triviality in every color and only \(f_{\pm1}\) survive. Formula (2) then gives one. The two alternatives are disjoint because the real field has unbounded degree. For \(WK\), use \(C=1\) directly by the Whitehead transform, and equivalence (2) of the zero-surgery test.
+
+For (1) alone even the bound in (3) can be replaced by any growing precision. Indeed, fix \(R\) and discard all indices \(k\) large enough that \(\operatorname{ord}_1 H_k>R\) in the two expansions. The remaining finite list has no collisions modulo \(m\) once \(m\) is large. This proves the needed congruence to order \(R\) by the shorter argument at one, independently of the braid estimate.
+
+\Needspace{90pt}\subsection{4. The exceptional primes}\label{gal-towers-the-exceptional-primes}
+
+Fix \textbf{any} prime \(p\). Suppose \(Z_K\) is nonconstant and put \[
+ Z_K(1+T)-1=\sum_{j\ge1} u_jT^j,\qquad
+ \nu=\min_j v_p(u_j),\qquad d_p=\min\{j:v_p(u_j)=\nu\}.
+\] Here \(v_p(p)=1\). For sufficiently large \(b\) with \(n=p^b\), the stabilizer of \(W_m(t)\) has order dividing \(d_p\). In particular \[
+             [\mathbb Q(W_m(t)):\mathbb Q]\ \ge\ \varphi(n)/d_p.   \tag{4}
+\] To see this, the \(v_p\)-valuation of the product in (3) is \[
+ \sum_{a=1}^{b}
+  \frac{\lfloor B/p^{b-a}\rfloor-\lfloor B/p^{b-a+1}\rfloor}
+       {\varphi(p^a)}
+   = b/(2C)+O_p(1).
+\] Group indices by the order \(p^a\) of \(\xi^j\), use \(v_p(1-\xi^j)=1/\varphi(p^a)\), and sum the bounded rounding errors divided by the geometric sequence of denominators. Thus the error in (3) has valuation tending to infinity. With \(e=\varphi(n)>d_p\), the unique term of smallest valuation in \(Z_K(\xi)-1\) is the one at \(d_p\). The value of \((W_m(t)-1)/p^\nu\) has \(v_\pi\) exactly \(d_p\) for large \(b\). Total ramification proves (4).
+
+There is a necessary condition for the failure of (1) at infinitely many exponents for this fixed prime. Namely for a primitive \(p\)-th root \(\eta\) one must have \[
+                 Z_K(\eta(1+T))=Z_K(1+T)
+                       \quad\text{over }\mathbb Z_p[\eta][[T]].       \tag{5}
+\] In particular \(Z_K(\eta)=1\). At odd \(p\) the norm argument at (6) of \hyperref[note-gal-energy]{the zero-surgery test (\S\ref*{note-gal-energy})} forces \(J_l(K;\eta)=1\) for \(p\nmid l\).
+
+Here are the details. Work along a compatible tower of roots. A nonzero integral power series over a finite extension of \(\mathbb Q_p\) cannot have evaluations at \(\xi-1\) with valuations tending to infinity. After factoring out the smallest valuation among its coefficients, the earliest index attaining it gives a unique term of smallest valuation for large \(b\), just as above. For odd \(p\), a prime-to-\(p\) part larger than two recurring in the stabilizers would give a single root of unity \(w\in\mathbb Z_p^\times\) of order greater than two acting at infinitely many levels. Indeed the roots of \(x^{p-1}=1\) lift uniquely from the residue field, and their reductions exhaust the prime-to-\(p\) subgroup. The power substitution by \(w\) is integral by the binomial theorem and continuity from nonnegative integers. By (3) the series \[
+               Z_K((1+T)^w)-Z_K(1+T)
+\] then has values tending to zero \(p\)-adically, so vanishes. In exponential coordinates \(w^j=1\) for every nonzero positive moment index. The gcd lemma forces \(w^2=1\), a contradiction.
+
+The remaining possibility is a nontrivial \(p\)-part after quotient by inversion. For odd \(p\) this contains the order-\(p\) subgroup generated by \(1+p^{b-1}\), since the principal units modulo \(p^b\) are cyclic. At \(p=2\), inversion splits off and the subgroup of units congruent to one modulo four is cyclic, with involution \(1+2^{b-1}\) for \(b\ge3\). These cyclicity facts also follow by raising \(1+p\) or \(5\), respectively, to successive \(p\)-th powers, gaining exactly one in the valuation of the difference from one. Therefore \(\xi\mapsto\eta\xi\) fixes \(W_m\) along a subsequence. Apply the same valuation argument to the difference in (5), which is integral because \(\eta-1\) has positive valuation. This gives the required identity.
+
+This last inference concerns an approximate coincidence at torsion points. For the broader theory of such coincidences at fixed \(p\) compare \href{https://www.numdam.org/item/10.5802/jtnb.1030.pdf\#page=7}{Serban, Theorems 2.5--2.6}. The exclusion of extra prime-to-\(p\) symmetry here uses integer coefficients across different primes.
+
+\Needspace{90pt}\subsection{5. Why small primes require care}\label{gal-towers-why-small-primes-require-care}
+
+The loss of a factor \(p\) in the conductor is possible for formal integral data. Fix \(N\ge2\), an odd \(a>2pN+1\) and take \[
+ R(q,X)= X-X^{-1}+
+     (q^{2p}-1)(X^a-X^{-a})\prod_{v=1}^N
+       (X^{2p}+X^{-2p}-q^{pv}-q^{-pv}).
+\] After division by \(X-X^{-1}\) this is a polynomial in \(X^2+X^{-2}\), so it has a finite integral expansion in the monic Newton basis. At \(X^2=q^l\) with \(1\le l\le N\) the added term vanishes. At \(q=1\) the free specialization is unchanged. Yet the diagonal norm is nonconstant and depends only on \(q^p\). Indeed the new frequencies do not meet the old ones and at a generic point of the unit circle the new contribution is strictly positive. At high levels no two distinct frequencies coincide, so the same property holds for the folded norm. There is no claim of knot realization.

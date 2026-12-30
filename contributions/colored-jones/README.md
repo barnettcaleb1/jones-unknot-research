@@ -2,7 +2,13 @@
 
 **[Read the paper](jones.pdf) · [Review questions](REVIEW.md) · [Lean source](lean/) · [Axiom report](lean/audit.txt)**
 
-Working paper 01, 28 December 2026. Project directed by Caleb Barnett. Codex wrote the arguments and formalizations with AI-assisted internal checks. No external specialist review or priority assessment has taken place. **The Jones unknot conjecture is open in this work.**
+Working paper 01, 29 December 2026. Project directed by Caleb Barnett. Codex wrote the arguments and formalizations with AI-assisted internal checks. No external specialist review or priority assessment has taken place. **The Jones unknot conjecture is open in this work.**
+
+## New starting points
+
+- [Shared Lean library](../formal/) and [43-crossing paper](../papers/shadow-extremum/) give two examples with a direct path from a signed diagram to the formal conclusion. The two-strand test is elementary. The extremum claim concerns the published definition of a minimal shadow.
+- [§178](sections/cable-rate.tex) sharpens the required growth of color three. [§179](sections/through-symmetric.tex) descends a splitting model to symmetric weights. [§180](sections/through-collision.tex) bounds every initial sum of cancellation pages. We lack the upper bound that would give detection.
+- [§181](sections/aj-fixed.tex) distinguishes the two ideal inclusions in strong AJ. The useful target in [§15](sections/aj-companion.tex) asks for one surviving factor. [Li, Li and Sun, §8.5](https://arxiv.org/pdf/2611.24826v1#page=31) report the obstruction to equality. [InvariantRows](lean/InvariantRows.lean) checks the commutative ideal argument separately.
 
 ## What can one ordinary polynomial tell us?
 
@@ -12,6 +18,113 @@ Write $J_n$ for the reduced, zero-framed colored Jones polynomial in dimension $
 2. If every $J_n(K)=1$, must $K$ be the unknot?
 
 The paper argues that together these suffice. The ordinary polynomial of an untwisted Whitehead double tests color three of its companion. If the first implication held universally, we could repeat it. Sections 3–4 show why repeated ordinary observations would then recover agreement in every color. A suitable divisibility statement for the classical curve could settle the second question. The first implication remains a separate problem.
+
+[§149](sections/split-norm.tex) and [§150](sections/multiplicity-cost.tex) describe sufficient global bounds in terms of divisibility and repeated roots. [§151](sections/spectral-growth.tex) controls near cancellation even on several widely separated scales. The [growth formula](sections/spectral-braids.tex) and [braid criterion](sections/spectral-kernel.tex) apply to powers of arbitrary fixed braids. The general gap is passing from a fixed diagram with variable powers to all diagrams with one ordinary polynomial.
+
+[§147](sections/multi-plat.tex) shows how a sequence of actual knots can approximate an incompatible list of polynomial data. With the unknot in dimension two and a trefoil in all higher dimensions, the clash appears in the second derivative at one. Each color has its own short interval. See the [word estimate](sections/multi-interval.tex), [opening criterion](sections/open-all.tex) and [whole-circle comparison](sections/whole-circle.tex). The ordinary answer is never required to equal one exactly along the approximating sequence.
+
+[§140](sections/jet-conjugation.tex) gives a size-dependent limitation of local tests. The first variation of one word map vanishes in the ordinary representation for every parameter. [§141](sections/jet-closure.tex) constructs knots matching the ordinary answers at every prescribed root to multiplicity $r$, with a diagram of polynomial size in $r$ and a discrepancy in color three at a fixed order. A later nonzero ordinary coefficient rules out a counterexample in this construction. [§142](sections/jet-query.tex) describes what this implies for adaptive queries.
+
+## What two parallel copies can tell us
+
+[§§173–174](sections/cable-exchange.tex) give a proposed smooth concordance invariant from the disappearance of one class in Batson–Seed splitting. There is at most one cancellation on all odd pages together. [Either marked dot](sections/cable-dots.tex) kills every splitting differential on both sides over the rationals, also for general two-component links.
+
+[§175](sections/cable-threshold.tex) gives an exact framing threshold in the **two-strand case** of [Ren's thesis, Conjecture 1.6.6(1)](https://web.stanford.edu/~qren18/papers/Khovanov_homology_and_smooth_4_manifolds__thesis_.pdf#page=40). This case was anticipated there. The uniformity over strand counts remains open here. [§176](sections/cable-first.tex) relates the threshold to the first possible cancellation.
+
+[§177](sections/cable-balance.tex) identifies a quantitative obstruction. If an ordinary Jones polynomial of one hides a nontrivial third color, repeated sums with the reverse mirror force exponential growth in **both** exchange sectors. Even-page cancellations and signed changes between two filtrations share this cost. There is no general upper bound here. A fixed ordinary value different from one already allows both costs combined to grow without bound in both sectors, even for ribbon knots. [Proof checks and limitations](REVIEW.md#review-of-part-xliv).
+
+## What exact derivatives still miss
+
+[§170](sections/triple-twist.tex) and [§171](sections/folded-insert.tex) remove the fourth-order obstruction from the construction below. Choose any power of two $N\ge2$ and positive integers $r,d$. We can arrange
+
+$$0\ne v-1\in 2^r(q^N-1)^d\,\mathbb Z[q,q^{-1}].$$
+
+Thus the first $d$ Taylor coefficients, including the value, agree exactly with those of the unknot at **every** $N$th root. Knots sharing this single exact ordinary polynomial $v$ still realize all third-color residues on any previously chosen finite list of good local rings at two. A separate ordinary evaluation certifies the nonzero difference. The knots and $v$ can change with the tests. [Review the exchange and the limits](REVIEW.md#review-of-part-xlii).
+
+## A four-square question for the whole sequence
+
+[§172](sections/trace-four.tex) turns the search for an arc of compact characters on some field conjugate of a geometric curve into a norm problem. For a hyperbolic knot with Alexander polynomial one, the arc exists exactly when minus one fails to be a reduced norm. This is equivalent to failure of a weighted four-square formula for a single nonzero commutator trace defect. No general failure is proved. Its application to all-color detection still uses both external inputs (R) and (P). [Review the arithmetic hypotheses](REVIEW.md#review-of-part-xliii).
+
+## Local tests at the prime two
+
+For each prescribed precision the [construction in §167](sections/dyadic-insert.tex) produces an exact ordinary polynomial $v$ congruent to one coefficientwise modulo $2^r$. At that **same** $v$, the third colors of actual knots realize every value on any chosen finite list of good local rings at two. The list and precisions are fixed **before** choosing $v$. The proof uses [strong approximation and lifting](sections/dyadic-image.tex) and [a pair of closures with equal ordinary trace](sections/dyadic-close.tex). It does not use the regulator or volume hypotheses.
+
+In this first version the discrepancy of $v(e^h)$ from one begins with $96b h^4$ for a positive integer $b$. Finite congruences can hide this term. Exact equality cannot. The argument rules out extending the desired implication by continuity in these topologies. It leaves open the possibility that $v=1$ is special. See the [review questions](REVIEW.md#review-of-part-xli).
+
+## Arithmetic of the action and the volume question
+
+[§158](sections/regulator-period.tex) compares the extended regulator with [Mares's regulator theorem](https://hexagonmath.org/2612.03158v1), taken as an external input (R). For the instanton value in [Nozaki, Sato and Taniguchi's Conjecture 1.19](https://ems.press/content/serial-article-files/31449#page=8), any algebraic answer would have [denominator at most 240](sections/regulator-order.tex), while the value is positive and less than $1/264$. This yields [transcendence under (R)](sections/regulator-instanton.tex). The Galois approach is due to [Mares, Nozaki and Taniguchi](https://arxiv.org/pdf/2609.15415v1#page=3). We use their Riley factors with an [exact determinant certificate](checks/riley.py). [Period](lean/Period.lean) and [SmallPeriod](lean/SmallPeriod.lean) check parts of the algebra. The external Lean proof of (R) was not rebuilt here.
+
+[§161](sections/regulator-double.tex) uses (R) to separate Chern–Simons values on a closed double. Add the [single-angle asymptotic input](sections/regulator-cut.tex) from Peng to obtain a [conditional geometric factor](sections/regulator-visible.tex) from a compact arc on any field conjugate of the geometric curve. If two hyperbolic knots share every color and both satisfy the arc hypothesis, their [corresponding long filling volumes](sections/regulator-volume.tex) agree. The [finite sign test](sections/regulator-real.tex) describes the required arc for Alexander polynomial one, given the normalized curve. We have no proof that the test succeeds in general. The ordinary-to-third-color problem remains open.
+
+A separate [volume order law](sections/volume-order.tex) uses the classical Neumann–Zagier formulas. For equal-volume one-cusped hyperbolic manifolds, eventual ordering of all matching filling volumes forces eventual equality. Only the application back to colored knots uses the preprint inputs.
+
+Reproduce the determinant and discriminant with `python3 -B checks/riley.py` from this directory.
+
+## Which boundary relations are detected by the colors?
+
+[§115](sections/transport-cut.tex) gives the hypotheses for a proposed proof of Marché’s first-order equation. [§116](sections/transport-handle.tex) computes the handlebody pairing and proves a density statement. [§117](sections/transport-compress.tex) glues the volume forms. [§118](sections/transport-local.tex) treats relations killed by a scalar and [§119](sections/transport-derivative.tex) treats links inserted in the interior.
+
+[§120](sections/transport-rank.tex) gives two bounds, one on peripheral multiplicity and one on skeins invisible to evaluation. [§121](sections/transport-series.tex) compares all orders on the same sheets. [§122](sections/transport-cyclic.tex) explains what it would mean for first order alone to suffice on a finite meridian lattice. These are internal arguments. They do not transfer peripheral equations to general recurrence equations.
+
+[§126](sections/double-arc.tex) and [§127](sections/double-phase.tex) give a conditional formula for the squared norm over a real arc. [§128](sections/double-cubic.tex) handles abelian singularities over simple Alexander roots. [§129](sections/double-radical.tex) and [§130](sections/double-endpoint.tex) give a version of Frohman and Kania-Bartoszynska’s Conjecture 6.1 with explicit analytic, regularity and visibility hypotheses.
+
+[§123](sections/transport-functional.tex) uses a test with finite derivative dependence at every order. [§124](sections/transport-filling.tex) explains what we need from [Peng, version 1](https://hexagonmath.org/2612.02653v1) to apply this to surgery. [§125](sections/transport-visible.tex) gives the resulting **conditional** factor theorem and explains the additional real-arc assumption for the hyperbolic component.
+
+[§§131–132](sections/double-orbit.tex) constrain cancellation between coincident representations. [§§133–136](sections/state-select.tex) propose a conditional local description of the state at an individual representation, using the specified analytic assumptions. The [turning number](sections/state-turn.tex) and [sign twist](sections/state-pair.tex) then impose a [lower bound on the number of representations](sections/state-degree.tex) needed for cancellation. No contradiction for unrestricted knots follows.
+
+## Which colors agree at large prime powers?
+
+[§100](sections/torus-colors.tex) classifies coincidences by a fixed finite list of rational pairs when the sequence is nonconstant. It uses [formal directions](sections/torus-lines.tex) and [valuation bounds](sections/torus-towers.tex). The stronger conclusion for Galois orbits uses the [two-parameter interpolation proof](sections/torus-grid.tex) and an infinite Habiro expansion. [§101](sections/torus-moments.tex) recovers every color at a prime by keeping the surgery coefficient zero and varying connected powers. It identifies exactly which weight would obstruct propagation.
+
+[§102](sections/torus-relations.tex) allows arbitrary exponents in a multiplicative relation. [§103](sections/torus-products.tex) bounds its possible support if the number of active colors is bounded, and [§104](sections/torus-rank.tex) gives an asymptotic rank theorem. The shortest route to the new application uses §§3 and 96, then [§105](sections/torus-basis.tex) and [§106](sections/torus-phases.tex). One initial difference gives a pair of consecutive Whitehead doubles, a local basis, and an independence statement for the complex phases.
+
+[§107](sections/odd-measure.tex) uses the ordinary operation of zero surgery after two Whitehead doubles with opposite clasps. Its leading coefficients are moments of a positive measure on odd dimensions. [§108](sections/odd-surgery.tex) detects equality of two colored sequences by comparing three closed manifolds and gives reconstruction from a fixed test knot. [§109](sections/odd-evaluation.tex) explains why dimension two escapes the leading norm. [§110](sections/odd-exceptions.tex) bounds the combined failures of the ordinary and closed-manifold observations.
+
+## A test using the ordinary polynomial at one real argument
+
+[§111](sections/real-kernel.tex) gives a factorization of the Whitehead kernel and proves positivity of every minor allowed by its support. [§112](sections/real-towers.tex) uses it for variance, an additional parallel and a sign test. [§113](sections/real-records.tex) bounds cancellation on blocks of consecutive numerical values of a recurrence. [§114](sections/real-growth.tex) combines these arguments. For a knot summed with its reverse mirror, take the connected square and then $r$ untwisted doubles of the indicated clasp sign. The logarithm of the ordinary value at a sufficiently large fixed real argument is zero, of order $2^r$, or of order $4^r$. This distinguishes trivial, positive finite and infinite Habiro expansions. The growth bound asked for in §114(3) on the fiber $V=1$ is open.
+
+## What if the ordinary measurement is arbitrarily accurate?
+
+In [§69](sections/joint-integral.tex) we prescribe any finite number of Taylor coefficients allowed by a fixed Alexander polynomial. Even among smoothly doubly slice knots of Alexander polynomial one, there are examples with $V_K=1+O((q-1)^{N+1})$ and the same nonzero fifth coefficient of color three for every $N\ge5$. We may arrange that $V_K-1$ has **exactly** order $N+1$. [Section 70](sections/joint-prime.tex) makes each representative prime. The knot changes with $N$. [Section 68](sections/joint-sharp.tex) determines the analogous threshold for any finite set of dimensions.
+
+For the two expansions at $1$ and $-1$ read [§63](sections/joint-jets.tex) through [§67](sections/joint-completion.tex). Two restrictions modulo five come from the exceptional identities of Morrison, Peters and Snyder. The geometric and Lie-theoretic argument supplies leading corrections spanning that lattice after inverting two and three. A compatible element of the completed knot ring can even reproduce the edited recurrence example. This still leaves the issue of a single knot realizing the full data.
+
+## Can one color be expressed in terms of others?
+
+For a short route through Part XVI read [§75](sections/joint-differential.tex) first. Even restricted to prime smoothly doubly slice genus-one knots of unknotting number one, no nonzero polynomial over $\mathbb Q(q)$ vanishes universally on distinct measurements $(q\,d/dq)^j J_n(K;q^k)$ with $n\ge2$ and nonzero signed $k$. This concerns equations valid across knots. The witnesses all have $V\ne1$.
+
+[Sections 71](sections/joint-context.tex) and [72](sections/joint-trace.tex) separate matrix sizes. [Section 73](sections/joint-hierarchy.tex) lets you choose the higher prime before any lower finite tests. For simultaneous derivatives and reciprocal arguments [§74](sections/joint-jetring.tex) and §75 take the prime after the fixed test list.
+
+[Section 76](sections/joint-sparse.tex) allows a recurrence tailored to each knot. Its shift span and the number of meridian powers per coefficient cannot both be bounded on that same geometric class, even with fixed finite tests. Given one knot, one can compute all minimal supports within these two bounds up to translation. This gives no estimate for the running time.
+
+## Can the entire ordinary series be held fixed?
+
+In [§80](sections/joint-variations.tex) the answer is yes for limits in the integral finite-type filtration. In each nonempty fiber a generic limit has divergent, differentially independent higher series. This statement uses the topology of agreement through finite order. It is not a probability estimate. In [§81](sections/joint-radius.tex) convergence on explicit disks forces a Laurent polynomial. Recovering one polynomial still leaves the geometry of the knot unknown.
+
+[Section 82](sections/joint-signs.tex) improves the coefficient 640 of §69 to **320**. For Alexander polynomial one and ordinary agreement through degree five at one, all possible fifth coefficients of color three are exactly the multiples of 320. Every multiple survives any higher prescribed finite precision, allowing the knot to change. The section ends with a divisibility test on pairs of actual knots. If no pair with equal ordinary polynomial admits proper divisibility in color three, the first open implication follows. No such general assertion is proved.
+
+
+[Section 83](sections/joint-lift.tex) classifies Laurent third colors occurring at both signs in integral limits with ordinary series one. It constructs a nonconstant example with Alexander polynomial one. Convergence at both signs and Laurentness therefore leave a genuine distinction between a compatible sequence of knots and one knot. [Section 84](sections/joint-two-seeds.tex) treats proper divisibility in an infinite library with a particular recurrence.
+
+## Can the full sequence be recognized by one number at each level?
+
+[Sections 85](sections/galois-mean.tex) and [87](sections/gal-gap.tex) give an affirmative answer for testing equality to the unknot sequence. Average the Turaev–Viro value of the exterior over primitive parameters of the specified order. The resulting mean tends to one exactly for the trivial colored sequence. More generally, either it tends to an odd integer or it grows at least linearly. The second case is equivalent to infinitely many nonzero Habiro coefficients.
+
+[Section 86](sections/gal-cyclic.tex) estimates the mean from Alexander roots. When $\Delta=1$ the proof takes a different route. [Section 88](sections/gal-factorial.tex) proves factorial divisibility from the degrees of the loop expansions at all roots. [Section 89](sections/gal-height.tex) gives at least quadratic growth at primes when the expansion is infinite. Its prime case has a shorter proof using only the expansion at one. A single specified embedding may have much smaller value than the mean.
+
+## What do the zero surgeries measure?
+
+Start with [§90](sections/gal-energy.tex). For any knot, double it once with zero twist, sum the double with its mirror and take zero surgery. Ohtsuki's series at zero is one exactly when all the colors of the original knot are trivial. [§91](sections/gal-field.tex) treats the arithmetic of an integral series near one. [§92](sections/gal-towers.tex) applies it to the field of the exterior invariant at prime powers.
+
+[§93](sections/gal-cgp.tex) proves the two genus-one formulas proposed by Beliakova and Hikami in their preprint conventions. The argument explains how an extra term can enter the finite zero-surgery sum. [§94](sections/gal-no-lift.tex) uses this term to rule out a direct integral interpolation for one manifold. [§95](sections/gal-stages.tex) recovers the colors from such terms alone at any $p-1$ distinct positive stages. [§96](sections/gal-band.tex) reverses the order of quantifiers to give many nonzero terms at each sufficiently late stage and a sharp genus bound there.
+
+## How large can a recurrence get?
+
+* [Section 77](sections/joint-power.tex) bounds the number of distinct terms in a recurrence on connected powers. A sufficiently short equation on even one power forces agreement in all colors.
+* [Section 78](sections/joint-period.tex) uses the denominator of the quadratic degree to show the minimum shift span can grow faster than any polynomial in the crossing budget, already at genus one.
+* [Section 79](sections/joint-avoid.tex) uses the periodic part to rule out equations with a bounded number of monomials on any prescribed finite list of distinct affine color inputs. The formula can depend on the knot. This also works while retaining finite data and the concordance class of a given knot.
 
 ## A proposed quantitative result
 
@@ -51,6 +164,18 @@ Changing the order of the choices changes the answer. [Section 40](sections/powe
 
 [Section 42](sections/power-state.tex) replaces the fixed diagram by a bound on the number of independent cycles of a smoothing graph. Within each bound we give a finite procedure to decide whether **any** knot violates $J_2=1\Rightarrow J_3=1$. We also bound how long a nonidentity ordinary polynomial can agree with one in a Taylor expansion, using a face coloring. These results give neither a bound on the first possible failure nor a proof of the unrestricted implication.
 
+[Sections 43](sections/twist-slices.tex) and [44](sections/twist-fibers.tex) give a geometric restriction on where twisting can produce the unknot. [Section 45](sections/twist-witness.tex) applies it to actual detection. Given any state rank bound, the proposed decision procedure asks if there is a nontrivial knot anywhere under that bound with $V=1$, even if higher colors agree too. It uses $s+1$ unknot tests per affine solution family with $s$ sites. The number of families is a separate cost. The bound on witness size is conditional on the rank, and we have no upper bound for the rank of a first failure.
+
+## Can a satellite turn one exception into infinitely many?
+
+[Section 46](sections/satellite-probes.tex) gives a finite test for whether an operation tying the same knot or its mirror into marked bundles depends only on the ordinary polynomial for every companion. [Section 47](sections/satellite-twists.tex) gives a consequence of comparisons using only the two original knots and their sums. An operation based at the unknot passing those tests either reduces to connected sums or yields infinitely many counterexamples by twisting the base.
+
+[Section 48](sections/satellite-isolated.tex) uses the Bing and Mazur patterns. A nontrivial knot with $J_3=1$, or with $J_2=J_4=1$, would produce infinitely many distinct knots with ordinary polynomial one on a single twist line. A further conditional statement treats bundles of up to three passages using tests on powers of one knot under connected sum. These results leave a possible counterexample with both higher values different from one.
+
+## Random crossings and detection
+
+[Sections 49](sections/state-cut.tex) and [50](sections/state-active.tex) connect state rank to a crossing-change experiment. [Section 51](sections/state-smoothing.tex) explains why low-order information at a crossing cannot by itself justify smoothing. [Section 52](sections/shadow-rank.tex) controls the concentration of the second Conway coefficient. [Section 53](sections/shadow-majority.tex) treats Ducharme and Peters' extremal question. [Section 54](sections/shadow-threshold.tex) gives a decision for each prescribed positive lower bound on the frequency of polynomial one on a shadow admitting a counterexample. It does not give a decision at zero.
+
 ## Reading routes
 
 | Question | Start in the paper | Follow up |
@@ -63,9 +188,29 @@ Changing the order of the choices changes the answer. [Section 40](sections/powe
 | How much surface geometry can all colors see? | §§25–29 | Check the mutant examples and the lower bound for cables. |
 | What survives the passage between colors? | §§30–31 | Separate equality on arbitrary pairs, exact equality with the unknot, and finite Taylor agreement. |
 | How can the recurrence be tested by surgery? | §§32–37 | Compare the rank of the values with the rank of the skeins producing them. |
+| Can one test knot type on a whole lattice? | §§43–45 | Check the Seifert leaf, then the spacing argument. The general knot type result has a separate proof. |
 | Which finite tests control polynomial identities? | §§38–42 | Compare a fixed diagram, unrestricted three-strand words and bounded state surfaces. |
+| What Taylor data have actual representatives? | §§63–70 | Start with §69, then read §64 for the geometric step. |
+| What constrains an equation on a single knot? | §§77–79 | Compare total term count with shift span and number of monomials. |
+| Can an integral limit still look like a knot? | §§80–82 | Compare formal independence with analytic recovery and the arithmetic at two signs. |
+| Which pairs give a proper Laurent quotient? | §§83–84 | Separate limits in the integral filtration from finite products of actual knots. |
+| Which part of the sequence does a root average measure? | §§85–87 | Check the two normalizations, the cyclic inverse and the two endpoints in the recurrence. |
+| Can a single closed manifold test all colors? | §§90–92 | Check the constant coefficient at roots, and the stabilizer at a prime power. |
+| What does a finite surgery sum miss? | §§93–96 | Compare the cohomology parameter with the ordinary root sum. Track the last coordinate through the doubles. |
+| Can a coincidence move with the level? | §§97–101 | Compare the finite list with the trace of the projection onto value one. |
+| How independent are the colors? | §§102–104 | Compare saturation of the relation lattice with reduction of logarithmic derivatives. |
+| Can one initial discrepancy force independent surgery signs? | §§105–106 | Check the clasp choices and the local basis at two consecutive stages. |
+| Is there a positive pairing directly on sequences? | §§107–109 | Compute the odd-square moments, then compare ordinary evaluation in the two topologies. |
+| How often can the surgery observation fail? | §110 | Look for a strict decrease in the degree two stages earlier. |
+| Why can repeated observations force sign changes? | §§111–112 | Check the triangular factors and which minors can be positive. |
+| What can one ordinary real value per stage recover? | §§113–114 | Read the contraction first and then the contribution from the last few colors. |
+| What changes for Alexander polynomial one? | §§88–89 | Track the constants across all root orders and compare the two proofs at primes. |
+| Which universal equations are impossible? | §§71–76 | Compare §§73 and 75 on the choice of prime, then §76 on recurrences. |
+| Can one exceptional knot stay isolated? | §§46–48 | Distinguish dependence on arbitrary companions from tests on one exceptional knot. |
 
 The [contents](outline.tex), [conclusion and verification record](closing.tex) and [source versions](references.tex) are included in the PDF. The November ledger remains the historical record of separate approaches and failed arguments.
+
+Parts XI and XII can be read together, starting with §49 and the first two subsections of §51. The probability theorem in §54 also uses the topology of §§42–45.
 
 ## Reproduce the checks
 
@@ -77,11 +222,28 @@ python3 -B build.py --check
 
 This compiles three times, checks for missing references and overfull boxes, tests the internal links, and compares the text, bookmarks and section starts to the saved PDF. TeX versions can change page breaks. Omit `--check` to replace the PDF after review. The script counts external links without requesting them.
 
+For [§167](sections/dyadic-insert.tex), run `python3 -B checks/dyadic.py` to recover the ordinary pair, the cap identity, the coefficient 96 and the field-of-order-128 witness. The spin-one eigenvalues should be encoded as $(1,27,55)$, the two adjoint traces as $15,77$ and the closure trace as $95$.
+
 To check the two scalar witnesses in §30, run `python3 -B checks/color_ideal.py` with Python 3.9 or later. The calculation uses the four fixed braid words printed there and only the standard library. The two quotients should be $-1$ and $q^{-11}(q^2-1)$.
+
+For §148 run `python3 -B checks/watson.py` to reproduce the ordinary and color-three starting polynomials for the two marked closures. The expected difference is $-M$. This checks two explicit contractions. The recurrence, topology and asymptotic estimates are mathematical arguments in the text.
+
+For [§154](sections/bigelow-pattern.tex) and [§157](sections/prime-channels.tex) use the following single-diagram checks.
+
+```sh
+python3 -B checks/bigelow-cut.py
+python3 -B checks/bigelow-verification.py
+python3 -B checks/geometric-spin.py
+python3 -B checks/geometric-spin.py 101 51
+```
+
+The first two give the same coefficient list, from degree $-61$ to $62$. The third and fourth yield the tuples $(0,14,37,28)$ and $(0,99,54,37)$ modulo 101. See the [proof boundaries](REVIEW.md#review-of-parts-xxxvixxxvii) and [Lean identities](lean/PrimeChannels.lean).
+
+For §141, run `python3 -B checks/marked.py` for the two contractions. The last lines should give $-120$ and $(-2,12)$.
 
 For §40, run `python3 -B checks/three_strands.py`. The planar matching calculation should give projected dimensions 1, 3, 2, 1 and the two displayed matrices over the field of order 23. Lean takes those matrices as input.
 
-With [elan](https://github.com/leanprover/elan) and the pinned toolchain, the first command below checks five modules without Mathlib. The last command checks the full suite. The middle two commands fetch dependencies on a fresh installation.
+With [elan](https://github.com/leanprover/elan) and the pinned toolchain, the first command below checks six modules without Mathlib. The last command checks the full suite. The middle two commands fetch dependencies on a fresh installation.
 
 ```sh
 cd lean
@@ -91,7 +253,11 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 85 declarations across 25 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 427 declarations across 107 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+
+## The winding test
+
+[Section 55](sections/switch-propagate.tex) uses a filtered instanton invariant on the double cover to order polynomial-preserving crossing changes in minimum diagrams. The winding test is independent of it. Start with [§57](sections/winding-expand.tex) for the short implication from a choice of two colors. Its only annular input from [§56](sections/winding-one.tex) is the constant term, in addition to the stated color normalization. [Section 58](sections/winding-flow.tex) handles winding one. [Sections 59](sections/cumulants.tex) and [60](sections/weighted-satellite.tex) compare two filtrations. The adaptive result in [§62](sections/winding-detect.tex) uses the direct calculation in [§61](sections/winding-zero.tex) and §§56–58. It does not require §60.
 
 ## Keep the paper and formalizations together
 

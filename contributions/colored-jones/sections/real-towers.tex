@@ -1,0 +1,48 @@
+\papersection{Ordinary values as moments}{Ordinary values as moments at a real point}{real-towers}
+Set \(q>1\) and keep \(W,Q,K\) from \hyperref[note-real-kernel]{the kernel calculation (\S\ref*{note-real-kernel})}. All evaluations in this section are at this one real point. The result has no asymptotic qualification on \(q\).
+
+\Needspace{90pt}\subsection{1. Variance and visibility}\label{real-towers-variance-and-visibility}
+
+For \(r\ge1\) there are probabilities \(\pi_{r,s}\) strictly positive exactly on \(0\le s\le 2^{r-1}\) with \[
+ V_{W^r(C)}=\sum_s \pi_{r,s} J_{2s+1}(C),\qquad
+ \pi_{r,0}\ge K_{10}>0,\qquad
+ \pi_{r,2^{r-1}-j}\ge\gamma_Q^r Q^j\quad(0\le j\le2^{r-1}).          \tag{1}
+\] The first step out of dimension two chooses \(s=0,1\) with weights \(K_{10},K_{11}\). From state \(i\) the next step chooses \(s\) with probabilities \(K_{2i,s}\). State zero is absorbing. Following the largest available index until the last step gives the last bound, including at \(r=1\).
+
+\Needspace{58pt}\textbf{Theorem.} The matrix with entries \(V_{W^r(C_a\# C_b)}\) on any finite list of knots is positive semidefinite. Its rank is the rank of the vectors of reduced values of \(C_a\) in the odd dimensions through \(2^r+1\). In particular put \[
+ \begin{aligned}
+  E_r(C)&=V_{W^r(C\#C)}-2V_{W^r(C)}+1,\\
+  B_r(C)&=V_{W^r(C\#C)}-V_{W^r(C)}^2 .
+ \end{aligned}
+\] Then \[
+ \pi_{r,0}E_r(C)\ \le\ B_r(C)\ \le\ E_r(C),\qquad
+ E_r(C)=\sum_s\pi_{r,s}(J_{2s+1}(C)-1)^2.                         \tag{2}
+\] Either quantity vanishes precisely when all those odd values are one.
+
+Indeed connected sum before doubling gives pointwise multiplication. Thus the matrix is a Gram matrix with positive weights. Subtracting the square of the mean deviation from \(E_r\) gives \(B_r\). Since the deviation is zero at state zero, Cauchy--Schwarz bounds that square by \((1-\pi_{r,0})E_r\). The lower constant is attained for two-point distributions. More generally, the moments of all orders of the distribution of the color values are ordinary Jones evaluations on the same construction with connected powers.
+
+For a fixed companion the zero test is polynomial if equality holds on an infinite set of real points. It is also polynomial at a single transcendental point by integrality. If all depths pass, equality then holds in every odd dimension, hence in every dimension by \hyperref[note-color-interpolation]{interpolation (\S\ref*{note-color-interpolation})}. One can use any unbounded set of depths.
+
+\Needspace{90pt}\subsection{2. What inserting a parallel measures}\label{real-towers-what-inserting-a-parallel-measures}
+
+Add one fundamental zero-framed parallel of \(C\) outside the iterated pattern, and divide the unreduced evaluation by \([2]^2\) in the positive quantum dimension convention. The resulting two-component measurement is \[
+ \sum_s\pi_{r,s}
+  \frac{[2s+2]J_{2s+2}(C)+[2s]J_{2s}(C)}{[2][2s+1]},                \tag{3}
+\] where the second term is absent at zero. This is an exact convex average over \textbf{even} dimensions through \(2^r+2\). The coefficient on dimension two is at least \(K_{10}\).
+
+To see this, the identity (1) holds in the annular skein with input functions replaced by \(V_{2s}/[2s+1]\), using highest weights for the \(V\) in this paragraph. Indeed both sides before specialization are finite skeins over the generic field. The evaluations by connected powers of a trefoil separate any finite set of simple colors by a Vandermonde determinant. The values in distinct dimensions are distinct by the nonzero second coefficient proportional to \(n^2-1\) in \hyperref[note-odd-surgery]{the trefoil calculation (\S\ref*{note-odd-surgery})}. Thus equality on all companions proves the annular identity, regular at \(q>1\). Multiplication by \(V_1/[2]\) now gives (3) by \(V_1V_a=V_{a+1}+V_{a-1}\), with \(V_{-1}=0\). The dimension identity gives row sum one. Forming the analogue of \(E_r\) for these links gives a quantity at least \(K_{10}(V_C-1)^2\). This operation adds a component and uses more information than the ordinary input.
+
+\Needspace{90pt}\subsection{3. Sign changes forced by repeated equalities}\label{real-towers-sign-changes-forced-by-repeated-equalities}
+
+Keep states \(i,s\ge1\) and put \(P_{is}=K_{2i,s}\), omitting the absorbing state. Let \(U_{ts}=(P^t)_{1s}\) for \(t\ge0\). Every minor of \(U\) on strictly increasing rows \(t_a\) and columns \(s_a\) is positive if \(s_a\le2^{t_a}\) for each \(a\), and zero otherwise.
+
+The support gives necessity. For sufficiency, a first row at time zero forces first column one and we expand along that row. If every time is positive, subtract one from the times and apply Cauchy--Binet to the final multiplication by \(P\). For one positive term choose intermediate indices \[
+             i_0=0,\qquad i_a=\max(i_{a-1}+1,\lceil s_a/2\rceil)
+                        \quad(a\ge1).
+\] Then \(i_a\le2^{t_a-1}\) since the times increase strictly, and \(s_a\le2i_a\). Both factors are positive by induction and the kernel theorem. All sums are finite by support. This proves the assertion by induction on the sum of the times and the size.
+
+Now suppose two companions agree in ordinary value after each of the positive numbers \(r_1<\cdots<r_d\) of doublings. Suppose the odd input differences \(f_s=J_{2s+1}(C)-J_{2s+1}(C')\) are not all zero for \(1\le s\le2^{r_1-1}\). Then through \(s=2^{r_d-1}\) they must change sign at least \(d\) times, ignoring zeros.
+
+Indeed, the output differences are \(K_{11}\sum_s U_{r_a-1,s}f_s\). Group the nonzero input terms into successive blocks of one sign. Induct on the number of observations. The first block starts inside the first row support. For \(a<d\), the induction hypothesis applied to the first \(a\) rows puts the start of block \(a+1\) already in the support of row \(a\). If there are \(b\le d\) blocks, restrict to the first \(b\) rows. Replace each block by the sum of its columns weighted by \(|f_s|\). The determinant expands into nonnegative terms, with a positive one from the first index of each block. But the signs of the blocks give a nonzero kernel vector. This proves the claim, including \(d=1\).
+
+The argument requires repeated evaluations or extra companions. No relation expressing these extra measurements by \(V_C\) has been used.

@@ -1,0 +1,80 @@
+\papersection{All colors from one surgery}{All colors from one zero surgery}{gal-energy}
+We can test triviality of the entire colored sequence using the perturbative invariant of a single closed three-manifold. We treat Alexander polynomial one first. A single change of knot removes this hypothesis.
+
+\Needspace{90pt}\subsection{1. The test}\label{gal-energy-the-test}
+
+For a knot \(K\) of Alexander polynomial one set \[
+        M(K)=S^3_0(K\mathbin{\#}\overline K).
+\] The bar denotes a mirror. Use Ohtsuki's series \(\tau(M;0)\) at the pole zero for first Betti number one. In the normalization below \(\tau(S^1\times S^2;0)=1\).
+
+\Needspace{58pt}\textbf{Theorem.} For \(\Delta_K=1\), \[
+             \tau(M(K);0)=1 \quad\Longleftrightarrow\quad
+               J_n(K)=1\quad\text{for every }n\ge1.                 \tag{1}
+\] For \textbf{every} knot \(K\) and either untwisted Whitehead double \(W\), \[
+             \tau(M(WK);0)=1 \quad\Longleftrightarrow\quad
+               J_n(K)=1\quad\text{for every }n\ge1.                 \tag{2}
+\]
+
+The series is an infinite datum. The proof of (1) uses its arithmetic at roots of unity. The formal identity that a vector has squared length one would allow nonconstant motion on a sphere.
+
+\Needspace{90pt}\subsection{2. Before reducing the frequencies}\label{gal-energy-before-reducing-the-frequencies}
+
+Write \(q\) for the Jones variable and \(y=X^2\). Use the Habiro expansion from \hyperref[note-global-constraint]{the genus calculation (\S\ref*{note-global-constraint})} with the color variable left free. Put \[
+\begin{aligned}
+ D_j(y,q)&=\prod_{a=1}^j(y+y^{-1}-q^a-q^{-a}),\\
+ \mathcal J_K(q,y)&=\sum_{j\ge0} H_j(K;q)D_j(y,q),\\
+ R_K(q,X)&=(X-X^{-1})\mathcal J_K(q,X^2)
+         =\sum_{i>0,\ i\ {\rm odd}} f_i^K(q)(X^i-X^{-i}).
+\end{aligned}                                                       \tag{3}
+\] At \(y=q^n\) one obtains the reduced \(J_n\). Two facts suffice here.
+
+\begin{itemize}
+\tightlist
+\item
+  \(\operatorname{ord}_1 H_j\to\infty\). This follows by the short argument at one in \hyperref[note-gal-factorial]{the factorial calculation (\S\ref*{note-gal-factorial})}, subsection 10. In particular (3) is a Laurent polynomial in the free variable at each Taylor order, and \(f_i^K\in\mathbb Z[[q-1]]\) tend to zero in that topology.
+\item
+  At a primitive \(p\)-th root \(\xi\) for a prime \(p\), \(H_j(K;\xi)=0\) for \(j>(p-1)g(K)\) by \hyperref[note-global-constraint]{the ADO bound (\S\ref*{note-global-constraint})}, (1) there. Thus (3) has a separate finite evaluation at \(\xi\) with coefficients in \(\mathbb Z[\xi]\).
+\end{itemize}
+
+At one, Melvin--Morton--Rozansky gives \(\mathcal J_K(1,y)=1\). Thus \(f_1^K(1)=1\) and every other constant term vanishes. More generally, the \hyperref[note-gal-factorial]{factorial divisor (\S\ref*{note-gal-factorial})} supplies convergence in the Habiro ring itself, since each fixed product \((q;q)_b\) divides every sufficiently late summand. Neither the all-root multiplicity estimate nor a Taylor injectivity theorem is needed for (1).
+
+For two such knots \(K,L\) define \[
+ Z_{K,L}(q)=\sum_{i>0,\ i\ {\rm odd}} f_i^K(q) f_i^L(q^{-1}),
+                 \qquad Z_K=Z_{K,K}.                               \tag{4}
+\] We have \(Z_K(1)=1\) and \(Z_K(q)=Z_K(q^{-1})\). The index set in (4) is the set of actual positive frequencies. No frequencies have yet been identified modulo any level.
+
+\Needspace{90pt}\subsection{3. Identification with a three-manifold invariant}\label{gal-energy-identification-with-a-three-manifold-invariant}
+
+A constant term gives \[
+\begin{aligned}
+ Z_{K,L}
+   &=-\tfrac12 [X^0]R_K(q,X)R_L(q^{-1},X)\\
+   &=-\tfrac12 [y^0](y+y^{-1}-2)
+                   \mathcal J_{K\#\overline L}(q,y)\\
+   &=\tau(S^3_0(K\#\overline L);0).
+\end{aligned} \tag{5}
+\] For the first equality the two opposite exponents give two equal terms with a minus sign. For the second, mirroring inverts \(q\) and inverts the specialized \(y\) as well. The latter inversion leaves (3) unchanged. Connected sum multiplies reduced colors. The identity for the free variable follows by substituting \(q=e^h\), \(y=e^{nh}\) for every positive integer \(n\). The lowest nonzero homogeneous part of a difference near \((1,1)\) could not vanish on all these lines. Taylor expansion at \(y=1\) is injective on Laurent polynomials.
+
+For the last equality use \href{https://msp.org/gt/2010/14-4/gt-v14-n4-p04-p.pdf\#page=7}{Ohtsuki, §1, formulas (1)--(3) and Theorem 1.1}. His perturbation variable is \(q-1\) and his \(t\) is our \(y\). Divide the unreduced polynomial by the unknot dimension as in his (1). With Alexander polynomial one the loop coefficients are Laurent polynomials. Uniqueness by the same line argument identifies them with the coefficients of (3). At the pole zero his residue of \((1-y^{-1})^2\) times a loop coefficient extracts its constant term after multiplication by \(y-2+y^{-1}\). The prefactor is \(-1/2\). The surgery is zero framed in an integral homology sphere, as required. This also checks the sign on the unknot. For a general approach to lifting the invariants see \href{https://arxiv.org/pdf/2603.01619v1\#page=5}{Garoufalidis and Wheeler, Corollary 1.7}.
+
+\Needspace{90pt}\subsection{4. Why a scalar suffices}\label{gal-energy-why-a-scalar-suffices}
+
+Suppose \(Z_K=1\) formally. Truncate (3) at index \(j=N\) and form its diagonal expression (4), a Laurent polynomial \(Z^{(N)}_K\). For every \(b>0\), sufficiently late truncations give \[
+             (q-1)^b\mid Z^{(N)}_K(q)-1\quad
+                          \text{in }\mathbb Z[q^{\pm1}].
+\] Now fix an odd prime \(p\). The evaluation at \(\xi\) stabilizes by subsection 2. It follows that its difference from one lies in every power of \((\xi-1)\), and is zero. Indeed the norm of \(\xi-1\) is \(p\). We obtain \[
+                 \sum_{i>0,\ i\ {\rm odd}} |f_i^K(\xi)|^2=1.        \tag{6}
+\] All conjugates satisfy (6). For any nonzero algebraic integer its mean squared modulus over the embeddings is at least one, by the arithmetic-geometric mean inequality applied to its nonzero integral norm squared. This bound needs the \textbf{mean}. Also \(f_1^K(\xi)\equiv1\bmod(\xi-1)\) by the stabilized truncations. Consequently the first mode exhausts the mean and all others vanish.
+
+Choose \(t\) with \(t^2=\xi\) and order \(p\). At \(X=t\) only the term of Habiro index zero remains because \(D_j(\xi,\xi)=0\) for \(j>0\). Hence \(f_1^K(\xi)=1\). Substitution of \(X=t^n\) now gives \(J_n(\xi)=1\) whenever \(p\nmid n\). For each fixed \(n\) there are infinitely many such distinct roots. Thus \(J_n=1\) as a Laurent polynomial. Conversely all these identities force \(H_j=0\) for \(j>0\) by triangular evaluation. This proves (1).
+
+To deduce (2), the \hyperref[note-whitehead-transfer]{Whitehead transform (\S\ref*{note-whitehead-transfer})}, (1)--(2) there, gives \((q;q)_j\mid H_j(WK)\) directly. Indeed \(\{j\}!\) equals this product times a signed Laurent monomial in \(v\), where \(q=v^2\), and \(T_j\) is integral Laurent in \(v\). Taking the even part in \(v\) gives divisibility over \(\mathbb Z[q^{\pm1}]\). At one the resulting specializations give \(\Delta_{WK}=1\) by Melvin--Morton--Rozansky. If all colors after doubling are one, then \(T_j(K)=0\) for \(j>0\), so all odd colors before doubling are one. \hyperref[note-color-interpolation]{Interpolation (\S\ref*{note-color-interpolation})} gives all colors, or one can apply the polynomial dependence of each Taylor coefficient on the dimension. Conversely the same transform takes trivial data to trivial data.
+
+\Needspace{90pt}\subsection{5. Comparing two sequences}\label{gal-energy-comparing-two-sequences}
+
+One can also use the four oriented surgeries in (5). For knots of Alexander polynomial one, \[
+        Z_{K,K}+Z_{L,L}-Z_{K,L}-Z_{L,K}=0
+          \quad\Longleftrightarrow\quad J_n(K)=J_n(L)\ \text{for all }n.
+\] If the vectors differ, let \(d\) be their first order of difference in \(q-1\), and let \(u_i\) be the coefficients of that difference at order \(d\). The first term of the expression on the left has order \(2d\) and coefficient \((-1)^d\sum_i u_i^2\ne0\). Only finitely many \(u_i\) contribute. Equality of the vectors gives equality of the colors by substitution, and the converse follows by triangularity. Applying the same Whitehead double to both knots gives the criterion without an Alexander restriction.
+
+The conclusion still compares quantum data. A proof that \(M(WK)\) has nonconstant series for every nontrivial \(K\) would prove all-color detection. To propagate ordinary detection one would separately need to show that \(V_K=1\) implies the constant series on this manifold.

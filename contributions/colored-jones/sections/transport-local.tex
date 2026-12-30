@@ -1,0 +1,56 @@
+\papersection{Local skein modules}{Which relations survive division by a scalar?}{transport-local}
+A Laurent skein may vanish over the rational function field only after multiplying by a polynomial zero at \(t=-1\). We construct a local test for such skeins at a proper intersection. It supplies the module on which the first-order operator in \hyperref[note-transport-derivative]{the next section (\S\ref*{note-transport-derivative})} acts.
+
+\Needspace{90pt}\subsection{1. The test and its range}\label{transport-local-the-test-and-its-range}
+
+Use \hyperref[note-transport-cut]{the cutting surface (\S\ref*{note-transport-cut})}, \(h=t+1\), \(k_N=\mathbb C[h]/h^N\), \(N\ge1\). Write \(\mathcal S_N\) for skeins with these coefficients. Use \textbf{schemes} at order zero. In particular \(D=A\cap B\) has its intersection scheme structure. Let \(x\in D\) be an irreducible character. Assume \(A,B,X\) are smooth there and \[
+       \dim_x D=\dim_x A+\dim_x B-\dim_x X.
+\] Transversality suffices, but this condition allows multiplicities.
+
+\textbf{Local test.} There are compatible linear maps of \(k_N\)-modules \[
+        \mathcal S_N(M)\longrightarrow L_{N,x},
+       \qquad h^j L_{N,x}/h^{j+1}L_{N,x}
+                    \simeq\mathcal O_{D,x}\quad(0\le j<N).          \tag{1}
+\] The identifications use multiplication by \(h^j\) from layer zero. At zero the map takes the trace function of the skein, with the usual component signs, to its germ. The maps respect boundary action. The limit \(L_x\) is \(h\)-torsion-free with reductions \(L_{N,x}\). Thus a Laurent skein zero over \(\mathbb C(t)\) has zero image in every (1). In particular its symbol vanishes even in the possibly nonreduced local intersection ring.
+
+The method is related to \href{https://arxiv.org/pdf/math/0405395\#page=12}{McLendon's filtered Hochschild argument for closed manifolds, Theorem 1}. Here we use a localized two-sided calculation with the positive and negative collars kept separate. The same proof with two handlebodies applies to isolated irreducible characters of closed manifolds. In that case \href{https://arxiv.org/pdf/2612.22281v1\#page=3}{Detcherry, Theorem 1.5} already gives a lower bound including isolated noncentral points, by arithmetic specialization. We need the action on the local test for manifolds with boundary.
+
+\Needspace{90pt}\subsection{2. The individual pieces}\label{transport-local-the-individual-pieces}
+
+By \href{https://arxiv.org/pdf/q-alg/9705011\#page=29}{Przytycki and Sikora, Theorems 2.8 and 7.1} the order-zero module has the disjoint-union algebra of the character scheme, including nilpotents. On the two pieces, restriction to the cutting surface gives closed embeddings by the group surjections and generation by traces. Both group quotients are obtained by imposing relations, and gluing imposes their union. In the common representation ring the sum of the two conjugation-stable ideals of relations, after taking invariants, is the sum of their invariant parts. Apply the Reynolds projection to any expression in the sum, using exactness of invariants in characteristic zero. This proves the scheme identification for \(D\).
+
+We need the following property for each of \(\Sigma,H,C\). Multiplication by \(h^j\) identifies its order-zero skein module with the \(j\)-th layer for \(0\le j<N\). For the surface and the handlebody this follows from the multicurve basis, writing the handlebody as a surface thickening. For \(C\) use the following separation argument.
+
+First the representation scheme of the compression body is reduced. It is a product of free group and closed surface representation schemes. For genus \(l\ge2\) the single surface relation cuts out the fiber of the identity of the product of commutators, locally three equations on a smooth space of dimension \(6l\). This fiber is irreducible of dimension \(6l-3\) by \href{https://web.math.ucsb.edu/~cooper/59.pdf\#page=5}{Cooper--Manning, Proposition 2.4}. It is a complete intersection, smooth at irreducibles since the cokernel of the differential is adjoint \(H^2=0\). It is therefore generically reduced with no embedded primes, hence reduced.
+
+For the torus write the two matrices as \(uI+P,vI+Q\) with traceless parts. Commutation says that the three two-row minors of the pair of three-vectors vanish, since the Lie bracket identifies the exterior square of \(\mathfrak{sl}_2\) with \(\mathfrak{sl}_2\). This determinantal ring is a domain. Sending the entries of the two columns to \(r_i s_1,r_i s_2\) proves it, since any two monomials with equal row and column counts are connected by exchanges using the minors. Adjoining \(u,v\) by \(u^2=1-\det P\), \(v^2=1-\det Q\) gives a free module over that domain and a separable algebra over its fraction field. It is reduced. The regular semisimple pairs are dense, since inverting \(\det P\) is injective and there \(P\) has distinct eigenvalues. Products of reduced varieties over \(\mathbb C\) are reduced, and passing to invariants preserves reducedness.
+
+The classical maps from \(C\) to all the filled handlebodies \(H_*\) of \hyperref[note-transport-compress]{the compression argument (\S\ref*{note-transport-compress})} now separate skeins. On every surface group the extending representations are dense by \hyperref[note-transport-handle]{the marking lemma (\S\ref*{note-transport-handle})}. For higher genus, the preimage of the dense irreducible character subset is dense in the irreducible representation locus by the geometric quotient, and each of its conjugates still extends. On the torus use the regular semisimple parameterization by eigenvalues and conjugations. Free generator images remain arbitrary. A trace function zero on all these products vanishes by reducedness. If \(h^j u\) is zero modulo \(h^{j+1}\) in \(C\), testing in every \(H_*\) thus shows that \(u\) is zero modulo \(h\). This proves the layer property.
+
+\Needspace{90pt}\subsection{3. Localization before gluing}\label{transport-local-localization-before-gluing}
+
+Put \(R_N=\mathcal S_N(\Sigma)\) with stacking. Denote the two kernels by \(J_A\) on the left and \(J_B\) on the right, so \(R_N J_A\subset J_A\) and \(J_B R_N\subset J_B\). The slide presentation gives surjections onto the skeins of the pieces and presents \(\mathcal S_N(M)\) as the additive quotient by \(J_A+J_B\).
+
+Localize \(R_N\) on both sides at elements whose symbols are nonzero at \(x\). This is an Ore localization. For a denominator \(s\), iterated commutators \(\operatorname{ad}_s^N\) vanish since each commutator gains a power of \(h\). Expanding on \(r\) gives \(s^N r\in R_N s\) and \(r s^N\in s R_N\). The denominators are regular on either side by the layer property and the classical surface domain. A fraction is zero only with zero numerator, and both descriptions by left and right fractions are available.
+
+Call this ring \(R\). Form the left fractions \(I_A\) of \(J_A\) and the right fractions \(I_B\) of \(J_B\). Set \[
+                    L_{N,x}=R/(I_A+I_B)
+\] as a module over \(k_N\). No localization of a noncommutative ring structure on the skein module of \(M\) is involved. The layers of \(R\) are the ordinary local ring \(R_0=\mathcal O_{X,x}\), where the subscript zero here denotes the classical ring. At every layer of \(R\) the images of the respective ideals intersected with \(h^j R\) are exactly the classical localized ideals \(I,J\) of \(A,B\). Indeed before localization, \(h^j r\in J_A\) implies that the symbol of \(r\) vanishes on \(A\) by the layer property, and every such symbol lifts to \(J_A\) by surjectivity and reduction. The other side is identical. After localization the lowest layer of a fraction is just that of its numerator divided by the classical denominator, since the latter is regular. This proves both statements.
+
+\Needspace{90pt}\subsection{4. Cancellation between the two sides}\label{transport-local-cancellation-between-the-two-sides}
+
+In \(R_0\) we have \[
+                         I\cap J=JI.                                \tag{2}
+\] Indeed \(I\) is generated by a regular sequence cutting out the smooth subspace \(A\). The sequence on the regular local ring of \(B\) cuts in the expected codimension, so it is again regular, by the Cohen--Macaulay property. Its Koszul resolution gives \(\operatorname{Tor}_1^{R_0}(R_0/I,R_0/J)=0\), which is (2) by tensoring the inclusion of \(I\).
+
+Suppose \(a+b\) lies in \(h^j R\), with \(a\in I_A,b\in I_B\). If both are in layer \(l<j\) or deeper, the symbols of \(a\) and \(-b\) there coincide. Express this common symbol by (2) as a sum of products. Lift it to \[
+                c=h^l\sum_i b_i a_i,\qquad b_i\in I_B,\quad a_i\in I_A.
+\] The indicated order puts \(c\) in \textbf{both} ideals. Replace \(a,b\) by \(a-c,b+c\). Both now belong to \(h^{l+1}R\). Repeating to layer \(j\) shows that the symbols of the sum in that layer give exactly \(I+J\), proving (1).
+
+All reductions from order \(N\) to order \(m\le N\) are the corresponding quotients by \(h^m\). This follows for the ideals by the collar surjections, for fractions by lifting denominators, and then for the additive quotient by right exactness. To see the limit assertion, lift a complex basis at order zero coherently. At every finite order these lifts are a free basis over \(k_N\) by (1), by successively matching coefficients. The limit consists of formal series with coefficients in the order-zero space. Every nonzero Laurent scalar acts injectively since its series is a power of \(h\) times a unit. This also explains why the test tolerates scalar torsion in the original module.
+
+\Needspace{90pt}\subsection{5. Peripheral action}\label{transport-local-peripheral-action}
+
+Use the \hyperref[note-transport-cut]{pushed representative (\S\ref*{note-transport-cut})} of a boundary skein \(F\) and left multiplication by \(\widetilde F\) on \(R\). This preserves \(I_A\). For \(b\in J_B\), \(\widetilde F b\) still dies in \(C\). Indeed add \(F\) on the inner boundary of the compression body, placing the relation away from a thin collar by shrinking \(C\) there. Push \(F\) to the cutting surface, still on the \(C\) side of \(b\). This proves preservation of \(J_B\) and hence of its right fractions. Two choices of pushed representative differ by \(J_B\), as do a product of pushes and the push of the product. Right ideal membership makes their actions identical on the quotient. The maps (1) now intertwine the actions and the classical action is multiplication by restriction.
+
+Any boundary operator whose symbol does not vanish at the boundary point acts invertibly at finite order, since it does so on each successive quotient. Thus the same construction acts by boundary fractions where defined. All arguments apply also at a generic point of a sheet, replacing nonvanishing at a closed point by nonvanishing at the indicated prime and checking the codimension condition there.

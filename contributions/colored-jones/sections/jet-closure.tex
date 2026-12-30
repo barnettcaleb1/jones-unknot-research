@@ -1,0 +1,83 @@
+\papersection{Closing the word}{Passing the precision gain through a marked crossing}{jet-closure}
+Here we prove (1) of \hyperref[note-jet-conjugation]{the preceding section (\S\ref*{note-jet-conjugation})}. The inputs are the fixed word operation \(\mathcal F\) and the scalar \(L\) in its equation (5). The construction of the seed and its spin-one contraction are from our earlier five-site alternation argument. We give them in full so that the order and length claims can be checked together.
+
+\Needspace{90pt}\subsection{1. The knot and its two infinitesimal actions}\label{jet-closure-the-knot-and-its-two-infinitesimal-actions}
+
+On six sites take input cups \(R=(12)(34)(56)\). Choose a braid \(b\) carrying the endpoints one step cyclically along the boundary of the disk. The output cups pulled back through it have matching \(B=(23)(45)(61)\). The plat of \(b\) is an unknot, since after the rotation the two short matchings form one simple circle. Put \(f=\sigma_1^2\). For any pure braid \(q\) set \[
+                  K(q)=\operatorname{pl}(b q f q^{-1}).
+\] This is a knot with at most three bridges by the same connectivity. The reference \(K(1)\) is an unknot since \(f\) twists an actual cup. One crossing change in \(f\) always returns the plat of \(b\). The sign of that crossing is independent of \(q\), and the writhe and braid exponent sum in this diagram are the same as for \(bf\). Indeed the two pure motions \(q,q^{-1}\) have opposite counts on the same labeled strands. The marked pair is antiparallel.
+
+For the normalized ordinary action let \(x_{uv}\) be a positive pure square between sites \(u,v\), obtained by transporting an adjacent square. Its derivative at \(t=e^h=1\), taking \(A=\mathrm i e^{-h/4}\), is \(I-P_{uv}\). This follows by squaring \(1+u_i\) and using \(u_i(0)=P_i-I\). All Lie brackets below use \([X,Y]=XY-YX\). The group convention is \([g,h]=ghg^{-1}h^{-1}\). If two normalized operators start with identity and have first possible terms \(h^a X,h^b Y\) for \(a,b>0\), their commutator has first possible term \(h^{a+b}[X,Y]\). This follows from \([g,h]-1=(gh-hg)g^{-1}h^{-1}\).
+
+In color three the derivative of a pure square, modulo scalars, is \(-2G_{uv}\) where \(G=P-K\) is swap minus contraction onto the unnormalized invariant pairing. Indeed double each strand and use the symmetric projector at \(h=0\). Untwisting the positive block square by four crossing changes and transporting by the permutations at zero gives, up to scalars, the negative sum of the four swaps of one tensor factor from each side. The first variation of the projector contributes nothing to the difference from the identity on its image. To see the compression, write a swap as \(I/2+2\sum S_\alpha\otimes S_\alpha\) using half the Pauli matrices. Summing replaces each \(S_\alpha\) by the total spin matrix on the symmetric square. In a Cartesian basis these matrices are \((L_\alpha)_{ij}=-\mathrm i\varepsilon_{\alpha i j}\). Direct contraction gives \(\sum L_\alpha\otimes L_\alpha=P-K\).
+
+The relative insertion is the commutator \([q,f]\). Thus if the conjugator has leading error \(h^s Z\), the change in the closed invariant first appears, if nonzero, at order \(s+1\) and is the normalized contraction of \([Z,-P_{12}]\) or \([Z,-2G_{12}]\) in the respective theories. The normalization divides by the contraction for the identity between \(B\) and \(R\). All scalar factors common to the two diagrams have already been accounted for since the reference has value one.
+
+\Needspace{90pt}\subsection{2. Preparing all the roots}\label{jet-closure-preparing-all-the-roots}
+
+For \(x_{uv}\) the ordinary quadratic relation has roots \(1,t^2\). Thus \(U(x_{uv}^N)\) is identity at every \(N\)th root except possibly \(-1\), including at 1 by the permutation action. We need a different motion at \(-1\).
+
+For a triple \(S\), transport the full twist on three adjacent strands to \(S\) and call it \(C_S\). Then \((U(C_S)-1)(U(C_S)-t^3)=0\). Here is one verification on adjacent sites. With \(u_1,u_2\) as in the preceding section, left multiplication by \((1+u_1)(1+u_2)\) on the ordered basis \(u_1,u_2u_1\) has columns \((0,1)^T,(-t^2,-t)^T\). Thus its cube is \(t^3 I\). Interchanging indices gives the same full twist on the analogous ideal. On the quotient by both ideals it acts as identity after cubing. This proves the quadratic relation and implies \(U(C_S^2)=1\) at \(-1\).
+
+Choose five sites containing \(u,v\). In any fixed order take \[
+    D_{uv}=\prod_{|S|=3}(C_S^2)^{a_S},\qquad
+ a_S=\begin{cases}2&|S\cap\{u,v\}|=0\text{ or }2,\\
+                   -1&|S\cap\{u,v\}|=1.\end{cases}
+\] The infinitesimal action at one modulo scalars is twelve times that of \(x_{uv}\). For that pair the weight sum is \(2+2+2\), doubled by the square. For any other pair the weights are \(2,-1,-1\). The pure-square derivatives add by transporting each crossing change at order zero.
+
+On sites \(2,\ldots,6\) take \[
+ q_0=[[[[D_{23},x_{34}^N],x_{45}],x_{34}],x_{34}],\qquad
+ q_j=\mathcal F^j(q_0).
+\] The initial word has length \(O(N)\). It acts as identity at all the requested roots in the ordinary theory and has order of agreement at least five at one. Thus \(q_j\) has orders at least \(2^j\) at the roots and at least \(5\cdot2^j\) at one. At one its spin-one degree-five error for \(j\ge1\) is \[
+       12N(-2)^5\frac{L^j}{120} W_3(O),\qquad
+       O=[[[[G_{23},G_{34}],G_{45}],G_{34}],G_{34}].              \tag{1}
+\] Indeed the starting error is \(12N(-2)^5 O\). All lower positive orders vanish.
+
+\Needspace{90pt}\subsection{3. Closing the coefficient}\label{jet-closure-closing-the-coefficient}
+
+Write \(|m\rangle\) for the product of the Kronecker pairings of a matching \(m\). On this tensor \(G_{uv}\) swaps the two labels and subtracts the matching in which they are joined and their former partners are paired. If already paired, the action is multiplication by \(-2\). Contraction with \(\langle B|\) gives three to the number of cycles of the union. The reference contraction is three.
+
+For clarity here is the nonzero part of \(v=W_3(O)|R\rangle\). For each permutation of sites two through six, apply \(O\) to the inversely relabeled input, then relabel the output and weight it by the sign. With \(v_m\) the resulting coefficient, the last columns are the contributions to \(\langle B|v\rangle/3\) and \(\langle B|G_{12}v\rangle/3\). \[
+\begin{array}{c|r|r|r}
+m&v_m&\text{first}&\text{second}\\ \hline
+16,23,45 &12&108&0\\
+12,36,45 &-16&-48&96\\
+14,25,36 &12&12&-24\\
+15,23,46 &-12&-36&0\\
+12,35,46 &16&16&-32\\
+13,26,45 &12&36&72\\
+13,25,46 &-12&-12&-24\\
+14,26,35 &-12&-12&-24\\
+16,24,35 &-12&-36&0\\
+15,24,36 &12&12&-24\\ \hline
+ & &40&40
+\end{array}
+\] Since \(G_{12}|R\rangle=-2|R\rangle\), the normalized contraction of \([W_3(O),G_{12}]\) is \(-2\cdot40-40=-120\). Substituting (1) and the remaining factor \(-2\) gives \[
+                       a_j=-768N L^j.                              \tag{2}
+\] In particular the knot is nontrivial. So far we have not determined whether its ordinary error is identically zero.
+
+\Needspace{90pt}\subsection{4. An ordinary error at a controlled later degree}\label{jet-closure-an-ordinary-error-at-a-controlled-later-degree}
+
+We add a perturbation which also gains precision multiplicatively. Put \[
+   p_0=[D_{13},x_{14}^N],\qquad
+   p_{i+1}=[[p_i,x_{13}],[p_i,x_{14}]] .
+\] The initial word acts as identity at the specified roots. Each next word at least doubles the ordinary order there, since each inner commutator preserves the previous order and the outer one adds the orders. Its length is \(O(N8^i)\) by expanding the commutators.
+
+Write \(P=P_{13}, Q=P_{14}, R'=P_{34}, Z=[P,Q]\). At one the first possible order in either color is \(s_0=2\), \(s_{i+1}=2s_i+2\), hence \(s_i=4\cdot2^i-2\). The ordinary coefficient at that order is \(c_i Z\), where \[
+                   c_0=12N,\qquad c_{i+1}=12c_i^2 .
+\] Indeed \([Z,P]=2(R'-Q)\) and \([Z,Q]=2(P-R')\), giving \([[Z,P],[Z,Q]]=12Z\). Its marked contraction with \(-P_{12}\) is \(6c_i\). To check the last number, take \(w_R\) to have entries \((-1)^{a+b+c}\) on \((a,1-a,b,1-b,c,1-c)\) for binary \(a,b,c\) and zero elsewhere. Let \(w_B\) be its one-step rotation. The reference contraction is \(-2\) and \(w_B^T[Z,P_{12}] w_R=12\) by the four permutation terms.
+
+Choose \(i\) as in the theorem and take the final conjugator \(q_i^l p_i\), \(l\ge1\). At one the first ordinary contribution from \(q_i^l\) occurs strictly later than \(s_i\). The perturbation starts strictly after degree five in spin one. Consequently \[
+  \begin{aligned}
+    V_{K(q_i^l p_i)}(e^h)&=1+6c_i h^{s_i+1}+O(h^{s_i+2}),\\
+    J_3(K(q_i^l p_i);e^h)&=1+l a_i h^6+O(h^7).
+  \end{aligned}
+\] At every requested root the ordinary operator of the conjugator agrees with identity to order at least \(2^i\). Closing the relative insertion preserves this precision even at \(-1\), since the reduced closure of any basis diagram with \(b\) circles contributes \(\delta^{b-1}\) with \(b\ge1\). Work with a local fourth-root branch and the common writhe normalization. Monic division gives the asserted integral Laurent divisibility.
+
+For \(l=1\) the sixth coefficient has the stated prime restriction by (2). For the modular version choose \(1\le l\le M\) with \(l a_i\equiv1\bmod M\). The lengths add to \(O(l N H^i+N8^i)\), which proves (1) of \hyperref[note-jet-conjugation]{the quantitative obstruction (\S\ref*{note-jet-conjugation})} with \(c=\log_2\max(H,8)\). The constants from this proof are large. The word can be specified recursively with only \(O(1+\log r)\) stages. The crossing estimate counts the fully expanded diagram.
+
+\Needspace{90pt}\subsection{5. What the acceleration changes}\label{jet-closure-what-the-acceleration-changes}
+
+For each fixed \(N\) and bounded \(l\) there are complex neighborhoods of all the specified roots on which the ordinary errors tend to zero at least as fast as \(O(\theta^{2^i})\) with \(0<\theta<1\). In the finite diagram basis both word operations fix identity and have zero first derivative there at every parameter. For the perturbation this follows directly from its outer commutator. On a small closed parameter disk the analytic operations thus send errors of norm \(x\) to errors of norm at most \(D x^2\) for a uniform \(D\ge1\). Shrink the disk until both initial errors have norm below \(1/(2D)\). Iteration proves the estimate, which survives closing and holds for all fixed derivatives on smaller disks.
+
+The earlier method of applying the unmodified alternating sum at each stage gives only an additive order gain at one. Here the extra crossing in (3) of the preceding section realizes the scalar coefficients needed to remove the entire first variation. Hence even requiring a polynomial crossing budget for increasingly precise local tests allows a fixed nonzero colored residue. A global identity or a sufficiently strong size-dependent test still escapes the construction. In particular none of the final knots has \(V=1\).

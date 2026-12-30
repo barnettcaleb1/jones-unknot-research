@@ -1,0 +1,70 @@
+\papersection{Convergence and integrality}{Recognizing Laurent polynomials from local convergence}{joint-radius}
+For an actual knot, replacing \(q\) by \(\pm e^h\) gives entire functions of \(h\) in each fixed color. A limit in \hyperref[note-joint-variations]{the preceding construction (\S\ref*{note-joint-variations})} can have radius zero. How much convergence suffices to recover a Laurent polynomial? Two facts matter. The coefficients are integral in the variables \(q\mp1\), and a common sequence of Laurent polynomials supplies both expansions in odd dimensions.
+
+\Needspace{90pt}\subsection{1. A test at two points}\label{joint-radius-a-test-at-two-points}
+
+Let \(P_i\in\mathbb Z[q,q^{-1}]\). Suppose every Taylor coefficient about \(q=1\) and \(q=-1\) eventually stabilizes as \(i\) increases. Let \(F_+(h)\) and \(F_-(h)\) be the resulting formal series in the coordinates \(q=e^h\) and \(q=-e^h\). Denote their radii of complex convergence by \(R_+,R_-\). We impose no uniform bound on the \(P_i\).
+
+\Needspace{58pt}\textbf{Theorem.} The following are equivalent.
+
+\begin{itemize}
+\tightlist
+\item
+  A single integral Laurent polynomial gives both expansions.
+\item
+  \(\min(R_+,R_-)>\pi/6\).
+\item
+  \(\max(R_+,R_-)\ge\pi/3\).
+\end{itemize}
+
+In fact the third threshold can be decreased by some absolute positive amount. The strict inequality in the second test is sharp for general pairs satisfying the hypotheses. In the knot setting the result applies to each \textbf{odd} dimension on every integral finite-type limit by \hyperref[note-joint-symbol]{the two weight systems (\S\ref*{note-joint-symbol})}. No assumption of Alexander polynomial one is needed for the test.
+
+\Needspace{90pt}\subsection{2. Integral coordinates}\label{joint-radius-integral-coordinates}
+
+Use \(m=2\) for the two signs, or \(m=1\) to study only the positive sign. Set \[
+   w=q^m+q^{-m}-2,\qquad P_i(q)=\sum_{j=0}^{2m-1}q^j A_{i,j}(w).
+\] There is a unique such representation with \(A_{i,j}\in\mathbb Z[w]\). Indeed the monic relation \(q^{2m}-(w+2)q^m+1=0\) also gives \(q^{-1}=(w+2)q^{m-1}-q^{2m-1}\). The quotient of \(\mathbb Z[w,q]\) by this relation is the Laurent ring by the mutually inverse substitutions. Monic division gives the basis.
+
+The coefficients of every \(A_{i,j}\) eventually stabilize. For fixed \(N\) the difference of two sufficiently late polynomials is divisible by \((q^m-1)^{2N}\) by the stipulated agreement at each root. One can first multiply by a power of \(q\) and divide by the monic polynomial over the integers. This divisor equals \(q^{mN}w^N\), which gives agreement modulo \(w^N\) in every coordinate. Write \(A_j\in\mathbb Z[[w]]\) for the limits.
+
+For \(q=e^h\) set \(w=4\sinh^2(mh/2)\). If \(F_+\) for \(m=1\), or both series for \(m=2\), converge in \(|h|<r\) with \(r<\pi/m\), each \(A_j\) is analytic on the image of this disk in \(w\). To see this put \(z=e^h\). For \(m=1\) interpolate the linear polynomial in \(q\) at \(z,z^{-1}\). For \(m=2\) put \[
+       E(h)=\frac{F_+(h)+F_-(h)}2,\qquad
+       O(h)=\frac{F_+(h)-F_-(h)}{2z}.
+\] They have respective expressions \(A_0+z^2 A_2\) and \(A_1+z^2 A_3\). Use the values at \(h,-h\) to determine the coefficients, for instance \[
+             A_2=\frac{E(h)-E(-h)}{z^2-z^{-2}},\qquad A_0=E(h)-z^2 A_2 .
+\] The singularity at zero is removable, and every resulting function is even in \(h\). The map from \(h^2\) to \(w\) is one-to-one and regular on this disk in the squared variable. Indeed equality of two values of the hyperbolic cosine requires arguments equal up to sign and a multiple of \(2\pi i\), and the derivative in \(h^2\) is nonzero there. The formal identities at zero identify the Taylor series with the integral coordinates already obtained.
+
+The image for \(r>\pi/(3m)\) contains a disk about zero of radius greater than one. In fact the inverse obeys \[
+        |h|=\frac2m|\operatorname{arsinh}(\sqrt w/2)|
+                 \le\frac2m\arcsin(\sqrt{|w|}/2)
+\] by the absolute values of the Taylor coefficients. Thus every integer coefficient sequence of the \(A_j\) tends to zero and is eventually zero. With \(m=2\) this proves the second criterion. For \(m=1\) it proves the strict one-sided criterion even for a single germ. It also applies in every even dimension at the positive sign.
+
+For sharpness with two signs, put \(w=q^2+q^{-2}-2\). The integral polynomials in \(w\) given by \(\sum_{j=0}^i(-w)^j\) stabilize at both signs to \[
+                 \frac{1}{1+w}=\frac{q^2}{q^4-q^2+1}.
+\] The nearest poles in both \(h\)-coordinates have modulus \(\pi/6\). This is an example in the stated ring of expansions. We do not assert realization by knots.
+
+\Needspace{90pt}\subsection{3. Near the one-sided threshold}\label{joint-radius-near-the-one-sided-threshold}
+
+Here is an elementary coefficient argument that treats the endpoint and a small interval below it. Suppose \(R_+\ge\pi/3\). Take \(m=1\) and either coordinate \(A=A_j\). At radius \(r_0=\pi/3\) the image of \(|h|=r_0\) in \(w\) has \(|w|\ge1\), with equality only at \(w=-1\). This follows from the inverse estimate above, since equality at \(|w|=1\) requires alignment of the linear and cubic terms of the inverse. Those terms have opposite signs before inserting \(\sqrt w\), forcing \(w=-1\).
+
+Choose a small \(\epsilon>0\) with \(2\epsilon<1/2\). It can be chosen so that \[
+                 |1+w|^\alpha < |w|
+          \qquad (\epsilon\le\alpha\le2\epsilon)
+\] on this entire curve. Near \(-1\) take \(|1+w|<1/2\). On the remaining compact portion \(|w|\) is bounded away from one and \(\epsilon\) can be chosen uniformly small. By continuity the strict inequality persists on the curve at some fixed \(r_1<r_0\) close enough to \(r_0\). This curve, traversed once in the \(h^2\) variable, encloses zero. The same choice therefore works whenever \(R_+>r_1\).
+
+Cauchy's coefficient formula on that inner curve gives, uniformly for integers \(l,n\) with \(\epsilon\le l/n\le2\epsilon\), \[
+                      |[w^n](1+w)^l A(w)|\le C\theta^n
+                       \qquad(0<\theta<1).
+\] These coefficients are integers, so they vanish for all large \(n\) in this range. For \(a_n=(-1)^n[w^n]A(w)\) this says that the \(l\)th backward differences vanish from \(\lceil l/(2\epsilon)\rceil\) through \(\lfloor l/\epsilon\rfloor\). Hence \(a_n\) agrees with a polynomial of degree less than \(l\) on the interval \[
+          [\,\lceil l/(2\epsilon)\rceil-l,\ \lfloor l/\epsilon\rfloor\,].
+\] Indeed interpolate the first \(l\) points and use the difference equation. The intervals for \(l\) and \(l+1\) overlap in at least \(l+1\) integers for all large \(l\). The two polynomials must be identical. Thus a single polynomial gives \(a_n\) on a tail. A sufficiently large power of \(1+w\) times \(A\) is an integral polynomial, by taking that many differences.
+
+Returning to \(q\), we have shown that the positive germ represents \(N(q)/\Phi_6(q)^e\) for an integral Laurent polynomial \(N\) and \(e\ge0\), since \(q(1+w)=q^2-q+1\). This step alone still allows a pole.
+
+\Needspace{90pt}\subsection{4. The other sign removes the pole}\label{joint-radius-the-other-sign-removes-the-pole}
+
+Write \(D=\Phi_6^e\). The positive jets of \(DP_i-N\) eventually vanish to any prescribed order \(L\). Thus \(DP_i-N\) is eventually divisible by \((q-1)^L\) over the integral Laurent ring. Its coefficient of \((q+1)^j\) for \(j<L\) is then divisible by \(2^{L-j}\). This coefficient stabilizes to an integer. It must be zero because \(L\) can be arbitrarily large. Consequently the negative germ multiplied by \(D\) equals the negative expansion of \(N\).
+
+If \(e>0\), write \(q=-1+v\). The polynomial \(\Phi_6(-1+v)=v^2-3v+3\) has roots of \(3\)-adic absolute value \(3^{-1/2}\). Indeed comparison of the three terms forces that value. The negative germ in \(v\) has integral coefficients and converges at either root in the quadratic extension. Thus \(N\) vanishes at a primitive sixth root and is divisible by \(\Phi_6\). Repeating or first reducing the fraction rules out a pole. What remains is a common integral Laurent polynomial. Replacing \(q\) by \(-q\) gives the same result starting at the negative sign. The converse follows from entire convergence.
+
+\textbf{Scope.} The two local series can be tested without knowing a bound on the degrees in a hypothetical polynomial. The arithmetic at two enters through compatibility of the two jets, and the arithmetic at three excludes the last possible denominator. The argument uses integral stabilization. It need not apply to \hyperref[note-joint-completion]{limits after inverting two and three (\S\ref*{note-joint-completion})}. Even recovering a Laurent polynomial for every color would leave the issue of realizing the entire collection on a single knot.

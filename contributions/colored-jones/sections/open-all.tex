@@ -1,0 +1,110 @@
+\papersection{Polynomial relations on all cuts}{Simultaneous open states of a fixed knot}{open-all}
+An ordinary Jones equality fixes one coordinate of an open state. We ask what further polynomial identities on the open coordinates hold for every way of cutting the same knot. Even if the knot itself is fixed to be the unknot, the answer below gives complete freedom in the sense of Zariski density, jointly across colors. This includes the colors two and three measured on the very same arcs.
+
+\Needspace{90pt}\subsection{1. The theorem}\label{open-all-the-theorem}
+
+Fix a knot \(K\) in the three-sphere, \(m\ge2\) and a matching of \(2m\) endpoints forming a single cycle with the standard returns \((12)(34)\cdots(2m-1,2m)\). An opening is an embedding \(T\) of \(m\) arcs in the other ball, with that matching and no circles, whose return closure is \(K\). Allow arbitrary embeddings. In particular we impose no bridge or diagram size bound.
+
+Use \(F=\mathbb Q(A)\), \(q=A^{-4}\) and the spaces, closing row and cup vector of \hyperref[note-open-spin]{the projection span (\S\ref*{note-open-spin})}. Give all arcs dimension \(n\ge2\). For any framing let \([T]_n\in H_{m,n}\) be its bracket state. Set \[
+ o_n=\frac{w}{\ell(w)},\qquad
+ v_n(T)=\frac{[T]_n}{\ell([T]_n)},\qquad
+ u_n(T)=v_n(T)-o_n\in W_{m,n}.                                \tag{1}
+\] The denominator is \(J_n(K;q)\) times a framing factor, nonzero since \(J_n(K;1)=1\). Thus the normalized vector is independent of framing. Choose any rational basis of each \(W_{m,n}\) and write \(u_n(T;A)\) for the column in that basis.
+
+Fix finite sets of distinct dimensions \(n\ge2\) and distinct integers \(k\ne0\), and a nonnegative integer \(h\). Write \[
+ R=F[z]/(z^{h+1}),\qquad A_k=A^k(1+z)^k,\qquad
+ d_n=\dim_F W_{m,n}.
+\] Every rational function of \(A\) can be evaluated at \(A_k\) in \(R\) since substitution of \(A^k\) is injective on \(F\).
+
+\Needspace{58pt}\textbf{Theorem.} As \(T\) runs over the openings of this fixed knot with the prescribed matching, the tuples \[
+               \big(u_n(T;A_k)\big)_{n,k}
+                    \quad\text{are Zariski dense in}\quad
+               \prod_{n,k} R^{d_n}                              \tag{2}
+\] as an affine space over \(F\). That is, no nonzero polynomial over \(F\) in their individual coefficients of \(1,z,\ldots,z^h\) vanishes for every opening. The statement includes \(k\) and \(-k\) together. For the full vectors \(v_n\) the only equations needed are the coefficients through order \(h\) of the corresponding \(\ell(v_n)=1\), substituting in the row as well. Indeed changing rational bases and adding back \(o_n\) are invertible affine changes to these hyperplanes over \(R\).
+
+These coefficients are equivalent by triangular transformations to logarithmic derivatives in \(A\) of the composite functions at the indeterminate \(A\). They do not refer to expansions at any fixed root of unity. Density concerns exact identities of rational functions after clearing denominators. It does not say which individual rational vectors occur.
+
+\Needspace{90pt}\subsection{2. A strip at a return}\label{open-all-a-strip-at-a-return}
+
+Just inside the ball of \(T\) insert a narrow strip along a long knot \(D\) in zero framing, using the two parallel edges of the strip in place of the two ends at site \(i\). Give the edges the transported framing. With the short return reattached they retract along the strip, since the strip is an embedded rectangle. Thus the closed knot is unchanged. On dimension \(n\) the operator of this insertion is \[
+     S_{n,i}(D)=P_{i,0}+\sum_{b=1}^{n-1}J_{2b+1}(D;q)P_{i,b}.     \tag{3}
+\] Indeed in the two-strand bundle decompose the identity by fusion. The inclusion and projection for each simple summand slide along the ribbon by naturality of the crossings and duality maps. The zero framing introduces no extra twist. Cutting the simple colored \(D\) open gives a scalar by simplicity, and closing it identifies that scalar with its reduced value. Compare \hyperref[note-satellite-probes]{the parallel-strand calculation (\S\ref*{note-satellite-probes})}. The unit summand has scalar one.
+
+One can first apply any \(g^{-1}\) from the pure return group, insert the strip, then apply \(g\). The matching and the type of the closed knot are still fixed. The action on \(u_n\) is linear, the restriction of \(\rho(g)S_{n,i}(D)\rho(g)^{-1}\). Indeed the strip operator fixes \(w\) and \(\ell\), and the conjugating operators preserve their lines, so the whole operation fixes both \(w\) and \(\ell\) exactly. Products with independently chosen knots \(D\) again give actual openings. Each operation uses the same physical strip for all the measurements in (2).
+
+\Needspace{90pt}\subsection{3. Independent scalar parameters}\label{open-all-independent-scalar-parameters}
+
+In any fixed finite product of these operations we may test a polynomial identity on the outputs by replacing, separately in each operation, \[
+       J_{2b+1}\big(D;A_k^{-4}\big)\ \longmapsto\ X_{b,k}\in R
+                     \qquad (b\ge1).                             \tag{4}
+\] Here \(X_{b,k}\) is shared across all dimensions using the channel \(b\) in that operation. Its coefficients can be treated as independent indeterminates for distinct \(b,k\) and distinct operations.
+
+This follows from \hyperref[note-joint-differential]{the theorem on differential identities (\S\ref*{note-joint-differential})}. In its convention \(\partial=q\,d/dq\) acts on the composite function \(J_{2b+1}(D;q^k)\). We substitute \[
+             A_k^{-4}=\big(q(1+z)^{-4}\big)^k.
+\] On this composite the \(j\)th derivative in that theorem is obtained by applying \((-(1+z)(d/dz)/4)^j\) and then setting \(z=0\). The transformation from coefficients through degree \(h\) is triangular with nonzero diagonal \((-1/4)^j j!\). It uses representatives through order \(h\) before evaluation. All these scalar coefficients lie in \(\mathbb Q(q)\). Density over that field implies density over \(F\), by expanding the coefficients of a putative relation in a field basis of \(F\) over \(\mathbb Q(q)\). Finally, independently varying the strip knots gives density on a product by testing one variable at a time. The matrices in (3) with the substitutions (4) and their finite products depend polynomially on these coefficients, including at \(X_{b,k}=0\).
+
+\Needspace{90pt}\subsection{4. Separating dimensions}\label{open-all-separating-dimensions}
+
+Assume \(m\ge3\). Fix a site \(i\). For any \(g\in G\) consider a factor given by (3) conjugated by \(g\) and evaluated simultaneously at the \(A_k\), with parameters as in (4). It is the identity at all \(X_{b,k}=1\). Its first variation when one \(X_{b,k}\) changes by \(\epsilon z^j\), with \(\epsilon^2=0\), is zero at all other powers. At this \(k\) the coefficient of \(\epsilon\) on the kernels is \[
+  \left(
+   \begin{cases}
+    z^j\big(\rho(g)P_{i,b}\rho(g)^{-1}|_{W_{m,n}}\big)(A_k), & n>b,\\
+    0, & n\le b .
+   \end{cases}
+  \right)_n
+  \qquad (0\le j\le h).                                         \tag{5}
+\]
+
+These variations span \(\prod_{n,k}\operatorname{Mat}_{d_n}(R)\) over \(F\). For a fixed \(k\) start at the largest dimension \(N\) and take \(b=N-1\). Only that dimension occurs. By \hyperref[note-open-spin]{the projection span (\S\ref*{note-open-spin})}, equation (1), the constant coefficients of the conjugates at \(A_k\) span all its matrices over \(F\). A nonzero determinant stays nonzero on substituting \(A^k\). Including the multiples by \(z^j\) now spans every matrix over \(R\), by matching the successive coefficients from degree zero up. At the next dimension \(n\) take \(b=n-1\). All contributions to larger dimensions can already be subtracted. This proves the claim by descent.
+
+Choose a finite list of factors supplying a spanning list in (5). At their common identity value the derivative of their product is the sum of their derivatives. The scalar parameters of the different factors vary independently. Thus this product, as a polynomial map over \(F\), has surjective differential at that value. Its image is Zariski dense in the product of matrix spaces. Indeed if a nonzero polynomial vanished on the image, expand around the identity matrices and take its first nonzero homogeneous part. Substitution of a surjective linear map into this part is nonzero, giving a contradiction in that degree.
+
+\Needspace{90pt}\subsection{5. From matrices to openings}\label{open-all-from-matrices-to-openings}
+
+Choose one initial opening for which every \(u_n\) is nonzero over \(F\). Begin with the shifted planar matching \((23)(45)\cdots(2m,1)\). Its closure is an unknot. Its vector is independent of the return vector \(w\) even at \(A=1\). The classical tensors are products of pair singlets, each of norm \(n^{m/2}\) for unnormalized coevaluations, and the absolute pairing is \(n\) because the two matchings give one circle. Since \(n<n^m\), the vectors are not proportional. By exchanging whole return pairs and reversing individual pairs, one obtains the prescribed matching. Indeed the single cycle prescribes an order and a choice of first endpoint for each pair. These motions are invertible and preserve the cup line. Finally tie \(K\) locally into one arc. This multiplies the entire vector by a nonzero scalar in each dimension, leaving (1) unchanged.
+
+In each substituted column of this initial opening at least one entry is a unit of \(R\), since its constant column is nonzero. All matrices over \(R\) acting on such a column give every column. The resulting linear map on the product is onto, so subsection 4 gives density for the outputs with free strip parameters. By subsection 3 the actual strip knots suffice. This proves (2) for \(m\ge3\).
+
+For \(m=2\), first use three pairs. Extend the prescribed matching by breaking one of its arcs into two arcs ending at the additional pair. Closing just that pair restores the prescribed matching and gives an opening of the same knot. On open vectors the extra cap \(C\) is surjective since inserting its cup divided by \(\Delta_L\) is a right inverse. We have \(\ell_2 C=\ell_3\) for the two closing rows, and \(C o_n\) for three pairs is the corresponding center for two. Thus \(C\) maps the kernels onto each other, commutes with the normalization (1), and remains split after the jet substitutions. Taking this image of the three-pair result completes the proof.
+
+\Needspace{90pt}\subsection{6. What the closures can still impose}\label{open-all-what-the-closures-can-still-impose}
+
+Suppose the framing of the opening has been chosen so that the closed knot has framing zero. Then \[
+           [T]_n=J_n(K;q)(o_n+u_n(T)).
+\] Multiplication by the substituted closing scalar is invertible over \(R\). Consequently the full ideal of polynomial identities in the unnormalized columns for this fixed \(K\) is generated by the coefficients of the affine equations \[
+                 \ell(A_k)[T]_n(A_k)=J_n(K;A_k^{-4}).             \tag{6}
+\] One may include any finite list of smaller openings obtained by capping some of the same returns. Their extra equations are just the indicated contractions, because they are linear images of the full columns. More generally the conclusion applies to a fixed finite collection of polynomial contractions of these columns by pulling the proposed identities back to them. It also applies if a finite menu of such equations is required to have at least one success on each opening. The product of their left sides after subtraction vanishes, and the coordinate ring after (6) is a polynomial ring, hence a domain. One fixed equation must hold throughout the affine space.
+
+There is a weaker specialization that allows different colors on different arcs of the same opening. For a fixed finite list of such colorings take the framed states themselves, keeping the total framing for the single return closure zero. Insert one strip just before each return. This preserves the zero framing, as can also be checked by the unchanged ordinary closure in (3) and the distinct framing factors \((-A^3)^s\). On two ends of different dimensions the same sliding argument gives the strip eigenvalues \(J_c(D;q)\) for the simple summands of dimension \(c\) of their tensor product. Here even \(c\) can occur. The unit channel occurs exactly for equal dimensions, then with multiplicity one.
+
+In any polynomial identity valid on all these framed openings, subsection 3 allows setting every strip eigenvalue of dimension \(c>1\) to zero simultaneously, since \hyperref[note-joint-differential]{the scalar theorem (\S\ref*{note-joint-differential})} includes even dimensions as well. A nonzero surviving state requires equal dimensions at every return, hence the same dimension on every arc by the single cycle. In this case the product of the unit projections is \(w\ell/\ell(w)\), so the surviving state is precisely \(J_n(K;q)o_n\). The same substitution works in all the jets. This proves a necessary scalar specialization for mixed colorings. It gives no assertion of joint density for them.
+
+In particular on a knot satisfying \(J_2=1\), all the open coordinates in dimension two can vary densely with that entire polynomial fixed. Equation (6) in dimension three still uses the actual value of \(J_3(K)\). The theorem leaves open whether that value must equal one. It concerns identities valid for every opening of a given matching. It does not cover geometrically selected cuts, arithmetic divisibility conditions, or bounds on the support of the polynomials.
+
+\Needspace{90pt}\subsection{7. A single additional equation would suffice}\label{open-all-a-single-additional-equation-would-suffice}
+
+Fix \(m\ge2\) and a matching as in subsection 1. Take a finite nonempty set \(E\) of distinct positive integers. For openings with zero-framed closure retain the entire unnormalized columns \([T]_2(A^k)\) and \([T]_3(A^k)\) for \(k\in E\). One may include any fixed finite orders of the ordinary derivatives by using \(A_k\) through that order in dimension two. We use \textbf{only values in dimension three}. No negative powers are needed.
+
+\textbf{Corollary.} The following assertions are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For every knot in the three-sphere, \(J_2=1\) implies \(J_3=1\).
+\item
+  On all openings of all knots with \(J_2=1\), there is a polynomial equation over \(F\) in the retained entries which is nonzero modulo the ordinary closing equations alone.
+\end{enumerate}
+
+The ordinary equations are (6) in dimension two with right side one, including their specified jet coefficients. Thus the test for a nonzero equation is made with entirely free third-color columns. If assertion 1 holds, any one of the third-color closing equations with right side one gives assertion 2.
+
+Conversely suppose \(J_2(K)=1\) and \(\lambda(q)=J_3(K;q)\ne1\). By \hyperref[note-color-interpolation]{the cyclotomic expansion (\S\ref*{note-color-interpolation})}, \(\lambda\) is an integral Laurent polynomial with \(\lambda(1)=1\) and \(\lambda'(1)=0\), since each \(Y_i=q^i+q^{-i}\) has derivative zero at one. A single monomial would therefore be one. In particular \(\lambda\) is a nonunit, and we can write at zero \[
+             \lambda(q)=c q^a(1+dq^s+O(q^{s+1})),
+                 \qquad cd\ne0,\quad s>0 .
+\] The \(\lambda(q^k)\) for \(k\in E\) are multiplicatively independent even modulo constants. In a proposed product with integer exponents \(e_k\), remove the product of leading monomials. For the smallest \(k\) with \(e_k\ne0\) the first correction has coefficient \(e_k d\ne0\) in degree \(ks\). No larger index contributes there.
+
+Every connected power \(K^{\#r}\), \(r\ge1\), has ordinary polynomial one. Its third-color closing coordinates at the retained arguments are \[
+                       \big(\lambda(q^k)^r\big)_{k\in E}
+\] by multiplicativity of the reduced invariant. These tuples are Zariski dense in \(F^E\). A polynomial evaluated on them is a finite linear combination of sequences \(b^r\) for distinct nonzero bases \(b\) by multiplicative independence. The Vandermonde matrix starting at \(r=1\) is invertible.
+
+Finally, take coordinates on the retained columns using the ordinary closing equations, and in dimension three use the closing scalar and the free coordinates in the kernel separately at each power. For each fixed \(r\), (2) and (6) give density in all free coordinates at the specified scalars. This uses only a projection of the allowed jets. Thus an equation as in assertion 2 would have every coefficient in the free coordinates vanishing at all the displayed scalar tuples. By their density all coefficients vanish identically, a contradiction. This proves the equivalence. The argument supplies no such additional equation.

@@ -1,0 +1,112 @@
+\papersection{Determinant tests}{Determinant interactions at minimal state rank}{state-active}
+\emph{These restrictions are forced already by determinant one. A lower bound for every pair of disjoint smoothing sets can be strengthened by exchanging tree edges on one side.}
+
+\Needspace{90pt}\subsection{1. The claim}\label{state-active-the-claim}
+
+Use the \hyperref[note-state-cut]{two-tree notation (\S\ref*{note-state-cut})} for a connected knot diagram. Let \(d_S=V_{K_S}(-1)\) with precisely \(S\) switched. Put \(d=d_\varnothing\). Call crossings \(e,f\) interacting if \[
+                              d_e d_f-d\,d_{ef}\ne0 .
+\] A crossing of \(I\) is active if it interacts with at least one other crossing of \(I\). Assume \(|d|=1\). Assume also there are no loops or bridges and no pair of parallel edges with opposite Tait weights in either checkerboard graph. These diagram conditions follow if one first minimizes state rank for the given knot and then crossing number among diagrams attaining this rank, as explained below.
+
+\Needspace{58pt}\textbf{Theorem.} Fix any minimizing state \(H\). Let \(I,J\) be disjoint sets of size \(D\) each independent in the graphic and cographic matroids. Such pairs exist by the two-tree argument. For every such pair the active edges of \(I\) lying in \(H\) cover the vertices of every nontrivial component of the spanning graph on \(H\). Those lying outside \(H\) have the same property in the dual graph on the complementary edges. In particular if \(D>0\), at least \((D+1)/2\) sites of \(I\) are active. There is a choice of the pair for which \textbf{every} site of \(I\) is active. We do not require that \(J\) simultaneously attain this last property.
+
+A nontrivial knot in this position must therefore have \(D\ge2\). For the maximizing choice, if all its single switches in \(I\) still have determinant one, at least \(\lceil D/2\rceil\) distinct double switches there do not. Indeed \(d_S=1\) whenever \(|d_S|=1\), and every interaction then requires \(d_{ef}\ne1\). No bound on the number of switches preserving the full Jones polynomial follows in the other direction.
+
+\Needspace{90pt}\subsection{2. Reduction of the diagram}\label{state-active-reduction-of-the-diagram}
+
+Loops and bridges give nugatory crossings. For a pair of oppositely weighted parallel black edges, the region between the edges, bounded by their two common endpoints and the two embedded arcs, contains an arbitrary two-string tangle. To see this use small vertex disks at the endpoints and cut across each of the two edge bands just inside the region. The medial strands between the cuts give a tangle with two ends at each side. With the two crossings restored this has the form \(\sigma P \sigma^{-1}\) or its reverse, where the common black vertex regions flank the strands. Components contained entirely inside the region are impossible for a knot. This tangle is isotopic relative to its boundary to the tangle \(P\) rolled by a half-turn around the axis joining the two pairs of ends. In a cylinder containing the tangle, rotate the transverse disks by angles increasing from zero to \(\pi\) through the first collar, constant on the tangle and decreasing to zero through the last collar, tapering near the lateral boundary. Applying this to the rolled tangle gives precisely the two opposite crossings and the original interior. Scaling the angle realizes the isotopy. The rolled projection reverses the picture and the over-under choices together.
+
+On the black graph this deletes the pair up to interchanging the two attachments of the intervening graph. This interchange preserves the cycle matroid. A simple cycle meeting both sides is the union of a path between the two attachment vertices on each side. This description is unaffected by interchanging the two vertices on one side. Equivalently the argument is a flype followed by a Reidemeister II move. Use the same proof in white for dual parallelism. State rank cannot increase under the resulting graph minors. A common independent set of a deletion or contraction remains common independent in the original matroid by duality and the rank formulas for minors. Here and below signs of dual Tait edges may all be reversed without affecting the assumptions or interactions. The reduction therefore applies to the lexicographic minimum claimed at the start of this section.
+
+\Needspace{90pt}\subsection{3. A symmetric matrix on the selected crossings}\label{state-active-a-symmetric-matrix-on-the-selected-crossings}
+
+Write \[
+ A=I\cap H,\quad B=I\setminus H,\quad R=H\setminus A,\quad Q=(E\setminus H)\setminus B .
+\] By equality in the two-tree formula, \(A\) is a spanning forest of \(H\) and \(B\) spans the complementary dual graph as a forest. Also \(A\sqcup Q\) is a spanning tree of the whole graph. The second disjoint set gives a spanning forest inside \(R\) and one in the dual inside \(Q\).
+
+Orient the black edges arbitrarily and use the columns of the tree \(A\sqcup Q\) as basis of the reduced incidence lattice. Its determinant is a sign. In row order \(A,Q\) and column order \(A,Q,R,B\) the new incidence matrix is \[
+                   C=\begin{pmatrix}1&0&U&V\\0&1&0&W\end{pmatrix}.
+\] Each off-tree column is its signed tree path. Keep the original Tait signs \(w_e\) on \(R,Q\) and use variables \(x_e\) on \(I\). Write \(W_R,W_Q,X_A,X_B\) for the corresponding diagonal weight matrices. The signed tree polynomial \(\tau(x)\) is the determinant of the weighted reduced Laplacian. Define \[
+ G(x)=
+ \begin{pmatrix}
+ X_A+U W_R U^t & V\\
+ V^t &-X_B^{-1}-W^t W_Q W
+ \end{pmatrix}.
+\] Then \[
+       \tau(x)=\det(W_Q)\det(-X_B)\det G(x).
+\] Indeed border the matrix \(\operatorname{diag}(X_A+U W_R U^t,W_Q)\) with column block \((V,W)^t\) in the sense of vertical concatenation, its transpose and corner \(-X_B^{-1}\). Eliminating that corner gives the weighted Laplacian. Eliminating \(W_Q\) instead gives \(G(x)\) since \(W_Q^{-1}=W_Q\).
+
+At the actual signs write \(G=G(w)\). This is a symmetric unimodular integer matrix of size \(D\). For distinct \(e,f\in I\) the mixed derivative of \(\log \tau\) (understood as logarithmic differentiation of a rational function) there is \[
+ \frac{\tau \tau_{ef}''-\tau_e'\tau_f'}{\tau^2}
+                            =-(G^{-1}_{ef})^2 .
+\] The one-variable prefactors disappear and both \(x\) and \(-1/x\) have derivative one at either sign. This uses the usual inverse-matrix derivative. By multiaffinity, \[
+ \tau(w^e)\tau(w^f)-\tau(w)\tau(w^{ef})
+                      =4w_e w_f \tau(w)^2(G^{-1}_{ef})^2 ,
+\] where the superscripts switch signs. Passing to \(d_S\) preserves vanishing because the correction is a common sign times a switch character, as in the switch-matrix formula.
+
+Consequently an isolated \(e\) has zero off-diagonal entries in its row of \(G^{-1}\) and hence of \(G\) itself. The reverse implication holds too. In this case \(G_{ee}=\pm1\) by unimodularity. In fact even for arbitrary odd determinant the isolated entries are nonzero integers and their product divides \(\tau(w)\).
+
+\Needspace{90pt}\subsection{4. An edge cover}\label{state-active-an-edge-cover}
+
+Let \(A'\) consist of the active sites of \(A\). The upper left block of \(G\) is the signed Laplacian of \(H\) in the forest basis \(A\). Returning to the full vertex coordinates gives \[
+     \sum_{f\in H} w_f c_f c_f^t
+     = \sum_{e\in A\setminus A'} G_{ee}c_e c_e^t
+               +C_{A'}G[A']C_{A'}^t ,
+\] where \(c_e\) are the original, unreduced incidence columns. This follows also by substituting the unique signed path of each \(R\)-edge into the sum. At a vertex untouched by \(A'\) the last term has zero row. The off-diagonal entries in that row count signed edges to each other vertex. All parallel weights agree and there are no loops. Since \(A\) is a forest and \(G_{ee}=\pm1\) for each isolated edge, every incident edge must be a single edge of \(A\). In a nontrivial component this contradicts the second disjoint spanning forest in \(R\).
+
+The argument applies in white on \(E\setminus H\) with \(B\) in place of \(A\). Indeed complementation interchanges the roles of the two matroids and the smoothing state on the dual is complementary. The interaction relation is unchanged, either by using \(d_S\) or by the complementary spanning tree formula. In a component with \(k\ge1\) active edges there are thus at most \(2k\) vertices and at most \(2k-1\) edges of the selected forest. Summing proves the bound. If the determinant restriction is relaxed, mark in addition the isolated entries of absolute value greater than one. Their number is at most \(\lfloor\log_3 |d|\rfloor\) as their product divides the odd determinant. The same count works with these additional marks.
+
+\Needspace{90pt}\subsection{5. Exchanging an isolated edge}\label{state-active-exchanging-an-isolated-edge}
+
+Choose a disjoint pair \(I,J\) maximizing the number of active sites of \(I\). Suppose an isolated \(e\) lies in \(A\). The other case follows by duality. Deleting \(e\) from its component of the forest \(A\) gives a cut. The \(R\)-edges crossing it are exactly those with \(U_{ef}=\pm1\). They are nonempty because \(R\) contains another spanning forest. Since \(G_{ee}=\pm1\), the identity \[
+ G_{ee}=w_e+\sum_{f\in R}w_f U_{ef}^2
+\] and coherence of parallel signs imply that at least one such \(f\) is not parallel to \(e\).
+
+Every crossing edge of \(R\) can be removed without changing connectivity of \(R\). Indeed isolation of row \(e\) in the upper left block gives \[
+    \sum_{f\in R} w_f U_{ef} c_f=(G_{ee}-w_e)c_e .
+\] The right side is even. Reducing modulo two, the crossing edges of \(R\) form an even subgraph. Thus each lies on a cycle of \(R\).
+
+Replace \(e\) by the chosen nonparallel \(f\) in \(A\) to obtain a new spanning forest \(\widehat A\). The new set \(\widehat I=\widehat A\sqcup B\) is independent in the graph since spanning forests of \(H\) can be exchanged without changing connectivity or cycles upon adding \(B\). It is coindependent since \(R\setminus\{f\}\) still spans \(H\) and \(Q\) connects the components. Choose a spanning forest \(\widehat A_2\) of \(H\) inside \(R\setminus\{f\}\) and set \(\widehat J=\widehat A_2\sqcup(J\setminus H)\). This is disjoint from \(\widehat I\). The same reasoning gives independence of \(\widehat J\), and its complement is connected because it contains \(\widehat A\) and the edges outside \(H\) not in \(J\). Hence the new pair is allowed.
+
+Write \(T\) for the change whose columns are the new forest vectors in the old basis, extended by the identity on \(B\). The new column for \(f\) consists of the old path \(U_{\cdot f}\) and zeros on \(B\), and every retained column is unchanged. Keeping \(Q\) fixed, the actual signed Laplacian in new coordinates is obtained by inverse congruence on its forest block. The mixed block is transformed by the same inverse on the left, and the \(B\) block stays fixed. Thus \[
+          \widehat G=T^{-1}G T^{-t},\qquad
+          \widehat G^{-1}=T^tG^{-1}T .
+\] All old active indices stay active since none interacted with \(e\). If \(f\) were isolated, its new column would be orthogonal under \(G^{-1}\) to every old coordinate except \(e\). But \(e\) is isolated, so the complementary principal block of \(G^{-1}\) is invertible. The column must be supported only on \(e\), impossible for a nonparallel edge. Thus \(f\) is active, contradicting maximality. This concludes the proof.
+
+\Needspace{90pt}\subsection{6. How many failures occur within four switches?}\label{state-active-how-many-failures-occur-within-four-switches}
+
+Choose \(I\) of size \(D>0\) with every vertex active, as in the preceding argument. The number of subsets \(S\subseteq I\) with \(1\le |S|\le4\) and \(|d_S|\ne1\) is at least \[
+                               \frac{D(D-5)}{50}.
+\] There are also at least \(\lceil D/2\rceil\) such subsets with \(|S|\le3\). All the failures are failures of the Jones identity. These bounds require \(|d|=1\) and the existence of the fully active set. They do not exclude an isolated unit at the base.
+
+There is a complex symmetric matrix \(X\) on \(I\) whose principal minors are \(d_S\). To see this, write \(C\) for the reduced incidence matrix on all edges, \(L=C\operatorname{diag}(w)C^t\), \(Z=C_I^t L^{-1} C_I\), and \(p_i\) for the binary projection diagonal. Since \(d=1\), the signed tree switch formula and the determinant lemma give \[
+                 d_S=\det\big(\operatorname{diag}((-1)^{p_i})
+                           -2\operatorname{diag}((-1)^{p_i}w_i) Z\big)[S].
+\] Here and below determinants apply to the indicated principal restriction. Take \(T\) diagonal with \(T_{ii}^2=(-1)^{p_i}w_i\). Conjugating by \(T\) gives the symmetric matrix \(X=\operatorname{diag}((-1)^{p_i})-2T Z T\). An interaction means \(X_{ij}\ne0\). We call an observation bad when \(d_S\ne1\), equivalently \(|d_S|\ne1\) since \(d_S\equiv1\bmod4\).
+
+\Needspace{90pt}\subsection{7. The linear bound}\label{state-active-the-linear-bound}
+
+Let \(U\) consist of vertices in no bad single or double. If \(U\) is empty, the bad singles and doubles cover \(I\), proving the bound. Otherwise, some vertex \(f\) has \(d_f\ne1\), since any \(e\in U\) interacts with some \(f\) and \(d_e=d_{ef}=1\). Distinct \(e,e'\in U\) have \(X_{ee'}=0\). Thus \[
+                        d_{ee'f}=d_{ef}+d_{e'f}-d_f=2-d_f\ne1.
+\] The bad singles and doubles cover \(I\setminus U\) and include a single. They number at least \((D-|U|+1)/2\), and the \(\binom{|U|}{2}\) bad triples give the claim.
+
+\Needspace{90pt}\subsection{8. At least one bad single}\label{state-active-at-least-one-bad-single}
+
+Let \(B\) be the set of bad singles, \(C_0=I\setminus B\), and assume \(B\) is nonempty.
+
+If \(m=|C_0|\ge D/2\), fix \(f\in B\). Every triple of \(C_0\) either contains a bad pair or has principal matrix equal to the identity. In the latter case the value on adjoining \(f\) to a subset \(S\) of that triple is \[
+                          d_f+\sum_{e\in S}(d_{ef}-d_f).
+\] It cannot be one for all three pairs and the triple, since subtracting each pair equation from the triple equation would give \(d_f=1\). Charge each triple to one bad observation, either a pair, a pair with \(f\) adjoined, or the triple with \(f\) adjoined. Each observation is charged at most \(m-2\) times. This yields \(m(m-1)/6\) when \(m\ge3\).
+
+If \(m=|B|\ge D/2\), every four vertices of \(B\) contain a bad pair or a bad triple. Indeed, if all pairs and triples there had unit determinant, for any three of those vertices write their diagonal entries as \(1+x,1+y,1+z\). The symmetric three-by-three determinant, after substituting \(X_{ij}^2=d_i d_j-1\) and squaring to remove the product of the three off-diagonal entries, gives \[
+                           (x+y+z)^2+4xyz=0 .
+\] All four deviations are nonzero multiples of four. Every triple has negative product, forcing all four deviations negative. Write their absolute values in increasing order \(a\le b\le c\le e\). For the triples containing \(a,b\), both \(c,e\) are roots of \[
+                           (a+b+t)^2-4abt.
+\] This quadratic is negative at \(t=b\) since \(a\ge4\) and \(a\le b\). Hence \(c=e\). But then \((a+2c)^2-4ac^2<0\) contradicts the triple \(a,c,e\). This proves the claim. Counting four-sets, each covered by an observation on at least two of the vertices, gives at least \(m(m-1)/12\) bad observations when \(m\ge4\). Both cases imply the stated bound. When there are too few vertices for the count the linear bound suffices.
+
+\Needspace{90pt}\subsection{9. All singles good}\label{state-active-all-singles-good}
+
+Now the interactions are precisely the bad pairs. Let \(\Delta\) be the maximum degree of their graph. If \(\Delta\ge2D/5\), choose a vertex \(f\) of degree \(\Delta\). At least \(D/5\) neighbors have the same sign of \(d_{ef}-1\). Every pair of those neighbors either is bad or has \(X_{ee'}=0\), in which case \[
+             d_{ee'f}-1=(d_{ef}-1)+(d_{e'f}-1)\ne0.
+\] Distinct pairs charge distinct observations. This gives at least \(D(D-5)/50\) when \(D\ge5\).
+
+If \(\Delta<2D/5\), fix any interacting pair. More than \(D/5\) vertices are adjacent to neither endpoint, excluding the endpoints themselves. Every pair of these vertices is bad or gives an identity block disjoint from the fixed pair in the restricted matrix. In the latter case the four-set has the same bad determinant as the fixed pair. Again the number of distinct bad observations is at least \(D(D-5)/50\).

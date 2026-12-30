@@ -1,0 +1,17 @@
+\papersection{Root tests with a crossing budget}{How large must a root test be?}{jet-query}
+Here is one way to quantify the information used in a local test. A deterministic observer is given a crossing budget \(n\) and knows that an unknown knot admits a diagram within the budget. The observer has no diagram. A question specifies a positive integer \(d\) and a nonnegative integer \(j\). The answer gives all ordinary Jones derivatives of orders 0 through \(j\) at \textbf{every} primitive root of order \(d\), exactly. Questions may depend on earlier answers. The target is the polynomial identity \(V=1\), so no knot detection assumption is made.
+
+For the finite transcript on the unknot set \[
+      N=\operatorname{lcm}\{d\ \text{queried}\},\qquad
+      r=1+\max\{j\ \text{queried}\},
+\] using \(N=r=1\) on an empty transcript.
+
+\textbf{Corollary.} A correct observer must have \[
+                         C N(1+r)^c>n                             \tag{1}
+\] with the absolute constants of \hyperref[note-jet-conjugation]{the precision theorem (\S\ref*{note-jet-conjugation})}. This remains necessary under a promise of bridge number at most three and unknotting number at most one. Charge the sum of binary lengths of \(d\) and \(j+1\) over all questions, with answers and processing free. The optimal worst-case charge is \(\Theta(\log n)\). If values alone are queried, the optimal charge is \(\log_2 n+O(1)\).
+
+Indeed failure of (1) would supply a nontrivial polynomial within budget having the identical transcript, by induction along the unknot branch. For charge \(b\) the product of the orders and the largest \(j+1\) have product at most \(2^b\), giving the lower bound. With values alone \(r=1\) is constant, giving the sharper lower bound.
+
+For sufficiency use a positive power of two \(d\) minimal with \(d/2>3n\) for \(n\ge1\). In a knot diagram with \(n'\) crossings, any smoothing has at most \(1+n'\) circles, since each local change of pairing changes the component count by at most one. The reduced bracket therefore lies between \(-3n'\) and \(3n'\) in \(A\)-degree. The writhe correction translates by at most \(3n'\). Thus \(V-1\) has support inside \([-3n/2,3n/2]\) in \(t\). After clearing negative exponents the resulting polynomial has degree at most \(3n\), and the one question \((d,0)\) compares at more than \(3n\) distinct points. This proves sufficiency. The budget concerns only the sizes of the question parameters. A single answer may involve a linear number of values. There is no assertion here about the time to compute a Jones polynomial from a diagram.
+
+\textbf{Simultaneous measurements.} There are absolute constants \(\eta,\epsilon>0\) such that even access to every root of order at most \(\eta\log n\), through derivative order \(\lfloor n^\epsilon\rfloor\) at each, is insufficient for large \(n\). This follows from (1) and the elementary exponential bound on \(\operatorname{lcm}(1,\ldots,m)\). For the latter, on doubling \(b\) to \(2b\) the quotient of the two least common multiples divides \(\binom{2b}{b}\). Each new prime power in \((b,2b]\) supplies one factor of its prime, and the corresponding floor difference in the factorial valuation is one. No two new powers of the same prime occur. Iteration at powers of two and rounding up give the bound \(4^{2m}\). Now choose \(2\eta\log 4+c\epsilon<1\). This last conclusion uses the least common multiple of the transcript, which may be much smaller than the product of its orders.

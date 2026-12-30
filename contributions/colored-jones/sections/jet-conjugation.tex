@@ -1,0 +1,47 @@
+\papersection{A vanishing first variation}{Making the first variation vanish at every parameter}{jet-conjugation}
+We return to the first implication in the introduction. A low coefficient of the third color can stay detectable while the ordinary color agrees with the unknot through an arbitrarily long list of derivatives. The issue here is the \textbf{cost in crossings}. A separate correction for every order can cost exponentially many crossings. We construct one fixed operation on five-strand braids which at least doubles the precision at every step.
+
+\Needspace{90pt}\subsection{1. A quantitative obstruction}\label{jet-conjugation-a-quantitative-obstruction}
+
+\Needspace{58pt}\textbf{Theorem.} There are absolute constants \(C,c>0\) with the following property. For every pair of integers \(N,r\ge1\) one can construct a knot \(K\) with a diagram of at most \(C N (1+r)^c\) crossings, bridge number at most three and unknotting number one, with \[
+ \begin{aligned}
+        &(t^N-1)^r\mid V_K(t)-1,\qquad V_K\ne1,\\
+        &J_3(K;e^h)=1+a h^6+O(h^7),\qquad 0\ne a\in\mathbb Z .
+ \end{aligned}                                                     \tag{1}
+\] Every prime dividing \(a\) divides \(30N\). With a further factor \(M\) in the crossing bound one can arrange \(a\equiv1\bmod M\) for any \(M\) coprime to \(30N\). The prime restriction concerns the original choice. The marked crossing has a fixed sign. In fact we can prescribe the order of the first ordinary error to be \(4\cdot 2^i-1\), where \(2^i\) is the least power of two at least \(\max(4,r)\).
+
+For comparison, \href{https://users.math.msu.edu/users/kalfagia/RTW4.pdf\#page=2}{Kalfagianni, Theorem 1.2} gives agreement in all colors at specified roots of orders greater than two, with additional geometric conclusions, using the unreduced convention. We ask for high multiplicities in one color and preserve a fixed-order discrepancy in another. At \(N=1\) even an observer with the crossing budget \(n\) cannot in general infer the sixth coefficient in color three modulo seven from the first \(\lfloor n^\epsilon\rfloor\) ordinary derivatives at one, for some absolute \(\epsilon>0\). Indeed take \(\epsilon<1/c\) and choose \(r>\lfloor n^\epsilon\rfloor\) with \(C(1+r)^c\le n\), for large \(n\). Compare with the unknot. This says nothing against observation of the whole ordinary polynomial. We make no optimality claim for the exponent.
+
+\Needspace{90pt}\subsection{2. A braid operation with zero linear term}\label{jet-conjugation-a-braid-operation-with-zero-linear-term}
+
+Use the absolute Temperley--Lieb algebra on five strands with \(\delta=-A^2-A^{-2}\), \(t=A^{-4}\). Write \(U\) for the ordinary braid operator divided by \(A\) to the braid exponent sum. Thus \(U(\sigma_i)=1+u_i\) where \(u_i=A^{-2}e_i\) and \[
+        u_i^2=-(1+t)u_i,\qquad u_i u_{i\pm1} u_i=t u_i.
+\] This gives an integral form over \(\mathbb Z[t^{\pm1}]\). Indeed choose a reduced word in the \(e_i\) without circles for each of the 42 diagram basis elements and use the corresponding word in \(u_i\). Every word reduces by the displayed relations and distant commutation to a monomial times such a basis element, by the usual Temperley--Lieb normal form. Alternatively the number of \(e_i\) in any word minus the number of deleted circles is fixed modulo two by the final diagram. This follows by closing in the identity trace, since replacing a local vertical pair by a cap and cup changes the number of circles by one in a planar matching. Thus the ratio of scalings for two words giving the same diagram after circle deletion lies in the indicated Laurent ring. Inverses are integral since \((U(\sigma_i)-1)(U(\sigma_i)+t)=0\).
+
+Use labels \(2,\ldots,6\) for these strands, leaving label 1 free for the closure. Fix any braid lift \(b_\pi\) of each permutation of the five sites. On the rank-42 algebra set \[
+ W=\sum_{\pi\in S_5}\operatorname{sgn}(\pi)\operatorname{Ad}_{U(b_\pi)},
+ \qquad T=\operatorname{Ad}_{U(\sigma_2)} .
+\] At \(t=1\) we have \(W=0\). Indeed use \(A=\mathrm i\). In the ordinary two-dimensional spin space \(e_i=1-P_i\), where \(P_i\) swaps tensor factors, and the crossings act by permutations up to scalars. This action of the diagram algebra is faithful. Bending a diagram gives a product of two-dimensional singlets, with lexicographically first binary word obtained by putting zeros at opening ends and ones at closing ends. These words are distinct for noncrossing matchings, by the last-opened first-closed rule. Alternation in five copies of the four-dimensional space of endomorphisms of one spin kills every pure tensor and thus all endomorphisms.
+
+To make this vanishing hold \textbf{identically}, let \(P_t(Z)\) be the characteristic polynomial of \(W\). Write \[
+        P_t(Z)P_{t^{-1}}(Z)=\sum_{\ell=0}^{84} a_\ell(t+t^{-1}) Z^\ell,
+               \qquad a_\ell\in\mathbb Z[s].                        \tag{2}
+\] The second factor is obtained by replacing the parameter alone. Invariance under inversion gives the claimed expression by the recursion for \(t^j+t^{-j}\). At \(t=1\) the product is \(Z^{84}\).
+
+Scalar Laurent coefficients do not in general correspond to products of conjugates. To realize these coefficients put \(D=T-I\), \(B=-T-T^{-1}\). Then \[
+                     BD=(t+t^{-1})D.                               \tag{3}
+\] Over the generic field the two spectral projectors of \(U(\sigma_2)\) give four left-right summands. On the diagonal ones \(D\) vanishes, and on the others \(T\) acts by \(-t,-t^{-1}\). This proves (3) as an integral identity even where the projectors have poles. Hence \[
+                  \mathcal L=\sum_{\ell=0}^{84} a_\ell(B)D W^\ell=0 \tag{4}
+\] by (2) and Cayley--Hamilton. Crucially we move \(B\) only across \(D\). It need not commute with \(W\).
+
+The expression in (4) defines an element of the \textbf{integer group ring} before applying the conjugation representation. Use the same \(b_\pi\) and \(\sigma_2\) throughout and expand products in their displayed order. Write this element as \(\sum_j n_j g_j\) and fix an order of the summands. Define \[
+                   \mathcal F(q)=\prod_j g_j q^{n_j} g_j^{-1}.
+\] If \(U(q)-1\) vanishes to order \(m\ge1\) at a nonzero parameter, \(U(\mathcal F(q))-1\) vanishes to order at least \(2m\). Indeed modulo the \(2m\)th power of the local parameter, products of any two order-\(m\) errors vanish, inverses negate the errors and the surviving sum is exactly (4) applied to \(U(q)-1\). The argument is in the full diagram algebra. It includes the collision of crossing eigenvalues at \(t=-1\). The same group word works for all parameters and all precisions.
+
+\Needspace{90pt}\subsection{3. What remains in the next color}\label{jet-conjugation-what-remains-in-the-next-color}
+
+In spin one, at \(t=1\), conjugation again permutes endomorphism factors. Now their individual dimension is nine. Denote the specialized alternating sum by \(W_3\). We have \(W_3^2=120 W_3\), and the transposition \(T\) acts on its image by \(-1\). The same group-ring operator on this image acts by \[
+                           L=-2\cdot120^{84},                       \tag{5}
+\] since \(B\) acts by 2 and the specialized polynomial in (2) is \(Z^{84}\). On the whole space the operator is \(-2\cdot120^{83} W_3\). For a braid whose normalized spin-one action begins with identity plus \(h^5 Q\) this formula applies to its degree-five coefficient. Only the conjugators at \(h=0\) matter. We use commutators as seeds so that scalar choices of braid normalization cancel.
+
+If a seed of length \(O(N)\) meets the initial conditions and \(W_3 Q\ne0\), then \(j\) applications of \(\mathcal F\) cost \(O(N H^j)\) letters for an absolute integer \(H\ge2\). One may take \(H=2+\sum_j (|n_j|+2|g_j|)\) with braid word length in the second term. Neither the size of the expanded word nor the power of 120 needs to be small. The gain is the change from one order per iteration to at least a doubling. The \hyperref[note-jet-closure]{marked closure calculation (\S\ref*{note-jet-closure})} supplies the seed, verifies a surviving matrix coefficient and forces a later nonzero ordinary error.

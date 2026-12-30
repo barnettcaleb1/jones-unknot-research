@@ -1,0 +1,46 @@
+\papersection{An isolated exception}{When can a single failure stay isolated?}{satellite-isolated}
+\emph{An exception to ordinary Jones detection that also escapes one of two low colors produces infinitely many exceptions on a single twist line. A different argument treats attempts to pass from one exceptional knot to others by inserting copies in bundles of at most three strands.}
+
+\Needspace{90pt}\subsection{1. Two ways to get a line}\label{satellite-isolated-two-ways-to-get-a-line}
+
+\Needspace{58pt}\textbf{Proposition.} Let \(K\ne U\). Each of the following hypotheses implies the existence of a single twist site with polynomial one at every integral twist and infinitely many distinct knot types.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(J_3(K)=1\).
+\item
+  \(V_K=J_4(K)=1\).
+\end{enumerate}
+
+In the first case one member is the unknot. In the second construction every member is nontrivial.
+
+For the first case use \hyperref[note-annular-test]{the Bing component (\S\ref*{note-annular-test})} in the complement of its mate. The label-one input is a linear combination of \(P'_0,P'_1\). In the notation there, \(\mathcal F_K(S_1)=[3](J_3(K)-1)\) since \(S_1=Z^2-u_1^2\) and \(u_1^2=1+[3]\). Thus the annular image is constant. Full annular twists act trivially on the constant part, and the algebraic winding is zero. Equivalently in the twist formula the sole remaining label is zero and the exponent is zero. The initial component is unknotted. By \href{https://arxiv.org/pdf/2609.11084v2\#page=2}{Ren, Remark 1.3} its wrapping is positive. No disk of the axis meets it in at most one point since that number must be even. The \hyperref[note-satellite-twists]{geometric dichotomy (\S\ref*{note-satellite-twists})} applies.
+
+For the second case take the untwisted Mazur pattern \(Q_0\). The \href{https://arxiv.org/pdf/2005.12795v2\#page=2}{diagram of Petkova and Wong, Figure 1} has winding one and three passages. Switching a clasp crossing opens the returning pair, which retracts to leave the core. The satellite formula uses only dimensions two and four, so \(V_{Q_0(K)}=V_{Q_0(U)}=1\). By \href{https://arxiv.org/pdf/2005.12795v2\#page=3}{their Theorem 1.0.5} the genera of \(Q_0(U)\) and \(Q_0(K)\) are zero and \(g(K)+1\) respectively. Hence \(Q_0(K)\) and \(K\) are distinct.
+
+Choose the clasp crossing disk with opposite strand orientations. Equivalently put one incoming and one outgoing adjacent end at the top of a crossing rectangle. The switch is one full twist step. The two twist exponents are \(0,8\) up to common sign, so equality at these two inputs kills the nonconstant term. The \hyperref[note-twist-fibers]{knot-type fibers (\S\ref*{note-twist-fibers})} give infinitely many types, since a one-parameter family with two different types has every fiber finite. All members still have winding one in the companion torus. A compression inside it would be a meridional disk missing a winding-one curve, and a compression outside would contradict nontriviality of \(K\). This incompressible torus rules out the unknot.
+
+These are existence implications. They do not put an arbitrary hypothetical counterexample on either line.
+
+\Needspace{90pt}\subsection{2. Repeating one companion}\label{satellite-isolated-repeating-one-companion}
+
+Suppose now \(K\ne U\), \(V_K=1\) and both \(J_3(K),J_4(K)\) differ from one. Their Laurent spans \(d_3,d_4\) are positive, since their value and first derivative at one are \(1,0\) by Habiro expansion. Take the \hyperref[note-satellite-probes]{disk construction (\S\ref*{note-satellite-probes})} with \(L=U\) and each \(p_i\le3\). Suppose \[
+                        V_{P(K^{\#r})}=1\qquad(0\le r<2^s).
+\] Then either the disks reduce simultaneously to disks with at most one puncture each, or the construction already gives an infinite family of distinct examples with ordinary polynomial one by twisting the initial unknot. The initial unknot is a member.
+
+\Needspace{58pt}\textbf{Proof.} Each slot of size two or three can choose its lowest or its high label. Index tuples by the subset \(S\) choosing high. Write \(u_S\) for the product of the corresponding colored values on \(K\), using the chosen mirrors. The other values are one. Group equal \(u_S\) and sum their coefficients to \(c(u)\). There are at most \(2^s\) distinct values, including one. Since \(\sum c(u)u^r=1\) on the stated range, Vandermonde inversion gives \(c(1)=1\) and all other sums zero.
+
+Write \(e_i=8,12\) for the two- and three-passage slots respectively. These are the differences in twist exponents. Every integral vector \(b\) satisfying \[
+           \sum_{i\in S}e_i b_i=\sum_{i\in T}e_i b_i
+                        \quad\text{whenever }u_S=u_T                       \tag{1}
+\] therefore gives a line with polynomial one. Indeed the remaining low-label monomial is common to all surviving terms and has coefficient one. The derivative of a normalized knot polynomial at one is zero, so its exponent must be zero.
+
+There is always a strictly positive choice. Use \(3d_3\) on size two, \(2d_4\) on size three and one elsewhere. The sum for \(S\) is exactly \(24\operatorname{span}u_S\) by multiplicativity of the extreme terms and invariance of span under reflection. Now apply the geometric dichotomy.
+
+\Needspace{90pt}\subsection{3. What grouping can lose}\label{satellite-isolated-what-grouping-can-lose}
+
+A coordinate direction belongs to (1) exactly when no equality of products changes membership of that coordinate. More generally (1) is the largest set forced by the coefficient sums alone, after factoring out the common low-label monomial. If a collision violates (1), the formal expression \(1+c(z^S-z^T)\), with \(z^S=\prod_{i\in S}z_i\), passes every power test and fails on that direction for any nonzero \(c\). This is a linear obstruction only. No realized tangle is asserted.
+
+For four passages the three labels \(0,2,4\) have relative exponents \(0,8,24\). The same prescription by spans would require \(\operatorname{span}J_5=3\operatorname{span}J_3\) if all three are used. We have no such input. More fundamentally, even at small passage number there is no reason for an arbitrary nonlocal operation to pass the power tests on a knot with \(V_K=1\). This is exactly where the preceding implication stops.

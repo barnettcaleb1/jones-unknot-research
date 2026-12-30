@@ -1,0 +1,56 @@
+\papersection{Testing a colored sequence}{Detecting a colored sequence by genus-one surgeries}{odd-surgery}
+Keep \(Z\), \(D\), \(\ell\) and \(z\) from \hyperref[note-odd-measure]{the positive measure (\S\ref*{note-odd-measure})}. Thus we take a connected sum of the inputs first, double twice with opposite clasps, and then take zero surgery. No knot or cohomology class is marked in the surgery invariant.
+
+\Needspace{90pt}\subsection{1. Two knots}\label{odd-surgery-two-knots}
+
+Let \(K,L\) be knots. Consider \[
+          Z(K\# K)-2Z(K\# L)+Z(L\# L).                              \tag{1}
+\] It vanishes if and only if the colored sequences agree. If they differ, let \(\mu\) be their first distinguishing order and \(P(n^2)\) the distinguishing coefficient at order \(\mu\) in \(z\). Then (1) starts in degree \(2\mu\) with coefficient \(\ell(P^2)>0\). Indeed (1) is the squared norm of \(K-L\). All three manifolds are zero surgeries on knots of genus at most one.
+
+There is also a two-manifold test against the unknot. The variance \[
+                      Z(K\# K)-Z(K)^2                              \tag{2}
+\] vanishes if and only if every color equals one. For a nonconstant sequence let \(\mu,P\) compare \(K\) with \(U\). Subtract \(Z(K-U)^2\) from \(Z((K-U)^2)\), using linear extension in the latter expression. The coefficient at order \(2\mu\) of (2) is \[
+                     \ell(P^2)-\ell(P)^2>0 .
+\] Here \(P(1)=0\) by the normalization of color one, so the nonzero \(P\) cannot be constant on all the odd squares. This proves strict positivity of the variance. For (1) and (2) the conclusions persist as zero versus nonzero at every sufficiently large prime with \(Z\) replaced by ordinary normalized \(SO(3)\) values at the indicated surgeries. In the nonzero case the valuation is exactly \(2\mu\) by the prime calculation of the preceding section, applied to the two linear combinations before subtraction in (2). If \(\ell(P)=0\) the linear difference has valuation at least \(\mu+1\) by the same proof. In the zero case the equalities follow from the satellite and surgery formulas.
+
+In particular, propagation (A) asks for the multiplicativity identity \(Z(K\#K)=Z(K)^2\) on the fiber \(V_K=1\). This equivalence uses a positive first coefficient whenever the identity fails. The order and sign concern the real formal series. There is no sign assertion about a complex specialization.
+
+\Needspace{90pt}\subsection{2. One fixed test knot}\label{odd-surgery-one-fixed-test-knot}
+
+Fix a trefoil \(T\) of either chirality and write \(T^{\# a}\) for its \(a\)-th connected power. For every \(M\ge2\) put \(d=\lfloor M/2\rfloor\). Then \[
+ \left\{ Z(K\# T^{\# a})\bmod z^{M+2d-1}:0\le a<d\right\}            \tag{3}
+\] with the indices retained determines the Taylor coefficients of \textbf{every} \(J_n(K)\) through order \(M\). This is a linear recovery rule with coefficients independent of \(K\).
+
+Indeed the first coefficient for \(T-U\) occurs at order two and equals \(Q(x)=-4(x-1)\). The trefoil has \(\Delta_T(y)=1+(y+y^{-1}-2)\) by \hyperref[note-gal-no-lift]{the Seifert calculation (\S\ref*{note-gal-no-lift})}, whence \(H_1(T;1)=-1\) by \hyperref[note-global-constraint]{specialization at one (\S\ref*{note-global-constraint})}. The formula follows from the first Newton factor in \(z\).
+
+Suppose two inputs with the same data in (3) first differ in order \(\mu\le M\). Their polynomial \(P\) has degree at most \(d\) by the degree bound in \hyperref[note-whitehead-transfer]{the leading calculation (\S\ref*{note-whitehead-transfer})}. For \(0\le j<d\) the sums \[
+          Z\big((K-L)(T-U)^j\big)
+       = \sum_{a=0}^j(-1)^{j-a}\binom ja
+               \left(Z(K\#T^{\# a})-Z(L\#T^{\# a})\right)
+\] vanish through order \(\mu+2j\). Comparing the coefficients there gives \(\ell(PQ^j)=0\). By linearity we can test against \(P(x)/(x-1)\), of degree at most \(d-1\). This is impossible since \[
+                        \ell\big((x-1)(P(x)/(x-1))^2\big)>0.
+\] All nodes are at least one and infinitely many exceed one. If ordinary equality through \(M\) is known in advance, \(P\) also vanishes at \(4\). The remaining nodes after \(1\) are at least \(9\). Testing against \(P(x)/((x-1)(x-4))\) saves one more probe, with an empty test when \(d=1\).
+
+To perform recovery, take arbitrary formal Habiro coefficients through the required weighted order with the constant coordinate one. At order \(b\) the unknowns are the coefficients of \(z^{b-2i}\) in \(H_i\), \(1\le i\le\lfloor b/2\rfloor\). Lower coefficients are already known, starting at order two. They determine the contribution obtained by setting the remaining coefficients to zero. The doubling formula is linear, and products with the known trefoil data can be performed by multiplying the sequences and returning to the monic Newton basis. At any fixed order in the substituted dimension this uses finitely many indices since \(H_i\) is multiplied by a factor of order at least \(2i\). More explicitly, products of two Newton factors expand with integral coefficients only in indices at least the larger index, by divisibility, and the rescaled change of basis preserves the lower bound on weighted order. Thus higher unknown orders cannot affect the equations in orders \(b+2j\) after multiplying by \((T-U)^j\). The same argument as for (1) of the positive measure applies to such truncated formal data by setting the tails to zero. The new polynomial at order \(b\) ranges over the span of \(B_i\) for the indicated positive indices. Pairing against \(1,Q,\ldots,Q^{\lfloor b/2\rfloor-1}\) on that span has trivial kernel by the positivity calculation. Solving this finite linear system gives the next coefficients.
+
+\Needspace{90pt}\subsection{3. Every infinite subsequence suffices}\label{odd-surgery-every-infinite-subsequence-suffices}
+
+There are two separate assertions. Take any infinite set of positive integers \(a\).
+
+\begin{itemize}
+\tightlist
+\item
+  For \textbf{any} fixed knot \(T\) with a nontrivial colored sequence, equality of the series \(Z(K\#T^{\# a})\) and \(Z(L\#T^{\# a})\) on the set implies equality of the colored sequences of \(K,L\).
+\item
+  Equality of \(Z(K^{\# a})\) and \(Z(L^{\# a})\) on the set also implies equality of the colored sequences.
+\end{itemize}
+
+The converses follow from the formulas. Even agreement to orders tending to infinity along the set suffices. To prove this, each Taylor coefficient of either series is polynomial in \(a\). Expand a power as \((U+(T-U))^a\), or similarly for \(K\) and \(L\). Since every \(J_n(T-U)\) has order at least two, the terms involving \((T-U)^j\) vanish below degree \(2j\) after applying \(Z\). This gives the polynomial assertion using \(\binom aj\). Hence in both problems all these binomial coefficients of the series agree, by polynomial uniqueness.
+
+In the first problem this implies \(Z((K-L)(T-U)^j)=0\) for every \(j\). If the original sequences differ, let \(P,Q\) be the first polynomials of \(K-L,T-U\) respectively. We have \(\ell(P Q^{2j})=0\) for every \(j\). Yet \(P\) eventually has a fixed strict sign on the odd squares. Choose a single node in that tail with \(|Q|\) larger than at any node of the finite initial segment. Its contribution eventually exceeds the whole initial segment in absolute value. All remaining terms in the tail reinforce it. This is a contradiction.
+
+In the second problem \(Z((K-U)^j-(L-U)^j)=0\) for every \(j\). If only one sequence differs from the unknot or they first depart from it at different orders, taking \(j=2\) suffices by (3) of the positive measure. If they depart at the same order with different leading polynomials \(P,Q\), then \[
+                        \ell(P^j-Q^j)=0
+\] for every odd \(j\). On the tail the difference has constant sign since taking odd powers preserves order. Pick one tail node where the larger absolute value exceeds both absolute values throughout the initial segment and where \(P\ne Q\). At that node the difference of odd powers eventually dominates the initial segment, also when the two values have opposite signs. This is impossible. Finally, if both start with the same polynomial \(Q\) but differ later with first difference \(P\), factoring the difference of powers gives \(\ell(jPQ^{j-1})=0\) for every \(j\ge1\). Odd indices again give the contradiction from the first problem.
+
+These tests involve one rule for forming closed manifolds. None assumes a uniform bound on the number of colors needed to distinguish a knot.

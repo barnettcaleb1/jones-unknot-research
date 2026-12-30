@@ -1,0 +1,70 @@
+\papersection{Companion tests}{When does the ordinary polynomial control a satellite?}{satellite-probes}
+\emph{One pair with equal ordinary polynomials, supplemented by connected sums with a torus knot, tests whether the ordinary Jones polynomial controls a fixed satellite operation. The pair separates low from high colors. A Newton polygon separates the products of high colors, including their mirrors.}
+
+\Needspace{90pt}\subsection{1. The test}\label{satellite-probes-the-test}
+
+Fix a knot \(L\) and \(s\) disjoint disks with boundaries disjoint from \(L\), each transverse to it. In a product neighborhood of disk \(i\), tie the \(p_i\) passages into a zero-framed parallel long knot, using the same companion \(C\) in all slots, mirrored in slots with \(\epsilon_i=-1\). Reversing a long knot has no effect on the polynomial. Denote the result by \(P(C)\), with \(P(U)=L\) for the unknot \(U\). Put \[
+ I_i=\{p_i,p_i-2,\ldots,p_i\bmod 2\},\quad
+ R=\prod_i |I_i|,\quad S=\sum_i p_i(p_i+3).
+\] Write \(u,v\) for the numbers of odd slots of signs \(+,-\) respectively. Write \(C^*\) for the mirror.
+
+\Needspace{58pt}\textbf{Theorem.} The following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(V_C=V_{C'}\) always implies \(V_{P(C)}=V_{P(C')}\).
+\item
+  The implication holds on the pairs \(D\mathbin{\#}T^{\#r}, B\mathbin{\#}T^{\#r}\) for \(0\le r<R-1\), where \(D=8_9\), \(B=4_1\mathbin{\#}4_1\), and \(T\) is the positive two-strand torus knot with \(2N+1\) crossings for any one fixed \(N>S\).
+\item
+  After collecting equal formal products, the satellite expression is exactly \(V_L\,V_C^u V_{C^*}^v\).
+\end{enumerate}
+
+The third assertion treats the colored companion values as independent symbols. The first assumes no particular rule of dependence. Asking only about companions with \(V_C=1\) is weaker. The test pair itself lies outside that fiber.
+
+\Needspace{90pt}\subsection{2. Two uses of the same coefficients}\label{satellite-probes-two-uses-of-the-same-coefficients}
+
+Use \(q=A^{-4}\) over \(\mathbb Q(A)\). Let \(\ell_i\) be algebraic intersection with the disk. Set \(X_\alpha(C)=\prod_i J_{j_i+1}(C;q^{\epsilon_i})\) for \(\alpha=(j_i)\in\prod I_i\). Here \(j\) is a projector label and \(j+1\) is a dimension. Set \(J_1=1\). In place of the long knots insert \(n_i\) full twists, using the same sign convention in every slot regardless of \(\epsilon_i\). Call this knot \(L(n)\). There are coefficients \(c_\alpha\), regular at \(A=1\), with \[
+ \begin{aligned}
+ V_{P(C)} &=\sum_\alpha c_\alpha X_\alpha(C),\\
+ V_{L(n)} &=\sum_\alpha c_\alpha
+     A^{\sum_i n_i(j_i(j_i+2)-3\ell_i^2)} .
+ \end{aligned}\tag{1}
+\]
+
+Decompose the \(p_i\) fundamental strands into simple summands. The parallel long knot acts on each label by the scalar obtained by cutting the reduced colored knot. Slide the inclusion and projection of each copy through the cable by naturality of braiding and the cup and cap identities. The ribbon returns with its input framing. A zero-writhe long diagram adds zero writhe on the bundle, since each crossing is weighted by the same signed sum of pairs. The remaining evaluation with the isotypic projectors inserted and the normalization for \(L\) gives \(c_\alpha\). The simple dimensions \(\Delta_j=(-1)^j\sum_{k=0}^j A^{2j-4k}\) are nonzero at \(A=1\). Successive fundamental fusion uses only quantum integer denominators nonzero there.
+
+For a full braid twist divide the ribbon twist \(\theta_j=(-1)^j A^{j(j+2)}\) by \(\theta_1^{p_i}\). Its signed writhe change is \(\ell_i^2-p_i\), so normalization divides further by \(\theta_1^{\ell_i^2-p_i}\). The signs cancel by parity. This proves (1), up to a common reversal of the surgery coordinates if the opposite sign is used for filling.
+
+Collect the first sum by formal monomials \(m\) in direct and mirrored symbols of dimensions at least two. Exactly one monomial uses only ordinary symbols. It comes from \(j_i=p_i\bmod 2\) throughout. Call all other monomials high. In each sign, every monomial has fixed total degree in the symbols of even dimension, respectively \(u\) and \(v\). Thus setting the two ordinary symbols to one is injective on this list of monomials. A formal identity after that substitution cannot conceal higher colors by collisions.
+
+\Needspace{90pt}\subsection{3. The pair separates every high product from the low one}\label{satellite-probes-the-pair-separates-every-high-product-from-the-low-one}
+
+By \href{https://arxiv.org/pdf/1309.5052v4\#page=10}{Kwon, Figure 10} and \hyperref[note-dubrovnik-ideal]{the difference ideal (\S\ref*{note-dubrovnik-ideal})}, the ordinary polynomial of both knots is \((q^{-2}\Phi_{10})^2\) and \(J_3(D)-J_3(B)\) begins with \(-160h^4\) at \(q=e^h\). In \hyperref[note-color-interpolation]{Habiro's expansion (\S\ref*{note-color-interpolation})} equality in dimension two identifies the coefficients of index one. The index-two factor in dimension three starts with \(8\cdot5h^4\). The difference of coefficients of index two therefore has value \(-4\) at one. Higher indices contribute only from order six. At every label \(j\) this gives \[
+ \begin{aligned}
+ R_j&=j(j+2)(j-1)(j+3),\\
+ J_{j+1}(D)-J_{j+1}(B)&=-4R_j h^4+O(h^5),\\
+ J_{j+1}(B)&=1+2j(j+2)h^2+O(h^3).
+ \end{aligned}
+\] For the last line use \(V_B=1+6h^2+O(h^3)\). All displayed leading coefficients persist under mirroring. Hence \(X_\alpha(D)-X_\alpha(B)\) has fourth coefficient \(-4\sum_i R_{j_i}\), strictly negative for every high product.
+
+\Needspace{90pt}\subsection{4. One companion separates all formal products}\label{satellite-probes-one-companion-separates-all-formal-products}
+
+Retain \(x=A^{4N}\) as an independent variable initially. By \href{https://msp.org/pjm/1994/164-2/pjm-v164-n2-p07-p.pdf\#page=5}{Masbaum and Vogel, Theorem 3 and §2}, \[
+ J_{j+1}(T)=
+ \frac{x^{-j(j+2)} A^{-2j(j+2)}}{\Delta_j}
+ \sum_{k=0}^j(-1)^k\Delta_{2k}A^{2k(k+1)}x^{k(k+1)} .
+\] Indeed the crossing eigenvalue in channel \(2k\) is \((-1)^{j-k}A^{2k(k+1)-j(j+2)}\). Raise it to \(2N+1\), correct the framing by \(\theta_j^{-(2N+1)}\) and close. For the mirror invert \(A,x\) together.
+
+Record the smallest \(A\) exponent at each \(x\) exponent of the numerator. Up to translation the direct points are \((k(k+1),2k(k-1))\) and the reflected ones are \((-k(k+1),-2k(k+3))\). The lower edges for the direct label have slopes \(2-2/k\) and horizontal lengths \(2k\), \(1\le k\le j\). Those for the mirror have slopes \(2+2/k\), in reverse index order. All intermediate vertices are strict.
+
+For a given slope the lengths add in products. The parts minimizing the associated linear functional multiply in a Laurent polynomial domain, so the two ends of the exposed face survive. Factors depending only on \(A\) contribute zero horizontal length. Consequently at each \(k\) we recover the number of direct labels at least \(k\) and the number of reflected labels at least \(k\). Successive differences recover the entire monomial.
+
+This separation survives the stated substitution. The direct numerator has \(A\) exponents between \(-2j(j+2)\) and \(2j\), and \(\Delta_j\) has absolute exponents at most \(2j\). After cross multiplication in any comparison the exponents lie in \([-2S,2S]\). Distinct powers of \(x\) thus land in disjoint intervals for \(N>S\).
+
+\Needspace{90pt}\subsection{5. Proof of the test}\label{satellite-probes-proof-of-the-test}
+
+Let \(c_m\) denote the sum of the coefficients at monomial \(m\). Reduced colored polynomials multiply under connected sum. Subtracting the observations in assertion 2 gives \[
+      \sum_{m\ {\rm high}} c_m\big(X_m(D)-X_m(B)\big)X_m(T)^r=0 .
+\] There are at most \(R-1\) distinct high monomials. The Vandermonde determinant on the first as many observations is nonzero by the Newton polygon argument. Each difference in parentheses is nonzero by the fourth coefficient. Hence every high coefficient sum vanishes. Evaluation at \(C=U\) fixes the remaining coefficient as \(V_L\). This also deals with \(R=1\). The other implications follow from the formula and the common ordinary polynomial of the test pair.

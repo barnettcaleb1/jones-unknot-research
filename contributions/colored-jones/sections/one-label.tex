@@ -1,0 +1,97 @@
+\papersection{Recovering a second Jones test along one moving label}{Recovering a second Jones test along one moving label}{one-label}
+\Needspace{90pt}\subsection{1. What is decidable from the input?}\label{one-label-what-is-decidable-from-the-input}
+
+A sequence of elementary moves can require arbitrarily many steps even on an unknot. Here we recover such a sequence without being told how the presentation arose. The restriction is which closing arcs interact. An explicit unknot at the end shows the cost of this restriction.
+
+Use the centered six-point coordinates of \hyperref[note-three-tangles]{the three-tangle argument, subsections 7--11 (\S\ref*{note-three-tangles})}. The input is a knot with \(V=1\) given as a six-plat. Thus \(u=-t\), the bar inverts \(u\), \(L=u+u^{-1}\) and \[
+              \sum_{i=1}^3 B_i\bar B_i-L C\bar C=3-L.                \tag{1}
+\] All four entries are integral Laurent polynomials, equal to one at \(1\) and \(-1\), with derivative zero at \(1\). Each \(B_i(\mathrm i)=1\). The closing label \(i\) indexes the test twisting the reference pair on the other four ends. This test passes precisely when \(B_i=1\).
+
+A \textbf{stage} follows one label through any number of passes, with arbitrary cup twists and recentering. The other two labels travel with their entries unchanged. On \(v=(B_i,C)^t\) the centered moves are \[
+ F_n=D^{n+1} QD^n,\quad
+ D=\begin{pmatrix}u^2&0\\0&u\end{pmatrix},\qquad
+ Q=\begin{pmatrix}-(1+L)&L(1+u^{-1})\\-(1+u)&1+L\end{pmatrix}.
+\] Here \(n\) is any integer. Use a pass to the cyclic successor and on the way back the inverse pass on those positions. The tracked action is the same involution \(Q\). One can start another stage wherever the next chosen label now lies.
+
+\textbf{Proposed theorem.} From the four Laurent entries alone one can decide whether a stage on a specified label makes its test exact. One can return all successful centered output vectors, with a word for each, up to following the labels. Consequently one can decide whether all three tests can be obtained by stages using each label at most once. This works for the unbounded examples at the end of the three-tangle argument. There are presentations of the unknot for which no stage on any one label can give even one exact test.
+
+The last assertion makes the qualification important. This procedure does not decide Jones detection or even decide reachability of an extra test under unrestricted moves.
+
+\Needspace{90pt}\subsection{2. A zero away from the unit circle}\label{one-label-a-zero-away-from-the-unit-circle}
+
+Write \(B=B_i\) and \[
+             R=B\bar B-L C\bar C=3-L-\sum_{j\ne i} B_j\bar B_j .
+\] Both generators preserve the form with diagonal \((1,-L)\) and their determinants are units in the Laurent ring. Thus \(R\) stays fixed during a stage. If \(B,C\) have a common nonunit factor, no stage can give first entry one. Hence assume they are coprime. This excludes common roots away from zero by factoring over the rationals and clearing content.
+
+\textbf{Claim.} Unless both other tests are already exact, \(R\) has a zero \(\alpha\) with \(|\alpha|>1\).
+
+Write \(R=P(L)\) using symmetry. We have \(P(2)=-1\), \(P(-2)=3\) and \(P(0)=1\). If all zeros in the \(u\) variable have modulus one, every root \(s\) of \(P\) lies in \([-2,2]\). Negative values are impossible since \(|B|^2-s|C|^2\) is strictly positive there by coprimality. Thus \(0<s<2\). Put \(x_s=s/(2-s)\). Taking ratios of absolute values at the three points gives, with multiplicities, \[
+                 \prod_s x_s=1,\qquad \prod_s(1+2x_s)=3 .
+\] With at least two positive factors the latter product strictly exceeds \(1+2\prod_s x_s\). Thus there is one root, \(s=1\), and \(R=1-L\). The two remaining squared norms sum to two. Their constant terms are sums of squares of integers, each at least one by evaluation at one. Hence both entries are monomials and centering makes them one. In all other cases reciprocity gives the claimed zero.
+
+\Needspace{90pt}\subsection{3. Recovering the whole transformation}\label{one-label-recovering-the-whole-transformation}
+
+Suppose first that one of the other tests fails. A successful centered output \((1,F)^t\) must satisfy \[
+                  F\bar F=(1-R)/L,\qquad F(1)=1,\quad F'(1)=0 .
+\] There are only finitely many candidates. Reject a nonintegral quotient. Otherwise factor it in the integral Laurent ring. It is nonzero by \(R(1)=-1\). Each divisor up to units has at most one sign and one translate satisfying the two conditions at one. Check the norm as well. This is finite algebra, with no bound on a word assumed.
+
+Let \(M\) be the move matrix and \(\delta=\det M\). With \(v^\perp=(L\bar C,\bar B)^t\) the frame \((v,v^\perp)\) has determinant \(R\). Its image has columns \((1,F)^t\) and \(\delta(L\bar F,1)^t\) by orthogonality and determinants. Thus \[
+ RM=
+ \begin{pmatrix}
+ \bar B-\delta L\bar F C & -L\bar C+\delta L\bar F B\\
+ F\bar B-\delta C & -LF\bar C+\delta B
+ \end{pmatrix}.                                                  \tag{2}
+\] Evaluate the second row at \(\alpha\) from subsection 2. Both entries must vanish. At least one coefficient of \(\delta\) is nonzero. The resulting value determines \textbf{the whole determinant} since \(\delta=\pm u^k\) and \(|\alpha|>1\). Reject inconsistent equations or a zero value. To find \(k\), compare the squared modulus with powers of \(|\alpha|^2\), using reciprocals for a value below one. This terminates by strict growth. Check the sign and equality exactly in the algebraic numbers. In particular, evaluating at only one point is useful here because the point is selected by the full Laurent input and the unknown is a unit.
+
+Equation (2) now gives at most one matrix per \(F\). We still have to decide whether a word realizes it.
+
+\Needspace{90pt}\subsection{4. Reading a word from its leading matrix}\label{one-label-reading-a-word-from-its-leading-matrix}
+
+For an invertible matrix over \(\mathbb Q(u)\) put \[
+       h(M)=2\max_{ij}\deg_\infty M_{ij}-\deg_\infty\det M .
+\] Degree is numerator degree minus denominator degree, with \(-\infty\) for zero. The determinant expansion makes \(h\) a nonnegative integer. Take the coefficient matrix at the maximum degree of the entries. For \(Q\) it is \[
+                  N=\begin{pmatrix}-1&1\\-1&1\end{pmatrix}.
+\] For \(D^a\) it is \(E_{11}\) or \(E_{22}\) according as \(a>0\) or \(a<0\). In a reduced alternating product of \(Q\) and nonzero powers of \(D\), the product of these leading matrices is nonzero. Indeed \(N\) is rank one with all entries nonzero, as are the two pairings between its row or column factors and the coordinate vectors. Hence \(h\) adds, counting two per \(Q\) and \(|a|\) per power. There are no further relations beyond \(Q^2=I\) and the power law for \(D\).
+
+At positive height the leading matrix determines the first letter. With just the first or just the second row nonzero it is \(D\) or \(D^{-1}\) respectively. With both rows nonzero and equal it is \(Q\). Reject every other pattern. Multiply on the left by the inverse letter, require the predicted height drop and repeat. At zero require the actual identity. This recognizes the exact group, including the scalar.
+
+For a word carrying a centered vector to another centered vector this already gives a stage. In evaluation order, accumulate powers of \(D\) up to the first \(Q\), say \(D^n\). Replace \(QD^n\) by \(D^{-n-1}F_n\) and absorb the excess power into the next one. Repeat. The final residual power must be zero, since the \(F_n\) preserve centering and \(D^a\) changes the derivative of the second entry by \(a\). Conversely every returned word gives actual moves. This proves the claim when some other test fails.
+
+\Needspace{90pt}\subsection{5. The remaining case and successive stages}\label{one-label-the-remaining-case-and-successive-stages}
+
+Suppose both other tests pass. Then \(R=1-L\). Write \(b,c\) for the spans of \(B,C\), the differences of the extreme exponents. If \(c=0\) then \(C=1\) and \(B\bar B=1\), so we are done. Otherwise \(B\bar B=1+L(C\bar C-1)\) gives \(b=c+1\) by the unique highest term. Success requires the unique target \((1,1)^t\).
+
+Strip each input of its lowest monomial, keeping the sign, to obtain \(X,Y\) from \(B,C\). The centered pass, up to separate output monomials, is \[
+        \binom{-f u^q X+hY}{-g u^q X+fY},\quad
+        g=1+u,\quad f=g+u^2,\quad h=f+u^3,\quad
+        q=n+1+\min\deg B-\min\deg C .                            \tag{3}
+\] This is (7) of the three-tangle argument. Centering is uniquely recoverable from the stripped polynomials since their value at one is one. When \(b=c+1\), every \(q\ne0\) gives strict separation at both ends of the second row, increasing its span by \(2+|q|\). Thus at any positive span there is at most one neighbor of no greater span. At zero the only possible such neighbor is itself.
+
+The move graph is undirected because \(F_n^{-1}=F_{-n-1}\). If any path to zero exists, a shortest one strictly decreases. Indeed, in a suffix already strictly descending, a nondecreasing step into its initial vertex would give two neighbors no higher than that vertex. They would coincide, deleting two steps. A final nondecreasing step into zero can only be a loop. Thus try the single aligned shift \(q=0\), require strict descent and repeat. This completes the decision procedure.
+
+For successive stages try the finitely many orders of the labels and all the returned centered targets at each step. A completed label stays fixed. In the unbounded construction of the preceding section each label was used in just one block. Reversing that construction proves that a branch exists. The algorithm has no access to the indices, order or exponents used there.
+
+\Needspace{90pt}\subsection{6. Why interacting labels are necessary}\label{one-label-why-interacting-labels-are-necessary}
+
+Start at the reference matching of the unknot. Use (3) in the following chronological order, giving the tracked label and the relative shift \(q\) in each pair. \[
+ \begin{aligned}
+ &(2,6),(3,2),(2,-6),(1,-3),(1,1),(1,-6),\\
+ &(2,6),(2,-6),(3,-6),(1,24),(2,0),(1,0).
+ \end{aligned}
+\] At the end the spans and the first and last coefficients are as follows. The final column is the coefficient one step below the highest exponent. \[
+ \begin{array}{c|rrrr}
+      &\text{span}&\text{lowest}&\text{highest}&\text{next}\\ \hline
+ B_1&59&2&-1&-7\\
+ B_2&59&-1&-1&-7\\
+ B_3&52&-1&1&8\\
+ C&58&1&-1&-8
+ \end{array}
+\] This finite calculation can be reproduced by multiplying (3) and stripping the lowest powers after each step. The companion check \texttt{checks/one-label.py} uses the centered formula instead and checks the inverse word.
+
+Choose any label. In (3) there is no low cancellation even at \(q=0\), since every low coefficient of \(X\) differs from that of \(Y\). A high tie requires \(q+b=59\). It gives no cancellation for the third label. For the first two labels it removes exactly one coefficient from each output since the three multipliers end in two ones and the next coefficients in the table differ. Thus the new first span is \[
+      2+\max(59,q+b)-\min(0,q)-\epsilon\ \ge 60
+\] with \(\epsilon=0\) or \(1\). The second span is one less. Every first step strictly increases both spans, and increases the largest span of all four entries.
+
+After that step \(b=c+1\). The unique possible nonincreasing shift on this same label must be the inverse step, which does decrease. All other steps increase both spans and keep \(b=c+1\) by (3). Removing immediate reversals shows that every nonempty reduced word on this label fails to repair it. This works separately for each of the three labels. Yet the reverse of the displayed word restores the reference. Even one extra Jones equality can require changing labels before any test passes.
+
+\textbf{Scope and provenance.} The calculation uses the earlier project norm and pass formulas. The new ingredient is reconstruction of an unbounded word from an input-dependent zero of the conserved norm, together with an obstruction to using this independently on the three labels. The proof gives no implication that the scalar condition forces any successful first stage. A different label changes \(C\) and can change \(R\). A proof by increasing the range of a search confined to one label would miss the last example. These are internally checked arguments.

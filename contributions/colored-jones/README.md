@@ -6,6 +6,8 @@ Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## Research checkpoint
 
+[§313, when one moving label suffices](sections/one-label.tex). From the open diagram we can recover an unbounded sequence of moves if a single label can supply a second exact Jones test. On one explicit unknot every such attempt fails. The ordinary polynomial does not yet give a general way to find the required interacting moves. [Updated research decision](CHECKPOINT.md)
+
 [§312.7–11, what one closure supplies](sections/three-tangles.tex). On six ends, one can choose a common marking that gives agreement with the reference through the first derivative at both signs for every exterior that gives a knot. This much follows from finite information. Even unknot presentations can require arbitrarily many elementary passes before one additional test holds exactly, with unlimited cup twists and cyclic relabeling. [Research decision](CHECKPOINT.md)
 
 [§312, Rational three-tangles](sections/three-tangles.tex). A proposed reduction connects Jones detection for knots with at most three bridges to [Kwon's Conjecture 4.10](https://arxiv.org/pdf/1401.7259v2#page=23). If two different rational three-tangles have equal bracket vectors up to framing, standardize the first. One of two specified closures of the second would disprove detection. The proof uses two actual unknot closures and two determinant values. We have no such collision. [Lean calculation and hypotheses](lean/GenusTwo.lean)
@@ -28,7 +30,7 @@ Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wro
 
 [§301](sections/cup-paths.tex) tracks all meridians separately after filling. With $m$ pairs, order $m-1$ at one suffices for the branched-cover calculation and is sharp. At the same precision the exterior can lose homology. Both statements concern the whole vector. [Scope and stop condition](CHECKPOINT.md) · [Lean and paper checks](REVIEW.md).
 
-[§302](sections/finite-transfer.tex) asks how much finitely many congruences at the ordinary unknot value force about the third color. [§303](sections/move-lift.tex) asks how complicated the knots passing those congruences must be. The proposed alternative reaches full Jones detection through finite knot group colorings. The direction of growth is undecided. [What would resolve it](CHECKPOINT.md#what-to-try-next) · [Dependencies and checks](REVIEW.md).
+[§302](sections/finite-transfer.tex) asks how much finitely many congruences at the ordinary unknot value force about the third color. [§303](sections/move-lift.tex) asks how complicated the knots passing those congruences must be. The proposed alternative reaches full Jones detection through finite knot group colorings. The direction of growth is undecided. [What would resolve it](CHECKPOINT.md#earlier-proposal-on-the-cost-of-finite-tests) · [Dependencies and checks](REVIEW.md).
 
 [§304](sections/six-transport.tex) shows why bounding the bridge count cannot replace bounding the rank in §303. A transposition coloring survives six half twists and is compatible with arbitrary finite precision and trivial Alexander module. [§305](sections/plat-alternant.tex) gives a signed identity on actual prime knots for every bounded degree of coefficient products. An identity among knots still leaves the original detection question open.
 
@@ -332,7 +334,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,061 declarations across 234 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,072 declarations across 236 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

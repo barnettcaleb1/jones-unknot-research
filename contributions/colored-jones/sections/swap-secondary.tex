@@ -1,0 +1,36 @@
+\papersection{Recovering the differential}{Recovering a differential that vanishes on the quotient}{swap-secondary}
+Use the binary exchange extension of §§212--213. Let \(w=v^2\), and call \(u=1\) generic. We need only the restriction of \(U\) to the split homology at \(w=0\) and that it continues as a degree-zero chain map. Use \(\ell=h-2a\) and the increasing filtration by \(a\).
+
+\Needspace{90pt}\subsection{1. Successive pages and an important gauge check}\label{swap-secondary-successive-pages-and-an-important-gauge-check}
+
+Take the minimal model of §200. Splitting at \(w=0\) gives a space denoted here by \(H\) with its filtration by \(a\). On \(H\), \(D=U-1\) lowers the filtration strictly, by §204. Use the generic Bockstein pages for \(w\). The first page \(E_1=H\) has the length-one differential. The \(j\)th page has the differential from length \(j\) in \(w\), shifting \(\ell\) by \(1-2j\). Give each next page the subquotient filtration in \(a\) from the current one. The differential need not preserve this filtration. But \(U\) induces a map commuting with the differential on every page and \(D\) still lowers \(a\) strictly. Indeed eliminate unit pairs, divide the remaining differential by \(w\), and reduce modulo \(w\) to form the next differential. The transferred chain map commutes with the divided differential since the modules are free. Its reduction acts by the previous map on homology.
+
+By §200 the generic pages are \(V_j\otimes V_j\) for the one-copy universal pages with circle parameter \(H=w\), starting at \(V_1=N_1\). Eliminate unit pairs on each factor since tensoring a contractible complex with a free complex gives a contractible complex. Divide the tensor differential on the remaining factors by \(w\) to see the assertion by induction. A comparison initially over \(k[v]\) suffices by even-part descent as in §200.4.
+
+In the generic comparison it suffices that on the first page \(U=(A\otimes B)\operatorname{swap}\) with degree-zero factors in \(\ell\), before the zero-slot basis change. Indeed at \(v=0\) the crossing changes, separated radial positions and through cut give the factorization of §197. Do not assume arbitrary factor basis changes respect the later differentials. Squaring on the first page gives \(AB=BA=1\) by uniqueness of factor lines and the binary field. On page \(j\), commutation of this twisted swap with the tensor differential gives \[
+ (A d_j A^{-1}-d_j)\otimes1+1\otimes(B d_j B^{-1}-d_j)=0.
+\] The first term changes the left factor degree and the second changes the right by the nonzero shift \(1-2j\). Each vanishes separately. Thus one may change basis in a single factor using \(A\) to see ordinary swap while preserving the differential. On the next page one again has the twisted form with induced factors. No filtered tensor identification is needed.
+
+\Needspace{90pt}\subsection{2. A secondary differential}\label{swap-secondary-a-secondary-differential}
+
+The recovery in §206 extracts the one-copy vector space. It does not immediately give the differential. In fact each generic differential acts as zero on the quotient used for recovery.
+
+\textbf{Recovery of the pages.} On \(E=E_j\) put \(N=U-I\) and let \(X\) be the page differential. Then \(N^2=X^2=0\) and \(NX=XN\). Write \[
+              T_N(E)=\ker N/\operatorname{im}N .
+\] In the simultaneous tensor identification of §1, \(N=I+\operatorname{swap}\) and \(X=d_j\otimes I+I\otimes d_j\) for the one-copy page differential \(d_j\). The diagonal map \(z\mapsto[z\otimes z]\) identifies \(V_j\) with \(T_N(E)\), doubling the row degree. Indeed the off-diagonal orbits disappear and the mixed terms of a sum are in the image. Squaring a scalar fixes it in \(\mathbb F_2\). Now \[
+                 X(z\otimes z)=N(d_j z\otimes z).
+\] Thus \(X\) induces zero on \(T_N(E)\). Nevertheless the one-copy differential is determined by the given pair \((N,X)\).
+
+For \(a\in\ker N\) take any \(y\) with \(Ny=Xa\) and put \[
+                    \partial[a]=[Xy].
+\] This construction only needs the commuting square-zero identities and \(X\ker N\subseteq\operatorname{im}N\). Indeed \(NXy=0\). Changing \(y\) by an element of \(\ker N\) adds an image. Replacing \(a\) by \(a+Nb\) allows the choice \(y+Xb\) without changing the output. Addition of choices gives linearity. For the second application the lift can be zero since \(X^2y=0\). Hence \(\partial^2=0\). Taking \(y=d_jz\otimes z\) above gives \[
+            \partial[z\otimes z]=[d_jz\otimes d_jz],
+\] which recovers the differential with row shift \(2(1-2j)\) on the quotient.
+
+\Needspace{90pt}\subsection{3. Passing to the next page}\label{swap-secondary-passing-to-the-next-page}
+
+The comparison \[
+              H(T_N(E),\partial)\ \simeq\ T_N(H(E,X))
+\] is canonical for these pages. Use a joint cycle in \(\ker X\cap\ker N\) to define both classes. On the left one can take the zero lift. To check that the two maps from joint cycles are surjective with the same kernel, choose a homogeneous chain projection \(p\) of the one-copy page onto its homology with a chain section \(i\). Tensor each map with itself. The projection induces an isomorphism on the left by the diagonal calculation and on the right by the tensor decomposition over the field followed by the same diagonal identification. On the projected space both classes coincide. Surjectivity follows by lifting diagonal representatives by \(i\otimes i\). This proves the comparison without specifying a preferred tensor basis or a preferred section.
+
+For example, on page one \(X\) raises the induced \(a\) filtration by at most one by §211.3. In the intermediate row of degree \(\ell-1\) let \(g\) be the maximum difference between preimage and image grades for the \(N\) pairs of §208.2, or zero for no pairs. Then \(\partial\) out of row \(\ell\) raises the quotient filtration by at most \(2+g\). Indeed a representative at filtration level \(b\) has \(Xa\) in the image of \(N\) at level at most \(b+1\). The simultaneous basis for the two flags supplies \(y\) at level at most \(b+1+g\). Applying \(X\) once more proves the estimate. This filtration on a diagonal quotient is induced by the double. Identifying it with the original one-copy quantum grading would require an additional argument.

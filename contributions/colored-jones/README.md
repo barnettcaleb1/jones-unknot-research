@@ -6,6 +6,8 @@ Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## Research checkpoint
 
+[§316, a geometric meaning for one zero](sections/fibonacci-cut.tex). At the Fibonacci root we propose a stabilizer theorem using [Ng's preprint](https://hexagonmath.org/pdf/2612.12609v1#page=1). For a knot presented on six ends with Jones value of modulus one there, finding a closing motion giving a single zero is equivalent to recovering the standard presentation up to closing motions on both sides and fifth powers of Dehn twists. The scalar alone has not supplied the zero. The twist powers can change the knot.
+
 [§315, approximation and exact motion](sections/paired-lift.tex). On six ends we can match all five coefficients to any prescribed Taylor order at both signs with integral coefficients, starting from the ordinary Jones equality. The matrices can be chosen compatibly. The word is allowed to change with the order. Even on an unknot, arbitrarily precise matches can require arbitrarily many blocks of moves to recover one exact zero. Each block can use two tracked labels without a length bound.
 
 [§314, the twist test and what a collision would imply](sections/half-turn.tex). The proposed reduction for all bridge counts needs one additional polynomial equality from a twisted gluing to the mirror, together with a genus bound for a symmetric class. It splits a knot into two knots with fewer bridges if these inputs hold. Neither is proved. On six ends the twist test is one zero coefficient. Two fixed motions would turn a collision of marked tangle vectors into hyperbolic examples of unbounded genus. [Decision and stopping rule](CHECKPOINT.md)
@@ -338,7 +340,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,096 declarations across 240 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,101 declarations across 241 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

@@ -2,7 +2,35 @@
 
 **Decision, 30 December 2026.** The goal remains a proof or a verified counterexample for knots in the three-sphere. We have neither. Much of the paper explains what follows *after* acquiring more information than one Jones polynomial. The immediate question is where that additional information could come from.
 
-## What changed after the audit
+## Reassessment after the first exact recovery test
+
+**Keep the goal. Change the test for continuing a line of research.** The December AI audit sampled the paper through §203. Its criticism about replacing the hypothesis stands even after the work on six ends. A proof about a sequence of colors, all closures, an operator, or a knot with a known rational unknot filling has to explain why the single ordinary Jones polynomial supplies its extra input. I would keep those results as tools. I would stop extending them on their own.
+
+### What actually moved
+
+* [§310](sections/return-path.tex) transfers the problem to a graph of actual knots. It still cannot produce an allowed edge.
+* [§311](sections/signature-shift.tex) supplies the control against finite measurements. Even prescribing a finite list of root values and derivatives can leave the signature nonzero. The example depends on the list.
+* [§312](sections/three-tangles.tex) isolates one missing operation. On a knot drawn with three bridges, alter the arcs on one side without changing the knot so that one specified extra full-twist closure also has polynomial one. The question allows choosing which of three extra tests to pass. Even an affirmative answer leaves recovering the other tests, recognizing the tangle, and passing to more bridges.
+* [§313](sections/one-label.tex) recovers an arbitrarily long word when only one label moves. It also gives an actual unknot where **no** choice of that label can work, even with unlimited passes. Every first step strictly increases both affected spans. The input for reconstruction is the *open state*, computable from the diagram. The ordinary polynomial gives its norm relation and the interpretation of the target. It does not force the target to be accessible by this procedure.
+
+### The next bet
+
+I would put the effort into finding a constraint that uses the way a **single classical knot** realizes all the different cuts of one diagram. A Laurent vector meeting the norm equation can be studied without ever mentioning how the strands join. That is the information most in danger of being lost.
+
+Here is a concrete first test. In the reduced pairing put $S=\langle w,\beta b\rangle=1$ with the writhe correction included. Knowing both $\beta b$ and $\beta^*w$ still misses something. Multiplying $\beta$ on either side by a change fixing the respective closing arcs moves just one of the two vectors. Test what remains by varying the two exteriors *together*. Form the integral pairing
+
+$$
+ C_\beta(x,y)=\langle x,\beta y\rangle-
+              \langle x,\beta b\rangle\,\langle w,\beta y\rangle .
+$$
+
+It vanishes on the row $w$ and column $b$. This is ordinary elimination at a unit entry. There is no division by a nonunit polynomial. Its rank over the field is automatic, and the two boundary vectors can move independently. So neither rank nor two separate calculations on the ends would be enough. The question is whether the **same braid** forces a compatibility among the remaining entries that rules out a positive minimum of the three test errors over all changes on the closing side. For example, measure the error by the sum of the squared coefficients of $B_i-1$ over the three labels in a centered presentation. The minimum exists by integrality. Even proving that some presentation has one vanishing term would be a step. This is a question, with no such relation yet known in this project.
+
+**Controls and reasons to stop.** The proposal must explain how it escapes the twelve-pass example of §313 without being supplied its undo word. It must identify where it uses exact equality over the Laurent ring, so the finite comparisons in §311 cannot substitute for it. Finally, if replacing the intermediate crossing sequence by an arbitrary isometry with the same two boundary vectors preserves every step, check whether the supposed new condition is already a consequence of the Gram matrix. Moving the cut and preserving the pairing alone give no information. Stop the line if that is all it gives. Do not start a sequence of larger fixed move budgets.
+
+A positive advance is an implication forced on actual knots by one polynomial, or a procedure proved to reduce an arbitrary putative obstruction. A negative advance is an exact, realizable discrepancy with an independent certificate. A test that rules out one proposed mechanism belongs with its failure record. It does not increase our estimate that detection is true. Lean should target the algebraic or geometric step where a proof could fail. It cannot replace the missing realization argument.
+
+## Earlier decisions and dependencies
 
 I would keep the goal and change what qualifies as progress. The earlier program often replaced the one observed polynomial by a sequence of colors, a family of fillings, or a whole open state before extracting topology. Even a correct calculation after that replacement can leave the hard step completely untouched. I would now require an argument for the replacement itself, starting with one ordinary Jones equality.
 
@@ -24,11 +52,11 @@ The insight is that changing diagrams need not destroy an obstruction. The diffe
 
 **Outcome, [§312.7–11](sections/three-tangles.tex).** There is a direct transfer from the closed polynomial to the open state at low order. One change of the closing arcs makes the reference and actual knots agree through the first derivative at both signs for **every exterior tangle** that closes the reference to a knot. One mixed term is essential. But the argument only uses the finite information in (3). It would work even on the nonzero-signature examples of §311. Moreover on an actual unknot, keeping three additional derivatives perfect after each centered pass can make it impossible to repair the remaining Laurent error. Stop treating higher precision or preserving perfect derivatives as a strategy for exact equality.
 
-**Where to look next.** Demand just *one* new exact row from $V=1$ on a six-plat, while allowing other rows to get worse. In the notation of §312.11 the target is a marking with $B_i=1$ for at least one $i$. The single-twist formula makes this a statement about a second actual knot. An affirmative answer would still leave assembling all three rows and identifying the geometric tangle. A negative answer on an actual braid would obstruct the unknot, since an unknot has a standard presentation.
+**Question tested in §313.** Demand just *one* new exact row from $V=1$ on a six-plat, while allowing other rows to get worse. In the notation of §312.11 the target is a marking with $B_i=1$ for at least one $i$. The single-twist formula makes this a statement about a second actual knot. An affirmative answer would still leave assembling all three rows and identifying the geometric tangle. A negative answer on an actual braid would obstruct the unknot, since an unknot has a standard presentation.
 
 **A necessary test for any new idea.** The last construction of [§312.11](sections/three-tangles.tex) produces unknot presentations that need arbitrarily many elementary passes to reach even one new exact row. The bound allows unlimited cup twists and cyclic relabeling. Start by explaining how the full Laurent coefficients, without the history of the diagram, could select an unbounded sequence of moves. A fixed menu of local repairs cannot work. An arithmetic obstruction to ever reaching the required row must distinguish an actual knot from these presentations of the unknot. A vector satisfying the norm relation without a braid realizing it is insufficient.
 
-**Research choice.** I would spend the next effort on extracting a geometric operation from cancellations in the full polynomial. Before trying to decrease a number, check whether presentations of the unknot can make that number arbitrarily large. The test is whether a move can be selected from a complicated input and justified to improve it, possibly after intermediate increases. Stop if the proof assumes a second exact row, uses only a finite list of scalar tests, or simply reverses a known construction. The three-bridge restriction is a test of a mechanism. A successful argument here would still need a way to treat arbitrary bridge number.
+**Motivation for that test.** I would spend the next effort on extracting a geometric operation from cancellations in the full polynomial. Before trying to decrease a number, check whether presentations of the unknot can make that number arbitrarily large. The test is whether a move can be selected from a complicated input and justified to improve it, possibly after intermediate increases. Stop if the proof assumes a second exact row, uses only a finite list of scalar tests, or simply reverses a known construction. The three-bridge restriction is a test of a mechanism. A successful argument here would still need a way to treat arbitrary bridge number.
 
 **Success conditions.** An orbit obstruction on an actual knot of polynomial one would prove nontriviality. A genuine vector collision can instead be certified by different disk sets. An argument that the desired presentation always exists would leave Kwon's question. Even resolving both would leave the passage to arbitrary bridge number. This is a way to attack the loss of information in closing strands, and an independent opportunity to disprove detection. It is not an estimate that a solution is close.
 
@@ -94,7 +122,7 @@ The control in §300.4 defeats any proposed proof using a fixed number of Taylor
 
 Set aside further cover calculations unless there is an exact candidate or a mechanism connecting the ordinary polynomial to the missing geometric information. An exact vector identity with a nonzero branch class would disprove detection. A proof of vanishing for those classes alone would still start from a stronger hypothesis than the one in the conjecture.
 
-## What to try next
+## Earlier proposal on the cost of finite tests
 
 **Find out whether the cost of passing the tests must grow.** [§303](sections/move-lift.tex) gives a proposed alternative reaching the original conjecture. At stage $j$, require equality to one in $(\mathbb Z/j!\mathbb Z)[q]/(q^{j!}-1)$. Also require that for some even $P\le j/2$, the knot cannot be unknotted using isotopy and insertions or deletions of $P$ half twists. The cost $b_j$ is the least number of independent cycles in any smoothing graph of such a knot.
 

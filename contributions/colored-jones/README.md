@@ -10,6 +10,8 @@ Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wro
 
 [§306](sections/cut-signs.tex) gives a geometric consequence of ordinary Jones equality under an explicit sign condition on a diagram. [§307](sections/cut-freeze.tex) fixes the sums of parallel twist lengths on the resulting cycle. The disk calculation takes place in the four-ball. See the [review questions](REVIEW.md) for the difference between this and simplifying the knot.
 
+[§308](sections/cut-ports.tex) obtains a simplification in the three-sphere under additional hypotheses. A pair of twist slots records the cycle's intersections. The minimum genus of a surface through prescribed pieces measures an obstruction to moving twists between them. Neither the required signs nor a sphere have been obtained in general. The [checkpoint](CHECKPOINT.md) explains why we are stopping this line at that distinction.
+
 [§300](sections/cup-covers.tex) compares two covers of a link exterior. A single failed test under the exact closing-arc identity would produce a nontrivial Jones-one knot. The construction in the last subsection explains why fixed Taylor precision at both signs of one is insufficient for that test. It does not satisfy the exact identity.
 
 [§301](sections/cup-paths.tex) tracks all meridians separately after filling. With $m$ pairs, order $m-1$ at one suffices for the branched-cover calculation and is sharp. At the same precision the exterior can lose homology. Both statements concern the whole vector. [Scope and stop condition](CHECKPOINT.md) · [Lean and paper checks](REVIEW.md).
@@ -316,7 +318,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,028 declarations across 227 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,032 declarations across 228 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

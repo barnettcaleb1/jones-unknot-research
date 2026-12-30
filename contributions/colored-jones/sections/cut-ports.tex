@@ -1,0 +1,126 @@
+\papersection{When two twists can be moved across a sphere}{When two twists can be moved across a sphere}{cut-ports}
+\emph{We look for descent in the three-sphere. The second coefficient from the sign calculation selects two actual slots. Their transverse arcs, together with the core of a ribbon, prescribe the part of a separating surface inside a handlebody. The minimum genus outside this prescription is determined by a stable commutator length. Genus zero lets us delete a slot. A drawing on four vertices explains why even an exact constant Jones family can fail this test.}
+
+\Needspace{90pt}\subsection{1. Which move counts}\label{cut-ports-which-move-counts}
+
+Use the wiring, graph \(G\), dual \(H\) and rank \(D=s+1-k\) of \hyperref[note-cut-signs]{the sign calculation (\S\ref*{note-cut-signs})}. If there is a nontrivial knot with \(V=1\), minimize \((D,s)\) in lexicographic order over all its possible witnesses, including different knots. We may change the knot if we preserve nontriviality and the polynomial. We will use this freedom once.
+
+A slot of length zero can be erased, keeping the straight connection. The turnback count then drops by one between distinct disks and increases by one on a loop. In the second case use the orientability of the untwisted ribbon from the sign calculation. The new graph is connected since the diagram is a knot. Thus \(s\) falls and \(D\) stays fixed or falls by two.
+
+Suppose a sphere cuts the knot in two pairs, each on an actual transverse section of a different twist strip. Require the \textbf{arcs} joining the pairs across their strips on the sphere, with the local product structure of a transverse cut. We can transfer any number of half twists from one slot to the other. Signs in local coordinates depend on the markings. The proof needs only that the length of the first slot can be set to zero.
+
+Indeed place the two arcs in small polar disks as diameters. A rotation of the sphere through a half turn around the polar axis exchanges both pairs. On the punctured sphere it equals the product of the polar half twists in opposite local senses. One can interpolate the angle to zero through the empty annular region, keeping the rotation near both pairs throughout the interpolation. Inserting that mapping cylinder in the collar therefore amounts to inserting the two twists in the strips, with no change elsewhere. Even transfers give isotopy. Odd transfers give Conway mutation. The three pairings of four points are fixed by the double transposition, so the result is a knot. Mutation preserves its Jones polynomial and preserves unknot status in both directions. See \href{https://www.liverpool.ac.uk/~su14/papers/mutantchapter.pdf\#page=7}{Morton, Theorem 4} and \href{https://www.liverpool.ac.uk/~su14/papers/mutantchapter.pdf\#page=11}{Section 4}. In particular a minimal witness has no such sphere.
+
+For just one pair on a sphere, twisting can at most reverse a connected summand. Cap each of the two arcs in its ball to see this from the connected sum description. Reversal preserves the polynomial, and a sum is trivial exactly when both summands are trivial. This also suffices for erasure.
+
+Consequently \(G\) has no bridges or two-edge cuts. Expand its vertices back to their turnback circles. A minimal cut of size one or two stays a minimal cut of the plane graph of circles and markers because each expanded vertex is connected. The dual circuit gives a simple separating curve meeting just those markers once each. Thicken to a sphere with the specified transverse arcs, placing the twists away from the sections. Equivalently, \(H\) is simple. No lengths are zero.
+
+\Needspace{90pt}\subsection{2. Locating the two slots}\label{cut-ports-locating-the-two-slots}
+
+\textbf{Claim.} Take a minimal witness with \(D\ge3\). Suppose an allowed choice of signs has exactly two negative-edge components, counting isolated vertices. For the associated cycle \(C\) on its actual spanning surface \(S\), there are two distinct negative edges \(d,e\) outside \(C\) such that, for every binary cycle \(Z\), \[
+                       [C]\cdot_S [Z]=Z_d+Z_e .                     \tag{1}
+\] Here \(Z_i\) is traversal modulo two. The same conclusion holds on a nonminimal drawing with simple dual under the hypotheses giving (7) and (8) of \hyperref[note-cut-signs]{the sign calculation (\S\ref*{note-cut-signs})}. The existence of the sphere will give a simplification. Failure to find it by the prescribed cuts has no such implication.
+
+We first sharpen the graph estimate behind (8). For a connected simple graph \(P\) let \(a\) be a nonzero integral charge vector of sum zero. Use \(c(P)\) and \(E_P(a)\) of that calculation. Write a signed edge as the difference of its endpoint vectors.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(E_P(a)=1/2\), the vector is a signed bridge.
+\item
+  If \(E_P(a)=1\), it is the sum of two distinct signed edges.
+\end{itemize}
+
+For the second assertion, first take \(a=k({\bf1}_i-{\bf1}_j)\). The toggle formula forces \(|k|=1\) and \(c(P)=c(P^*)\), with \(P^*\) obtained by toggling \(ij\). Both graphs are connected. Delete and contract \(ij\) in the graph containing it. Equality forces the contraction with parallel pairs erased to be disconnected. Without a common neighbor of \(i,j\) no pair could disappear and the contraction would be connected. A two-edge path through a common neighbor gives the required expression.
+
+For all other vectors we prove at the same time \(E_P(a)\ge1\) and the assertion in case of equality. On trees use the half sum of squared subtree charges. The edge expansion with these charges is unique by removing leaves. For a cycle edge, deletion leaves the original vector, and contraction adds its two entries. If some such contraction does not give a unit endpoint difference, it cannot give zero either. For the deletion use induction. For connected contraction use induction or the toggle bound for a multiple of a difference. For disconnected contraction use nonnegativity of its split numerator. The identities \[
+       B=B_{\rm del}+2B_{\rm con},\qquad c=c_{\rm del}+2c_{\rm con},
+       \qquad B=cE\ \text{on connected graphs}
+\] from the sign calculation imply \(B\ge c\). Equality requires equality on deletion, which supplies the two edges.
+
+It remains to treat the case where every cycle edge contracts to a unit difference. The total absolute charge \(M\) is at least four. For each such edge with entries \(x,y\), \[
+                   M-|x|-|y|+|x+y|=2 .                             \tag{2}
+\] The entries are nonzero and opposite in sign. On any simple cycle the signs alternate, so it contains two disjoint edges. Add (2) for those edges. Since the four absolute values sum to at most \(M\), we have \(M\le4\), with equality forcing all four absolute values one and all others zero. This gives the expression. Every cycle edge must now lie in the same four-cycle, since it must join two opposite charges. Attached trees cancel out of the ratio. A bridge in such a tree must be present in a connected choice and yields the same factor two in the numerator and denominator, apart from splits cutting that bridge whose charge is zero. On the four-cycle \(c=|4(-2)^3+(-2)^4|=16\). Only the four singleton splits contribute, each with weight four. Thus \(E=1\) as required.
+
+Apply this to the four vectors \(f,g\) on the two sides of (8). Their energies sum to one. Either a single vector uses two edges or each of two vectors uses one. Reduce modulo two. For a potential \(u\) representing \(Z\), the total evaluation is \[
+     \sum_j (f_j+g_j)u_j
+            =\sum_{i\in C}m_i Z_i+\Omega(C,Z)\pmod 2 .
+\] This is the actual intersection pairing. The untwisted pairing is \(\Omega\), and each half twist adds one crossing for two passages through its strip. A signed edge evaluates to traversal of its dual marker. No cancellation of the two selected edges is possible, because \(C\) is nonzero and the binary intersection form of a connected surface with one boundary component is nonsingular, by capping. This proves (1).
+
+\Needspace{90pt}\subsection{3. A test in the three-sphere}\label{cut-ports-a-test-in-the-three-sphere}
+
+Take the normal interval neighborhood \(N\) of \(S\) and put \(X=S^3\setminus\operatorname{int} N\). Both are handlebodies. For \(N\) use the graph spine. For \(X\) keep neighborhoods of the cap disks and just the cores of the twisted bands. Cutting the lower ball along the disks gives balls, one per chamber. Shaving the markers off the boundary of the upper ball leaves another ball. They are joined along the windows of the projection sphere cut by the circles and markers, all disks because that plane graph is connected. Rounding the attachments gives the assertion.
+
+Inside \(N\) prescribe three disjoint surfaces. Take the normal intervals over \(C\), giving an annulus \(A\) by the zero twist total, and take the meridian disks over the transverse arcs at \(d,e\). The three cuts have precisely one nonzero relation in binary relative homology, their sum. Indeed (1) gives this relation by intersection duality, and the two edge coordinates are independent since \(H\) is simple. Thus the cuts leave exactly two regions, each incident on each cut. To see this, a subset of the cuts bounds modulo two precisely when it is a cut in the graph of complementary regions. Equivalently color by parity of crossings from a base point. A connected graph on \(p\) regions has cut space of dimension \(p-1\).
+
+Orient the three surfaces as the cut faces of one region. Their four boundary circles, with simultaneous reversal if needed, bound the part of that region on \(\partial X\). Write \(\gamma_+,\gamma_-\) for the annular circles and \(\mu_d,\mu_e\) for the meridians. The latter are independent even modulo two in \(H_1(X)\), by linking with cycles in \(N\). Let \(b\) be the number of \(\gamma\) circles nullhomotopic in \(X\), at most one by this independence. Let \(\Gamma\) be the remaining oriented multicurve, including the meridians.
+
+Consider connected closed embedded surfaces in the three-sphere meeting \(N\) in exactly the prescribed three pieces, with collars understood. There is at least one, by pushing the part of the region boundary on \(\partial X\) into \(X\) and using the region graph argument below. For any such surface the orientations agree up to simultaneous reversal because the surface separates and the two regions of \(N\) are connected.
+
+\textbf{Genus formula.} The least genus of these surfaces is \[
+                g_{\min}=\operatorname{scl}_X(\Gamma)-b/2 .         \tag{3}
+\] Here stable commutator length takes the infimum of \(\chi_-(F)/(2n)\) over oriented surfaces mapping to \(X\) with boundary mapping to the loops of \(\Gamma\) in total degree \(n>0\) on each. The complexity \(\chi_-\) sums the negative parts of Euler characteristic component by component. In particular a minimal witness requires \[
+                     2\operatorname{scl}_X(\Gamma)\ge b+2 .        \tag{4}
+\] The boundary knot can be pushed just inside \(N\) so that the two disks cut its two pairs of strands and the annulus misses it. Thus genus zero supplies exactly the sphere of subsection 1. This conclusion tests the specified pieces. A sphere with other intersections with \(N\) may still exist.
+
+Here are the details of (3). We adapt \href{https://people.dm.unipi.it/frigerio/files/scl.pdf\#page=98}{Calegari, Proposition 4.4} from a single loop to this multicurve. The minimum \(\chi_-\) of properly embedded oriented surfaces in \(X\) with exact boundary \(\Gamma\) is \(2\operatorname{scl}_X(\Gamma)\). One inequality uses \(n=1\). For the other, double \(X\) along disjoint annular neighborhoods of the circles of \(\Gamma\). Call the result \(Y\). The seams are incompressible since the loops are nontrivial in a free group. Since \(H_2(X)=0\), Mayer--Vietoris identifies \(H_2(Y)\) with the kernel of the map from the first homology of the seams to the two copies of \(H_1(X)\). The vector of ones in the chosen orientations gives an integral class \(\alpha\), by the total boundary relation. Individual loops need not be nullhomologous.
+
+Double a mapped surface from the definition along its boundary to represent \(n\alpha\). By \href{https://people.dm.unipi.it/frigerio/files/scl.pdf\#page=98}{Gabai's norm theorem as stated in Calegari, Theorem 4.3}, the Thurston norm on absolute classes is half the simplicial norm. The simplicial norm of a closed surface is twice its negative Euler complexity. Hence \[
+                n\|\alpha\|_T\le 2\chi_-(F).
+\] Take an embedded norm minimizer for \(\alpha\) transverse to the seams. Remove inessential intersection circles by surgery on innermost seam disks. This preserves the class and cannot increase the norm. Cutting along the remaining circles produces no disk with essential boundary on a seam, by incompressibility. Thus one half has complexity at most \(\|\alpha\|_T/2\). On each seam it has signed count one. Join adjacent oppositely oriented copies by annuli in the collar until just one remains. No disk is created and complexity does not increase. Discard closed components. This proves the embedded minimum assertion.
+
+Add any trivial boundary circle back by a disk, using Dehn's lemma. Make the disk disjoint from the minimizing surface by innermost-circle surgery on the surface and discard closed components. Essential boundary loops cannot bound disk components. The resulting exterior Euler characteristic is \(b-2\operatorname{scl}_X(\Gamma)\). No exterior filling without closed components can do better. Only the trivial boundary circle can supply a disk, and capping it by a mapped disk if necessary gives an admissible surface for \(\Gamma\) with no increase of negative complexity.
+
+Glue to the annulus and the two disks. Each closed component separates in the three-sphere. Its pieces inside \(N\) therefore give a nonzero binary relation, since no closed exterior component was kept. The only relation uses all three pieces, so the result is connected. Its Euler characteristic gives (3).
+
+\Needspace{90pt}\subsection{4. A case with an actual move}\label{cut-ports-a-case-with-an-actual-move}
+
+Suppose that, on traversing \(C\), the sequence of signed individual half twists alternates cyclically. In particular all strips there have length of absolute value one. This configuration is impossible in the minimal witness.
+
+Color the two regions of \(N\) cut as above. On the knot remove the two short braids in slots \(d,e\) for the moment. At either end of either missing braid the two incoming ends have the same color. The opposite ends have the other color. At a strip away from \(C\) and the two missing braids, both strands have the same color. Along \(C\) they have different colors, being on opposite sides of the core.
+
+Travel around the core on its chamber sphere. In a disk the two local sides keep their order from one attachment to the next, using left and right relative to travel. This holds also at a disk with bands from another chamber, by following an arc through the disk interior. Each half twist exchanges the two side colors. Reversing the direction of travel exchanges both ends and both side names, leaving the choice of overpassing side for a given crossing sign unchanged. Therefore alternation makes the overpassing color the same at every mixed crossing.
+
+Lift that color into the upper half-space and the other into the lower half-space. This realizes the same diagram, retaining all crossing orders within each color. In the two missing rectangles take both strands monotonically from one height to the other, with small local height differences to realize their prescribed overpasses. Leave a straight transverse interval between crossings at height zero. The separating plane completed at infinity now contains the two transverse sections. Subsection 1 applies. This construction does not require the separating sphere to meet \(N\) only in the three prescribed pieces.
+
+\Needspace{90pt}\subsection{5. A control with a constant polynomial}\label{cut-ports-a-control-with-a-constant-polynomial}
+
+The following warning concerns the stronger requirement on how the sphere meets \(N\). Take a planar tetrahedral graph, so the dual is also tetrahedral. Specify the lengths in dual order by \[
+   (m_{12},m_{34},m_{13},m_{14},m_{23},m_{24})=(50,-41,6,-5,-5,4).
+\] The odd lengths in the dual form a spanning tree, giving a knot by the binary argument in \hyperref[note-cut-freeze]{the fourth-order test (\S\ref*{note-cut-freeze})}. Its determinant is one. Indeed the two internal lengths contribute \(-50+41\) to the signed tree sum, while the four cross triples sum to \(10\). Give \(12,34\) negative auxiliary signs. A row using just one has absolute total at least \(41-20>7=2D+1\). The cross edges make \(C\), of total length zero. Both sides have unit endpoint charges from \(f\), with \(\Omega=0\). Thus the two marked edges are \(12,34\).
+
+In fact all opposite full twists at those two slots preserve the whole Jones polynomial. To see what they preserve, write \(q=-t\), \(Q=\delta^2=2-q-q^{-1}\) and \(w_i=q^{m_i}-1\). Dividing the state expansion by the product of the \(x_i\) gives, by planarity, \[
+                  F=\sum_{U\subseteq E}Q^{c_H(U)-1}\prod_{i\in U}w_i ,
+\] where \(c_H(U)\) counts components with all vertices retained. The coefficient of \(w_{12}\) alone as a polynomial in \(w_{12},w_{34}\) is \(Q\). Contract \(12\) and combine the two parallel pairs to obtain a path with lengths \(1,-1\). Its sum is \((Q-1+q)(Q-1+q^{-1})=Q\). The same holds for \(34\). Contracting both leaves total zero between two vertices, again giving \(Q\). Thus \[
+                  F=F_0+Q(q^9-1),\qquad
+      QF_0=\prod_{i\in C}(Q+w_i)+(Q-1)\prod_{i\in C}w_i .
+\] Here \(F_0\) is deletion of both edges, and the second equality follows by separating the full four-cycle from its forests. This proves constancy up to a monomial. Normalization removes any ambiguity, since knot polynomials take value one and derivative zero at one. The first product has extreme powers \(-12,12\) with coefficient one at each. The second term and \(Q^2(q^9-1)\) lie strictly inside. Thus \(QF\) has span 24, whereas the unknot would give span five from \(\delta^5\).
+
+Neither annular push can pair to a meridian by an annulus in \(X\). Here the spine of \(X\) has upper and lower vertices joined by one edge per window of the plane graph. Record traversals between the balls. A meridian has cyclically reduced length two. Above each strip of \(C\) the normal turns through \(|m_i|\) half turns, so either push passes alternately through the two incident windows that many times. This can be seen by taking the disks flat and starting the transverse normal vertically. It crosses the projection plane once in each half turn. This is the face reading used for state surfaces in \href{https://users.monash.edu/~jpurcell/papers/FiberedStateSurface.pdf\#page=9}{Girão and Purcell, Section 4}, here read directly on a two-sided curve.
+
+At a junction the successive window pairs are distinct. At most one letter from each can cancel there, because cancellation of two requires the same unordered pair. Each block starts with at least four letters. Consequently none can disappear, and both cyclic words have length at least \(20-8=12\). In particular \(b=0\). If the prescribed genus were zero, the four essential circles would have to bound two annuli by (3) and the embedded minimum assertion. The two meridians cannot pair together by independence. Pairing to an annular push contradicts cyclic length. This is a knot where a constant twist family, determinant one and the charge constraint all hold while the prescribed sphere fails. It is not a Jones-one knot.
+
+\Needspace{90pt}\subsection{6. Can one arrange the signs for free?}\label{cut-ports-can-one-arrange-the-signs-for-free}
+
+There is an obstruction even before the sphere test. Here is a precise limit on attempts to arrange signs by a change of presentation that works uniformly over the old twist parameters.
+
+Use the state polynomial \(T\) of \hyperref[note-cut-signs]{the sign calculation (\S\ref*{note-cut-signs})}, and suppose \(H\) simple. Let \(L\) be an integral matrix with a row per slot. For a sign choice \(\eta\) with at least one negative edge, let \(r+1\) be the number of negative components, isolated vertices included. Collapse the components and let \(B_\eta\) be a reduced incidence matrix of the resulting multigraph, retaining zero columns for internal edges. Consider \[
+             T(\eta x z^L,t)=T(x z^L,t),                           \tag{5}
+\] where \(z\) is a list of independent variables and each row gives a Laurent monomial. This is equivalent to the sign identity at all full twist changes \(m+2Ly\) by Laurent interpolation at \(z_j=t^{-2y_j}\).
+
+\textbf{Obstruction.} For \(r=0\) equality (5) is impossible. For \(r>0\) it requires \[
+              \operatorname{rank}_{\mathbb F_2}(B_\eta L)<r.         \tag{6}
+\] In particular, if the original reduced incidence matrix \(B\) of \(H\) has \(BL\) of full row rank modulo two, no nonempty negative graph works.
+
+Specialize \(t=-1\) with \(z_j=e^{-u_j}\). The powers of \(\delta\) in \(T\) are even. After division by the product of slot variables, precisely the connected spanning choices on \(H\) survive. On the unsigned side this gives order at least \(D\) in the \(u_j\). On the signed side the degree \(r\) term is \[
+     \left(\prod_i C_{P_i}(-2)\right)
+                      \sum_{\text{trees }R}\prod_{e\in R}(Lu)_e ,   \tag{7}
+\] where the trees are on the collapsed graph, and \(P_i\) are the connected simple negative components. A choice with just \(r\) edges of positive sign must already connect each negative component internally at order zero. This gives (7). The divisions use units, so equality forces this expression to vanish as \(r<D\). The scalar is nonzero over the integers. For \(r=0\) the tree factor is one.
+
+For \(r>0\) divide out the scalar \textbf{before} reducing modulo two. The coefficient of each square-free product of \(r\) distinct variables in the tree factor modulo two is the corresponding maximal minor of \(B_\eta L\). Indeed determinants equal permanents there. Expand the minor by Cauchy--Binet and use that the incidence minor is one precisely for trees. This proves (6). The rows of \(B_\eta\) are independent linear combinations of the rows of \(B\) by summing vertex rows in each block other than the one with the omitted vertex.
+
+For example, suppose a new presentation of the \textbf{same rank} \(D\) carries all old full twists \(y\) by \(Ly\), preserving the ordinary knot polynomial for every \(y\). Clear the common \(\delta^D\) in the two writhe formulas and interpolate as above. The new unsigned \(T\) restricted by \(L\) equals the old unsigned \(T\) times a Laurent monomial unit, including the shift of the parallel writhe. At \(t=-1\) their degree \(D\) terms in \(u\) are therefore the tree polynomials up to sign. For the old presentation at least one square-free coefficient is one modulo two, by taking any spanning tree of its connected dual. Thus the new \(BL\) has full row rank, and (5) cannot hold on the whole family. In particular no freely variable twist direction in the new presentation that works for \textbf{every} old assignment can supply the needed signs. Indeed if that direction is \(v\), specialize the line identity of the sign calculation at a primitive third root in \(t\) with the extra variable still free. Both state polynomials there are identically one, so the writhe exponent \(3P\cdot v/2\) vanishes. Now set the extra variable to \(-1\) before specializing \(t\) to obtain (5) with signs \((-1)^{v_i}\).
+
+This rules out a uniform source of signs at unchanged rank. It does not exclude signs caused by the particular cancellation \(V=1\). For \(r=1\) even one independent full twist on any edge of \(C\) breaks (5). At fixed \(t=-1\) its linear coefficient in the extra parameter is nonzero. Conversely any placement of signs forced solely by a twist identity valid for every knot in a family risks explaining constancy alone, as in subsection 5.
+
+The result uses the project's connected subgraph calculation and the idea of retaining old twist variables during a change of presentation. The companion formal proof checks (2) on a triangle and the full signed incidence conclusion from two disjoint edges in its exceptional case. The induction, the geometry, the norm comparison and (6) are paper arguments. We do not know how to obtain a useful sign on a minimal witness or to force genus zero without the extra diagram hypothesis.

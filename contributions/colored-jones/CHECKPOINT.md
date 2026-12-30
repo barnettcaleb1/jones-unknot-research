@@ -2,6 +2,20 @@
 
 **Decision, 30 December 2026.** The goal remains a proof or a verified counterexample for knots in the three-sphere. We have neither. Much of the paper explains what follows *after* acquiring more information than one Jones polynomial. The immediate question is where that additional information could come from.
 
+## A stricter checkpoint after testing the proposed descent
+
+The December audit was right about the principal risk. An implication about more information than $V_K$ can be difficult and true while leaving the original problem unchanged. Even the present criterion in [§308](sections/cut-ports.tex) is conditional. This is how to judge the next attempt.
+
+| Proposed advance | What it must deliver | What would make me stop |
+|---|---|---|
+| Positive proof | Start with **one** knot with $V=1$. Force a simplification preserving both $V=1$ and nontriviality, or exclude a minimal witness by a contradiction. | The argument assumes a long twist, a second color, or a family identity without obtaining it. |
+| Negative proof | Construct an exact loss of information in an ordinary Jones tangle vector that can be closed to an unknot on one side and a knot with a certified obstruction on the other. | The discrepancy only survives in a formal skein module or the equality holds in every requested finite approximation with the diagram changing each time. |
+| Verification | Test the strongest implication on a control that satisfies every input except the one purported to do the work. Formalize the step that could fail. | The formal argument starts by assuming the missing implication. |
+
+**Priority.** The next question is how to use exact cancellation even when *every slot has length one*. A minimal witness may have that form. Stop expanding the sign calculation until there is a source of information in this case. In parallel an exact collision of closing-arc vectors with different extending colorings would justify reopening the disproof direction. Neither an additional upper bound on a stronger invariant nor a new test through a fixed order clears either threshold.
+
+The degree of review matters. The correction record is internal. Machine checks of named lemmas do not certify the diagram arguments. Keep the single manuscript as a record of substantial changes. Do not measure closeness to a proof by the size of the paper, the number of formal statements or the number of completed cases.
+
 ## What would count as progress
 
 The [introduction](opening.tex) gives two routes. Fix the reduced, zero-framed convention and write $J_2=V$.
@@ -60,7 +74,13 @@ When there are exactly two components and the smoothing rank is at least two, th
 
 **What is still missing.** The algebra does not ensure a useful sign change. In a one-crossing-per-slot drawing all coordinate rows are short, so the test is silent. And the disk supplied by the annulus can meet other bands in the three-sphere. Even a disk in the exterior would simplify the surface, leaving the knot itself unchanged unless the simpler surface supports a further step.
 
-**Decision.** The next proof attempt must address coverage or descent. Can one select a diagram from exact equality on which the disk avoids the other bands and compression returns a surface of the type used in §303 with strictly smaller rank? Any proposed presentation change must still work on a knot that has no long twists to begin with. Artificial pairs of inverse twists can manufacture a zero sum without reducing the original rank. On the disproof side an exact identity and an independent coloring obstruction remain decisive. Do not spend a round extending the calculation from two to three components unless it removes one of these obstacles.
+### A move and a reason to stop here
+
+[§308](sections/cut-ports.tex) addresses descent directly. After minimizing rank and slot count, at rank at least three the two-component condition forces the binary intersections with the cycle to be recorded by just two actual twist slots. If individual signed half twists around the cycle alternate, the two groups of arcs separate by height. A sphere allows us to move twists from one slot into the other and erase a slot. Odd transfers can change the knot by mutation. The argument is valid for a minimum over **all** counterexamples.
+
+There is a second, independent test for this move. Fix the two transverse disks and the annulus over the cycle inside a neighborhood of the surface. In the complementary handlebody the least genus completing these pieces is the stable commutator length of their oriented essential boundaries minus half the number of trivial boundary loops. Genus zero is sufficient for the move. The tetrahedral diagram in §308.5 has determinant one and a whole constant Jones family, yet this prescribed genus is positive. The constant polynomial differs from one.
+
+The last obstruction in §308 uses the mixed coefficients of a spanning-tree polynomial modulo two. No change of presentation retaining the same rank and all independent old twist parameters can give the nontrivial sign identity uniformly. A uniform method for adding inverse twists misses the issue. The diagram needs information specific to its actual polynomial. This leaves **both coverage and general descent open**.
 
 ### Controls on other routes
 

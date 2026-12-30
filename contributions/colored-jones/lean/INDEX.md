@@ -2,7 +2,7 @@
 
 [Proof boundaries](../REVIEW.md) · [Build instructions](../README.md#reproduce-the-checks) · [Axiom transcript](audit.txt)
 
-1096 selected declarations in 240 modules. Each name links to its statement. Read the surrounding section variables and hypotheses before applying a result to a knot. The middle column lists direct imports from this companion only.
+1101 selected declarations in 241 modules. Each name links to its statement. Read the surrounding section variables and hypotheses before applying a result to a knot. The middle column lists direct imports from this companion only.
 
 For a machine-readable copy with line numbers, imports and axiom dependencies run `python3 index.py --json` here. Regenerate this page with `python3 index.py --write` after updating the transcript. The index check reads source and saved reports. Use `check.py` to recompile the proofs.
 
@@ -76,6 +76,7 @@ For a machine-readable copy with line numbers, imports and axiom dependencies ru
 | [Even](Even.lean)<br>At each step the first nonzero Taylor coefficient is p(n²) | — | [`Jones.Even.oneStep`](Even.lean#L31) · [`Jones.Even.tower`](Even.lean#L59) · [`Jones.Even.agreement`](Even.lean#L71) |
 | [ExceptionalRows](ExceptionalRows.lean)<br>Divided differences at the exceptional meridian | — | [`Jones.ExceptionalRows.step_invert`](ExceptionalRows.lean#L31) · [`Jones.ExceptionalRows.step_fiber`](ExceptionalRows.lean#L36) · [`Jones.ExceptionalRows.parameter`](ExceptionalRows.lean#L50) · [`Jones.ExceptionalRows.Lift.transfer`](ExceptionalRows.lean#L118) · [`Jones.ExceptionalRows.twist_depth`](ExceptionalRows.lean#L194) · [`Jones.ExceptionalRows.mirror_depth`](ExceptionalRows.lean#L206) |
 | [FarPair](FarPair.lean)<br>A reflected pair away from the top quartet | [DiagonalCapacity](DiagonalCapacity.lean) | [`Jones.FarPair.central_neighbor`](FarPair.lean#L17) · [`Jones.FarPair.near_matching`](FarPair.lean#L50) · [`Jones.FarPair.extremal_copy`](FarPair.lean#L72) |
+| [FibonacciCut](FibonacciCut.lean)<br>Six Fibonacci labels and a single vanishing channel | — | [`Jones.FibonacciCut.near_root`](FibonacciCut.lean#L16) · [`Jones.FibonacciCut.corner_bound`](FibonacciCut.lean#L27) · [`Jones.FibonacciCut.foot_bound`](FibonacciCut.lean#L38) · [`Jones.FibonacciCut.coordinate_lower`](FibonacciCut.lean#L53) · [`Jones.FibonacciCut.bidisk_contradiction`](FibonacciCut.lean#L69) |
 | [Filters](Filters.lean)<br>Transfer a scalar recurrence through an arbitrary finite shift filter | — | [`Jones.Filters.through`](Filters.lean#L34) · [`Jones.Filters.extract`](Filters.lean#L61) · [`Jones.Filters.transfer`](Filters.lean#L97) |
 | [FiniteTests](FiniteTests.lean)<br>A uniform cutoff for polynomial observations indexed by color and Taylor order | — | [`Jones.FiniteTests.rectangle`](FiniteTests.lean#L12) |
 | [FirstOrder](FirstOrder.lean)<br>The first order invisible at a prescribed set of colors | — | [`Jones.FirstOrder.zero_layer`](FirstOrder.lean#L19) · [`Jones.FirstOrder.kernel_line`](FirstOrder.lean#L32) · [`Jones.FirstOrder.sharp`](FirstOrder.lean#L56) · [`Jones.FirstOrder.propagate`](FirstOrder.lean#L82) · [`Jones.FirstOrder.boundary`](FirstOrder.lean#L99) · [`Jones.FirstOrder.sharp_profile`](FirstOrder.lean#L119) |

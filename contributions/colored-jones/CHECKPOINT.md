@@ -23,6 +23,12 @@ The two together give a sphere meeting the knot twice. Cutting it apart replaces
 
 The exact gap is easier to see on the unknot itself. At any chosen precision there are actual presentations indistinguishable from the reference at that precision, and the cost of recovering a single exact zero is unbounded. Here a block may use arbitrarily many of the specified passes on any two tracked labels. A new lower bound uses the distance to a plane in a projective ball at a different root of unity. The argument allows all previous approximants to be changed within their precision. It puts no lower bound on a method that makes a better choice at each step.
 
+### A test on actual marked arcs
+
+[§316](sections/fibonacci-cut.tex) proposes a geometric statement about the orbit of the closing arcs. It relies on [Ng's work on six Fibonacci labels](https://hexagonmath.org/pdf/2612.12609v1#page=1). An equality of two projective cup states at this one root would force their tangles to agree after inserting fifth powers of Dehn twists. The argument uses the incidence of actual boundary surfaces. A formal vector of the same norm would not give that incidence.
+
+For a six-end knot with Jones polynomial one, the next question at this root is concrete. Do the two marked halves admit a common cut into triples after these powers are allowed? If they do, the argument gives a standard presentation modulo the powers. A counterexample to that implication on an actual knot with the **whole polynomial** equal to one would refute detection, using the uniqueness of the bridge presentation of the unknot as in §314. Merely testing the value at one root cannot give such a counterexample. Even a positive answer leaves the problem of removing the powers. Prioritize the passage from one scalar to a common cut, and require an argument to distinguish the powers if it claims a result for actual isotopy.
+
 ### Where to spend the next effort
 
 Keep the target of one exact zero. Stop increasing Taylor order. Stop limiting the number of times a procedure needs to involve the third label. A useful next step would recover a coupled move from the input that shortens an intrinsic distance **and** controls the Laurent data left over. One possible falsifier is to keep the specialization in §315.8 fixed while moving the Laurent entries. If the proposed distance cannot see this motion, it needs a second control before it can support induction. An alternative result would be a certificate that an actual input cannot meet the required hyperplane even after unrestricted moves.

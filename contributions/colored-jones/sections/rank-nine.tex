@@ -1,0 +1,47 @@
+\papersection{Four occupied levels}{From four occupied levels to a genus-five obstruction}{rank-nine}
+Continue the proof of the \hyperref[note-rank-matching]{rank bound (\S\ref*{note-rank-matching})}. Suppose \(g\ge2\) and \(f(K)\le9\). Each top generator requires a quartet at \(A=g,g-1,1-g,-g\) on its own diagonal \(D=M-A\). Since \(r\le f(K)\) and the center has odd rank, there are at most two top generators.
+
+\Needspace{90pt}\subsection{1. Which arrows can be used together?}\label{rank-nine-which-arrows-can-be-used-together}
+
+Use the two-variable knot complex over \(\mathbb F_2[U,V]\) with gradings \(M,M-2A\). Equivalently keep the nonnegative quadrant in \href{https://arxiv.org/pdf/1705.01117v2\#page=7}{Zemke, §2, Definition 2.2}. Cancel constant differential pivots in homogeneous bases. Each nonzero entry is a single monomial by the two gradings, so a constant pivot is a unit. The elementary eliminations preserve the two filtrations. The remaining generators modulo \((U,V)\) are the hat knot Floer slots.
+
+For an entry \(P\to U^kV^l Q\) in the reduced differential \(\partial\), \[
+        k,l\ge0,\qquad k+l\ge1,\qquad
+        A(Q)-A(P)=k-l,\qquad D(Q)-D(P)=k+l-1.                 \tag{1}
+\] In particular \(D\) never decreases. On one diagonal a step changes \(A\) by one. The vertical differential (\(U=0,V=1\)) decreases \(A\) by \(l\) and has homology of dimension one, the hat homology of \(S^3\). Its horizontal counterpart exchanges the variables. The first maps of the two slice filtrations are conjugate by reflection of \(A\) at fixed \(D\), by \href{https://arxiv.org/pdf/math/0209056v4\#page=18}{Ozsváth and Szabó, §§3.4--3.5}. In one-dimensional bidegrees this identifies the presence of the two reflected length-one entries. We do not infer a similar entrywise identification in arbitrary length.
+
+On a quartet write \(X,Y,Y',X'\) in descending Alexander order. When these bidegrees are simple, the vertical arrows \(X\to Y\) and \(Y'\to X'\) cannot both occur. The second gives the horizontal \(Y\to UX\). With the first this gives a unique path \(X\to VY\to UVX\) in \(\partial^2 X\) since both steps preserve \(D\) and \(g\) is maximal.
+
+By \href{https://arxiv.org/html/2612.31249v1}{Wang, (3.5) and (6.3)}, the sum of the ranks of the length-one horizontal map out of the bottom degree and the vertical map into it, in the corresponding gradings, is at least the bottom dimension. For a single top and a simple neighboring bidegree, exactly one of the two vertical arrows occurs. We can take \(Y'\to X'\) by mirroring. Mirroring dualizes and reflects both gradings. It preserves all the rank hypotheses.
+
+\Needspace{90pt}\subsection{2. Two top generators}\label{rank-nine-two-top-generators}
+
+Their rows \(d<e\) must be distinct and adjacent by the capacity bound, since each contains four slots. The only remaining slot \(C\) is central. The vertical differential has rank four. Choose four disjoint entries by \hyperref[note-rank-escape]{the matching lemma (\S\ref*{note-rank-escape})}. At most one lies inside each quartet, and at most one touches \(C\). An entry between the two quartets must go from \(d\) to \(e\) and drop \(A\) by two. The only possibility is \(g=2\) and \(Y_d\to Y'_e\). Disjointness now forces \(Y'_d\to X'_d\) and \(X_e\to Y_e\). The remaining entry uses \(X_d\) or \(X'_e\) and \(C\). By dualizing if necessary take \(X_d\to C\), so \(D(C)=e\).
+
+The path \(Y_d\to UX_d\to UV^2 C\) must cancel. A second intermediate at \(d\) would have to be at Alexander level zero, absent on \(d\). An intermediate at \(e\) mapping to \(C\) would have to be \(Y_e\) or \(Y'_e\). Neither can map to \(C\). The vertical arrow out of \(X_e\) and the reflected horizontal arrow out of \(X'_e\) would then give a unique path to a translate of \(C\) on that row. This contradicts \(\partial^2=0\).
+
+\Needspace{90pt}\subsection{3. One top generator}\label{rank-nine-one-top-generator}
+
+Let its row be \(p\). Additional slots at positive \(A\) come with reflected partners on their own row. None can be on \(p\), since six slots there violate capacity. Any other such row must be \(p\pm1\). There are at most two additional positive slots. The two required top indices \(g,g-1\) include one odd index. The vanishing odd-index sum from §225 forces exactly one extra odd index \(b\). Denote the extra even one by \(c\), using \(c=0\) if absent. The second moment gives \[
+       b^2-c^2=(-1)^{g+1}(2g-1),\qquad b,c\le g-1.           \tag{2}
+\] Indeed, at \(g,g-1\) the signs are opposite, and the other positive slots have opposite diagonal parity to \(p\).
+
+Put \(x=\max(b,c)\) and \(y=\min(b,c)\). The odd gap \(x-y\) is at least three since gap one would give \(x+y=2g-1\). Consequently \(g\ge5\), and \[
+ 0\le(x-y-3)(x+y-3)=2g+8-6x .
+\] Thus \(x\le g-4\) except possibly at \(g=5,6\). There \(x\le3\) and (2) leaves only \(g=5,b=3,c=0\). In particular the neighboring bidegrees of the top quartet really are simple.
+
+Take the mirror choice of §226.1. The entry \(Y'\to X'\) is a vertical pivot. Its source has no other vertical target because the only lower Alexander level is the simple bottom. Eliminating it therefore leaves the vertical submatrix on the other slots unchanged. In the remaining matrix \(X\to Y\) is absent. Neither \(X\) nor \(Y\) has any vertical contact with the additional noncentral slots when \(x\le g-4\), since the step to an adjacent row would have length two.
+
+At the exception, only \(X\to V^2 Z\) with \(A(Z)=3\) and \(D(Z)=p+1\) needs checking. It would give \(Y\to UX\to UV^2Z\). An intermediate is on \(p\) or \(p+1\). On \(p\) only \(X\) is possible. On \(p+1\) the last step into \(Z\) would have to start at \(A=2\) or \(4\), both absent on that row. Hence this entry also vanishes.
+
+If \(c>0\) there are seven residual slots and a disjoint matching of three vertical entries. Since \(X,Y\) can touch only the one central slot, the four inner slots at \(\pm x,\pm y\) must pair among themselves. The absolute change in \(A\) among these can be at most three by (1). Opposite signs of different magnitudes have distance \(x+y>3\), and a reflected pair on a common row cannot take a step of even length \(2x\) or \(2y\). Thus \(x\to y\) and \(-y\to -x\) are both required. Their strictly positive diagonal increases contradict reflection symmetry of the gradings.
+
+\Needspace{90pt}\subsection{4. The central slots}\label{rank-nine-the-central-slots}
+
+Now \(c=0\), \(b\ge3\) is odd and \(g=(b^2+1)/2\) is odd. Put \(D(Z)=D(Z')=p+e\) with \(e=\pm1\) for the extra pair at \(\pm b\). The four residual noncentral slots \(X,Y,Z,Z'\) have no vertical arrows between them. The center has either one or three slots. With just one, rank two in the five-dimensional residual space is impossible. With three, a matching of size three must connect all three central slots to distinct noncentral ones.
+
+The four possible center offsets from \(p\) are, in that order, \[
+                  g-1,\qquad g-2,\qquad e+b-1,\qquad e-b+1.    \tag{3}
+\] The last three are odd and at least two have absolute value greater than one. At most one distant odd slot is allowed by §225. Thus \(X\) must be matched, and \(b\ge5\) is impossible since then all three odd offsets are distant. We have \(b=3\), \(g=5\). Write \(C\) for the matched center at offset four. There is exactly one near odd center, at \(-e\). The other odd center could so far be at three or minus three.
+
+The term \(X\to V^5 C\) gives \(Y\to UX\to UV^5 C\). A second path has to start with \(Y\) mapping to the center at offset three. Indeed the other quartet entries and \(Z,Z'\) are excluded by (1), and a central target of \(Y\) has \(k+l=4+2k\), hence offset \(3+2k\). This forces a slot \(R\) at three and the entries \(Y\to V^4 R\), \(R\to UV C\). We finish by testing the resulting nine slots against basepoint exchange.

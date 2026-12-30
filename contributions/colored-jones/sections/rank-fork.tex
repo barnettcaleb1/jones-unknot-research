@@ -1,0 +1,60 @@
+\papersection{Basepoint exchange}{A local obstruction from basepoint exchange}{rank-fork}
+An ordinary symmetry of a knot Floer diagram is weaker than symmetry of the knot complex. The difference appears when two reflected paths merge. We give a local obstruction, then apply it to \hyperref[note-rank-nine]{the remaining rank-nine case (\S\ref*{note-rank-nine})}. We work in characteristic two.
+
+\Needspace{90pt}\subsection{1. The square after reduction}\label{rank-fork-the-square-after-reduction}
+
+Write \(d\) for the two-variable differential and \(\Phi=d_U,\Psi=d_V\) for the entrywise formal derivatives in a homogeneous basis. In \href{https://arxiv.org/pdf/1705.01117v2\#page=7}{Zemke, Definition 2.2, Theorem 1.5 and Lemma 2.8}, the basepoint exchange \(I\) is a skew chain map, switching \(U,V\) and the two gradings. It is a chain homotopy equivalence and \[
+            I^2=1+\Phi\Psi+dH+Hd.                              \tag{1}
+\] The filtered Laurent maps restrict to polynomial maps on the chosen quadrant. Use the homogeneous component of homotopy degree \((1,1)\) in \((M,M-2A)\). Reversing the derivative order does not change the homotopy class, by differentiating \(d^2=0\) once in each variable.
+
+Here is why (1) survives elimination. Write \(d'\) for the smaller differential, \(i,p\) for chain inclusion and projection, \(pi=1\) and \(ip=1+ds+sd\). Take \(I'=pIi\). The two copies of \(I\) in \(pIsIi\) restore linearity. Differentiating \(di=id'\) gives \(\Psi i+i\Psi'=di_V+i_Vd'\), and similarly for \(\Phi\). Thus the new square has homotopy \[
+             H'=pHi+pIsIi+p\Phi i_V+p i_U\Psi' .
+\] Indeed the first two terms transfer the old square, and the last two change \(p\Phi\Psi i\) into \(\Phi'\Psi'\). All maps here preserve the polynomial quadrant. This argument explains why it is legitimate to differentiate the reduced matrix itself.
+
+\Needspace{90pt}\subsection{2. A criterion on two columns}\label{rank-fork-a-criterion-on-two-columns}
+
+Only now put \(U=V=1\), and write \(F\) for the specialized \(I\). Suppose linearly independent vectors \(Z,C\) and vectors \(Y,Y',Z'\) obey \[
+\begin{aligned}
+ FC&=C,\\
+ FY&=Y'+aZ'+bC,& FY'&=Y+a'Z+b'C,\\
+ F^2Y&=Y+hC,& F^2Y'&=Y'+(1+h)C .
+\end{aligned}                                                   \tag{2}
+\] If \(a=a'=0\) this is impossible, as the two coefficients into \(C\) in the square are both \(b+b'\). It is still impossible if the extra pair satisfies \[
+               FZ=Z'+cC,\qquad FZ'=Z+c'C,\qquad F^2Z=Z.
+\] In fact \(c=c'\) by the last equation and \(a=a'\) by the \(Z\) coefficient of \(F^2Y\). The corrections \(ac'\) and \(a'c\) are equal.
+
+\textbf{Why the difference is one.} Consider reflected arrows of the following shape, for \(n\ge2\). \[
+\begin{aligned}
+ dY&=UX+V^{n-1}R,& dY'&=VX'+U^{n-1}R,\\
+ dX&=V^n C,& dX'&=U^n C,\qquad dR=UV C,\qquad dC=0 .
+\end{aligned}
+\] The matrix squares to zero and has the evident reflection. But \(\Phi\Psi\) evaluated at one sends \(Y\) to \((n-1)C\) and \(Y'\) to \(nC\). If \(H\) vanishes on \(X,Y,X',Y'\) and \(HR=hC\), the homotopy changes the two entries by the same amount. Interchange the names of the two branches when \(n\) is even. Thus an action with the triangular form in (2) and either of the indicated conditions on its extra terms is excluded. This criterion is local in the sense that only the displayed columns matter. Additional terms coming from other generators in these columns would require a new argument.
+
+\Needspace{90pt}\subsection{3. Application in genus five}\label{rank-fork-application-in-genus-five}
+
+Subtract \(p\) from every \(D\). The residual data before pivoting the vertical slice are \[
+\begin{array}{c|rrrrrrrrr}
+ &X&Y&X'&Y'&Z&Z'&R&C&L\\ \hline
+ A&5&4&-5&-4&3&-3&0&0&0\\
+ D-p&0&0&0&0&e&e&3&4&-e
+\end{array}
+\qquad e\in\{-1,1\}.
+\] Here \(L\) is the near central slot. We use the whole matrix, including terms involving both variables. For a homogeneous map of degree \((s,s)\), a possible entry \(P\to U^kV^l Q\) must satisfy \[
+ k+l=D(Q)-D(P)-s,\qquad k-l=A(Q)-A(P)
+\] with \(k,l\ge0\). For the skew map replace the difference in the second equation by \(A(Q)+A(P)\). Use \(s=-1,0,1\) for \(d,I,H\) respectively and require \(k+l>0\) for \(d\). These two equations determine the entries up to their scalar coefficients. The accompanying Lean proof gives the entire table of allowed triples for both signs.
+
+In particular \(HX=HY=HX'=HY'=0\) and \(HR=hC\). The only possible terms in \(IX,IX',IR,IC\) are respectively \(X',X,R,C\). They occur with coefficient one since \(I\) is invertible modulo \((U,V)\) on a reduced complex and the field is binary. Similarly \[
+ IY=Y'+aUZ'+bU^4C,\qquad IY'=Y+a'VZ+b'V^4C ,
+\] where \(a=a'=0\) for \(e=-1\). When \(e=1\) the allowed terms give \[
+ IZ=Z'+cU^3 C,\qquad IZ'=Z+c'V^3 C,\qquad HZ=HZ'=0 .
+\]
+
+The preceding section forced \(dY=UX+V^4R\), \(dR=UV C\) and \(dX=V^5C\). These are whole columns. For instance any additional term in \(dX\) would violate \(d^2Y=0\), and \(dC=0\) by degree. For \(e=1\) the only possible terms of \(dZ,dZ'\) are \(V^3R,U^3R\) respectively. Each would violate \(d^2=0\), so both columns vanish. In either sign, \(Id=dI\) on \(X,Y\) therefore forces \(dX'=U^5C\) and \(dY'=VX'+U^4R\). For \(e=-1\) this does not use any assertion about \(dZ,dZ'\).
+
+We have exactly the two branches of §227.2 with \(n=5\). For the positive sign (1) also yields \(F^2Z=Z\) since \(dZ=HZ=0\). The contradiction in (2) rules out both signs. This finishes the rank bound, since \(f(K)\) is odd by the plane pairing.
+
+\Needspace{90pt}\subsection{4. What the bound gives}\label{rank-fork-what-the-bound-gives}
+
+Subject to the quoted inputs, \textbf{Jones detects the unknot among knots of reduced binary Khovanov rank at most nine}. This result uses neither a condition on the homology of the double nor a bound on the number of crossings. In contrast to the rational obstruction in §224, it excludes every grading of rank nine for a nontrivial Jones-unit knot. The extra hypotheses of \hyperref[note-signed-jones]{the uniform comparison (\S\ref*{note-signed-jones})} over \(\mathbb F_2\) would raise eleven to fifteen, or to seventeen if the slope \(m\) there is even, since the rank is then \((-1)^m\) modulo eight.
+
+The central limitation is the cost of additional partners. Already at rank eleven, two extra slots of the parity of a quartet are compatible with adjacent matching. Another reflected pair may then enter the same row as the quartet. Neither the isolation argument nor the two-column obstruction forces a contradiction for general rank. A proof of Jones detection would have to control that extra freedom or supply a different obstruction.

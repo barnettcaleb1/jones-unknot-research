@@ -1,0 +1,47 @@
+\papersection{Diagonal comparison}{Comparing two differentials on the same diagonals}{rank-matching}
+\textbf{Proposed rank bound.} Let \(K\subset S^3\) be nontrivial with determinant one and second Conway coefficient zero. Write \(f(K)\) for the dimension of its reduced Khovanov homology over \(\mathbb F_2\). Then \[
+                         f(K)\ge 11.
+\] For genus one the bound is thirteen. In particular the result applies when \(V_K(t)=1\). This proposal depends on the spectral sequences below and on \href{https://arxiv.org/html/2612.31249v1}{Wang, v1, Theorem 1.1 and (6.3)}. We use the statements of the preprints as inputs. Their proofs have not been independently verified here.
+
+The argument has three steps. A single grading limits where the extra knot Floer generators can lie. The two filtrations of the knot complex then force a particular pattern in genus five. The pattern admits a symmetry of the underlying graded set, but the map realizing the symmetry must have a prescribed square up to homotopy. The last step uses that distinction.
+
+\Needspace{90pt}\subsection{1. Two pair counts}\label{rank-matching-two-pair-counts}
+
+Write \(\delta=q/2-h\) on reduced Khovanov homology and \(D=M-A\) on hat knot Floer homology, with Maslov and Alexander gradings \(M,A\). Use binary coefficients for both. A slot is one dimension in a specified grading. Let \(F,R\) count their slots by diagonal in that order. We allow a translation and, as needed for a mirror, a reflection of the entire first list. Such a change preserves adjacency.
+
+\begin{itemize}
+\tightlist
+\item
+  By \href{https://arxiv.org/pdf/2505.01914v1\#page=52}{Nahm, Corollary 11.17 and Remark 11.18}, use the reduced hat version for a marked knot. The second page is reduced Khovanov homology of its mirror. The differential of page \(k\) changes \((q,h)\) by \((2k-2,k)\) and thus lowers \(\delta\) by one. The target identifies the relative grading with \(M-A\). We obtain \(F=R+(1+x)P\) for some nonnegative Laurent polynomial \(P\).
+\item
+  By \href{https://arxiv.org/pdf/1508.07650v1}{Daemi, §1.4, Theorems 2, 3 and 4.9}, use the same mirror on the Khovanov side. The second page uses the reduced odd theory. In characteristic two it agrees with the reduced even theory and extending to the Novikov field preserves dimensions. The relation \(q_o=2(h-\delta_D)+1\) and differential degree one in \(\delta_D\) give adjacent cancellations. The double branched cover is an integral homology sphere because its first homology has order the determinant. Its plane Floer homology has dimension one by the torus formula in §1.4. Hence \(F=x^u+(1+x)B\) with \(B\) nonnegative.
+\end{itemize}
+
+Here \(F(1)=f(K)\) and \(R(1)=r\) is the binary knot Floer rank. We are comparing lists of dimensions, with no compatibility assumed between the maps and no common absolute grading on their targets.
+
+\textbf{Comparison.} With \(\|\cdot\|_1\) the sum of the absolute coefficients, \[
+ f(K)\ \ge\ \frac{r+1}{2}
+       +\min_{(-1)^u=R(-1)}
+                   \left\|\frac{R(x)-x^u}{1+x}\right\|_1 .
+\] Indeed the quotient is \(B-P\) for the actual shift, and \(B(1)+P(1)=f(K)-(r+1)/2\). For a prescribed admissible \(u\), taking the positive and negative parts of the quotient as \(B\) and \(P\) gives equality at the level of these two abstract pair counts. This explains why the grading shifts and the extra geometric inputs matter.
+
+\Needspace{90pt}\subsection{2. A bound on nonconsecutive rows}\label{rank-matching-a-bound-on-nonconsecutive-rows}
+
+Pair all but one slot of \(F\) across adjacent rows as above. Any set \(S\) of slots supported on mutually nonconsecutive rows satisfies \[
+                         2|S|\le f(K)+1 .
+\] Every matched slot of \(S\) has a different partner outside \(S\). One slot at most lacks a partner. The bound also applies to subsets selected from \(R\), since \(R\le F\) coefficientwise.
+
+For example, suppose \(g=g(K)\ge2\). If \(m\) top Alexander generators are on a set of nonconsecutive diagonals, then \(f(K)\ge 8m-1\). Indeed each requires a slot in \(A=g-1\) on the same diagonal by Wang's Theorem 1.1. Conjugation gives their two partners in \(A=1-g,-g\). These are four distinct levels, counted with multiplicities.
+
+In particular, if \(f(K)\le9\) and four slots occupy a row \(p\), at most one further slot has the parity of \(p\). At most one slot of the other parity lies outside \(p\pm1\), since all such distant slots together with row \(p\) again form a set of nonconsecutive rows. Thus a repeated row other than \(p\) must be a neighbor. This restriction uses the full binary Khovanov rank even when \(r\) is smaller.
+
+\Needspace{90pt}\subsection{3. The two scalar inputs and genus one}\label{rank-matching-the-two-scalar-inputs-and-genus-one}
+
+Normalize \(\Delta(t)=a_0+\sum_{i>0}a_i(t^i+t^{-i})\) by \(\Delta(1)=1\). The \href{https://arxiv.org/pdf/math/0611025v2\#page=4}{classical determinant identities} give \(|V_K(-1)|=|\Delta(-1)|=\det K\). The sign at determinant one is fixed since \(\Delta(-1)\equiv1\bmod4\). The second Conway coefficient is \(\Delta''(1)/2\), and \href{https://doi.org/10.24546/E0034631}{H. Murakami, Theorem 2} gives \(V_K''(1)=-6\Delta''(1)/2\). Thus the Jones hypothesis gives the two assumptions of the rank bound. We will use \[
+       \sum_{i>0,\ i\ {\rm odd}}a_i=0,\qquad
+       \sum_{i>0} i^2 a_i=0 .
+\]
+
+We use the knot Floer Euler characteristic, conjugation \((M,A)\mapsto(M-2A,-A)\) and mirror duality of \href{https://arxiv.org/pdf/math/0209056v4\#page=18}{Ozsváth and Szabó}, and their \href{https://arxiv.org/pdf/math/0311496\#page=2}{genus detection theorem}. Thus the rank at \(A=0\) is odd, the extreme levels are \(\pm g\), and a slot at \((D,A)\) contributes \((-1)^{D+A}\) to \(a_A\) for \(A>0\).
+
+If \(g=1\), the second identity forces \(\Delta=1\). The top rank over the rationals is positive and even. Rank two would place the knot on \href{https://arxiv.org/pdf/2208.03307v2\#page=3}{Baldwin and Sivek's list, Theorem 1.2 and Table 1}, with determinant seven or nine. The top rank is therefore at least four, also over the binary field by universal coefficients. The odd central rank is at least five by Wang, giving \(r\ge13\). This settles genus one. The two remaining sections prove the general bound by contradiction for \(g\ge2\).

@@ -1,0 +1,99 @@
+\papersection{Multiplicity under twisting}{The completed axis under every twist}{aj-exceptional}
+\emph{The usual change of recurrence coordinates breaks down at the inner meridian \(-1\). Two divided differences retain an entire line of data there. A half twist translates the line by one. In particular, if one twist misses the completed-axis factor, trying another twist cannot recover it.}
+
+\Needspace{90pt}\subsection{1. A question about the minimum}\label{aj-exceptional-a-question-about-the-minimum}
+
+Use the signed, unreduced, zero-framed convention of \href{https://arxiv.org/pdf/2611.24826v1\#page=2}{Li, Li and Sun (LLS), v1, §§1--3}. Let \(f_S\) be the specialization at \(t=-1\) of the primitive minimal recurrence of the knot \(S\), viewed over \(\mathbb Q(M)\) with the shift \(L\) invertible. Write \[
+ Q_-(M,L)=L^2-(M^4-4M^2+1)L+M^4,\qquad
+ Q_+(M,L)=M^4 Q_-(M^{-1},L).
+\] These are the two versions of the completed-axis polynomial in \href{https://arxiv.org/pdf/2611.24826v1\#page=2}{LLS, Theorem 1.1}. Their theorem gives positive multiplicity and classical absence for the specified torus companions. \href{https://arxiv.org/pdf/2611.24826v1\#page=33}{LLS, §9} asks about intrinsic data, gluing and persistence more generally.
+
+\textbf{Multiplicity theorem.} For each knot \(C\) in the three-sphere there is a nonnegative integer \(e(C)\) such that \[
+  \operatorname{ord}_{Q_\epsilon} f_{W_{\epsilon,\ell}(C)}
+     = e(C)=e(C^*)\qquad(\ell\in\mathbb Z,\ \epsilon\in\{-,+\}),
+\] where the star means mirror. Formula (2) below computes this integer from the odd colors of \(C\) alone. In particular a single test, including the untwisted one, decides persistence of this particular factor throughout the marked family.
+
+This is a proposed partial answer about the quantum recurrence. We prove neither positivity for all nontrivial knots nor disjointness from their classical curves. The assertion is about the actual minimum. An arbitrary annihilator may contain extra copies.
+
+\Needspace{90pt}\subsection{2. Locating the divisor}\label{aj-exceptional-locating-the-divisor}
+
+Use \(q=t^4\), \(a=t^2\), \(x_i=a q^i\). Set \(g_i^{(\ell)}=q^{\ell i(i+1)}j_{C,2i+1}(q)\) with reduced input. Let \(D^{(\ell)}\) be the unique sequence satisfying \[
+ g_i^{(\ell)}=\sum_{j=0}^i
+  \frac{\prod_{r=0}^{j-1}(1-aq^rx_i)(1-aq^r/x_i)}
+       {\prod_{r=1}^j(1-q^r)}D_j^{(\ell)}.                          \tag{1}
+\] The diagonal is nonzero over \(\mathbb Q(t)\). By \hyperref[note-aj-correspondence]{the two interpolations (\S\ref*{note-aj-correspondence})}, subsection 2, these are the very coefficients of the outer Newton sum for the negative clasp. That step uses \href{https://arxiv.org/pdf/2611.24826v1\#page=8}{LLS (7)} and \href{https://arxiv.org/pdf/math/0508138v4\#page=5}{Zheng, v4, (2.9)} before any choice of torus input.
+
+With \(J=q^j\) and \(E\) shifting \(j\) forward, write \(\bar R\) for the commutative symbol of a Laurent row \(R\) at \(t=-1\). Use Laurent polynomial coefficients in \(t,J\) over \(\mathbb Q\) and allow negative shifts. Put \[
+ \begin{aligned}
+ p(J,E)&=(1+J)^2 E-(1-J),\\
+ \nu(D)&=\min_{RD=0\ {\rm on\ a\ tail}}\operatorname{ord}_{p}\bar R,
+       & e(C)&=\nu(D^{(0)}).
+ \end{aligned} \tag{2}
+\] Zero symbols have order infinity. The prime \(p\) is linear in \(E\) with coprime coefficients.
+
+For the outer sum put \(X=M^2\), \(K=X+X^{-1}\), \(J=(XL+1)/(X+L)\) and \(d=1-KJ+J^2\). Direct substitution gives \[
+ \begin{aligned}
+ p(J,1/d)&=\frac Jd[4+(J-1)(J+1-K)]\\
+ &=\frac{J(X+1)^2}{dX(X+L)^2}\,Q_-(M,L),\\
+ d&=-\frac{(X^2-1)^2 L}{X(X+L)^2}.
+ \end{aligned}                                                      \tag{3}
+\] The discriminant of \(Q_-\) in \(L\) is \((X-1)^2(X^2-6X+1)\), nonsquare even over \(\mathbb C(M)\) by the simple zeros of the last factor in \(M\). All prefactors are units at this prime. Here \(J\) varies, since \(K=J+1+4/(J-1)\) varies. Thus the generic point maps to the generic point of \(p\), with order one by (3). Pullback preserves the exact order of every nonzero symbol.
+
+\textbf{Passing to primitive rows.} The minimum order at \(Q_-\) of the symbols of reduced satellite tail rows in \(X,L\) equals its multiplicity in the signed minimum. By \hyperref[note-aj-odd]{the odd-color argument (\S\ref*{note-aj-odd})}, subsection 1, every such symbol is a multiple of the primitive specialization over the meridian field. Conversely conjugate the primitive row by the quantum dimension and clear meridian denominators. The shift ratios reduce to one and the clearing factors are units at this horizontal prime. Split the resulting row as \(R_0(X,L)+M R_1(X,L)\). The even and odd color continuation and \(t\mapsto it\) argument in that subsection makes both parts relations. At least one attains the original order since their sum does and neither can have lower order.
+
+\textbf{Passing to the coefficients.} The proof of \hyperref[note-aj-newton]{Newton transport (\S\ref*{note-aj-newton})}, subsections 3 and 4, preserves this minimum, as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  From the outer sum to \(D\), take the sum with the inverted row and the difference times \(X-X^{-1}\). Inversion preserves \(Q_-\) up to a unit. At least one of the two invariant rows retains the exact order, since division by \(X-X^{-1}\) and addition recover twice the original row. Clearing in \(K\) uses polynomials with nonzero reduction, and killing finite initial errors uses factors reducing to \(K-2\). They are units at this prime. The symbol transported through the two lowering operators pulls back to the cleared symbol as a rational identity.
+\item
+  Conversely the forward shifts, coordinate monomials and factors reducing to powers of \(J-1\) used in that proof are units at \(p\). Clearing the resulting outer row uses denominators reducing to nonzero functions of \(X\). Equation (3) therefore preserves the order in this direction too.
+\end{itemize}
+
+We obtain \(\operatorname{ord}_{Q_-} f_{W_{-,\ell}(C)}=\nu(D^{(\ell)})\), including finiteness. This use of Newton transport is on the outer side only. Its inner meridian hypothesis would fail here.
+
+\Needspace{90pt}\subsection{3. A surface of divided differences}\label{aj-exceptional-a-surface-of-divided-differences}
+
+On the inner lattice let \(l\) shift \(i\), \(k=x+x^{-1}\), and put \[
+ B_r=b_r(x)(l-1)+b_r(x^{-1})(l^{-1}-1),\qquad
+ b_r(x)=-\frac{a x^{r+1}}{(1+ax)(x-x^{-1})}.
+\] This is the canceled inner coefficient of \hyperref[note-aj-newton]{Newton transport (\S\ref*{note-aj-newton})}, subsection 2. Use the three operators \(k,B_{-1},B_0\). A word row is a finite noncommutative polynomial in them over \(\mathbb Q[t^{\pm1}]\). Under (1) their partners acting on \(D\) are \[
+ aJ+a^{-1}J^{-1}-aJ^{-1}(1-J)E^{-1},\qquad -E,\qquad -aJE .
+\] At \(j=0\) the backward coefficient is zero. At \(i=0\) use the convention \(g_{-1}=g_0\) for the Newton action. Indeed \(x_{-1}=x_0^{-1}\), so the backward difference of every Newton basis polynomial vanishes there, and the simplified coefficients are regular at \(x_0=a\) over \(\mathbb Q(t)\). This proves compatibility at the endpoint, also for compositions since the interpolation is invertible.
+
+Write \(Z,T,U\) for the three symbols. They satisfy \[
+ \begin{aligned}
+ Z&=J+J^{-1}-(1-J)/(JE),\qquad T=-E,\qquad U=-JE,\\
+ \mathcal S&=\operatorname{Spec}\mathbb Q[Z,T,U]/(T^2-ZTU+U^2+T-U).
+ \end{aligned}
+\] The surface is integral by primitivity and linearity in \(Z\). Its open set \(TU\ne0\) is the Laurent torus, with \(J=U/T\) and \(E=-T\). Since \(Z+2=p/(JE)\) there, the exceptional prime extends to the line \[
+     Z=-2,\qquad T=s(1-s)/2,\qquad U=s(1+s)/2,\qquad s=T+U.         \tag{4}
+\] This parametrization follows from \((T+U)^2=U-T\). On the open set \(s=(J-1)/(J+1)\).
+
+\textbf{Intrinsic test.} For an input \(g\) let \(\mathcal I(g)\) be the ideal on \(\mathcal S\) generated by the symbols of all word rows killing \(g\) on a positive tail. For \(D\) defined by (1), \(\nu(D)\ge r\) if and only if \[
+                 \mathcal I(g)\subseteq (Z+2)^r .                  \tag{5}
+\] Here and below \((Z+2)^r\) denotes the ideal generated by the indicated power. Since the line is prime, divisibility by each power can be tested at its generic point. Indeed if a multiplier outside \((Z+2)\) clears one power, primality gives divisibility before clearing. Cancel and repeat.
+
+To prove (5), act on \(g\) with a word relation using the Newton convention. Its finitely many exceptional output entries are killed by left multiplication by the product of \(k-x_i-x_i^{-1}\) over those indices. Each reduces to \(Z-2\), equal to \(-4\) on (4). Now invert (1) exactly. This gives a tail row for \(D\) with the same order at the prime. Discarding the errors before inversion could have changed every later coefficient.
+
+Conversely take any tail row on \(D\). Shift forward far enough on the left to make all shifts nonnegative and to obtain an identity beginning at \(j=0\). Multiply by a power of \(J\) and then a further forward shift so that all monomials have the form \(J^b E^c\) with \(0\le b\le c\). By \(EJ=qJE\) each is a word in \(-E,-aJE\) up to a Laurent monomial unit. These operations leave the order at \(p\) unchanged and produce a word relation on \(g\) by (1). This proves (5), including for word expressions with the same operator but different presentations.
+
+\Needspace{90pt}\subsection{4. Translation and reflection}\label{aj-exceptional-translation-and-reflection}
+
+Set \(H_i=(-1)^i a^{i(i+1)}\), so \(H^{2\ell}g^{(0)}=g^{(\ell)}\). On a positive tail the backward and forward ratios are \(-a/x_i\) and \(-a x_i\). Conjugate the generators by this diagonal multiplier. The coefficient of the forward shift in \(H^{-1}B_r H\) is \(-a b_{r+1}(x)\), and likewise at the backward shift with \(x^{-1}\). The constant difference from \(-a B_{r+1}\) is \[
+              a\frac{x^{r+1}-x^{-r-1}}{x-x^{-1}}.
+\] Thus \(k\) is fixed and \[
+       (B_{-1},B_0)\longmapsto
+                 (-aB_0,\,a(1+B_{-1}-kB_0)).                      \tag{6}
+\] We used \(B_1=k B_0-B_{-1}\). This substitution is invertible over the coefficient ring by solving first for \(B_0\) and then for \(B_{-1}\). The ratio at the left endpoint would use \(H_{-1}=-H_0\) and need not preserve the reflected boundary. All uses of (6) are on tails, with the finite correction of subsection 3 before returning to (1).
+
+On the surface the substitution induces \[
+   F(Z,T,U)=(Z,-U,1+T-ZU),\qquad F^{-1}(Z,T,U)=(Z,U-1-ZT,-T).
+\] Direct substitution preserves the defining equation. On (4) it adds one to \(s\). A row on \(Hg\) pulls back to a row on \(g\), and the inverse substitution gives every such row. Thus \(F^*\mathcal I(Hg)=\mathcal I(g)\). This equality carries the whole ideal, including its behavior transverse to the line. Since \(F\) fixes \(Z\), condition (5) holds for \(Hg\) exactly when it holds for \(g\), at every order.
+
+For the mirror at twist zero invert \(t\) in the coefficients of the sequence, leaving the index fixed. This inverts \(a\) and \(x\). Directly \(b_r^{1/a}(x^{-1})=-a^{-1} b_{-r-1}^a(x)\) with the superscript indicating the parameter. On the surface the resulting involution is \[
+                 (Z,T,U)\longmapsto (Z,-U,-T).
+\] It negates \(s\) and again fixes \(Z\). This proves the asserted equality of multiplicities for negative clasp. Mirroring the entire satellite sends \(\ell\) to \(-\ell\) and \(M\) to \(M^{-1}\), with \(L\) unchanged by \href{https://arxiv.org/pdf/2611.24826v1\#page=30}{LLS (44)}. This gives the positive clasp.
+
+\textbf{Limit of the result.} Adding a polynomial in \(k\) to the untwisted odd input changes only finitely many Newton coefficients. Consequently it preserves \(e\). A finite Habiro expansion gives just such a polynomial since \(q^{2i+1}=x_i^2\) and the expansion is symmetric under inversion. Its coefficient tail is zero and admits the row 1. Thus \(e=0\) in this case, including for the unknot. Positivity for every nontrivial knot would imply infinite Habiro support and detection by all colors. The calculations above identify an obstruction to that positivity argument. They do not turn ordinary Jones one into a statement about all colors.

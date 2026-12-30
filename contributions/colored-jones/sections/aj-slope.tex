@@ -1,0 +1,53 @@
+\papersection{The slope polynomial}{What the exceptional line measures}{aj-slope}
+\emph{Restriction of the divided-difference equations to one line gives a polynomial in a tangent slope. Its zero polynomial signals the entire completed-axis component. A finite collection of slopes gives a different phenomenon, even when the collection is arbitrarily large.}
+
+\Needspace{90pt}\subsection{1. Restricting the ideal}\label{aj-slope-restricting-the-ideal}
+
+Use the inner operators, surface and ideal of \hyperref[note-aj-exceptional]{the multiplicity theorem (\S\ref*{note-aj-exceptional})}. Substitute \[
+          (Z,T,U)=(-2,s(1-s)/2,s(1+s)/2)
+\] in every word relation on the sequence \(g\). The image of \(\mathcal I(g)\) in \(\mathbb Q[s]\) is an ideal since \(s=T+U\) there. Let \(\psi_g\) be its monic generator, with the zero ideal assigned the zero polynomial. Write \(\psi_C\) for the untwisted odd reduced input of \(C\).
+
+\textbf{Slope test.} The following assertions hold.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\psi_C=0\) exactly when \(e(C)>0\). In all cases \(s\mid\psi_C\). For a finite Habiro expansion \(\psi_C=s\).
+\item
+  With \(H_i=(-1)^i a^{i(i+1)}\) as before, \(\psi_{H^m g}(s)=\psi_g(s-m)\) for every integer \(m\). The mirror sends the generator to the monic associate of \(\psi_C(-s)\), keeping zero fixed.
+\item
+  Let \((x,w)\) lie on an irreducible component of the specialized odd recurrence with varying \(x\), with \(w\) the shift of the odd index. At any place over \((x,w)=(-1,1)\) at which \((w-1)/(x+1)\) is regular, its negative residue \(\lambda\) satisfies \(\psi_C(\lambda)=0\). In particular one can use any curve \(f_C(x,v)=0\) and \(w=v^2\) by \hyperref[note-aj-odd]{the odd-color lemma (\S\ref*{note-aj-odd})}. This assertion concerns quantum curves and uses no AJ assumption.
+\end{enumerate}
+
+The first equivalence is (5) of the multiplicity theorem with \(r=1\). The translations and reflection follow from the equality of ideals there. We prove the remaining parts.
+
+For the root at zero consider a tail word relation. Clear its rational denominators in \(x\) by a common factor with nonzero specialization as a rational function of \(x\). Such a factor exists since all denominators are products of shifted versions of those of the two generators. The resulting Laurent row vanishes at shift \(w=1\) after specialization, with \(x\) free. Here is a direct justification. Take \(t=-e^{h/4}\) and \(x=e^u\). The odd input is the restriction of a series \(G(h,u)\) with \(G(0,0)=1\), by the Habiro argument in \hyperref[note-aj-transfer]{the transfer calculation (\S\ref*{note-aj-transfer})}, subsection 2. A shift by \(b\) replaces \(u\) by \(u+bh\). The cleared equation in the two variables vanishes on \(u=(i+1/2)h\) for every sufficiently large integer \(i\). Each homogeneous part restricts to a polynomial in \(i\) with infinitely many roots. Setting \(h=0\) in the identity gives the specialized symbol at shift one times the unit \(G(0,u)\). The clearing factor is nonzero here as a series in \(u\), and can be canceled in the fraction field. Both divided differences have zero symbol at shift one. Thus the word vanishes identically at \((Z,0,0)\), and in particular at \(s=0\).
+
+For a finite expansion the input is \(P(k)\) over \(\mathbb Q[t^{\pm1}]\) with \(P(-2)|_{t=-1}=1\). Indeed at \(q=1\) each positive-index Habiro product has a factor \(x^2+x^{-2}-2=k^2-4\) up to a unit. The coefficient of the empty product is 1. We use only this value at \(k=-2\). Put \(B=B_{-1}+B_0\). The operator \(B\) sends polynomials in \(k\) to polynomials in \(k\) and strictly lowers positive degree. In fact the Newton basis \[
+            P_j(x)=\prod_{b=0}^{j-1}(1-aq^b x)(1-aq^b/x)
+\] is triangular with unit leading coefficients. The formulas of \hyperref[note-aj-newton]{Newton transport (\S\ref*{note-aj-newton})}, subsection 2, give \[
+          B P_j=-(1+q^{j-1/2})(1-q^j)P_{j-1}
+\] for \(j>0\), and \(B1=0\). In particular \((BP)|_{t=-1}=0\). The row \(P(k)B-(BP)(k)\), where the last term denotes multiplication by the output polynomial, annihilates the input. Its restriction is \(s\). Together with the first root this proves equality.
+
+\Needspace{90pt}\subsection{2. A coordinate for limiting slopes}\label{aj-slope-a-coordinate-for-limiting-slopes}
+
+For a generic varying \(x\) evaluate the two divided differences at shift \(w\). Write \(w=1+(x+1)z\). Cancel before approaching the exceptional meridian. One obtains \[
+ Z=x+x^{-1},\qquad
+ T=\frac{-xz(1+z)}{w(x-1)},\qquad
+ U=\frac{-xz(1+xz)}{w(x-1)} .
+\] Indeed \(T\) is the value on \((w^{-1},1,w)\) of \(B_{-1}\) at \(a=1\), and likewise \(U\) for \(B_0\). These coordinates satisfy the surface equation. The twist sends \((x,z)\) to \((x,-1-xz)\), and reflection to \((x^{-1},xz)\). At the place under consideration all denominators in the displayed formula are units, so the residues are precisely (4) of the preceding section with \(s=-\bar z\).
+
+Every word relation vanishes on the given recurrence component. To see this, multiply on the left by the same kind of clearing factor used above. The cleared equation vanishes on the component by the definition of a forced point. The factor is nonzero at the generic point because \(x\) varies. Thus the original word vanishes there, and taking residues in its regular surface coordinates proves the assertion. No nonvanishing of a clearing factor at the limiting point is required.
+
+\Needspace{90pt}\subsection{3. Arbitrarily many slopes can fall short}\label{aj-slope-arbitrarily-many-slopes-can-fall-short}
+
+\textbf{Formal example.} For a nonempty finite subset \(A\subset\mathbb Z\) and nonzero constants \(c_m\in\mathbb Q(t)\) let \[
+                   g_i=\sum_{m\in A}c_m H_i^m .
+\] Then \(\psi_g(s)=\prod_{m\in A}(s-m)\). In particular even restricting to even \(m\) and averaging the terms does not give a uniform bound on the number of slopes for inputs missing the entire exceptional component. We make no knot realization claim.
+
+For the lower bound, a word applied to each summand gives \(H_i^m\) times a polynomial in \(k_i\) over \(\mathbb Q(t)\) on a tail. This follows by conjugation and the lowering formulas. Different exponents \(m\) are independent over those amplitudes. Indeed the largest \(t\)-degree of \(H_i^m\) is \(2m i(i+1)\). Each nonzero polynomial amplitude evaluated at \(k_i=t^{4i+2}+t^{-4i-2}\) has degree affine in \(i\) eventually, by its highest power of \(k\). The largest remaining \(m\) therefore has a unique top degree for all large \(i\). Hence a relation must kill each summand. For input 1 the generator is \(s\) by subsection 1, so translation gives all the required roots.
+
+For the upper bound put \(B_m=H^m B H^{-m}\). By the invertible substitution (6) this is a word row on tails with restricted symbol \(s-m\). It lowers polynomial amplitudes in the \(m\)-summand, killing constant amplitudes, and leaves all summands in their respective polynomial spaces. Fix \(m_0\in A\) and start with \(B_{m_0}\). For each other exponent in turn apply a sufficiently large positive power of its operator to kill its current amplitude. Previously killed terms stay zero. The resulting annihilator restricts to a product of powers of \(s-m\) in which the first exponent occurs exactly once. Vary \(m_0\) to prove the upper bound by taking the greatest common divisor.
+
+\textbf{Consequence for the detection program.} A root away from zero, or a higher multiplicity at zero, excludes finite Habiro support. So does a vanishing generator. The examples explain why merely finding many incoming directions does not force that last alternative. The question for knots is whether topology precludes the minimal answer \(\psi_C=s\) for a nontrivial companion, or supplies an independent obstruction when it occurs.

@@ -1,17 +1,21 @@
 """Compile locally in a fresh directory. Std mode needs only the pinned Lean installation."""
 import argparse, os, re, subprocess, tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--std', action='store_true', help='only the six files using Std')
 parser.add_argument('--record', action='store_true', help='replace the public audit transcript')
+parser.add_argument('--jobs', type=int, default=1, help='maximum number of concurrent Lean processes')
 args = parser.parse_args()
+if args.jobs < 1:
+    parser.error('--jobs must be positive')
 if args.std and args.record:
     parser.error('Use --record only on a full pass')
 modules = ['Iteration','Odd','Paths','Newton','Recovery','PowerSupport']
 if not args.std:
-    modules += ['Even','Probes','Minor','Scale','Assemble','Outside','LastTerm','Small','Difference','Filters','Levels','Symmetry','Grid','Surgery','Power','PowerSums','Block','FiniteTests','Support','Refined','Escape','Quota','Spaced','BoundGrid','ProbeGrid','Channel','Infection','Cut','Moment', 'Height', 'Unipotent', 'Winding', 'Lifting', 'FirstOrder', 'Twelve', 'Plat', 'WhiteheadGap', 'DoubleWhitehead', 'SparseRows', 'SlopeCost', 'Hyperplane', 'AffinePeriods', 'Variations', 'GermPair', 'Signs', 'JointLift', 'Galois', 'Multiplicity', 'Balanced', 'Columns', 'GapRoots', 'JetGrowth', 'RootSupport', 'Energy', 'LeadingJet', 'EulerGcd', 'MomentScale', 'RootTrace', 'TrefoilResidue', 'StageVal', 'BandOrder', 'FrobeniusJet', 'TorsionDigits', 'GridInterpolation', 'TraceWeight', 'RelationKernel', 'PowerDensity', 'LogPivots', 'ClaspChoice', 'PrimeBasis', 'OddMoments', 'SurgeryGram', 'WhiteheadFactor', 'WhiteheadVariance', 'GrowthRecord', 'TraceTransport', 'LayerIntersection', 'TransportRank', 'JetIdempotent', 'PhaseMatrix', 'CubicPhase', 'OddOrbit', 'DensityJet', 'PhaseSeparation', 'ConjugateJet', 'SlowMode', 'DivisorBudget', 'SpectralStep', 'PrimeChannels', 'Period', 'SmallPeriod', 'VolumeOrder', 'DyadicTrace', 'DyadicLayer', 'TripleTwist', 'TraceForm', 'CableArrow', 'DotConnection', 'CableBalance', 'SymmetricStep','InvariantRows']
+    modules += ['Even','Probes','Minor','Scale','Assemble','Outside','LastTerm','Small','Difference','Filters','Levels','Symmetry','Grid','Surgery','Power','PowerSums','Block','FiniteTests','Support','Refined','Escape','Quota','Spaced','BoundGrid','ProbeGrid','Channel','Infection','Cut','Moment', 'Height', 'Unipotent', 'Winding', 'Lifting', 'FirstOrder', 'Twelve', 'Plat', 'WhiteheadGap', 'DoubleWhitehead', 'SparseRows', 'SlopeCost', 'Hyperplane', 'AffinePeriods', 'Variations', 'GermPair', 'Signs', 'JointLift', 'Galois', 'Multiplicity', 'Balanced', 'Columns', 'GapRoots', 'JetGrowth', 'RootSupport', 'Energy', 'LeadingJet', 'EulerGcd', 'MomentScale', 'RootTrace', 'TrefoilResidue', 'StageVal', 'BandOrder', 'FrobeniusJet', 'TorsionDigits', 'GridInterpolation', 'TraceWeight', 'RelationKernel', 'PowerDensity', 'LogPivots', 'ClaspChoice', 'PrimeBasis', 'OddMoments', 'SurgeryGram', 'WhiteheadFactor', 'WhiteheadVariance', 'GrowthRecord', 'TraceTransport', 'LayerIntersection', 'TransportRank', 'JetIdempotent', 'PhaseMatrix', 'CubicPhase', 'OddOrbit', 'DensityJet', 'PhaseSeparation', 'ConjugateJet', 'SlowMode', 'DivisorBudget', 'SpectralStep', 'PrimeChannels', 'Period', 'SmallPeriod', 'VolumeOrder', 'DyadicTrace', 'DyadicLayer', 'TripleTwist', 'TraceForm', 'CableArrow', 'DotConnection', 'CableBalance', 'SymmetricStep','InvariantRows', 'NewtonLocal', 'ExceptionalRows', 'NewtonSequence', 'NewtonSlope']
     assert {p.stem for p in here.glob('*.lean')} == set(modules), 'Register new sources here'
 log = []
 version = subprocess.check_output(['lean','--version'],cwd=here,text=True)
@@ -22,7 +26,9 @@ log.append('Lean '+pin+'    warnings as errors    fresh local oleans')
 with tempfile.TemporaryDirectory(prefix='jones-') as dest:
     env = dict(os.environ)
     env['LEAN_PATH'] = os.pathsep.join(filter(None,[dest, env.get('LEAN_PATH')]))
-    for name in modules:
+    def compile_one(name, deps):
+        for dep in deps:
+            dep.result()
         file = here / (name+'.lean')
         raw = file.read_text()
         if re.search(r'\b(?:axiom|sorry|admit|native_decide|unsafe)\b', raw):
@@ -39,8 +45,21 @@ with tempfile.TemporaryDirectory(prefix='jones-') as dest:
         for dep in deps:
             if set(re.split(r',\s*',dep.strip()))-{'propext','Classical.choice','Quot.sound'}:
                 raise SystemExit('Unexpected dependency in '+name+'\n'+out.stdout)
-        print(f'{name:14}  {reports:2} axiom reports',flush=True)
-        log.append('\n'+file.name+'\n'+out.stdout.strip())
+        return reports, '\n'+file.name+'\n'+out.stdout.strip()
+
+    # Submit in topological order. Each process reads completed local imports
+    # from the fresh build, and transcripts always follow registration order.
+    pending = {}
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        for name in modules:
+            raw = (here / (name+'.lean')).read_text()
+            names = re.findall(r'^import\s+(\w+)', raw, re.M)
+            deps = [pending[n] for n in names if n in modules]
+            pending[name] = pool.submit(compile_one, name, deps)
+        for name, future in pending.items():
+            reports, transcript = future.result()
+            print(f'{name:14}  {reports:2} axiom reports',flush=True)
+            log.append(transcript)
 record = '\n'.join(log)+'\n'
 if args.record:
     (here/'audit.txt').write_text(record)

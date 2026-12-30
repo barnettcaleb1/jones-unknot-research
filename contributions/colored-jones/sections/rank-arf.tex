@@ -1,0 +1,55 @@
+\papersection{Full local equivalence}{The Arf invariant and full involutive local equivalence}{rank-arf}
+\textbf{Proposed theorem.} On the image of the smooth knot concordance group in Zemke's group \(\mathfrak I_K\), the rule \[
+                      [C(K),I_K]\longmapsto\operatorname{Arf}(K)
+\] is a well-defined homomorphism to \(\mathbb F_2\). In particular two knots with the same full involutive local-equivalence class have the same Jones evaluation at \(i\).
+
+We use the precise filtered relation in \href{https://arxiv.org/pdf/1705.01117v2\#page=7}{Zemke, Definitions 2.2 and 2.4 and Theorem 1.5}. This is a statement about \textbf{full} equivalence on classes of actual knots. \href{https://ems.press/content/serial-article-files/52646\#page=4}{Kang and Park in Question 1.6} ask whether their particular invariant on concordance torsion equals Arf. Their construction passes to horizontal almost complexes. Our argument needs homotopies over the polynomial ring and gives no identification of that invariant.
+
+\Needspace{90pt}\subsection{1. Removing the free line}\label{rank-arf-removing-the-free-line}
+
+By Zemke's homomorphism theorem it suffices to treat a knot whose class equals that of the unknot. For equality of two classes apply the result to the sum of one knot with the concordance inverse of the other and use additivity of Arf.
+
+Use the notation of \hyperref[note-rank-region]{the parity theorem (\S\ref*{note-rank-region})}. The filtered local maps give homogeneous polynomial chain maps \[
+                 R\xrightarrow{i} C\xrightarrow{p} R .
+\] Indeed the Laurent maps restrict to the polynomial quadrant. The composite is multiplication by a polynomial of bidegree zero, and induces an isomorphism after inverting both variables. Thus \(pi=1\). We have a splitting \(C=iR\oplus B\) with \(B=\ker p\). The latter admits a finite homogeneous free basis. Write \(i(1)\) in the given basis. Some term in \(pi(1)\) has nonzero constant coefficient, so some coefficient in \(i(1)\) is a unit by homogeneity. Use \(i(1)\) in place of that basis element and subtract the \(i p\) projections from the others.
+
+Set \(e=1+ip\). Work on the deformed complex of §228.2, including the linear extension of \(e\). The homotopy intertwining \(pI\) with \(I_R p\) gives \[
+                       (1+e)I e=[\mathcal D,z]
+\] for a skew map \(z\). In fact one can multiply the original homotopy by \(i\) on the left and \(e\) on the right. The second map then vanishes since \(pe=0\), and the added \(P U+Q V\) terms cancel since the homotopy swaps both pairs of variables. Use the homogeneous part of the homotopy of the required degree.
+
+Inserting \(e\) between the two exchanges now costs just a boundary. If \(I^2=1+PQ+[\mathcal D,H']\), then \[
+       (e I e)^2=e+PQ e+[\mathcal D,eH'e+e I z] .
+\] Restrict to \(E\otimes_k B\), projecting the homotopy at both ends. On this subcomplex \(e\) is the identity. Hence the reduction and trace of §§228.3--4 apply directly. This avoids an assumption that the original exchange strictly fixes a complementary summand.
+
+\Needspace{90pt}\subsection{2. Finiteness on both axes}\label{rank-arf-finiteness-on-both-axes}
+
+The actual-knot input here is essential. At \(U=1,V=0\) the complex computes the hat Floer homology of \(S^3\). In the \href{https://arxiv.org/pdf/1705.01117v2\#page=14}{doubly based disk formula of Zemke, §3}, one forgets the multiplicity at one point and requires zero at the other, giving the ordinary singly pointed hat differential. The same holds with the roles reversed. In either specialization the homology has rank one, already accounted for by \(iR\). Thus \(B\) is acyclic at both points.
+
+For clarity, acyclicity at the first point makes \(B[U^{-1}]\) contractible. First set \(V=0\) and invert \(U\). Lift a contracting homotopy from \(U=1\) homogeneously. At \(V=0\) the second grading survives and the first survives modulo two. Choose a contraction of degree one in both of these gradings, by splitting cycles and boundaries over the field. Each nonzero entry then has a unique Laurent power of \(U\) restoring the first integer degree. The contraction identity lifts since each homogeneous entry of the identity is determined at \(U=1\).
+
+Use the lifted matrix \(h\) also before setting \(V=0\). Then \(dh+hd=1+N\) where each entry of \(N\) is divisible by \(V\). A nonzero entry of degree zero involving a positive power of \(V\) strictly increases the second grading of the underlying basis vector. Thus \(N\) is nilpotent. Since \(dh+hd\) commutes with \(d\), multiplying \(h\) by \((1+N)^{-1}\) gives a contraction. Interchanging the variables gives the other contraction. Consequently the finitely generated module \(H(B)\) is killed by powers of both variables and has finite dimension over \(k\). The preceding trace proves \[
+                            \dim_k H(B)\equiv0\pmod2 .          \tag{1}
+\]
+
+\Needspace{90pt}\subsection{3. Converting length to the Alexander coefficient}\label{rank-arf-converting-length-to-the-alexander-coefficient}
+
+Write \(b_{M,A}\) for the multiplicities of a homogeneous basis of \(B\) over \(R\). Count dimensions over \(k\) by a Hilbert series in \(x^M y^{M-2A}\) and denote it by \(S\). The differential has degree \((-1,-1)\), whence \[
+ \frac{\sum b_{M,A} x^M y^{M-2A}}{(1-x^{-2})(1-y^{-2})}
+   = S_{H(B)}+(1+xy) S_{\operatorname{im}d_B}.
+\] All modules are finitely generated over the bigraded polynomial ring. After clearing the denominator these are Laurent polynomials by the Hilbert series formula, or by the following direct argument. For a finitely generated module \(N\), multiplying \(S_N\) by \(1-x^{-2}\) gives \(S_{N/UN}-x^{-2} S_{\ker U}\), from the kernel and cokernel of multiplication. Both modules on the right are finitely generated over \(k[V]\). Repeat with \(V\).
+
+Only after clearing the denominator set \(y=-x^{-1}\) and \(t=x^2\). The left numerator is \(\Delta_K(t)-1\) by the \href{https://arxiv.org/pdf/math/0209056v4}{knot Floer Euler characteristic}: modulo \((U,V)\) the signed count of generators equals that of homology, and the removed line contributes one. The second term on the right vanishes. Thus \[
+          \Delta_K(t)-1=(1-t)(1-t^{-1})
+                 \sum_{M,A}(-1)^M\dim_k H(B)_{M,A}\,t^A .
+\] The coefficient of \((t-1)^2\) is the negative signed length. Modulo two it vanishes by (1). This coefficient is the second Conway coefficient, which reduces to Arf by Lickorish's Theorem 10.7, also stated in \href{https://arxiv.org/pdf/2303.04233v1\#page=23}{Dunfield, Gong, Hockenhull, Marengon and Willis, Theorem A.10}. This proves the theorem. The Jones evaluation uses their Theorem A.11.
+
+\Needspace{90pt}\subsection{4. Limits of the conclusion}\label{rank-arf-limits-of-the-conclusion}
+
+For Jones detection this recovers a classical necessary condition on the full class. It cannot distinguish the unknot from other knots in the trivial concordance class. The separated-region test in §228 retains information which can be lost in the single length.
+
+Even the analogous rank conclusion modulo four does not follow for abstract complexes. Add to the free line a six-generator summand with \[
+\begin{aligned}
+ dX&=V^4 C,&dX'&=U^4 C,&dR_0&=U^2 V^2 C,\\
+ dY&=U^2 X+V^2 R_0,&dY'&=V^2 X'+U^2 R_0,&dC&=0 .
+\end{aligned}
+\] Give \(C\) degree \((A,D)=(0,0)\), \(X,X'\) degrees \((\pm4,-3)\), \(R_0\) degree \((0,-3)\) and \(Y,Y'\) degrees \((\pm2,-4)\). The only homology of this summand is generated by \(C\) with relations \(U^4,V^4,U^2V^2\), by the syzygy argument of §228.5 with squares of the variables. Its length is twelve. Every formal derivative vanishes and plain reflection gives the required exchange. The inclusion and projection of the line are local maps. Yet the rank after setting both variables to zero is seven. This example even misses the next-to-top Alexander level, violating the knot condition used in §225. It is no counterexample to the rank conjectures for actual knots in \href{https://arxiv.org/pdf/2303.04233v1\#page=3}{Dunfield and collaborators, §1}.

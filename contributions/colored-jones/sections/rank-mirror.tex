@@ -1,0 +1,54 @@
+\papersection{The mirror formula}{A mirror formula for the full torsion length}{rank-mirror}
+We can count the cost of \hyperref[note-rank-minus]{the marked matching (\S\ref*{note-rank-minus})} even on the infinite component of \hyperref[note-rank-region]{the support graph (\S\ref*{note-rank-region})}. It takes two finite dimensions, one for each mirror. The same calculation gives a single injectivity question equivalent to Jones detection.
+
+\Needspace{90pt}\subsection{1. Two finite dimensions}\label{rank-mirror-two-finite-dimensions}
+
+Continue to work over \(k=\mathbb F_2\). Take \(C\) to be the two-variable polynomial knot complex over \(R=k[U,V]\). Write \(L=H(C)\) and define \[
+                   w(K)=\dim_k\ker(U+V:L\longrightarrow L).
+\] Here the kernel is taken on the entire module. Let \(T(K)\) be the total torsion length over \(k[X]\) of \(\mathrm{HFK}'(K)\) as in §230. Use \(\upsilon(K)\) for the largest \(D\)-grading of a nontorsion homogeneous element of this group, with \(X\) lowering \(D\) by one and \(\upsilon(O)=0\).
+
+\textbf{Mirror formula.} For \(mK\) the mirror, \[
+ \boxed{\begin{aligned}
+              T(K)&=w(K)+w(mK),\\
+       \upsilon(K)&=w(K)-w(mK).
+ \end{aligned}}                                               \tag{1}
+\] In particular, for every real \(c\) the reduced binary Khovanov slots satisfy \[
+              \sum |q/2-c|\ge f(K)-1+w(K)+w(mK)
+\] by §230. This inequality needs Nahm's marked comparison. Formula (1) is internal to knot Floer theory.
+
+\Needspace{90pt}\subsection{2. The grading of the ideal}\label{rank-mirror-the-grading-of-the-ideal}
+
+The torsion and ideal description is due to \href{https://arxiv.org/pdf/1810.05125v2\#page=7}{Alishahi and Eftekhary, §§1 and 3}. We give the argument for the precise normalization used here. There is a graded exact sequence \[
+             0\longrightarrow B\longrightarrow L
+                \longrightarrow J\longrightarrow0           \tag{2}
+\] with \(B\) of finite length and \(J\) a monomial ideal of finite colength in \(R\), with its \textbf{unshifted} grading. No splitting is needed.
+
+Identify Laurent homology with the Laurent ring using its generator in bidegree \((0,0)\) as in \href{https://arxiv.org/pdf/1705.01117v2\#page=7}{Zemke, Definition 2.2 and Theorem 1.5}. We check the image before inverting both variables. Over \(k[U^{\pm1},V]\) reduce first modulo \(V\). The resulting homology is a single free \(k[U^{\pm1}]\) line with second grading zero. Indeed setting \(U=1\) computes singly pointed hat homology of \(S^3\) in grading zero, as in §229.2. A homogeneous basis adapted to the differential at \(U=1\) lifts after inverting \(U\), since only parity of the first grading has to be respected before lifting. The surviving generator has even first grading by integrality of \(A\).
+
+Lift the contractible pairs off \(V=0\). Their differential block is invertible, as the correction to the identity is divisible by \(V\) and strictly raises the second grading of the basis vectors. The finite inverse and projection of §228.3 apply. On the remaining free line the differential is zero because the ring is a domain. Its generator has second grading zero. Hence the localization map into Laurent homology is injective there and the image is precisely \(k[U^{\pm1},V]\). Indeed a homogeneous generator maps to a unit after both variables are inverted and the second grading rules out every nonzero power of \(V\) in this unit. The other localization gives \(k[U,V^{\pm1}]\).
+
+The kernel \(B\) of the Laurent map on \(L\) is therefore killed by powers of both variables, by finite generation. The image lies in the intersection of the two rings, which is \(R\), and is a monomial ideal by the two gradings. Its localizations show it contains a power of each variable. This proves (2). In particular \(\ker(U+V)\) is contained in \(B\), and multiplication by \(U+V\) on \(B\) is nilpotent. Thus \(w(K)=0\) exactly when \(B=0\).
+
+\Needspace{90pt}\subsection{3. Counting with a cutoff}\label{rank-mirror-counting-with-a-cutoff}
+
+Use the row index \(j=-D\), so \(W=U+V\) raises \(j\) by one. Denote the dimensions in row \(j\) of \(L\), its kernel under \(W\), and \(\mathrm{HFK}'(K)\) by \(l_j,w_j,g_j\), respectively. All vanish for \(j\) sufficiently negative. By (2), \[
+                    l_N=N+1\qquad(N\ \text{sufficiently large}),
+\] since \(R\) has \(N+1\) monomials in that row. The exact sequence of multiplication by \(W\) on \(C\) gives \[
+                  g_j=l_j-l_{j-1}+w_{j-1}+w_j .
+\] Indeed the cokernel on homology contributes the first three terms and the connecting map has image the kernel in the same row, since \(d\) and \(W\) both raise \(j\) by one.
+
+Sum up to a large \(N\) beyond both finite torsion supports. The right hand side gives \(N+1+2w(K)\). The free diagonal tower starts at \(j=-\upsilon(K)\), so the left hand side gives \(N+1+\upsilon(K)+T(K)\). Hence \[
+                       T(K)+\upsilon(K)=2w(K).
+\] Dropping the starting degree of the free tower would change the answer. By \href{https://arxiv.org/pdf/1508.03243v1\#page=10}{Ozsváth, Stipsicz and Szabó, Proposition 2.17 and (9)}, the mirror complex is the graded dual over \(k[X]\) with no shift for a knot. The free degree changes sign and the torsion lengths are unchanged, since dualizing an elementary pair with differential \(X^l\) retains the same exponent. Adding and subtracting the two equations proves (1).
+
+\Needspace{90pt}\subsection{4. A one-sided test when the Conway coefficient is nonpositive}\label{rank-mirror-a-one-sided-test-when-the-conway-coefficient-is-nonpositive}
+
+For a finite-length bigraded module \(B\) put \[
+                     \chi(B)=\sum_{M,A}(-1)^M\dim B_{M,A} .
+\] The signed length in \hyperref[note-rank-arf]{the Arf argument (\S\ref*{note-rank-arf})} extends to (2), giving \[
+                  a_2(K)=\dim_k(R/J)-\chi(B).                 \tag{3}
+\] Indeed in §229.3 replace the Hilbert series of the whole homology by \(S_R+S_B-S_{R/J}\). After clearing the denominator, the first term gives one. Each monomial of \(R/J\) has even Maslov grading. The factor \((1-t)(1-t^{-1})\) has quadratic coefficient \(-1\), which gives the displayed sign.
+
+\textbf{Consequence.} If \(a_2(K)\le0\), then \(K\) is trivial if and only if \(U+V\) acts injectively on \(L\). For injectivity gives \(B=0\), and (3) now forces \(J=R\). Thus \(L=R\). Reducing the complex successively by \(U\) and \(V\) gives hat rank one, since the two multiplications are injective on the successive homologies. Genus detection gives the unknot. The reverse implication follows from the free line.
+
+In particular a nontrivial Jones-unit knot would have \(w(K),w(mK)\ge1\), since \(a_2=0\) for both. Formula (1) would force \(T(K)\ge|\upsilon(K)|+2\). Equivalently, to prove Jones detection it suffices, and is necessary, to prove that ordinary Jones one forces injectivity on at least one of the two polynomial homologies. This reformulates the missing implication. We have no argument taking Euler cancellation on the Khovanov side to that injectivity.

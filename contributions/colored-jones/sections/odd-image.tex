@@ -1,0 +1,43 @@
+\papersection{Forced rectangles}{The common image and two rectangles of forced degrees}{odd-image}
+Keep \(S\subset Z\subset A\), \(f:Z\to J\) and the \hyperref[note-odd-dual]{odd exact sequence (\S\ref*{note-odd-dual})}. Put \(G=\operatorname{im}\lambda_C\). Its mirror is \(G^\vee\) by transposition. Thus \[
+  0\longrightarrow(R/J')[-1]\longrightarrow O^\vee
+     \longrightarrow G\longrightarrow0
+\] has a mirror version with \(J\) in place of \(J'\). In particular, with \(j=\dim_k R/J\) and \(j'=\dim_k R/J'\), the Euler identity of \hyperref[note-rank-mirror]{the mirror formula (\S\ref*{note-rank-mirror})} gives \[
+                 \dim_k E=j+j'+\dim_k G-a_2(K).
+\] The following constraints use the position of the first map, beyond the abstract dimensions in this identity.
+
+\Needspace{90pt}\subsection{1. Extension and vanishing}\label{odd-image-extension-and-vanishing}
+
+\textbf{Proposed theorem.} The annihilator of \(G\) is contained in \(J+J'\). Moreover \[
+                 G=0\quad\Longleftrightarrow\quad O=0
+                         \ \text{or}\ O'=0.
+\]
+
+Let \(r\) be a homogeneous element annihilating \(G\). Then \(r\) times the restriction \(Z^*\to S^*\) lifts to \(A^*\), by lifting each homogeneous basis vector of the free source. Dualizing gives \(F:A\to Z\) with \(F|_S=r\,\mathrm{id}_S\) as maps into \(Z\). Since \(r\,\mathrm{id}_Z-F|_Z\) kills \(S\), it factors through \(J\). Using \(J^*=R\) coordinate by coordinate gives a vector \(b\in Z\) of the degree of \(r\) with \[
+             r\,\mathrm{id}_Z-F|_Z=b f,\qquad
+             (fF)|_Z=(r-f(b))f.
+\] The second equation exhibits an extension to \(A\). Thus \(r-f(b)\in J'\) by the kernel calculation, and \(f(b)\in J\). This proves the inclusion since the annihilator is graded.
+
+If \(G=0\), take \(r=1\). When \(J\) is proper, \(f(b)=0\) since \(J\) contains no nonzero scalar. Thus \((bf)^2=0\), so \(F|_Z\) is invertible. Composing \(F\) with its inverse on the target retracts \(A\) onto \(Z\). Consequently \(A^*\to Z^*\) surjects and \(O^\vee=0\). When \(J=R\), choose \(z_0\in Z\) with \(f(z_0)=1\). Then \((\mathrm{id}_Z-z_0 f)F\) retracts \(A\) onto \(S\), giving \(O'=0\) by \hyperref[note-rank-square]{the common ideal (\S\ref*{note-rank-square})}. Either vanishing conversely kills the map.
+
+\Needspace{90pt}\subsection{2. The distinguished element}\label{odd-image-the-distinguished-element}
+
+Define the two diagonal exponents \[
+     s=\min\{d\ge0:(UV)^d\in J\},\qquad
+     s'=\min\{d\ge0:(UV)^d\in J'\}.
+\] Suppose both are positive. The image \(x\) of \(1\) in \(O^\vee\) is nonzero of bidegree \((-1,-1)\) and has annihilator \(J'\). It is represented by \(f\). The coordinates of \(f\) in a homogeneous dual basis belong to \(J\), so \(x\in J O^\vee\).
+
+\textbf{Proposed degree bound.} Each of the following bidegrees and its transpose occurs in \(G\): \[
+             (2u-1,2v-1),\qquad
+             1\le u\le s,\qquad 1-s'\le v\le0 .
+\] To prove this, write \(x\) as a sum of homogeneous terms \(U^iV^j m\) with \(U^iV^j\in J\). Since \((UV)^{s'-1}x\ne0\), some term satisfies \[
+              U^{i+s'-1}V^{j+s'-1}m\ne0 .
+\] At least one of \(i,j\) is at least \(s\), since otherwise \(U^iV^j\) divides \((UV)^{s-1}\). Take \(i\ge s\) after exchanging variables. The image \(G\) has this exchange symmetry by naturality of the restriction and basepoint exchange as in §235. Equivalently, exchange on \(O^\vee\) preserves \(Rx\) since the Laurent coordinate is fixed up to interchange of the variables.
+
+The degree of \(m\) is \((2i-1,2j-1)\). For every indicated \(u,v\), the element \(U^{i-u}V^{j-v}m\) is nonzero, since a further multiplication gives the displayed nonzero term. Its first grading is positive, whereas every degree in \(Rx\) has both coordinates at most \(-1\). Thus it survives in \(G\). Exchange gives the transpose, disjoint from the first rectangle by the signs of the coordinates.
+
+\Needspace{90pt}\subsection{3. Two size bounds}\label{odd-image-two-size-bounds}
+
+The rectangles give \(\dim_k G\ge2ss'\). They also give \[
+             \dim_k G/(U+V)G\ge2\min(s,s').
+\] Indeed the row of average grading zero contains the entries \(v=1-u\) and their transposes, with \(1\le u\le\min(s,s')\). Multiplication by \(U+V\) decreases the average grading by one. Homogeneous lifts of a basis modulo \(U+V\) generate over \(k[U+V]\) by nilpotence, and each generator contributes at most one dimension in a given row. Both inequalities remain true with zero right side if either ideal is \(R\). The vanishing criterion in subsection 1 still applies in those cases.

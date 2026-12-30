@@ -1,0 +1,51 @@
+\papersection{Which sign can occur?}{A sign restriction on surgeries of a possible counterexample}{odd-sign}
+Following \href{https://msp.org/agt/2017/17-4/agt-v17-n4-p01-s.pdf\#page=32}{Gainullin, Definitions 36--37}, a rational homology sphere has property S when its reduced plus group is supported in one absolute parity. This includes the zero group. The knot property asks for at least one nonzero rational surgery with this property. Use coefficients in \(\mathbb F_2\) throughout, including for \(\tau\). All slopes here are finite and nonzero.
+
+\textbf{Proposed theorem.} Suppose \(K\subset S^3\) is nontrivial and \(a_2(K)=0\), as would hold for a counterexample to Jones detection. Then its set of property S slopes is either empty or exactly one of \[
+        [2\tau(K)-1,\infty)\quad(\tau(K)\ge2),\qquad
+        (-\infty,2\tau(K)+1]\quad(\tau(K)\le-2)
+\] intersected with the rationals. In particular both parities occur at every slope of absolute value less than three. This statement uses the Floer argument of \hyperref[note-rank-hidden]{§236}. It requires neither the marked Khovanov comparison nor the proposed rank bound of Part LXII.
+
+\Needspace{90pt}\subsection{1. The positive side for an arbitrary knot}\label{odd-sign-the-positive-side-for-an-arbitrary-knot}
+
+By \hyperref[note-odd-cone]{§272}, for \(x>0\) property S holds exactly when \[
+ E=0\qquad\text{or}\qquad
+ \big(O=0\ \text{and}\ x\ge2b-1\big),
+ \quad b=\min\{i\ge0:V^i\in J\}.                         \tag{1}
+\] Indeed the odd rank is zero exactly for \(E=0\). The even rank is zero precisely for \(O=0\) and \(x\ge\ell_d\) for all \(d\). If \(J=R\) this list is empty and \(b=0\). Otherwise its largest entry is \(2\nu_1-1=2b-1\).
+
+When \(O=0\) we have \(b=\tau(K)\). For a direct check, reduce \(C\) modulo \(V\) to obtain the minus knot complex computing \(\mathrm{HFK}^-\). The multiplication exact sequence makes its even homology \(H_{\rm even}(C)/V H_{\rm even}(C)\), because there is no odd homology before reduction. After inverting \(U\) the homology is one even Laurent line by §232.2. The unlocalized image on that line is exactly the reduction of \(J\) modulo \(V\), by the surjectivity onto \(J\) and the preceding quotient description. This is \(U^b k[U]\) by exchange symmetry. Its highest Alexander degree is \(-b\), so the assertion follows from \href{https://arxiv.org/pdf/1407.1795v3\#page=9}{Ozsváth, Stipsicz and Szabó, §2, p.~9}.
+
+Also \(O=0\) implies \(J'=R\) and \(O'\cong(R/J)^\vee[1]\) by \hyperref[note-odd-dual]{§268}. Consequently \[
+  w(O')=\dim R/(J,U+V)=\operatorname{ord}J\le b .
+\] Dualizing the finite multiplication map preserves its rank. Substituting \(U=V\) in a monomial ideal gives the power indexed by its least total degree. These facts give the two equalities, including for \(J=R\).
+
+\Needspace{90pt}\subsection{2. Joining the two signs}\label{odd-sign-joining-the-two-signs}
+
+For \(x>0\) we have \(S^3_{-x}(K)=-S^3_x(mK)\). Reversing orientation preserves concentration. Indeed \href{https://arxiv.org/pdf/math/0105202v4\#page=9}{Ozsváth and Szabó, Proposition 2.5} dualizes plus to minus. The towers give the same parity reference in every spin-c structure. The reduced plus quotient corresponds to minus torsion with a uniform parity change via the connecting map of \href{https://arxiv.org/pdf/math/0101206v4\#page=37}{their Proposition 4.8}. Over the field this preserves dimensions and whether both parities occur. Thus use (1) for the mirror at \(x\), with \(\tau(mK)=-\tau(K)\).
+
+The vanishing of \(E\) is unchanged by mirroring. For general knots, if \(E=0\) then all slopes work. When \(E\ne0\) and \(G\ne0\), neither odd module vanishes and no slope works. When both odd modules vanish, both ideals are unit ideals and all slopes work. Otherwise \(G=0\) and \(E\ne0\) leave exactly one vanishing odd module by \hyperref[note-odd-image]{§269}, with the corresponding ideal proper by subsection 1. This gives a single half-line.
+
+For nontrivial \(K\) with \(a_2=0\), §236 gives \(w(E)\ge2\) and \(\max(w(O),w(O'))\ge2\). The cases with all slopes are therefore impossible. On the positive side \(O=0\) forces \(\tau(K)=b\ge w(O')\ge2\). The negative case follows by mirroring. This proves the assertion.
+
+\Needspace{90pt}\subsection{3. A rank test on two homology spheres}\label{odd-sign-a-rank-test-on-two-homology-spheres}
+
+For any knot with \(a_2=0\) the following are equivalent.
+
+\begin{itemize}
+\tightlist
+\item
+  \(K\) is the unknot.
+\item
+  \(b_K(1/2)=b_K(1)\).
+\item
+  At least one surgery of absolute slope less than three has property S.
+\end{itemize}
+
+Indeed the rank difference equals \(2\dim E\) by §272. The vanishing of \(E\) detects the unknot under this hypothesis by \hyperref[note-rank-square]{§235}. The third test follows from the theorem and the free complex of the unknot. The same hypothesis on \(a_2\) holds at Jones polynomial one by the derivative identity of \href{https://doi.org/10.24546/E0034631}{Murakami, Theorem 2}. Hence the implication from Jones one to equality of these two ranks would settle detection. No argument here extracts either rank from the ordinary Jones polynomial.
+
+\Needspace{90pt}\subsection{4. Consequence for Seifert fillings}\label{odd-sign-consequence-for-seifert-fillings}
+
+In particular, for a nontrivial knot with \(a_2=0\), all Seifert fibered surgeries among these slopes have the same sign if any exist, and absolute slope at least three. Indeed every such filling is a rational homology sphere with property S, as used in \href{https://msp.org/agt/2017/17-4/agt-v17-n4-p01-s.pdf\#page=33}{Gainullin, proof of Corollary 40}.
+
+For clarity, the base surface can only be the sphere or the projective plane, since its first rational homology is a quotient of that of the total space. For a sphere base, use the negative definite star plumbing in one orientation and \href{https://arxiv.org/pdf/math/0203265\#page=3}{Ozsváth and Szabó, p.~187, Theorem 1.2 and Corollary 1.4}. The plus group in the indicated orientation is even, and the integral description as a subgroup of functions to the tower is torsion-free over \(\mathbb Z\), so reduction to the field preserves this conclusion. For a projective plane base, \href{https://arxiv.org/pdf/1107.5016v1\#page=7}{Boyer, Gordon and Watson, Proposition 18} gives an L-space, with zero reduced group. In fact the latter case is excluded at every slope here by \(\dim E>0\) and (1) of §272 applied on the appropriate mirror.

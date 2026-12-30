@@ -1,0 +1,33 @@
+\papersection{Costs by Alexander degree}{Counting the cost in each Alexander degree}{odd-costs}
+Take both mirrors of a knot in the three-sphere over \(k=\mathbb F_2\). Use the polynomial grading of \hyperref[note-rank-mirror]{§232}, the image \(G\) of \hyperref[note-odd-image]{§269} and the total unoriented torsion length \(T\) of §230. For any finite module \(P\) write \(P_i\) for the whole subspace at Alexander grading \(i\), and \(w(P)=\dim P/(U+V)P\). Use \[
+  N_i=\dim(R/J)_i,\quad N'_i=\dim(R/J')_i,\quad d_i=\dim G_i .
+\] For the normalized symmetric Alexander polynomial set \[
+ t_i=\sum_{r\ge1}r[x^{|i|+r}]\Delta_K(x).
+\] All four sequences are symmetric. For \(G\) use basepoint exchange on the image of the restriction map. For a finite sequence extended by zeros write \(\mu(c)=\frac12\sum_i|c_i-c_{i-1}|\).
+
+\Needspace{90pt}\subsection{1. The three tables}\label{odd-costs-the-three-tables}
+
+The Alexander dimensions of \(E,O,O'\) are respectively \[
+         N+N'+d-t,\qquad N'+d,\qquad N+d .             \tag{1}
+\] The odd exact sequence and its mirror give the last two, since simultaneous grading shifts preserve Alexander degree, and duality negates it. For the first, apply the denominator clearing of §229.3 to the Hilbert series calculation of §232.4. The even ideal contributes the series of \(R\) less that of \(R/J\), and the finite torsion has signs \(+,-\) on \(E,O\). This gives \[
+ \Delta_K(x)-1=(x+x^{-1}-2)
+       \sum_i (N_i+\dim O_i-\dim E_i)x^i .
+\] The quotient is \(\sum_i t_i x^i\) by second differences away from zero and evaluation of the original identity at one to fix the constant coefficient. This proves (1).
+
+For \(i\ge0\) the monomials on the \(i\)-th diagonal of \(R\) are \(V^i(UV)^h\) for \(h\ge0\). Exactly \(0\le h<N_i\) survive in \(R/J\). Thus \(N_0=s\), and multiplication by \(V\) shows \(N_{i+1}\le N_i\). In particular \(\mu(N)=s\) and similarly \(\mu(N')=s'\).
+
+\Needspace{90pt}\subsection{2. Bounds with and without the common image}\label{odd-costs-bounds-with-and-without-the-common-image}
+
+\textbf{Proposed inequalities.} The \hyperref[note-odd-tiles]{tiling theorem (\S\ref*{note-odd-tiles})} and \(T=2w(E)+w(O)+w(O')\) from §235 give \[
+ \begin{aligned}
+ T &\ge 2\mu(N+N'+d-t)+\mu(N+d)+\mu(N'+d)\\
+   &\ge \mu(N-t)+\mu(N'-t)\\
+   &\ge 2\mu(t)-s-s' .
+ \end{aligned}                                                   \tag{2}
+\] The second line subtracts each odd table once from the even one and uses the triangle inequality. Also, at every \(i\) the first line is at least \[
+               3(N_i+N'_i)+4d_i-2t_i ,
+\] by the peak bound in §270. In particular, for \(\Delta_K=1\) we have \(T\ge3(s+s')+4d_0\). Even when the zeroth level misses the two rectangles of §269, their other levels enter (1).
+
+There is a different bound for the full dimension. Since \((UV)^{s-1}\) survives if \(s>0\), so do all its monomial divisors. Hence \(j=\dim R/J\ge s^2\) and similarly \(j'\ge(s')^2\). Using both rectangles gives \[
+          \boxed{\ \dim E+a_2(K)=j+j'+\dim G\ \ge (s+s')^2 .\ }     \tag{3}
+\] The width \(w(E)\) and dimension \(\dim E\) need not agree. They have different uses. Under the marked comparison of \hyperref[note-rank-minus]{§230}, the reduced binary Khovanov generators satisfy \(\sum|q/2-c|\ge f(K)-1+T\) for every center \(c\), so (2) gives a bound on that sum. The next section uses (3) for surgery ranks without a Khovanov comparison.

@@ -1,0 +1,32 @@
+\papersection{An ideal of tilings}{The sharp Fitting ideal bound from a bigraded table}{odd-tiles}
+How much can the graded dimensions tell us about the \hyperref[note-rank-fitting]{two Fitting ideals (\S\ref*{note-rank-fitting})} without knowing the variable actions? There is a sharp answer even before passing to a polygon.
+
+\Needspace{90pt}\subsection{1. The ideal of all tilings}\label{odd-tiles-the-ideal-of-all-tilings}
+
+Let \(R=k[U,V]\) over any field, with variable degrees \((-2,0),(0,-2)\). Fix a finitely supported table \(H\) of nonnegative integer multiplicities on \(\mathbb Z^2\). A \(U\) string consists of one copy of each of a nonempty finite sequence of consecutive positions with step \((-2,0)\). Define a \(V\) string using \((0,-2)\). A singleton may have either label. A tiling partitions the copies at all positions into such strings.
+
+\Needspace{58pt}\textbf{Theorem.} Write \(I(P)=\operatorname{Fitt}_0^R(P)\) and let \(n_U,n_V\) count strings of each type in a tiling. Over all bigraded modules \(P\) with dimension table \(H\), \[
+       \sum_P I(P)
+        =\big( U^{n_V}V^{n_U}\ \big|\ \text{all tilings of } H\big).
+\] The empty tiling contributes one. Consequently the least possible lower support \(h_P(t)\) of §233 at a fixed \(0\le t\le2\) equals the least tiling cost with price \(t\) per \(U\) string and \(2-t\) per \(V\) string. Different parameters may use different modules.
+
+\Needspace{90pt}\subsection{2. From a minor to strings}\label{odd-tiles-from-a-minor-to-strings}
+
+Choose a finite homogeneous presentation of \(P\). Each nonzero maximal minor using all rows is a scalar times a monomial \(U^aV^b\), since the variable degrees are independent. Let \(Q\) be the cokernel of the corresponding square matrix. It surjects onto \(P\) and embeds in \[
+                       Q[1/U]\oplus Q[1/V].
+\] Indeed if a representative lies in the matrix image in both localizations, its unique fraction-field preimage has entries in \(R[1/U]\cap R[1/V]=R\).
+
+Put \(L=\ker(Q\to Q[1/V])\). The determinant kills \(Q\) by the adjugate identity. Thus \(L\) embeds in \(Q[1/U]\) and is killed by \(V^b\), while \(Q/L\) embeds in \(Q[1/V]\) and is killed by \(U^a\). Both are finitely generated over \(R\) by Noetherianity. Hence \(L\) is finite over \(k[U]\) with \(U\) injective, and \(Q/L\) is finite over \(k[V]\) with \(V\) injective.
+
+These modules are free over their respective one-variable rings with homogeneous bases. For \(L\), lift a homogeneous basis modulo \(U\). Successive division by \(U\) proves spanning since the first grading is bounded above. Cancelling a common power of \(U\) in a putative relation and reducing modulo \(U\) proves independence. The other case uses the second grading. The ranks are \(b,a\) respectively. Indeed over \(k(U)\) only \(L\) remains, and the matrix over \(k(U)[V]\) has determinant of degree \(b\) in \(V\). Smith reduction gives cokernel dimension \(b\). Over \(k(V)\) only \(Q/L\) remains and the same argument gives \(a\).
+
+Filter the image of \(L\) in \(P\) by successively adding the \(k[U]\) spans of the basis images. Each nonzero successive quotient is a shifted \(k[U]/(U^\ell)\) by homogeneity and finite dimension. Filter the remaining quotient of \(P\) similarly using \(Q/L\) over \(k[V]\). Adding the tables gives a tiling with at most \(b\) strings of type \(U\) and \(a\) of type \(V\). Its monomial divides the chosen minor.
+
+Conversely realize each \(U\) string of length \(\ell\) by a shift of \(R/(V,U^\ell)\) and each \(V\) string by a shift of \(R/(U,V^\ell)\). In the direct sum presentation, selecting the linear relation in the transverse variable for every summand gives exactly the tiling monomial as a minor. This proves equality.
+
+\Needspace{90pt}\subsection{3. Variation in Alexander degree}\label{odd-tiles-variation-in-alexander-degree}
+
+Assume \(M_1\equiv M_2\bmod 2\) on the support. Sum the table in each degree \(A=(M_1-M_2)/2\) to obtain \(d_s\) at \(A=s\). Then \[
+        \max_s d_s\ \le\ \frac12\sum_s|d_s-d_{s-1}|
+              \ \le\ h_P(1)=\dim_k P/(U+V)P .
+\] Indeed the sequence starts and ends at zero. Each string contributes an interval of variation two, so the triangle inequality and the least cost at one give the upper bound. The last equality follows by setting \(U=V=X\) and taking the least order of a maximal minor by Smith reduction.

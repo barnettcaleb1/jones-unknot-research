@@ -1,0 +1,68 @@
+\papersection{A comparison of graded lengths}{Comparing the lengths before and after splitting}{cap-intervals}
+Work on the common minimal space of §189. At \(u=0\) call the complex special. After extending scalars to \(\mathbb Q(u)\) call it generic. In each case use polynomials in \(v\). The grading \(\ell=h-q\) survives both operations, with \(|u|=0\), \(|v|=1\), and the differential increases \(\ell\) by one. We keep the full grading of the torsion.
+
+\Needspace{90pt}\subsection{1. The two lists}\label{cap-intervals-the-two-lists}
+
+Over either field split the differential by homogeneous pivots as in §189. For the generic fiber one can first use §188 to identify the positive lengths. More generally, a least-exponent entry always permits this elimination. For an entry from a generator to itself, the only possible exponent is one. If this is minimal, divide the entire differential by \(v\). At degree zero a nonzero square-zero constant matrix on some graded piece admits a basis containing a vector and its image. This gives a pivot between distinct generators. Restoring the common factor gives the desired pair. Equivalently choose the minimal exponent of the whole matrix first, divide by that power and split a constant pivot, repeating on the complement.
+
+An arrow with source degree \(f\) and coefficient \(v^r\) has target degree \(f+1-r\). For \(r>0\) the torsion occupies the integer interval \([f+1-r,f]\). For \(r=0\) keep a record of the source degree alone. These are unit arrows and disappear in homology.
+
+Write \(r_i\) for the special lengths, all positive and even. The free line starts at \(p=-k\). For the generic fiber write \(\lambda_i>0\) for the lengths \textbf{in the one-copy complex} of §184 over \(\mathbb Q[z]\). Its free generator has quantum degree \(s(K)\). The generic free line starts at \(p_0=-e\), \(e=2s(K)\). The generic positive lengths are two copies of each \(2\lambda_i\) and two copies of each \(2\min(\lambda_i,\lambda_j)\) for ordered pairs. Indeed a pair tensored with the free line contributes once in each order. For two pairs the tensor differential is the Koszul differential of the two powers. Subtracting a multiple of the shorter power from the longer replaces the longer by zero, giving two arrows with the shorter exponent. Section 188 doubles the exponents. Any extra unit arrows on the generic fiber must be counted on the common space, before discarding contractible pairs.
+
+\Needspace{90pt}\subsection{2. Two graded comparisons}\label{cap-intervals-two-graded-comparisons}
+
+In each positive interval mark the bottom position and every other position above it. Let \(a_i,b_i\) be the numbers of marks at \(i\) on the special and generic fibers. \textbf{For every integer \(i\)} \[
+ a_i\ \ge\ b_i+
+ \begin{cases}
+  [\,i\in\{p_0,p_0+2,\ldots,p-2\}\,], & p\ge p_0,\\
+  [\,i\in\{p+1,p+3,\ldots,p_0-1\}\,],&p<p_0 .
+ \end{cases}
+\] An empty range contributes zero. To prove this, put \(T=(1+x)\sum_i(a_i-b_i)x^i\), the difference of the torsion Hilbert polynomials since all lengths are even. Each \(\ell\)-degree of the complex is finite free over \(\mathbb Q[u]\). Differential ranks can only drop at zero, by the minor criterion. Hence \[
+ T+F=(1+x)R,\qquad F=\frac{x^p-x^{p_0}}{1-x},
+\] where \([x^i]R\) is the rank drop out of degree \(i\). There are only finitely many nonzero drops since the two tails cancel and the drops are nonnegative. For the dual over the polynomial ring use opposite generator degrees and the transpose differential. An arrow of length \(r\) reverses to one with interval \([-f,-f-1+r]\). Apply the comparison to the dual and then invert \(x\). This gives \[
+ T-xF=(1+x)R'
+\] with \(R'\) again nonnegative, including the shift from inverting \(1+x\). Use the first equality if \(p\ge p_0\) and the second otherwise. The correction is an interval of even size, which yields the stated positions upon division by \(1+x\).
+
+\textbf{A finite window.} For every \(L\le R_0+1\) the number of special intervals wholly contained in \([L,R_0]\) is at most the number of generic positive intervals wholly contained there \textbf{plus} the number of generic unit arrows with source in \([L-1,R_0]\). In fact reduce the common complex modulo \(v^m\), \(m=R_0+2-L\). An arrow contributes to the outgoing rank at \(R_0\) precisely when \(0\le R_0-f\) and \(R_0-f+r<m\). For positive length this is the stated containment test. For a unit it is the stated source test. Applying the rank comparison proves the claim. Conversely these windows recover every truncated rank comparison. The unit counts can be read off by setting \(v=0\) on the generic fiber.
+
+Summing the resulting homology inequalities in all degrees gives \[
+ \sum_i\min(m,r_i)\ \ge\ \sum_{r\ \mathrm{generic}}\min(m,r).
+\] Indeed each positive arrow contributes twice its truncated length and the free lines contribute \(m\) on both sides. The two graded comparisons need no matching of individual bars.
+
+\Needspace{90pt}\subsection{3. A lower bound with an exact remainder}\label{cap-intervals-a-lower-bound-with-an-exact-remainder}
+
+Put \(A=\sum_i r_i\), \(d=\dim N_1(K)\) and \(c_j=\#\{i:\lambda_i\ge j\}\), so \(d=1+2c_1\). The generic total length is \[
+ B=4\left(\sum_i\lambda_i+\sum_{i,j}\min(\lambda_i,\lambda_j)\right)
+   =\sum_{j\ge1}\big((1+2c_j)^2-1\big).
+\] For the second equality count separately each positive level reached by one or both indices. Put \(\alpha=R(1)\) and \(\beta=R'(1)\). The two rank identities give \[
+ A-B+k-e=2\alpha,\qquad A-B-k+e=2\beta.
+\] Thus \(A=B+|k-e|+2\min(\alpha,\beta)\), and \(A+|k|\ge B+|e|\).
+
+If all special lengths equal two, then \(A=\dim N_2(K)-1\) and \[
+ \dim N_2(K)=d^2+|k-2s(K)|
+   +\sum_{j\ge2}\big((1+2c_j)^2-1\big)+2\min(\alpha,\beta).
+\] Equality with \(d^2\) then requires and suffices that \(k=2s(K)\), every one-copy length is one, and both rank drops vanish. In particular a single extra level in one copy costs at least eight dimensions under the length-two hypothesis. Without that hypothesis the same formula gives \(1+A\). Replacing it by the dimension would lose \(\sum_i(r_i-2)\).
+
+\Needspace{90pt}\subsection{4. Reading the special lengths on the four-punctured sphere}\label{cap-intervals-reading-the-special-lengths-on-the-four-punctured-sphere}
+
+\href{https://arxiv.org/pdf/2208.13612v2\#page=15}{Lewark--Zibrowius, Def. 3.9, Rem. 3.10 and §5} give the doubled tangle, its unknot cap, and the zero-linking convention. The argument exploiting that cap is already in \href{https://arxiv.org/pdf/2109.14049v1\#page=11}{Kotelskiy--Lidman--Moore--Watson--Zibrowius, Lemma 2.10 and proof of Thm. 1.2} over the binary field. For general fields see \href{https://arxiv.org/pdf/2602.23442v1\#page=19}{Kotelskiy--Watson--Zibrowius (KWZ), Thms. 3.19 and 3.22} and especially \href{https://arxiv.org/pdf/2602.23442v1\#page=35}{the proof of Lemma 6.4}. After rotating the test arc, parallel rational components contribute rank two, parallel specials zero, and every other component contributes length times slope distance. Rank one and through connectivity therefore force the \textbf{Khovanov} multicurve to have one \(r_1(k)\) with \(k\) even and only \(s_{2n_i}(\infty)\), \(n_i\ge1\), besides it. Multiplicities count. This is not a classification of Bar--Natan curves.
+
+Use the tangle algebra with through \(Q_0\) and return \(Q_\infty\). The internal homologies are \(V,W\) of §189. Augment the delooped Bar--Natan complex by killing all positive-length paths. This keeps exactly the circle differential in each sector. On a minimal representative the resulting vector spaces are \(V,W\). Passing to the Khovanov complex by the cone of the central parameter \(G=S^2-D\) multiplies the graded counts by \(h^{-1}q^{-1}+q\) (\href{https://arxiv.org/pdf/2602.23442v1\#page=6}{KWZ §2}). In \href{https://arxiv.org/pdf/2602.23442v1\#page=17}{KWZ Def. 3.12}, rotate by \(\rho\) to exchange idempotents. A special of length \(2n\) has two through endpoints per row with \(2n\) returns between. Dividing out the common factor gives, up to its single overall shift,
+
+\begin{itemize}
+\tightlist
+\item
+  \(V\) at \((-n,-2n),(n+1,2n)\) in \((h,q)\) coordinates.
+\item
+  \(W\) at \((-n+j,-2n-1+2j)\) for \(1\le j\le 2n\).
+\end{itemize}
+
+For \(r_1(k)\) use \href{https://arxiv.org/pdf/2602.23442v1\#page=18}{KWZ Cor. 3.16} and the integer braid. There is one through generator and \(|k|\) returns. Choose the sign of \(k\) so the coherent braid writhe is \(-k\). Reversing one strand for the cap puts the through generator at \((k,2k)\) by the oriented cube shifts. The cap is the unknot in absolute degree zero and the specials do not contribute to that pairing, fixing the overall rational shift. In particular \[
+ \dim V=1+2\#\{i\},\qquad \dim W=|k|+2\sum_i n_i.
+\] The positive pair displacements \((2n+1,4n)\) thus have a literature derivation. Claims that every \(n_i\) is even or that all \(n_i=2\) go further. Compare \href{https://arxiv.org/pdf/2104.13592v1\#page=9}{KWZ, Conj. 3.7 and Rem. 3.10}, where old \(s_2\) corresponds to current \(s_4\), and the stronger binary-field conjecture does not extend as stated to characteristic three.
+
+\textbf{At \(u=0\) the lattice identifies lengths.} On the reduced cap at \(G=0\), the cone of \(G\) splits as two shifted copies. This also holds on the lattice because \(G\) evaluates to zero before taking it. In the homologically shifted copy both \(d\) and \(\Pi\) change sign, giving \(v\mapsto -v\) with a corresponding change of basis. This preserves all lengths and degrees. Homotopy equivalences of tangle complexes pass to the lattice by bottom dot commutation and the parity-corrected homotopies in the construction of §188. Hence one may work with the KWZ standard complexes. On a return generator use the basis \(v\cdot1,y\). The vertical \(D\) between the through endpoints acts by zero. On returns both \(D\) and \(S^2\) act by \(y\) up to sign, since the composite split after merge sends \(1\) to \(y\) and kills \(y\). In either row of a special, eliminate each unit pivot \(v\cdot1\to y\). The first saddle sends the through generator to \(y\), the intervening \(2n-1\) arrows send \(v\cdot1\) to \(\pm v y\), and the last saddle sends \(v\cdot1\) to \(\pm v\) times the final through generator. The unique path gives \(\pm v^{2n}\). For the rational curve cancellation leaves one through generator in each copy, so no torsion there. Counting lengths with the grading retained multiplies both sides by the same nonzero Laurent polynomial of shifts, which cancels. This gives a single bar of length \(2n_i\) per special, and one free generator at \(\ell=h-q=-k\).
+
+In particular the preceding inequality gives \[
+       \dim W\ge 2|s(K)|+\sum_{j\ge 1}\big((1+2c_j)^2-1\big).
+\] The comparison uses the double of the long knot. For an arbitrary tangle with an unknot closure the identification of the generic fiber with a tensor square is unavailable.

@@ -5,7 +5,7 @@ from pathlib import Path
 
 here = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--std', action='store_true', help='only the six files using Std')
+parser.add_argument('--std', action='store_true', help='check the eight core examples without Mathlib')
 parser.add_argument('--record', action='store_true', help='replace the public audit transcript')
 parser.add_argument('--jobs', type=int, default=1, help='maximum number of concurrent Lean processes')
 args = parser.parse_args()
@@ -14,8 +14,10 @@ if args.jobs < 1:
 if args.std and args.record:
     parser.error('Use --record only on a full pass')
 modules = ['Iteration','Odd','Paths','Newton','Recovery','PowerSupport']
-if not args.std:
-    modules += ['Even','Probes','Minor','Scale','Assemble','Outside','LastTerm','Small','Difference','Filters','Levels','Symmetry','Grid','Surgery','Power','PowerSums','Block','FiniteTests','Support','Refined','Escape','Quota','Spaced','BoundGrid','ProbeGrid','Channel','Infection','Cut','Moment', 'Height', 'Unipotent', 'Winding', 'Lifting', 'FirstOrder', 'Twelve', 'Plat', 'WhiteheadGap', 'DoubleWhitehead', 'SparseRows', 'SlopeCost', 'Hyperplane', 'AffinePeriods', 'Variations', 'GermPair', 'Signs', 'JointLift', 'Galois', 'Multiplicity', 'Balanced', 'Columns', 'GapRoots', 'JetGrowth', 'RootSupport', 'Energy', 'LeadingJet', 'EulerGcd', 'MomentScale', 'RootTrace', 'TrefoilResidue', 'StageVal', 'BandOrder', 'FrobeniusJet', 'TorsionDigits', 'GridInterpolation', 'TraceWeight', 'RelationKernel', 'PowerDensity', 'LogPivots', 'ClaspChoice', 'PrimeBasis', 'OddMoments', 'SurgeryGram', 'WhiteheadFactor', 'WhiteheadVariance', 'GrowthRecord', 'TraceTransport', 'LayerIntersection', 'TransportRank', 'JetIdempotent', 'PhaseMatrix', 'CubicPhase', 'OddOrbit', 'DensityJet', 'PhaseSeparation', 'ConjugateJet', 'SlowMode', 'DivisorBudget', 'SpectralStep', 'PrimeChannels', 'Period', 'SmallPeriod', 'VolumeOrder', 'DyadicTrace', 'DyadicLayer', 'TripleTwist', 'TraceForm', 'CableArrow', 'DotConnection', 'CableBalance', 'SymmetricStep','InvariantRows', 'NewtonLocal', 'ExceptionalRows', 'NewtonSequence', 'NewtonSlope', 'SpectralLevel', 'LeePencil', 'BarExcess', 'CableCenter', 'LeeLevel']
+if args.std:
+    modules += ['CapIntervals','CapWindow']
+else:
+    modules += ['Even','Probes','Minor','Scale','Assemble','Outside','LastTerm','Small','Difference','Filters','Levels','Symmetry','Grid','Surgery','Power','PowerSums','Block','FiniteTests','Support','Refined','Escape','Quota','Spaced','BoundGrid','ProbeGrid','Channel','Infection','Cut','Moment', 'Height', 'Unipotent', 'Winding', 'Lifting', 'FirstOrder', 'Twelve', 'Plat', 'WhiteheadGap', 'DoubleWhitehead', 'SparseRows', 'SlopeCost', 'Hyperplane', 'AffinePeriods', 'Variations', 'GermPair', 'Signs', 'JointLift', 'Galois', 'Multiplicity', 'Balanced', 'Columns', 'GapRoots', 'JetGrowth', 'RootSupport', 'Energy', 'LeadingJet', 'EulerGcd', 'MomentScale', 'RootTrace', 'TrefoilResidue', 'StageVal', 'BandOrder', 'FrobeniusJet', 'TorsionDigits', 'GridInterpolation', 'TraceWeight', 'RelationKernel', 'PowerDensity', 'LogPivots', 'ClaspChoice', 'PrimeBasis', 'OddMoments', 'SurgeryGram', 'WhiteheadFactor', 'WhiteheadVariance', 'GrowthRecord', 'TraceTransport', 'LayerIntersection', 'TransportRank', 'JetIdempotent', 'PhaseMatrix', 'CubicPhase', 'OddOrbit', 'DensityJet', 'PhaseSeparation', 'ConjugateJet', 'SlowMode', 'DivisorBudget', 'SpectralStep', 'PrimeChannels', 'Period', 'SmallPeriod', 'VolumeOrder', 'DyadicTrace', 'DyadicLayer', 'TripleTwist', 'TraceForm', 'CableArrow', 'DotConnection', 'CableBalance', 'SymmetricStep','InvariantRows', 'NewtonLocal', 'ExceptionalRows', 'NewtonSequence', 'NewtonSlope', 'SpectralLevel', 'LeePencil', 'BarExcess', 'CableCenter', 'LeeLevel', 'CapTransfer', 'CapSigns', 'CapCost', 'CapBlock', 'CapIntervals', 'CapWindow']
     assert {p.stem for p in here.glob('*.lean')} == set(modules), 'Register new sources here'
 log = []
 version = subprocess.check_output(['lean','--version'],cwd=here,text=True)

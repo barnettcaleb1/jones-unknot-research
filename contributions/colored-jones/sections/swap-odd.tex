@@ -1,0 +1,30 @@
+\papersection{A strict matching}{Pairing the incoming and outgoing grades in odd rows}{swap-odd}
+Use the generic pages of §214, with \(D=N\) the difference of exchange and identity. Write \(H=E_1\) for splitting homology, \(F_a\) for its increasing filtration, and \(\ell=h-2a\) for the row degree. The bar lengths now tell us how many of the graded positions in a row must be used as low or high ends of exchange pairs.
+
+\Needspace{90pt}\subsection{1. A strict matching}\label{swap-odd-a-strict-matching}
+
+Fix odd \(\ell\). Write \(T_j\) for the image entering the row on page \(j\), \(Z_j\) for the kernel there, \(S_j=E_j^\ell/Z_j\) for the outgoing source space and \(Y_j=Z_j/T_j=E_{j+1}^\ell\), with induced filtrations. Every \(E_j^\ell\) is regular for \(D\), meaning \(\ker D=\operatorname{im}D\), since every basis tensor has distinct factor degrees and belongs to a two-element swap orbit. The final row is zero.
+
+Let \(m_j\) count one-copy arrows \(x\mapsto z\) on page \(j\) with \(2\ell(x)+1-2j=\ell\). Then \[
+ \operatorname{rank}D_{T_j}=(\dim T_j-m_j)/2,\qquad
+ \operatorname{rank}D_{S_j}=(\dim S_j-m_j)/2 .
+\] Split the one-copy page into homogeneous lines and arrow pairs. On the two orders of distinct summands the swap interchanges their images and their source quotients. A line squared contributes nothing. For a pair \(x\mapsto z\) squared the middle row has the incoming image spanned by \(x\otimes z+z\otimes x\) and the outgoing source quotient represented by \(x\otimes z\). These are both trivial modules. The other two rows of that square are even.
+
+For each \(j\) collect the smallest \((\dim T_j+m_j)/2\) grades of \(T_j\) and the smallest \((\dim S_j-m_j)/2\) grades of \(S_j\) with multiplicities in \(\operatorname{gr}_a\). Denote the combined list over all \(j\) by \(L\) and the remaining grades by \(R\). They partition the grades of \(H^\ell\) and have equal size. \textbf{In increasing order they satisfy \(L_i<R_i\) at every position.}
+
+For a filtered module \(M\) put \(k_a(M)=\dim(F_a M\cap\ker D_M)\). The kernel on \(E_j^\ell\) projects into \(\operatorname{im}D_{S_j}\) by regularity. The kernel of this projection maps into \(\ker D_{Y_j}\) with remaining kernel contained in \(\ker D_{T_j}\). Thus \[
+ k_a(E_j^\ell)\le
+ \min(\dim F_a T_j,\dim\ker D_{T_j})+
+ k_a(E_{j+1}^\ell)+
+ \min(\dim F_a S_j,\operatorname{rank}D_{S_j}).
+\] Iteration gives \(k_a(H^\ell)\le\#L_{\le a}\). Since \(D\) lowers filtration strictly and squares to zero, \[
+ \dim F_{a+1}H^\ell\le k_{a+1}(H^\ell)+k_a(H^\ell),
+ \qquad \#R_{\le a+1}\le\#L_{\le a}.
+\] This gives the required strict inequalities by sorting. Repeating the argument starting at any later page gives the same claim for its remaining lists.
+
+\Needspace{90pt}\subsection{2. Restrictions at the two ends}\label{swap-odd-restrictions-at-the-two-ends}
+
+For a filtered space a subscript \(>a\) or \(<a\) in a dimension denotes the corresponding sum of associated graded dimensions. At the largest occupied grade of \(E_j^\ell\) the multiplicity in \(T_j\) is at most \((\dim T_j-m_j)/2\). Every vector in \(\ker D_{T_j}\) lies in \(\operatorname{im}D_{E_j^\ell}\), hence below the top. Dually at the smallest occupied grade of \(E_j^\ell\) the multiplicity in \(S_j\) is at most \((\dim S_j-m_j)/2\). The bottom subspace is fixed hence in the image of \(D\), and projects into \(\operatorname{im}D_{S_j}\). More generally \[
+ \dim\operatorname{gr}_a T_j\le (\dim T_j-m_j)/2+\dim(E_j^\ell/T_j)_{>a},\qquad
+ \dim\operatorname{gr}_a S_j\le (\dim S_j-m_j)/2+\dim(Z_j)_{<a}.
+\] Indeed \(\dim(T_j)_{\ge a}\le\operatorname{rank}D_{T_j}+\dim(E_j^\ell)_{>a}\) by applying \(D\) to preimages of fixed classes. Subtract \(\dim(T_j)_{>a}\). The source version follows by duality.

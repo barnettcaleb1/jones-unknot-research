@@ -1,0 +1,47 @@
+\papersection{A delay in the cap}{A delay in the first possible cap lengths}{swap-delay}
+Use §210 and write \(C=C(1,w)\), \(E=E(1,w)\), and \(X=C(0,w)\) where the last expression uses the original two-parameter differential. For \(m\ge1\) write \(G_m(i)\) for the rank out of total degree \(\ell=i\) of \(C\) modulo \(w^m\). By §210 it is equally the rank for \(E\). Let \(S_m(i)\) be the corresponding rank for \(X\). The degree counts the powers of \(w\), each of which contributes two to \(\ell\).
+
+\textbf{Consecutive truncation theorem.} For every integer \(i\) and \(m\ge1\), \[
+                S_{m+1}(i)\le G_m(i)+G_m(i-2).
+\] This compares different truncation lengths. The ordinary specialization bound \(S_m(i)\le G_m(i)\) uses the same length on both sides.
+
+\Needspace{90pt}\subsection{1. Proof}\label{swap-delay-proof}
+
+First truncate at \(w^{m+1}\). Filter each total degree by the increasing index \(a-2j\) on a basis vector of quantum index \(a\) times \(w^j\). An entry \(u^s w^j\) in the cap changes the generator index by \(2j-s\), so its filtration shift is \(-s\). An entry \(u^s H^j\) in the seam changes the generator index by \(j-s\), so after the substitution its filtration shift is \(-j-s\). Both constant differentials at the joint origin vanish by minimalization. Consequently the degree-preserving part for this filtration of \(C-E\) is precisely \(X\). In particular \[
+                  S_{m+1}(i)\le\operatorname{rank}(C-E)_i .
+\] For instance, lift independent images of the homogeneous blocks. A dependence would give one at the largest filtration index involved. This comparison needs no strictness of \(C-E\).
+
+Now use the chain isomorphism \(f\) of §210. The identity \[
+                   C-E=E(f-I)-(f-I)C
+\] gives two factorizations. In the second term \(f-I\) kills \(w^mV\) in the truncation. The differential \(C\) can thus first be taken modulo \(w^m\), costing at most \(G_m(i)\) in rank. In the first term the image of \(f-I\) lies in \(w V[w]/w^{m+1}V[w]\). On this subspace \(E\) is the shorter truncation translated up two degrees by multiplication by \(w\). Its outgoing rank is \(G_m(i-2)\). The rank of a sum is at most the sum of the ranks. This proves the theorem.
+
+\Needspace{90pt}\subsection{2. Counting bars with their multiplicities}\label{swap-delay-counting-bars-with-their-multiplicities}
+
+Measure lengths by the exponent of \(w\). Thus a bar of length \(s\) here has length \(2s\) in the \(v\) coordinate of §190. In the homogeneous decomposition record a pair \(x\mapsto w^s y\) with its source row \(f=\ell(x)\). The target row is \(f+1-2s\). This arrow contributes one to the rank at \(i\) modulo \(w^m\) exactly when \(i=f+2j\) for some \(0\le j<m-s\). This counts all translates in the truncation. The usual decomposition can be obtained one exponent at a time by factoring the lowest power and eliminating unit pairs, as in §190.1. In the generic list retain the unit pairs of length zero. These are needed even though they do not contribute to homology.
+
+Let \(s_\alpha\) be the special lengths and \(g_\beta\) the generic lengths, including zero. With \(x_+=\max(x,0)\), summing the theorem gives \[
+             \sum_\alpha(m+1-s_\alpha)_+
+                    \le 2\sum_\beta(m-g_\beta)_+ .
+\] Set \(d=\dim N_1(K;k)\) and \(n=\dim N_2(K;k)\). There are \((n-d^2)/2\) generic unit pairs, by the splitting at \(w=0\). The positive generic list is computed from the one-copy lengths over \(k[H]\) just as in §190.1, with no factor of two in the \(w\) coordinate. In particular if the one-copy list is nonempty with minimum \(j\), the positive generic minimum is \(j\), by tensoring a shortest pair with the free line. The number of special pairs is \((n-1)/2\) by the unknot cap.
+
+\textbf{Short-bar bound.} At \(m=1\) the inequality becomes \[
+                       \#\{\alpha:s_\alpha=1\}\le n-d^2.
+\] If all special pairs have this length, \(n\ge2d^2-1\). In the case of equality \(n=d^2\) in the original splitting bound, the assertion is stronger. If the one-copy minimum is \(j\), use \(m=j\) to see that every special length is at least \(j+1\). When \(d=1\) and \(n=d^2\) the list is empty.
+
+For the doubled tangle use the correspondence in §190.4. The count for \(s_\alpha=1\) is that of the shortest special components, \(s_2(\infty)\) in the newer indexing and \(s_1(\infty)\) in the notation of \href{https://arxiv.org/pdf/2104.13592v1\#page=9}{Kotelskiy, Watson and Zibrowius, Conjecture 3.7}. Thus collapse of splitting excludes this first forbidden length for doubles. The conjecture in that paper excludes \emph{all} odd lengths in its indexing for every strong inversion. Neither collapse for all doubles nor the exclusion of all such lengths follows here.
+
+\Needspace{90pt}\subsection{3. Keeping the two generator indices}\label{swap-delay-keeping-the-two-generator-indices}
+
+There is more information in the comparison before summing ranks. Write \(o_{\ell,a}\) and \(i_{\ell,a}\) for the total ranks of splitting arrows leaving and entering \((\ell,a)\) respectively, including all splitting pages. For the rank \(x_{\ell,a}\) of the coefficient of \(w\) in the special cap from \((\ell+1,a-2)\) to \((\ell,a)\) we have \[
+               x_{\ell,a}\le o_{\ell+1,a-2}+i_{\ell,a}
+                        \le (n-d^2)/2 .
+\] Indeed \([w]C(1,w)\) commutes with \(d(1)\) by the square-zero identity. It raises the increasing filtration by \(a\) by at most two. Its part of shift two is precisely the special coefficient. On the homology of \(d(1)\) the induced operator agrees with that of \([w]E(1,w)\) since the difference is a commutator with \(d(1)\). The latter raises the filtration by at most one. Therefore the map of shift two vanishes on the last splitting page. On each page, restriction to cycles costs at most the outgoing rank at the source and projection costs at most the incoming rank at the target. Passing to the quotient of the source costs nothing further. This proves the first inequality. The two sets of charges are disjoint since a splitting arrow increases \(\ell\) by one.
+
+When \(n=d^2\) and the minimum one-copy length is \(j\), even the first generic coefficient satisfies a divisibility condition. Minimality at \(w=0\) and the generic lengths show that both differentials at \(u=1\) vanish modulo \(w^j\). Their coefficients at \(w^j\) agree by \(f=I\bmod w\) and the seam expression raises \(a\) by at most \(j\). For fixed \(i\), the terms \(u^s w^i\) of the original cap raise generator \(a\) by \(2i-s\). Different \(s\) cannot cancel on setting \(u=1\). Hence before specialization, \[
+    [w^i]C(u,w)=0\quad (i<j),\qquad
+    u^j\mid [w^j]C(u,w).
+\] In particular the delay in §2 holds at the level of the entire leading matrix.
+
+\Needspace{90pt}\subsection{4. Limit of the argument}\label{swap-delay-limit-of-the-argument}
+
+The calculation does not imply that the isomorphism \(f\) preserves the quantum filtration. In particular one cannot remove either summand in the commutator estimate merely by comparing the homology of the two separated tensors. The gain of a power of \(w\) comes from the identity reduction. If \(f\) were constant but different from the identity, conjugating a single arrow to one with disjoint support could change the leading matrix at no cost in powers of \(w\).

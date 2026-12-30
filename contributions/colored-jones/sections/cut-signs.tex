@@ -1,0 +1,104 @@
+\papersection{Sign changes and compression of a state form}{Sign changes and compression of a state form}{cut-signs}
+\emph{Here the hypothesis concerns the ordinary polynomial of one knot. A sign change allowed by its twist lengths will give an exact singular restriction of an integral Hermitian form. In the simplest nonzero dimension it gives an unknotted curve of framing zero. The disk it supplies in the four-ball need not compress the surface in the three-sphere.}
+
+\Needspace{90pt}\subsection{1. Auxiliary signs from one polynomial}\label{cut-signs-auxiliary-signs-from-one-polynomial}
+
+Use a connected planar wiring with \(s\) twist slots, all crossings in the slots, as in \hyperref[note-move-lift]{the lifting argument (\S\ref*{note-move-lift})}. Let \(m_e\) denote signed half twists, \(k\) the number of all-turnback circles and \(G\) the graph of circles joined by the \(s\) markers. Write \(D=s+1-k>0\). The \(m\) diagram is a knot. With \(t=A^{-4}\), \(\delta=-t^{1/2}-t^{-1/2}\), write \[
+ \begin{aligned}
+ T(x,t)&=\sum_{Y\subseteq E}
+      \delta^{|Y|+k(Y)-k}
+         \prod_{e\in Y}x_e\prod_{e\notin Y}(1-x_e),\\
+ x_e&=(-t)^{-m_e},\qquad
+ T(x,t)=\delta^D t^{-3n/2} V_K(t).
+ \end{aligned}                                                     \tag{1}
+\] Here \(k(Y)\) counts circles after straightening \(Y\), and \(n\) sums lengths on parallel-oriented pairs. This is equation (3) there before subtracting the target, by the two-strand expansion of \href{https://arxiv.org/pdf/math/0605631v3\#page=3}{Champanerkar and Kofman, Proposition 2.1}.
+
+Define the short rows and the allowed signs by \[
+ {\cal R}=\{c\in\{-1,0,1\}^s:|c\cdot m|\le 2D+1\},
+ \qquad \eta_e\in\{1,-1\},\quad \eta^c=1\quad(c\in{\cal R}).
+\] We may also take any \(v\in\mathbb Z^s\) annihilated by these rows. The two choices are independent.
+
+\textbf{Separation.} If \(V_K=1\), then \[
+ T((\eta_e z^{v_e}x_e)_e,t)=\delta^D t^{-3n/2}                       \tag{2}
+\] as a polynomial identity with \(z\) independent. In the expansion in monomials \(x^X\), \(X\subseteq E\), each coefficient has integral Laurent support in \([-D,D]\) by the forest bound of \hyperref[note-power-state]{the state calculation (\S\ref*{note-power-state})}. Group the subsets by their indicators modulo the integer span of the short rows. Centers \(-m\cdot X\) in distinct groups differ by more than \(2D+1\). Consequently contributions of different groups are separated by at least one missing exponent. The right side of (2) at the original assignment has uninterrupted support in steps of one, on the integral lattice by (1). Just one group can survive. At a primitive third root \(\delta^2=1\) and all exponents of \(\delta\) in the first line are even, so the polynomial before substituting \(x\) is identically one. This identifies the surviving group as that of the empty set. The new factors are constant within each group and one on this group. This proves (2). The argument uses the integer grouping in the earlier project calculation on equality in the twist bound.
+
+There is a second input to the results below. If \(V\) is constant on the line \(m+2jv\) for all integral \(j\), then replacing \(x_e\) by \(z^{v_e}x_e\) in (1) gives the same right side times \(z^{3P\cdot v/2}\), where \(P\) indicates parallel pairs. Substitute \(z^{1/2}=t^{-j}\) to verify it at infinitely many values over the rational function field. Viewed in \(z^{1/2}\), the left side contains only even powers. The knot polynomial is nonzero so \(P\cdot v\) is even. Thus evaluation at \(z=-1\) still has order at least \(D\) at \(t=-1\). This also gives the whole identity at \(t=-1\) as \(z\) varies. In this application use \(\eta_e=(-1)^{v_e}\).
+
+\Needspace{90pt}\subsection{2. A graph with the dual cycle data}\label{cut-signs-a-graph-with-the-dual-cycle-data}
+
+The abstract graph \(G\) is planar even though its disk and band surface may have positive genus. Cut the sphere along the turnback circles. Each complementary region, called a chamber here, gives a plane graph by capping its boundary circles with separate disks and shrinking the disks. The chambers form a tree joined across the circles. Gluing their graphs at the corresponding vertices gives \(G\), and every simple cycle lies within a single chamber. The pieces are connected since the whole graph is connected and an excursion out of a chamber must return through the same vertex.
+
+Take a plane dual \(H\) of any resulting plane drawing of \(G\). It has \(D+1\) vertices. Orient corresponding edges by the surface orientation of the drawing, identifying integral cycles on \(G\) with integral vertex differences on \(H\). Indeed the facial boundaries generate the integral cycles by summing faces inside simple cycles, with the only relation their total. In particular, cycles supported on \(Y\) are potentials constant on each component of the spanning graph \((V(H),E\setminus Y)\), modulo constants.
+
+Delete dual loops and bundle each parallel class into one edge, adding lengths and multiplying signs. Denote the simple graph by \(H_0\), its lengths by \(M_f\) and its signs by \(\epsilon_f\). Call an edge odd if \(\epsilon_f=-1\). Include isolated vertices in the components \(A_1,\ldots,A_{r+1}\) of the odd graph. Let \(\Phi\) be the rank-\(r\) lattice of potentials constant on these components, modulo constants. Fix one component at potential zero. For the edge \(f\) let \(b_f\) be the column for its potential difference on this lattice.
+
+Use the abstract oriented ribbon surface with the turnback disks and the bands for the straight state, with no twists. Every subgraph on \(Y\) has \(k(Y)\) boundary circles. Indeed the bands enact precisely the smoothing switches. The surface is orientable since on a reversing simple cycle the thickening would be a Möbius band and \(|Y|+k(Y)-k\) would be odd. The simple cycles generate binary homology. Denote its alternating intersection form by \(\Omega\), transported by the cycle identification above.
+
+\textbf{Compression theorem.} Under either input in subsection 1, if the odd graph has an edge, then \(r>0\) and \[
+       \det\left(\sum_f M_f b_f b_f^{\,T}
+                        + i\Omega|_\Phi\right)=0.                    \tag{3}
+\] For comparison, at the original assignment with no sign changes the same determinant on the full lattice has absolute value one when \(V_K=1\). This difference between the two statements uses the order of the zero in (1).
+
+\Needspace{90pt}\subsection{3. The coefficient at minus one}\label{cut-signs-the-coefficient-at-minus-one}
+
+Write \(t=-e^h\) and \(x'_e=\eta_e e^{-m_e h}\). Divide \(T(x',t)\) by \(\prod_e x'_e\). For \(S=E\setminus Y\) the resulting summand is \[
+       \delta^{\beta(Y)+\nu(Y)}
+                    \prod_{e\in S}(\eta_e e^{m_e h}-1),             \tag{4}
+\] where \(\beta(Y)\) is the cycle rank, and \(\nu(Y)=k(Y)-c_G(Y)\) is the nullity of the restricted intersection form. Here \(c_G(Y)\) counts connected components including isolated vertices. This formula for nullity follows by capping the boundary circles of each component. They span the radical with one relation per component, and the capped surface has unimodular intersection pairing. The restriction agrees with the intersection pairing of the subsurface by representing cycles in its interior.
+
+The prefactor in (4) depends only on the lattice of cycles on \(Y\). Thus parallel classes in \(H\) bundle exactly. Choosing a nonempty set from one class in \(S\) gives combined factor \(\epsilon_f e^{M_f h}-1\). A dual loop contributes a unit \(\eta_e e^{m_e h}\) independently of every choice. Discard these units throughout.
+
+For a graph \(P\) let \(C_P(w)\) sum \(\prod_{f\in S}w_f\) over connected spanning edge subsets. It is one for a single vertex without loops. We use the connected subgraph polynomial in the notation of \href{https://arxiv.org/pdf/math/0301199v2\#page=3}{Royle and Sokal, (1.2)}. For connected simple \(P\) on \(p\) vertices, \[
+                       (-1)^{p-1}C_P(-2)>0.                         \tag{5}
+\] Trees give the initial case. For an edge \(f\) on a cycle, use \(C_P=C_{P-f}-2 C_{P/f}\). The deletion stays connected and simple. The contraction has no loops, and parallel pairs disappear because \((1-2)^2-1=0\). The contraction term has the required weak sign by induction, with value zero if disconnected. This proves strictness from the deletion term.
+
+We compute the coefficient of \(h^r\) in (4) summed over the bundled choices. If \(S\) uses \(j\) even edges then \(\beta(Y)\ge r-j\) by the component interpretation of cycles. Thus all orders below \(r\) vanish. Equality of orders requires the selected odd edges to connect each \(A_i\), the \(j\) even edges to form a forest \(F\) on the components, and \(\nu(Y)=0\). Under the first two conditions the remaining cycles are precisely \[
+             \Phi_F=\{u\in\Phi:b_f^{\,T}u=0\ \ (f\in F)\}.
+\] The determinant of \(i\Omega|_{\Phi_F}\) in an integral basis is zero in the degenerate case and \(i^{r-j}\) otherwise by the surface pairing. This includes determinant one for rank zero. Since \(\delta^2=-h^2+O(h^4)\), the required coefficient is \[
+  \left(\prod_i C_{P_i}(-2)\right)
+       \sum_F\left(\prod_{f\in F} M_f\right)
+                            \det(i\Omega|_{\Phi_F}),                 \tag{6}
+\] where \(P_i\) is the simple odd graph on \(A_i\). The forest sum equals the determinant in (3). In the expansion with one variable per rank-one term, dependent columns give zero. For a forest, extend it to a tree of the component graph. Differences on the tree are integral coordinates, by recovering the potentials along paths. In them the selected terms are diagonal entries and their product coefficient is the complementary principal minor. This proves the formula without inverting \(\Omega\).
+
+If there is an odd edge, \(r<D\). By (2) or the line identity the order is at least \(D\). Now (5) and (6) give (3) and exclude \(r=0\). With no sign changes \(r=D\), all \(P_i\) are singletons and (1) gives the comparison.
+
+\Needspace{90pt}\subsection{4. When the odd graph has two components}\label{cut-signs-when-the-odd-graph-has-two-components}
+
+Suppose \(D\ge2\) and \(r=1\). Then (3) reads \[
+                        \sum_{f\in\partial A_1} M_f=0.              \tag{7}
+\] Both sides of the cut are connected, so it is a bond. Restoring all parallel edges, the bond is a simple cycle of \(G\) by plane duality. In particular (7) is a zero sum of actual half twists around this cycle. The next section proves that the individual bundled lengths on it are fixed by every allowed integer direction.
+
+\textbf{Surface consequence.} Take the spanning surface of the knot given by the turnback circles capped by disjoint disks below the sphere and the \(m_e\)-twisted bands above it. Its first Betti number is \(D\). There is a smooth connected spanning surface in the four-ball of first Betti number \(D-2\). If the given surface is orientable, this gives an orientable surface of genus \(D/2-1\).
+
+Indeed the cycle is carried by one chamber. Its boundary caps together with the chamber form a sphere, the boundary of one of the balls cut out by the cap disks. Retain just a narrow ribbon about the cycle, passing through each incident disk in a single arc. Before twisting this lies on the chamber sphere up to pushing the strips out of a collar. Inserting twists fixes the core. The transverse line turns by \(m_e\) signed half turns relative to the sphere, up to a single overall sign. Reversing travel along a strip reverses both the parameter and the orientation of its normal plane, leaving this count unchanged. Thus (7) gives an annulus of framing zero about an unknot.
+
+The core is nonseparating. Its class in binary homology is nonzero by retraction to the graph, and any separating curve is null there since the surface has just one boundary component. Remove the open annulus, push the remainder into a collar by a height function zero on the knot, one on the two new circles and strictly intermediate in the interior, and cap its two new boundary components in the remaining four-ball. They form an unlink, so disjoint smooth disks suffice. This adds two to the Euler characteristic. It gives no general compression in the three-sphere.
+
+The rank qualification is necessary for (7). A single loop on one turnback circle with one half twist gives an unknot, \(D=1\) and two singleton components for the trivial signs. In that case the coefficient in (6) already has the order of the right side. At the other extreme a diagram for which every coordinate row is short has no nontrivial allowed sign. The result puts no constraint on that diagram.
+
+\Needspace{90pt}\subsection{5. How the other bands can meet the cycle}\label{cut-signs-how-the-other-bands-can-meet-the-cycle}
+
+There is a further restriction on the actual lengths when \(D\ge3\). Write \(A,B\) for the two odd components and \(\phi\) for the indicator of \(A\) in the full potential lattice modulo constants. On each side define two integer vectors indexed by its vertices. Put \[
+ f_j=\sum_{e\text{ across the cut at }j} M_e,\qquad
+ g_j=\Omega(\phi,{\bf1}_{\{j\}}).
+\] Each has sum zero on each side by (7) and alternation. These measure the two contributions to the pairing of the cycle with the rest of the lattice.
+
+For a connected simple graph \(P\), put \(c(P)=|C_P(-2)|\). For an integral vector \(a\) of sum zero put \[
+ E_P(a)=\frac{1}{c(P)}
+       \sum_{\{U,U'\}} c(P[U])c(P[U'])\,a(U)^2,\qquad
+ a(U)=\sum_{j\in U}a_j .
+\] Sum over unordered partitions into two nonempty connected parts. For the negative edge graphs \(P_A,P_B\) the following equality holds under the hypotheses of subsection 4: \[
+       E_{P_A}(f)+E_{P_A}(g)+E_{P_B}(f)+E_{P_B}(g)=1.                \tag{8}
+\] The arguments are restricted to the indicated side. In particular at most two of the four vectors can be nonzero. If two are nonzero, each is the difference of the endpoint vectors of a bridge on its own side.
+
+\textbf{The coefficient of degree two.} Group (4) by the components of the chosen edges within \(A\) and within \(B\) before adding crossing edges. The ribbon factor depends only on the final components. If there are two initial blocks, the nonempty cross choices sum to \(e^{h\sum M_e}-1=0\) by (7), summing just over the cut. The empty choice contributes \(-h^2\) to leading order before the internal factors. If there are three blocks, one side has split into \(U,U'\). For the empty cross choice the surviving cycle lattice has basis \(\phi,{\bf1}_U\). Its contribution in degree two is \(-g(U)^2\) by the intersection determinant calculation. Connecting just two blocks costs at least order three, one for the cross edge and two for the surviving cycle. Connecting all three has coefficient \(-f(U)^2\) since the two rates are opposite. Four or more initial blocks cost at least order three, since each cross edge costs one and reduces the number of components by at most one. Internal constant terms have the sign in (5), which reverses on going from two to three blocks. Dividing the degree-two identity by the nonzero product of the two unsplit constants proves (8), since \(2<D\).
+
+\textbf{The lower bound.} For nonzero integral \(a\), \(E_P(a)\ge 1/2\). On a tree this is half the sum of the squared subtree sums at its edges. If equality holds there is one unit entry among the subtree sums and all others vanish, giving the endpoint difference on that edge.
+
+For a general graph let \(B_P=c(P) E_P(a)\) denote the numerator, also defined by the split sum on disconnected graphs. For a nonbridge edge \(e\), delete it or contract it and erase parallel pairs. Write \(P'\) for the latter graph and add the two endpoint entries on contraction. Then \[
+ c(P)=c(P-e)+2c(P'),\qquad B_P=B_{P-e}+2 B_{P'}.
+\] Here \(c\) is zero on disconnected graphs. The second equality follows termwise for splits keeping the endpoints together by the same deletion and contraction rule within that part. Splits separating them contribute only to deletion. If the contracted vector is nonzero, induction gives the bound, using nonnegativity alone for a disconnected contraction. If equality holds, deletion already shows that \(a\) is a unit endpoint difference.
+
+To finish, consider any \(a=k({\bf1}_i-{\bf1}_j)\) with \(i\ne j\) and \(k\ne0\). Toggle the edge \(ij\), giving a simple graph \(P^*\). Then \[
+                  2B_P=k^2(c(P)+c(P^*)).
+\] Indeed let \(P_0\) lack this edge, \(P_1\) contain it. Splits separating \(i,j\) have the same internal weights in both. In the signed connected polynomial, including \(ij\) with weight \(-2\) either completes such a split or supplements a connected choice on \(P_0\). Thus \(C_{P_1}=-C_{P_0}-2\sum C_{P_0[U]} C_{P_0[U']}\) at \(-2\) with the sum over separating splits. Apply (5). This handles contraction to the zero vector as well, and proves the equality criterion since \(P^*\) is disconnected exactly when \(ij\) was a bridge.

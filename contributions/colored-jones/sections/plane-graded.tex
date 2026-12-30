@@ -1,0 +1,80 @@
+\papersection{A signed first moment}{A signed moment of weighted knot Floer torsion}{plane-graded}
+Return to the polynomial knot complex at \(P\). Here the argument is internal to knot Floer theory and independent of the two-weight comparison. Whereas the \hyperref[note-rank-fitting]{total lengths (\S\ref*{note-rank-fitting})} see the sum of the even and odd lower supports, a first moment separates them. Varying the weight also recovers the second Conway coefficient.
+
+\Needspace{90pt}\subsection{1. Statement}\label{plane-graded-statement}
+
+Use \(R=k[U,V]\), \(k=\mathbb F_2\), and the \hyperref[note-rank-mirror]{polynomial homology (\S\ref*{note-rank-mirror})} \(L\) with finite torsion \(B=E\oplus O\) and quotient \(J\subset R\). Write \(h_E,h_O,h_B\) for the lower supports of the zeroth Fitting ideals in §233. Thus \(h_B=h_E+h_O\). For positive integers \(p,q,n\) with \(p+q=2n\), put \[
+   t=q/n,\qquad G=nM-qA,\qquad v=n\Upsilon_K(t).
+\] Substitute \(U=s^p,V=s^q\) on chains, giving \(s\) degree \(-1\) in \(G\) and even Maslov parity. The differential has degree \(-n\) and reverses parity. Retain Maslov parity separately even when it cannot be read from \(G\).
+
+Let \(D_{p,q}\) be the torsion in the resulting homology. Its dimension is \(T_{p,q}\). Sum over a homogeneous \(k\)-basis, counting every multiple inside each finite bar, and put \[
+                    M_1(p,q)=\sum_{D_{p,q}}(-1)^M G .
+\] \textbf{Proposed identity.} With the unshifted Laurent generator of §232, \[
+    M_1(p,q)+\frac{v(v+1)}2
+       =-pq\,a_2(K)-n^2\big(h_E(t)-h_O(t)\big).
+\]
+
+\Needspace{90pt}\subsection{2. Retaining parity in the resolution}\label{plane-graded-retaining-parity-in-the-resolution}
+
+Use signed series with monomials \((-1)^M z^G\), reversing the exponent convention of \hyperref[note-rank-fitting]{§233.3}. For \(L\) the series is \[
+        \frac{1}{(1-z^{-p})(1-z^{-q})}+P(z),
+        \qquad P(1)=\dim E-\dim O-\dim R/J=-a_2(K).
+\] Here \(P\) is the finite signed contribution of \(B\) minus that of \(R/J\). Its value follows from §232.4.
+
+Use the resolution of \(k[s]\) by \(F=V\,1_p+M_q\) from §233.2, with \(M_q\) representing multiplication by \(s^q\) on the \(k[U]\)-basis \(1,s,\ldots,s^{p-1}\). The target copies have shifts \(-i\), \(0\le i<p\), and the source copies have shifts \(-i-q\). All copies retain parity. Let \(C(z)\) count the kernel on homology with these source shifts and signs. The kernel lies in \(B^p\). In either parity its dimension equals the cokernel dimension on that finite space, so by §233.2 \[
+                        C(1)=n\big(h_E(t)-h_O(t)\big).
+\]
+
+The cokernel on \(L^p\) contributes target minus source plus \(C(z)\). The connecting map into the kernel lowers degree by \(n\) and reverses parity, so the remaining contribution to specialized homology is \(-z^n C(z)\). Its free generator has degree \(v\) by §233.3 and is even by localization on the Laurent line. Writing \(D(z)\) for the signed series of \(D_{p,q}\) and subtracting the standard free tower gives \[
+   D(z)+\frac{z^v-1}{1-z^{-1}}
+    =(1-z^{-q})\left(\sum_{i=0}^{p-1}z^{-i}\right)P(z)
+                          +(1-z^n)C(z).
+\] All terms are regular at one. The free correction is \(z(z^v-1)/(z-1)\), with value \(v\) and derivative \(v(v+1)/2\) even for negative \(v\). Differentiating gives \(M_1(p,q)+v(v+1)/2=pqP(1)-nC(1)\) as claimed.
+
+In particular each weight yields the congruence \[
+              M_1(p,q)+\frac{v(v+1)}2\equiv q^2 a_2(K)\pmod n
+\] since \(p=2n-q\) and \(C(1)\) is integral. Taking \(q=1\) determines the residue of \(a_2\) modulo any prescribed positive integer \(n\).
+
+\Needspace{90pt}\subsection{3. Recovering the even support}\label{plane-graded-recovering-the-even-support}
+
+On interior rational parameters form \[
+         F_K(t)=\frac{M_1(p,q)+v/2}{n^2}
+                            +\frac{\Upsilon_K(t)^2}{2}.
+\] The identity proves independence of the chosen denominator and gives the continuous extension \[
+           F_K(t)=-t(2-t)a_2(K)+h_B(t)-2h_E(t).
+\] The last two terms are piecewise linear with finitely many breaks. Thus \(F_K''(t)=2a_2(K)\) away from those breaks. The lengths and free degrees give \(h_B(t)=(T_{p,q}/n+\Upsilon_K(t))/2\) by §233.
+
+There is a test for an interval on which this second difference can be taken. Choose a positive rational \(t\) with \(h_B(t)<2-t\), possible since \(h_B(0)=0\). Then both \(h_E(t)\) and \(h_O(t)\) are less than \(2-t\). Any monomial involving \(U\) would cost at least \(2-t\), so each minimum uses a pure power of \(V\), allowing the unit. These powers continue to minimize throughout \([0,t]\), since their costs decrease towards zero while the lower bound on mixed and pure \(U\) costs increases. Consequently \[
+                  a_2(K)=\frac{2}{t^2}\big(F_K(t)-2F_K(t/2)\big).
+\] At all parameters we can now recover \[
+             h_E(t)=\frac{h_B(t)-F_K(t)-t(2-t)a_2(K)}2 .
+\] This recovers the lower support. Equality of lower supports alone does not identify a monomial ideal.
+
+For \(p=q=n=1\) put \(T=T_{1,1}\) and \(v=\Upsilon_K(1)\). The \hyperref[note-rank-hidden]{even contribution (\S\ref*{note-rank-hidden})} \(e=\dim_k E/(U+V)E=h_E(1)\) satisfies \[
+                  4e=T-v^2-2M_1(1,1)-2a_2(K).
+\] Thus once \(a_2\) is known, a single parity-graded diagonal group suffices to measure this contribution.
+
+\Needspace{90pt}\subsection{4. Comparing the two moments}\label{plane-graded-comparing-the-two-moments}
+
+Now also assume §§239--240. Combining the last formula with the \hyperref[note-plane-separate]{separated powers (\S\ref*{note-plane-separate})} and the \hyperref[note-plane-moment]{height identity (\S\ref*{note-plane-moment})} gives the test \[
+ \frac{T-v^2-2M_1(1,1)-2a_2(K)}4
+ \ \le\ a_2(K)+\sum_h(-1)^h\lfloor h/2\rfloor b_h
+ \ \le\ \min(B_e,B_o).
+\] Here the left side uses the diagonal knot Floer group and the middle term uses the Bar-Natan heights of the mirror. The need for the proposed comparison begins only with the inequality. The left side on its own recovers \(e\) for every knot by the calculation above.
+
+\Needspace{90pt}\subsection{5. What survives after reducing the grading modulo the denominator}\label{plane-graded-what-survives-after-reducing-the-grading-modulo-the-denominator}
+
+This subsection again uses only the weighted knot complex. A different use of the same grading sees the whole Alexander polynomial within a prescribed support bound. For a related use of roots of unity in a different Floer construction, see \href{https://arxiv.org/abs/2101.05789v1}{Gu and Manion} on Dowlin's invariants. We work with integer signed counts for the polynomial substitution of \hyperref[note-rank-fitting]{§233}.
+
+Write \(D(z)\) as in subsection 2. Then \[
+ z^v+(1-z^{-1})D(z)\equiv\Delta_K(z^{-q})\pmod{z^n-1}.
+\] Indeed let \(C\) denote the specialized chain module, and \(B\) its submodule of boundaries, using signed series \(S_C,S_B\) in \(G\). The map from chains modulo cycles to boundaries lowers \(G\) by \(n\) and reverses parity. Hence \[
+ S_C=\frac{z^v}{1-z^{-1}}+D(z)+(1-z^n)S_B.
+\] The boundaries are a free graded \(k[s]\)-module, so \((1-z^{-1})S_B\) is Laurent polynomial. Multiply first and only then reduce modulo \(z^n-1\). On the chain side we now have the finite signed sum over free generators, where \(G=nM-qA\) reduces to \(-qA\). Setting both original variables to zero gives the hat complex. Its Euler sum is \(\Delta_K\) by \href{https://arxiv.org/pdf/math/0209056v4\#page=1}{Ozsváth and Szabó, (1)}, equally over \(k\) since Euler characteristic can be taken on the generators. This proves the congruence. In particular if \(\Delta_K\) is supported in \([-g,g]\), \(n>2g\) and \(q\) is coprime to \(n\), its coefficients can all be read from this single group with free degree and parity retained. The exponents \(-qj\) in that interval have distinct residues.
+
+There is a converse at the level of signed counts. For \(i\) modulo \(n\) let \(A_i\) be the sum of coefficients in \(\Delta_K(z^{-q})\) at residue \(i\). In weighted torsion let \(e_i,o_i\) count even and odd basis elements at the same residue and put \(f_i=e_i-o_i\). We have \[
+ f_i-f_{i+1}=A_i-\mathbf 1_{i=v\bmod n},\qquad
+                      \sum_i f_i=-v .
+\] The total comes from the signed series identity of subsection 2 at one. The first equations determine a flow on a cycle up to a constant, and the last fixes that constant. Consequently the Alexander polynomial and the free degree alone determine a lower bound for the weighted length, with exact loss \[
+                T_{p,q}-\sum_i|f_i|=2\sum_i\min(e_i,o_i).
+\] In particular when \(\Delta_K=1\) and \(v=0\), every signed count vanishes, even for a very large torsion group. The first moment in subsection 2 retains the actual integer degrees inside these residue classes.

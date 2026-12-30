@@ -1,0 +1,76 @@
+\papersection{A height moment}{A height moment of Bar-Natan torsion}{plane-moment}
+Assume the \hyperref[note-weight-lift]{two-weight comparison (\S\ref*{note-weight-lift})} and the \hyperref[note-plane-local]{local calculation (\S\ref*{note-plane-local})} of §§275--277. At \(Q\) use \(R_Q=k[H]_{(H)}[Y]\) with \(k=\mathbb F_2\), heights \(0,-2\) for \(H,Y\), and differential of height one. Write \(L\) for the homology, \(F=E_Q\oplus O_Q\) for its finite torsion, \(J_Q\) for the image ideal with hull generator in height zero and \(I_Q=R_Q/J_Q\). All finite lengths below are dimensions over \(k\).
+
+In reduced binary Bar-Natan homology of the mirror let \(b_h\) be the total length of torsion in height \(h\). A bar of length \(l\) contributes \(l\) slots at its target height. Let \(B_e,B_o\) be the sums over even and odd heights, as in \hyperref[note-weight-cost]{the three lengths (\S\ref*{note-weight-cost})}. Define \[
+   c=\dim_k E_Q/YE_Q,\qquad
+   w(h)=(-1)^h\left\lfloor h/2\right\rfloor .
+\]
+
+\textbf{Proposed identity.} The Bar-Natan heights recover a local dimension by \[
+   \boxed{\qquad
+     0\ \le\ c=a_2(K)+\sum_h w(h)b_h\ \le\ \min(B_e,B_o).
+   \qquad}
+\] The floor convention includes negative heights. In particular the difference from the lower endpoint records the number of even strings for multiplication by \(Y\).
+
+\Needspace{90pt}\subsection{1. Where the slots occur}\label{plane-moment-where-the-slots-occur}
+
+\textbf{Pairing lemma.} Split \(F\) over \(k[Y]\) into homogeneous strings. For every string of length \(l\ge1\) with generator of height \(h\), put down two slots \[
+                         h,\qquad h-2l-1 .
+\] For \(i\ge0\) put \(j_i=\dim_k (I_Q)_{-2i}\). For each \(i\ge1\) add \(j_{i-1}-j_i\) single slots at \(-2i\). Finally one may have to delete some second slots at zero. The resulting multiplicities are exactly the \(b_h\).
+
+Thus all intact pairs have positive odd gap at least three. The unpaired slots are at negative even heights at most \(-2\) and positive odd heights at least three. The number of the first kind minus the number of the second kind is \(B_e-B_o\).
+
+\Needspace{58pt}\textbf{Proof.} Homogeneous strings exist by graded Smith reduction for the nilpotent operator \(Y\). On specializing \(Y=0\) the long exact sequence of multiplication by \(Y\) gives \[
+  0\longrightarrow (L/YL)_r\longrightarrow
+  \widetilde{\mathrm{BN}}_r(mK)_{(H)}
+  \longrightarrow (\ker(Y\mid F))_{r+3}\longrightarrow0 .
+\] Indeed the connecting map applies the differential and divides by \(Y\), raising height by three. Its target lies in \(F\) since \(Y\) is injective on \(J_Q\). A string as above contributes to \(F/YF\) in height \(h\) and to the kernel in height \(h-2(l-1)\), giving the two displayed slots.
+
+The same injectivity gives an exact sequence with terms \(F/YF,L/YL,J_Q/YJ_Q\) in that order. In height \(-2i\) the ideal is generated over the discrete valuation ring by \(H^{j_i}Y^i\). The \(j_i\) decrease weakly to zero. Thus \(J_Q/YJ_Q\) contributes the asserted single slots for \(i\ge1\) and a free line at height zero. This free quotient splits there by lifting a generator.
+
+At every height other than zero all terms in the specialization sequence have finite length, so their lengths add. At zero the torsion of the first term still injects into the torsion of the middle term. The induced injection on the free quotients of rank one has cokernel of finite length, say \(\delta\). By passing to these quotients, the torsion length of the middle term equals the sum of the two outside torsion lengths minus \(\delta\). Moreover \(0\le\delta\le\dim_k(\ker(Y\mid F))_3\). Hence one may delete exactly \(\delta\) second slots at zero. This is a count of graded dimensions. It does not assign particular strings to Bar-Natan submodules.
+
+\Needspace{90pt}\subsection{2. The signed sum}\label{plane-moment-the-signed-sum}
+
+For a pair the floor gives \[
+      w(h)+w(h-2l-1)=(-1)^h l+\mathbf 1_{h\ {\rm even}} .
+\] Deleting a second slot at zero leaves this sum unchanged. The single slots from \(J_Q\) contribute \[
+     -\sum_{i\ge1}i(j_{i-1}-j_i)=-\sum_{i\ge0}j_i=-\dim_k I_Q .
+\] Each even string contributes one dimension to \(E_Q/YE_Q\). Adding the formulas gives \[
+    \sum_h w(h)b_h=\dim_k E_Q-\dim_k O_Q-\dim_k I_Q+c
+                   =-a_2(K)+c
+\] by §275. Every even string supplies both an even and an odd slot, since its second slot cannot be zero. This proves both bounds.
+
+If \(K\) is nontrivial and \(a_2(K)\le0\), the lower inequality is strict. Otherwise nilpotence of \(Y\) gives \(E_Q=0\). The signed length then forces \(O_Q=I_Q=0\). The pairing lemma gives \(B_e=B_o=0\), which forces triviality by \hyperref[note-weight-cost]{the comparison of lengths (\S\ref*{note-weight-cost})} and \hyperref[note-rank-mirror]{the mirror formula (\S\ref*{note-rank-mirror})}.
+
+\Needspace{90pt}\subsection{3. The second axis and a bound on the full length}\label{plane-moment-the-second-axis-and-a-bound-on-the-full-length}
+
+Now set \(H=0\) on chains. Use \hyperref[note-plane-pairs]{the second Smith decomposition (\S\ref*{note-plane-pairs})} and write \(\ell_e,\ell_o\) for the total lengths of its even and odd torsion. Let \(h_*=2m\) be the height of its even free generator. The signed first moment \(M_H\) counts each position in each bar, so a bar of length \(l\) with target height \(r\) contributes \[
+                  (-1)^r\sum_{i=0}^{l-1}(r-2i).
+\] Set \(d=\dim_k E_Q/HE_Q\). Then \[
+ \begin{aligned}
+              \ell_e-\ell_o&=-m,\\
+                        2d&=M_H+m(m+1)+\ell_o,\\
+               \max(c,d)&\le\dim_k E_Q\le cd .
+ \end{aligned}
+\] The two moments thus bound the entire even length, although the first one counts only the number of \(Y\) strings.
+
+\Needspace{58pt}\textbf{Proof.} Write \(W\) for homology after setting \(H=0\). This time the connecting map raises height by one, since \(H\) has height zero. The two exact sequences are \[
+ \begin{aligned}
+ 0&\longrightarrow(L/HL)_r\longrightarrow W_r
+       \longrightarrow(\ker(H\mid F))_{r+1}\longrightarrow0,\\
+ 0&\longrightarrow F/HF\longrightarrow L/HL
+       \longrightarrow J_Q/HJ_Q\longrightarrow0 .
+ \end{aligned}
+\] Both use injectivity of \(H\) on \(J_Q\). In every height \(-2i\), \(i\ge0\), the last quotient has dimension one, represented by \(H^{j_i}Y^i\). It vanishes in all other heights. Thus its \textbf{table} is that of a standard free tower starting at zero. Multiplication by \(Y\) between two successive positions can vanish when \(j_i>j_{i+1}\), so this count requires no module splitting.
+
+In height \(r\), put \(d_r=\dim_k(F/HF)_r\). The kernel of \(H\) there has the same dimension, since \(H\) acts within the finite space \(F_r\). After subtracting the standard tower from the table of \(W\), the sequences therefore give \(d_r\) copies of the pair \(r,r-1\) for each \(r\). The signed count of a pair is zero and its signed first moment is \((-1)^r\). The sum of the \(d_r\) over even heights is \(d\). Every pair has one odd position, so \(\sum_r d_r=\ell_o\). The signed first moment after subtraction is consequently \(2d-\ell_o\).
+
+On the Smith side the actual free tower starts at \(2m\). Relative to the standard tower it contributes signed count \(m\) and signed first moment \(m(m+1)\). For \(m>0\) it adds heights \(2,4,\ldots,2m\). For \(m<0\) it removes heights \(0,-2,\ldots,2(m+1)\). Thus the signed count and moment after subtraction are \(\ell_e-\ell_o+m\) and \(M_H+m(m+1)\), respectively. Comparing proves the first two formulas.
+
+Finally every occupied height of \(E_Q\) contributes at least one dimension modulo \(H\) by nilpotence of \(H\). A homogeneous \(Y\) string visits distinct heights, so its length is at most \(d\). There are \(c\) such strings. This gives the upper bound, and each quotient gives a lower bound. For \(R_Q/(H^u,Y^v)\) generated in even height the two dimensions are \(u,v\) and the upper bound is attained.
+
+The argument applies also to the odd part. By the two odd exact sequences of §277 its dimensions modulo \(Y,H\) are \(B_o-c,\ell_o-d\). In the algebraic dual the even dimensions are unchanged by §276, and the odd totals are the original even totals by reflection of the bar positions. Hence \[
+      \dim_k O_Q\le(B_o-c)(\ell_o-d),\qquad
+      \dim_k O'_Q\le(B_e-c)(\ell_e-d).
+\]

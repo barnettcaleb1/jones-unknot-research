@@ -6,6 +6,8 @@ Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## New starting points
 
+- **How much cancels?** [§280](sections/plane-graded.tex) proposes two ways to use graded knot Floer torsion. Two weights recover the second Conway coefficient. One suitable weight recovers the Alexander polynomial within a given support bound and measures cancellation modulo the denominator. This section is independent of the proposed geometric lift except in subsection 4. With the lift, [§278](sections/plane-moment.tex) and [§279](sections/plane-separate.tex) would give a test for a potential counterexample using the heights of Bar-Natan torsion. [Proof boundaries](REVIEW.md) · [Formal comparison](lean/PointCharge.lean) · [What can still cancel](sections/plane-formal.tex).
+
 - **Two surgery ranks.** For a knot with second Conway coefficient zero, [§273](sections/odd-sign.tex) proposes that equality of the reduced plus ranks of surgeries at slopes 1 and 1/2 detects the unknot. The missing implication is from Jones polynomial one to that equality. [§272](sections/odd-cone.tex) derives the ranks from a positive surgery formula. [§274](sections/odd-trefoils.tex) gives an independent sign check for Gainullin’s Proposition 38 using two trefoils. [Proof boundaries](REVIEW.md) · [Lean calculation](lean/TrefoilParity.lean).
 
 - **A proposed bound of thirteen.** A nontrivial knot with Jones polynomial one would need reduced Khovanov rank at least thirteen over the two-element field. [§257](sections/eleven-main.tex) lists the hypotheses, including the marked comparison of §230. [§258](sections/eleven-cuts.tex) separates a general theorem on integer labels from the restrictions imposed by knot geometry. [§267](sections/eleven-mixed-end.tex) closes the proposed proof and explains what changes at thirteen. [Review guide](REVIEW.md) · [Lean proof of the criterion](lean/RowPotential.lean).
@@ -288,7 +290,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 890 declarations across 200 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 915 declarations across 205 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

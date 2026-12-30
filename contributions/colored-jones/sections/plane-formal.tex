@@ -1,0 +1,76 @@
+\papersection{Both supports}{Both points can carry even torsion}{plane-formal}
+\textbf{Formal example.} The two Euler polynomials can equal one while \(E_P\) and \(E_Q\) are both nonzero. In fact the lengths of the three specializations in \hyperref[note-weight-cost]{§242} and both local dimensions modulo the respective parameters can stay fixed while \(\dim_k E_Q\) grows without bound.
+
+We use the degree rules of \hyperref[note-rank-cube]{§238} and \hyperref[note-weight-action]{§243}. The proposed comparison of §§239--240 would supply a complex from a diagram with further geometric structure. The construction below takes only the algebraic data as inputs. In particular its height-one part is a formal model for the Bar-Natan differential. We have no realization by a planar cube or a knot.
+
+\Needspace{90pt}\subsection{1. One block}\label{plane-formal-one-block}
+
+Let \(k=\mathbb F_2\), \(d=2^j\) with \(j\ge0\), and \(r\ge1\) an integer. Over \(k[U,V]\) take the Koszul complex \[
+ \partial z=U^d x+V^d y,\qquad
+ \partial x=V^d c_0,\qquad
+ \partial y=U^d c_0,\qquad \partial c_0=0.
+\] In the order \(z,x,y,c_0\) use \[
+ A=(0,d,-d,0),\qquad D=(0,d-1,d-1,2d-2),\qquad M=D+A.
+\] Thus the differential lowers each of \(M,M-2A\) by one, with \(U,V\) of degrees \((-2,0),(0,-2)\). After inverting either variable the block is contractible.
+
+Set \(H=U+V\) and \(b=x+y\). This basis change preserves \(D\) and Alexander parity. Assign the ordered basis \(z,x,b,c_0\) the heights and quantum indices \[
+ h=(0,1,2r+1,2r+2),\qquad
+ a=D+h=(0,d,2r+d,2r+2d).
+\] Height has Maslov parity and \(a\) has Alexander parity. Frobenius gives \(U^d+V^d=H^d\). Multiplying a jump of size \(l\) by \(T^{l-1}\) and writing \(Y=T^2\) therefore gives \[
+ \partial z=H^d x+V^dY^r b,\qquad
+ \partial x=V^dY^r c_0,\qquad
+ \partial b=H^d c_0.                                      \tag{1}
+\] The total degrees of the coefficients with \(U,V,T\) of degree one are the increases in \(a\). The height-one part consists of the two \(H^d\) arrows. The other jumps are \(2r+1\). Thus at \(T=1,H=0\) the marked arrows obey the degree rule of \hyperref[note-rank-minus]{§230}. For \(d=1\) the height-one linear parts in \(U,V\) agree and the product of the two derivatives at the origin sends \(z\) to \(c_0\), raising height by \(2r+2\). At \(r=1\) this is exactly the block of §243.3. For \(d>1\) both derivatives vanish.
+
+\Needspace{90pt}\subsection{2. The two local modules}\label{plane-formal-the-two-local-modules}
+
+Write \(f=H^d\) and \(g=V^dY^r\). In coordinates \(z,x,b,c_0\) the differential sends \[
+ (s,u,v,w)\longmapsto (0,fs,gs,gu+fv).
+\] Over \(k[H,V,Y]\) the two coefficients are relatively prime. Thus a cycle has \(s=0\) and \((u,v)=(ft,gt)\) for some \(t\). Removing \(\partial(tz)\) leaves the last coordinate, with relations exactly \((f,g)\). The full homology is \[
+                   k[H,V,Y]/(H^d,V^dY^r)\cdot c_0 .
+\] The ideal is the intersection of \((H^d,V^d)\) and \((H^d,Y^r)\) by monomial divisibility. This single block gives both parts of the support. In the ring using \(T\) instead, the second factor is \((H^d,T^{2r})\).
+
+At \(P\) set \(T=1\). The module there is \[
+    k[U,V]/(U^d,V^d)\cdot c_0,
+\] since \((H^d,V^d)=(U^d,V^d)\). It has dimension \(d^2\) and dimension \(d\) modulo \(H\). Localization at the origin leaves it unchanged. At \(Q\) use the \hyperref[note-plane-local]{height convention (\S\ref*{note-plane-local})} over \(R_Q=k[H]_{(H)}[Y]\), with \(U=1\), \(V=1+H\) and \(h(Y)=-2\). The factor \(V^d\) is a unit. The same cycle calculation gives \[
+                R_Q/(H^d,Y^r)\cdot c_0 .
+\] Here \(H^iY^l c_0\) for \(0\le i<d\), \(0\le l<r\) give a basis in heights \(2r+2-2l\). Thus the dimension is \(dr\) and the dimension modulo \(Y\) is \(d\). All local lengths at \(Q\) below use \(Y\), so there is no factor of two from \(T\).
+
+For the algebraic dual, order the basis as \(c_0^*,b^*,x^*,z^*\). The transposed differential has the same formula. The surviving generator is \(z^*\), even as was \(c_0\). At \(P\) match \(U^iV^l c_0\) to \(U^{d-1-i}V^{d-1-l}z^*\). The two bidegrees sum to zero. At \(Q\) match \(H^iY^l c_0\) to \(H^{d-1-i}Y^{r-1-l}z^*\). The heights sum to four. Complementary monomial pairing therefore gives the shifts of \hyperref[note-rank-square]{§235} and \hyperref[note-plane-local]{the local duality (\S\ref*{note-plane-local})} even before taking dimensions.
+
+\Needspace{90pt}\subsection{3. Simultaneous cancellation}\label{plane-formal-simultaneous-cancellation}
+
+Take the block and its conjugate exchanging \(U,V\) and reversing \(A\). The latter has \(U^d\) in place of \(V^d\) in (1), giving the same local calculations. Take also a copy of this pair translated by \((\Delta h,\Delta a)=(1,0)\) and \((\Delta D,\Delta A)=(-1,0)\). Add a single free generator in degree zero with zero differential. Each translation reverses both signs while keeping \(a,A\) fixed. At \(H=Y=0\) the signed sum in \(t^a\) is one. At \(T=1,U=V=0\) use the original Alexander basis. The signed sum in \(t^A\) is also one, giving \(a_2=0\).
+
+The polynomial exchange of §238.3 applies separately to each conjugate pair at \(T=1\). Explicitly let \(L\) be the semilinear identification and let \(\Phi,\Psi\) be the two matrix derivatives on the first copy. Use \[
+                 (u,v)\longmapsto ((1+\Phi\Psi)L^{-1}v,Lu).
+\] For \(d=1\) both derivative products send \(z\) to \(c_0\) and vanish elsewhere. This endomorphism commutes with the differential and squares to zero. For \(d>1\) it is zero. Thus the displayed map has the required square on both copies. On the free generator use ordinary variable exchange. No preservation of the height filtration by this exchange is assumed.
+
+The line gives the unit ideal at both points and for the dual, so \(J_P,J_Q\) and their dual counterparts have colength zero. Of the four blocks, two contribute to even torsion and two to odd torsion. Therefore \[
+ \begin{aligned}
+ \dim_k E_P=\dim_k O_P&=2d^2,&
+ \dim_k E_Q=\dim_k O_Q&=2dr,\\
+ \dim_k E_P/HE_P&=2d,&
+ \dim_k E_Q/YE_Q&=2d .
+ \end{aligned}
+\] The dimensions hold also in the dual, since the dual translation has the opposite shift and still reverses parity.
+
+\Needspace{90pt}\subsection{4. Bar lengths and the signed height sum}\label{plane-formal-bar-lengths-and-the-signed-height-sum}
+
+In one block the height-one arrows give two bars of length \(d\). At \(T=1\), either axis \(U=0\) or \(V=0\) gives two bars of length \(d\) by the original Koszul basis. At \(U=V=X\) the two arrows left in (1) have coefficient \(X^d\). In each splitting one target is even and the other odd. Thus each of the three total lengths in §242 is \(8d\), split equally between the two parities. The free degree in each splitting is zero.
+
+For the height-one part the target heights of a block and its translate are \[
+                       1,\quad 2r+2,\quad 2,\quad 2r+3 .
+\] For \(w(h)=(-1)^h\lfloor h/2\rfloor\) the sum \(w(h)+w(h+1)\) equals one at odd \(h\) and zero at even \(h\), including negative heights. The first two target heights have opposite parities. The block and translate together contribute \(d\) to the signed sum. The conjugates give a second \(d\). In the dual use the negatives of the source heights and their translates down by one. Starting with the smaller height in each consecutive pair gives the same sum. Thus \hyperref[note-plane-moment]{the height identity (\S\ref*{note-plane-moment})} reads \[
+                    a_2+\sum_h w(h)b_h=2d=\dim_k E_Q/YE_Q .
+\] The value detects the number of even strings without detecting the length \(r\) of each string.
+
+\Needspace{90pt}\subsection{5. The second axis at the Bar-Natan point}\label{plane-formal-the-second-axis-at-the-bar-natan-point}
+
+Both \hyperref[note-plane-pairs]{matching requirements (\S\ref*{note-plane-pairs})} hold with equality in their height gaps. Indeed the unit image ideals give \(G_Q=O'_Q\) by the odd exact sequence. Each height-translated block supplies one copy of \(R_Q/(H^d,Y^r)\) to this image, generated at height \(-1\) in the dual. As a \(k[Y]\)-module it has \(d\) strings of length \(r\). The \(d\) positions at each of the two original Bar-Natan targets of this translated block, heights \(2\) and \(2r+3\), pair with gap \(2r+1\).
+
+At \(H=0\) in \(R_Q\), (1) instead gives two \(Y^r\) arrows, from \(z\) to \(b\) and from \(x\) to \(c_0\). The four blocks have total length \(8r\) on this axis. A translated block has positions of heights \[
+             2r+2-2l,\qquad 2r+3-2l,\qquad 0\le l<r .
+\] Its dual image has \(r\) strings over \(k[H]\), each of length \(d\). For the string at height \(-1-2j\) use \(l=r-1-j\). The positions then have heights \(4+2j,5+2j\), giving the required difference one. The \hyperref[note-weight-cost]{diagonal length (\S\ref*{note-weight-cost})} was \(8d\), so this second axis can have arbitrarily large cost even when that length is fixed.
+
+One can also supply a formal plane differential of degree \((2,1)\) in \((h,a)\) by including a second translation index as in §238.3--4. Duplicate the four blocks by this shift, changing \(D\) by \(-1\) and \(A\) by \(1\) on the first copy of each conjugate pair and by \(-1\) on the conjugate. Map the original blocks identically to the new ones and kill the new blocks and free point. This commutes with (1), leaves the free point in homology and doubles the displayed torsion totals. It supplies no geometric comparison map. The implication from a planar resolution cube to constraints beyond these algebraic tests remains open.

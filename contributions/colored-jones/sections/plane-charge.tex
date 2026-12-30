@@ -1,0 +1,39 @@
+\papersection{Two points}{Two points in the homogenized comparison}{plane-charge}
+A determinant in \hyperref[note-weight-minors]{§241} controls a product of two ideals. How much of its exponent belongs to each factor? We put the filtration variable and both knot variables on a projective plane. There are only two points to study. A signed dimension at one of them will separate the factors at the other.
+
+\Needspace{90pt}\subsection{1. The complex on the plane}\label{plane-charge-the-complex-on-the-plane}
+
+We assume the proposed \hyperref[note-weight-lift]{two-weight lift (\S\ref*{note-weight-lift})} with the \hyperref[note-weight-colour]{edge calculation (\S\ref*{note-weight-colour})} and \hyperref[note-scalar-origin]{normalization (\S\ref*{note-scalar-origin})}. This is a substantive hypothesis. \href{https://arxiv.org/pdf/2505.01914v1\#page=52}{Nahm, Corollary 11.17} gives a comparison where the two weights agree. Most of this part uses them separately. The \hyperref[note-plane-graded]{first moment on the knot side (\S\ref*{note-plane-graded})} will be independent of the lift.
+
+Work over \(k=\mathbb F_2\). Write \(h\) for normalized cube height, \(a=q/2\) and \(D=a-h\). Use the reduced Bar-Natan chain slots of the mirror of a knot \(K\) and the differential over \(k[U,V]=k[X,H]\) with \(X=U\), \(H=U+V\). A nonzero entry \(d_{ij}\) from slot \(j\) to slot \(i\) has positive odd height jump \(b=h_i-h_j\). Its polynomial degree is \(l=D_i-D_j+1\), so \(a_i-a_j=l+b-1\).
+
+Give all three variables of \(S=k[U,V,T]\) degree one and each slot degree \(-a\). Put \[
+                    \mathcal D_{ij}=T^{b-1}d_{ij}
+\] on nonzero entries and leave zero entries zero. The differential has degree zero and reverses height parity. Every two-step term has the same extra exponent for fixed endpoints, so the square still vanishes.
+
+The projective support of the failure to split onto a single even line is contained in \[
+              P=[0:0:1],\qquad Q=[1:1:0].
+\] Indeed, in the chart \(T=1\) the complex is the knot model. It splits locally away from \(U=V=0\) by \hyperref[note-rank-mirror]{§232.2} and §240.5. At \(T=0\) one sees the height-one differential. Away from \(H=0\) this splits into unit pairs and a single even generator by \href{https://arxiv.org/pdf/2208.13612v2\#page=18}{Lewark and Zibrowius, Theorem 3.16}. At any such point pivoting on entries nonzero in the residue field cancels these pairs over the local ring as well. The remaining slot admits no parity-reversing differential.
+
+At \(P\) use the ordinary polynomial knot homology. At \(Q\) use the chart \(U=1\), \(V=1+H\), keeping just the variable \(Y=T^2\) in the matrices. Thus we use the ring \(R_Q=k[H]_{(H)}[Y]\) before the extension adjoining \(T\). \hyperref[note-plane-local]{The next section (\S\ref*{note-plane-local})} gives the trivialization of the line over this ring independently of the following calculation. At either point use \(E,O\) for the even and odd finite torsion modules and \(J\) for the image ideal in the rank-one free hull, the free module obtained by taking the double dual of the torsion-free quotient. Write \(I=R/J\) over the corresponding ring \(R\). Denote the signed length by \[
+                  \chi=\dim_k E-\dim_k O-\dim_k I.
+\] In particular \(\chi_Q\) is counted in \(Y\), before adjoining \(T\).
+
+\Needspace{90pt}\subsection{2. Equal signed lengths}\label{plane-charge-equal-signed-lengths}
+
+\textbf{Proposed identity.} For every knot satisfying the comparison, \[
+                      \boxed{\chi_P=\chi_Q=-a_2(K).}
+\]
+
+The value at \(P\) follows from \hyperref[note-rank-mirror]{the mirror formula (\S\ref*{note-rank-mirror})}, §232.4. For the total count use graded pieces of the free complex over \(S\). At large degree \(m\) the signed dimension of homology is \[
+ \sum_{\rm slots}(-1)^h\binom{m+a+2}{2}
+              =\binom{m+2}{2}-3a_2(K).
+\] Indeed the Euler sum in \(t^a\) is the Jones polynomial up to inversion. Its value and first derivative at one are \(1,0\), and its second derivative is \(-6a_2(K)\) by \href{https://doi.org/10.24546/E0034631}{H. Murakami, Theorem 2}, as in \hyperref[note-rank-matching]{§225}. These are also the zeroth, first and second power sums since the first moment vanishes.
+
+The even torsion-free quotient has rank one. Identify it with a homogeneous ideal up to an integer shift by taking the coordinate relative to one nonzero homogeneous element, clearing denominators of finitely many homogeneous generators and dividing out their common divisor. The ratios can be taken homogeneous by retaining matching degrees in each dependence of two elements. This ideal has no common prime factor. Wherever it is locally principal it is therefore the unit ideal, since a nonunit generator would have a prime divisor there. This construction gives its free hull and commutes locally with the same construction in the two affine charts. In particular the torsion modules and the quotient of the hull by the ideal all have projective support contained in the two displayed points. We have used no splitting of the torsion sequence.
+
+For a finitely generated graded module with this support the eventual dimension of its graded pieces is the sum of its two local lengths. Indeed \(U+T\) is nonzero at both points. The kernel and cokernel of multiplication by it are supported at the irrelevant ideal, so vanish in high degrees. The stabilized dimension is that of the degree-zero part after inverting \(U+T\). On that affine chart a module supported at the two rational points decomposes into its two local parts by the Chinese remainder theorem, each of dimension its length. The chart change identifies these same local lengths even for a shifted module.
+
+On the chart at \(Q\) the substitution \(Y=T^2\) is free of rank two. It commutes with homology and doubles the length of each finite contribution, since the residue field becomes \(k[T]/(T^2)\). The rank-one quotient remains an ideal with finite colength by flatness, so the finite kernel remains precisely the torsion. There is no such factor at \(P\). If the free hull contributes the shift \(d\), our equality becomes \[
+ \binom{m+2}{2}-3a_2(K)=\binom{m+d+2}{2}+\chi_P+2\chi_Q .
+\] Comparing successive values gives \(d=0\), then the constant terms give the assertion. The equality of signed lengths alone gives no equality of individual dimensions. \hyperref[note-plane-formal]{The example at the end of this part (\S\ref*{note-plane-formal})} fixes the dimensions at \(P\) while varying those at \(Q\).

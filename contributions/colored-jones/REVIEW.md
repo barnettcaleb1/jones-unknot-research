@@ -2,6 +2,14 @@
 
 Base ledger commit `61201f734fa8dd89c45187aa70a977e12719ef8a`. This is a later contribution. For reviews, cite the Git revision of the contribution itself. [Source versions](references.tex) are part of the paper. Every new mathematical claim is a proposal open to correction. All review so far has been internal and AI-assisted.
 
+## Decision point
+
+Read the [research checkpoint](CHECKPOINT.md) and [correction record](CORRECTIONS.md) before selecting a claim. For the shorter equivalence in the introduction, (D) follows from ordinary detection using the first formula for untwisted Whitehead doubles in [§3](sections/whitehead-transfer.tex) and the nontriviality of that satellite for a nontrivial companion. See [Hedden and Watson, Corollary 2 and proof](https://arxiv.org/pdf/0805.4423#page=5). A and D suffice without iteration. D alone leaves the relation between two and three unproved.
+
+**Part LXVIII.** [§300](sections/cup-covers.tex) uses a whole matching vector. Check the sign choices in the merging argument against [Ni, Theorems 2.1 and 2.2](https://www.its.caltech.edu/~yini/Published/3Braids.pdf#page=2), then compare the ordinary exterior with the branched cover treated elsewhere. For (2), verify the image of the odd cup-cap product even at zero circle value. [RimPath](lean/RimPath.lean) proves that a word acting trivially under all integer reflections has zero signed path coordinates. The representation giving this action is on paper.
+
+For (3), check regularity of the covers and why every projected short cycle uses at least two labels. [CoverDeficit](lean/CoverDeficit.lean) proves monotonicity under the numerical hypotheses and a permanent positive loss given the graph estimates. It does not prove the stronger constant from the support argument. For the final control check the path from position $2k+1$ to position one in the two different rings. The positive rank loss coexists with arbitrarily high finite agreement as the number of strands grows. The exact hypothesis fails. This control is a paper proof with internal AI checks.
+
 ## New material and the shared library
 
 [The short paper](../papers/shadow-extremum/) expands [§53](sections/shadow-majority.tex). Check the loop definition and the attachment of the two nonempty summands. In [Extreme](../formal/Jones/Shadow/Extreme.lean) distinguish the closed theorem for the move predicate from the comparison using just two local implications. The [two-strand theorem](../formal/Jones/Polynomial.lean) uses the same diagram language. Its polynomial is constructed over a Laurent ring. The step from the definitions to topological knots remains a written argument.

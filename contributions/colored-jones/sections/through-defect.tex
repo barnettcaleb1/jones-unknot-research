@@ -1,0 +1,107 @@
+\papersection{Where the Euler discrepancy lives}{Where the two-variable Euler discrepancy lives}{through-defect}
+Return to the first propagation problem, whether \(V_K=1\) forces \(J_3(K)=1\). Separating two strands after turning on the weights leaves three possible contributions to the difference. We identify them over a polynomial ring, give a quantitative test for simultaneous decomposition, and construct formal complexes to show why the ring and connection alone cannot settle the question. All gradings here use \(a=(q-n)/2\), \(\ell=h-2a\).
+
+\Needspace{90pt}\subsection{1. The hypotheses}\label{through-defect-the-hypotheses}
+
+Put \(R=\mathbb Q[u,z]\) with degrees \((h,a)\) of \(u,z\) equal to \((2,1),(0,-1)\). Let \(C\) be a finite free bigraded \(R\)-module with homogeneous differential of degree \((1,0)\). Let \(P\) be a finite free bigraded \(\mathbb Q[z]\)-complex with differential of the same degree and free homology quotient a single \(\mathbb Q[z]\) line in degree \((0,r)\). Take \(C_0\) to be the tensor square of \(P\) over \(\mathbb Q[z]\), extended to \(R\). We may replace \(z\) by \(-z\) on one tensor factor. This preserves the bigraded type by multiplying a generator of degree \(a\) by \((-1)^a\).
+
+Put \(H=H(C)\), \(H_0=H(C_0)\). Assume
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(H[u^{-1}]\) and \(H_0[u^{-1}]\) are isomorphic as graded modules. It suffices to have a \(\mathbb Q[z]\)-linear isomorphism at \(u=1\) preserving \(\ell\). Over \(R[u^{-1}]\), shifting by powers of \(u\) identifies all bidegrees with a fixed \(\ell\). To recover the graded module, lift each \(\ell\) to \((\ell,0)\) and let \(uz\) act on that slice instead of \(z\).
+\item
+  \(H[z^{-1}]\) is a rank-one free module generated at \(h=0\).
+\end{enumerate}
+
+For the second assumption, a rank-one specialization at \(u=0\) after inverting \(z\), at \(h=0\), suffices. Split the \(u=0\) complex over \(\mathbb Q[z,z^{-1}]\) by homogeneous pivots. Each pivot stays the same unit upon restoring \(u\), since positive powers increase height. Eliminate the corresponding free contractible pairs. One remaining generator has no self-arrow of height one.
+
+For a finitely generated graded module \(M\) whose relevant graded pieces are finite, let \(\mathcal H_M(y,t)\) count dimension by \(y^h t^a\). Use rational Hilbert series when \(M\) is infinite. For finite vector spaces let \(\chi M=\mathcal H_M(-1,t)\). Put \(p=\chi(C/(u,z)C)\) and \(V=\chi(P/zP)\). These agree with the Euler polynomials of the respective special-fiber \emph{homologies}. Apply this to \(C\) from §184 with two strands and weights \(u,-u\), and \(P\) its one-strand version with zero weight. The two hypotheses follow from crossing changes at \(u=1\) and the coherent state after inverting \(z\). At the origin §179 gives \(p=J_3(K;t)\) and \(V=V_K(t)\). The integral kernel construction is essential for this last identification.
+
+\Needspace{90pt}\subsection{2. A formula with three terms}\label{through-defect-a-formula-with-three-terms}
+
+Write \(T=\mathrm{Tor}_R H\), \(U=H[u^\infty]\) (elements killed by a power of \(u\)) and \(L=T/U\). Put \(L_0=\mathrm{Tor}_R H_0\). Then \(U\) is finite-dimensional, \(L,L_0\) are finite free over \(\mathbb Q[u]\) and \[
+       H/T \cong I e,\qquad |e|=(0,2r)
+\] for a finite-colength monomial ideal \(I\subset R\) (possibly \(R\)). Define \(B_L=\chi(L/uL)\) and define \(B_{L_0}\) analogously. The identity is \[
+ p-V^2=(1-t)(1-t^{-1})\big(\chi U-t^{2r}\chi(R/I)\big)
+             +(1-t^{-1})(B_L-B_{L_0}).                         \tag{1}
+\]
+
+\Needspace{58pt}\textbf{Proof.} After inverting \(z\) there is no torsion. Thus some power of \(z\) kills \(T\), and \(U\) has finite length. The quotient \(L\) is a finitely generated graded \(\mathbb Q[u]\)-module with injective multiplication by \(u\). It is free, by lifting a homogeneous basis modulo \(u\) and using boundedness below of \(h\) to show generation and injectivity to divide relations by \(u\).
+
+The modules \(H[u^{-1}]\) and \(H[z^{-1}]\) have free quotients on their opens. The former quotient has generator of degree \((0,2r)\), since over \(\mathbb Q[z]\) each homogeneous pivot reduction of \(P\) leaves pairs with differentials \(z^i\) and one free line. Tensoring, all summands containing a pair are \(z\)-torsion in homology. The second quotient has a generator in degree \((0,2r)\) after multiplying by a power of the invertible \(z\). On the intersection the two generators differ by a rational scalar, by their equal bidegrees. The torsion-free quotient of \(H\) injects into this common line. Its coefficients lie in \(R[u^{-1}]\cap R[z^{-1}]=R\) and form an ideal containing powers of \(u\) and \(z\). Every homogeneous polynomial in \(R\) is a monomial times a constant. This proves the assertions. For \(H_0\) the ideal is the full ring and \(U_0=0\).
+
+Every degree has finite dimension. All series are rational with denominator dividing \((1-y^2t)(1-t^{-1})\). For example use a finite presentation by homogeneous generators, multiply first by \(1-y^2t\) using kernel and cokernel of \(u\), then by \(1-t^{-1}\) in the same way for \(z\). For the boundary module \(D=\operatorname{im}d\) we have \(\mathcal H_C=\mathcal H_H+(1+y^{-1})\mathcal H_D\), by shifting the surjection \(C\to D\). Put \(y=-1\) and clear the denominator. The free module on the left gives \(p\). On the right the pieces \(U,L,I e\) give the three terms, respectively, with \(I e\) contributing \(t^{2r}(1-(1-t)(1-t^{-1})\chi(R/I))\). Subtract the analogous identity for \(C_0\). This proves (1).
+
+The number \(B_L(1)\) agrees with \(B_{L_0}(1)\) since \(L[u^{-1}]\cong L_0[u^{-1}]\) and \(u\) has even height. Hence the last term in (1) also has the double zero at one. When \(V=1\) and \((t^2-1)^4\mid p-1\) as in §30, the order-two relation is \[
+    B'_L(1)-B'_{L_0}(1)=(\chi U)(1)-\dim(R/I).
+\] A sufficient condition for propagation on a given knot is therefore \(U=0\), \(B_L=B_{L_0}\). It then follows first that \(I=R\) and then \(p=1\).
+
+Tensor powers isolate the first term when \(\lambda=\max_{|t|=1}|p|^2>d^4\) for \(d=\dim H(P/zP)\). Use the hypotheses on all ribbon powers \(R_j=\#^j(K\#(-K))\), with one-copy complex given by the corresponding tensor power and duality. This is stacking for \(P\). Reflection exchanges multiplication with comultiplication under the Frobenius pairing. For the marked factor the merge and split are also adjoints since \(\epsilon((X+\lambda)f)=f(\lambda)\). Thus the reduced complexes dualize with the grading reversed, up to reversing the root as above. Reversing the whole knot orientation leaves the cube shifts unchanged. If \(M\) is the largest length of a \(z\)-pair in \(P\), set \(M=0\) if there are no pairs. Every tensor summand containing a pair is annihilated on homology by \(z^M\) by an explicit inverse on one factor up to that multiple. Thus \(\operatorname{rank}_{\mathbb Q[u]}L=\operatorname{rank}_{\mathbb Q[u]}L_0\le M(d^{4j}-1)/2\) by the one-variable pivot decomposition at the split end. Thus the last term in (1) has coefficient norm \(O(d^{4j})\). At a maximizing argument, \(p_{R_j}=\lambda^j\) and \(V_{R_j}=1\) when \(V=1\). Consequently \(\dim U_{R_j}+\dim(R/I_{R_j})\) has lower exponential growth rate at least \(\lambda\) in that regime. This last test has a restriction on \(d\).
+
+In fact only \(U\) can supply this rate. Let \(H_*\) and \(Q_*\) be the largest \(h\) and \(\ell\) of the free generators of \(C\). Multiplication by \(u\) on \(C\) is bijective from any degree with \(h\ge H_*-1\) to its shift, because every monomial in the target contains \(u\). The same holds for \(z\) when \(\ell\ge Q_*-1\). The differential raises both \(h\) and \(\ell\) by one. Hence on homology and its torsion-free quotient the same assertions hold for \(h\ge H_*\) and \(\ell\ge Q_*\) respectively. Descend the pure powers in \(I\) along these bijections. They show that \(I\) contains \(u^A,z^B\) with \[
+ A=\max(0,\lceil H_*/2\rceil),\qquad B=\max(0,\lceil (Q_*+4r)/2\rceil).
+\] The colength is at most \(AB\). On \(R_j\) the grading ranges of the generators grow at most linearly by stacking, so the colength is \(O(j^2)\). The same height estimate bounds the exponents killing the \(u\)-torsion by \(O(j)\), using the lowest generator height for the other end. In particular \(\dim U_{R_j}[u]\) itself has lower exponential rate at least \(\lambda\) in the stated regime. There is no assumption that \(\lambda>d^4\) follows from \(p\ne1\).
+
+\Needspace{90pt}\subsection{3. An exact endomorphism test}\label{through-defect-an-exact-endomorphism-test}
+
+Only the hypothesis on \(H[z^{-1}]\) is needed here. Put \(E=\operatorname{End}_R(C)\) with \(D(A)=dA-(-1)^{h(A)}Ad\). Write \(b_j,c_j\) for the numbers of \(z\)-pairs of length at least \(j\) on the special (\(u=0\)), respectively generic (over \(\mathbb Q(u)\)), fibers. The latter counts agree with \(u=1\) by graded localization. Write \(k=b_1-c_1\) and \(U_E=H(E)[u^\infty]\).
+
+\Needspace{58pt}\textbf{Theorem.} \[
+ \dim U_E[u]=\sum_{j\ge1}(b_j+b_j^2-c_j-c_j^2)
+ \ \ge\ k(k+1).                                                     \tag{2}
+\] Here dimensions are over \(\mathbb Q\). The following are equivalent.
+
+\begin{itemize}
+\tightlist
+\item
+  \(U_E=0\).
+\item
+  All \(b_j=c_j\).
+\item
+  The complex \(C\) has a homogeneous basis over \(R\) consisting of disjoint pairs \(e\mapsto z^r f\) with \(r\ge0\) and a single free cycle.
+\end{itemize}
+
+\Needspace{58pt}\textbf{Proof.} In either fiber Smith reduction over the polynomial ring in \(z\) gives one free line and pairs with differentials \(z^r\) since all torsion disappears upon inverting \(z\). Reducing further modulo \(z^r\) for \(r>0\) gives \[
+ r+2\sum_{j=1}^r b_j\ge r+2\sum_{j=1}^r c_j .
+\] Indeed homology dimension equals the underlying dimension minus twice the differential rank, which cannot increase upon specialization. A length-\(i\) pair contributes \(2\min(i,r)\) to this dimension.
+
+The supertrace splits off the scalar subcomplex \(R\,\mathrm{id}\) of \(E\), as supertrace of identity is one by the generic even survivor. Write \(E'\) for the traceless part. Over \(R[z^{-1}]\) homogeneous decomposition at \(z=1\) reduces to a complex over \(\mathbb Q[u]\) with free rank-one homology, thus one free generator plus contractible pairs. The homogeneous decomposition follows by taking an entry with least \(u\)-power and performing elimination with homogeneous multiples, as in the collision proof. Consequently \(H(E')[z^{-1}]=0\) and \(M=H(E')\) is finite over \(\mathbb Q[u]\). Its torsion part is precisely \(U_E\).
+
+On the special fiber \(H(E'/(u))\) has dimension \(2\sum_j(b_j+b_j^2)\). A length-\(s\) pair contributes \(s\) in Hom from the free line and \(s\) in Hom to it. Hom between length-\(s\) and length-\(r\) pairs contributes \(2\min(s,r)\), by elementary reduction of the tensor of the first dual pair and the second pair to two copies of the shorter pair. Summing \(\min(s,r)\) over ordered pairs gives \(\sum b_j^2\). The generic dimension is the same expression in the \(c_j\) and equals \(\operatorname{rank}_{\mathbb Q[u]} M\). Taking homology after reduction modulo \(u\) gives, up to shifts, \[
+             0\to M/uM\to H(E'/(u))\to M[u]\to0 .
+\] Each \(u\)-power torsion summand contributes one to the left term and one to the right term. Hence the difference of dimensions is twice \(\dim U_E[u]\).
+
+For the estimate put \(\Delta_j=b_j-c_j\). Expand the sum in (2) as \[
+ \sum_j \Delta_j(\Delta_j+1) + 2\sum_j c_j\Delta_j .
+\] The second sum is nonnegative by summation by parts and prefix dominance, since \(c_j\) are nonnegative and nonincreasing. In the first sum each term is nonnegative by integrality and the first term equals \(k(k+1)\). The full expression is also at least \(\sum_j\Delta_j^2\) by prefix dominance at the final index. Thus \(U_E[u]=0\) exactly when both lists agree, and this is equivalent to \(U_E=0\).
+
+For the final equivalence, first cancel all unit pivots at the origin, homogeneously. If \(d x\) has a unit coefficient on \(y\), replace \(y\) by \(d x\) and clear arrows into this new generator by subtracting multiples of \(x\). The identity \(d^2=0\) then makes the complement stable. Remaining entries vanish at the origin, hence vanish modulo \(z\) by \(b_1=c_1\) since the generic rank on \(z=0\) agrees with the rank zero at the origin. Divide by \(z\). This still gives a square-zero differential, now of degree \((1,1)\), and both lists advance one place. Repeat the pivot elimination and division with each successive equality \(b_j=c_j\). Eventually only the one free cycle remains. Restoring powers of \(z\) gives the required basis. Conversely such a basis gives equality of both lists.
+
+\textbf{Growth without the restriction on \(d\).} Put \(D=\dim H(C/(u,z))\) and in the splitting setting retain \(d=\dim H(P/zP)\). Applying (2) to \(C^{\otimes n}\) gives \(k_n=(D^n-d^{2n})/2\) by Künneth. Hence if \(D>d^2\), joint torsion in the endomorphism complex has kernel dimension at least \(k_n(k_n+1)\), with lower exponential rate at least \(D^2\). This can happen even when the Euler characteristic has no growth.
+
+The Lean companion BarExcess uses zero-based lists padded with zeros to prove the estimates by summation by parts. The bar decompositions, prefix dominance from semicontinuity and identity with kernel dimension are on paper.
+
+\Needspace{90pt}\subsection{4. The free lattice and the connection}\label{through-defect-the-free-lattice-and-the-connection}
+
+Assume the hypotheses of subsection 1. Write \(c_i\) here for the least \(j\) with \(u^iz^j\in I\), and \(r_2\) for the degree \(a\) of the Lee survivor in \(H(C/uC)\) over \(\mathbb Q[z]\). Then \[
+ r_2=2r-c_0+b,\qquad 0\le b\le\dim_{\mathbb Q} U[u]^{h=-1}.              \tag{3}
+\] The exact sequence for \(u=0\) in height zero has left term \((H/uH)^{h=0}\), middle term \(H(C/uC)^{h=0}\) and right term \(H[u]^{h=-1}\), since the connecting map divides a differential by \(u\). The free quotient of the left term is generated by \(z^{c_0}e\), since the image of torsion is killed by a power of \(z\) and the height-zero piece of \(I/uI\) is \(z^{c_0}\mathbb Q[z]\). The free quotient injects into the middle free quotient with cokernel length \(b\), proving (3).
+
+Suppose further that \(H\) has a connection \(\nabla\) satisfying \(\nabla(fx)=z\partial_u(f)x+f\nabla(x)\) of bidegree \((-2,-2)\), as holds here by §185. Indeed if \(z\partial_u d=[d,B]\), the operator \(z\partial_u+B\) commutes with \(d\). Then \[
+                  c_i\ge c_{i+1}\ge c_i-1 .
+\] The connection preserves torsion (differentiate an annihilation and multiply again by its annihilator). It extends to both localized free quotients. Their common generator has image a multiple of itself with coefficient lying in the intersection \(R\) and of bidegree \((-2,-2)\), hence zero. Thus \(z\partial_u\) preserves \(I\). Apply to \(u^{i+1}z^{c_{i+1}}\) and use characteristic zero. By §185 the two-strand complex descends up to homogeneous homotopy equivalence. Whenever there is such descent to \(S=\mathbb Q[u^2,z]\) with \(z\) fixed, \(c_{2i}=c_{2i+1}\). Indeed homology commutes with the free extension \(S\to R\). Its torsion-free quotient also commutes, as one sees by embedding a torsion-free module into its fraction-field localization and extending to \(R\). The quotient over \(S\) has rank one and has only one height class modulo four, since a second nonzero class would contribute positive rank too. This class must be zero by restriction to \(z\ne 0\) and the existence there of a generator of height zero. Thus each homogeneous element of \(I e\) at height \(4i+2\) is \(u\) times an element at height \(4i\), giving the claimed equality.
+
+\Needspace{90pt}\subsection{5. What the two deformations alone cannot detect}\label{through-defect-what-the-two-deformations-alone-cannot-detect}
+
+Take \(C=C_0\) and adjoin a Koszul summand \(K\) with \[
+ d e=u^2 f+z g,\qquad d f=-z h,\qquad d g=u^2 h,\qquad d h=0 .
+\] Place \(e,f,g,h\) in degrees \((0,0),(-3,-2),(1,1),(-2,-1)\). The Koszul summand contracts when either parameter is inverted, descends to \(\mathbb Q[u^2,z]\), and contributes \((1-t^{-2})(1-t)\) to \(p\). It even admits the connection of subsection 4. Write the differential as \(u^2 A+z B\), where \(A\) and \(B\) act by exterior multiplication by the two basis vectors of the exterior algebra. Let \(\iota\) contract the second vector. Then \(A\iota\) satisfies \([d,A\iota]=-zA\), so \(\nabla=z\partial_u-2uA\iota\) commutes with \(d\) and has degree \((-2,-2)\).
+
+By arbitrary shifts of \(a\) and parity, copies of \(K\) give any prescribed integral variation in \((t^2-1)(t-1)\mathbb Z[t^{\pm1}]\), including every variation admitted by \((t^2-1)^4\). The baseline \(P\) may contain one free generator at the origin and a \(z\)-pair plus a parity-shifted \(z\)-pair with the same \(a\)-positions. Then \(V=1\) while \(\dim H(P/zP)>1\). Thus (2) can be arbitrarily large even at \(p=V=1\), by adjoining canceling pairs of shifted copies of \(K\).
+
+There is a second limitation. Even \(U_E=0\) alone allows variation of \(p\) while preserving the generic graded split data. In the baseline choose disjoint \(z\)-pairs by homogeneous reduction and shift a pair by \((2m,m)\), keeping its differential \(z^s\) with \(s>0\). This is invisible after inverting \(u\), preserves the constant-coefficient connection and leaves the free cycle unchanged. If the source had height \(h\) and degree \(a\), the change of Euler polynomial is \((-1)^h t^a (t^m-1)(1-t^s)\). Taking \(m=2\) preserves even the \(a\) parity. Starting with an arbitrarily large baseline of the preceding type, the tensor square includes copies of each required \(z\)-pair with either sign, since tensoring with the free generator leaves the same pair. Thus again an arbitrary prescribed integral variation divisible by \((1-t)(1-t^2)\) is possible without any \(U_E\).
+
+These are free-complex models. No realization by diagrams, no geometric exchange map on the split fiber, no cobordism package and no marked gluing laws beyond the stated hypotheses are asserted.

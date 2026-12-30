@@ -6,6 +6,8 @@ Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## Research checkpoint
 
+[§315, approximation and exact motion](sections/paired-lift.tex). On six ends we can match all five coefficients to any prescribed Taylor order at both signs with integral coefficients, starting from the ordinary Jones equality. The matrices can be chosen compatibly. The word is allowed to change with the order. Even on an unknot, arbitrarily precise matches can require arbitrarily many blocks of moves to recover one exact zero. Each block can use two tracked labels without a length bound.
+
 [§314, the twist test and what a collision would imply](sections/half-turn.tex). The proposed reduction for all bridge counts needs one additional polynomial equality from a twisted gluing to the mirror, together with a genus bound for a symmetric class. It splits a knot into two knots with fewer bridges if these inputs hold. Neither is proved. On six ends the twist test is one zero coefficient. Two fixed motions would turn a collision of marked tangle vectors into hyperbolic examples of unbounded genus. [Decision and stopping rule](CHECKPOINT.md)
 
 [§313, when one moving label suffices](sections/one-label.tex). From the open diagram we can recover an unbounded sequence of moves if a single label can supply a second exact Jones test. On one explicit unknot every such attempt fails. The ordinary polynomial does not yet give a general way to find the required interacting moves. [Updated research decision](CHECKPOINT.md)
@@ -336,7 +338,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,081 declarations across 238 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,096 declarations across 240 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

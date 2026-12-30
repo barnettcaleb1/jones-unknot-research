@@ -6,6 +6,9 @@ Working paper 01, 29 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## New starting points
 
+- **Cyclic exchange.** [§197](sections/orbit-transport.tex) tracks the motion of parallel blocks through splitting. [§198](sections/orbit-character.tex) gives a word count for the quantum degrees that survive. For every nontrivial knot, [§199](sections/orbit-width.tex) predicts all quantum indices modulo $n$ in at least $n-1$ slices of the through homology on $n$ strands. Equal exponents from different slices can still cancel.
+- **Comparing coefficients.** [§200](sections/cap-integer.tex) lifts the cap comparison to the integers. [§201](sections/cap-fields.tex) identifies the primitive class. [§202](sections/cap-valued.tex) gives it a cost depending on divisibility by a prime. [§203](sections/cap-surface.tex) connects rational and characteristic-$p$ paths. These concordance invariants vanish on slice knots. The companion now covers 133 Lean files with 576 axiom reports. See the [review guide](REVIEW.md) for the written proof obligations.
+
 - [Shared Lean library](../formal/) and [43-crossing paper](../papers/shadow-extremum/) give two examples with a direct path from a signed diagram to the formal conclusion. The two-strand test is elementary. The extremum claim concerns the published definition of a minimal shadow.
 - [§178](sections/cable-rate.tex) sharpens the required growth of color three. [§179](sections/through-symmetric.tex) descends a splitting model to symmetric weights. [§180](sections/through-collision.tex) bounds every initial sum of cancellation pages. We lack the upper bound that would give detection.
 - [§181](sections/aj-fixed.tex) distinguishes the two ideal inclusions in strong AJ. The useful target in [§15](sections/aj-companion.tex) asks for one surviving factor. [Li, Li and Sun, §8.5](https://arxiv.org/pdf/2611.24826v1#page=31) report the obstruction to equality. [InvariantRows](lean/InvariantRows.lean) checks the commutative ideal argument separately.
@@ -16,7 +19,7 @@ Working paper 01, 29 December 2026. Project directed by Caleb Barnett. Codex wro
 
 - [§188](sections/cap-plane.tex) compares capping a doubled knot with separating it. The leading maps on reduced color three [anticommute](sections/cap-signs.tex). [§190](sections/cap-intervals.tex) bounds how many cancellations can occur in each grading range. [§191](sections/cap-block.tex) gives a formal complex that still escapes. The six Lean modules and their assumptions are listed in the [review guide](REVIEW.md).
 
-- [§§192–193](sections/cap-linear.tex) give a [composition rule](sections/cap-stack.tex) for the cap comparison over the rationals. A pair of finite bars of lengths $r,s$ produces two of length $\min(r,s)$. [§194](sections/cap-path.tex) constructs a path of proposed smooth concordance homomorphisms from twice Rasmussen’s invariant to [twice the Lewark–Zibrowius invariant](sections/cap-end.tex). This is a different path from §186. The [formal obstruction](sections/cap-formal.tex) survives arbitrary connected powers. These arguments are open to review. The paper companion now checks 128 Lean files and records 544 axiom reports.
+- [§§192–193](sections/cap-linear.tex) give a [composition rule](sections/cap-stack.tex) for the cap comparison over the rationals. A pair of finite bars of lengths $r,s$ produces two of length $\min(r,s)$. [§194](sections/cap-path.tex) constructs a path of proposed smooth concordance homomorphisms from twice Rasmussen’s invariant to [twice the Lewark–Zibrowius invariant](sections/cap-end.tex). This is a different path from §186. The [formal obstruction](sections/cap-formal.tex) survives arbitrary connected powers. These arguments are open to review.
 
 ## What can one ordinary polynomial tell us?
 
@@ -261,7 +264,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 544 declarations across 128 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 576 declarations across 133 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The paper checker accepts `--jobs 3` for concurrent compilation. Each source waits for its local imports. The default uses one process and the axiom record has the same order either way.
 

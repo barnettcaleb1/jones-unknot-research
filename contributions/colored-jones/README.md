@@ -6,7 +6,9 @@ Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## Research checkpoint
 
-[§309](sections/grid-exchange.tex) asks whether every knot grid with Jones polynomial one can reach a smaller grid or a cheaper one. Paths may use an interleaved swap if it preserves polynomial one and its knot smoothing is cheaper than the starting grid. This is equivalent to detection. One such swap can save arbitrarily many ordinary exchanges. The existence of paths in general remains open. [Lean induction](lean/GridExchange.lean) · [Proof boundaries](REVIEW.md)
+[§310](sections/return-path.tex) gives a criterion in a graph defined without the Jones polynomial. Use knots of determinant one. Allow a crossing change when the exterior of its crossing ball has some rational filling giving the unknot. Every prime knot of polynomial one must reach the unknot in this graph if and only if detection holds. The proof may select a different knot when it obstructs a path. It leaves the existence of the paths open. [Lean proof and inputs](lean/ReturnPath.lean)
+
+[§309](sections/grid-exchange.tex) asks whether every knot grid with Jones polynomial one can reach a smaller grid or a cheaper one. Paths may use an interleaved swap if it preserves polynomial one and its knot smoothing is cheaper than the starting grid. This is equivalent to detection. One such swap can save arbitrarily many ordinary exchanges. Subsection 5 shows that on other unknots even switches preserving the quadratic Conway coefficient cannot bound the number of swaps to a first reduction in size. The existence of paths in general remains open. [Lean induction](lean/GridExchange.lean) · [Proof boundaries](REVIEW.md)
 
 [The prism test, §308.7](sections/cut-ports.tex) gives a fifteen-crossing diagram of the unknot where every Reidemeister simplification must at some point raise the diagram rank above six. This rules out keeping that rank bounded by its initial value throughout. [What to change](CHECKPOINT.md) · [Two formal steps](lean/Prism.lean)
 
@@ -324,7 +326,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,042 declarations across 230 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,051 declarations across 231 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

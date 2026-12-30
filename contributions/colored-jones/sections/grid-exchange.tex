@@ -86,3 +86,44 @@ Switching \(P_0,P_1\) makes \(P_0,P_2\) neighbors. It lowers the exponential cos
 The example also locates a failure of a local argument. The shortest interval has an interleaving chain at both ends. Its three pages maintain their relative order through the first prescribed number of ordinary exchanges, yet neither end switch changes the Jones polynomial. Any argument for detection using the criterion must control the other pages. The example proves a saving in the number of moves. It gives no bound on the cost of computing the polynomial.
 
 The companion formal proof treats the two cost calculations, the averaging identity, and the abstract implication by induction at one grid size. The grid representation, skein and filling inputs, counting of moved ends, and the construction in this subsection remain on paper.
+
+\Needspace{90pt}\subsection{5. A limit even when all successful switches are allowed}\label{grid-exchange-a-limit-even-when-all-successful-switches-are-allowed}
+
+\Needspace{58pt}\textbf{Proposition.} For every \(D\ge0\) some unknot grid needs more than \(D\) neighboring swaps before a terminal grid, even allowing every interleaved swap preserving the quadratic Conway coefficient \(a_2\). This includes every swap preserving polynomial one, by \hyperref[note-shadow-rank]{the quadratic skein calculation (\S\ref*{note-shadow-rank})}. In this example every end swap on every shortest interval in both axes changes the unknot to a trefoil.
+
+\textbf{A seven-page calculation.} Use binding order \(a,b,v,d,e,f,g\) and pages in order \[
+ G=(v,e),\quad P=(b,d),\quad H=(a,v),\quad
+ B=(d,f),\quad C=(e,g),\quad L=(f,a),\quad F=(g,b).
+\] Exchange \(H\) with \(B\) and \(G\) with \(F\) across the cyclic cut. Merge \(F,P,B\) into \((g,f)\). Merge the now consecutive binding points \(f,g\) along that page. Pages \(C,L\) can merge, giving size three and then the unknot.
+
+If instead we first swap \(P\) with \(G\) or \(H\), merge \(G,H\) to \((a,e)\), which commutes with \(P\). Merge \(P,B\) at \(d\). The same result follows from swapping \(v\) with \(b\) or \(d\), by merging \(b,d\) along \(P\) and then merging \(G,H\) at \(v\). The remaining pages are \((a,e),(b,f),(e,g),(f,a),(g,b)\) with binding order \(a,b,e,f,g\), writing \(b\) for the merged point in the second construction. This is the five-grid trefoil. In the displayed planar order there are three crossings, alternating along the knot with every pair interlaced.
+
+\textbf{Separating other possible moves.} Take \(R=D+1\) and \(m=100R+1\). Replace each of \(B,C,L,F\) by a chain of \(2m\) pages in its own block, traversed from the first named endpoint to the second. Use the even-then-odd page convention of subsection 4. In this construction \(N_X\) lists only the \textbf{internal} even vertices in increasing index order and \(T_X\) lists the odd vertices in decreasing order. Superscripts are consecutive halves of a list. Insert the following lists in the indicated binding gaps: \[
+\begin{array}{c|l}
+(a,b)&T_C\\
+(d,e)&T_L\\
+(e,f)&T_F,\ N_C^1,\ N_B\\
+(f,g)&N_L^1,\ N_C^2\\
+(g,a)&T_B,\ N_F,\ N_L^2 .
+\end{array}
+\] Each even list is between the chain tips and each odd list on the complementary interval. The flattening of subsection 4 applies, including after any one of the four central swaps above. The new grid has size \(8m+3\). In page order, successive chain edges have distance at least \(m\) and each tip page is in the middle of its block. In binding order each chain edge spans at least one intervening half-list. Thus the only incident pairs at distance at most \(R+1\) are \(G,H\) and \(b,d\), each at distance two.
+
+\textbf{Tracking one smoothing.} In a proposed sequence of at most \(D\) moves choose fixed planar cuts before \(a\) in the interior of \(N_L^2\) and after the first odd page of \(B\) in the last half of that block. In each case there are more than \(D\) candidate gaps at least \(5R\) from either end, so we can avoid all swapped gaps in cyclic coordinates. Use increasing row heights and increasing column positions. Until a swap among \(G,P,H\) or among \(b,v,d\), the rectangle of these three columns and three rows contains just the central crossing of \(P\) over \(v\) and its four bends. In fact \(G\) extends up, \(H\) down, \(b\) left and \(d\) right. Any inserted columns come from late \(F\) or early \(B\) with both ends above \(d\), and any inserted rows from \(T_C,T_L\) have both ends to the left. All these inequalities have a margin greater than \(D\) in the original orders whenever the labels are outside the central triples.
+
+Each of the four possible central swaps changes that same crossing. For example when \(G\) trades places with \(P\), the crossing is now \(G\) over \(d\) at the adjacent bend. Exchanging \(H\) with \(P\) puts \(H\) over \(b\) instead. Swapping \(b,v\) puts \(G\) over \(b\), and swapping \(v,d\) puts \(H\) over \(d\). The oriented smoothing separates the chains into two components, one containing \(B,L,H\) and the other \(C,F,G\). Its linking number is initially \(\pm1\) by the Conway relation and the trefoil calculation.
+
+We check that no earlier move can change that linking number. Among noncentral columns belonging to opposite components, a pair able to become adjacent must start within \(R\) positions across the junctions \(B,C\) or \(C,L\) or \(L,F\) or across the central triple from \(F\) to \(B\). For clarity the two endpoint lists at each side of these junctions are \[
+\begin{array}{c|cc}
+ &\text{left block, last pages}&\text{right block, first pages}\\ \hline
+ B,C & N_B,\ T_B & N_C^1,\ T_C\\
+ C,L & N_C^2,\ T_C & N_L^1,\ T_L\\
+ L,F & N_L^2,\ T_L & N_F,\ T_F\\
+ F,B & N_F,\ T_F & N_B,\ T_B .
+\end{array}
+\] Each left entry uses the last \(R\) positions of its even list and the first \(R\) of its odd list. Each right entry uses the opposite ends. In every row the two chords are noninterleaved and the cross distances of their ends exceed \(2R\). This follows by reading the binding gaps, whose half-lists have size \(50R\). In particular the adjacent lists \(N_C^1,N_B\) are used at their far ends. The same distance bound to exterior marks holds for \(G,P,H\) against these nearby pages of \(F,B\). Hence no interleaving across components can arise in these pairs within the budget.
+
+Dually, an internal chain row initially has both ends in one block, and a row of the other component has neither end there. Distinct tips are too far apart except at the central triple. If two opposite rows within \(R\) positions could change their interleaving, two of their marks would have to exchange column order. That would give two opposite marks initially within \(R\) in both orders, excluded by the same table and central buffers. The rows and columns in the central triples can only pass exterior labels disjoint from the crossing rectangle as checked above.
+
+Consequently exterior moves either are exchanges or change crossings on a single component of the marked smoothing. To see this directly, swapping adjacent columns changes crossing contributions only at the rows ending on them. For nested exterior intervals the two horizontal ends on the inner column belong to the same smoothed component and their oriented crossing contributions cancel. For disjoint intervals there are none. Any interchange of a central label with a nearby exterior label keeps the crossing rectangle isolated as above. The dual check is identical. The linking number therefore stays \(\pm1\). The first central swap would change \(a_2\) by one in absolute value, so cannot be used. But \(P\) and \(v\) then still separate the only two incident pairs close enough to meet. This proves the proposition.
+
+This lower bound concerns the first reduction in \textbf{size}. It allows a decrease in the auxiliary cost and does not obstruct the unrestricted paths of subsection 2. It rules out relying on a uniformly bounded look ahead for a terminal grid, even with the extra switches.

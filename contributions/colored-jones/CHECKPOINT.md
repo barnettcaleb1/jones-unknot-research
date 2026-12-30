@@ -17,9 +17,15 @@ Take a knot in bridge position. Draw one half as the standard closing arcs $w$. 
 
 The two together give a sphere meeting the knot twice. Cutting it apart replaces the knot by two knots with polynomial one, each with fewer bridges. This gives an actual induction. On six ends the first step is simply to kill the coefficient of $(16)(25)(34)$ as an entire Laurent polynomial. A second entrance to this problem is the integral reflection in §314.2. A certificate that it cannot come from a braid for an actual input would refute detection.
 
+### What changed on six ends
+
+[§315](sections/paired-lift.tex) reaches the whole reference vector in a completion. At **every** prescribed order there is an actual motion matching the five entries to that order, simultaneously at both signs over the integers. One can even construct these motions compatibly. Conversely the closing row recovers the ordinary polynomial. This settles the approximation problem on six ends.
+
+The exact gap is easier to see on the unknot itself. At any chosen precision there are actual presentations indistinguishable from the reference at that precision, and the cost of recovering a single exact zero is unbounded. Here a block may use arbitrarily many of the specified passes on any two tracked labels. A new lower bound uses the distance to a plane in a projective ball at a different root of unity. The argument allows all previous approximants to be changed within their precision. It puts no lower bound on a method that makes a better choice at each step.
+
 ### Where to spend the next effort
 
-I would start with the first question on six ends. Try to recover a disk meeting one arc from the compatibility of *overlapping* three-point cuts. The desired output is one orbit meeting the hyperplane where the indicated coefficient vanishes. Test any proposed simplification against the unknot in [§313](sections/one-label.tex), on which restricting the moving label failed for the earlier closure target. The finite controls in [§311](sections/signature-shift.tex) must not substitute for exact equality. A method that works equally for the collision examples must explicitly leave the second question open.
+Keep the target of one exact zero. Stop increasing Taylor order. Stop limiting the number of times a procedure needs to involve the third label. A useful next step would recover a coupled move from the input that shortens an intrinsic distance **and** controls the Laurent data left over. One possible falsifier is to keep the specialization in §315.8 fixed while moving the Laurent entries. If the proposed distance cannot see this motion, it needs a second control before it can support induction. An alternative result would be a certificate that an actual input cannot meet the required hyperplane even after unrestricted moves.
 
 The previous joint pairing does not yield an obstruction from its determinantal ideals. With unit pivot $\langle w,\beta b\rangle=1$, the map on the second argument
 $$

@@ -1,0 +1,186 @@
+\papersection{A completed orbit and the cost of one zero}{A completed orbit and the cost of reaching a single zero}{paired-lift}
+For a knot presented on six ends we can now recover the full reference vector, to any prescribed order at both signs, from the ordinary Jones polynomial being one. The motions are compatible as precision increases. Yet at every precision the presentations of just the unknot include examples arbitrarily far from having even one exact zero, in a sense made precise below. We can construct a limit of actual motions. We still need to find a finite motion.
+
+Use the \hyperref[note-three-tangles]{six-end calculation, subsections 7--9 (\S\ref*{note-three-tangles})} and the \hyperref[note-half-turn]{half-turn, subsections 1--2 and 8 (\S\ref*{note-half-turn})}. In cyclic order the closing arcs are \(w=(12)(34)(56)\), the reference is \(b=(23)(45)(61)\), and \(p_i\) keeps pair \(i\) of \(w\) and changes the other four ends to the other planar matching. We use the reduced pairing with conjugation in the first variable and loop value \(d=-A^2-A^{-2}\).
+
+\Needspace{90pt}\subsection{1. Result and its scope}\label{paired-lift-result-and-its-scope}
+
+Write \(u=-A^{-4}\) and put \[
+ P=u^2-1,\qquad R=1+u+u^2,\qquad I_2=1+u^2,\qquad
+ L=u+u^{-1},\qquad z=2-L=d^2.
+\] Here \(I_2\) is a polynomial. Write \(1\) for the identity matrix when there is no ambiguity. All divisibilities in \(u\) are in \(\mathbb Z[u^{\pm 1}]\), with \(\bar u=u^{-1}\). For a rational three-tangle closing against \(w\) to a knot of Jones polynomial one, take its vector \(v\) normalized by \(\langle w,v\rangle=1\). As in §312 write \[
+ v=U w+\sum P_i p_i+C b,\qquad B_i=d P_i+C,
+ \qquad x=(B_1,B_2,B_3,C)^t,\qquad r=(1,1,1,1)^t .
+\] The reference \(b\) has coordinates \(r\). Each closing-side braid used below is normalized to fix \(w\) exactly. Its action is unitary and it preserves the closing row.
+
+\textbf{Integral approximation theorem.} For every integer \(N\ge 2\) there is an actual motion extending across \(w\) for which the moved \(x\) is \(r\) modulo \(P^N\). A single motion works at both signs with integral coefficients. Consequently for any \(m\ge 1\) there is such a motion \(h\) with \[
+ hv\equiv b,\qquad R_v\equiv h^{-1}Jh\pmod{P^m}
+\] in the integral matching basis over \(\mathbb Z[A^{\pm 1}]\), with \(P\) evaluated at \(-A^{-4}\). Here \(R_v\) uses the normalization of §314.2. The motions can be chosen to converge in the completed matrix ring to one isometry fixing \(w\), carrying \(v\) to \(b\) and conjugating \(R_v\) to \(J\). After initialization the corrections converge even in a lower central series completion, as explained in subsection 7. The word depends on the precision. This gives neither a discrete braid realizing \(R_v\) nor an exact zero coefficient on the moved tangle.
+
+\textbf{Converse.} On the input tangle use the writhe correction for the actual knot, so the pairing with \(w\) is its Jones polynomial. If the vector can be sent to \(b\) to every precision by closing-side moves, this pairing is congruent to one to every precision. A nonzero Laurent polynomial cannot have arbitrarily high vanishing order at one. Thus this completed orbit test is equivalent to the single scalar equality.
+
+\textbf{Cost theorem.} Follow the labels of the three closing cups through the passes of \hyperref[note-one-label]{the one-label argument (\S\ref*{note-one-label})}. Charge one block for any sequence of passes that acts on at most two tracked labels, however often they interact through the fourth coordinate \(C\). Permit arbitrary shifts throughout and free cyclic relabeling. At every fixed precision \(m\) there is a single word \(a\), acting as the identity modulo \(P^m\) on the entire matching module, with this property. Starting with the reference \(b\), the vectors \(a^n b\) are actual presentations of the unknot. Killing \textbf{any} one of the three coefficients of \(p_i\) exactly requires at least linearly many blocks in \(n\). The constants can depend on the chosen word. Reversing the word gives a linear upper bound. Subsections 8--10 prove this and a stronger assertion about arbitrary approximations. The cost refers to these operations. We impose no bound on the length of a block and make no comparison with the cost of recognizing an unknot by other means.
+
+\Needspace{90pt}\subsection{2. Initial marking and the available words}\label{paired-lift-initial-marking-and-the-available-words}
+
+The input equations of §312.7 are \[
+ zU+\sum B_i-2C=1,\qquad
+ \sum B_i\bar B_i-L C\bar C=3-L.                                      \tag{1}
+\] After centering, \(x(1)=x(-1)=r\), \(x'(1)=0\). By §312.8 the derivative identity \(\sum B_i'(-1)=2 C'(-1)\) holds and \(y_i=B_i'(-1)/8\) are integers. The two passes \(T_1\) of §312.9 on label \(i\) lower \(y_i\) by one without changing the other \(y_j\). Apply integer powers to kill all three, preserving centering. The derivative identity gives \(C'(-1)=0\). This supplies \(x\equiv r\bmod P^2\). No fourth-order adjustment is needed.
+
+For every subsequent centered marking the two cyclotomic evaluations in §312.8 give \[
+ R I_2\mid B_i-1,\qquad R\mid C-1.                                      \tag{2}
+\] For clarity, at a primitive cube root the four squared norms in (1) sum to four. The entries are one modulo the square of the difference of that root from one, so each is nonzero and the only allowed Eisenstein unit is one. At \(u=\mathrm i\) the three squared norms of \(B_i\) sum to three. Each entry is one modulo \((\mathrm i-1)^2(\mathrm i+1)\) by the two values and the derivative at one. Again only one is possible. Each complete correction used below is the identity modulo \(P^2\) in the tracked coordinates. Thus the hypotheses of these evaluations persist. Products of the distinct monic factors divide over the integers by factorization, without any Chinese remainder assertion over \(\mathbb Z\).
+
+Write \(D_i\) for the available shift and \(F_i\) for the centered pass of index \textbf{zero} on label \(i\). Each acts on the pair \((B_i,C)\) and fixes the two other tracked entries. In this order of the coordinates their blocks are \[
+ D=\begin{pmatrix}u^2&0\\0&u\end{pmatrix},
+ \qquad
+ F=\begin{pmatrix}-uR&(1+u)I_2\\-u(1+u)&R\end{pmatrix}.            \tag{3}
+\] These are §312.7 and equation (7) of §312.9. Their determinants are \(u^3,-u^3\) respectively. In particular their inverses are integral. We follow the labels during a pass and can select either neighbor by using the move or its inverse at suitable positions. More explicitly, to realize \(F\) use the tracked \(Q\) of §312 followed by \(D\), and to realize \(F^{-1}\) use \(D^{-1}\) followed by \(Q\). The reverse passage across the same two positions acts by \(Q^{-1}=Q\) on the tracked pair. The shifts can be inserted at the current position of any label. To undo a permutation use the reversed passage on the same positions. Below the basic words \(F_i^2\) can always take the second passage in this opposite direction. An enclosing \(F_j\) and \(F_j^{-1}\) likewise restore positions, since the inner words restore positions. This accounts for the use of ordinary matrix products on fixed tracked indices, including conjugations involving a different label. Intermediate shifts need not preserve centering.
+
+\Needspace{90pt}\subsection{3. The leading data to be changed}\label{paired-lift-the-leading-data-to-be-changed}
+
+Assume \(x\equiv r\bmod P^k\), \(k\ge 2\). Write \[
+ B_i=1+P^k R I_2 g_i,\qquad C=1+P^k R c,\qquad
+ g=\sum_i g_i .
+\] These are integral Laurent quotients by (2). At the two signs \(\epsilon=\pm1\) the normalized leading vector is \[
+ \left.\frac{x-r}{P^k R}\right|_{\epsilon}
+       =(2g_1(\epsilon),2g_2(\epsilon),2g_3(\epsilon),c(\epsilon))^t .
+\] If a word \(M\) is \(1\) modulo \(P^k\) then its increment in this vector is \[
+ \frac{1}{R(\epsilon)}
+       \left.\frac{M-1}{P^k}\right|_{\epsilon} r .                     \tag{4}
+\] In particular the increments add under products and change sign under inversion. Formula (4) is computed over \(\mathbb Q\). The quotients \(g_i,c\) remain integral by (2), so a division by \(R(1)=3\) here introduces no loss of integral information. Killing the values of all \(g_i,c\) at the two signs raises the order by one.
+
+Put \(H=\operatorname{diag}(2,1)\), \(T_\epsilon=\begin{pmatrix}2&-2\\ \epsilon&-\epsilon\end{pmatrix}\), acting on a selected pair. Matrices used as leading coefficients have zero entries on the unused directions. For a block on label \(i\) write \(H_i,T_{\epsilon,i}\), etc. At \(u=\epsilon\), expand in the local parameter \(P\) over \(\mathbb Q\), using \(u=\epsilon(1+P)^{1/2}\). Directly, \[
+ D_i^2=1+P H_i+O(P^2),\qquad
+ F_i^2=1+P R(\epsilon)T_{\epsilon,i}+O(P^2),\qquad R(\epsilon)=2+\epsilon .
+\] For the second identity \(F^2=(1-u^3)F+u^3 1\) by trace and determinant, and \(F(1)=\begin{pmatrix}-3&4\\-2&3\end{pmatrix}\), \(F(-1)=1\). At \(-1\), \(F=1+P T_-/2+O(P^2)\). Any order of vanishing computed at both signs yields the corresponding divisibility by \(P\) to that power in the integral Laurent ring.
+
+Use \([M,N]=MNM^{-1}N^{-1}\) for group elements and \([a,b]=ab-ba\) for leading matrices. A commutator of words \(1+P^a M+O(P^{a+1})\) and \(1+P^b N+O(P^{b+1})\) with \(a,b\ge1\) starts with \(1+P^{a+b}[M,N]\) modulo \(P^{a+b+1}\), by subtracting the two products before multiplying by inverses. Define \[
+ W_{2,i}=[D_i^2,F_i^2],\qquad W_{k+1,i}=[D_i^2,W_{k,i}],\qquad
+ W'_{k,i}=D_i W_{k,i}D_i^{-1}.
+\] Then \(W_{k,i}\) is \(1\) modulo \(P^k\). Its coefficient at this order on the selected pair is \[
+ R(\epsilon)\operatorname{ad}_H^{k-1} T_\epsilon
+     =R(\epsilon)\begin{pmatrix}0&-2\\(-1)^{k-1}\epsilon&0\end{pmatrix}.
+                                                                        \tag{5}
+\] The conjugate \(W'_{k,i}\) multiplies this coefficient by \(\epsilon\), since \(D(\epsilon)=\operatorname{diag}(1,\epsilon)\). In particular \(W_{k,i}\) changes \(g_i(\epsilon)\) by \(-1\) and \(c(\epsilon)\) by \((-1)^{k-1}\epsilon\). The other \(g_j\) are fixed. The two increments in \(g_i\) at the signs from these two words span precisely the pairs of equal parity. For any integral Laurent polynomial \(g_i\) the values \(g_i(1),g_i(-1)\) have equal parity. Thus all three \(g_i\) can be cleared at both signs by integer powers. In even order this suffices. In odd order we need some further words.
+
+\Needspace{90pt}\subsection{4. The restriction from the norm}\label{paired-lift-the-restriction-from-the-norm}
+
+Set \(f=g-u^{-1}c\). The linear terms in the norm difference (1) are \[
+ P^k R I_2 \left(f+(-1)^k u^{-2k-4}\bar f\right).
+\] The remaining terms are divisible by \(P^{2k}\). Since \(R I_2\) is nonzero at each sign, \[
+ f+(-1)^k u^{-2k-4}\bar f\equiv0\pmod{P^k}.                            \tag{6}
+\] For even \(k\) it follows that \(f(\epsilon)=0\) at both signs. After clearing the \(g_i(\epsilon)\) this forces \(c(\epsilon)=0\).
+
+For odd \(k\ge3\) the quantity unchanged by the clearing words (5) is \[
+ q_\epsilon=c(\epsilon)+\epsilon g(\epsilon).
+\] After clearing, it is just \(c(\epsilon)\). We prove \[
+                     q_+\equiv q_-\pmod4.                               \tag{7}
+\] Use the cleared vector for this calculation. Differentiating (6) in \(u\) at \(\epsilon\), with \(\bar f'(\epsilon)\) understood as the derivative of \(f(u^{-1})\) and thus equal to \(-f'(\epsilon)\), gives \(f'(\epsilon)=-(k+2)\epsilon f(\epsilon)\). Since \(g(\epsilon)=0\), \[
+ \epsilon c'(\epsilon)=g'(\epsilon)-(k+1)c(\epsilon).
+\] Now \(P\mid g\), so \(g'(\epsilon)\) is even. The integer \(k+1\) is even, hence \(c'(1)\) is even. For \(c=\sum a_j u^j\) this says \(\sum_{j\ \mathrm{odd}}a_j\) is even, also when negative exponents occur. The difference \(c(1)-c(-1)\) is twice this sum. This proves (7). In particular increments of \((q_+,q_-)\) from any order-\(k\) word are in the same lattice, by applying (7) before and after the word.
+
+\Needspace{90pt}\subsection{5. Generating the multiples of four in odd order}\label{paired-lift-generating-the-multiples-of-four-in-odd-order}
+
+Fix \(k\) odd, \(n=k-1\ge2\) even. Put \[
+ K_\epsilon=\begin{pmatrix}0&-2\\-\epsilon&0\end{pmatrix},
+ \qquad W=W_{n,i},\qquad W'=W'_{n,i}.
+\] Thus \(W\) has coefficient \(R(\epsilon)K_{\epsilon,i}\) at order \(n\). For \(j\ne i\) use \[
+ X=[F_j^2,W],\qquad X'=[F_j^2,W'],\qquad
+ Z=[F_j,W_{k,i}].
+\] For \(X,X'\) the two words in the commutator are identity to orders one and \(n\) respectively. For \(Z\) the second word already has order \(k\). Thus all three words are \(1\) modulo \(P^k\).
+
+Write \(e_1,e_2,e_3,e_4\) for the coordinate vectors. As \(T_{\epsilon,j}r=0\) and \(K_{\epsilon,i}r=-2e_i-\epsilon e_4\), (4) for \(X\) is \[
+ R(\epsilon)[T_{\epsilon,j},K_{\epsilon,i}]r
+        =R(\epsilon)(2\epsilon e_j+e_4).
+\] Thus \(\Delta g_j=\epsilon R(\epsilon)\) and \(\Delta c=R(\epsilon)\), giving \(\Delta q_\epsilon=2R(\epsilon)\). The conjugate used in \(X'\) multiplies the entire increment by \(\epsilon\). Their pairs are \((6,2)\) and \((6,-2)\) respectively.
+
+For \(Z\) at the negative sign the increment is zero since \(F_j(-1)=1\). At the positive sign \(F_j(1)\) fixes \(r\) and sends \(e_4\) to \(4e_j+3e_4\). Hence conjugating \(W_{k,i}\) by \(F_j\) changes the normalized increment \(-2e_i+e_4\) by \(4e_j+2e_4\). This gives the pair \((4,0)\) for \(Z\). Subtracting the pair of \(X'\) from that of \(X\) gives \((0,4)\). Clearing any new \(g_i\) errors by (5) preserves both \(q_\epsilon\).
+
+\Needspace{90pt}\subsection{6. An odd increment, including the first order where it is needed}\label{paired-lift-an-odd-increment-including-the-first-order-where-it-is-needed}
+
+Use only the pair \((B_i,C)\) and set \[
+              Y=(F_i W F_i^{-1})(D_i W D_i^{-1}).
+\] At \(+1\), conjugation by \(F(1)\) sends \(K_+\) to \(-K_+\) by direct multiplication, and \(D(1)=1\). At \(-1\), \(F(-1)=1\) and conjugation by \(D(-1)\) sends \(K_-\) to \(-K_-\). Hence the coefficients of order \(n\) cancel at both signs. The product is \(1\) modulo \(P^{n+1}=P^k\).
+
+It suffices to calculate the increment at \(-1\). Here \(R(-1)=1\). Write \(K=K_-\), \(T=T_-\), \(S=\operatorname{diag}(1,-1)\). In the parameter \(P\) the needed expansions are \[
+ W=1+P^n K+P^{n+1} M+O(P^{n+2}),\qquad
+ F=1+P T/2+O(P^2),\qquad D=S(1+P H/2+O(P^2)).
+\] Since \(2n\ge n+2\), the product of the two order-\(n\) errors cannot contribute. Since \(S K S=-K\) and \(S H S=H\), the coefficient of \(Y-1\) at order \(n+1\) is \[
+ M+SMS+\frac{[T,K]-[H,K]}{2}
+     = 2\operatorname{diag}(M)+\operatorname{diag}(-2,2),              \tag{8}
+\] where \(\operatorname{diag}(M)\) keeps just its diagonal. The last equality uses \(T=\begin{pmatrix}2&-2\\-1&1\end{pmatrix}\) and \(K=\begin{pmatrix}0&-2\\1&0\end{pmatrix}\).
+
+For the diagonal there is a direct identity. Write \(W=[D_i^2,V]\), with \(V=F_i^2\) for \(n=2\) and \(V=W_{n-1,i}\) otherwise. If the two off-diagonal entries of the selected block of \(V\) are \(a,b\) and its determinant is \(\delta\), then the diagonal entries of \(W-1\) are \[
+                 -P ab/\delta,\qquad P u^{-2}ab/\delta .
+\] Indeed conjugation by \(D^2\) multiplies the two entries by \(u^2,u^{-2}\) before multiplying by \(V^{-1}\). For \(n\ge4\) the diagonal has order at least \(2n-1>n+1\), so \(\operatorname{diag}(M)=0\). For \(n=2\), \(V=1+P T+O(P^2)\) at \(-1\), hence \(ab=2P^2+O(P^3)\) and \(\operatorname{diag}(M)=\operatorname{diag}(-2,2)\).
+
+Applying (8) to \((1,1)^t\), the normalized increment of the two entries is \((-2,2)\) for \(n\ge4\) and \((-6,6)\) for \(n=2\). Consequently \(\Delta q_-=\Delta c-\Delta g_i\) is \(3\) or \(9\) respectively. In both cases it is odd. By (7) the positive-sign increment is congruent to it modulo four.
+
+It follows that the four displayed words \(X,X',Z,Y\) generate every possible pair in (7) at the level of increments. Use a power of \(Y\) to make both coordinates divisible by four, then the combinations of subsection 5 to kill each. Clear the \(g_i\) by the words (5). Both \(c\) values now vanish as well. This completes the induction, since no step has changed an order below \(k\).
+
+\Needspace{90pt}\subsection{7. Return to the matching basis and the reflection}\label{paired-lift-return-to-the-matching-basis-and-the-reflection}
+
+For \(x\equiv r\bmod P^N\) the equations \(dP_i=B_i-C\) and \(zU=1-\sum B_i+2C\) imply \(P^{N-1}\mid P_i\) and \(P^{N-2}\mid U\) over \(\mathbb Z[A^{\pm1}]\). Indeed \(d=-A^2(1-u)\) and \(z=-(u-1)^2/u\). Take \(N=m+2\). With \(h\) the product of moves in the proof, \(hv\equiv b\bmod P^m\). The divided row of §314.2 is given by Laurent expressions in the coefficients and their bars, using the exact closing equation. Thus \(R_{hv}\equiv R_b=J\bmod P^m\). Equivalently one may cancel \(z-1\) in this divisibility because it has no common irreducible factor with \(P\). The ideal is stable under the bar. Transport by \(h\), which fixes \(w\), gives \(R_v\equiv h^{-1}Jh\bmod P^m\).
+
+There is a compatible limit. The normalized order-\(k\) correction fixes the closing row on every vector and restores positions. Its action on the four coordinates \(x\) is the identity modulo \(P^k\) as a matrix, since the preceding estimates concern the words themselves. Indeed the pass and shift formulas of §312 are linear actions on these four coordinates. The common kernel of \(B_1,B_2,B_3,C\) on the five-dimensional space is the \(w\) line, fixed by the normalized action. For a general vector replace the one in the first equation of (1) by the closing value. Subtracting the two reconstruction equations before and after the correction shows that the full matrix differs from the identity by a multiple of \(P^{k-2}\). Its inverse does too. The successive partial products and their inverses therefore converge in the matrix ring over \[
+       \varprojlim_m \mathbb Z[A^{\pm1}]/(P^m).
+\] The limits are mutual inverses. Multiplication and the bar are continuous, so the limit \(h_\infty\) is an isometry in the closure of the normalized image. It satisfies \(h_\infty w=w\), \(h_\infty v=b\) and \(h_\infty R_v h_\infty^{-1}=J\). This is a statement in a completed coefficient ring. The proof supplies no reason for \(h_\infty\) to have Laurent entries, or for a Laurent matrix so obtained to belong to the discrete image.
+
+\textbf{Where the limit lives.} There is a group-theoretic refinement. Let \(\mathcal H\) be the group of actual motions generated by the cup shifts, passes and cyclic relabeling, with the action normalized to fix \(w\). Let \(\mathcal N\) be the kernel of its action on the four coordinates in positional order modulo \(P\). Use the lower central series \[
+ \gamma_1=\mathcal N,\qquad \gamma_{j+1}=[\mathcal N,\gamma_j].
+\] Here brackets of groups denote the subgroup generated by the indicated commutators. Every \(\gamma_j\) is normal in \(\mathcal H\). It acts as the identity modulo \(P^j\) on the four coordinates by the same commutator calculation. Thus it acts as the identity on the full module modulo \(P^{j-2}\) for \(j\ge3\).
+
+The order-\(k\) correction after initialization can be chosen in \(\gamma_{k-1}\). Indeed \(D_i^2\) belongs to \(\mathcal N\), and so does the two-pass word realizing the tracked matrix \(F_i^2\). In the second case use the reversed passage to restore positions as in subsection 2. Thus \(W_{k,i}\) is realized in \(\gamma_k\). Conjugating by a single pass requires constructing the inner word at the positions occupied after that passage. The same inclusions hold there since they hold for every choice of positions. The words \(X,X',Z,Y\) all belong at least to \(\gamma_{k-1}\), since each is built from conjugates of words at that depth or deeper. This proves the assertion. Consequently, after the initial motion, a single element of the inverse limit of the groups \(\mathcal N/\gamma_j\) supplies the completed action. We do not need injectivity of the map into this inverse limit.
+
+A finite-input variant for the \textbf{vector} follows from the same proof. To reach \(x\equiv r\bmod P^N\) it suffices to assume (3) of §312 together with \(P^{N+1}\mid S-1\), where \(S=V_K(-u)\). The norm in (1) differs from \(3-L\) by \((1-S\bar S)/(z-1)\) of order at least \(N+1\) at both signs. At step \(k<N\) the parenthesis in (6) still vanishes to order \(\min(k,N+1-k)\ge2\), which suffices for the value and derivative used there. The reflection assertion above uses exact normalization. Passing all these separate finite tests need not provide a common discrete motion.
+
+\Needspace{90pt}\subsection{8. A lower bound for a given presentation}\label{paired-lift-a-lower-bound-for-a-given-presentation}
+
+We now measure the work needed even to kill one \(P_i\). Specialize \(u\) to \(\xi=\exp(\pi\mathrm i/3)\). This is a different place from the two signs above. We have \(L=1\) and (1) puts \(x\) on the positive shell of norm two for \[
+             H=\operatorname{diag}(1,1,1,-1).
+\] Use coordinates over \(E=\mathbb Z[\xi]\) and the pairing \([a,b]=\bar a^t H b\). Shifts, passes and relabelings are integral isometries here, directly by (3) and the diagonal phases. In this part \(x\) means its value at \(\xi\). Put \[
+ \mathcal B=\{[v]\in\mathbb {CP}^3:[v,v]\le0\},\qquad
+ o=[e_4],\qquad D_x=\mathcal B\cap \mathbb P(x^\perp).
+\] Thus \(D_x\) is compact. Put an undirected edge between points of \(\mathcal B\) if they coincide or are both orthogonal to the same vector \(y\in E^4\) of norm one. Integral isometries preserve edges in both directions. Let distance be minimum path length, infinite in the absence of a path. The topology used below is the ordinary projective topology, independent of this distance.
+
+\textbf{Distance test.} If a word of \(s\) blocks makes any \(P_j\) zero, then \[
+                   \operatorname{dist}(o,D_x)\le s+1 .                 \tag{9}
+\] Indeed every block and its inverse take \(o\) to a neighbor of \(o\). In tracked coordinates the unused label is fixed up to phase, so its unit vector is orthogonal to both points. The permutation returning from tracked to positional coordinates simply permutes the three positive axes. Free relabelings and shifts fix \(o\). An exact zero gives \(B_j=C\) on the output. Even allowing relative unit phase \(B_j=\alpha C\), the null line of \(e_j+\bar\alpha e_4\) is orthogonal to that output and is a neighbor of \(o\) via a different positive axis. Apply the inverse word to the line. It ends in \(D_x\). Its distance from \(o\) is at most \(1+s\), since acting on a path back to \(o\) adds at most one edge per block.
+
+Two features of this graph matter. First, the edge relation is closed. For a convergent sequence of adjacent pairs, take a diagonal subsequence if available. Otherwise, if the witnessing vectors stay bounded on a subsequence, one integral witness recurs. If they tend to infinity in Euclidean norm, normalize them to Euclidean length one and take a limit. This gives a nonzero null vector orthogonal to both limiting points. In signature \((3,1)\) its perpendicular contains just one nonpositive line, the null line itself. This follows also from equality in Cauchy--Schwarz on the first three coordinates after scaling the fourth to one. The limit is therefore diagonal. Second, any null point outside all rational hyperplanes over \(\mathbb Q(\xi)\) has only itself as neighbor. The use of integral witnesses of fixed norm is essential to the first argument.
+
+\Needspace{90pt}\subsection{9. An expanding motion invisible at the two signs}\label{paired-lift-an-expanding-motion-invisible-at-the-two-signs}
+
+We construct the word \(a\) in the cost theorem. In the following formulas \(i\) indexes a label. Use the pair moves \[
+       P_i^*=F_i^2,\qquad Q_i^*=F_{3,i}P_i^* F_{3,i}^{-1},
+       \qquad F_{3,i}=D_i^3 F_i D_i^3 .
+\] Stars here are names for words, unrelated to the matching coefficients. All restore positions and are identity modulo \(P\) on the four coordinates. At \(\xi\), put \(\eta=1-2\xi\). Then \[
+   F=1+\eta\begin{pmatrix}1&-1\\1&-1\end{pmatrix},\qquad
+   F_3=S F S,\qquad S=\operatorname{diag}(1,-1),
+\] as in the \hyperref[note-three-tangles]{unbounded pass argument (\S\ref*{note-three-tangles})}. In particular \(P_i^*,Q_i^*\) are identity modulo both \(2\) and \(\eta\), since the displayed nilpotent has square zero.
+
+Reduce this specialization modulo seven with \(\xi\mapsto3\). The two words on each pair are nonidentity unipotents with different fixed lines. Indeed the lines are generated by \((1,1)^t\) and \((1,1)^t+2\eta(1,-1)^t\) respectively, and \(\eta\) maps to \(2\). In this basis the powers give all upper and lower elementary shears over the prime field. Thus each pair generates its whole special linear group by elimination. The three pairs generate \(\mathrm{SL}_4(\mathbb F_7)\), since the commutator of shears in positions \((i,4)\) and \((4,j)\) gives a shear in position \((i,j)\) for \(i\ne j\). The same identity with an auxiliary index shows this last group is perfect.
+
+Consequently we can require the four-coordinate word to be identity modulo \(P^{m+2}\) and still prescribe any reduction in this special linear group. Indeed take successively the subgroup generated by commutators of the original group with the preceding subgroup. Its reduction stays onto, and each commutator raises the order by at least one. Both generating words are in \(\mathcal N\), so the resulting motion even lies in \(\gamma_{m+2}\). By the reconstruction in subsection 7 the full five-dimensional motion is then identity modulo \(P^m\).
+
+Prescribe the companion matrix of \(X^4+X+1\). It has determinant one and is irreducible in the sense that its characteristic polynomial is irreducible. There are no roots in \(\mathbb F_7\) by the fourth powers \(1,2,4\) of \(\pm1,\pm2,\pm3\). Quadratic factors would be \(X^2+cX+b\) and \(X^2-cX+b^{-1}\) with \(c^2=b+b^{-1}\) and \(c(b^{-1}-b)=1\). This excludes \(b=\pm1\). The reciprocal pair \(2,4\) gives nonsquare \(6\), and \(3,5\) gives \(c^2=1\) with \((b^{-1}-b)^2=4\). Thus the resulting matrix \(A_0\) at \(\xi\) has irreducible characteristic polynomial over \(\mathbb Q(\xi)\) by monic reduction. Here \(E\) is Euclidean for squared modulus, by rounding in the triangular lattice.
+
+This matrix has infinite order. Otherwise a power \(T\) has prime order \(p\) and remains identity modulo both \(2\) and \(\eta\). Reduce at \(2\) for odd \(p\) and at \(\eta\) for \(p=2\). The matrix \(\sum_{j=0}^{p-1}T^j\) becomes an invertible scalar over the residue field, so has nonzero determinant in characteristic zero. This contradicts its product with \(T-1\) being zero. Since \(A_0\) has simple eigenvalues, if all had modulus one its powers would be bounded, hence finite in the discrete lattice.
+
+Preservation of \(H\) pairs an eigenvalue \(\lambda\) off the unit circle with \(1/\bar\lambda\). Their two eigenlines are null and cannot be orthogonal. Their span has signature \((1,1)\) and the orthogonal complement is positive definite. Thus there is exactly one expanding line \(p_+\) and one contracting line \(p_-\). Neither lies on a rational hyperplane. A nonzero rational row annihilating an eigenvector would have all its right translates annihilating that vector, but those translates span by irreducibility. In particular \(p_-\) misses every \(D_x\) above.
+
+\Needspace{90pt}\subsection{10. Linear separation and what it rules out}\label{paired-lift-linear-separation-and-what-it-rules-out}
+
+Write \(f\) for the action of \(A_0\) on \(\mathcal B\). Positive powers take every compact set missing \(p_-\) uniformly toward \(p_+\). In an eigenbasis the only nonpositive line with zero expanding component is \(p_-\), by the signature calculation. Normalize the expanding component to one on the compact set and divide each iterate by the expanding eigenvalue raised to the same power. The other components then tend uniformly to zero.
+
+Take a closed neighborhood \(U\) of \(p_+\) missing \(o\) and \(p_-\). Closedness of edges, compactness and uniqueness of the neighbor of \(p_+\) give an open neighborhood \(V\) of \(p_+\) all of whose neighbors lie in \(U\). Indeed project the closed edge relation with its second coordinate outside the interior of \(U\). Choose \(M>0\) such that \(f^M U\subset V\), and \(N\) with \(f^n D_x\subset U\) for \(n\ge N\). If \(n\ge N+kM\), then \(f^n D_x\) lies in \(f^{kM}U\). Any path of length at most \(k\) starting there ends in \(U\). At each step one pulls back by \(f^{(j-1)M}\) to see that the neighbors of \(f^{jM}U\) lie in \(f^{(j-1)M}U\) for \(j\ge1\). In particular no such path reaches \(o\). This is the same compactness argument as in the \hyperref[note-half-turn]{half-turn construction (\S\ref*{note-half-turn})}, now with an arithmetic relation in a projective ball.
+
+Since \(f^n D_x=D_{A_0^n x}\), (9) forces \(s\ge k\). Taking \(x=r\) proves the cost theorem. This is a result about actual bridge presentations. The entire sequence closes to the same unknot because its generating motion extends over \(w\).
+
+\textbf{Instability at every approximation.} More generally take any fixed six-end input of Jones polynomial one, any closing-side motion \(h\) and any precision \(m\). Use \(x\) for the specialized four entries of \(hv\). The argument gives motions \(a^n h\) congruent to \(h\) modulo \(P^m\) as full matrices, for which every exact repair costs at least linearly many blocks if it exists. Even a prescribed finite list of reductions of the matrices to finite rings can be kept unchanged by taking powers of \(a\) in a common progression, since their images are invertible. This assertion about finite rings does not include matching the exact characteristic-zero value at \(\xi\).
+
+In particular one can require convergence to the very isometry \(h_\infty\) of subsection 7 and also require the cost of exact repair to exceed any prescribed function of precision. For each precision take a partial product already sufficiently close and then choose a sufficiently large power in that congruence class. On the unknot the repair always exists, even if the chosen approximants came from the identity. Thus the existence of a compatible approximation does not supply a bound on the remaining number of blocks in terms of precision alone. This argument does not rule out a better choice of approximants, or an algorithm using information about the full input.
+
+\Needspace{58pt}\textbf{Proof boundary.} The two arguments use the existing six-end pass calculation, with the geometric marking of that calculation. The Lean companion checks the local arithmetic of the lift and the abstract path bound. The specialization, the passage to actual motions and the completed orbit statement are paper arguments with internal review only. What would suffice on six ends is to recover a finite motion producing just one zero, together with the collision control in the preceding section. Neither follows here.

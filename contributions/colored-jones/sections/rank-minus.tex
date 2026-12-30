@@ -1,0 +1,63 @@
+\papersection{Weighted matching}{A matching that measures unoriented Floer torsion}{rank-minus}
+The height and quantum degrees of reduced Khovanov homology carry a cost for every finite summand of unoriented knot Floer homology. Keeping the marked variable in \href{https://arxiv.org/pdf/2505.01914v1\#page=51}{Nahm's construction} gives a matching with an exact total cost. Keeping just the parity of the quantum index gives a separate refinement of \hyperref[note-rank-matching]{the diagonal bound (\S\ref*{note-rank-matching})}. Both deductions use the preprint as an input.
+
+\Needspace{90pt}\subsection{1. The cost on the original slots}\label{rank-minus-the-cost-on-the-original-slots}
+
+Work over \(k=\mathbb F_2\). For a knot \(K\) use the individual basis slots of \(E=\widetilde{Kh}(\overline K;k)\) in homogeneous degrees \((h,a)\), with \(a=q/2\) and \(\delta=a-h\). Put \(f=\dim_k E\), \(s=(f-1)/2\). Write \(T\) for the dimension over \(k\) of the torsion submodule of \(\mathrm{HFK}'(K)\) over \(k[X]\). Thus a summand \(k[X]/(X^l)\) costs \(l\).
+
+\Needspace{58pt}\textbf{Proposition.} There are \(s\) directed pairs with all endpoints distinct. In each pair the change \(b\) in height is odd and at least three. For some integer \(l\ge0\) the changes satisfy \[
+               \Delta a=b-1+l,\qquad \Delta\delta=l-1 .
+\] One can choose the pairs so that \(\sum l=T\). In particular, for all real numbers \(c,d\), \[
+      \sum_{E}|a-c|\ \ge\ f-1+T,\qquad
+      \sum_{E}|h-d|\ \ge\ 3(f-1)/2 .                           \tag{1}
+\] The sums count multiplicities. The inequalities follow by the triangle inequality on the paired endpoints. Reflecting both gradings and reversing the arrows gives the same bounds. Neither a Jones hypothesis nor a determinant hypothesis is needed.
+
+\Needspace{90pt}\subsection{2. Keeping one variable through the cube}\label{rank-minus-keeping-one-variable-through-the-cube}
+
+Choose a marked point away from the crossings. Put its ball first in the ordering of \href{https://arxiv.org/pdf/2505.01914v1\#page=51}{Nahm, §§11.3--11.4.1, especially p.~51}. This ball remains on a link component throughout the resolutions. In this ordering the \textbf{filtered chain complex} and its comparison to the unresolved complex are linear over \(k[X]\) for \(X=U_1^{1/2}\). Having only an action on the last page would not suffice for the following argument.
+
+Use the minus version. By \href{https://arxiv.org/pdf/2505.01914v1\#page=8}{Nahm, Definitions 2.12 and 2.14, §2.5} and \href{https://arxiv.org/pdf/2505.01914v1\#page=52}{§11.5, Corollary 11.17 and Lemma 11.21}, the filtered differential lowers the relative integer grading by one and preserves the relative Alexander parity. On the first page these gradings are \(\delta\) and \(a\bmod2\) up to common shifts. Multiplication by \(X\) lowers the former by one and flips the latter. The first page with its height-one differential is the equivariant Khovanov cube.
+
+Over the marked polynomial ring this cube is the reduced cube extended by scalars. Indeed in \href{https://arxiv.org/pdf/2505.01914v1\#page=21}{Nahm, §4, pp.~20--22} every circle variable \(x_i\) has square \(X^2\). Set \(y_i=x_i+X\). Then \(y_i^2=0\) and the marked variable becomes zero in these coordinates. A merge identifies the two \(y\)'s. A split sends \(1\) to \(y_1+y_2\) and \(y\) to \(y_1y_2\), also when setting the outgoing marked \(y_i\) to zero. This change preserves the gradings. In particular the second page is free over \(k[X]\) with basis \(E\).
+
+Here are details of the transfer to these generators. First split the height-zero vertex differentials onto their homology over \(k[X]\). The vertex modules are free over this ring, allowing the other basepoint monomials in the basis. Their boundaries are free as submodules over a principal ideal domain, and their homology is free by the first-page description. Thus both the boundary and homology splittings exist. One may take the homogeneous parts of sections of the two surjections, since both surjections are homogeneous. For a differential viewed as a surjection onto boundaries use a section of integer degree one. This works even with infinitely many other basepoint monomials. Transfer the remaining differential, which strictly raises cube height. The term of height one is the stated first-page differential. Split this next, by extending homogeneous vector-space splittings of the reduced cube. The contracting homotopy now lowers height by one and the remaining perturbation raises height by at least two.
+
+In both steps, if \(i,p,H\) are the split inclusion, projection and contracting homotopy and \(B\) is the perturbation, the transferred perturbation is \[
+                        pB\sum_{j\ge0}(HB)^j i.
+\] This is the split contraction formula in characteristic two. Indeed \(i'=(1+HB)^{-1}i\), \(p'=p(1+BH)^{-1}\) and \(H'=(1+HB)^{-1}H\) give the new contraction by substitution using \(Hi=pH=H^2=0\). Each series terminates by bounded height. The relative gradings persist. We obtain a square-zero polynomial matrix \(D\) on \(E\otimes k[X]\) raising height by at least two. Its nonzero entries are monomials \(X^l\) since \(X\) has nonzero integer degree. On the basis slots, the two grading rules read \[
+                   \Delta\delta=l-1,\qquad \Delta a\equiv l\pmod2 .
+\] Thus \(\Delta h\) is odd and hence at least three, as claimed.
+
+The homology of this matrix is \(\mathrm{HFK}'(K)\). To see the normalization, remove the auxiliary free balls by \href{https://arxiv.org/pdf/2505.01914v1\#page=13}{Nahm, Remark 2.27}. The extra mapping cone imposes equality of the new variable with the old one and is equivalent over the marked ring to the old complex. On the doubly pointed knot diagram the weight of a disk is \(X^{n_w+n_z}\), precisely \href{https://arxiv.org/pdf/1508.03243v1\#page=5}{Ozsváth, Stipsicz and Szabó, Definition 2.1 and Proposition 2.4}. Their \href{https://arxiv.org/pdf/1508.03243v1\#page=12}{Proposition 3.5} gives free rank one. Consequently \(D\) has rank \(s\) over \(k(X)\).
+
+\Needspace{90pt}\subsection{3. A minimal minor with disjoint endpoints}\label{rank-minus-a-minimal-minor-with-disjoint-endpoints}
+
+The \hyperref[note-rank-escape]{unweighted matching argument (\S\ref*{note-rank-escape})} can be made to retain the full torsion length. Factor over \(k[X]\) by Smith reduction, \[
+                 D=L\,\operatorname{diag}(X^{l_1},\ldots,X^{l_s})\,R .
+\] Here \(L\) is a split injection and \(R\) a split surjection. Each nonzero minor is a monomial since its determinant terms have exponent given by its size plus the sum of target diagonals minus the sum of source diagonals. Thus the Smith entries are powers of \(X\). The cokernel of \(D\) maps onto \(\operatorname{im}D\) by \([v]\mapsto Dv\), with kernel the homology. The image is free, so the positive exponents give exactly its homology torsion and sum to \(T\).
+
+Since \(D^2=0\) we have \(RL=0\), first over \(k(X)\) and hence over \(k[X]\). Reduce \(L,R\) modulo \(X\). Choose indices \(I\) of \(s\) independent columns of \(R\) in this reduction. Their coordinate span meets the image of \(L\) trivially. Projection away from \(I\) is injective on that image, giving \(s\) row indices \(J\) outside \(I\) with the corresponding minor of \(L\) invertible modulo \(X\). Now \[
+                  \det D_{J,I}=\det L_J\, X^T\,\det R_I .
+\] Its valuation is \(T\), so a permutation term of that valuation gives the asserted disjoint pairs in the original basis. This proves the proposition. The individual exponents in the matching need not be the Smith exponents.
+
+\textbf{The first torsion map.} Write \(D=D_0+X D_1+\cdots\) here using the power of the marked variable. On \(H(D_0)=\widehat{HFK}(K;k)\) the map induced by \(D_1\) has rank equal to the number of length-one summands, by the Smith splitting or the connecting map modulo \(X^2\). It preserves the diagonal and reverses Alexander parity. In fact it raises the induced height filtration by at least three, since a cycle supported in heights at least \(i\) has image supported in heights at least \(i+3\).
+
+To identify this map on the knot diagram, the filtered contraction and the comparison with the unresolved complex induce isomorphisms on homology after reduction modulo \(X\) and \(X^2\). For the quasi-isomorphism this follows from the exact sequence of multiplication by \(X^j\) on the two free complexes, \(j=1,2\). The connecting map for the sequence with submodule \((X)/(X^2)\) therefore agrees on both models. In \hyperref[note-rank-fork]{the two-variable notation (\S\ref*{note-rank-fork})} it is \(\Phi+\Psi\) on hat homology, since substituting \(U=V=X\) and taking the linear term adds the two formal derivatives at the origin. The filtration statement uses the filtration transported from this marked cube. It does not assert such a bound on the higher connecting operations after further eliminations.
+
+\Needspace{90pt}\subsection{4. A parity correction to the diagonal bound}\label{rank-minus-a-parity-correction-to-the-diagonal-bound}
+
+Assume now \(\det K=1\). Count the slots of \(E\) by \(x^\delta\) as \(F\), and those of \(\widehat{HFK}(K;k)\) by \(x^{M-A}\) as \(R\). Write \(F_i,R_i\) for the counts with \(a,A\) respectively of parity \(i\). The parity in Nahm's knot target agrees relatively with \(A\bmod2\) since \(n_z+n_w\equiv n_z-n_w\bmod2\). Use \href{https://arxiv.org/pdf/2505.01914v1\#page=52}{Nahm, §2.5, Corollary 11.17 and Remark 11.18}.
+
+There is no remaining parity shift. Indeed \(V_{\overline K}(-1)=1\) since it is \(\pm1\) and congruent to \(1\bmod4\) by \(V(1)=1\), \(V'(1)=0\) \href{https://doi.org/10.24546/E0034631}{Murakami, Theorem 2}. By the Khovanov Euler characteristic, \(F(-1)=V_{\overline K}(-1)\) and \(F_1(-1)=(V_{\overline K}(-1)-V_{\overline K}(1))/2=0\). Likewise \(R(-1)=\Delta_K(-1)=1\). Each coefficient of \(R_1\) is even by Alexander reflection on a fixed diagonal, and \(R_0(1)\) is odd. Cancellations on each page preserve the parity of the total dimension in each of the two classes. Since \(F_1(1)\) is even, it corresponds to \(R_1(1)\). The remaining integer translation \(c\) is even by evaluation at \(-1\). The hat sequence therefore gives \[
+             F_i=x^cR_i+(1+x)P_i,\qquad P_i\ge0
+\] coefficientwise with the same \(c\) for both parities.
+
+Let \(\epsilon_j\in\{0,1\}\) be the parity of the total number of odd-\(a\) slots on diagonals at most \(j\). These residues vanish outside a finite interval. Taking prefix sums modulo two in the equation for \(F_1\) shows that \([x^j]P_1\equiv\epsilon_j\bmod2\). Write \[
+             J_{c,u}=\frac{x^cR-x^u}{1+x}.
+\] By \hyperref[note-rank-matching]{the plane matching (\S\ref*{note-rank-matching})}, for some even \(u\) we have \(J_{c,u}=B-P_0-P_1\) with \(B\ge0\). Hence \[
+ \boxed{\displaystyle
+       f\ \ge\ R(1)+2\min_{c,u\in2\mathbb Z}
+         \sum_j\max\{\epsilon_j,-[x^j]J_{c,u}\}.}
+\] Indeed the maximum bounds the coefficient of \(P_0+P_1\) from below. Dropping \(\epsilon_j\) in favor of zero recovers the norm bound of §225. Dropping the second entry instead gives \(f-R(1)\ge2\sum_i(d_{2i}-d_{2i-1})\), where \(d_1<d_2<\cdots\) list the rows having odd multiplicity of odd-\(a\) slots.
+
+For a formal separation take a singleton at \((\delta,a)=(0,0)\) and the two slots \((j+1,0),(j,1)\) for each \(j=0,N\), with \(N\ge3\) odd. The Euler polynomial is one, and each pair is an allowed plane edge. Ignoring parity gives the two diagonal decompositions of §225 with abstract \(R=1\). The odd-weight rows are \(0,N\), so the refined bound requires at least \(1+2N\) slots instead of five. This is a test of the two inequalities alone. No knot realization is asserted.

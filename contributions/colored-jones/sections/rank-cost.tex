@@ -1,0 +1,54 @@
+\papersection{Rank and torsion}{What a separated region costs in Khovanov homology}{rank-cost}
+The \hyperref[note-rank-region]{two-variable argument (\S\ref*{note-rank-region})} and the \hyperref[note-rank-minus]{weighted matching (\S\ref*{note-rank-minus})} fit together. One sees a finite region of polynomial homology before either variable is specialized. The other bounds a quantity after identifying the variables. The connecting map between them is visible in the coefficient of \(PQ\).
+
+\Needspace{90pt}\subsection{1. Two specializations of the same calculation}\label{rank-cost-two-specializations-of-the-same-calculation}
+
+Take \(C\) to be the polynomial knot complex over \(k=\mathbb F_2\) and \(L=H(C)\). Use the deformation and its reduced form \[
+   \mathcal D=d+PU+QV,\qquad
+   d_L=P U_*+Q V_*+PQ\kappa
+\] of §228. In this section a region \(B\) means a nonempty finite component of the support graph, including all its multiplicities in \(L\). Each of \(U_*,V_*,\kappa\) preserves this subspace because its entries move by at most one in each coordinate. Below, write \(U,V\) for \(U_*,V_*\) on \(L\).
+
+\textbf{Hat specialization.} The homology of \((E\otimes C,\mathcal D)\) is that of \(C/(U,V)C\). The comparison takes the \(PQ\) coefficient modulo \((U,V)\). Indeed a single variable \(P\) gives the cone of multiplication by \(U\), projected to its second copy modulo \(U\). The kernel is contractible since the first copy maps isomorphically onto \(U C\) in the second, and this isomorphism commutes with the old differential. The same proof for \(V\) on the free quotient gives the assertion, including the differential \(d\). Equivalently one may include \(QV\) in the old differential at the first step.
+
+\textbf{Diagonal specialization.} Set \(P=Q=\epsilon\) with \(\epsilon^2=0\). The same cone argument for \(W=U+V\) gives the homology of \(C/W C\), the unoriented minus group with variable \(X=U=V\). This comparison takes the \(\epsilon\) coefficient modulo \(W\). It preserves \(D\) and forgets the integral Alexander grading. The split chain equivalence of §228 remains an equivalence after this substitution. No flatness of the scalar change is required.
+
+It matters how the action of \(X\) is transported. Write \(i\) for the matrix of the inclusion in §228.3. Differentiate \(\mathcal D i=i d_L\) with respect to \(P\) \textbf{before} substituting. Differentiation is well defined on \(E\) in characteristic two. Thus \[
+           U i+i(U_*+Q\kappa)
+                    =\mathcal D i_P+i_P d_L ,
+\] where the first \(U\) means multiplication on the original polynomial complex. Consequently on the diagonal the action of \(X\) is induced by \(U_*+\epsilon\kappa\). All column calculations are finite. This identity keeps the region invariant under the action, something that a dimension count in the cone alone would not ensure.
+
+\Needspace{90pt}\subsection{2. Rank and torsion from a single region}\label{rank-cost-rank-and-torsion-from-a-single-region}
+
+On \(B\) put \[
+ \begin{aligned}
+  S&=\ker U\cap\ker V,& Z&=B/(UB+VB),\\
+  \sigma&=\dim S,& \tau&=\dim Z,\\
+  r_0&=\operatorname{rank}(S\xrightarrow{\kappa} B\to Z),&
+  w&=\dim\ker(U+V).
+ \end{aligned}
+\] The dimensions \(w,\sigma,\tau\) are positive since both maps lower \(D\). In the hat calculation, the projection of the image of \(d_L\) onto the \(P,Q\) terms has dimension \(\dim B-\sigma\). The pure \(PQ\) part of the image is \(UB+VB+\kappa S\) in that coefficient, of dimension \(\dim B-\tau+r_0\). Thus this region contributes \[
+                      2(\sigma+\tau-r_0)
+\] to hat rank. The lowest occupied \(D\) lies in \(S\) and is killed by \(\kappa\). The highest survives into \(Z\) and is missed by \(\kappa\). Hence \(r_0\le\min(\sigma-1,\tau-1)\), so the contribution is at least \(2(1+\max(\sigma,\tau))\ge4\).
+
+In the diagonal calculation the differential is \(\epsilon W\). Its homology is \[
+                 \ker W\oplus\epsilon(B/WB)
+\] as a vector space. It is invariant under \(X\) by §231.1. This action lowers \(D\) and is nilpotent on the finite region. Thus the region contributes exactly \(2w\) to torsion length.
+
+To see the number of torsion summands, use the exact sequence of multiplication by \(P+Q\) on the two-variable deformation. The annihilator and the image of \(P+Q\) in \(E\) are both the ideal \((P+Q)\), identified by multiplication with \(E/(P+Q)\). The short exact sequence with this submodule and quotient is split on underlying vector spaces. On \(B\) the connecting map is induced by \(U_*+\epsilon\kappa\) since \[
+                 d_L= QW+(P+Q)(U_*+Q\kappa) .
+\] Indeed take the lift using \(Q\) as representative of \(\epsilon\). The long exact sequence now gives the hat dimension as the sum of the nullity and the cokernel dimension of \(X\) on diagonal homology. Each nilpotent block contributes two. The number of blocks is therefore \(\sigma+\tau-r_0\).
+
+\Needspace{90pt}\subsection{3. Consequences for the Jones problem}\label{rank-cost-consequences-for-the-jones-problem}
+
+Write \(r\) for the total hat rank, \(T\) for total diagonal torsion length and \(f\) for reduced binary Khovanov rank. The full diagonal group has free rank one. The exact sequence for \(X\) on \(C/(U+V)C\) gives \((r-1)/2\) torsion summands, all supported at \(X=0\) by grading. On removing any finite collection of the direct summands above, each remaining torsion summand still costs at least one. Thus \[
+          T\ \ge\ \frac{r-1}{2}+
+             \sum_B(2w_B-\sigma_B-\tau_B+r_{0,B}) .
+\] The correction is nonnegative term by term. Also \(w\ge\sigma\) by inclusion and \(w\ge\tau\) since \(B/WB\) surjects onto \(Z\). In particular the correction is at least \(|\sigma-\tau|+r_0\) on each region.
+
+Combining with §230 gives a bound on the quantum indices \(a=q/2\) of reduced Khovanov homology, including multiplicities. For every real \(c\), \[
+ \boxed{\displaystyle
+  \sum |a-c|\ \ge\ f-1+\frac{r-1}{2}
+             +\sum_B\bigl(|\sigma_B-\tau_B|+r_{0,B}\bigr).}
+\] One can use either mirror by reflecting \(c\). The same collection forces \(r\ge1+4\sum_B 1\) by the torsion block count. In addition each region must have even size by §228. This statement joins constraints on the graded groups. It requires the marked chain model of §230, with no assumption that an exchange map on the Khovanov cube corresponds to \(I\).
+
+For a possible nontrivial knot with Jones polynomial one, the proposed \(f\ge11\) of §225 applies independently. At each nonzero quantum index the signed Khovanov count would vanish, and at index zero only a single positive excess would remain. Nothing here bounds the spread of those cancelling pairs from above. A polynomial homology supported on a single infinite component would also receive no extra finite-region correction. These are the two limitations of this test.

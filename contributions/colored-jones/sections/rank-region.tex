@@ -1,0 +1,59 @@
+\papersection{Separated regions}{A parity constraint on separated regions of knot Floer homology}{rank-region}
+The obstruction in \hyperref[note-rank-fork]{the two-column calculation (\S\ref*{note-rank-fork})} can disappear if another pair of generators intervenes. We now allow arbitrary rank and work on homology before setting either variable to zero. A change of coefficients makes the correction to the square of basepoint exchange into a scalar. Its trace gives a parity test on each finite region separately.
+
+\Needspace{90pt}\subsection{1. The support graph}\label{rank-region-the-support-graph}
+
+Let \(k=\mathbb F_2\) and \(R=k[U,V]\). Work with a finite free bigraded differential module \(C\) over \(R\). Write its two degrees as \((M,M-2A)\), with \(M,A\) integral, and put \(D=M-A\). In \((A,D)\) coordinates, \(d\) has degree \((0,-1)\) and \(U,V\) have degrees \((-1,-1),(1,-1)\). Assume the \href{https://arxiv.org/pdf/1705.01117v2\#page=7}{filtered square of Zemke} as in §227.1. More precisely \(I\) interchanges \(U,V\), reflects \(A\), preserves \(D\), commutes with \(d\), and satisfies \[
+ I^2=1+\Phi\Psi+dH+Hd,\qquad \Phi=d_U,\quad\Psi=d_V .
+\] Here \(H\) is polynomial linear of degree \((0,1)\). All these conditions hold on the polynomial quadrant of the doubly based knot complex. In particular the homology below is taken before passing to the Laurent ring.
+
+Form a graph with a vertex \((|A|,D)\) when \(L=H(C,d)\) is nonzero there, adding the two signs at nonzero \(|A|\) for the multiplicity. Join distinct vertices if each coordinate differs by at most one. The multiplicity at a vertex is finite even when the graph is infinite.
+
+\textbf{Parity theorem.} The sum of the multiplicities in every finite connected component is even. More generally the conclusion holds for any finite set of homogeneous basis vectors closed under the transferred differential and exchange below in both directions. It also holds for the total homology of any finite-length piece carrying the square independently.
+
+For a knot the two signs at nonzero \(|A|\) have the same dimension since \(I\) acts invertibly on homology. Thus in a finite component the number of slots at \(A=0\) is even. An odd central contribution must be joined to another one or belong to an infinite component. These statements use neither a support bound on the hat complex nor an assumption that the polynomial complex splits according to the graph.
+
+\Needspace{90pt}\subsection{2. Replacing the derivatives by scalars}\label{rank-region-replacing-the-derivatives-by-scalars}
+
+Use the commutative algebra \[
+ E=k[P,Q]/(P^2,Q^2),\qquad
+ \deg P=(1,0),\qquad\deg Q=(-1,0).
+\] Take the tensor product over \(k\), retaining \textbf{all} polynomial monomials of \(C\) as vector space generators. Put \[
+ \mathcal D=d+P U+Q V\quad\text{on }E\otimes_k C .
+\] The three terms commute and square to zero. Extend \(I\) by interchanging \(P,Q\). It still commutes with the differential. Extend the old homotopy linearly over \(E\). Since it was \(R\)-linear, its boundary is unchanged.
+
+Let \(\nabla_U\) differentiate coefficients of vectors of \(C\) in the chosen free basis. Extend it \(E\)-linearly. It need not be \(R\)-linear, which is why this step takes place over \(E\). The product rule gives \[
+ [\mathcal D,\nabla_U]=\Phi+P,\qquad
+ [\mathcal D,\nabla_V]=\Psi+Q,
+\] where the bracket denotes the sum of the two compositions. Both derivative matrices commute with \(\mathcal D\) by differentiating \(d^2=0\). Therefore \[
+ I^2=1+PQ+[\mathcal D,H+\nabla_U\Psi+P\nabla_V].          \tag{1}
+\] This calculation keeps the homotopy homogeneous of degree \((0,1)\). In particular the coefficient of \(PQ\) is fixed by the geometry of exchange. An arbitrary reflection of a polynomial complex need not have this coefficient.
+
+\Needspace{90pt}\subsection{3. Passing to homology over the field}\label{rank-region-passing-to-homology-over-the-field}
+
+Choose homogeneous splittings \(C=B\oplus L\oplus S\) over \(k\), with \(B=\operatorname{im}d\), \(L\) represented by cycles, and \(d:S\to B\) an isomorphism. The block \(S_E\to B_E\) of \(\mathcal D\) over \(E\) remains invertible. Relative to the original isomorphism it is \(1+N\) with \(N^3=0\), so its inverse is \(1+N+N^2\). In particular \(S_E\oplus\mathcal D(S_E)\) is a split contractible subcomplex. These formulas use finite sums on every vector, even for infinite-dimensional \(C\).
+
+Explicitly, let \(s\) project onto \(B_E\) and then apply the inverse block to \(S_E\). Then \(s^2=0\) and \(s\mathcal D s=s\). Thus \(e=1+\mathcal D s+s\mathcal D\) is a chain projection killing the contractible pair, with kernel exactly that pair. The quotient is freely represented by \(L_E\) because the \(B_E\) projection on \(\mathcal D(S_E)\) is invertible. Use \(i=e|_{L_E}\) and quotient \(p\) to obtain \(pi=1\) and \(ip=e\). The induced differential is \[
+ d_L=p\mathcal D i=P U_*+Q V_*+PQ\kappa.                \tag{2}
+\] Indeed the constant differential vanishes and the linear terms are the maps induced on \(d\)-homology. For example, a linear correction to \(i\) contributes only a \(d\)-boundary under the constant projection. The term \(\kappa\) has degree \((0,-1)\) and need not vanish.
+
+Set \(T=pIi\). Substitution of \(ip=e\) into \(T^2\) transfers (1) to \[
+ T^2=1+PQ+[d_L,G],\qquad
+ G=p(H+\nabla_U\Psi+P\nabla_V+IsI)i .                   \tag{3}
+\] The two exchanges in \(IsI\) make this term \(E\)-linear. Thus \(G\) is \(E\)-linear of degree \((0,1)\) and \(T\) is semilinear for the swap of \(P,Q\).
+
+\Needspace{90pt}\subsection{4. A finite trace}\label{rank-region-a-finite-trace}
+
+Every term of \(d_L\) or \(G\) can change \(A\) by at most one on the underlying basis, with \(D\) changing by one. For \(T\) the same statement holds after reflection in \(A=0\), with \(D\) fixed. Hence each component gives a block of (3). In the more general statement it suffices that \(d_L\) and \(T\) are block diagonal, since the diagonal block of the boundary then uses only the diagonal block of \(G\).
+
+On a finite block write \(T=(T_0+P T_1+Q T_2+PQ T_3)\rho\), where \(\rho\) interchanges \(P,Q\) on coefficients only. The coefficient of \(PQ\) in its square is \[
+                  T_0 T_3+T_3 T_0+T_1^2+T_2^2 .
+\] The two middle-degree matrices have zero diagonal. A diagonal entry would require \(2A=-1\) or \(2A=1\). Over \(k\) the trace of a square is the square of the trace, and the other two products cancel under trace. The boundary on the right of (3) has trace zero over the commutative ring \(E\). Thus the trace of the identity matrix over \(k\) is zero, proving the theorem. No trace of an infinite matrix has been taken.
+
+\Needspace{90pt}\subsection{5. A separation that total parity misses}\label{rank-region-a-separation-that-total-parity-misses}
+
+Consider the six-generator complex of §227.2, with \(C\) there in bidegree \((A,D)=(0,b)\) and \(n\ge2\). Its homology is generated by that class with relations \(U^n,UV,V^n\). Indeed any relation on \(V^n,U^n,UV\) has its first coefficient divisible by \(U\) and its second by \(V\), by reduction modulo the respective variables. The two displayed syzygies in §227.2 then generate freely. The support has \(2n-1\) slots between \(D=b-n+1\) and \(D=b\).
+
+Take two such complexes at \(b=n+1\) and \(b=3n+2\), and add a free generator at the origin with zero differential. There is a reflection, the localized rank is one and the signed Alexander Euler polynomial is one. The two finite summands have identical Alexander gradings and opposite Maslov parity because the shift in \(D\) is \(2n+1\). The two support components are separated from one another and from the free generator's quadrant. Each fails the parity theorem. This is an algebraic control, with no assertion of knot realization.
+
+The distinction disappears for two identical copies at the same grading. If \(J\) denotes the evident reflection of the six-generator block and \(S=1+\Phi\Psi\), use \((x,y)\mapsto(Jy,JSx)\). Its square is \(S\) and \(JSJ\), respectively. The two derivative orders agree up to homotopy by the mixed derivative of \(d^2=0\). Thus two copies can carry the square together. A parity test on the sum alone would miss the effect of separating them.

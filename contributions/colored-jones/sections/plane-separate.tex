@@ -1,0 +1,43 @@
+\papersection{Separating the factors}{Separating the two factors of the height minor}{plane-separate}
+We continue to assume \hyperref[note-weight-lift]{§§239--240}. Write \(\mathcal I(L)=\operatorname{Fitt}_0(L)\), with the unit ideal for \(L=0\). At \(P\) let \(E_P,O_P\) be the even and odd torsion of the polynomial knot homology, with primes for the algebraic dual. Let \(B_e,B_o\) be the total lengths by target parity in reduced binary Bar-Natan homology of the mirror. Use \hyperref[note-plane-moment]{the height moment (\S\ref*{note-plane-moment})} \[
+ c=a_2(K)+\sum_h (-1)^h\lfloor h/2\rfloor b_h=\dim_k E_Q/YE_Q .
+\]
+
+\textbf{Proposed theorem.} In \(R=k[U,V]\) with \(H=U+V\) we have \[
+ \boxed{\quad H^c\in\mathcal I(E_P),\qquad
+ H^{B_o-c}\in\mathcal I(O_P),\qquad
+ H^{B_e-c}\in\mathcal I(O'_P).\quad}                              \tag{1}
+\] The first power also belongs to \(\mathcal I(E'_P)\). \hyperref[note-weight-minors]{The earlier result (\S\ref*{note-weight-minors})} only puts powers with exponents \(B_e,B_o\) into the respective products of ideals. One cannot recover (1) by dividing those containments.
+
+\Needspace{90pt}\subsection{1. One choice of rows and columns}\label{plane-separate-one-choice-of-rows-and-columns}
+
+Use the same height-homogeneous Smith bases for the height-one differential on both charts, as in \hyperref[note-scalar-origin]{§246}. These are bases over \(k[H]\), so they extend over both rings. Retain all the unit pairs. For a fixed target parity \(\epsilon\), select the \(r\) source columns and \(r\) target rows of all pairs with this target parity. The determinant on them is \(H^{B_\epsilon}\) on either chart. Indeed the matched slots have total height difference \(r\), forcing every term to use only height-one entries. The rank is \(r\) by §241 and the same argument at \(Q\), since the pair counts exhaust the ranks allowed by a single survivor. Empty determinants are one.
+
+Write the differential block, by target, as \(D_\epsilon=M N\), with \(N\) mapping to a free basis of the saturated incoming image and \(M\) including that image into the target. Saturation means intersection of the target with the image over the fraction field. At \(Q\) freeness was proved in \hyperref[note-plane-local]{§276}. At \(P\) the proof of \hyperref[note-rank-square]{§235} works also in the comparison basis with only the collapsing grading. Modulo \(U\) the saturated module embeds in the free target modulo \(U\), so has a homogeneous free basis over \(k[V]\). Lifting it generates by successive division by \(U\) since degrees are bounded above. The lifts are independent by reduction and division. The presentation arguments of §235 apply before any cancellation, since the complex and its algebraic dual give the same homologies as the polynomial model and its dual.
+
+The chosen determinant is the product \(m n\), where \(m\) uses the selected rows of \(M\) and \(n\) the selected columns of \(N\). Over \(R\) these are powers of \(H\) by unique factorization. Over \(B[Y]\), with \(B=k[H]_{(H)}\), they are units of \(B\) times powers of \(H\). In particular they are independent of \(Y\), since degrees in \(Y\) add. The issue is to determine which powers.
+
+\Needspace{90pt}\subsection{2. Computing on one chart and transferring to the other}\label{plane-separate-computing-on-one-chart-and-transferring-to-the-other}
+
+First use \(Q\) and set \(Y=0\). The reduction of \(M\) is injective by saturation. Every unselected column of the block is now zero in our Smith bases, so the corresponding column of \(N\) also vanishes. The order of \(n\) at \(H=0\) therefore equals the length of \((\operatorname{coker}N)/Y\) over \(B\), by the square presentation and Smith reduction. The cokernel before reduction is the torsion of the corresponding parity, since the saturated image consists precisely of cycles mapping to zero after passing to the fraction field. The even length is \(c\). The odd length is \(B_o-c\) by \hyperref[note-plane-pairs]{§277.1}, since the kernel and cokernel of \(Y\) on \(E_Q\) have the same dimension. Subtracting from \(B_\epsilon\) gives \[
+ \begin{array}{c|cc}
+  \text{target}&\operatorname{ord}_H m&\operatorname{ord}_H n\\ \hline
+  \text{even}&B_e-c&c\\
+  \text{odd}&c&B_o-c .
+ \end{array}
+\]
+
+Now set \(Y=1\) in this factorization and \(U=1,V=1+H\) in the one at \(P\). This gives two factorizations of the same matrix over \(B\). They have rank \(r\) even modulo \(H\), because at \(U=V=T=1\) the knot complex splits onto a single line. More explicitly neither block rank can increase on specialization, and the sum cannot drop. Thus both \(N\) maps are split surjections and both \(M\) maps split injections over this local ring. Their intermediate bases give bases of the very same image. Changing between them only multiplies each selected determinant by a unit of \(B\). Since the chosen determinants at \(P\) were pure powers of \(H\), the table gives their exponents in \(R\) itself.
+
+The column minors of \(N\) present the target torsion ideal and the row minors of \(M\) present the dual torsion ideal of opposite parity by §235.2. This proves (1). Only the complete sets of Smith pairs were used. The same order argument need not work on a proper subset of them.
+
+\Needspace{90pt}\subsection{3. Consequences for a possible counterexample}\label{plane-separate-consequences-for-a-possible-counterexample}
+
+Each of the four ideals at \(P\) is monomial by the two original knot gradings. Thus membership of \(H^j\) implies membership of both pure powers \(U^j,V^j\), as well as every monomial occurring with odd binomial coefficient. One must separate terms before setting \(U=V\). By \hyperref[note-weight-cost]{§242.2} the least pure \(V\) exponent bounds \(w(L)=\dim_k L/HL\) from above. In particular \[
+       e=w(E_P)\le c,\qquad w(O_P)\le B_o-c,\qquad
+                         w(O'_P)\le B_e-c .
+\] For a nontrivial knot with \(a_2=0\), \hyperref[note-rank-hidden]{§236} gives \[
+  2\le c\le\min(B_e,B_o),\qquad \max(B_e,B_o)\ge c+2.           \tag{2}
+\] Thus among knots with second Conway coefficient zero the height moment vanishes exactly for the unknot, whose reduced Bar-Natan group is free. To prove Jones detection by this criterion one would still have to force a small moment from Jones one. The \hyperref[note-plane-formal]{formal example (\S\ref*{note-plane-formal})} explains the obstacle.
+
+Equality at an upper endpoint has geometric content. If \(c=B_o\), then \(O_P=0\). In the nontrivial case with \(a_2=0\), \hyperref[note-odd-sign]{§273} forces \(\tau\ge2\) and property S exactly at rational slopes \(x\ge2\tau-1\). Moreover \(B_e-c\ge\tau\) since the difference of the two odd pure exponents is \(\tau\) by §242.2. If \(c=B_e\), the mirror argument gives \(\tau\le-2\), property S exactly at \(x\le2\tau+1\) and \(B_o-c\ge-\tau\). In particular \(|\tau|\le1\) forces both upper bounds to be strict in (2). We make no converse assertion about equality of the selected exponents.

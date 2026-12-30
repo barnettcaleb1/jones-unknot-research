@@ -1,0 +1,39 @@
+\papersection{Odd duality at the second point}{Odd duality at the Bar-Natan point}{plane-local}
+At \(Q\) in §275 put \(U=1\), \(V=1+H\), \(Y=T^2\). Work with \[
+       B=k[H]_{(H)},\qquad R_Q=B[Y],\qquad k=\mathbb F_2 .
+\] Keep the height \(h\), with \(H\) of degree zero and \(Y\) of degree \(-2\). A jump \(b\) contributes \(Y^{(b-1)/2}\), so the differential of the resulting complex \(C_Q\) raises height by one. Localizing only in \(H\) retains this grading. We assume the proposed comparison of \hyperref[note-weight-lift]{§§239--240}. A prime denotes the algebraic dual with negated heights. We make no identification with a filtered model constructed separately for a mirror diagram.
+
+\Needspace{90pt}\subsection{1. Trivializing the line}\label{plane-local-trivializing-the-line}
+
+After inverting \(H\) the differential at \(Y=0\) splits into contractible Bar-Natan pairs and one free generator at height zero. This splitting lifts to \(k(H)[Y]\). Indeed the extra terms raise slot height by at least three and the contracting homotopy lowers it by one, so the transfer series terminates as in \hyperref[note-rank-minus]{the marked comparison (\S\ref*{note-rank-minus})}. The new differential on the line vanishes by parity.
+
+After inverting \(Y\), replace every generator \(x\) of height \(h\) by \(Y^{\lfloor h/2\rfloor}x\). The even and odd generators now have heights zero and one. The outgoing even matrix is the one at \(Y=1\), and the outgoing odd matrix is the one at \(Y=1\) times \(Y^{-1}\). At \(Y=1\) we have a line in even parity over \(B\). Indeed both marked variables are units here, and the Laurent knot complex splits onto its line by \hyperref[note-rank-mirror]{§232.2} and the splitting argument of \hyperref[note-weight-colour]{§240.5}. Consequently we have a homogeneous generator of height zero over \(B[Y^{\pm1}]\).
+
+The two generators differ over the overlap by a height-zero unit, hence by an element of \(k(H)^\times\). Rescale the first to agree with the second. Since \[
+                k(H)[Y]\cap B[Y^{\pm1}]=R_Q ,
+\] the image of homology in this line is an unshifted ideal \(J_Q\subset R_Q\). It contains powers of \(H\) and \(Y\). The kernel is finite over \(k\) since both variables act nilpotently. Write \(E_Q,O_Q\) for its even and odd parts. Use the dual trivialization to define \(J'_Q,E'_Q,O'_Q\). Every homogeneous ideal here is monomial, since each fixed power of \(Y\) has a coefficient ideal in the discrete valuation ring \(B\).
+
+\Needspace{90pt}\subsection{2. The shifts in duality}\label{plane-local-the-shifts-in-duality}
+
+Write \([d]\) for addition of \(d\) to height, \(*\) for the graded \(R_Q\)-dual and \(\vee\) for the graded \(k\)-dual with transposed actions. We obtain \[
+ \begin{gathered}
+       E'_Q\cong E_Q^\vee[4],\\
+ 0\longrightarrow(R_Q/J'_Q)[1]\longrightarrow O_Q^\vee[4]
+ \xrightarrow{\lambda_Q} O'_Q\longrightarrow
+ (R_Q/J_Q)^\vee[3]\longrightarrow0 .
+ \end{gathered}
+\]
+
+Let \(S_i\subset C_i\) be the saturated incoming images in the two parities of \(C_Q\), and \(Z\subset A=C_0\) the even cycles. For any of these saturated submodules \(N\) the quotient \(N/YN\) embeds in \(C_i/YC_i\), hence has a homogeneous free basis over \(B\). Its lifts form a free basis of \(N\) by repeated division by \(Y\), using the upper height bound for generation. As in \hyperref[note-rank-square]{§235.2}, each differential factors through the corresponding saturated image. The first map of the factorization surjects after inverting either variable, so its transpose has saturated image by the intersection above. Thus \(E'_Q,O'_Q\) are the cokernels of \(C_1^*\to S_1^*\) and \(A^*\to S_0^*\) respectively, each shifted by \([1]\).
+
+For a finite module \(F\) supported at \((H,Y)\), \[
+              \operatorname{Ext}^2_{R_Q}(F,R_Q)=F^\vee[2].
+\] Use the two-operator Koszul proof of §235.3 over \(k[H,Y]\) and localize. The top shift comes entirely from \(Y\). Equivalently use the residue of \hyperref[note-odd-dual]{the odd exact sequence (\S\ref*{note-odd-dual})}, now the coefficient of \(H^{-1}Y^{-1}\) after Laurent expansion at \(H=0\). The same proof works since a rational coefficient regular at zero belongs to \(B\).
+
+The even torsion resolution has terms \(S_1[1]\to C_1[1]\to S_0\), hence its second Ext is \(E'_Q[-2]\). The odd resolution has terms \(Z[1]\to A[1]\to S_1\), so \[
+         O_Q^\vee[4]\cong\big(\operatorname{coker}(A^*\to Z^*)\big)[1].
+\] Restricting to \(S_0\) gives \(\lambda_Q\). Before the common shift \([1]\), its kernel is \(R_Q/J'_Q\) by extension of multiples of the Laurent coordinate, and its cokernel is \(\operatorname{Ext}^2_{R_Q}(R_Q/J_Q,R_Q)\), exactly as in §268.2. The two local lifts of §268.3 give the same transposition identity with the new residue.
+
+\Needspace{90pt}\subsection{3. The common image}\label{plane-local-the-common-image}
+
+Put \(G_Q=\operatorname{im}\lambda_Q\subset O'_Q\). Transposition gives \(G_Q^\vee[4]\subset O_Q\). Also \(G_Q=0\) if and only if \(O_Q=0\) or \(O'_Q=0\). In \hyperref[note-odd-image]{the extension proof (\S\ref*{note-odd-image})} only one step needs adjustment. If \(J_Q\) is proper, the height-zero scalar \(f(b)\) in that proof lies in \(HB\), so \(1-f(b)\) is a unit. The inverse of \(\mathrm{id}-bf\) is then \(\mathrm{id}+bf/(1-f(b))\). This still gives the retraction onto even cycles.

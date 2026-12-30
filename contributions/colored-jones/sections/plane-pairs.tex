@@ -1,0 +1,46 @@
+\papersection{Two axes}{Matching the two Smith decompositions at the second point}{plane-pairs}
+The \hyperref[note-plane-local]{common image at \(Q\) (\S\ref*{note-plane-local})} requires distinct positions on both axes. One axis sees reduced Bar-Natan homology of the mirror by \hyperref[note-weight-colour]{§240}. The other keeps the height filtration on the marked comparison at \(U=V=1\). We count a position for each basis element of a bar over \(k\), including its multiples up to exponent one less than its length.
+
+\Needspace{90pt}\subsection{1. The axes}\label{plane-pairs-the-axes}
+
+At \(Y=0\) use the Smith decomposition over \(B\) with variable \(H\). All positions of a positive bar \(H^l\) have the height \(r\) of its target. The dual target has height \(1-r\). Localizing at \((H)\) loses no positive bars since their entries are powers of \(H\) by \hyperref[note-weight-minors]{§241}.
+
+At \(H=0\) use homogeneous Smith decomposition over \(k[Y]\). A bar \(Y^l\) with target \(r\) has source \(r-2l-1\) and positions \(r-2j\) for \(0\le j<l\). Its dual positions are \(3-r+2j\) for the same range. Reduction modulo \(Y\) leaves the reduced Khovanov slots after unit cancellations. Setting \(Y=1\) realizes the filtration by minimum height of the slots present in a chain. Indeed a homogeneous basis element of height \(h\) uses terms \(Y^j x\) with slot height \(h+2j\), and the inverse basis change satisfies the same rule. Thus a positive bar records a pair separated by \(2l+1\) in this filtration. These lengths need not be the diagonal Floer torsion lengths of \hyperref[note-rank-minus]{§230}.
+
+Write \(N_o,L_o\) for the odd homology on the first and second axes respectively. Both consist entirely of torsion since the generic lines are even. Multiplication by the omitted variable gives \[
+ \begin{aligned}
+ 0&\to O_Q/YO_Q\to N_o\to(\ker(Y:E_Q\to E_Q))[-3]\to0,\\
+ 0&\to O_Q/HO_Q\to L_o\to(\ker(H:E_Q\to E_Q))[-1]\to0 .
+ \end{aligned}
+\] Indeed the connecting map for \(Y\) takes \(x\) of height \(h\) with \(dx=Yy\) to \(y\) of height \(h+3\). For \(H\) the height is \(h+1\). A kernel on even homology lies in \(E_Q\) since its quotient by \(E_Q\) is torsion free. The primed sequences hold in the algebraic dual.
+
+\Needspace{90pt}\subsection{2. Two matching requirements}\label{plane-pairs-two-matching-requirements}
+
+\textbf{Proposed restrictions.} On the first axis each homogeneous \(k[Y]\)-string of \(G_Q\) of length \(l\) requires a pair of Bar-Natan positions of heights \[
+                   h_{\rm odd}-h_{\rm even}\ge2l+1 .
+\] On the second axis each homogeneous \(k[H]\)-string of \(G_Q\) requires a pair of positions in the \(Y\) bars with \[
+                   h_{\rm odd}-h_{\rm even}=1 .
+\] All pairs on a given axis can be chosen disjoint. The matchings on the two axes are separate.
+
+For an inclusion of finite graded \(k[Y]\)-modules, assign each string of the submodule a distinct ambient string with the same bottom height and at least the same length. Indeed at each bottom height, the dimension of \(\ker Y\cap\operatorname{im}Y^{l-1}\) counts strings ending there of length at least \(l\). These dimensions cannot decrease under inclusion. Assign in decreasing order of length.
+
+Apply this to \(G_Q\subset O'_Q\) and \(G_Q^\vee[4]\subset O_Q\). A string with top \(h\) and bottom \(b=h-2(l-1)\) has dual top \(4-b\) after shifting. The assigned strings have tops at least \(h,4-b\) respectively. Their tops count basis dimensions modulo \(Y\), hence use distinct primed and original odd Bar-Natan positions by subsection 1. Reflecting the primed target back gives an original even height at most \(1-h\). The difference is at least \(4-b-(1-h)=2l+1\).
+
+Apply the inclusion argument instead to \(H\) in each height separately. A string at \(h\) and its shifted dual at \(4-h\) require distinct positions modulo \(H\) at exactly those heights. Reflecting the primed position back gives \(3-h\), proving the equality.
+
+\textbf{Simultaneous pairs in the opposite direction.} The positions counted by the two kernel terms are still available, since dimensions in the axis sequences add separately at each height. A \(Y\)-string of \(E_Q\) with top \(r\) and length \(l\) gives an odd position at \(r-2l-1\). Its shifted dual in \(E'_Q\) has bottom \(4-r\), so the primed odd position at \(1-r\) reflects to the even position at \(r\). Thus one may reserve these pairs of gap \(h_{\rm even}-h_{\rm odd}=2l+1\) before testing \(G_Q\). On the second axis an \(H\)-string of \(E_Q\) at \(r\) similarly gives odd height \(r-1\) and even height \(r\), from primed odd height \(3-r\). This simultaneous reservation concerns dimensions, without a splitting over the surviving variable.
+
+\Needspace{90pt}\subsection{3. When the common image vanishes}\label{plane-pairs-when-the-common-image-vanishes}
+
+If the first axis has no pair with gap at least three, or the second has no pair with gap exactly one, then \(G_Q=0\). Assume this vanishing and dualize if necessary to have \(O_Q=0\). Then \[
+                    O'_Q=(R_Q/J_Q)^\vee[3] .
+\] For proper \(J_Q\) write \[
+ R_Q/J_Q=\bigoplus_{j=0}^{q-1} Y^j \big(B/(H^{n_j})\big),\qquad
+           n_0\ge\cdots\ge n_{q-1}>n_q=0 .
+\] Each strict drop \(n_j-n_{j+1}\) requires an even Bar-Natan bar at target \(-2-2j\) of at least that length. Indeed \(O'_Q/YO'_Q\) is the shifted dual of \(\ker Y\) on this quotient. At row \(j\) the kernel has one \(H\)-string of the indicated length. Its dual injects into primed odd bars at \(3+2j\).
+
+Each maximal constant run \(j,\ldots,m\) of positive entries requires an even \(Y\) bar with target \(-2j\) of length at least \(m-j+1\). Indeed the basis \(Y^i H^{n_i-1}\) of \(\ker H\) is joined by \(Y\) exactly along these runs. The shifted dual string in \(O'_Q/HO'_Q\) has bottom \(3+2j\). Its injection into primed odd bars requires a string with that bottom, which reflects back to the claimed target. In particular the first run forces a target at zero.
+
+For a numerical version let \(s\) be even minus odd total Bar-Natan length as in \hyperref[note-weight-cost]{§242}, and let \(h_*\) be the height of the free generator on the second axis. Both quantities change sign on dualizing. With \(O_Q=0\) and \(J_Q\) proper, \[
+                          s=n_0,\qquad h_*=-2q .
+\] Indeed the difference of even and odd lengths on either axis equals the primed odd length minus the original odd length. The two kernel terms in the corresponding exact sequences have equal dimension by \(E'_Q=E_Q^\vee[4]\). The differences are therefore the dimensions of \(O'_Q/YO'_Q\) and \(O'_Q/HO'_Q\), namely \(n_0,q\). Finally the signed sum of slot heights is the same in both splittings by reduction modulo \((H,Y)\). The numbers of pairs by target parity agree since the generic ranks do not drop on either axis. Each first-axis pair contributes its target sign, while each second-axis pair contributes that sign times \(2l+1\). The first free generator has height zero, giving \(h_*+2q=0\). If \(J_Q=R_Q\), both odd modules vanish and both signed differences are zero.

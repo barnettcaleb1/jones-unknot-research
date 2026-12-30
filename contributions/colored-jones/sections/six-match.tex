@@ -1,0 +1,32 @@
+\papersection{Three matchings}{Three comparisons on the same eleven slots}{six-match}
+Assume \(V_K=1\), \(f=11\) and \(T=6\) with \(K\) nontrivial. Thus \(a_2=0\) by \hyperref[note-rank-matching]{§225.3} and \(r=f\) by §250. We now prove that these assumptions are incompatible. After the mirror choice of §249 take reduced Khovanov homology on the opposite mirror from the Floer complex.
+
+\Needspace{90pt}\subsection{1. What can be transported}\label{six-match-what-can-be-transported}
+
+Give each Khovanov slot its quantum index \(a=q/2\), height \(h\) and diagonal \(\delta=a-h\). Under \href{https://arxiv.org/pdf/2505.01914v1\#page=52}{Nahm, Corollary 11.17 and Remark 11.18} the hat sequence collapses by equality of dimensions. Put \[
+                       \delta=D+c
+\] with \(D\) labeling a Floer row. The translation \(c\) is even since both alternating diagonal sums are one by evaluation at \(-1\). Height parity corresponds to Maslov parity since the signed dimensions are one. Thus \(a\) has Alexander parity, also in the marked model of \hyperref[note-rank-minus]{§230}. This identifies counts in the two gradings. It does not single out an Alexander basis inside a row.
+
+The Jones identity says that the multiset of indices \(a\) on even rows equals the multiset on odd rows together with one extra zero. In particular, in the cases with two adjacent quartet rows the odd indices in the two rows are exactly the same pair \(x\le y\), counted with multiplicities. No other odd indices occur.
+
+We use three constraints, independently.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Plane.} Every slot but one is paired from a row to the row immediately below it, strictly increasing \(a\). The one survivor is on an even row. Indeed \href{https://arxiv.org/pdf/1508.07650\#page=75}{Daemi, Theorems 2, 3 and 4.9} gives on page \(i\ge2\) an increase of \(i\) in height and a decrease of one in \(\delta\), so \(a\) increases by \(i-1\). Use binary coefficients and the determinant-one limit as in §225. At each page record the pairs by ranks in each degree and keep the remaining dimensions for the next page.
+\item
+  \textbf{Bar-Natan.} Every slot but one is paired to a slot on the same or a higher row. The increase in \(a\) equals one plus the increase in row. The survivor has height zero. These are the positive length pairs and the free class of \href{https://arxiv.org/pdf/2208.13612v2\#page=18}{Lewark and Zibrowius, Theorem 3.16}, reduced modulo \(H\) on chains. A slot with no possible partner must be this survivor.
+\item
+  \textbf{Marked.} The linear part \(D_1\) preserves the row and each entry increases \(a\) by at least three. A rank-two map between opposite parities gives two disjoint such pairs by a nonzero minor. A quadratic entry goes up one row and increases \(a\) by at least four. We use this last rule only for a nonzero map on \(D_1\) homology with appropriate representatives.
+\end{itemize}
+
+For the last constraint, the matrix on the Khovanov slots constructed in §§230.2--3 has zero constant part since the hat ranks agree. It has the same graded linear differential and induced quadratic differential, up to isomorphism, as the minimal Floer specialization of §251. Indeed a homogeneous comparison over \(k[X]\) reduces to an isomorphism at zero between the minimal complexes. Alternatively, split both matrices into homogeneous Smith pairs. With no units left the shifts of the torsion targets, the lengths and the free degree in their graded homology determine the pairs and free slot. After division by \(X\), the first connecting map modulo \(X^2\) on \(D_1\) homology is induced by the original quadratic coefficient. It can be evaluated by lifting a \(D_1\) cycle as a constant vector. A nonzero output on homology requires a nonzero entry on that representative. This does not give a simultaneous matching of all three kinds.
+
+\Needspace{90pt}\subsection{2. A shift formula without the two-weight lift}\label{six-match-a-shift-formula-without-the-two-weight-lift}
+
+In the colength four list the two quartet contributions to \(\sum(-1)^h D\) vanish separately by parity. The other three slots contribute \(-1\), since they are at \(-2,-2,-3\) with signs \(+,+,-\). Thus \[
+            \sum(-1)^h(a-h)=-1+c .
+\] The Jones sum gives \(\sum(-1)^h a=0\). A Bar-Natan pair contributes the sign of its target to the signed height sum, and the survivor contributes zero. If \(b_e\) of the five pairs have targets of even height we obtain \[
+                        c=6-2b_e.                                \tag{1}
+\] Unlike the argument in \hyperref[note-scalar-origin]{§246} this computation uses no common rank bound and does not set \(c=0\). If every remaining candidate for the survivor satisfies \(a-D\ge4\), then \(c\ge4\) and at most one target can have even height.

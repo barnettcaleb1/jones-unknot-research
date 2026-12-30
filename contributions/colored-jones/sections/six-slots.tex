@@ -1,0 +1,28 @@
+\papersection{The Alexander profiles}{The Alexander and diagonal profiles at length six}{six-slots}
+Continue the \hyperref[note-six-even]{analysis of the even module (\S\ref*{note-six-even})}. We will need the directions of some arrows as well as counts of generators. They can be read off from short free resolutions.
+
+\Needspace{90pt}\subsection{1. Folding a resolution}\label{six-slots-folding-a-resolution}
+
+Write \(L=H(C)\) and use the saturated incoming spaces \(S_i\) and even cycles \(Z_0\) of \hyperref[note-rank-square]{§235}. As \(O=0\) we have an exact sequence \(0\to Z_0\to C_0\to S_1\to0\) with the differential shift understood. It splits by graded freeness of \(S_1\). In particular \(C\) is the fold of a free resolution \[
+    0\longrightarrow S_1[-1]\longrightarrow C_1[-1]
+         \longrightarrow Z_0\longrightarrow L\longrightarrow0 .
+\] Here \([-1]\) subtracts one from both Maslov gradings. Indeed \(S_1\) is the odd cycle space by \(O=0\). More precisely \(C_0\) splits as \(Z_0\oplus S_1[1]\), so the second syzygy \(S_1[-1]\) returns to \(S_1[1]\) on folding. Restoring the grading in the original complex adds \(i\) to \(D\) for a generator in resolution degree \(i\), leaving \(A\) unchanged. In particular the hat dimensions at a fixed \(A\) sum those of \(\operatorname{Tor}_i^R(L,k)\) there.
+
+In \(0\to E\to L\to J\to0\) the ideal \(J\) has a resolution of length one. Thus the counts from \(E\) and \(J\) add, with one slot removed on each side for each rank of \[
+        \operatorname{Tor}_1^R(J,k)\longrightarrow E/(U,V)E .
+\] This map takes a relation on generators of \(J\) to its value on chosen lifts, modulo the maximal ideal. For \(J=(U^b,UV,V^b)\) the generators are at \(A=-b,0,b\) and the two consecutive relations at \(\pm(b-1)\). The latter generate freely, as is seen by reducing a relation first modulo \(V\) and then modulo \(U\). For \(R/J\) add a generator at zero to this list. For \((R/J)^\vee\) reflect the list in \(A=0\) by the dual Koszul calculation of §235.3.
+
+In this case the two extreme slots at each end survive. By \href{https://arxiv.org/html/2612.31249v1}{Wang, Theorem 1.1} the neighboring level must retain both slots, so the connecting map is zero. We use genus detection over the binary field as in §225. The result is exactly the first rank profile. The Alexander polynomial is one because the characters of \(E\) and \(R/J\) agree. More explicitly, keeping \(t^A\) before extracting the second derivative in \hyperref[note-rank-mirror]{§232.4} gives \[
+     \Delta_K=1+(2-t-t^{-1})(\operatorname{ch} E-
+                                     \operatorname{ch}(R/J)),
+\] where the characters here count by \(A\) with positive multiplicity since all homology is even.
+
+\Needspace{90pt}\subsection{2. The other ideal}\label{six-slots-the-other-ideal}
+
+For \(J=(U^2,V^2)\) the ideal contributes \(\pm2,0\), with the relation at zero. The cyclic case for \(E\) leaves two top generators at \(A=2\) but nothing at one, impossible by Wang. In the remaining case let \(r_0\) be the initial Alexander degree of the generator killed by \(U,V^2\). It equals \(p\) or \(-p-1\) in the notation of §249. Its resolution has positions \[
+                   r_0,\quad r_0-1,\quad r_0+2,\quad r_0+1
+\] and the other summand gives their negatives. For \(p\ge1\) the connecting map vanishes since neither generator of \(E\) has \(A=0\). The top rank is one at \(p+2\). The character formula now gives the second polynomial of §249, since \(R/J\) has character \(2+t+t^{-1}\). At \(-1\) the character difference is zero.
+
+We detail why \(p=0\) is impossible, even if the connecting map is nonzero. At \(A=-2\) there is one even slot from \(U^2\) and one odd slot from a relation in a reflected pair. Choose a homogeneous cycle \(x\) projecting to \(U^2\). Lift the projection \(Z_0\to J\) through the presentation by \(U^2,V^2\), using freeness of \(Z_0\). Its first coordinate \(\lambda\) takes \(x\) to one by degree and kills incoming boundaries modulo \((U,V)^2\) since every relation is a multiple of \((V^2,U^2)\). Extend it by zero using the splitting above. Thus \(x\) survives reduction and \(\lambda\) detects its class. Differentiating \(dx=0\) gives zero outgoing derivative maps on this class. Differentiating \(\lambda d=0\bmod (U,V)^2\) and reducing on cycles gives no incoming component detected by \(\lambda\). These are the length-one maps of \hyperref[note-rank-nine]{§226.1}. The even slot is alone in its Maslov degree at the bottom. This contradicts \href{https://arxiv.org/html/2612.31249v1}{Wang, (3.5) and (6.3)}, which bound the bottom dimension in that grading by the sum of the outgoing horizontal and incoming vertical ranks.
+
+This proves both rank profiles with \(r=11\). Under \(U=V=X\) there is one free line and hence five positive Smith exponents, since each such pair contributes two slots at \(X=0\). Their sum is six. Thus they are four ones and a two.

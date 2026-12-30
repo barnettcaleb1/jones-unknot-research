@@ -1,0 +1,36 @@
+\papersection{Repeated top rank}{Why two top generators force the minimum}{six-top}
+Assume \(V_K=1\), \(K\) nontrivial and \(f=11\). We now derive \(T=6\) from repeated top Alexander rank and so exclude it by \hyperref[note-six-four]{§§253--254}. Here the main issue is to see a quadratic entry after taking the linear homology. Merely seeing a quadratic term in one matrix would not suffice.
+
+\Needspace{90pt}\subsection{1. Four linear pivots}\label{six-top-four-linear-pivots}
+
+By \hyperref[note-rank-matching]{§225} the genus \(g\) is at least two. Three top generators require at least twelve slots away from the center. Thus there are two, on distinct adjacent rows \(p,q=p+1\) by capacity. Each requires a quartet \(X,Y,Y',X'\) at \(A=g,g-1,1-g,-g\) in that order. Rank nine is excluded by \hyperref[note-rank-nine]{§226.2}, whose vertical argument needs only the adjacent rows and the one central slot. So \(r=11\). The two quartets cancel in the Alexander Euler sum. Any additional pair away from the center would now contradict the zero second moment. Thus the three remaining slots are central.
+
+Use the minimal polynomial differential \(\partial\). As in §226.1 each quartet has precisely one of two signs. In a plus quartet the terms \(Y\to UX\), \(Y'\to VX'\) occur. In a minus quartet they are \(X\to VY\), \(X'\to UY'\). Write the diagonal specialization as \[
+                 t D_1+t^2D_2+\cdots ,
+\] using \(t\) for the common variable. The linear rank is four. Indeed for \(g>2\) the centers have no linear contacts. At \(g=2\), in a plus row the images of \(Y,Y'\) project independently onto \(X,X'\). A center has no linear output, since such an output would land in \(Y,Y'\) and violate \(D_1^2=0\). In a minus row \(X,X'\) hit \(Y,Y'\) independently, so those targets have no linear output. A center may only hit their span.
+
+Thus there are three residual slots with the row counts of the centers. On a plus row the centers give cycle representatives independent modulo linear boundaries. On a minus row projection of cycles to the center coordinates identifies the residual space. Indeed at \(g=2\) correct any central vector by \(X,X'\) to make it a cycle.
+
+Divide the differential by \(t\) and remove the four unit pivots at zero. The residual three-slot matrix has zero constant coefficient and its linear coefficient is the map induced by \(D_2\) on \(D_1\) homology. Indeed choose a homogeneous basis adapted to \(D_1\). The two off-diagonal blocks adjoining a pivot start in order one, so their product with the inverse pivot changes nothing in order one. Coefficients of degree \(i\) in the divided matrix increase the row by \(i\), also after elimination since the pivots have degree zero. The residual matrix has rank one over the fraction field by the free rank of the specialization. If the centers are on two adjacent rows the linear coefficient must therefore be nonzero. In general it suffices to show this coefficient is nonzero. Then restoring the factor \(t\) gives lengths \(1,1,1,1,2\) as required.
+
+\Needspace{90pt}\subsection{2. Which vertical entries are necessary?}\label{six-top-which-vertical-entries-are-necessary}
+
+Set \(U=0,V=1\). Eliminate \(Y'\to X'\) on each plus row and \(X\to Y\) on each minus row. In the first case the source has no other target since the only lower Alexander degree is \(-g\) and the step is linear. In the second the target has no other source. Thus neither elimination changes entries between the remaining slots. As in §226.2 the seven slots left admit three disjoint pairs of nonzero vertical entries by square zero and the one-dimensional homology.
+
+Two centers cannot pair. On a plus row \(d\) the remaining slots \(X,Y\) can hit centers only on \(d+g-1,d+g-2\) respectively. On a minus row \(d\) the remaining \(X',Y'\) can receive from centers only on \(d-g+1,d-g+2\). A vertical arrow between the two residual quartets would have length at most two, since the rows are adjacent. A length-one arrow stays on its own row. The only possible cross is therefore \(Y_p\to Y'_q\) for \(g=2\) with plus below minus.
+
+If the signs agree, dualize if necessary to take both plus. If \(X_q\) is unmatched, the three centers must lie on \(p+g-2,p+g-1\), already sufficient. Otherwise \(X_q\) hits a center. If the signs differ and the cross is unused, at least one of the extreme slots \(X,X'\) is matched. By duality take \(X\) on the plus row to be matched. If the cross is used the two remaining pairs must use both extremes.
+
+Thus we may suppose the plus quartet on row \(d\) has an entry \(X\to V^g C\) with \(C\) central on \(d+g-1\). If another quartet is higher it has minus sign. In that case for \(g>2\) all three centers are used and their rows belong to \[
+                  \{d+g-1,d+g-2,d-g+2,d-g+3\}.
+\] In particular none lies above \(C\).
+
+\Needspace{90pt}\subsection{3. A forced second path}\label{six-top-a-forced-second-path}
+
+The coefficient of \(UV^g C\) in \(\partial^2Y\) includes a nonzero path through \(X\). There must be another path. If the first monomial is \(U^u V^v\), then \(0\le u\le1\), \(0\le v\le g\), both steps have positive length and the intermediate slot has \[
+               D-d=u+v-1,\qquad A=g-1+u-v .
+\] In the starting quartet the only possibility is \(X\). In a higher quartet the first step would have length two, excluding its extreme slots by parity. Its \(Y,Y'\) cannot contribute either. For \(g=2\) the output to \(C\) would be linear, ruled out on a minus row by §255.1. For \(g>2\) the two extreme slots in that higher quartet have only their linear outputs. Indeed reaching a center from there would require length at least \(g\) and all centers are at or below \(C\). Applying \(\partial^2=0\) to those extreme slots makes both their targets cycles.
+
+The second path therefore passes through a center \(R_0\). The formulas force \(u=0,v=g-1\), so \(D(R_0)=d+g-2\) and the second entry is \(UV\) into \(C\). This yields a nonzero entry in the induced quadratic map. For \(g>2\) all centers are isolated in the linear differential. For \(g=2\) the source center is on the plus row and represents a nonzero class. The target is either above both quartets or on a minus row where every linear boundary has zero central projection. Between fixed slots the bidegree determines the monomial, so specialization cannot cancel this entry.
+
+This proves \(T=6\) in the repeated-top case, contradicting §254. Thus the top Alexander group has rank one.

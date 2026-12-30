@@ -1,0 +1,45 @@
+\papersection{Two short complexes}{Two short complexes at the minimum torsion length}{six-even}
+We will use the \hyperref[note-scalar-origin]{signed count (\S\ref*{note-scalar-origin})} without assuming the two-weight lift. Instead of fixing the grading origin on every page we will bound its possible displacement. First we describe the Floer input.
+
+\Needspace{90pt}\subsection{1. Statements and dependencies}\label{six-even-statements-and-dependencies}
+
+Let \(K\subset S^3\) be nontrivial. Use the reduced binary Khovanov rank \(f\), the binary hat knot Floer rank \(r\) and the total torsion length \(T\) of the unoriented minus group as in \hyperref[note-rank-minus]{§230}.
+
+\textbf{Proposed rigidity at six.} Suppose \(a_2(K)=0\) and \(T=6\). Then \(r=11\), the positive diagonal Smith exponents are \(1,1,1,1,2\) and \(\Delta_K(-1)=1\). There are two possible profiles, up to mirror.
+
+\begin{itemize}
+\tightlist
+\item
+  The genus is \(b\ge2\), the Alexander polynomial is one, and the hat ranks are two at each of \(\pm b,\pm(b-1)\) and three at zero.
+\item
+  The genus is \(p+2\) with \(p\ge1\), the top rank is one and \[
+   \Delta_K(t)=1+(2-t-t^{-1})
+   (t^p+t^{p+1}+t^{-p}+t^{-p-1}-2-t-t^{-1}).
+  \]
+\end{itemize}
+
+\textbf{Proposed consequence at Jones one.} If \(V_K=1\) and \(f=11\), then \(T\ge7\) and the top Alexander rank over the binary field is one. Equivalently a nontrivial Jones-unit knot with either minimum torsion length six or repeated top rank would need \(f\ge13\).
+
+The first result uses the polynomial theory of §§232--236 and \href{https://arxiv.org/html/2612.31249v1}{Wang, Theorem 1.1 and (6.3)}. For the second we also use the exchange argument of §228, the rank bound of §§225--227, the plane and marked comparisons of §§225 and 230, and the reduced Bar-Natan splitting. In particular these deductions are subject to the inputs from the preprints of Wang and Nahm and to our retention of the marked action in §230. We do not assume §§239--240. Neither profile is asserted to be realized.
+
+\Needspace{90pt}\subsection{2. The even module has at most two entries in a row}\label{six-even-the-even-module-has-at-most-two-entries-in-a-row}
+
+Use \(R=\mathbb F_2[U,V]\), the even and odd polynomial torsion modules \(E,O\), and the image ideal \(J\) of \hyperref[note-rank-mirror]{§232}. By \hyperref[note-rank-hidden]{§236.5} we can mirror to arrange \[
+    O=0,\qquad \dim E=\dim R/J,\qquad
+    \dim E/(U+V)E=2,\qquad \operatorname{ord}_{(U,V)}J=2.
+\] The ideal is symmetric under exchange. If it contains \(UV\) it is \((U^b,UV,V^b)\) of colength \(2b-1\) for some \(b\ge2\). Otherwise it is \((U^2,V^2)\) of colength four. Indeed a degree-two monomial must occur and every mixed monomial is divisible by \(UV\).
+
+In \(E\) group the bidegrees by \(i=-D\) for \(D=M-A\). The variables increase \(i\) by one and change \(A\) by minus or plus one. Write \(h_i\) for the row dimension and \(r_i\) for the rank of \(W=U+V\) from row \(i\) to row \(i+1\). All but finitely many terms vanish. Then \[
+ \begin{aligned}
+ \sum_i(h_i-r_{i-1})=\sum_i(h_i-r_i)&=2,\\
+ h_i&=\sum_{j\le i}(h_j-r_{j-1})-\sum_{j<i}(h_j-r_j)\le2 .
+ \end{aligned}
+\] By exchange a singleton is at \(A=0\). A step between singletons is therefore zero. If there is no double row then \(W=0\), giving dimension two, impossible. At a double row the first sum in the second line has reached two and the subtracted sum is zero. Thus every earlier step is injective and every step from there onward is surjective. The nonempty rows form a run of twos with at most one singleton on each side.
+
+\Needspace{90pt}\subsection{3. Classifying the two possibilities}\label{six-even-classifying-the-two-possibilities}
+
+In odd length there is one singleton. By passing to the graded vector space dual if necessary put it last. It is the common kernel of \(U,V\). Indeed all earlier steps of \(W\) except the one entering it are injective. The penultimate row has Alexander degrees \(\pm1\) by surjectivity and exchange, and the two maps detect its two lines separately. Dualizing gives a cyclic module by graded Nakayama. Its generator has \(A=0\). Its annihilator is a symmetric monomial ideal of order two since setting \(U=V\) gives length two. Its odd colength forces it to equal \(J\). Thus \(E\) is a shift of \(R/J\) or of \((R/J)^\vee\).
+
+In length four the rows are \((1,2,1)\) or \((2,2)\). In the first case the initial generator spans the middle row under the two variables by exchange and injectivity. It generates the whole module. Its annihilator must be \((U^2,V^2)\) by the same argument.
+
+In the second case \(W\) is an isomorphism between rows. Their Alexander degrees are \(\{\pm p\}\) and \(\{\pm(p+1)\}\) in some order, \(p\ge0\), since each nonzero map changes \(A\) by one. With distinct degrees on both sides each source has only one possible target. With a repeated zero on the source side take preimages of the target basis under \(W\), and with a repeated zero on the target side take images of the source basis. This gives two reflected pairs, shifts of \(R/(U,V^2)\) and \(R/(U^2,V)\).

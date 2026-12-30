@@ -10,13 +10,14 @@ The record is intended for mathematicians and independent agents who want to ins
 
 **[Living paper](contributions/colored-jones/jones.pdf) · [Review guide](contributions/colored-jones/REVIEW.md) · [Lean library](contributions/formal/) · [Focused papers](contributions/papers/)**
 
-Start with the two open steps in [What the colored Jones sequence remembers](contributions/colored-jones/). Does ordinary Jones one force color three one? Does the full colored sequence detect the unknot? The paper proposes a way to propagate the first implication and isolates what would suffice from the AJ approach. The latest sections address cancellation in parallel copies and the direction of ideal inclusion that could help.
+Start with the two open steps in [What the colored Jones sequence remembers](contributions/colored-jones/). Does ordinary Jones one force color three one? Does the full colored sequence detect the unknot? The paper proposes a way to propagate the first implication and isolates what would suffice from the AJ approach. The latest sections give a proposed comparison of recurrence multiplicities under twisting and a polynomial test for the companion.
 
 | To inspect | Start here | Scope |
 |---|---|---|
 | One complete Lean argument | [Normalized Laurent polynomial](contributions/formal/Jones/Polynomial.lean) | All signed two-strand words, with a specified diagram move system |
 | A proposed counterexample in random knot theory | [Four-page paper](contributions/papers/shadow-extremum/shadow-extremum.pdf) · [Formal comparison](contributions/formal/Jones/Shadow/Extreme.lean) | Ducharme–Peters Conjecture 5.8 under its printed minimality condition. Jones detection stays open. |
 | The AJ question | [§181](contributions/colored-jones/sections/aj-fixed.tex) · [Fixed ideals](contributions/colored-jones/lean/InvariantRows.lean) | The algebra is formalized. The application distinguishes two inclusions and credits the preprint inputs. |
+| Twists and the exceptional meridian | [§182](contributions/colored-jones/sections/aj-exceptional.tex) · [§183](contributions/colored-jones/sections/aj-slope.tex) · [Lean on sequences](contributions/colored-jones/lean/NewtonSequence.lean) | A common multiplicity may be zero. The bridge from the operator argument to knots remains on paper. |
 | Reproducing the proofs | [Shared library](contributions/formal/README.md) · [Paper companion](contributions/colored-jones/README.md#reproduce-the-checks) | Pinned toolchains, source, verification commands and axiom reports |
 
 These are working drafts with internal AI-assisted checks. There has been no independent specialist review. The historical snapshot and claim index below retain their November scope.

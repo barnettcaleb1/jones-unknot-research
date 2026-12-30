@@ -10,6 +10,8 @@ Working paper 01, 29 December 2026. Project directed by Caleb Barnett. Codex wro
 - [§178](sections/cable-rate.tex) sharpens the required growth of color three. [§179](sections/through-symmetric.tex) descends a splitting model to symmetric weights. [§180](sections/through-collision.tex) bounds every initial sum of cancellation pages. We lack the upper bound that would give detection.
 - [§181](sections/aj-fixed.tex) distinguishes the two ideal inclusions in strong AJ. The useful target in [§15](sections/aj-companion.tex) asks for one surviving factor. [Li, Li and Sun, §8.5](https://arxiv.org/pdf/2611.24826v1#page=31) report the obstruction to equality. [InvariantRows](lean/InvariantRows.lean) checks the commutative ideal argument separately.
 
+- [§182](sections/aj-exceptional.tex) compares the exact multiplicity of the completed-axis quadratic of [Li, Li and Sun](https://arxiv.org/pdf/2611.24826v1#page=2) across all twists for any companion. [§183](sections/aj-slope.tex) gives a separate test by slopes. [NewtonSequence](lean/NewtonSequence.lean) connects the local arithmetic to the general algebra of recurrence rows. The multiplicity can be zero. Both detection steps remain open.
+
 ## What can one ordinary polynomial tell us?
 
 Write $J_n$ for the reduced, zero-framed colored Jones polynomial in dimension $n$. Then $J_1=1$ and $J_2=V$. We separate two questions.
@@ -253,7 +255,9 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 427 declarations across 107 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 447 declarations across 111 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+
+The paper checker accepts `--jobs 3` for concurrent compilation. Each source waits for its local imports. The default uses one process and the axiom record has the same order either way.
 
 ## The winding test
 

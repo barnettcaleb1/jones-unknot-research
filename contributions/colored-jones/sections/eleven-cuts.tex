@@ -1,0 +1,24 @@
+\papersection{Arrows between rows}{Opposing arrows and a potential on rows}{eleven-cuts}
+This section is independent of the rank assumption. The first inequality uses the actual graded dimensions. The second result characterizes exactly how much information is lost by keeping only independent ranks and minimum grading increases.
+
+\Needspace{90pt}\subsection{1. An interval on either row}\label{eleven-cuts-an-interval-on-either-row}
+
+Suppose finite lists \(L,U\) have integer labels \(a\). Let \(m\) disjoint arrows from \(L\) to \(U\) raise the label by at least \(g\), and \(n\) disjoint arrows in the other direction raise it by at least \(h\). Disjointness is required only within each family. If \(g+h\ge0\), for \(E=L\) or \(U\) and every integer \(z\), \[
+  m+n+\#\{x\in E:z\le a(x)<z+g+h\}\ \le\ |L|+|U|.             \tag{1}
+\] Indeed write \(L(z),U(z)\) for the counts at least \(z\). Separate the upward arrows by whether they start below \(z\), and the downward ones by whether they start below \(z+g\). Then \[
+ m\le |L|-L(z)+U(z+g),\qquad n\le |U|-U(z+g)+L(z+g+h).
+\] Adding proves (1) for \(L\). Start instead on \(U\) for the other inequality. In particular, if the two nonempty rows have equal size and both arrow families have full rank, a positive sum of gains is impossible.
+
+Apply this with two adjacent rows of reduced Khovanov homology as in \hyperref[note-six-match]{the comparison (\S\ref*{note-six-match})}. Count plane pairs going down from the upper row, with \(h=1\). For \(m\) use the rank of the quadratic block going up from the lower row in the transferred marked differential of §230. A nonzero minor supplies the required arrows with \(g=4\). At equal hat and Khovanov rank one can use a lower bound given by the induced quadratic rank after taking linear homology. Thus (1) controls every five consecutive indices on either row. Independently, one can use length-two Bar-Natan bars with lower endpoint on the lower row and \(g=2\), by \href{https://arxiv.org/pdf/2208.13612v2\#page=18}{Lewark and Zibrowius, Theorem 3.16}. This gives an interval of length three without the marked hypothesis. Adding the two upward counts is unjustified because they can reuse slots.
+
+\Needspace{90pt}\subsection{2. Which constraints survive forgetting the labels?}\label{eleven-cuts-which-constraints-survive-forgetting-the-labels}
+
+Consider a finite directed graph. Vertex \(v\) carries \(n_v>0\) slots. An edge \(e:v\to w\) requires \(r_e\) disjoint arrows from that row to the other, each gaining at least \(g_e\in\mathbb Z\), with \(0\le r_e\le\min(n_v,n_w)\). Distinct edges may reuse slots. Even for a loop we impose only injectivity within sources and within targets separately. Ask whether there exist integer labels and arrows satisfying all the requirements.
+
+\textbf{Criterion.} Such labels exist exactly when a single integer \(h_v\) per vertex can satisfy \[
+                   h_w\ge h_v+g_e \quad\text{if } r_e=n_w .    \tag{2}
+\] Equivalently, among the edges covering their targets there is no directed cycle of positive total gain.
+
+Necessity follows by taking minima. For sufficiency choose a nonnegative integer \(M\) at least every \(h_v+g_e-h_w\). Number each row from zero and label slot \(i\) by \(h_v+Mi\). On edge \(e\) pair the first \(r_e\) slots to the last \(r_e\) slots in order. Each label gains \(h_w-h_v+M(n_w-r_e)\), enough by the choice of \(M\) or by (2). For the cycle formulation, summing (2) around a cycle proves necessity. In the absence of positive cycles set \(h_v\) equal to the largest gain of a walk ending at \(v\) using these edges, allowing the empty walk. A repeated vertex permits deletion of a closed subwalk without decreasing the gain, so the maxima exist. Appending an edge proves (2).
+
+On any cycle of edges covering their targets, sizes cannot increase around the cycle and must therefore agree throughout. Thus a test based only on independent ranks and positive gains detects precisely cycles of full matchings between equal-sized rows. The converse construction does not preserve the parity histogram, Jones cancellation, or competition between different edges of a single matching. The following proofs use exactly such extra information.

@@ -1,0 +1,70 @@
+\papersection{Bar-Natan sums}{Connected sums and the Bar-Natan height moment}{sum-bars}
+We can separate the contribution of each torsion length to \hyperref[note-plane-moment]{the height moment (\S\ref*{note-plane-moment})}. In this section \(c(K)\) denotes the \textbf{numerical expression} \[
+        c(K)=a_2(K)+\sum_h w(h)b_h,\qquad
+        w(h)=(-1)^h\lfloor h/2\rfloor ,
+\] where \(b_h\) is the total torsion length in height \(h\) of reduced binary Bar-Natan homology of \(mK\). The identification with a dimension at \(Q\) uses §278. The connected sum formulas below hold for every knot independently of the two-weight comparison.
+
+For each \(r\ge1\) let \(E_r,O_r\) count the bars of length at least \(r\) with even and odd target height respectively. Put \[
+      m_r=E_r+O_r,\qquad S_r=E_r-O_r,\qquad B=\sum_{r\ge1}m_r .
+\]
+
+\textbf{Connected sum law.} Use primes for the data of \(L\). Then \[
+\begin{aligned}
+  c(K\#L)&=c(K)+c(L)+\sum_{r\ge1}(E_r E'_r+O_r O'_r),\\
+  B(K\#L)&=B(K)+B(L)+2\sum_{r\ge1}m_r m'_r .
+\end{aligned}
+\] Each \(S_r\) is additive and changes sign under mirroring. The integer \[
+       \mathcal A(K)=4c(K)-B(K)-\sum_{r\ge1} S_r(K)^2
+\] is additive and unchanged by mirroring.
+
+\Needspace{90pt}\subsection{1. The marked quotient}\label{sum-bars-the-marked-quotient}
+
+The chain formulas are known. See \href{https://arxiv.org/pdf/2110.15107v2\#page=16}{Iltgen, Lewark and Marino, Definition 2.14} and \href{https://arxiv.org/pdf/2110.15107v2\#page=22}{equation (2.4)}, and \href{https://arxiv.org/pdf/2211.02494v2\#page=19}{Sano and Sato, Proposition 3.30} and \href{https://arxiv.org/pdf/2211.02494v2\#page=21}{Proposition 3.36}. We give the details to fix all shifts.
+
+Over \(R=\mathbb F_2[H]\) take \(A=R[y]/(y^2+Hy)\) with circle degrees \(q(1)=1\), \(q(y)=-1\), and parameter degree \(q(H)=-2\). Use ordinary multiplication and \[
+ \Delta(1)=1\otimes y+y\otimes1+H(1\otimes1),\qquad
+ \Delta(y)=y\otimes y .
+\] At the marked circle use \(A/(y)\) shifted down one quantum degree, with generator \(p=\overline1\) of degree zero. At a resolution \(v\) of a diagram with \(n_\pm\) crossings of the indicated signs, take height \(|v|-n_-\) and add \(|v|+n_+-2n_-\) to the sum of label degrees.
+
+The two root choices agree up to graded chain isomorphism. Substituting \(y+H\) for \(y\) on every circle preserves multiplication and comultiplication and interchanges the two quotients. Multiplication by \(y+H\) identifies the displayed quotient on the mark with the ideal \((y+H)\) shifted up one quantum degree, since \(y(y+H)=0\) and the marked dot commutes with saddles. These identifications also cover reduction by the ideal \((y)\). Invariance under Reidemeister moves away from the mark and passage of the mark through a crossing follows from \href{https://arxiv.org/pdf/2211.02494v2\#page=16}{Sano and Sato, Propositions 3.14, 3.16 and 3.18}, with their two roots \(0,H\). On a knot this allows any marking.
+
+Place both marks on outside arcs and join by a coherent untwisted band with no new crossing. Mark the resulting arc. Every resolution identifies the two marked circles into one. Map \(p\otimes p\) to \(p\) and keep all other labels. Edges disjoint from the mark are unchanged. For a marked merge the two orders send \(p\otimes a\) and \(a\otimes p\) to \(a(0)p\), evaluating \(y=0\). For a marked split the two orders send \(p\) to \[
+           p\otimes(y+H),\qquad (y+H)\otimes p .
+\] Thus every edge agrees with the edge of its own factor tensored with the identity. The marked degree stays zero, both crossing shifts add and signs disappear in characteristic two. This proves the bigraded chain isomorphism with the tensor product over \(R\). It applies equally to \(m(K\#L)=mK\#mL\).
+
+For the mirror, complement the cube bits and interchange \(n_+,n_-\). Both grading shifts negate. On an unmarked circle use the trace pairing \(\epsilon(ab)\) with \(\epsilon(1)=0,\epsilon(y)=1\). The basis dual to \(1,y\) is \(y+H,1\) and multiplication is adjoint to \(\Delta\). Pair \(p\) with \(p\) by one. The marked formulas are adjoints since \(\epsilon((y+H)a)=a(0)\). This gives the graded \(R\)-dual complex with heights reversed.
+
+\Needspace{90pt}\subsection{2. Tensoring the bars}\label{sum-bars-tensoring-the-bars}
+
+By \href{https://arxiv.org/pdf/2208.13612v2\#page=18}{Lewark and Zibrowius, Theorem 3.16 and Definition 3.17}, up to homotopy there is one free generator in height zero and quantum degree \(s_2(mK)\), and bars \(x\mapsto H^l X\) with \(l\ge1\). If \(X\) has bidegree \((i,q)\) then \(x\) has bidegree \((i-1,q-2l)\). Duality therefore sends the target to \((1-i,-q+2l)\) and keeps \(l\). In particular \(w(1-i)=w(i)\) and the target parity reverses.
+
+Tensoring with a free generator preserves heights and lengths. For two bars \(x\mapsto H^l X\), \(z\mapsto H^d Z\) with target heights \(i,j\), suppose \(l\le d\). In the middle height replace \(X\otimes z\) by \[
+          M=X\otimes z+H^{d-l}x\otimes Z .
+\] The terms have equal quantum degrees. Now the differential consists of \[
+      x\otimes z\longmapsto H^l M,\qquad
+      x\otimes Z\longmapsto H^l X\otimes Z .
+\] This records the heights \(i+j-1,i+j\) in the minimum length calculation of \href{https://arxiv.org/pdf/2110.15107v2\#page=32}{Iltgen, Lewark and Marino, Lemma 3.28 and Remark 3.29}.
+
+At cutoff \(r\) each pair of surviving bars creates one target of each parity. Hence both \(E_r\) and \(O_r\) gain \(m_r m'_r\) beyond the sum of the two inputs. For the weighted count use \[
+        w(i+j-1)+w(i+j)=\mathbf 1_{i+j\ {\rm even}} .
+\] Summing over cutoffs counts exactly \(\min(l,d)\) copies of this indicator. The Conway coefficient \(a_2\) adds and is mirror invariant, since boundary sum of Seifert surfaces gives a block sum of Seifert matrices and mirroring negates the transpose. This proves the formulas for \(c,B,S_r\). The remaining cross terms cancel by \[
+          2(E_r E'_r+O_r O'_r)=m_r m'_r+S_r S'_r .
+\]
+
+\Needspace{90pt}\subsection{3. Recovering the additive terms from truncated homology}\label{sum-bars-recovering-the-additive-terms-from-truncated-homology}
+
+Write \(C\) for the reduced mirror complex. Let \(D_r(u)\) count dimensions over \(\mathbb F_2\) of the homology of \(C/H^r C\) by height, forgetting quantum degree. Set \(D_0=0\) and \(P_r=D_r-D_{r-1}\). Each bar contributes \(\min(l,r)\) dimensions at both ends after truncation, and the free line contributes \(r\) at zero. Thus \[
+           P_r(u)=1+\sum_{l\ge r}(u^i+u^{i-1}),
+\] with one term for each bar of target height \(i\) meeting the cutoff. The pair of new bars in §2 contributes the product of the two old terms. Consequently \(P_r(K\#L)=P_r(K)P_r(L)\) at every cutoff. At \(r=1\) this is the height polynomial of reduced binary Khovanov homology of the mirror.
+
+Since \(P_r(-1)=1\), the logarithmic derivatives at \(-1\) are defined formally. They give \[
+ \begin{aligned}
+    S_r&=-P_r'(-1),\\
+    \mathcal A(K)&=4a_2(K)+
+         \sum_{r\ge1}\left[(u\,d/du)^2\log P_r(u)\right]_{u=-1}.
+ \end{aligned}
+\] Indeed one bar contributes \(-(-1)^i\) to \(P_r'(-1)\) and \(2(-1)^i(i-1)\) to \(P_r''(-1)\). Its contribution to \(P_r''(-1)-P_r'(-1)\) is \(4w(i)-1\). The logarithmic expression subtracts the additional square \(P_r'(-1)^2\). All terms vanish beyond the longest bar.
+
+The sum \(\sum_r S_r=-s_2(mK)/2\) follows from the Jones derivative calculation in \hyperref[note-weight-cost]{the three lengths (\S\ref*{note-weight-cost})}. The individual values can distinguish knots with the same sum. In \href{https://arxiv.org/pdf/2110.15107v2\#page=4}{Iltgen, Lewark and Marino, p.~4} the positive trefoil has one bar of length one at target height three, and \(T_{3,4}\) has lengths one and two at heights three and five. After mirroring, three positive trefoils summed together give \((S_1,S_2)=(3,0)\) and \(T_{3,4}\) gives \((2,1)\).
+
+Additivity here does not imply concordance invariance. The trefoil has \(a_2=1\) from its Conway polynomial \(1+z^2\), so its mirror bar at \(-2\) gives \(c=0\) and \(\mathcal A=-2\). Its sum with its reversed mirror has \(\mathcal A=-4\) and bounds a smooth disk, obtained by taking the product of a cut trefoil arc with an interval in a ball times that interval.

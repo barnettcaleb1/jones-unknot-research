@@ -1,0 +1,89 @@
+\papersection{Compatible minors}{Compatible minors under tensor products}{sum-flags}
+The \hyperref[note-sum-weight]{weighted support calculation (\S\ref*{note-sum-weight})} uses valuations. We now keep the actual ideals in \(R=\mathbb F_2[U,V]\). The proof of \hyperref[note-plane-separate]{the three separate powers (\S\ref*{note-plane-separate})} gives more information than its conclusion. The same bases witness a whole collection of minor identities. We show that these witnesses already give the three tensor product tests. We need no comparison constructed separately for the sum.
+
+\Needspace{90pt}\subsection{1. The data retained from each factor}\label{sum-flags-the-data-retained-from-each-factor}
+
+Let \(C,D\) be free parity complexes as in \hyperref[note-rank-square]{the common ideal calculation (\S\ref*{note-rank-square})}, each split onto one even line after inverting either variable. Write a prime for data of \(D\) and use a star for the algebraic dual. Assume the saturated factorizations of §235 for the factors and product. They hold in the polynomial models used here. Use \textbf{source parity} \(p\in\{0,1\}\), with parity arithmetic modulo two. Write \[
+       d|_{C_p}=M_{1-p}N_p,\qquad n_p=\operatorname{rank}N_p .
+\] The map \(M_{1-p}\) includes the saturated image, in a chosen free basis. Maximal minors of \(N_p\) generate \(\mathcal I_{1-p}(C)\), where \(\mathcal I_0,\mathcal I_1\) are the zeroth Fitting ideals of even and odd torsion respectively. Thus the ideal of even torsion uses \(p=1\).
+
+Group a basis into \(n_p\) sources \(S_p\) of parity \(p\) and \(n_p\) targets \(T_p\) of parity \(1-p\) for each \(p\), with one extra even element \(h\). These names specify slots. The designated targets need not be cycles. Set \[
+  X_p=(dS_p)_{T_p},\qquad
+  \delta_p=\det X_p,\qquad \lambda_p=\det(N_p|_{S_p}).
+\] Assume both \(\delta_p\) nonzero. Empty determinants are one. With \(H=U+V\), the flags we will use consist of nonnegative labels \(b_{pi}\) on the pairs such that \[
+       \det X_p[I,I]=H^{\sum_{i\in I} b_{pi}}                    \tag{1}
+\] for every initial segment \(I\) ordered by label, including all ties at the cutoff. In §241 the Smith bases for the height-one part give (1) even for arbitrary subsets. Each selected row is one height above its partner, so a determinant term using a larger jump cannot contribute. Keep the unit pairs with label zero. In these same bases §279 gives \[
+              \lambda_1=H^c,\qquad \lambda_0=H^{B_o-c}.            \tag{2}
+\]
+
+\textbf{Proposed tensor identity.} For every \(\epsilon\) a single maximal minor of the product map \(N_\epsilon\) equals \[
+ \lambda_\epsilon\lambda'_\epsilon H^{L_\epsilon},\qquad
+ L_\epsilon=
+ \sum_{p+q\ne\epsilon}\ \sum_{i=1}^{n_p}\sum_{j=1}^{n'_q}
+                         \min(b_{pi},b'_{qj}).                    \tag{3}
+\] Here \(p+q\ne\epsilon\) is a parity condition. In particular (3) belongs to \(\mathcal I_{1-\epsilon}(C\otimes D)\). We first prove a determinant formula without (1) or (2).
+
+\Needspace{90pt}\subsection{2. The normalization over the fraction field}\label{sum-flags-the-normalization-over-the-fraction-field}
+
+For any of the complexes divide its parity-\(p\) space over the fraction field by the cycles. On this quotient use the volume form given by \(N_p\). On integral basis columns its evaluations are exactly the maximal minors in question. At every height-one prime this volume is primitive, since the differential splits there. The same is true for the tensor product by tensoring the splittings.
+
+In \(C\) write \(s_{pi}\) for a chosen source and \(x_{pi}=d s_{pi}\). Correct \(h\) by a combination of the \(S_0\) to obtain a cycle \(h_*\), possible since \(dS_0\) spans the outgoing image. The \(s_{pi},x_{pi},h_*\) form a basis over the fraction field. Indeed the determinants in the odd and even spaces relative to the original basis are \(\delta_0\) and \(\delta_1\), by expanding along the sources and the extra column. Do the same for \(D\).
+
+For the product source quotient of parity \(\epsilon\) use the following basis, with indices on the slots suppressed.
+
+\begin{itemize}
+\tightlist
+\item
+  Include \(s_p\otimes s'_q\) for \(p+q=\epsilon\).
+\item
+  Include \(s_p\otimes x'_q=x_p\otimes s'_q\) for \(p+q\ne\epsilon\).
+\item
+  Include \(s_\epsilon\otimes h'_*\) and \(h_*\otimes s'_\epsilon\).
+\end{itemize}
+
+The equality in the second line holds modulo cycles by differentiating \(s_p\otimes s'_q\). Each tensor of two elementary pairs has one source class in each parity. A pair with a line contributes just its source class, so the list is a basis.
+
+We claim its volume is \[
+ \big(\lambda_\epsilon\delta_1^{n'_\epsilon}
+              \delta_0^{n'_{1-\epsilon}}\big)
+ \big(\lambda'_\epsilon(\delta'_1)^{n_\epsilon}
+              (\delta'_0)^{n_{1-\epsilon}}\big).                 \tag{4}
+\] To see the normalization, work at any height-one prime. Start with local sources lifting a basis of each saturated image, their images, and a lift of a generator of the free line. These form a local basis. The induced list in the product quotient has unit volume since this construction splits the elementary pairs over the local ring itself.
+
+Passing to our fraction-field basis, the source changes modulo cycles have determinants \(\lambda_0,\lambda_1\) up to local units. The image changes have the same determinants. The change on the homology line has scalar \(\gamma\) up to a unit. Comparing determinants in odd and even parity gives, up to units, \[
+           \delta_0=\lambda_0\lambda_1,\qquad
+           \delta_1=\lambda_0\lambda_1\gamma .
+\] The product list changes by a block triangular matrix. Indeed adding images or line elements to sources can only send a source with a source to later types, and adding images to a line contributes only source with image. Use the order source with source, source with line, source with image. A tensor of two cycles vanishes in the quotient. Thus each source change from \(C\) occurs once per pair of \(D\), and the line terms give the additional factor \(\lambda_\epsilon\gamma^{n'_\epsilon}\). The full contribution from \(C\) is \[
+    (\lambda_0\lambda_1)^{n'_0+n'_1}
+                  \lambda_\epsilon\gamma^{n'_\epsilon}
+       =\lambda_\epsilon\delta_1^{n'_\epsilon}
+                              \delta_0^{n'_{1-\epsilon}}
+\] up to a unit. Interchanging the factors supplies the other contribution. This proves (4) at every height-one prime up to units. The quotient of the two sides is therefore a unit of \(R\) by unique factorization, hence one.
+
+\Needspace{90pt}\subsection{3. Choosing integral columns}\label{sum-flags-choosing-integral-columns}
+
+Keep all the source with source columns and replace \(h_*,h'_*\) by \(h,h'\). This does not change volume since the corrections use only source with source columns. For each \(p+q\ne\epsilon\) form a grid of size \(n_p\) by \(n'_q\). Mark the cells where \(b_{pi}\le b'_{qj}\). Let \(A_j\) be the marked row indices in column \(j\), and \(B_i\) the \textbf{unmarked} column indices in row \(i\). Choose the following actual basis columns of the tensor product, writing \(t_{pi}\) for a slot in \(T_p\). \[
+ \begin{cases}
+   s_{pi}\otimes t'_{qj} &\text{in marked cells},\\
+   t_{pi}\otimes s'_{qj} &\text{in unmarked cells}.
+ \end{cases}
+\] Modulo the retained columns the first choice has coordinates along row \(i\) given by column \(j\) of \((X'_q)^{-1}\). Indeed modulo the sources and the extra element the coordinates of the images \(x'_{qj}\) in the target slots are exactly \(X'_q\). Similarly the second choice has coordinates along column \(j\) given by column \(i\) of \(X_p^{-1}\). No different grid is involved.
+
+Expand the determinant by these groups of columns. A contributing selection partitions the grid between row groups and column groups with exactly the prescribed counts. This partition is unique. Order the columns by decreasing primed label, so each row's marked cells form a prefix. The first column has as many marks as there are rows with nonzero mark count. It must take a mark in each of them. Subtract those counts and repeat. Thus the determinant is the product of the principal inverse minors on the marked cells in each row and on the unmarked cells in each column.
+
+For an invertible matrix \(X\) the principal inverse minor on \(I\) equals \(\det X[I^c,I^c]/\det X\). Indeed replace the columns indexed by \(I\) with the corresponding identity columns, and compute the determinant before and after multiplying by \(X^{-1}\). Hence the factor for this grid is \[
+       \prod_j\frac{\det X_p[A_j,A_j]}{\delta_p}
+       \ \prod_i\frac{\det X'_q[B_i,B_i]}{\delta'_q}.
+\] This also holds for empty row or column groups. All denominators cancel exactly against (4). We have proved the formula with the product of the displayed numerators in place of \(H^{L_\epsilon}\), requiring only the nested choice of marks. Now \(A_j\) uses the weak cutoff \(b_{pi}\le b'_{qj}\) and \(B_i\) the strict cutoff \(b'_{qj}<b_{pi}\). Applying (1) charges the smaller label exactly once per cell. This proves (3).
+
+\Needspace{90pt}\subsection{4. What the product tests retain}\label{sum-flags-what-the-product-tests-retain}
+
+For \(\epsilon=1\) the extra exponent counts pairs of equal target parity with cost the smaller length. For \(\epsilon=0\) it counts pairs of opposite target parity with that cost. These are exactly the corrections to \(c\) and \(B_o-c\) in the \hyperref[note-sum-bars]{Bar-Natan tensor calculation (\S\ref*{note-sum-bars})}. On the dual use the transposed height-one pairs, with negated heights. The selected odd-target source determinant there is the selected row determinant of \(M_0\) here, up to a unit, since \(N_1^*\) has saturated image by §235. Its value is \(\delta_1/\lambda_1=H^{B_e-c}\). The target parities of both factors reverse, preserving the opposite-parity correction. Thus the dual gives the third membership as well.
+
+For the bases coming from the height filtration this argument iterates. Give the tensor product the sum height. In a marked cell the height-one part on \(s\otimes s'\) has target \[
+             t\otimes s'+H^{b'-b}s\otimes t'
+\] with coefficient \(H^b\), and on \(s\otimes t'\) it has target \(t\otimes t'\) with that same coefficient. The first target is a cycle for this part, and the basis change preserves height. Interchange factors in an unmarked cell. Thus the chosen source columns are exactly those of a new height-one Smith basis. All higher jumps remain higher, so (1) holds again. This includes equal labels and unit pairs.
+
+Consequently the separated memberships for sums follow from compatible single-factor witnesses, using the \hyperref[note-sum-weight]{polynomial connected sum convention (\S\ref*{note-sum-weight})}. This argument preserves every monomial test in characteristic two. It makes no assertion that abstract ideal memberships and numerical Smith inequalities alone provide compatible witnesses. In particular, choosing unrelated minors at different cutoffs would leave the determinant expansion in subsection 3 unjustified. The calculation supplies no implication from Jones one to vanishing of the height statistic.
+
+For knot models with the geometric comparison one can instead tensor the filtered complexes and reapply §279. The additional assertion here is (3), which uses compatible minors without requiring such a lift of the product.

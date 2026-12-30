@@ -12,6 +12,8 @@ A separate route concerns the even Maslov part $E$ of polynomial Floer torsion. 
 
 There is also a closed three-manifold formulation. For a knot with Jones polynomial one, the difference of the total reduced plus ranks at slopes $1/2$ and $1$ is twice $\dim E$ by \Sec{odd-cone}. Proving equality of these ranks would therefore suffice. So would showing concentration in a single parity at just one nonzero slope of absolute value less than three. These are targets. We do not know how to deduce either from the ordinary Jones polynomial.
 
+For two copies of a putative counterexample, \Sec{sum-surgery} shows that concentration at \emph{any} finite nonzero slope would suffice. For more copies, \Sec{sum-growth} forces both ranks to grow exponentially with the number of copies. We have no bound from Jones one in the other direction. The numerical comparison in \Sec{sum-cutoffs} cannot create a contradiction simply by tensoring a pair of lists that already satisfies the tests.
+
 The height moment in \Sec{plane-moment} gives a different target, conditional on the comparison in \Sec{weight-lift} and \Sec{weight-colour}. When the second Conway coefficient is zero the proposed bound in \Sec{plane-separate} puts a nontrivial knot at least two units away from zero. The issue is to use the origin of the bars in resolutions of one planar diagram. Even keeping both local supports described in \Sec{plane-charge} allows complete cancellation in the two Euler polynomials.
 
 There is also a homological test on the first implication. By \Sec{cable-balance}, any $K$ with $V=1$ and $J_3\ne1$ forces both sectors of the parallel splitting sequence for successive sums of $K\#(-K)$ to incur exponential costs. These sums are ribbon. The cost can come from even-page arrows, from signed cancellation lost in changing filtrations, or both. At fixed ordinary values other than one even a ribbon assumption does not bound these quantities.
@@ -363,6 +365,11 @@ In \Sec{rank-square}, \texttt{IdealFactor} proves the determinantal identity fro
 \result{Part LXIV}{Two local contributions.}
 \texttt{PointCharge} checks the Hilbert polynomial calculation, the congruence, the diagonal identity and the comparison with \texttt{HeightMoment}. The latter proves the signed sum and bounds given a table of strings, the individual slots, deletions and signed length. \texttt{SplitHeight} uses \texttt{HeightMinors} to separate two selected powers given their local orders. \texttt{CyclicTorsion} proves uniqueness and the exact loss from the cyclic difference equations. \texttt{PlaneKoszul} checks the polynomial calculation and cancellations for the formal example.\par
 The construction from a knot, the local presentations and orders, the proof that the slots count the Bar-Natan lengths, the signed series in \Sec{plane-graded} and the recovery from two weights are written arguments. The proposed lift is needed for the comparison between the two points. It plays no role in the proof of \Sec{plane-graded}.\par\endgroup
+
+\begingroup\raggedright
+\result{Part LXV}{Connected sums and surgery.}
+\texttt{BarPairing} verifies the height calculation and the arithmetic for counting the two kinds of pairs. \texttt{PrefixTensor} checks the prefix inequalities and strictness tests. \texttt{SumParity} proves the concentration test given the parity identifications. \texttt{LayerGrowth} verifies monotonicity and the recurrences for one or both signs in each factor. For the growth rate, \texttt{BarPairing} checks the multiplicative counts and additive correction. The homotopy estimate and limit are on paper.\par
+\texttt{DoubleRank} proves the arithmetic of the bounds $65$ and $81$. In particular \texttt{twenty} assumes the implications from the cyclic presentations and from descent to the squared variables. All chain identifications, the signed series, the compatible minors, the finite module estimates, the surgery projection and the descent itself are paper proofs. No geometric claim here has been checked end to end in Lean.\par\endgroup
 
 \begingroup\raggedright
 \result{Companion to the random crossings section}{The comparison at 43 crossings.}

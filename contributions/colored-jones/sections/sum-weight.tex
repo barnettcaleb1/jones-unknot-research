@@ -1,0 +1,47 @@
+\papersection{Weighted tensor rule}{The two weighted supports under connected sum}{sum-weight}
+The \hyperref[note-plane-graded]{signed moment (\S\ref*{note-plane-graded})} determines how much two knots contribute together to the even part of the polynomial torsion. The correction counts pairs of bars with equal target parity. The corresponding correction to the odd part counts opposite parities. This statement uses only knot Floer theory.
+
+\Needspace{90pt}\subsection{1. Statement and chain convention}\label{sum-weight-statement-and-chain-convention}
+
+Fix \(p,q,n>0\) integral with \(p+q=2n\) and \(t=q/n\). Use \(U=s^p,V=s^q\) and \(G=nM-qA\) as in §280. Write \(h_E(K),h_O(K)\) for the two lower supports at \(t\). Let \(E_r(K),O_r(K)\) count positive Smith bars of length at least \(r\) over \(k[s]\) whose targets have even and odd Maslov parity respectively. Put \[
+             m_r=E_r+O_r,\qquad s_r=E_r-O_r .
+\] Use a prime for a second knot \(L\) and \(\delta f=f(K\# L)-f(K)-f(L)\).
+
+\textbf{Proposed tensor rule.} For each interior rational weight, \[
+ \begin{aligned}
+            n\,\delta h_E &=\sum_{r\ge1}(E_r E'_r+O_r O'_r),\\
+            n\,\delta h_O &=\sum_{r\ge1}(E_r O'_r+O_r E'_r).
+ \end{aligned}
+\] In particular \(p=q=n=1\) gives the correction to \(e=w(E_P)\) of \hyperref[note-rank-hidden]{§236}.
+
+Use the connected sum theorem of \href{https://arxiv.org/pdf/math/0209056v4\#page=43}{Ozsváth and Szabó, Theorem 7.1}, in the two-variable form of \href{https://arxiv.org/pdf/1705.01117v2\#page=26}{Zemke, Theorem 1.1 and Proposition 5.1}. Our knots in \(S^3\) are doubly based and null-homologous with the unique self-conjugate spin-c structure. The filtered Laurent equivalences and homotopies restrict to the polynomial quadrant by \href{https://arxiv.org/pdf/1705.01117v2\#page=7}{Zemke's filtration convention}. For the absolute degrees, the joining cobordism of \href{https://arxiv.org/pdf/1705.01117v2\#page=25}{§5.1 there} has one connecting handle, Euler characteristic \(-1\) and zero second homology. The three dividing arcs cut the pair of pants into two disks. Each grading shift is \(1/2+1-3/2=0\) by \href{https://arxiv.org/pdf/1701.03454v3\#page=4}{Zemke's grading formula, Theorem 1.4}, also for the reverse cobordism. Thus we use the tensor product of polynomial complexes with additive gradings. The homotopy identities persist under substitution on chains.
+
+\Needspace{90pt}\subsection{2. Two bars and the signed moment}\label{sum-weight-two-bars-and-the-signed-moment}
+
+Split each weighted complex into a free line and homogeneous Smith pairs as in \hyperref[note-scalar-origin]{§246.1}. The free line has even parity. A pair \(dx=s^l y\) of target degree \(g\) has source degree \(g+n-l\) and opposite parity. Ignore length-zero contractible pairs.
+
+Tensor with \(dx'=s^d y'\) of target degree \(g'\), taking \(l\le d\). In characteristic two the two arrows have sources \(x\otimes y'\) and \(x\otimes x'\) and targets \[
+           y\otimes y',\qquad
+           y\otimes x'+s^{d-l}x\otimes y',
+\] both with coefficient \(s^l\). This triangular basis change is homogeneous. If the original target signs are \(\epsilon,\eta\), the new signs are \(\epsilon\eta,-\epsilon\eta\) and the target degrees are \(g+g',g+g'+n-d\). Counting all \(l\) powers on each bar, the contribution to the first moment is \[
+          \epsilon\eta\, l(d-n)
+             =\epsilon\eta\big(ld-n\min(l,d)\big).
+\] In particular each \(s_r\) is additive, and for the total length \(T=T_{p,q}\) we have \(\delta T=2\sum_r m_rm'_r\).
+
+Let \(v,v'\) be the free degrees. Their sum is the new free degree. The signed lengths of the individual torsion groups are \(-v,-v'\) by the value at one in §280.2. Thus the two products with a free line contribute \(-2vv'\) beyond the original moments. Summing \(\epsilon\eta ld\) returns \(vv'\). Expanding each minimum by thresholds gives \[
+       \delta M_1=-vv'-n\sum_r s_rs'_r,\qquad
+       \delta\left(M_1+\frac{v(v+1)}2\right)=-n\sum_r s_rs'_r .
+\] Since \(a_2\) is additive by the block sum of Seifert matrices, §280 gives \(n\,\delta(h_E-h_O)=\sum_r s_rs'_r\). On the other hand §233 gives \(2n(h_E+h_O)=T+v\), so \(n\,\delta(h_E+h_O)=\sum_r m_rm'_r\). Adding and subtracting proves the rule.
+
+\Needspace{90pt}\subsection{3. An additive expression and its limits}\label{sum-weight-an-additive-expression-and-its-limits}
+
+Mirroring exchanges the two parities of targets by transposing each arrow and leaves \(h_E\) unchanged by \hyperref[note-rank-square]{§235}. Therefore \[
+  \frac1n\sum_r s_r(K)s_r(L)=h_E(K\# L)-h_E(K\# mL).
+\] The right side gives a continuous piecewise linear extension in \(t\), independent of the denominator. Taking \(L=K\), the tensor rule shows that \[
+                 4h_E(K)-\frac{T_{p,q}(K)+\sum_r s_r(K)^2}{n}
+\] is mirror invariant and additive. This has the same form at \(t=1\) as the height statistic built from Bar-Natan bars. The two lists come from different specializations. No equality between them is used. This additive function is not a concordance invariant. At \(t=1\) either trefoil gives \(-2\) by \hyperref[note-odd-trefoils]{the three-generator complex (\S\ref*{note-odd-trefoils})}, so a trefoil summed with its reverse mirror gives \(-4\) although it is slice.
+
+Even the squared sum alone need not descend to full local equivalence of \textbf{formal complexes}. Add to a free line the complex \[
+      R^2\xrightarrow{\left(\begin{smallmatrix}V&0\\U&V\\0&U\end{smallmatrix}\right)}
+      R^3\xrightarrow{(U^2,\ UV,\ V^2)} R
+\] and its conjugate, with \(R=k[U,V]\). Give the rightmost generator bidegree \((0,0)\), the middle ones \((-3,1),(-1,-1),(1,-3)\) and the first two \((-2,0),(0,-2)\). The complex splits into contractible pairs after inverting either variable by the outside pivots. Give the added pair of complexes the exchange of \hyperref[note-rank-cube]{§238.3}. Inclusion and projection of the line commute with exchange and are inverse on Laurent homology, as required by \href{https://arxiv.org/pdf/1705.01117v2\#page=8}{Zemke, Definition 2.4}. At \(U=V=s\) each copy has two odd bars of length one and one even bar of length two. Thus \((s_1,s_2)=(-2,2)\) gives squared sum eight against zero for the line. This obstruction concerns the algebraic hypotheses alone. It does not exhibit locally equivalent knots with different squared sums.

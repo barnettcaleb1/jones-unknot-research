@@ -99,4 +99,124 @@ Conversely detection implies the first assertion by the transfer theorem. For th
 
 The preceding failure with three tests is repaired by an available change on the closing side. The issue is whether a suitable change can be deduced from the single polynomial, without first recognizing an unknot. Even a solution for this number of bridges would require new input for larger splittings. The separating disk in subsection 4 leaves two solid tori, a step specific to genus two.
 
-\textbf{Provenance and checks.} The \href{https://github.com/barnettcaleb1/jones-unknot-research/blob/e90ce6873f1b00b71f5ad29343093ad261c271f9/archive/claude/g2-proof/build-heegaard/heegaard.md}{November stabilizer discussion, especially Proposition E} separates the action on a line from the action on all matchings. The disk and surgery argument above supplies a geometric test for the line itself. Compare the classification problem for two strings in \href{https://arxiv.org/pdf/2005.08162v2}{Sikora, section 4}. Kwon's conjecture is about the specific bracket invariant. A classification by a different invariant would not answer it. The symmetric matrix calculation is machine checked. The topology and transfer are proposed arguments with internal review only.
+\textbf{Provenance and checks.} Earlier work in this project already implies the transfer without the two-closure bound. Standardize the first tangle and apply \hyperref[note-cup-covers]{the closing-arc argument, subsections 1 and 2 (\S\ref*{note-cup-covers})} to the second. For three pairs it gives four choices of crossing signs. The gain here is the two specified closures of the tangle itself and the geometric test (1). The \href{https://github.com/barnettcaleb1/jones-unknot-research/blob/e90ce6873f1b00b71f5ad29343093ad261c271f9/archive/claude/g2-proof/build-heegaard/heegaard.md}{November stabilizer discussion, especially Proposition E} separates the action on a line from the action on all matchings. The disk and surgery argument above supplies a geometric test for the line itself. Compare the classification problem for two strings in \href{https://arxiv.org/pdf/2005.08162v2}{Sikora, section 4}. Kwon's conjecture is about the specific bracket invariant. A classification by a different invariant would not answer it. The symmetric matrix calculation is machine checked. The topology and transfer are proposed arguments with internal review only.
+
+\Needspace{90pt}\subsection{7. How much of the open vector can one closure supply?}\label{three-tangles-how-much-of-the-open-vector-can-one-closure-supply}
+
+The proof above takes several tests as input. Here we go in the other direction. We produce a common marking for infinitely many simultaneous tests. Specifying the precision in the hypothesis will show exactly why this falls short.
+
+Keep the three bridges. Write \(w=q\) for the closing arcs and \(b=p\) for the reference tangle of subsection 1. In the calculations below rotate the labels one place so \(w=(12)(34)(56)\) and \(b=(23)(45)(61)\). Take \(K=w\cup r\) a knot. In particular the actual matching of \(r\) need not yet be \(b\). Write \(u=-t=-A^{-4}\) and \(S(u)=V_K(-u)\).
+
+\textbf{Proposed simultaneous comparison.} Suppose \(V_K=1\). In fact assume only \[
+ \begin{aligned}
+ S(u)&=1+O((u-1)^5),\qquad S(u)=1+O((u+1)^3),\\
+ |S(\omega)|&=|S(\mathrm i)|=1,\qquad \omega=\exp(2\pi\mathrm i/3).
+ \end{aligned}                                                   \tag{3}
+\] One can move \(r\) by a boundary map extending over \(w\) so its matching is \(b\). In this single marking, for \textbf{every} other exterior \(a\) for which \(a\cup b\) is a knot, \[
+ V_{a\cup r}(t)-V_{a\cup b}(t)\quad\text{is divisible by}\quad
+                  (t+1)^2(t-1)^2.                                \tag{4}
+\] For exteriors with the endpoint matching of \(w\), the power at \(1\) increases to three. The exterior need not be rational. The move of \(r\) is made only once, before choosing \(a\).
+
+\textbf{Input from the plat.} Let \(d=-A^2-A^{-2}\), \(L=u+u^{-1}\), \(z=d^2=2-L\). Use the reduced pairing of the four-closure argument. Let \(p_i\) retain pair \(i\) of \(w\) and reconnect the remaining four points by the other crossingless pairing. The vector of \(r\), including the writhe correction for \(K\), has the form \[
+ v=U w+\sum_i P_i p_i+C b,\qquad B_i=dP_i+C .
+\] The coefficients \(U,B_i,C\) lie in \(\mathbb Z[u^{\pm1}]\). In each state closed with \(w\), a change of smoothing changes the crossing exponent by two and circle count by one. Thus the reduced exponents agree modulo four, in class zero by normalization. The five basis closures contribute respectively \(d^2,d,d,d,1\). This proves the assertion. Counting circles gives \[
+ \begin{aligned}
+ S&=zU+\sum_i B_i-2C,\\
+ \sum_i B_i\bar B_i-L C\bar C&=\frac{z^2-S\bar S}{z-1}.
+ \end{aligned} \tag{5}
+\] Here bar inverts \(u\). Indeed \(w\), \(p_i-w/d\) and \(b-w/z-\sum_i(p_i-w/d)/d\) form an orthogonal basis over the field, with squared norms \(z,z-1,(z-1)(z-2)/z\). The respective coordinates are \(S/z,B_i/d,C\). The original squared norm is \(z\), since \(r\) is a rational tangle and crossings act unitarily. This proves (5).
+
+At \(u=1\) we have \(B_i=C=1\) since \(d=0\). Primes now denote derivatives in \(u\). Then \(\sum B_i'(1)=2C'(1)\) by (3) and the double zero of \(z\). A positive twist on cup \(i\), divided by its eigenvalue on \(w\), fixes \(B_i\) and multiplies \(C\) and both other entries by \(u^{-1}\). This follows by projecting onto the span of \(w,p_i\) with the cup-cap divided by \(d\). Consequently all shifts \[
+               B_i\mapsto u^{a_i} B_i,\quad C\mapsto u^c C,
+               \qquad \sum a_i=2c
+\] are available, with twist exponents \(a_i-c\). Use the unique shifts making these four derivatives zero. Call the result centered. Normalizing any move extending over \(w\) to preserve its closing row implements precisely the writhe correction because the knot is unchanged and \(S\) is nonzero.
+
+\Needspace{90pt}\subsection{8. The two ends of the centering calculation}\label{three-tangles-the-two-ends-of-the-centering-calculation}
+
+At \(u=-1\) choose \(A=\mathrm i\). Choose the spin basis with an antisymmetric cup. Starting from a symmetric cup with equal off-diagonal entries, change the sign of the second basis vector at every even position. Each crossingless arc joins opposite parities, so this gives the antisymmetric tensor up to sign on each arc. Modulo a scalar each crossing is an ordinary transposition of spin factors. Indeed the cup-cap is twice the projection onto the antisymmetric line, hence identity minus transposition. Thus the vector is, up to scale, the tensor of antisymmetric pairs for the endpoint matching. Since closure with \(w\) is a single cycle, after contracting the \(w\) pairs to three vertices the matching is a triangle. Swaps inside the cups put it in position \(b\). Then \(S(-1)=1\) fixes the scale. Undoing those swaps shows \(B_i(-1),C(-1)\) are signs. Centering makes them positive since each entry is one modulo \((u-1)^2\). Thus \(v=b\) at this point by (5). This forces the actual matching to be \(b\). For instance a matched pair of spin factors is antisymmetric, whereas two factors from different pairs have reduced density matrix \(I/4\).
+
+Also \(U'(-1)=0\). Represent \(r\) by a braid acting on \(b\). Its permutation preserves the matching \(b\), so after multiplying on the input side by cup swaps and exchanges of whole pairs it is pure. This changes only the framing scalar. A pure braid is a product of conjugates of crossing squares and their inverses, by imposing the symmetric group relations. At \(A=\mathrm i\) the derivative of each factor on \(b\) is in the span of \(b\) and a transposition applied to \(b\), by differentiating the crossing square, which is scalar there. A transposition leaves at least one pair of \(b\) intact. On the other four ends the antisymmetric tensor relation expresses the result using \(b\) and the corresponding \(p_i\). The change of the loop value has zero derivative here, and the matching basis is independent by the norms in subsection 7. Thus no \(w\) coefficient occurs at first order. In particular \[
+                 \sum_i B_i'(-1)=2C'(-1).                         \tag{6}
+\]
+
+At \(\omega\) the four squared absolute values in (5) sum to four. These are nonzero integer norms since each entry is one modulo \((\omega-1)^2\). Each entry is therefore an Eisenstein unit and the congruence forces one. At \(\mathrm i\) the three \(B_i\) have squared absolute values summing to three. Again none vanishes. Of the Gaussian units only one is congruent to one modulo \((\mathrm i-1)^2(\mathrm i+1)\), of norm eight. The extra factor follows from the value at \(-1\). Factoring by the distinct monic cyclotomic polynomials gives \[
+ B_i-1=(u^4-1)(u^3-1)f_i,\qquad C-1=(u^2-1)(u^3-1)f
+\] with integral Laurent quotients. Write \([h^j]\) for extraction after \(u=e^h\). Define \[
+ x_i=[h^2]B_i/12=f_i(1),\qquad y_i=B_i'(-1)/8=f_i(-1),
+ \qquad Z=[h^3](2C-\sum B_i).
+\] In particular \(x_i\equiv y_i\pmod 2\). The quadratic term of (5) gives \([h^2]C=6\sum x_i\) because the right side agrees with \(3-L\) through degree four.
+
+\Needspace{90pt}\subsection{9. Removing the mixed error}\label{three-tangles-removing-the-mixed-error}
+
+Pass one closing cup through its neighbor by \(\sigma_2\sigma_1\sigma_3^{-1}\sigma_2^{-1}\), rightmost first, or rotate the labels by two places. See \href{https://www.stephentawn.info/files/Hilden.pdf\#page=12}{Tawn, pp.~1288--1289}. The first pass swaps the labels 1 and 2. Following the old label 1, it acts on \((B_1,C)\) by \[
+ Q=\begin{pmatrix}
+ -(1+L)&L(1+u^{-1})\\
+ -(1+u)&1+L
+ \end{pmatrix}.
+\] The other two entries follow their labels unchanged. Indeed \(e_2\) sends \(w,p_3,p_1,p_2,b\) to \(p_3,dp_3,b,b,db\) respectively. Thus the crossing \(I+A^{-2} e_2\) adds \(u(B_1+B_2-LC)/(1-u)\) to \(B_1,B_2,C\). For the inverse invert \(u\). Between these two operations multiply \(B_1,B_2\) by \(u,u^{-1}\) respectively, obtaining the displayed matrix. The span of \(w,p_3\) is fixed by the pass since the middle operation fixes it pointwise and \(e_2\) preserves it. Its orthogonal complement is preserved, which fixes the remaining coordinate \(B_3\).
+
+Write \(D_n=\operatorname{diag}(u^{2n},u^n)\) on the tracked pair. This is an available shift leaving the other \(B\) entries unchanged. The centered pass is \[
+                         F_n=D_{n+1} Q D_n .
+\] This covers arbitrary intervening cup twists followed by recentering. Only the relative exponent of the selected \(B\) and \(C\) matters, since common phases on the pair commute through \(Q\) and the remaining shifts follow the labels. For clarity the output on \(B=B_i,C\) is \[
+ \begin{aligned}
+ B^*&=-u^{4n+1}(1+u+u^2) B+u^{3n}(1+u+u^2+u^3) C,\\
+ C^*&=-u^{3n+1}(1+u) B+u^{2n}(1+u+u^2) C .
+ \end{aligned}                                                     \tag{7}
+\] The first derivatives at one are zero. With \(s=\sum_{j\ne i}x_j\) this gives \[
+ \begin{aligned}
+ x_i^*&=-x_i+2s-n(n+1)/2,\qquad y_i^*=y_i-\lceil n/2\rceil,\\
+ Z^*&=Z+2n(n+1)(2n+1).
+ \end{aligned}                                                     \tag{8}
+\] For the cubic term, multiplying \(1+P h^2+R h^3+\cdots\) by \(u^j\) gives third derivative \(j^3+6jP+6R\) at \(h=0\). The terms in \(P\) cancel in the combination \(2C^*-B^*\). At \(-1\) the four consecutive exponents on \(C\) cancel its derivative and supply \(2(-1)^n\) to the derivative of \(B^*\). This explains the ceiling for either sign of \(n\).
+
+Use \(F_n\) followed by \(F_0\) on the same tracked coordinate, using the inverse pass to undo the label exchange if needed, since \(Q^2=I\). Denote this two-pass operation by \(T_n\). Its increments in \((x_i,y_i,Z)\) are \[
+ T_1:(1,-1,12),\qquad T_{-2}:(1,1,-12),\qquad T_2:(3,-1,60).
+\] The increments add even though we do not assert that the moves commute on the actual tangle. The parity of \(x_i-y_i\) lets us clear each pair by \(T_1,T_{-2}\) and their inverses. In particular after this operation all three single-twist tests agree to low order. This is insufficient for a statement about arbitrary exteriors because \(U\) in (5) has a denominator with a double zero.
+
+We now show that \(48\) divides the remaining \(Z\). Write \(D=(u^2-1)^2(u^3-1)\). From \(x_i=y_i=0\), (6) and the quadratic norm relation, \[
+ B_i-1=(u^2+1)D g_i,\qquad C-1=D c
+\] for integral Laurent polynomials \(g_i,c\). Indeed each previous quotient vanishes at both signs. Set \(g=\sum g_i\). Since \(D(e^h)=12h^3(1+7h/2+O(h^2))\), \[
+ Z=24(c(1)-g(1)),\qquad
+        9g(1)+2g'(1)=7c(1)+2c'(1).                                 \tag{9}
+\] The second identity is the fourth-order coefficient of (5). Products of errors begin in order six and \(L=2+O(h^2)\). In particular \(g(1)\) and \(c(1)\) have the same parity. The word using \(T_2\) once, \(T_1\) inversely twice and \(T_{-2}\) inversely once changes only \(Z\) among these seven integers, by \(48\). Repeating it or its inverse clears \(Z\).
+
+\Needspace{90pt}\subsection{10. Closing and lifting}\label{three-tangles-closing-and-lifting}
+
+We now have \(B_i-1,C-1=O(h^3)\) at \(u=e^h\), and \(2C-\sum B_i+1=O(h^5)\) since (9) also kills its fourth coefficient. Consequently \(U=O(h^3)\) by (3) and (5), and \(P_i=O(h^2)\) since \(d\) has a simple zero on each branch over \(u=1\). At \(u=-1\) we have \(B_i-1,C-1=O((u+1)^2)\) and \(d\) is a unit. Thus the entire five-entry vector \(v-b\) vanishes through first order at both signs.
+
+Closing against any fixed tangle gives Laurent rows, so the same conclusion holds before adjusting the common framing. After the two writhe corrections there could be a relative signed monomial in \(A\). At \(A=\mathrm i\) the two knots have Jones value one and derivative zero. Therefore the monomial has value one and zero derivative there and is identically one. If the exterior has matching \(w\), its row at \(A=\mathrm i\) is proportional to that of \(w\) by the transposition argument. This also follows for an arbitrary exterior since switching a crossing at this specialization multiplies the bracket by minus one. Crossing changes reduce the tangle to the standard matching by taking the arcs in order, each descending and above all later ones. The constant term of the exterior row applied to \(v-b\) is then proportional to \(S-1\), which has order at least three at \(u=-1\). Its positive-order terms multiply a vector of order at least two. This proves (4) with the extra order.
+
+\textbf{A consequence in the double cover.} Put independent full twists on the three disjoint boundary intervals joining the \(b\) pairs. The reference closures remain unknots and the exterior matching remains \(w\). Thus all the resulting knots have determinant one, \(V'(-1)=0\) and \(V''(1)=0\). They have the same signature as \(K\). Indeed a unit change of one twist number requires at most one crossing change, which changes signature by at most two by the rank-one change of a symmetrized Seifert matrix. Each such matrix is even unimodular and its signature is divisible by eight by \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/vdb.pdf}{van der Blij's lemma}. Hence all the double covers have the same Casson invariant by \href{https://arxiv.org/pdf/math/9811021v1\#page=2}{Mullins' formula in Garoufalidis, Theorem 1 and Remarks 1.1, 2.2}. Inverting the Jones variable does not affect the vanishing used here. The common Casson invariant need not be assumed zero.
+
+The three lifted intervals give a link in the integral homology sphere \(\Sigma_2(K)\) with its surface framings. A half twist lifts to a Dehn twist since the branched cover of a two-point disk is an annulus. Squaring downstairs gives a boundary twist lifting to twists on both ends of this annulus, hence two core twists. The filling slopes for full twists are consequently \(\mu_i+2n_i\lambda_i^{\,F}\) for all integers \(n_i\), up to signs of the parameters. Here \(\mu_i\) is a meridian and \(\lambda_i^{\,F}\) the surface push-off. Cutting the surface and retwisting carries the normal meridian across the twisting annulus once, adding the stated multiple of the push-off.
+
+Let \(M\) record the pairwise linking numbers and the diagonal framings. Abelianizing the filling relations in the meridian basis gives \[
+              |\det(I+\operatorname{diag}(2n_i) M)|=1 .
+\] A bounded polynomial on the integer lattice is constant by fixing all but one variable in turn. Its constant term is one. Single and pair coefficients force \(M_{ii}=0\) and \(M_{ij}^2=0\) by symmetry. Thus the link is algebraically split and the surface longitudes have framing zero even after the indicated fillings on other components. Indeed these longitudes are zero in exterior homology before any fillings. In every such partial filling, each remaining component has symmetrized Alexander polynomial satisfying \(\Delta''(1)=0\). Compare no surgery with \(1/2\) surgery on it, using equality of Casson invariants and \href{https://arxiv.org/pdf/1507.04705v1\#page=4}{Lidman and Sivek, equation (2.1)}. The new ambient manifold before the comparison is still an integral homology sphere. These are assertions about the lifts, with no inference that they bound disks.
+
+\Needspace{90pt}\subsection{11. What cannot be repaired while preserving the comparison}\label{three-tangles-what-cannot-be-repaired-while-preserving-the-comparison}
+
+For \(S=1\) let \(V_i\) be the Jones polynomial after a positive full twist at the \(b\) pair retained by \(p_i\). Then \[
+ V_i(t)-1=\frac{t^3-1}{t^2(1+t)}(B_i(-t)-1),\qquad V_i'(-1)=-24x_i .
+\] Indeed the turnback row is \(p_i\) and \(d\langle p_i,v\rangle=1+(z-1)B_i\). The crossing square is \(A^2 I+(1-t)e\) and acts on the reference cup by \(A^{-6}\). This yields the formula with the reference writhe correction.
+
+Suppose all three derivatives vanish. By (8), a single centered pass retaining this property has \(n=0\) or \(-1\). Both operations fix \((1,1)\) exactly by (7) and are invertible. Thus a sequence of centered passes, cup shifts with recentering and cyclic relabelings that keeps all three derivatives zero after every pass cannot take a vector different from \(b\) to \(b\). The example in \hyperref[note-signature-shift]{the signature argument, subsection 8 (\S\ref*{note-signature-shift})} has exactly this defect. Require agreement of the open operator through order five at both signs there. The initial vector is already centered and all three derivatives vanish, yet the omitted test fails exactly. The underlying knot is an unknot and reversing the original motion repairs the presentation. This rules out the requirement of maintaining those derivatives throughout the indicated elementary moves. It does not obstruct arbitrary paths or simultaneous changes.
+
+\textbf{No bounded number of passes.} Even allowing the derivatives to change, no uniform number of elementary passes suffices to get just one additional exact test. For each bound there is a centered presentation of the unknot satisfying (4) with the additional order for matching \(w\). No word within the bound makes even one of the three \(V_i\) equal to one in the final centered marking. Count passes of subsection 9 in either direction, with arbitrary cup twists and cyclic relabelings free.
+
+Exact equality gives \(B_i=1\) by canceling the nonzero factor \textbf{as a rational function}. Only then specialize \(u=\xi=\exp(\pi\mathrm i/3)\). The prefactor itself vanishes here, so evaluating \(V_i\) would impose no constraint. At this point all changes within the bound act on \((B_1,B_2,B_3,C)\) by a finite set of invertible matrices. Indeed the index in (7) matters only modulo six. Thus there is a finite list of nonzero linear rows on these four coordinates. It suffices to avoid absolute value one on every row.
+
+Starting at \(b\), we do this while retaining \(x_i=y_i=Z=0\) in the constructed presentation. On each tracked pair use \[
+                 P=F_0^2,\qquad R=F_3 P F_3^{-1}.
+\] Both preserve all seven integers by (8), since \(F_0^2\) acts identically on them. For each selected label use the pass swapping it with its cyclic successor, alternating the raw pass and its inverse with appropriate shifts. The tracked block is \(Q^{-1}=Q\) on the way back, and \(F_n^{-1}=F_{-n-1}\). Both words have even length, restoring the labels.
+
+At \(\xi\) let \(a=1-2\xi\) and \(E=\operatorname{diag}(1,-1)\). From (7), \[
+ F_0=I+a\begin{pmatrix}1&-1\\1&-1\end{pmatrix},\qquad
+ F_3=E F_0 E .
+\] Hence \(P-I\) and \(R-I\) have square zero. For \(e=(1,1)^t\) and \(f=(1,-1)^t\) direct multiplication gives \[
+ (R-I)e=-8a^2(e+2af),\qquad (P-I)(R-I)e=-64a^4 e.
+\] These two vectors span the pair. Apply \(P^{m_i}R^{n_i}\) successively on the three tracked pairs, with independent integer exponents. The four entries are polynomials in these six integers at the chosen point. Every nonzero linear row on them is nonconstant. Indeed choose a pair on which it does not vanish identically and set all other exponents to zero. Its coefficients of \(n_i\) and \(m_i n_i\) cannot both vanish by the spanning calculation.
+
+For each row its squared absolute value minus one is therefore a nonzero real polynomial, by taking the highest homogeneous part. The product for the finite list is nonzero and so cannot vanish on the entire integer grid. Choose a point where it does not vanish. The resulting unknot presentation has the claimed property. This is a lower bound on the cost of changing a presentation, with no assertion about a minimum over presentations of a knot.
+
+\textbf{Scope.} The simultaneous comparison is obtainable from one closed polynomial using actual moves. But (3) is finite information. The prime knots of nonzero signature in \hyperref[note-signature-shift]{the same argument, subsection 1 (\S\ref*{note-signature-shift})} can meet (3), so even the resulting family of comparisons and surgery constraints cannot force zero signature. A proof of detection still needs a use of the exact Laurent identity that distinguishes those examples. The arithmetic of (7)--(9) is checked in Lean from the two rows and the displayed norm coefficient. The topology, the norm identity, divisibility and realization of the moves are paper arguments.

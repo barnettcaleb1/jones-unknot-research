@@ -1,0 +1,58 @@
+\papersection{Two Fitting ideals}{Two Fitting ideals for the Upsilon function}{rank-fitting}
+The \hyperref[note-rank-mirror]{mirror calculation (\S\ref*{note-rank-mirror})} at \(U=V\) extends to all positive integral weights. It gives a formula for the concordance function of Ozsváth, Stipsicz and Szabó using two ungraded finite-length modules with their two variable actions. The geometric input is still the \textbf{full} polynomial complex on the knot and on its mirror. The two-variable torsion generally contains much more information than an ordinary Alexander polynomial.
+
+\Needspace{90pt}\subsection{1. Statement}\label{rank-fitting-statement}
+
+Use \(R=k[U,V]\) over \(k=\mathbb F_2\), and write \(B_K\) for the torsion submodule of \(H(C(K))\) as in §232.2. Put \[
+ \mathfrak a_K=\operatorname{Fitt}_0^R(B_K),\qquad
+ h_K(t)=\min_{U^i V^j\in\mathfrak a_K}\big((2-t)i+tj\big),
+ \quad 0\le t\le2 .
+\] We use the lower support function, taking a minimum. If \(B_K=0\) its ideal is the unit ideal and \(h_K=0\). This is the Fitting ideal of the \textbf{torsion}, distinct from the ideal describing the torsion-free quotient in \href{https://arxiv.org/pdf/1810.05125v2\#page=7}{Alishahi and Eftekhary}.
+
+\textbf{Proposed formula.} With \(mK\) the mirror, \[
+                        \Upsilon_K(t)=h_K(t)-h_{mK}(t).        \tag{1}
+\] For \(t=q/n\) strictly between zero and two, put \(p=2n-q\), and let \(T_{p,q}\) be the dimension over \(k\) of the torsion in the homology of \(C(K)\) after \(U=s^p,V=s^q\) over \(S=k[s]\). We also obtain \[
+                       T_{p,q}/n=h_K(t)+h_{mK}(t).            \tag{2}
+\] This is total length, counting every positive Smith exponent with its full value. At \(p=q=1\) the two functions on the right evaluate to the two kernel dimensions of §232.
+
+\Needspace{90pt}\subsection{2. Specializing a monomial presentation}\label{rank-fitting-specializing-a-monomial-presentation}
+
+Choose a finite bigraded presentation of \(B_K\). If there are \(b\) generators, its size-\(b\) minors generate \(\mathfrak a_K\). Every term in a given minor has the same bidegree. Since \(U,V\) have independent degrees, a nonzero minor is a monomial. The ideal contains powers of both variables, for instance by including the relations killing each generator by sufficiently large pure powers. Thus \(h_K\) is a minimum of finitely many affine functions, concave with both endpoint values zero. The exchange isomorphism interchanges \(U,V\), so \(h_K(2-t)=h_K(t)\).
+
+By \href{https://stacks.math.columbia.edu/tag/07Z6}{base change of Fitting ideals, Stacks Project, Lemma 15.8.4(3)}, or by using the same presentation after substitution, we have \[
+          w_{p,q}:=\dim_k(B_K\otimes_R S)=n h_K(q/n) .         \tag{3}
+\] Indeed the left side is the order in \(s\) of the zeroth Fitting ideal by Smith reduction, since the module is killed by a power of \(s\). Distinct minors of the same weight cannot cancel in the minimum. We have specialized an ideal, with all its generators retained.
+
+We next show that this number measures a kernel even when \(S\) is not a quotient of \(R\). As a \(k[U]\)-module, \(S\) has basis \(1,s,\ldots,s^{p-1}\). Let \(M_q\) be the matrix of multiplication by \(s^q\) in this basis. The relations of \(S\) over \(R\) have a free resolution of length one with matrix \[
+                            F=V\,1_p+M_q .
+\] The cokernel is \(S\) because the relations eliminate every positive power of \(V\), leaving exactly the displayed free \(k[U]\)-basis. The determinant is monic in \(V\), so \(F\) is injective on \(R^p\). This argument allows a common factor of \(p,q\).
+
+Write \(L=H(C(K))\). The kernel of \(F\) on \(L^p\) lies in \(B_K^p\), since \(L/B_K\) embeds into \(R\). On \(B_K^p\) it is a square map of finite-dimensional vector spaces, so its kernel dimension equals its cokernel dimension, namely \(w_{p,q}\). This equality counts dimensions without grading shifts. We keep those shifts for the remaining calculation.
+
+\Needspace{90pt}\subsection{3. The free degree and the count}\label{rank-fitting-the-free-degree-and-the-count}
+
+Use the integral grading \(G=nM-qA\), in which the differential lowers degree by \(n\) and \(U,V\) lower it by \(p,q\), respectively. The substituted complex is the rational modified complex of \href{https://arxiv.org/pdf/1407.1795v3\#page=13}{Ozsváth, Stipsicz and Szabó, §3 and Proposition 4.2} with all gradings multiplied by \(n\). Indeed a disk at the two points with multiplicities \(n_w,n_z\) acquires exponent \(p n_w+q n_z\) of \(s\). The top degree of the free quotient is \[
+                            v=n\Upsilon_K(q/n)
+\] by their Definition 3.6 and \href{https://arxiv.org/pdf/1407.1795v3\#page=18}{Proposition 4.9}. If the denominator was enlarged, extension along a power substitution is free and scales all degrees and lengths by the same factor.
+
+For a graded vector space write its series using \(z^{-G}\). Put \(D_p(z)=1+\cdots+z^{p-1}\) and let \(\mathcal L(z)\) denote the series of \(L\). By §232.2, \[
+             \mathcal L(z)=\frac1{(1-z^p)(1-z^q)}+P(z)
+\] for a Laurent polynomial \(P\). The unshifted grading of the ideal is necessary here.
+
+Tensor the resolution of §233.2 with \(C(K)\). It remains exact on chain modules. The target of \(F\) has shifts \(i=0,\ldots,p-1\) in the row index \(-G\), its source shifts \(i+q\). The relation is homogeneous since \(V s^i=s^{i+q}\). Let \(A(z)\) be the series of the kernel on homology including the source shifts. It is finite with \(A(1)=w_{p,q}\). The cokernel on homology contributes \((1-z^q)D_p(z)\mathcal L(z)+A(z)\). The connecting map raises the row index by \(n\), contributing \(z^{-n}A(z)\). Thus the full specialized homology has series \[
+ \begin{aligned}
+      (1-z^q)D_p(z)\mathcal L(z)+(1+z^{-n})A(z)
+        =\frac{1}{1-z}+(1-z^q)D_p(z)P(z)+(1+z^{-n})A(z).
+ \end{aligned}                                                \tag{4}
+\] In particular the rank is one. The same series is \(z^{-v}/(1-z)\) plus the finite torsion polynomial. Subtract \(1/(1-z)\) on both sides and evaluate at one. The result is \[
+                         T_{p,q}+v=2 w_{p,q}.                 \tag{5}
+\] Equivalently, summing the cokernel differences over a sufficiently large row interval leaves just the last \(q\) rows of the target and the two kernel totals. The last \(q\) rows have the same sum as the corresponding cutoff count of \(k[s]\), by the first term of (4). The starting degree of the actual free line adds \(v\) to that count.
+
+The mirror has the same torsion length. Reversing the diagram dualizes the two-variable complex, allowing interchange of the two basepoints, which exchange symmetry removes. Concretely the disk matrices are transposed with the basepoints retained, as in \href{https://arxiv.org/pdf/math/0209056v4\#page=18}{knot Floer duality}. Over \(k[s]\) the nonzero Smith factors of the differential give the torsion factors of its homology because the image is free. Transposition preserves them. The free degree changes sign by \href{https://arxiv.org/pdf/1407.1795v3\#page=3}{Proposition 1.9 of Ozsváth, Stipsicz and Szabó}. Applying (5) to the mirror, then adding and subtracting proves (1) and (2) at interior rational points by (3). Continuity, their Proposition 1.4, proves (1) on the closed interval.
+
+\Needspace{90pt}\subsection{4. A polygon identity}\label{rank-fitting-a-polygon-identity}
+
+Take the ideal \(\mathfrak d\) of maximal nonzero minors of the polynomial differential of \(C(K)\), using the unit ideal at rank zero. Its minors are monomials for the same grading reason as before, allowing the common degree shift of the differential. The rank is unchanged after each positive specialization. Its least weight is therefore \(T_{p,q}\) by the cokernel argument above. Consequently \[
+                 \mathcal N(\mathfrak d)
+                 =\mathcal N(\mathfrak a_K)+\mathcal N(\mathfrak a_{mK}),
+\] where \(\mathcal N\) is the convex hull of exponents plus the positive quadrant and the sum is Minkowski addition. Indeed all positive rational lower supports agree by (2), hence so do all nonnegative supports by continuity. They determine these closed convex sets by separation, since a linear functional bounded below on either set has nonnegative coefficients. The argument claims no equality of the original ideals.

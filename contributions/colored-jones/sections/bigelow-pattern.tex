@@ -1,0 +1,120 @@
+\papersection{A fixed Jones multiplier}{A fixed multiplier for the Jones polynomial}{bigelow-pattern}
+\emph{There is a single operation that takes every nontrivial knot to a prime satellite above it in ribbon concordance and multiplies its Jones polynomial by a fixed factor. An arbitrary amount of twisting is invisible to the polynomial. The key is a pattern which needs three passages through the solid torus but has exactly the same effect on the ordinary Jones polynomial as tying a fixed knot into one passage.}
+
+\Needspace{90pt}\subsection{1. Statement}\label{bigelow-pattern-statement}
+
+Use \(t=A^{-4}\) and \(V_U=1\) for the unknot \(U\). A pattern is a knot \(P\) in a solid torus \(V\). Write \(P_n(J)\) for its insertion on a knot \(J\) with integer framing \(n\) relative to the preferred longitude. Equivalently, twist the solid torus \(n\) times along a meridian disk before the zero-framed insertion. Wrapping is the minimum geometric intersection with a meridian disk, and winding is the absolute algebraic intersection.
+
+\Needspace{58pt}\textbf{Theorem.} There is an explicit pattern of winding one and wrapping three and an explicit Laurent polynomial \(F\) such that, for every knot \(J\) and every integer \(n\), \[
+                       V_{P_n(J)}(t)=F(t)\,V_J(t).
+\] There is a ribbon concordance from \(J\) to \(P_n(J)\) with just one birth and one saddle. For nontrivial \(J\) every \(P_n(J)\) is prime. For \(J=U\) all are prime ribbon knots.
+
+The multiplier is the polynomial of a ribbon knot. It has \[
+  F(t)=-t^{-61}+\cdots-2t^{62},\qquad F(-1)=F(1)=1,
+  \qquad F'(1)=F''(1)=0.
+\] Thus the Jones span is \textbf{123} on the unknot inputs. They are all prime by \href{https://doi.org/10.1090/S0002-9947-1990-0968881-9}{Bleiler--Eudave-Muñoz}. A composite one-band ribbon knot has a nontrivial two-bridge summand, impossible at determinant one. In particular this is no counterexample to Jones detection. For nontrivial companions primeness uses \hyperref[note-bigelow-prime]{the topology of the three-point cut (\S\ref*{note-bigelow-prime})}.
+
+\textbf{Precedent.} \href{https://arxiv.org/pdf/2609.11084v2\#page=1}{Qiuyu Ren, Theorem 1.2 and §2.2} disproves the wrapping number conjecture with an annular knot of wrapping four and annular degree at most two. Ren uses the six-strand Burau example of \href{https://arxiv.org/pdf/math/9904100\#page=7}{Stephen Bigelow, pp.~403--404}. We use Bigelow's \textbf{five}-strand example. The extra operation here is to conjugate a single crossing, retaining a one-band description while destroying the geometric simplification of a cut. The odd wrapping is important. A knot whose annular degree is one has only the core term in the annular skein.
+
+\Needspace{90pt}\subsection{2. The diagram}\label{bigelow-pattern-the-diagram}
+
+Use a vertical cylinder, with all points in a row on each end disk. Multiply by stacking with the left factor on top. The crossing \(\sigma_i\) is the positive braid crossing on positions \(i,i+1\) with the left strand over the right when read from the top. We use bracket \(AI+A^{-1}e_i\), where \(e_i\) pairs those positions horizontally at each end.
+
+Use the commutator \([x,y]=xyx^{-1}y^{-1}\), with \[
+\begin{aligned}
+ u&=\sigma_3^{-1}\sigma_2\sigma_1^2\sigma_2\sigma_4^3\sigma_3\sigma_2,\\
+ v&=\sigma_4^{-1}\sigma_3\sigma_2\sigma_1^{-2}\sigma_2
+                 \sigma_1^2\sigma_2^2\sigma_1\sigma_4^5,\\
+ x&=u^{-1}\sigma_4u,\qquad
+ y=v^{-1}(\sigma_4\sigma_3\sigma_2\sigma_1^2\sigma_2\sigma_3\sigma_4)v,\\
+ \beta&=[x,y],\qquad W=\beta\sigma_2\beta^{-1}.
+\end{aligned}
+\] Here \(\beta\) is the displayed five-strand commutator in \href{https://arxiv.org/pdf/math/9904100\#page=7}{Bigelow, p.~403}. For reproducibility we have used the displayed expression, whose direct expansion before cancellation has \(2(21+40)=122\) letters. The length count printed below it is 120. No minimal length or faithfulness result is needed in the verification.
+
+Connect the bottom positions 1 and 2 of \(W\) by a short arc. Keep bottom positions 3, 4 and 5 as the lower face. Join the top positions 4 and 5 by another short arc. On the three remaining top positions stack the braid \(\sigma_1\sigma_2\). Call this three-point cut \(T\). Identify its two faces in order with no further twist to obtain \(P\).
+
+\textbf{Connectivity.} The braid \(y\) is pure, hence \(\beta\) is pure. The positions of \(W\) are interchanged only at 2 and 3 in its permutation. From the top the collar puts labels \(2,3,1\) at the first three inputs to \(W\). At its bottom we therefore see \(2,1,3,4,5\) with 4 and 5 joined above. The bottom short arc now joins labels 2 and 1. Thus \(T\) has top pair \(12\), bottom pair \(23\) and one through strand, giving a knot on annular closure. The seam signs can be taken to be \((+,-,+)\), so the winding is one.
+
+\textbf{One band in the solid torus.} Smooth the displayed middle \(\sigma_2\) straight. The remaining \(\beta\beta^{-1}\) cancels. Now strand 1 of the collar passes over both strands of the same turn, so a Reidemeister II move leaves \(e_2\). Its annular closure consists of the core and a split trivial circle in a ball. The reverse saddle is an embedded half-twisted band joining the two components. One birth and this saddle give an annulus from the core to \(P\) in \(V\times I\). It is a ribbon concordance, and inserting the movie into any framed tube gives the claimed concordance in \(S^3\times I\).
+
+\Needspace{90pt}\subsection{3. Two different roles of the cut}\label{bigelow-pattern-two-different-roles-of-the-cut}
+
+Use the ordinary Temperley--Lieb skein over \(\mathbb Q(A)\) with circle \(d=-A^2-A^{-2}\). A three-to-three diagram has a unique expansion on the five planar matchings \[
+                 I,\quad e_1,\quad e_2,\quad e_1 e_2,\quad e_2 e_1 .
+\] Let \(h\) be the coefficient of \(I\). Let \(M\) be the matrix of the diagram acting from below on the two-dimensional space of one-to-three planar states, ordered by the top pair \(12,23\). The following elementary test is useful whenever there are three intersections.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(h=0\) the absolute annular bracket is exactly \((\operatorname{tr}M)z\), with \(z\) the framed core. Indeed the last four basis closures are \(dz,dz,z,z\), respectively. Their matrices have traces \(d,d,1,1\), by adjoining the lower cup. The identity matching, which would close to \(z^3\), is absent.
+\item
+  If \(\det M\ne0\) and the closure is a knot, the wrapping is three. Otherwise it would be one by parity. By the meridional disk lemma in subsection 5 below the given cut would then have a separating disk intersecting the tangle once. This gives a factorization through one strand, by straightening that disk in the cylinder. The induced map on the two-dimensional space would factor through the one-dimensional space of one-to-one states. Its determinant would vanish.
+\end{itemize}
+
+For this \(T\) we have \textbf{both} \[
+              h=0,\qquad
+     M\bmod(101,A-2)=
+        \begin{pmatrix}70&93\\7&53\end{pmatrix},\qquad
+              \det M\bmod(101,A-2)=29 .
+\] The reduction is legitimate because the matrices use only Laurent polynomials. In particular \(\det M\) is nonzero over \(\mathbb Q(A)\). The calculation at a residue field serves solely as a nonvanishing certificate. The zero in the first assertion is over the entire Laurent ring.
+
+\textbf{Reason for the zero.} On the five-to-three partial matchings with one cup, modulo states with fewer than three surviving strings, the braid representation divided by \(A\) per positive crossing is reduced Burau in the usual rescaled fork basis. This is the same identification as in \href{https://arxiv.org/pdf/2609.11084v2\#page=3}{Ren, §2.2} with one fewer strand. In the basis indexed by the cup position, \(e_i\) sends the matching at \(i\) to \(d\) times itself, either adjacent cup to the cup at \(i\), and all others to zero. Thus the normalized generator is \(I+A^{-2}e_i\). By Bigelow's kernel identity the action of \(W\) on these states is just that of \(\sigma_2\). The bottom cup starts at position 1. Only positions 1 and 2 can then occur. Both die on contraction at positions 4 and 5 because two remaining through strands are joined. This computes \(h\). The direct verification in §4 makes the calculation independent of the choice of Burau conventions.
+
+The determinant detects the geometric failure to factor through one strand.
+
+\Needspace{90pt}\subsection{4. Reproducing the certificate}\label{bigelow-pattern-reproducing-the-certificate}
+
+The planar matching calculation \texttt{checks/bigelow-cut.py} needs only integer arithmetic. Start with one of the three possible test columns below. A negative label is a surviving string to the bottom. A positive entry at position \(j\) records the partner of \(j\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(h\) start at \((-1,-2,-3)\). For \(M\) start at \((2,1,-1)\) and \((-1,3,2)\) in that order.
+\item
+  Prepend the pair \((2,1)\), adding two to the old positive entries. Apply the letters of \(W\) in reverse order, from bottom to top. For \(\sigma_i^\epsilon\), add \(A^\epsilon\) times the unchanged state and \(A^{-\epsilon}\) times the state obtained by joining the two positions \(i,i+1\). In the latter term put the new pair there and join the former partners. If the positions were already paired multiply instead by \(d\), leaving the state unchanged. If they formerly had two negative labels, discard the latter term since a bottom pair can never again become two through strands.
+\item
+  Join positions 4 and 5 by the same rule and remove the resulting pair. Act by \(\sigma_2\) and then \(\sigma_1\) on the three remaining points. This gives zero for the first test and the columns of \(M\) for the other two.
+\end{enumerate}
+
+Some additional checks in the full Laurent ring are \[
+\begin{aligned}
+ \det M &= -3A^{-362}+\cdots+2A^{350},\\
+ \operatorname{tr}M &=2A^{-245}+\cdots+A^{247},\\
+ F(A^{-4})&=-A^{-3}\operatorname{tr}M .
+\end{aligned}
+\] For the last line the writhe in the given zero-twist embedding is \(+1\). The collar crossings have opposite oriented signs. The directions at the top of \(W\) are \((-,+,+,-,+)\), unchanged after the pure braid \(\beta\). Thus the crossing of positions 2 and 3 has sign \(+1\) and leaves this list of directions unchanged. The contributions of \(\beta\) and \(\beta^{-1}\) cancel.
+
+The independent calculation \texttt{checks/bigelow-verification.py} follows the orientations from top to bottom. It represents a cup by the two-spin tensor with entries \(C_{+-}=A,C_{-+}=-A^{-1}\) and other entries zero. The cap tensor is \(-C\). The two straightening identities follow from \(C^2=-I\) as a two-by-two matrix. Contraction of the cup with the cap gives \(d\). The all-plus entry is \(h\). On the weight-one space the traces of the last four matchings are again \(d,d,1,1\). The scripts give the same 124 coefficients in ascending order, including the evaluations stated in subsection 1.
+
+For insertion on \(J\) the core evaluates to the framed bracket of \(J\). After correction for framing one gets \(FV_J\) up to a signed monomial. Value one and vanishing first derivative at \(t=1\) fix that monomial. The cut has the three individual arcs required there. It has one monotone arc and two arcs each with a single turn, regardless of the braiding. This proves the remaining assertions.
+
+\Needspace{90pt}\subsection{5. The meridional disk lemma}\label{bigelow-pattern-the-meridional-disk-lemma}
+
+Let \(K\) be a knot in a solid torus \(M\). The wrapping number is the minimum of \(|K\cap D|\) over transverse meridional disks. The winding number here is absolute algebraic intersection. Suppose a meridional disk \(F\) meets \(K\) in three points. Cut \(M\) along \(F\) to obtain a ball with end faces \(F_+,F_-\) and side annulus \(C\). Call a proper disk in this ball \textbf{separating} if its boundary is an essential circle in the interior of \(C\) and it meets the cut strings once transversely. The boundary can be moved to the standard middle circle by isotopy in the side collar.
+
+\textbf{Lemma.} The wrapping number is one exactly when the cut tangle has a separating disk. In the absence of this disk the wrapping number is three.
+
+\Needspace{58pt}\textbf{Proof.} A separating disk glues back to a meridional disk. The intersection count with any meridional disk is odd. For the converse, take a disk \(D\) meeting \(K\) once. Arrange \(\partial D\) parallel to and disjoint from \(\partial F\), and make the disks transverse, with no triple points on \(K\). Among such \(D\) minimize the number of intersection circles. There are no intersection arcs. If the disks are disjoint, \(D\) itself works.
+
+For each intersection circle \(\gamma\) write \(D_\gamma,F_\gamma\) for the subdisks it bounds. Their puncture counts have the same parity. Indeed their sum is a mod-two cycle in \(M\) and \(H_2(M;\mathbb F_2)=0\). This works even if their interiors intersect.
+
+If any \(F_\gamma\) contains no punctures, take an innermost such circle on \(F\). The interior of \(F_\gamma\) then misses \(D\), and \(D_\gamma\) has no puncture by parity. Replace \(D_\gamma\) by \(F_\gamma\) pushed to the side of \(F\) incident to the retained part of \(D\) along \(\gamma\). This preserves the one puncture and reduces the number of circles, a contradiction.
+
+If some \(D_\gamma\) contains no punctures, take an innermost such circle on \(D\). Now \(F_\gamma\) contains exactly two punctures. In the cut ball the disk \(D_\gamma\) ends on one face. Extend it to the rim of that face by the annulus exterior to \(F_\gamma\) on that face. This adds exactly one puncture and gives the required disk.
+
+Otherwise all \(D_\gamma\) contain the unique puncture of \(D\), so they are nested. In order from innermost to outermost \textbf{on \(D\)}, list the counts \(|F_\gamma\cap K|\). Each is one or three.
+
+\begin{itemize}
+\tightlist
+\item
+  If the first count is three, extend the innermost disk on \(D\) to its face rim with the unpunctured exterior annulus. The disk already has one puncture.
+\item
+  If the last count is one, cap the annulus from the outermost circle to \(\partial D\) by the corresponding one-punctured subdisk of its incident face. The boundary is \(\partial D\).
+\item
+  Otherwise there are consecutive counts one and three. The annulus on \(D\) between them has no puncture. Cap its first end by the one-punctured face subdisk, and extend the other end to its face rim by the unpunctured exterior annulus. If the ends are on the same face the two added pieces are disjoint, since the subdisk enclosing all three punctures must contain the one enclosing one.
+\end{itemize}
+
+In each construction the retained piece of \(D\) has interior disjoint from the faces. Discard the other pieces of \(D\). Round the seams, move any boundary on a face rim slightly into \(C\), and push the added face pieces into a thin collar, where the strings are transverse products. The result is embedded and has the indicated intersection count. This proves the lemma.
+
+In particular the existence of the disk in the cut ball is unaffected by stacking any braid on either end. A braid is a motion of the marked points extending to an isotopy of the face disk fixed near its rim. Applying this motion in an end collar is a homeomorphism of the ball preserving the faces and side annulus, though it need not fix the marked faces pointwise.

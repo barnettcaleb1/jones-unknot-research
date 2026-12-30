@@ -1,0 +1,72 @@
+\papersection{A successful switch}{What a successful crossing change forces}{switch-propagate}
+\emph{An edge in the cube of sign choices is useful only with attention to its middle smoothing. At minimum complexity a crossing that retains polynomial one cannot unknot the knot. It would instead exhibit two distinct prime examples and produce unknotting-number-one examples within one extra crossing.}
+
+\Needspace{90pt}\subsection{1. The row through the edge}\label{switch-propagate-the-row-through-the-edge}
+
+Write \(K_{\pm1}\) for the two signs at a crossing. As in \hyperref[note-state-smoothing]{the smoothing calculation (\S\ref*{note-state-smoothing})}, place it in the antiparallel rectangle and write \(K_m\) for insertion of \(m\) signed half twists, so \(K_0\) uses the smoothing giving a knot. The complement of the rectangle joins its two top ends and joins its two bottom ends. Indeed the oriented turnback smoothing has two components, and the exterior has no closed component. Every \(K_m\) is therefore a knot, for either parity of \(m\).
+
+\textbf{Lemma.} If \(V_{K_1}=V_{K_{-1}}=1\), then \(V_{K_m}=1\) for all integers \(m\).
+
+The exterior defines a linear functional on the two-strand bracket module. Absorb the writhe normalization for the exterior in the original orientation. The evaluations \(a,b\) of the two projectors then give \(a+b(-t)^m\) by the normalized crossing eigenvalues. This expression is the Jones polynomial for odd \(m\) and differs from the Jones polynomial by at most a framing unit for even \(m\). Indeed for even \(m\) one may have to reverse one exterior arc to connect the ends coherently. The two strands in the row remain oppositely oriented, and any discrepancy between the actual writhe and the chosen one multiplies by a Laurent unit in \(A\). The values at \(1,-1\) of the row index imply \(b=0\) and \(a=1\). Thus every polynomial is a Laurent unit, hence one by the value and first derivative at one. Equivalently the linking number in the crossing skein triple vanishes by (5) of the smoothing calculation.
+
+\Needspace{90pt}\subsection{2. A row containing an unknot}\label{switch-propagate-a-row-containing-an-unknot}
+
+\Needspace{58pt}\textbf{Proposition.} Suppose both signs give polynomial one and that \(K_j=U\) while some member is nontrivial. All \(K_m\) are pairwise distinct knot types. For \(m\ne j\) they are prime. Both \(K_{j-2}\) and \(K_{j+2}\) have unknotting number one. The oriented double covers of \(K_{j-r}\) and \(K_{j+r}\) admit no ribbon homology cobordism for \(r\ne0\).
+
+Take the double cover of the exterior tangle branched along its two arcs. Replacing the rectangle gives Dehn fillings along slopes \(\alpha_m\), and \[
+                      \Delta(\alpha_m,\alpha_l)=|m-l|.
+\] This is the Montesinos trick with the integer rational tangles, as in \href{https://arxiv.org/pdf/1007.0948\#page=9}{Buck and Mauricio, Lemma 4.1}. Filling at \(j\) gives \(S^3\), so the common exterior is the exterior of the filling core \(C\subset S^3\) with meridian \(\mu=\alpha_j\). Write \(\lambda\) for its preferred longitude. All the closed covers are integral homology spheres since the \href{https://arxiv.org/pdf/1507.04705\#page=3}{order of the first homology} is \(|V(-1)|=1\). A filling along \(p\mu+q\lambda\) has homology order \(|p|\) by Mayer--Vietoris. Choose each representative with \(p=1\). Then \(q_j=0\) and \(|q_m-q_l|=|m-l|\) force \(q_m=\epsilon(m-j)\) for one common sign \(\epsilon\). Thus every cover in the row is \[
+                   \Sigma_2(K_m)=S^3_{1/(\epsilon(m-j))}(C).
+\] Here the zero denominator specifies the meridian.
+
+The knot \(C\) is nontrivial. Otherwise all these fillings yield \(S^3\), which occurs as a double branched cover of a knot only for the unknot. For this last implication one can use \href{https://arxiv.org/pdf/1007.0948\#page=5}{Lickorish's criterion in Buck and Mauricio, Theorem 3.5(1)}. Tying the knot into one string of the trivial tangle gives a locally knotted tangle if it is nontrivial, while its cover is the solid torus summed with the knot's double cover along a sphere and stays prime if that cover is \(S^3\).
+
+\href{https://doi.org/10.2307/1990979}{Gordon and Luecke, Knots are determined by their complements, Theorems 2 and 3} exclude a second \(S^3\) filling and imply irreducibility of all the integral homology sphere fillings. See also \href{https://arxiv.org/pdf/1409.6236\#page=5}{Jabuka, p.~5} for the second consequence. A nontrivial connected sum of knots has a reducible double cover, by lifting the decomposing sphere and using the same characterization of \(S^3\) on both summands. This proves primeness away from \(j\).
+
+For distinct nonmeridional slopes use \href{https://arxiv.org/pdf/2410.21248v2\#page=2}{Daemi, Miller Eismeier and Lidman, Theorem 1.3 and Corollary 1.4}. An orientation-preserving cosmetic pair on a nontrivial knot in \(S^3\) would have to be the slopes \(\pm2\), impossible here. Their theorem also excludes ribbon homology cobordism between the two opposite reciprocal surgeries. Isotopic knots have orientation-preservingly diffeomorphic branched covers. Hence all knot types are distinct. Changing one crossing removes two half twists from a row of either sign. This gives unknotting number one at \(j\pm2\).
+
+For the uniqueness of the unknot index alone only Gordon--Luecke's \(S^3\) surgery result and the elementary cover calculation above are required.
+
+\Needspace{90pt}\subsection{3. Complexity and the switch graph}\label{switch-propagate-complexity-and-the-switch-graph}
+
+Use diagram complexity \((D,n)\) in lexicographic order, with \(D\) the \hyperref[note-state-cut]{minimum state rank of that diagram (\S\ref*{note-state-cut})} and \(n\) its crossing count. Let \(k_I,k_e\) be the maximum numbers of state circles of the exterior completed by the straight and turnback smoothings respectively. One switch of the smoothing changes the count by one for each fixed exterior state, so \(|k_I-k_e|\le1\). For \(l=|m|>0\) the maximum is \[
+                       \max(k_I,k_e+l-1).
+\] All-through resolutions give the first term. With at least one turnback the outside connectivity is that of \(e\), and the number of inner circles equals the number of turnbacks minus one. Hence the state rank of the row of length \(l\ge2\) equals \(D+\mathbf1_{k_I>k_e}\), with \(D\) taken at length one. The rank of \(K_0\) in the smoothed diagram is \(D-1+\max(0,k_e-k_I)\le D\).
+
+\textbf{Descent.} In any diagram where changing one crossing unknots a nontrivial knot with polynomial one, its knot smoothing gives a nontrivial knot with polynomial one at strictly smaller complexity. Indeed the switched sign already uses up the unique unknot in the row, and the smoothing removes a crossing without increasing rank.
+
+Now suppose \((D,n)\) is least among all counterexample diagrams. On one such shadow take the subgraph of the sign cube induced by assignments with polynomial one. In any connected component containing a counterexample all vertices represent counterexamples, since an edge from a nontrivial knot to \(U\) would give the descent just proved. More precisely, on each edge the knot smoothing has to be \(U\) by minimality. Apply the proposition with \(j=0\).
+
+\begin{itemize}
+\tightlist
+\item
+  The endpoints are distinct prime knots. Their covers do not admit a ribbon homology cobordism. No assertion of distinctness is made between nonadjacent vertices.
+\item
+  The switched edge belongs to no parallel pair in either Tait graph. Indeed the two signs in a parallel pair agree at a minimum by \hyperref[note-state-active]{the collar move (\S\ref*{note-state-active})}, while switching one would give an opposite pair at the neighboring minimum. In particular no crossing inside a twist row of length at least two can be used.
+\item
+  The members at \(m=\pm2\) are prime counterexamples of unknotting number one on diagrams with \(n+1\) crossings and rank \(D\) or \(D+1\) as above.
+\end{itemize}
+
+The order of quantifiers matters. A knot at minimum complexity might have unknotting number one via a different diagram. The argument excludes the unknotting crossing only in the minimizing diagram. A successful edge with no unknot at its smoothing, outside this minimal setting, need not come with any known unknot index. No step forces even a single edge at a given vertex.
+
+\Needspace{90pt}\subsection{4. A height independent of the shadow}\label{switch-propagate-a-height-independent-of-the-shadow}
+
+One can order successful switches even after identifying isotopic knots from different shadows. Let \(\mathcal K\) be the finite nonempty set of knot types represented by counterexample diagrams attaining the least pair \((D,n)\). There are only finitely many plane four-valent maps with a prescribed number of crossings and finitely many crossing assignments per map. Use all such minimizing diagrams, drawing an arrow from the positive to the negative sign at any crossing at which both polynomials are one. The arrow is between two members of \(\mathcal K\) by the preceding argument.
+
+\Needspace{58pt}\textbf{Theorem.} This directed graph has no directed cycle. In particular some member of \(\mathcal K\) loses the identity at every positive crossing change in every minimizing diagram, and some member loses it at every negative crossing change in every minimizing diagram. These two members may coincide.
+
+In the calculation with \(K_0=U\), the sign \(\epsilon\) is common to all the arrows. To check this without fixing which convention gives the plus sign, mark a standard oriented crossing ball with the straight and turnback resolutions \(0,\infty\) and the two signs \(+1,-1\). Arrange antiparallel orientations so that the turnback is the oriented resolution. The two choices of incoming diagonal are related by total orientation reversal of the knot and give the same signs. The marking at each actual site uses an orientation-preserving chart. Its lifts to the boundary torus preserve the orientation induced by the exterior, since this is always the opposite of the ball-cover orientation. The slope for \(0\) is the meridian. The slope for \(\infty\) is the longitude, because it is at distance one from every \(\alpha_m\) and the only such primitive slope is \(\lambda\) up to sign. Indeed the intersection numbers with \(p\mu+q\lambda\) are \(|p\epsilon m-q|\). The cyclic order of the three unoriented lines \(\alpha_0,\alpha_\infty,\alpha_{+1}\) now determines which of \(\mu+\lambda,\mu-\lambda\) is the third line in the positively marked surgery convention. Reversing the orientation of the covering knot reverses both generators, leaving this distinction unchanged. Thus neither the exterior nor the choice of chart can change \(\epsilon\).
+
+Use the invariant \(\ell\) of oriented integral homology spheres from \href{https://arxiv.org/pdf/2410.21248v2\#page=14}{Daemi, Miller Eismeier and Lidman, Theorem 4.4}. Their strict ordering gives \[
+                  \ell(S^3_{-1}(C))+\tfrac18<\ell(S^3_{1}(C))
+\] for every nontrivial \(C\subset S^3\). Hence \(\epsilon\ell(\Sigma_2(K))\) decreases by more than \(1/8\) along every arrow, and its values are finite on all vertices incident to an arrow. This proves acyclicity. A sink and a source give the claims.
+
+At the same time the total dimension of the irreducible instanton homology \(I_*(\Sigma_2(K);\mathbb F_2)\) is constant on each connected component. In fact \href{https://arxiv.org/pdf/2410.21248v2\#page=13}{their Lemma 4.2} identifies the two endpoint groups up to shift by three modulo four, and gives dimension \(|m|\) times that common dimension on the row at \(m\ne0\). The rank therefore records no change at a successful switch, while the filtration supplies a strict inequality in a consistent direction.
+
+The directed path of length \(n>0\) drops the height by more than \(n/8\) and composes the same permutation of the four rank labels \(n\) times. Reflection preserves minimum complexity since it preserves every state count and sends each polynomial to its reciprocal. It reverses the arrows. Consequently there is no directed path of positive length with both endpoints amphichiral. Reflecting the path would give a directed return path, in contradiction to strict descent.
+
+There is also a chirality restriction on the whole row of part 2, without minimality. By Theorem 4.4, for \(a\ne0\) the invariant of \(\Sigma_2(K_{j+a})\) is strictly increasing as a function of the nonzero integer \(\epsilon a\). For the orientation-reversed covers the order is reversed, since they are the surgeries on the mirror of \(C\) with slopes of opposite sign. At most one nonzero offset can therefore have orientation-reversible cover, in particular at most one can be amphichiral. If two nonzero offsets \(a,b\) give mutually mirror knots, let \(r,r'\) be the instanton dimensions on \(+1\) surgery on \(C\) and on its mirror. Lemma 4.2 gives \(|a|r=|b|r'\) and \(|b|r=|a|r'\) by applying the comparison both ways. Both dimensions are positive by \href{https://arxiv.org/pdf/2410.21248v2\#page=14}{Corollary 4.3}, so \(|a|=|b|\).
+
+These conditions have content even if an extremal type has no incident edges. Every minimizing diagram contains crossings of both signs. Indeed a diagram with no interlacing pair gives only the unknot. Otherwise choose an interlacing pair and a starting point for the traversal so the descending unknot assignment gives opposite signs to that pair. Such a point exists since moving the start past just one of their visits toggles one of the signs. By \hyperref[note-shadow-rank]{the quadratic formula (\S\ref*{note-shadow-rank})}, a constant-sign assignment maximizes every interlacing product and strictly increases this one from the descending value. It therefore has \(a_2>0\).
+
+The height argument would fail on arbitrary nonminimal diagrams because the central smoothing need not be the unknot. Even at minimum complexity no argument forces an outgoing arrow. A successful switch in both directions somewhere on each minimum knot type would be far more than is currently justified.

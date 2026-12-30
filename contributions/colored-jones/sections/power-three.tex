@@ -1,0 +1,62 @@
+\papersection{Three strands}{The obstruction already on three strands}{power-three}
+\emph{The number of strands and the number of independently repeated words have different effects. Even a test of the next color that remains fixed throughout cannot be controlled by finitely many ordinary congruences on arbitrary three-strand words.}
+
+\Needspace{90pt}\subsection{1. One residue, arbitrary ordinary tests}\label{power-three-one-residue-arbitrary-ordinary-tests}
+
+Write \(x=\sigma_1^2\), \(y=\sigma_2^2\) and \(\pi=\sigma_1\sigma_2\). Let \(u\) be any word in the commutator subgroup of \(F=\langle x,y\rangle\) and \(K_u\) the closure of \(\pi u\). The permutation gives a knot and the writhe is two.
+
+\Needspace{58pt}\textbf{Theorem.} Choose any finite list of substitutions of units for \(A\) in finite commutative rings. Also choose any \(b\in\mathbb F_{23}\). Some word \(u\) as above has \[
+        J_2(K_u)=1\ \text{at every listed substitution},\qquad
+        J_3(K_u;2^{-4})=b\quad\text{in }\mathbb F_{23}.                 \tag{1}
+\] If \(b\ne1\), the ordinary Laurent polynomial of every such knot differs from one.
+
+The ordinary tests can include all coefficients modulo a prime up to any \textbf{specified} Taylor order, by using truncated rings. They can include the very substitution used in color three. Compare the characteristic-zero precision in \hyperref[note-root-commutator]{the root construction (\S\ref*{note-root-commutator})}. Here no particular orders of roots have to be omitted.
+
+\Needspace{90pt}\subsection{2. A trace calculation valid over finite rings}\label{power-three-a-trace-calculation-valid-over-finite-rings}
+
+Let \(W_{n,k}\) be the space of crossingless diagrams from \(k\) to \(n\) ends modulo those with fewer than \(k\) through strings. A basis is given by nonintersecting pairings on the \(n\) ends with \(k\) unpaired ends reaching the other boundary. The matching algebra acts by stacking. With \(S_k\) as in \hyperref[note-power-knots]{the braid calculation (\S\ref*{note-power-knots})}, full bracket closure is \[
+             \langle\operatorname{cl} T\rangle
+                =\sum_{k} S_k(\delta)\operatorname{tr}_{W_{n,k}} T.      \tag{2}
+\] Here \(0\le k\le n\) and \(k\equiv n\bmod 2\). To verify this without generic denominators, add a last straight strand. Restriction of \(W_{n,k}\) has subspace \(W_{n-1,k-1}\) when the last end is unpaired and quotient \(W_{n-1,k+1}\) by opening its arc otherwise. The right side then acquires the factor \(\delta\) by the Chebyshev recursion. Absent spaces are zero. On \((T'\otimes 1)e_{n-1}\) cycle the last cup around the matrix trace to the cap. This gives the trace on \(W_{n-2,k}\) of the partial closure of the last strand of \(T'\). Indeed stacking defines maps between the two spaces and diagrams losing through strings remain zero. The full closure obeys the same rule. These checks and cyclicity suffice by induction. The algebra on \(n\) strands is spanned by the one on \(n-1\) strands and its products on both sides of \(e_{n-1}\), since sandwiching a diagram between two such generators takes the same partial closure. Both traces start at one for zero strands.
+
+For \(n=3\) the weights are \(\delta\) and \(\delta^3-2\delta\). Divide by \(\delta\) symbolically before specializing to a finite ring, giving weights \(1,\delta^2-2\). Thus matching the two ordinary blocks of dimensions two and one suffices, even at a zero of \(\delta\). The writhe correction is the same for \(\pi u\) and \(\pi\).
+
+\Needspace{90pt}\subsection{3. One large finite image in color three}\label{power-three-one-large-finite-image-in-color-three}
+
+Take \(A=2\) in \(\mathbb F_{23}\), so \(\delta=13\) and \(S_2(\delta)=7\). Double each strand and project each pair onto \(1-e/\delta\). This describes color three since its annular closure is \(z^2-1\). Braiding pairs commutes with simultaneous projection by sliding the cap and cup. In each \(W_{6,k}\) quotient by states pairing two ends within one designated pair. This identifies the projected space since the projector kills those states and induces identity on the quotient. For \(k=0,2,4,6\) the dimensions are \(1,3,2,1\) respectively, by counting the remaining matchings.
+
+In the three-dimensional space use the following order, listing only arcs on the six ends: \[
+       (36,45),\qquad (23,45),\qquad (14,23).
+\] For a pair crossing with first position \(i=1\) or \(3\), use successively the fundamental crossings in positions \(i+1,i,i+2,i+1\), with rule \(A\,1+A^{-1}e\). Here \(e\) joins neighbors and reconnects their former partners, producing \(\delta\) for a loop and zero for loss of through strings. Discard the forbidden states only at the end. With columns as inputs this gives \[
+        U=\begin{pmatrix}16&0&0\\10&10&0\\13&14&8\end{pmatrix},
+ \qquad V=\begin{pmatrix}8&14&13\\0&10&10\\0&0&16\end{pmatrix}.
+\] The companion computation derives these matrices by this rule. Set \(X=U^2\), \(Y=V^2\), the actions of \(x,y\). With \(w=(4,21,11)^T\) and \(f=(1,10,14)\), direct multiplication gives \[
+ X^{11}=I,\qquad (X^4Y^4)^{22}=I+w f,\qquad
+ (fX^{j-i}w)_{0\le i,j<3}=
+ \begin{pmatrix}0&0&18\\1&0&0\\20&1&0\end{pmatrix}.                  \tag{3}
+\] The last matrix is invertible, so \(w,Xw,X^2w\) are a basis. In this basis the rank-one parts of the transvection in (3) and its first two conjugates by \(X\) are \[
+                     18E_{13},\qquad E_{21},\qquad 20E_{31}+E_{32}.
+\] The group contains all scalar multiples in each of these one-parameter groups by taking powers. Commuting the third with the second gives \(I+E_{31}\), so \(I+E_{32}\) is available separately. Commuting the second with the first yields the \(23\) position and commuting \(13\) with \(32\) gives \(12\). These elementary matrices generate \(\mathrm{SL}_3(\mathbb F_{23})\) by elimination. That group is perfect by the same commutator rule. The image of \([F,F]\) is therefore exactly this group, as determinants of commutators are one.
+
+\Needspace{90pt}\subsection{4. Keeping every smaller block fixed}\label{power-three-keeping-every-smaller-block-fixed}
+
+Write \(G=\mathrm{SL}_3(\mathbb F_{23})\). It is simple. Here is a short justification. The action on projective points is faithful since a scalar of cube one is trivial, and is doubly transitive by extending two independent vectors to a basis with the required determinant. A nontrivial normal subgroup is thus transitive. The abelian group of transvections with a fixed center, including identity, is normal in the point stabilizer. Modulo the transitive normal subgroup all its conjugates have the same image since the stabilizer maps onto the quotient. These conjugates generate \(G\), so the quotient is abelian and therefore trivial.
+
+Take the simultaneous image of \([F,F]\) in the ordinary blocks for all listed rings and the three remaining blocks in color three. Call it \(B\). It cannot surject onto \(G\). Decompose the finite rings into local factors and reduce to their residue fields. The kernel is solvable by the filtration by powers of the nilpotent maximal ideals. Thus a surjection would descend to a subgroup of a product of field groups of degree at most two. All their Sylow \(23\)-subgroups are abelian. In characteristic \(23\) use the upper unipotents. In other characteristics one can restrict to determinant one since the inputs are commutators. A nontrivial \(23\)-subgroup has a central element of order \(23\), necessarily with distinct eigenvalues as the determinant is one. Its centralizer is abelian. The property passes to subgroups and quotients, whereas the upper unitriangular subgroup of \(G\) is nonabelian.
+
+Consequently the kernel of the small-block map onto \(B\) still has full image in \(G\). Its image is normal and triviality would give the excluded surjection. We may therefore take \(u\) acting trivially on every smaller block and as \(I+cE_{21}\) in the \textbf{original} basis of the three-dimensional block. The base closure of \(\pi\) is the unknot. In (2) the weight of this block is the dimension \(S_2(\delta)\) by which the reduced invariant divides. The color-three twist is \(A^8\), so \[
+          J_3(K_u;2^{-4})=1+2^{-16}(UV)_{12}c=1+7c .
+\] Here \((UV)_{12}=17\) with indices starting at one. This realizes every \(b\) and proves (1).
+
+\Needspace{90pt}\subsection{5. Why these are never classical counterexamples}\label{power-three-why-these-are-never-classical-counterexamples}
+
+We include the classical three-braid argument in the precise writhe used here. Compare \href{https://arxiv.org/pdf/math/0606435v2\#page=20}{Stoimenow, §4 and Corollary 4.8}. For \textbf{any} knot closure of a three-braid of exponent sum two, ordinary polynomial one forces equality of the two-dimensional traces with \(\pi\), since the scalar block and writhe agree. Dividing each crossing by \(A\) and conjugating by \(\operatorname{diag}(A^{-2},1)\) in the adjacent-arc basis gives matrices \[
+        \begin{pmatrix}-t&1\\0&1\end{pmatrix},\qquad
+        \begin{pmatrix}1&0\\t&-t\end{pmatrix},\qquad t=A^{-4}.
+\] At \(t=-1\) the product for the braid thus has determinant one and trace one. It has projective order three.
+
+For completeness set \(r=\pi\) and \(s=\pi\sigma_1\). The presentation becomes \(s^2=r^3\), a central element. Modulo it the projective action realizes the free product of cyclic groups of orders two and three. Indeed \(s\) acts by \(v\mapsto-1/v\) and \(r\) by \(v\mapsto1/(1-v)\). The former sends positives to negatives and both nonidentity powers of the latter send negatives to positives. A cyclically reduced alternating word of length at least two can be conjugated to begin and end with nonidentity powers of \(r\), so cannot act trivially. The same holds for each of its positive powers. Hence an element of order three is conjugate to \(r\) or \(r^{-1}\) projectively. Lifting adds only a central power. Exponent sum two among the possibilities \(\pm2+6a\) forces conjugacy to \(\pi\) itself. In particular every color must be one.
+
+\textbf{Consequence.} Fix \(b\ne1\) in (1). No finite collection of products of powers of fixed braids in \(B_3\), allowing arbitrary integral exponents and fixed intervening braids, suffices for all the tests in (1) at exponent sum two. Indeed the exponent sum is an affine equation. Parametrize its integer solutions, fix the permutation classes and apply \hyperref[note-power-knots]{the finite obstruction (\S\ref*{note-power-knots})} to each product. Combine the finitely many obstructions into one finite ring.
+
+Equivalently, for any fixed finite generating alphabet the number of blocks of powers needed by witnesses to increasingly comprehensive tests tends to infinity. In the profinite completion of the braid group, compactness gives a simultaneous witness to every ordinary test with the discrepancy still present. It cannot be a finite product of profinite powers of classical three-braids. For such a product the affine exponent condition could again be imposed by Smith normal form. This concerns completed braid inputs. No invariant on a quotient by additional profinite knot moves is required. On actual words it is precisely exact Laurent equality that is missing.

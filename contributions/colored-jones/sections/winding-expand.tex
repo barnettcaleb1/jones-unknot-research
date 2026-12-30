@@ -1,0 +1,67 @@
+\papersection{Expansion and propagation}{Which windings can preserve agreement?}{winding-expand}
+\emph{The winding alone can prevent equality, regardless of what lies inside the torus. This gives a choice of colors in the first open implication of the introduction. The choice can depend on the knot.}
+
+\Needspace{90pt}\subsection{1. The first difference as a functional}\label{winding-expand-the-first-difference-as-a-functional}
+
+Use the \hyperref[note-winding-one]{satellite coordinates (\S\ref*{note-winding-one})}. Suppose \(K,L\) have distinct reduced colored sequences. Write \(\mu\) for the least order of their difference in \(h\) over all dimensions and \(v_n=U_{n-1}/n\). The functional \(\ell=[h^\mu](E_K-E_L)\) on \(\mathbb Q[y]\) satisfies \(\ell(v_n)=p(n^2)\), where \(p(1)=0\) and \(1\le k=\deg p\le\lfloor\mu/2\rfloor\). Indeed in \hyperref[note-whitehead-transfer]{Habiro's expansion (\S\ref*{note-whitehead-transfer})} the factors \(2\cosh(nh)-2\cosh(ih)\) start at order two with each coefficient of order \(2j\) of degree at most \(j\) in \(n^2\). Only finitely many products contribute. The multiplier \([n]/n\) has constant term one. The \(v_n\) form a basis, so all lower coefficients of the evaluation difference vanish even on polynomials with regular series coefficients.
+
+In fact \(\ell\) depends only on the Taylor polynomial through degree \(k\) at \(y=1\) and \(\ell((y-1)^k)\ne0\). Equate coefficients in \((1-y^2)v_n''-3yv_n'+(n^2-1)v_n=0\), starting at \(v_n(1)=1\), to obtain \[
+       [u^i]v_n(1+u)=\frac{2^i}{(2i+1)!}\prod_{a=1}^i(n^2-a^2).       \tag{1}
+\] Expand \(p\) in the basis of the right sides for \(0\le i\le k\). The same combination of Taylor coefficient functionals agrees with \(\ell\) on every \(v_n\). Its last coefficient is nonzero and its constant evaluation coefficient is zero.
+
+Put \(G(r)=r p(r^2)\). Then \[
+         D(r)=\ell(T_r)=\frac{G(r+1)-G(r-1)}2.                    \tag{2}
+\] For integers \(r\ge1\) use \(2T_r=U_r-U_{r-2}\) with \(U_{-1}=0\). The even polynomial on the right gives zero at \(r=0\), has degree \(2k\) and satisfies \(D(1)=p(4)\).
+
+For any pattern \(P\) of winding \(w\), the coefficient of order \(\mu\) of the ordinary difference for \(P(K),P(L)\) is \(D(w)\). Indeed \(S_P f=f(T_w)+O(h)\) and \(v_2=y\). More generally their functional in this order takes \(T_r\) to \(D(wr)\) by composition. For \(w\ne0\) this polynomial is nonzero, so \(\mu\) and \(k\) persist.
+
+\textbf{Winding bound.} Across all patterns giving ordinary equality, at most \(k-1\) distinct positive values of \(|w|\) occur. Zero already accounts for one root in \(r^2\). If the original ordinary polynomials agree, \(|w|=1\) already uses one place. No bound on patterns within a winding follows.
+
+\Needspace{90pt}\subsection{2. A choice of colors}\label{winding-expand-a-choice-of-colors}
+
+\Needspace{58pt}\textbf{Theorem.} The following universal statements are equivalent. In each, the hypothesis on the knot is \(V_K=1\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every \(J_n(K)\) is one.
+\item
+  Either \(J_3(K)=1\) or \(J_4(K)=1\).
+\item
+  For some \(w\ge2\), both \(J_{w-1}(K)\) and \(J_{w+1}(K)\) are one.
+\item
+  Some knot pattern \(P\) with \(P(U)=U\) and \(|w|\ge2\) gives \(V_{P(K)}=1\).
+\end{enumerate}
+
+They are also equivalent to (A), the universal statement using \(J_3\) alone. It suffices in statements 2--4 to test only knots of the form \(M\#(-M)\), with \(-M\) the reversed mirror.
+
+\Needspace{58pt}\textbf{Proof.} The first statement gives (A), which implies the second. Use \(w=2\) or \(3\) in the third. For the fourth use the cable \(C_{w,\epsilon}\) with meridional coefficient \(\epsilon=\pm1\). On \(U\) it is the unknot. The unreduced cabling formula in \href{https://arxiv.org/pdf/1405.3887\#page=3}{Ruppe, (1.3)}, also \href{https://arxiv.org/pdf/0807.2679\#page=1}{van der Veen, Theorem 1}, gives \[
+\begin{aligned}
+ \relax[2](V_{C_{w,\epsilon}(K)}-1)
+    &=q^{\epsilon(1-w)/2}[w+1](J_{w+1}(K)-1)\\
+    &\quad-q^{-\epsilon(1+w)/2}[w-1](J_{w-1}(K)-1).
+\end{aligned}                                                   \tag{3}
+\] Take \((r,s)=(\epsilon,w)\) in Ruppe's formula with \(q=t^4\), subtract the unknot formula and use oddness of the unreduced sequence. Exchanging the chirality convention exchanges the signs.
+
+Suppose the first statement fails. Start with such a \(K\) and compare with \(U\). Any sequence of steps as in the fourth statement gives a strictly increasing sequence of positive absolute product windings. They must all be roots of (2), including the initial winding one. Thus at most \(k-2\) steps are possible. The last knot still differs in some color and now fails every expanding test. In particular it differs from \(U\) in \textbf{both} dimensions three and four. This is a consequence of a failure of propagation. An all-color counterexample to detection would not supply the starting pair.
+
+For the restriction on the tests, first replace \(K\) by \(K\#(-K)\). Colored invariants multiply under sum by cutting a simple strand, and reflection inverts \(q\). A Laurent polynomial \(f\) satisfying \(f(q)f(q^{-1})=1\) is a signed monomial. The value one and zero first derivative at \(q=1\) force that monomial to be one, by the same expansion as in part 1. Thus some difference remains, and its first order \(\mu\) is now even by symmetry. After each successful test take the sum with the reversed mirror again. The first order stays \(\mu\) and the new polynomial is \(2D(wr)\) because the two leading coefficients have the same sign. The same root count terminates the process.
+
+\Needspace{90pt}\subsection{3. Many slots and two inputs}\label{winding-expand-many-slots-and-two-inputs}
+
+There is a further equivalent test. Use the \hyperref[note-satellite-probes]{disjoint disk construction (\S\ref*{note-satellite-probes})}, starting with an unknot, allowing mirrors in any slots. The signed intersection numbers are \(w_i\). Call the construction expanding if at least one \(|w_i|\ge2\). There is no bound on the number of other slots, even those with \(|w_i|=1\).
+
+\textbf{Pair criterion.} For every two knots of the form \(M\#(-M)\) having ordinary polynomial one, there is a common expanding construction \(P\) for which both outputs have ordinary polynomial one.
+
+If statement 1 holds, any such construction works by the color expansion. Conversely, assume failure of statement 1 and take a pair \(K,L\) as in the criterion with distinct sequences, possible by part 2 with \(L=U\). The first order is even. At order \(\mu\) the output functional sends \(T_r\) to \[
+                       \sum_i D(w_i r).                         \tag{4}
+\] Indeed insert a fixed number of parallels before resolving the slots into simple labels, as in the proof of equation (1) of the disjoint disk construction. The coefficients are regular at \(A=-1\) because the required quantum integers are nonzero there. Each product difference telescopes one slot at a time. At order \(\mu\) all other colored values may be replaced by their constant term one, hence by those of the unknot. A mirrored slot gives the same coefficient since \(\mu\) is even. The single active slot is a satellite of winding \(w_i\), giving (2) on the test \(T_r\) by linearity in parallels. This proves (4), with all lower orders zero.
+
+Let \(m\) count the slots with \(|w_i|=1\). Replace the pair by \[
+        P(K)\# L^{\#m},\qquad P(L)\# K^{\#m}.
+\] Both still have ordinary value one. At order \(\mu\) the added summands subtract \(mD(r)\) by multiplication of reduced colors with constant term one. Slots of winding zero have already disappeared. Double each result with its reversed mirror. The new polynomial is exactly \[
+                   2\sum_{i:\ |w_i|\ge2}D(w_i r).               \tag{5}
+\] The leading terms have one sign, so the first order and degree persist. Choose a pair minimizing the least positive threshold \(R\) beyond which, including \(R\), its \(D\) has strict constant sign on integers. Such thresholds exist and \(R\ge2\) since \(D(1)=0\). Formula (5) has the same strict sign from \(\lceil R/2\rceil\) onward. This contradicts minimality and proves the equivalence. The factor two is represented by repeating the finite index set in the formal descent.
+
+The crossed connected sums remove the contribution at the old argument from arbitrarily many winding-one slots. The proof supplies no construction preserving ordinary equality in the first place.

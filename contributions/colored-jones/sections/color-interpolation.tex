@@ -1,0 +1,116 @@
+\papersection{Interpolation in the color}{What values at roots of unity determine about the ordinary Jones polynomial}{color-interpolation}
+\textbf{Scope.} These are proposed deductions for arbitrary knots and for a larger class of formal sequences. They give a test for propagating equality from the ordinary Jones polynomial to all colors. The test depends on the recurrence. The examples proving sharpness are formal sequences, with no claim that a knot realizes them. Neither propagation in general nor unknot detection follows. Priority has not been assessed.
+
+The two kinds of information used below are different. One can know the whole polynomial in a few colors. One can also know values and derivatives at just one point in each of infinitely many colors. In the latter case, the point moves with the color. Theorems 1 and 2 quantify how these types of agreement combine.
+
+\Needspace{90pt}\subsection{1. Normalization and the question}\label{color-interpolation-normalization-and-the-question}
+
+Put \(\Lambda=\mathbb Z[q^{\pm1}]\), \(Y_i=q^i+q^{-i}\) and \[
+ C_k(Y,q)=\prod_{i=1}^k(Y-Y_i),\qquad C_0=1.
+\] Use the reduced zero-framed colored Jones polynomial \(J_n(q)\), where \(n\) is the dimension of the representation. Then \(J_1=1\), \(J_2=V_K\) in the corresponding variable convention, and all colors of the unknot are 1. Habiro's expansion reads \[
+ J_n(q)=\sum_{k\ge0} H_k(q) C_k(Y_n,q),\qquad
+ H_0=1,\qquad H_k\in\Lambda.                                      \tag{1}
+\] At a positive integer \(n\) all terms with \(k\ge n\) vanish. For the normalization and the formula see \href{https://people.mpim-bonn.mpg.de/stavros/publications/descendants.colored.jones.pdf\#page=4}{Garoufalidis and Kashaev, §2.2, equation (2)}. Indeed \(q^{-n}(1-q^{n+i})(1-q^{n-i})=Y_n-Y_i\).
+
+We call any sequence of the form (1) a \textbf{formal sequence} here. For two such sequences write \(D_n=J_n-J'_n\). Fix integers \(b\ge1\) and \(a\ge0\). Assume
+
+\begin{itemize}
+\tightlist
+\item
+  \(D_i=0\) as Laurent polynomials for \(1\le i\le b\).
+\item
+  For infinitely many distinct prime powers \(n> b\), at a primitive \(n\)th root \(\zeta_n\) one has \[
+        D_n^{(2j)}(\zeta_n)=0\qquad(0\le j<a).                    \tag{2}
+  \] The derivatives are ordinary derivatives in \(q\) at fixed color \(n\). For \(a=0\) this condition is empty.
+\end{itemize}
+
+For \(\zeta_n=e^{2\pi i/n}\) the order-zero datum is the Kashaev value. The higher derivatives in (2) are extra information. We use only even orders. The lower even orders will force the intervening odd orders to vanish too.
+
+\Needspace{90pt}\subsection{2. Exact divisibility at each color}\label{color-interpolation-exact-divisibility-at-each-color}
+
+\Needspace{58pt}\textbf{Theorem 1.} Under these assumptions, at every color \(m>b\), \[
+ C_b(Y_m,q)(Y_m-2)^a \ \mid\ D_m \quad\text{in }\Lambda.           \tag{3}
+\] For fixed \(m>b\), every multiple of the divisor in (3) occurs as the difference at that color for formal sequences with the stated agreements. The formal perturbations realizing these multiples preserve \(q\)-holonomicity when the starting sequence has it.
+
+For \(b=1\), the hypothesis on initial colors is automatic. At \(m=2\) this gives \[
+ (q^2+q^{-2}-q-q^{-1})(q-q^{-1})^{2a} \ \mid\ V_K-V_{K'}.
+\] In particular equality of the Kashaev values on the specified set implies at least fourth-order agreement at \(q=1\) and at least second-order agreement at \(q=-1\).
+
+\Needspace{58pt}\textbf{Proof.} The first \(b\) colors force \(H_k=H'_k\) for \(0\le k<b\) by triangularity, since \(C_k(Y_{k+1},q)\ne0\). Thus \(D_m=C_b(Y_m,q) R(Y_m,q)\) where \[
+ R(Y,q)=\sum_{k\ge b}(H_k-H'_k)\prod_{i=b+1}^k(Y-Y_i).
+\] At a fixed color \(m>b\), this expression for \(R(Y_m,q)\) is a Laurent polynomial. Expand before evaluating the color, as \[
+ R(2+Z,q)=\sum_{j\ge0} R_j(q) Z^j .
+\] Each \(R_j\) lies in the Habiro completion \(\widehat\Lambda=\varprojlim_N\Lambda/(\prod_{s=1}^N(1-q^s))\). Indeed each summand of the coefficient of \(Z^j\) omits \(j\) factors from a product of \(2-Y_i=-q^{-i}(q^i-1)^2\). For every fixed cyclotomic polynomial \(\Phi_d\), the number of retained indices divisible by \(d\) tends to infinity with \(k\). This proves convergence modulo every defining ideal. Taylor expansion at any root of unity is defined on this completion, by the same increasing multiplicities.
+
+For a fixed \(m>b\) and any \(\xi\) with \(\xi^m=1\), the identity \[
+ D_m=C_b(Y_m,q)\sum_{j\ge0}R_j(q)(Y_m-2)^j                       \tag{4}
+\] holds in Taylor series at \(\xi\). To see this, truncate the sum defining \(R\) at \(k\ge m\) before expanding. Its evaluation at \(Y_m\) is already exact. The coefficients at each fixed \(j\) converge in the completion, and \(Y_m-2=q^{-m}(q^m-1)^2\) has a double zero at \(\xi\). Hence only finitely many \(j\) contribute to each Taylor coefficient.
+
+At the primitive roots in (2), \(C_b(2,\zeta_n)\ne0\) because \(n>b\). By \href{https://arxiv.org/pdf/math/0209324\#page=13}{Habiro, Theorem 6.3}, evaluation at a set containing infinitely many roots of prime power order is injective on \(\widehat\Lambda\). Passing to Laurent polynomials does not change this completion, since \(q\) is invertible modulo each defining product. Proceed by induction for \(0\le j<a\). If \(R_i=0\) for all \(i<j\), the coefficient of \((q-\zeta_n)^{2j}\) in (4) is \[
+ C_b(2,\zeta_n)\big(n^2\zeta_n^{-2}\big)^j R_j(\zeta_n).
+\] It vanishes by (2), so injectivity gives \(R_j=0\). This proves \(R_j=0\) for every \(j<a\).
+
+At each \(m\)th root \(\xi\), the Laurent polynomial \(R(Y_m,q)\) consequently vanishes to order at least \(2a\). Thus \((q^m-1)^{2a}\) divides it over \(\mathbb C\), and monic division after clearing powers of \(q\) gives divisibility over \(\Lambda\). This proves (3), including when other factors also vanish at \(\xi\).
+
+For sharpness add to any sequence the evaluations at \(Y=Y_n\) of \[
+ c(q) C_b(Y,q)(Y-2)^a,\qquad c(q)\in\Lambda .                    \tag{5}
+\] This is a finite integral combination of the \(C_k\) with \(b\le k\le b+a\), by \((Y-2)C_k=C_{k+1}+(Y_{k+1}-2)C_k\). It preserves the first \(b\) colors and all derivative orders below \(2a\) at every \(\xi\) with \(\xi^n=1\). It attains the proposed multiple at \(m\). The perturbation is a Laurent polynomial in \(q\) and \(M=q^n\), so adjoining its shifts to a finite-dimensional span of shifts over \(\mathbb Q(q,M)\) adds at most one dimension. This proves the holonomicity assertion. \(\square\)
+
+\Needspace{90pt}\subsection{3. An indicial test from one recurrence}\label{color-interpolation-an-indicial-test-from-one-recurrence}
+
+Set \(M=q^n\) and let \(L\) act by the forward shift in \(n\). Suppose we are given a nonzero recurrence for the \textbf{difference} \[
+ P D=0,\qquad P=\sum_{i=0}^d p_i(q,M)L^i,\qquad
+ p_i\in\mathbb Q[q^{\pm1},M^{\pm1}].                            \tag{6}
+\] It suffices that (6) hold for all sufficiently large \(n\). A recurrence for \(J\) alone need not kill \(D\). Such a recurrence for the difference exists for knots by \href{https://arxiv.org/pdf/math/0309214\#page=3}{\(q\)-holonomicity, Garoufalidis and Lê, Theorem 1 and Remark 3.4}, also in the reduced convention of \href{https://people.mpim-bonn.mpg.de/stavros/publications/descendants.colored.jones.pdf\#page=2}{Garoufalidis and Kashaev, §1}. Indeed the shifts of a difference lie in the sum of the two finite-dimensional shift spans. Clear rational denominators.
+
+Here is the test. Substitute \(q=e^h\), \(M=e^{nh}\) in the \textbf{coefficients} of \(P\), and let \(B\) be the first nonzero coefficient of \(h\) in the resulting operator, including order zero. Such a coefficient exists, since distinct Laurent monomials \(q^uM^v\) give distinct powers \(q^{u+nv}\) for large \(n\). Write \[
+ B=\sum_j b_j(n)(L-1)^j,\qquad b_j\in\mathbb Q[n].
+\] Keep all polynomial coefficients to the left. Ignoring zero \(b_j\), form \[
+ s=\max_j(\deg b_j-j),\qquad
+ I_P(z)=\sum_{\deg b_j-j=s}\operatorname{lc}(b_j)
+                   \prod_{\ell=0}^{j-1}(z-\ell).                \tag{7}
+\] Here \(\operatorname{lc}\) is the leading coefficient. This indicial polynomial is nonzero because the displayed falling factorials have different degrees.
+
+\Needspace{58pt}\textbf{Theorem 2.} With the agreements of §1, either \(D_n=0\) in every color or \(I_P\) has an even integer root \(m\ge 2(a+b)\). The lower bound is attained for formal sequences, even by a first-order recurrence.
+
+\Needspace{58pt}\textbf{Proof.} In the formal expansion \(D_n(e^h)=\sum_{\nu\ge0} f_\nu(n)h^\nu\), each \(f_\nu\) is an even polynomial in \(n\). Indeed each factor \(Y_n-Y_i\) starts in order two, so only \(k\le\nu/2\) in (1) contribute. The same formula works for every positive integer \(n\) by vanishing of the terms with \(k\ge n\). If some \(D_n\) is nonzero there is a first nonzero coefficient polynomial \(f\).
+
+At \(q=e^h\), the argument of (4) also works with \(n\) indeterminate and coefficients in \(\mathbb Q[n][[h]]\). In fact \(Y_n-2\) is divisible by \(n^2h^2\), and each \(Y_n-Y_i\) is divisible by \((n^2-i^2)h^2\) in that ring, as follows by expanding the exponentials. Since \(R_j=0\) for \(j<a\), every \(f_\nu\) is divisible in \(\mathbb Q[n]\) by \[
+ g(n)=n^{2a}\prod_{i=1}^b(n^2-i^2).
+\] Thus \(m=\deg f\) is even and at least \(2(a+b)\).
+
+Taking the first possible coefficient of \(h\) in (6) now gives \(Bf=0\) for all large \(n\), hence as a polynomial identity. The coefficient of \(n^{m+s}\) is \(\operatorname{lc}(f) I_P(m)\), by the leading term of each forward difference. If \(m+s<0\) all contributing falling factorials already vanish at \(m\). Thus \(I_P(m)=0\) in either case.
+
+For sharpness put \(Y=M+M^{-1}\) and \(W(q,M)=C_b(Y,q)(Y-2)^a\). The nonzero difference in (5) is killed by \[
+ W(q,M)L-W(q,qM).
+\] Its first operator coefficient is \(g(n)L-g(n+1)\). Writing this as \(g(n)(L-1)+g(n)-g(n+1)\) gives \(I_P(z)=z-2(a+b)\). \(\square\)
+
+\textbf{Consequences for detection.} Take \(J'\) to be the unknot. If \(V_K=1\), use \(b=2\) and \(a=0\). A nontrivial difference in higher colors forces an even integer root of \(I_P\) at least 4. In particular, if \(P(1,1,L)\) is nonzero it must have a root at \(L=1\) of multiplicity at least 5, since the constant-coefficient operator must kill a polynomial of degree at least 4. When the indicial obstruction rules out a higher-color difference, all colors agree. This implies \(\Delta_K=1\) by the Melvin--Morton--Rozansky theorem, so for a knot with \(\Delta_K\ne1\) the same obstruction certifies \(V_K\ne1\). For that input see \href{https://people.mpim-bonn.mpg.de/stavros/publications/printed/asymptotics_of_the_colored_jones_function_of_a_knot.pdf\#page=3}{Garoufalidis and Lê, Theorems 1.5--1.6}.
+
+\textbf{A stronger finite test.} Even when (7) allows a root, one can test \(Bf=0\) itself. Let \(r\) be the largest allowed even integer root. Apply \(B\) to the list \(g(n),n^2g(n),\ldots,n^{r-2(a+b)}g(n)\). Linear independence of the resulting polynomials over \(\mathbb Q\) forces \(D=0\), since any possible \(f\) would give a nontrivial dependence. Several recurrences may be used together by stacking their coefficient matrices, since the same \(f\) must satisfy every leading equation.
+
+For a fixed \(P\) the possible even integer roots in (7) form a finite set. Taking \(2(a+b)\) above them gives a finite bound on the derivative \textbf{orders} needed for equality in every color. When \(a>0\) the hypothesis still uses infinitely many root \textbf{orders}. Earlier work of \href{https://people.mpim-bonn.mpg.de/stavros/publications/printed/difference_and_differential_equations_for_the_colored_jones_function.pdf\#page=7}{Garoufalidis, Theorem 1.7 and Corollary 1.9} obtains a hierarchy of differential equations from a recurrence and explains recovery from Kashaev values and that hierarchy in the regular case. The argument here tests a difference directly, allows singular leading equations and specifies the trade between initial colors and derivative orders.
+
+\Needspace{90pt}\subsection{4. How much of a recurrence can survive a formal change?}\label{color-interpolation-how-much-of-a-recurrence-can-survive-a-formal-change}
+
+The construction in (5) can keep considerably more than existence of some recurrence. This section specifies precisely what information is lost in passing to a classical equation.
+
+Work over \(F=\mathbb Q(q,M)\) with \(\sigma(q)=q\), \(\sigma(M)=qM\) and \(Lr=\sigma(r)L\) for \(r\in F\). Regard sequences as equal if they agree for all sufficiently large indices. Substitution \(M=q^n\) embeds \(F\) into this space, since a nonzero Laurent polynomial specializes to a nonzero one at every sufficiently large \(n\). For a nonzero operator over \(F\), scale by a power of \(q-1\) so its coefficients are regular at \(q=1\) with at least one nonzero there. Reduce at \(q=1\) to get an ordinary polynomial in \(L\) over \(\mathbb Q(M)\). Its square-free part, up to a scalar in \(\mathbb Q(M)^\times\), records the \textbf{reduced classical equation}. This convention discards multiplicities and factors depending only on \(M\).
+
+\Needspace{58pt}\textbf{Proposition 3.} Suppose two \(q\)-holonomic formal sequences differ by a polynomial in \(Y_n\) over \(\Lambda\). Their least-order homogeneous recurrences have the same reduced classical equation.
+
+\Needspace{58pt}\textbf{Proof.} Let \(A\) be the monic operator of least order for which \(AJ=B\in F\). This is the least monic annihilator in the quotient of sequences by \(F\). Left multiples of \(A\) give all such operators, by division with remainder in the shift variable. Subtracting a member of \(F\) from \(J\) leaves this quotient class and \(A\) unchanged. If \(B=0\) the least monic homogeneous operator is \(A\). If \(B\ne0\) it is \[
+ \left(L-\frac{\sigma(B)}B\right) A ,
+\] since an operator killing \(J\) must be a left multiple of \(A\), with the left factor killing \(B\). Here \(\sigma(B)/B\) specializes to 1, as seen by removing the power of \(q-1\) in \(B\). Reduction of normalized products is multiplicative because \(\sigma\) reduces to the identity and the resulting polynomial ring is a domain.
+
+It remains to check the case where just one of the two right sides vanishes. Every homogeneous recurrence for a sequence of form (1) has classical reduction divisible by \(L-1\). Indeed, clear denominators and remove common powers of \(q-1\). Use (1) to define \(\mathcal J(x,h)\) with \(q=e^h\) and \(Y=e^x+e^{-x}\). This converges formally in \(\mathbb Q[[x,h]]\) by total degree, and \(\mathcal J(0,0)=1\). For a homogeneous recurrence with these cleared coefficients \(p_i\), the identity \[
+ \sum_i p_i(e^h,e^x)\mathcal J(x+ih,h)=0
+\] holds because substituting \(x=nh\) gives zero for every large \(n\). Each homogeneous piece is determined by those substitutions. At \(h=0\) the factor \(\mathcal J(x,0)\) is a unit, so \(\sum_i p_i(1,M)=0\). This proves the asserted factor. Consequently an extra copy of \(L-1\) makes no change to the square-free part. \(\square\)
+
+\Needspace{58pt}\textbf{A formal obstruction to propagation.} Even if all the derivative data in (2) agree with the unknot at every order \(n\), the sequence \[
+ F_n=1+(q-1) C_2(Y_n,q)(Y_n-2)^a
+\] has \(F_2=1\) and \(F_3\ne1\). It is integral, \(q\)-holonomic and has the unknot's reduced classical equation. It also has the same diagonal series \(\mathcal F(x,0)=1\). The factor \(q-1\) ensures this last assertion. The example does change the full recurrence.
+
+More generally, if a given knot has \(V_K-1\) divisible by \((Y_2-Y_1)(Y_2-2)^a\), take the negative of this quotient as \(c(q)\) in (5) with \(b=1\). The result sets color two equal to 1, preserves all the derivatives below order \(2a\) at the moving roots, preserves the reduced classical equation and alters only the first \(a+1\) positive-index Habiro coefficients. If \(c(1)=0\) it also preserves the diagonal \(1/\Delta_K(e^x)\), with \(\Delta_K\) normalized by symmetry and \(\Delta_K(1)=1\). In particular for \(a=0\) this correction simply drops \(H_1\). The diagonal is then preserved exactly when the second Conway coefficient vanishes, by comparing the \(x^2\) coefficients of (1) at \(h=0\) and \(1/\Delta_K(e^x)\).
+
+These examples separate the full recurrence from the reduced classical equation. They leave open which formal perturbations are ruled out by the geometry of a knot, and whether a nontrivial knot can agree with the unknot in every color.

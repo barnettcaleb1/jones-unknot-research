@@ -1,0 +1,58 @@
+\papersection{Signs of surgery values}{Signs of closed-manifold invariants}{torus-phases}
+One choice of Whitehead doubles converts a discrepancy in any color to independent signs at any finite set of large primes. This time the observations are invariants of closed manifolds. At each prime the values separate \textbf{every pair} of connected powers, including powers divisible by large powers of that prime.
+
+\Needspace{90pt}\subsection{1. The alternative}\label{torus-phases-the-alternative}
+
+Start from a knot \(K\). For a finite sequence of untwisted Whitehead doublings of \(K\), denote the resulting knot by \(D\). Set \[
+              M_u=S^3_0(D^{\# u}),\qquad a_p(u)=\tau_p^{SO(3)}(M_u)
+\] as in \hyperref[note-torus-moments]{the moment calculation (\S\ref*{note-torus-moments})}, using the unknot at \(u=0\). We use the primitive parameter \(\zeta=e^{2\pi i/p}\), and \(\pi=\zeta-1\) in valuations.
+
+If the colored sequence of \(K\) is trivial, every \(a_p(u)\) is one, for every choice of \(D\). Otherwise there is a \textbf{single} such \(D\), an odd \(s\ge3\) and a nonzero integer \(c\) with the following properties at every sufficiently large prime.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(u>v\ge0\), \[
+          \frac{a_p(u)-a_p(v)}{u-v}
+                     \equiv -3c\pi^s\pmod{\pi^{s+1}} .             \tag{1}
+  \] In particular the valuation of the difference is exactly \(s+(p-1)v_p(u-v)\).
+\item
+  The imaginary parts of the \(a_p(u)\) are pairwise distinct, with zero occurring only at \(u=0\). In particular \(M_u\) has no orientation-reversing self-homeomorphism. These manifolds are pairwise distinct even without orientations.
+\item
+  For any \(l\) distinct primes in this range, every prescribed sign vector of the imaginary parts occurs on a set of positive integers \(u\) of natural density \(2^{-l}\).
+\end{itemize}
+
+\Needspace{90pt}\subsection{2. A projection preserving the first order}\label{torus-phases-a-projection-preserving-the-first-order}
+
+Compare with the unknot and take the stage with odd exponent in \hyperref[note-torus-basis]{the basis theorem (\S\ref*{note-torus-basis})}. The other tower consists of unknots. Equation (1) there gives \(s,c\) with \(s\) odd and at least three. Write \(h(y)=y+y^{-1}-2\). At \(q=\zeta\) take \[
+            F(y)=\sum_{j\ge0} H_j(D;\zeta)
+                \prod_{r=1}^j(y+y^{-1}-\zeta^r-\zeta^{-r}).
+\] The sum is finite by \hyperref[note-global-constraint]{the genus bound (\S\ref*{note-global-constraint})} and \(\Delta_D=1\). The first coefficient calculation holds coefficientwise at this root, \[
+                      F=1+c\pi^s h(y)\pmod{\pi^{s+1}}.             \tag{2}
+\] Indeed the first Habiro coefficient has this order and leading term, and each higher one is divisible by \((q-1)^{s+1}\) as an integral Laurent polynomial.
+
+For a symmetric Laurent polynomial \(P\) set \[
+                  \mathcal L(P)=-\tfrac12\sum_{j\in\mathbb Z}
+                                              [y^{jp}]h(y)P(y).
+\] The \hyperref[note-gal-cgp]{surgery sum (\S\ref*{note-gal-cgp})} gives \(a_p(u)=\mathcal L(F^u)\) since the color values multiply. The projection is integral locally. It has \(\mathcal L(1)=1\) and \(\mathcal L(h)=-3\) for \(p\ge5\), as the constant term of \(h^2\) is six. This cancellation of the apparent denominator \(p\) in the sum is needed before taking high powers.
+
+Put \(b=u-v>0\). Expand \[
+         \frac{a_p(u)-a_p(v)}b
+              =\sum_{j=1}^b\frac{\binom{b-1}{j-1}}{j}
+                                  \mathcal L\big(F^v(F-1)^j\big).
+\] The first term gives (1) by (2). For \(j\ge2\) the valuation is at least \(js-(p-1)v_p(j)>s\), since \((p-1)v_p(j)\le j-1\). This proves (1).
+
+Conjugation acts on \(\pi\) by \(-\pi/(1+\pi)\). The odd order in (1) proves that every divided difference is nonreal. Since the denominator is real this separates all the imaginary parts, even when \(p\mid u-v\). Reversing orientation of this surgery is the zero surgery on the mirror, which conjugates the sum by inversion of \(q\) and symmetry of the weights. If \(M_u\) were orientation-preservingly homeomorphic to \(-M_v\) for positive \(u,v\), comparison at primes larger than \(u+v\) and not dividing \(3c\) would require \(u=-v\bmod p\). This is impossible. The other comparisons follow from (1).
+
+\Needspace{90pt}\subsection{3. Why all signs occur}\label{torus-phases-why-all-signs-occur}
+
+Fix \(p\ge5\) in the allowed range. Write \(\lambda_i=J_i(D;\zeta)\) for \(2\le i\le(p-1)/2\) and put \(R_p=\max_i|\lambda_i|>0\). Let \(S_p\) select the indices attaining the maximum. By the moment formula, \[
+      R_p^{-u}\operatorname{Im}a_p(u)
+          =\sum_{i\in S_p} w_i\operatorname{Im}
+                          \big((\lambda_i/|\lambda_i|)^u\big)+o(1),\qquad
+                     w_i=(2-\zeta^i-\zeta^{-i})/p .
+\] Here the imaginary part is taken after raising to the power \(u\). The omitted dimension one contributes a real constant and all submaximal moduli decay after scaling.
+
+For every fixed finite list of primes the phase theorem gives equidistribution for the entire collection of selected coordinates. Under product Haar measure each displayed sum has zero probability of vanishing. Fix all coordinates except one and use that the remaining sine with positive multiplier takes any fixed value only finitely often in one period. Conjugating the selected coordinates changes the sign, so each sign has probability one half. The sums use disjoint coordinates at different primes, hence their signs are independent. Equidistribution applies to each sign region since its boundary has measure zero. The terms tending to zero do not alter the densities, by first excluding a shrinking neighborhood of those boundaries. This proves the last assertion.
+
+In particular, to prove propagation from the ordinary polynomial it would suffice to exclude this sign behavior for \textbf{every} iterated double of a knot with \(V_K=1\). To refute such an exclusion would require a genuine knot of ordinary value one with a detectable higher color. The proof gives neither implication from the ordinary data alone.

@@ -1,0 +1,41 @@
+\papersection{A finite unknot test}{A finite test for actual counterexamples}{twist-witness}
+\emph{The fixed-rank decision reaches knot type directly. In particular it also covers the possibility of a nontrivial knot with the entire colored sequence of the unknot.}
+
+\Needspace{90pt}\subsection{1. A test independent of the geometry}\label{twist-witness-a-test-independent-of-the-geometry}
+
+\textbf{Sampling theorem.} In the \hyperref[note-twist-slices]{unlink construction (\S\ref*{note-twist-slices})} let the \(s\) inputs \(n_i(x)\) be integral affine functions of \(x\in\mathbb Z^r\). Choose an integer vector \(v\) on which the linear part of each subset sum of these inputs is nonzero whenever that part is not identically zero. Fix any base point \(x_0\). If the knots at \[
+                     x=x_0+13t v,\qquad t=0,\ldots,s,                              \tag{1}
+\] are all unknots, so are all the knots in the family.
+
+For a constant family the assertion is immediate, including \(r=0\). Otherwise apply the \hyperref[note-twist-fibers]{deletions, mergers and constant fillings (\S\ref*{note-twist-fibers})}. At most \(s\) nonconstant labels remain. Their linear parts are among those protected by the choice of \(v\), which can be made before any reductions. Each label at two different samples differs by at least thirteen. By the slice theorem each of its exceptional sets covers at most one sample. Their union cannot account for \(s+1\) unknots.
+
+For a second version take any full rational rank set of directions in the parameter lattice, so their span over \(\mathbb Q\) is all of \(\mathbb Q^r\). Use \(r\) independent ones. Test the grid of combinations with coefficients in \(\{0,\ldots,13s\}\) based at any integral point. This also suffices. In the nonconstant case there are at most \(13s\) proper affine hyperplanes containing all the unknot parameters in their union. Each remains proper in the new coordinates, even for a sublattice of finite index. Solving for one coordinate bounds its share of the grid by \(1/(13s+1)\). Neither version requires finding the exceptional sets.
+
+\Needspace{90pt}\subsection{2. From a complexity bound to a decision}\label{twist-witness-from-a-complexity-bound-to-a-decision}
+
+\Needspace{58pt}\textbf{Theorem.} Given a nonnegative integer \(d\), it is decidable whether there exists a nontrivial knot in \(S^3\) with \(d(K)\le d\) and \(V_K=1\). If so, one such knot has a diagram with at most \[
+           S\bigl(1+2(4S+4d+13S^2)S!\,6^S\bigr),\qquad S=\max(1,3d-3),             \tag{2}
+\] crossings.
+
+Use the \hyperref[note-power-state]{state surface reduction (\S\ref*{note-power-state})}. Its first two steps compress to finitely many planar wirings with at most \(S\) boxes and, after fixing parities giving a knot, find the whole Jones identity locus by partitions and linear equations. A full twist in a box is one surgery step on a local crossing circle. The disks are disjoint. Fix the sign of each step by the meridian and longitude convention, independently of its strand orientations. Thus the integer parametrization of each solution lattice by Smith normal form supplies the affine inputs of (1).
+
+Apply ordinary unknot recognition at the indicated parameters, for example by \href{https://arxiv.org/pdf/math/9807016v1\#page=4}{Hass, Lagarias and Pippenger, Theorem 1.1}. Every point tested has \(V=1\). A nontrivial output is a witness, and if none occurs the sampling theorem certifies all the lattices. This uses at most \(s+1\) recognition calls per lattice in an \(s\)-box wiring. There can be many lattices. No efficient running time is asserted.
+
+\Needspace{90pt}\subsection{3. Size of a witness}\label{twist-witness-size-of-a-witness}
+
+To bound the crossing number avoid large changes of basis in Smith normal form. Omit crossingless diagrams. In one wiring with \(1\le s\le S\), write the signed lengths as \(m_i=p_i+2z_i\) with \(p_i\in\{0,1\}\). The surgery inputs are the \(z_i\) up to separate signs. In (2) of the state surface reduction the exponents in \(t^{1/2}\) are of the forms \[
+      -2m(X)+2j,\quad |j|\le d,\qquad
+      -3n+j',\quad |j'|\le d ,
+\] where \(n\) here is the sum of lengths on the parallel slots. Equating two exponents gives integral equations \(Rz=c\) with \[
+          |R_{ij}|\le6,\qquad |c_i|\le B=3s+4d .
+\] Indeed the contributions from parities in a difference of two subset terms are bounded by \(2s\). For a subset against the target each parity contributes a number between \(-2\) and \(3\). The variable entries in this comparison belong to \(\{0,-4,6,2\}\) up to an overall sign.
+
+Put \(H=s!\,6^s\). In a consistent system choose independent rows and a square pivot minor of full rank \(h\) with absolute determinant \(L\), taking \(L=1\) for rank zero. Then \(1\le L\le H\). For each free coordinate form a null vector having that coordinate \(L\) and all other free coordinates zero. Cramer's rule gives integral pivot coordinates bounded by \(H\), since each is up to sign a minor replacing one column. These vectors span the rational kernel.
+
+Start from an integral solution. Subtract multiples of these vectors to obtain a base solution with all free coordinates in \([0,L)\). Each pivot coordinate has absolute value at most \((B+s)H\). Indeed the constant column contributes at most \(h!\,6^{h-1}B/L\) for \(h>0\), and each free coordinate contributes less than or equal to \(H\) by the null vector bound. Apply the grid version of the sampling theorem in these directions. They have full rank on the rational parameter space of the lattice. If the lattice has any counterexample, there is one with \[
+                        \|z\|_\infty\le (B+s+13s^2)H .
+\] Summing the \(s\) bounds on \(|m_i|\) and increasing \(s\) to \(S\) gives (2).
+
+\Needspace{90pt}\subsection{4. What is still missing}\label{twist-witness-what-is-still-missing}
+
+This argument combines a bound on the complexity of one state with geometry of the entire set of fillings satisfying a polynomial identity. It requires no step from color two to color three. It gives no upper bound on the first state rank at which a counterexample could occur. Even if every rank below some large number were settled, a proof for all ranks would still require another idea.

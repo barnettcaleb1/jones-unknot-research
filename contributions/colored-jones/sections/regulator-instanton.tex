@@ -1,0 +1,51 @@
+\papersection{A filtered instanton invariant}{A small instanton value without numerical identification}{regulator-instanton}
+\textbf{Proposed application of (R).} For every \(s\in[-\infty,0]\), the invariant \[
+             r_s\big(S^3_{1/2}(5_2^*)\big)
+\] is transcendental, assuming the regulator input (R) of the \hyperref[note-regulator-period]{period theorem (\S\ref*{note-regulator-period})}. In particular this gives a proposed affirmative answer to \href{https://ems.press/content/serial-article-files/31449\#page=8}{Nozaki, Sato and Taniguchi (NST), Conjecture 1.19}. Use their rational-coefficient invariant, with the star indicating the mirror.
+
+The connection to Ramakrishnan's conjecture is due to \href{https://arxiv.org/pdf/2609.15415v1\#page=3}{Mares, Nozaki and Taniguchi (MNT), Theorem 1.6 and Remark 1.7}. Their argument relates the selected character at \(s=0\) to hyperbolic holonomy. Mares also describes this motivation on page 1 of his regulator preprint. Here we use their Riley factors and the \hyperref[note-regulator-order]{denominator bound (\S\ref*{note-regulator-order})} to avoid selecting a character by numerical comparison. We need neither the approximate value of NST Theorem 1.18 nor uniqueness of a minimizer.
+
+\Needspace{90pt}\subsection{1. An interval containing all the values}\label{regulator-instanton-an-interval-containing-all-the-values}
+
+Write \(Y_n=S^3_{1/n}(5_2^*)\). These are integral homology spheres. \href{https://arxiv.org/pdf/1905.04001v4\#page=7}{NST, §1.4} give \(Y_1=-\Sigma(2,3,11)\). Their Corollary 1.4 and the example following it give \(r_s(Y_1)=1/(4\cdot2\cdot3\cdot11)=1/264\) throughout the stated range. In particular the value at \(-\infty\) is finite. In the proof of \href{https://arxiv.org/pdf/1905.04001v4\#page=42}{NST, Theorem 5.12, Claims 5.13--5.14}, \(W_1\) is positive definite and simply connected with boundary \(Y_2\sqcup(-Y_1)\). Apply Theorem 1.1(1) to \(-W_1\). Together with \href{https://arxiv.org/pdf/1905.04001v4\#page=26}{Lemmas 3.1 and 3.4 and Definition 3.2} this gives \[
+         0<r_s(Y_2)<1/264,\qquad r_s(Y_2)\in\Lambda^*_{Y_2}.
+\] By NST §2.1.1 the second assertion realizes the value as a real lift of the action of an irreducible compact representation in the positive \(1/(8\pi^2)\) convention. We will use \(-Y_2\) for the presentation. Changing orientation and changing the sign convention each negate the value modulo one.
+
+\Needspace{90pt}\subsection{2. An exact certificate for the trace field}\label{regulator-instanton-an-exact-certificate-for-the-trace-field}
+
+Use \href{https://arxiv.org/pdf/1905.04001v4\#page=52}{NST §7.2} and \href{https://arxiv.org/pdf/2609.15415v1\#page=9}{MNT §4}. On \(-Y_2=S^3_{-1/2}(5_2)\) the meridian equals the square of the longitude. A meridian normally generates, so its matrix is nonscalar at an irreducible character. Compactness gives diagonalizability. Let \(L\) be either eigenvalue of the longitude and \(M=L^2\) that of the meridian on the same eigenline. Then \(L^4\ne1\).
+
+The generators \(x,y\) are conjugate meridians. Choose the first basis vector on the \(M\)-eigenline of \(x\) and the second on the \(M^{-1}\)-eigenline of \(y\). Irreducibility gives independent lines and a nonzero upper off-diagonal entry for \(x\). Rescale to obtain \[
+ X=\begin{pmatrix}M&M^{-1}\\0&M^{-1}\end{pmatrix},\qquad
+ Y'=\begin{pmatrix}M&0\\-Mu&M^{-1}\end{pmatrix}.
+\] This construction works for either choice of \(L\). Use \([a,b]=aba^{-1}b^{-1}\), \(W=[Y',X^{-1}]^2\), \(\Lambda=[X,(Y')^{-1}]^2W\). From \(WX=Y'W\), \[
+ f=-W_{11}-(1-M^2)W_{12}
+ = u^3+3u^2+6u+3-(M^{-2}+M^2)(2+3u+2u^2)+(M^4+M^{-4})u=0 .
+\] The \(11\) entry of the longitude matrix is \(L\). For a short multiplication certificate put \(s=L^4\). In the algebra free of rank three over the Laurent ring, namely \(\mathbb Q[L^{\pm1}][u]/(f)\), \[
+ g=\Lambda_{11}-L=
+ 1-L-2s+s^2+s^3-2s^4
+ +(-2s+2s^2+s^3-2s^4+s^5)u
+ +(s^2-s^4)u^2.
+\] The determinant of multiplication by \(g\), using the coefficient vectors of \(g,ug,u^2g\) reduced by the monic \(f\), is \[
+\begin{aligned}
+ &L^2-L^3-2L^6-L^9-2L^{10}+L^{13}+L^{18}\\
+&\qquad{}-2L^{21}-L^{22}-2L^{25}-L^{28}+L^{29}\\
+ &\hspace{8mm}=L^{14}(1+L)^3 p_2(z)p_4(z)p_6(z),\qquad z=L+L^{-1},\\
+ &p_2=z^2-z-1,\quad p_4=z^4-2z^3-3z^2+6z-1,\\
+ &p_6=z^6-z^5-4z^4+3z^3+3z^2-2z+1.
+\end{aligned}
+\] The companion determinant check uses only integer Laurent arithmetic.
+
+The three polynomials are irreducible over \(\mathbb Q\). The quadratic has discriminant five. The quartic modulo three has no root and remainders \(2z,2+2z,2z\) at \(z^2+1,z^2-z-1,z^2+z-1\), the three irreducible monic quadratics. The sextic modulo two has no root and remainders \(1,z^2,z^2+1\) at \(z^2+z+1,z^3+z+1,z^3+z^2+1\), the irreducible monic quadratics and cubics. Both \(p_2\) and \(p_4\) are totally real, the latter by signs \(+,-,-,+,-,+\) at \(-2,-1,0,1,2,3\).
+
+Each relevant \(L\) is a simple zero of the determinant since \(dz/dL\ne0\) and the factors are separable and coprime. Nullity at least two would annihilate every cofactor and hence the first derivative, so nullity is one. After specialization to \(\mathbb Q(L)\) this nullity equals the degree of \(\gcd(f,g)\) by the polynomial division algorithm. Therefore the only possible \(u\) is unique and belongs to \(\mathbb Q(L)\).
+
+Consequently all matrices in this basis are algebraic. Every embedding of \(\mathbb Q(L)\) over \(\mathbb Q(z)\) takes \(L\) to \(L\) or \(L^{-1}\). In the second case the original representation can also be normalized using that other eigenline. Its parameter agrees with the conjugate parameter by uniqueness. Thus every trace is fixed. Since \(z\) is the longitude trace, the trace field is precisely \(\mathbb Q(z)\). No assumption on the reality of the field of matrix entries is required.
+
+\Needspace{90pt}\subsection{3. The obstruction}\label{regulator-instanton-the-obstruction}
+
+For the sextic we need to exclude a totally real field of degree six. In its power basis the trace form has entries \(s_{i+j}\) for \(0\le i,j<6\). Newton's identities give \[
+        (s_0,\ldots,s_{10})=(6,1,9,4,25,21,78,92,265,382,949).
+\] The determinant is \(-215811\). A totally real field has positive definite trace form. Thus in the sextic case any totally real subfield is proper and has degree at most three by the tower law. The other cases have degree at most four to begin with.
+
+The small action test now applies to every possible character in subsection 1. An algebraic value of \(r_s\) would give a positive integer \(w(k)r_s<240/264<1\). This proves the assertion under (R). The proof gives no equality assertion among different parameters \(s\). The regulator theorem is the only new arithmetic input required beyond the cited results on extended Bloch groups. This application uses no asymptotic expansion of quantum invariants and gives no direct conclusion about the ordinary Jones polynomial.

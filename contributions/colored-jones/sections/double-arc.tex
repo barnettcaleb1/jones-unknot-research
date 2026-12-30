@@ -1,0 +1,41 @@
+\papersection{Doubling along the boundary}{The doubled exterior over an arc of boundary data}{double-arc}
+We examine the norm of the entire knot state. Two different issues occur. An individual component of the space of representations can have large dimension, increasing the norm. Several different components over the same boundary values can give contributions of opposite sign. We will derive a square formula for the precise combination that survives. The answer gives a conditional version of \href{https://ems.press/content/serial-article-files/36776\#page=37}{Frohman and Kania-Bartoszynska, Conjecture 6.1} under explicit regularity and visibility hypotheses.
+
+\Needspace{90pt}\subsection{1. Which norm?}\label{double-arc-which-norm}
+
+Let \(E\) be the exterior of a knot in \(S^3\), \(T=\partial E\), and \(D=E\cup_T(-E)\) its double by the identity. Write \(u_k\) for its exterior state and \(Z_k\) for the invariant in the unitary gluing normalization, at \(t_k=-\exp(i\pi/(2k))\). Take \(k\) through all integers sufficiently large. With \(J_l\) reduced in dimension \(l\), \[
+   Z_k(D)=\|u_k\|^2
+    =\frac{2}{k}\sum_{l=1}^{k-1}\sin^2(\pi l/k)
+                  |J_l(K;\exp(-2\pi i/k))|^2.                       \tag{1}
+\] Indeed the solid torus basis is orthonormal. Its coefficients are the unreduced evaluations times \(Z_k(S^3)\), with modulus of the dimension factor \(\sin(\pi l/k)/\sin(\pi/k)\). See \href{https://arxiv.org/pdf/1107.1645\#page=19}{Charles and Marché I, Theorem 2.1 and (19)} and \href{https://hexagonmath.org/pdf/2612.02653v1\#page=4}{Peng (1.1)}. Complex conjugating the Jones variable does not change (1). The norm squared for the unknot is one. A fixed finite Habiro expansion gives a uniform bound since each of its finitely many terms is uniformly bounded for all these colors on the unit circle.
+
+Here and in the next sections the asymptotic results are \textbf{conditional}. We use the operator calculus specified in \hyperref[note-transport-filling]{the surgery test (\S\ref*{note-transport-filling})} and Peng's local integral (11.1), including the action normal form in Theorem 9.3, the leading density (10.4) and its locally constant phase on clean families. In particular we need locality for fixed insertions, also in the singular charts. The gluing identity (1) itself is independent of the asymptotic assumptions.
+
+We use smooth cutoffs on the boundary character space of \(\mathrm{SU}(2)\). Its three real coordinates given by the negative traces of \(\mu,\lambda,\mu+\lambda\) separate points. Indeed the first two give the cosines of the eigenangles and the third distinguishes the relative sign when both sines are nonzero. Take an ordered product \(B_k\) of smooth functions of these simple curve operators, at separate heights in the collar. We can use a finite sum of such products. Its symbol \(\chi\) is the corresponding function on the boundary character space. Products of bump functions suffice to localize to arbitrarily small neighborhoods. Use \(B_k^* B_k\) for squared norms. These operators are uniformly bounded by the spectral description in \href{https://arxiv.org/pdf/1107.1645\#page=14}{Charles and Marché, Proposition 2.5}.
+
+At a fixed level the cutoff is a polynomial in parallels for each of the chosen curves. Thus the pairing really is a closed invariant. For its expansion use the smooth functional calculus. A finite framed link of tests can be placed on a common Heegaard surface with the required framings. For example take tubes about the link components, put the chosen parallels on their boundaries and connect the tubes by tunnels. A relative handle decomposition of the outside adding the one-handles leaves a handlebody on the other side. This realizes even slopes crossing on \(T\) by disjoint curves on the new surface. Replacing each by its polynomial in parallels gives the same framed skein calculation. Apply the local symbols to the fixed smooth functions, as in \href{https://hexagonmath.org/pdf/2612.02653v1\#page=54}{Peng, Proposition 11.5} and the multiple cutoffs of \href{https://hexagonmath.org/pdf/2612.02653v1\#page=79}{§16.3}. We will keep any auxiliary finite list of probe knots on this same surface, allowing arbitrary fixed powers of their parallels. This permits comparison of their leading coefficients in a single choice of charts.
+
+\Needspace{90pt}\subsection{2. Hypotheses over a small arc}\label{double-arc-hypotheses-over-a-small-arc}
+
+Let \(I\) be a smooth embedded open arc of noncentral boundary characters, with parameter \(x\). In a neighborhood of the part considered, require the following.
+
+\begin{itemize}
+\tightlist
+\item
+  All irreducible exterior characters restricting there map to \(I\). Over \(I\) they form finitely many smooth bundles with compact connected fibers \(F_i(x)\) of dimensions \(d_i\). The character spaces here are smooth with tangent \(H^1(E;\operatorname{Ad}\rho)\) and restriction is submersive onto \(I\).
+\item
+  There are no abelian characters over \(I\), or the arc is on the abelian image with the ordinary noncentral abelian branch there and no Alexander roots. In the latter case we take a neighborhood avoiding Alexander roots. Cutoffs have compact support in the chosen neighborhood and meet \(I\) in a compact subset. In the former case stay away from the abelian image.
+\end{itemize}
+
+We use real adjoint coefficients. Write \(h^i\) for their cohomology dimensions. At the torus the invariant axis has a unit vector for \(-\operatorname{Tr}(XY)/2\). The perpendicular plane is acyclic since some holonomy minus one is invertible there. Hence \(h^0(T)=h^2(T)=1\) and \(h^1(T)=2\).
+
+\Needspace{90pt}\subsection{3. The exponent and the action}\label{double-arc-the-exponent-and-the-action}
+
+A pair of irreducible lifts \((i,j)\) of a boundary point gives a circle of choices when gluing. Fixing representatives with matching restrictions, one can conjugate the second by the circle centralizing that boundary representation, modulo the common center. This construction is smooth locally by diagonalizing a noncentral element and taking local slices for the irreducible conjugation actions. Thus we have a circle bundle over \(F_i\times_I F_j\), where the fiber product uses the total spaces over \(I\).
+
+The Mayer--Vietoris sequence gives \[
+ h^0(D)=0,\qquad
+ h^1(D)=1+(d_i+1)+(d_j+1)-1=d_i+d_j+2.                               \tag{2}
+\] Here the first one records the gluing circle and the subtracted one is the rank of the difference of restrictions. The circle differentiates to the connecting map, and deformations of the pair give the full kernel of that difference. Thus the family is clean, meaning the actual tangent has the entire dimension given by the linearized equations. The resulting exponent of \(k\) is \(1+(d_i+d_j)/2\). With one ordinary abelian side its stabilizer removes the gluing circle and the exponent is \((d_i+1)/2\) for the other side \(i\). Two ordinary abelian sides give exponent zero. The same tangent count proves cleanness in those cases.
+
+The action of the pair is constant on each connected family and has the form \(c_i-c_j\) modulo one. To see this at a common \(x\), choose a representative of each connection in the same diagonal flat form on the collar. The Chern--Simons integral on the closed double is the difference of the two integrals, computed in these frames. Boundary frame changes can be extended since \(\mathrm{SU}(2)\) is simply connected with trivial second homotopy group. The difference is independent modulo one of choices by the closed formula. The gluing circle is connected. Taking one lift as reference now expresses every pair action as the difference of two constant relative actions on the arc. In particular every diagonal has action zero.

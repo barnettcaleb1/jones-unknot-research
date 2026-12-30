@@ -1,0 +1,53 @@
+\papersection{How many lifts are needed?}{How many lifts would invisibility require?}{state-degree}
+\textbf{Conditional theorem.} Let \(K\) be nontrivial with \(\Delta_K=1\). Assume every irreducible compact character of its exterior is regular, and assume the \hyperref[note-state-select]{local analytic input (\S\ref*{note-state-select})}. Count only irreducible compact lifts of a boundary character. If the reduced colored sequence has finite Habiro support, then
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  some boundary point has at least \textbf{four} lifts,
+\item
+  if the irreducible image is a union of disjoint smooth embedded circles, \textbf{each} of those circles has at least \textbf{six} lifts over every point,
+\item
+  in the second case every circle preserved by the central twist has at least \textbf{eight} lifts over every point.
+\end{enumerate}
+
+In particular the bounds apply under these assumptions to a hypothetical nontrivial knot whose every reduced color is one. Such a knot would have Alexander polynomial one by the \href{https://arxiv.org/pdf/math/0508100v6\#page=3}{Melvin--Morton--Rozansky expansion}. The regularity assumption does genuine work here.
+
+\Needspace{90pt}\subsection{1. Circles and their area}\label{state-degree-circles-and-their-area}
+
+The irreducible compact locus is a nonempty compact one-manifold. For nonemptiness one can use the irreducible representations of \(1/n\) fillings in \href{https://arxiv.org/pdf/math/0405353\#page=7}{Dunfield and Garoufalidis, proof of Claim 2.2}. For compactness use the regular abelian computation in \hyperref[note-state-select]{interior selection (\S\ref*{note-state-select})} at every noncentral reducible, and the central tangent calculation in \hyperref[note-state-abelian]{the abelian wave (\S\ref*{note-state-abelian})}. There is no limit on the reducible locus. Thus we have finitely many source circles immersed real analytically in the meridian cylinder. No image branch can coincide on an interval with the abelian line \(\beta=0\), since continuation would give an immersion from a circle into an open interval.
+
+Separate image germs, even at tangencies. More explicitly, parametrize each source by arc length measured using its immersion, lifting the parameter to the real line. If two analytic image germs are equal, the unit speed parametrizations agree up to translation and possibly reversal, first locally and then by analytic continuation on the whole line. A parametrization cannot agree with its own reversal up to translation, since reflection of the line has a fixed point and the derivative there would be zero. Its periods form a closed discrete subgroup containing the source period. Quotient by the smallest positive period to get an immersed circle \(B\). In particular each source above \(B\) is a finite cover, and different points of these normalized circles always give different germs at a coincidence. Each germ has a neighborhood free of other intersections off the coincidence point, by analyticity, local embedding and compactness. The same reasoning allows us to avoid the abelian line on an open dense set.
+
+Write \(m\) for the total covering degree of the sources over \(B\), \(r\) for its turning number, \(\omega\) for the prequantum holonomy and \(d\) for the order of \(\omega\). The parallel Chern--Simons section on each source makes its degree divisible by \(d\).
+
+\textbf{Germ bound.} In the setting of the conditional theorem, \[
+ m\ge 2d,\qquad
+ m\ge 4d\quad\text{if the sign twist preserves } B.                 \tag{1}
+\] These inequalities concern the degree over the normalized circle. At an intersection the counts from all the germs add.
+
+To see the first bound, \(m<2d\) would give one connected cover of degree \(d\). It is visible by \hyperref[note-state-turn]{the turning test (\S\ref*{note-state-turn})} whether \(d\) is even or odd. In proving the second bound we will use bounded norm separately on each germ, including at crossings. Indeed, off the crossings the leading sum on the germ at a fixed point tends to zero after dividing the state by \(k^{3/4}\), by \hyperref[note-state-pair]{the pointwise estimate (\S\ref*{note-state-pair})}. After removal of a common phase to power \(k\), it is a sum of frequencies constant along a small interval because the Chern--Simons sections are parallel. The coefficient of each distinct frequency must vanish, by averaging or by applying the product of the shift operators minus each competing frequency. The latter annihilates all competitors, leaving a sequence of constant modulus tending to zero. The coefficients are continuous, so their vanishing extends along this germ to the crossing itself. This step does not assume that the entire state can be split there by a boundary cutoff.
+
+\Needspace{90pt}\subsection{2. A twist preserving the normalized circle}\label{state-degree-a-twist-preserving-the-normalized-circle}
+
+The action on \(B\) is a nonidentity isometry of the arc length parameter, since the cylinder twist has just two fixed points. Suppose it reverses orientation. Then \(r=0\) since the twist acts on velocities by the constant rotation \(-I\) while parameter reversal changes the sign of the turning number. Connection preservation gives \(\omega=\omega^{-1}\). There is a fixed point of the involution on \(B\). No source over it can be preserved since that would reverse orientation on a source circle, giving a fixed character contrary to \hyperref[note-state-pair]{the sign twist lemma (\S\ref*{note-state-pair})}. Thus sources occur in equal-degree pairs. On even levels the contributions within each source add in phase by \hyperref[note-state-turn]{the turning formula (\S\ref*{note-state-turn})}. At the fixed point the two sources of a pair contribute equally on those same levels by (1) of the sign twist lemma, applied with paired selections. This equality holds for the leading terms up to a vanishing error after normalization. A single pair is therefore impossible, giving \(m\ge4d\).
+
+Suppose instead that the twist preserves orientation. It translates by half a turn. In the constant tangent frame the velocity changes sign after a half period, so its continuous argument changes by a fixed odd multiple of \(\pi\) there. Hence \(r\) is odd. Every source has even degree by the turning parity theorem. No such source can be preserved. On a cover of even degree \(l\), in coordinates of period \(l\), any lift of the half shift translates by \(1/2\) plus an integer. Its square translates by an odd integer and cannot be the identity. Again the sources are exchanged in pairs. For odd \(d\) each degree is at least \(2d\) and the desired result follows.
+
+For even \(d\), take \(k\equiv d/2\bmod d\). Then \(\omega^k=-1\), so the terms on each source add in phase. Let \(U\) be the connection-preserving involution of the prequantum line taking the Chern--Simons section to its twisted value, as in \href{https://arxiv.org/pdf/1107.1646\#page=16}{CM II §3.2.3, Lemma 3.2}. On \(B\) compare \(U\) with forward parallel transport over half a turn. Their ratio \(b\) is constant by parallelism. Composing twice gives \[
+                    1=b^2\omega,\qquad b^d=-1.                     \tag{2}
+\] Start at one lift. Follow its source forward for a half turn and compare with applying the twist to the starting lift. The two Chern--Simons values are related by \(b\), and they belong to opposite members of the same pair. At this parameter, factoring out a common phase and the positive prefactor, a single pair gives \[
+                           A+b^k D,\qquad A D\ne0.
+\] Both coefficients are independent of \(k\) on this progression by the alignment within each source. Advancing \(k\) by \(d\) reverses the sign of \(b^k\). The sum cannot tend to zero. Thus at least two pairs are required. This completes (1).
+
+\Needspace{90pt}\subsection{3. Embedded images}\label{state-degree-embedded-images}
+
+Suppose the irreducible images are disjoint embedded circles, allowing multiple covers of each. In fact \(d\ge2\). Use the disk bounded by \(B\) in the cylinder if \(B\) is contractible and otherwise the annulus between the end \(\alpha=0\) and \(B\). In angle coordinates the absolute curvature form is \(d\alpha\,d\beta/\pi\) by \href{https://arxiv.org/pdf/1107.1645\#page=8}{CM I §2.2 and (16)}. We use the eigenangle torus at the end, before taking the Weyl quotient. The end circle has holonomy one by the lattice action in (5). Thus up to inversion the holonomy of \(B\) equals \[
+               \exp(i\,\operatorname{area}/\pi),\qquad
+                       0<\operatorname{area}<2\pi^2.                \tag{3}
+\] Here the area is in the ordinary angle rectangle. In particular the holonomy is nontrivial. This calculation concerns an actual smooth base circle. The essential loop in the total image from \href{https://arxiv.org/pdf/1605.08530\#page=53}{Zentner, Theorem 7.1} need not follow one such parametrization.
+
+The lower bound \(2d\) in (1) is at least six unless \(d=2\). In that case the area in (3) is half of the cylinder. The twist preserves areas and interchanges the ends. Thus it preserves \(B\). Indeed two distinct disjoint essential circles enclosing half the cylinder from the same end are impossible by strict nesting. Two disjoint contractible circles each bounding a disk of half the area are impossible as well. Their disks would either be nested or leave no room for the end neighborhoods. The stronger bound \(4d\) applies, proving assertions 2 and 3.
+
+Finally, if there is any point with two different germs, each contributes at least two irreducible lifts by (1). Otherwise the compact image is a disjoint union of embedded circles and assertion 2 applies. This proves assertion 1. The proof gives no general upper bound on how many irreducible lifts a knot can have over the same boundary value.

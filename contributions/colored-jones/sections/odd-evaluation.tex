@@ -1,0 +1,50 @@
+\papersection{Ordinary evaluation}{Where ordinary evaluation sits}{odd-evaluation}
+The \hyperref[note-odd-measure]{measure from two doubles (\S\ref*{note-odd-measure})} has a missing dimension. We show that this has an exact effect on continuity. There are two different topologies, and two different answers. We then locate the set of knots relevant to propagation within the resulting algebra.
+
+\Needspace{90pt}\subsection{1. The completed algebra}\label{odd-evaluation-the-completed-algebra}
+
+Use \(z=v-1\) and \(\mathbb Q\) coefficients. With \(x\) denoting squared dimension, put \[
+    \mathcal A=\left\{\sum_{l\ge0} z^l P_l(x):
+                   P_l\in\mathbb Q[x],\ \deg P_l\le l/2\right\}.
+\] Use the topology of agreement to increasing orders in \(z\). Equivalently, write \(X=z^2(x-1)\). Then \(\mathcal A=\mathbb Q[[z,X]]\), with \(z\) of weight one and \(X\) of weight two. The reduced sequences of actual knots belong to this algebra by the Newton factors. Each nonconstant coefficient vanishes at \(x=1\) for a knot. We take finite linear combinations over \(\mathbb Q[[z]]\) and complete. This is an algebraic span. There is no assertion that a general element of the span or its completion is a knot.
+
+\Needspace{58pt}\textbf{Proposition.} This completion is all of \(\mathcal A\). The closed linear span of the differences \(J(A)-J(B)\) with \(A,B\) actual knots having identical ordinary polynomials is exactly \[
+                        X(X-3z^2)\mathcal A.                       \tag{1}
+\] In fact, for the differences it suffices to use one fixed pair and its connected sums on both sides with powers of a trefoil. The coefficient order defining this completion can equivalently be tested by half the order of the squared surgery norm.
+
+For the first assertion, \(J(T)-1\) for a trefoil has leading term \(-4X\) by \hyperref[note-odd-surgery]{the trefoil calculation (\S\ref*{note-odd-surgery})}. Thus powers of this difference, multiplied by powers of \(z\), span every weighted degree on passage to leading terms. Successively removing these terms proves density, since powers expand into colored sequences of actual connected sums.
+
+Evaluation at dimension one or two is continuous in this topology. Vanishing at both is equivalent to divisibility by the product in (1). Indeed first divide by \(X\). Substitution \(X=3z^2\) then shows the quotient vanishes there too. Translating the variable gives the second division. Conversely the pair \(A=8_9\), \(B=4_1\#4_1\) has equal ordinary polynomials and \(J_3(A)-J_3(B)\) starts with \(160(q-1)^4\) by \hyperref[note-joint-signs]{the calculation using Kwon's pair (\S\ref*{note-joint-signs})}. The leading term of the full difference must therefore be \[
+                      64 z^4(x-1)(x-4)=64 X(X-3z^2).
+\] The two prescribed roots and degree bound exclude earlier coefficients. For the scalar, evaluate at \(x=9\) and use \(q=(1+z)^2\). After division the quotient has constant term \(64\), hence is a unit. Multiplying the first dense span by this one difference proves (1). The norm assertion follows from the previous positive measure theorem and extends by continuity.
+
+This also explains a limitation of (1). Replacing all equal pairs by only \(J(K)-1\) for knots with \(V_K=1\) would make the closed span \textbf{zero} if and only if propagation holds. The existence of a generator for the larger span does not provide any such \(K\).
+
+\Needspace{90pt}\subsection{2. The leading inner product}\label{odd-evaluation-the-leading-inner-product}
+
+We now allow real polynomials and use the norm \[
+                     \|P\|^2=\ell(P^2)=\sum_{n\ge0}w_n P(d_n^2)^2,
+                  \qquad d_n=2n+1 .
+\] Every polynomial occurs in this leading calculation after shifting the order. This follows by using the trefoil powers as above and matching the orders with powers of \(z\).
+
+\Needspace{58pt}\textbf{Theorem.} Polynomials are dense in the real weighted sequence space \(\ell^2(w)\) on the nodes \(d_n^2\). For a positive integer \(b\), evaluation at \(b^2\) is bounded on the polynomials if and only if \(b\) is odd. For \(b=d_n\) its norm is \(w_n^{-1/2}\). The closure of \((x-1)(x-4)\mathbb R[x]\) is the entire hyperplane of functions vanishing at the first node.
+
+Suppose \(c=(c_n)\in\ell^2(w)\) is orthogonal to every polynomial. Then \[
+                   H(t)=\sum_{n\ge0}w_n c_n\cos(d_nt)
+\] is analytic in a strip about the real axis. Indeed Cauchy--Schwarz bounds absolute convergence on each narrower strip by the exponential upper bound on the weights. Every derivative at zero vanishes by orthogonality and evenness. Hence \(H=0\), and integration against the individual cosines on one period gives \(c_n=0\). This proves density. The same argument works for exponential weights multiplied by a fixed polynomial in the node, whenever the resulting weights are positive on the retained nodes.
+
+At the supported nodes the bound follows from a single summand and is sharp by density. If evaluation at an even \(b\) were bounded it would extend to the Hilbert space and equal pairing with some \(c\). The identical Taylor argument would then give \(H(t)=\cos(bt)\), impossible by orthogonality of the frequencies. Finally multiply the weights at \(n\ge1\) by \((d_n^2-1)^2(d_n^2-4)^2\), which are strictly positive there. Polynomial density for these weights gives the last assertion by multiplication.
+
+In particular polynomials vanishing at \(1\) and \(4\) can approximate any square-summable function on the remaining odd squares, in that norm. By the first part the approximants occur as leading coefficients of linear combinations of equal-Jones pairs after matching orders. Equally, one can have \(P(1)=0\), \(P(4)=1\) and arbitrarily small norm. To see the latter, subtract approximants from \((x-1)/3\). The degree, and hence the Taylor order required for this phenomenon, cannot stay bounded.
+
+\Needspace{90pt}\subsection{3. A shift that restores boundedness}\label{odd-evaluation-a-shift-that-restores-boundedness}
+
+At the level of polynomials in squared dimension define \[
+          (S P)(n^2)=\frac{(n+1)P((n+1)^2)+(n-1)P((n-1)^2)}{2n}.
+\] The numerator is odd in \(n\), so the result is a polynomial in \(n^2\). This is the leading rule obtained from the fundamental tensor product by replacing quantum dimensions with their constant terms. In particular the lower summand has weight zero at \(n=1\).
+
+Under the positive functional \(\ell\circ S\) the nodes are now \((2j)^2\), \(j\ge1\), and the weights are \[
+            w'_j=\frac{j}{2j-1}w_{j-1}+\frac{j}{2j+1}w_j .
+\] This follows by collecting the two neighbors in the sum. They are positive and sum to one. In particular \(\ell(S(P^2))\ge (w_0+w_1/3)P(4)^2\), and the bound is sharp by the same density proof. The shifted rule uses an extra color. It identifies what is missing from the first measure without assigning that extra information to the ordinary observable.
+
+The result concerns the \textbf{leading} inner product. Formula (2) of the positive measure theorem is not a positive average formula for the entire quantum series at a fixed complex argument.

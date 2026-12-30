@@ -1,0 +1,55 @@
+\papersection{Obstruction to direct evaluation}{An obstruction to direct root evaluation}{gal-no-lift}
+The lift of a perturbative series and a simultaneous lift of the finite-level values are different requirements for first Betti number one. Here is a precise nonexistence result for the second requirement.
+
+\Needspace{90pt}\subsection{1. Statement and scope}\label{gal-no-lift-statement-and-scope}
+
+Let \(K\) be a trefoil of either chirality, \(D=W_\epsilon K\) either untwisted Whitehead double, and \(M=S^3_0(D)\). Write \(\widehat\Lambda\) for the integral Habiro completion of \(\mathbb Z[q]\) at the products \((q;q)_j\). Take the normalization of \(\tau_p^{SO(3)}(M)\) on \href{https://msp.org/gt/2010/14-4/gt-v14-n4-p04-p.pdf\#page=6}{Ohtsuki, p.~1998}, so the value on \(S^1\times S^2\) is one.
+
+\Needspace{58pt}\textbf{Theorem.} There are no \(A,B\in\widehat\Lambda\) and infinitely many distinct odd primes \(p\) for which, at some primitive \(p\)-th root \(\xi_p^{a_p}\) for each such prime, \[
+        B(\xi_p^{a_p})\ne0,\qquad
+        \tau_p^{SO(3)}(M)=A(\xi_p^{a_p})/B(\xi_p^{a_p}),
+        \qquad \xi_p=e^{2\pi i/p}.                                 \tag{1}
+\] In particular this rules out direct evaluation of a single integral element. The result allows the primitive argument to vary.
+
+The motivation is \href{https://msp.org/gt/2010/14-4/gt-v14-n4-p04-p.pdf\#page=10}{Ohtsuki, Remark 1.5}, which reports a construction of Habiro and Lê for \(H_1=\mathbb Z\) and Alexander polynomial one. The manifold here meets these hypotheses. Zero surgery gives infinite cyclic first homology, and attaching the filling solid torus leaves the Alexander module unchanged. Indeed it kills a lifted longitude already bounding a lift of a Seifert surface and its remaining relative cells have dimension three. The Alexander polynomial of \(D\) is one by \hyperref[note-gal-energy]{the Whitehead calculation (\S\ref*{note-gal-energy})}.
+
+The remark does not specify the coefficient ring in its displayed expansion. The theorem rules out reading its substitution statement as (1) in this ring. We make no assertion about a different completion or recovery by a different operation. The argument uses Ohtsuki's perturbative formula and is consistent with his invariance theorem. The lift of the series in \href{https://arxiv.org/pdf/2603.01619v1\#page=5}{Garoufalidis and Wheeler, Corollary 1.7} by itself requires no equality with the original finite-level surgery values.
+
+\Needspace{90pt}\subsection{2. A term at the edge of the root sum}\label{gal-no-lift-a-term-at-the-edge-of-the-root-sum}
+
+Let \(C_D\) be the constant-term lift of \hyperref[note-gal-cgp]{the preceding calculation (\S\ref*{note-gal-cgp})}, (6). In this case its existence in \(\widehat\Lambda\) follows directly from the divisibility of \(H_i(D)\) by \((q;q)_i\). With \(\xi=\xi_p\) take \(v^p=1\), \(v^2=\xi\). By \hyperref[note-whitehead-transfer]{the Whitehead transform (\S\ref*{note-whitehead-transfer})}, (2), at the root, \[
+        H_i(D;\xi)=(-1)^i\omega_{\epsilon,i}\{i\}!\,T_i(K;v).
+\] The generic cancellations in the transform are performed before specialization. The quantity \(T_i\) is evaluated by the integral change of basis, never by dividing two values at the root. The coefficients vanish for \(i\ge p\), while \(\{p-1\}!=p\) since \(\{j\}=v^{-j}(\xi^j-1)\). At \(i=p-1\) the exponent \(i(i+3)/2\) is \(-1\) modulo \(p\), so \(\omega_{\epsilon,p-1}=v^{-\epsilon}\). The exponents \(\pm p\) in the weighted color polynomial both have coefficient \(H_{p-1}\), and no other nonzero multiples of \(p\) can occur. Thus \[
+       \tau_p^{SO(3)}(M)-C_D(\xi)
+            =-p v^{-\epsilon}T_{p-1}(K;v).                          \tag{2}
+\] This precision statement is about a difference. Its factor \(p\) explains why comparisons to fixed Taylor order miss it.
+
+\Needspace{90pt}\subsection{3. Exact valuation}\label{gal-no-lift-exact-valuation}
+
+At \(v=1\) the two bases \(S_j(Z)\) and \(N_i(Z)\) in \hyperref[note-whitehead-transfer]{the transform (\S\ref*{note-whitehead-transfer})} become \((Z^2-4)^j\) and \((Z-2)^i\) respectively. Their change of basis at \(Z=2+s\) gives \[
+             \sum_{i\ge0} T_i(K;1)s^i
+             =\sum_{j\ge0}H_j(K;1)(4s+s^2)^j
+             =\frac1{1+4s+s^2}.                                    \tag{3}
+\] Every coefficient uses finitely many summands. The last equality uses Melvin--Morton--Rozansky and the trefoil polynomial \(1+(y+y^{-1}-2)\), obtained for instance from the Seifert matrix with rows \((1,0)\) and \((-1,1)\) by taking \(\det(yV-V^{\mathsf T})/y\).
+
+Let \(c_j\) be the coefficient of \(s^j\) in (3). Thus \(c_0=1\), \(c_1=-4\) and \(c_{j+2}=-4c_{j+1}-c_j\). For \(p\ge5\), \[
+                 c_{p-1}\equiv 3^{(p-1)/2}\ne0\pmod p .
+\] Indeed the lower left entry of the \(p\)-th power of the companion matrix \(A_0\) with rows \((-4,-1)\) and \((1,0)\) is \(c_{p-1}\). The matrix \(A_0+2I\) squares to \(3I\). Since the scalar shift commutes with \(A_0\), the binomial formula in characteristic \(p\) gives the assertion from the lower left entry of \((A_0+2I)^p\).
+
+Modulo \(\pi=\xi-1\), the root \(v\) is one, so \(T_{p-1}(K;v)\) is a unit at \(\pi\). In particular, with \(v_\pi(\pi)=1\), the valuation of (2) is exactly \(p-1\) for every \(p\ge5\).
+
+We also need the first derivative of \(C_D\). Only \(H_1(D)\) contributes since higher coefficients vanish to order at least two. From (3), \(T_1(K;1)=-4\), and the derivative of \(v-v^{-1}\) with respect to \(q\) at one on the branch \(v=1\) is one. Thus \(H'_1(D;1)=4\epsilon\). The scalar multiplying this derivative in \(C_D\) is \[
+              -\tfrac12 [y^0](y+y^{-1}-2)^2=-3.
+\] Therefore \(C_D(1)=1\) and \(C'_D(1)=-12\epsilon\ne0\).
+
+\Needspace{90pt}\subsection{4. Ruling out changes of argument}\label{gal-no-lift-ruling-out-changes-of-argument}
+
+A nonzero integral Habiro element \(F\) has a nonzero first Taylor term at one by \href{https://arxiv.org/pdf/math/0209324v1\#page=11}{Habiro's Taylor injectivity}. If its order is \(r\), then at every sufficiently large prime and every choice of primitive argument the value has \(v_\pi\) exactly \(r\). Indeed its leading integer coefficient is a unit there, the higher terms have strictly larger valuation, and evaluation of the series converges locally by the truncation argument in \hyperref[note-gal-field]{the field theorem (\S\ref*{note-gal-field})}.
+
+Suppose (1) holds. Both \(A,B\) must be nonzero, and the right hand side is a unit at \(\pi\) for all sufficiently large primes under consideration. Hence \(A\) and \(B\) have the same Taylor order \(r\). Their quotient has a Taylor expansion at one in \(\mathbb Q[[q-1]]\) integral away from the prime divisors of the leading coefficient of \(B\). Its constant term is one by reduction modulo \(\pi\) for infinitely many primes. Denote its linear coefficient by \(d\). Comparing (1) and (2) through the linear term gives \[
+                        a_p d\equiv -12\epsilon\pmod p .
+\] In particular \(d\ne0\). Choose fixed nonzero integers \(a,b\) with \(a/b=-12\epsilon/d\). For every sufficiently large prime of agreement \(b a_p\equiv a\bmod p\). Apply the automorphism \(\xi\mapsto\xi^b\) to (1) and (2). It follows that the fixed element \[
+                      A(q^a)-B(q^a)C_D(q^b)
+\] has valuation exactly \(r+p-1\) at \(\xi\). The substitutions are defined on the completion for either sign of the exponent. This is impossible, since the element is either zero or has eventually constant finite valuation. This proves the theorem.
+
+For a fixed argument \(a_p=1\) the derivative comparison can be omitted. Already \(A-BC_D\) would have the forbidden valuations. The obstruction is compatible with the convergence of the finite values to the correct series in every fixed Taylor order as the prime increases.

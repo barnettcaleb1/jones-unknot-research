@@ -1,0 +1,76 @@
+\papersection{Motions of the closing arcs}{Moving the return arcs in every color}{open-spin}
+Cut a knot at several short intervals and close the resulting tangle by disjoint standard arcs, called the returns. We need motions of the endpoints which extend across these returns. In particular they preserve the knot type. We prove that conjugating one channel projection by such motions spans every matrix on the kernel of closing. The proof works separately in each color. \hyperref[note-open-all]{The simultaneous argument (\S\ref*{note-open-all})} will use a second operation to separate the colors.
+
+\Needspace{90pt}\subsection{1. The space and the projection}\label{open-spin-the-space-and-the-projection}
+
+Work over \(F=\mathbb Q(A)\) with \(q=A^{-4}\). Write \(L=n-1\ge1\) for the projector label of dimension \(n\). Use the framed bracket conventions and fusion rules of \hyperref[note-joint-trace]{the three-site calculation (\S\ref*{note-joint-trace})}. The open space \(H_{m,n}\) is the skein space of a ball with \(2m\) marked endpoints, each carrying label \(L\). Equivalently take the matching space on \(2mL\) points with a Jones--Wenzl projector on every successive bundle of \(L\). Put a cup on each consecutive pair of bundles to obtain \(w\). Closing by the corresponding caps and dividing by one simple circle \(\Delta_L\) gives a functional \(\ell\). Thus \[
+ H_{m,n}=Fw\oplus W_{m,n},\qquad W_{m,n}=\ker\ell,
+ \qquad \ell(w)=\Delta_L^{m-1}.
+\] At site \(i\), meaning the \(i\)th pair, let \(P_{i,b}\) project to the channel of spin \(b\), or label \(2b\), for \(0\le b\le L\). These projections preserve both summands. Spin zero is the cap followed by the cup divided by \(\Delta_L\).
+
+Write \(G\) for the pure braids on the endpoints preserving the returns up to unframed isotopy in their ball. Their operators \(\rho(g)\) preserve the closing row up to a scalar. They also preserve the line of \(w\). Indeed reflection in a horizontal plane with \(A\mapsto A^{-1}\) takes the braid to its inverse and the cap row to the cup column up to scale.
+
+\Needspace{58pt}\textbf{Proposition.} For \(m\ge3\) and any one site \(i\), \[
+ \operatorname{span}_F\left\{
+  \left.\rho(g)P_{i,L}\rho(g)^{-1}\right|_{W_{m,n}}:g\in G
+ \right\}=\operatorname{End}_F(W_{m,n}).                         \tag{1}
+\] Only the highest channel at that site is used. The assertion concerns a linear span. It gives no exact realization of an arbitrary matrix by one braid.
+
+\Needspace{90pt}\subsection{2. Infinitesimal motions}\label{open-spin-infinitesimal-motions}
+
+Put \(A=e^{-h/4}\). Use rational bases regular at \(A=1\), obtained from fusion trees as in \hyperref[note-joint-trace]{the discussion of regularity (\S\ref*{note-joint-trace})}. In particular all channel projections specialize to the ordinary spin projections. The classical space after complexification consists of the \(\mathrm{SU}(2)\) invariants on \(2m\) spins \(L/2\). Write \(V_x\) for the classical spin \(x\) representation, of dimension \(2x+1\). Decomposing each site first, the specialization \(W\) of the kernel is \[
+ W=\bigoplus_{\substack{0\le x_i\le L\\ \mathbf x\ne\mathbf 0}}
+        \operatorname{Inv}\left(\bigotimes_{i=1}^m V_{x_i}\right),       \tag{2}
+\] with integral \(x_i\). Indeed the caps read precisely the all-zero summand. Take the usual invariant Hermitian metrics.
+
+Let \(s_{ia}\) be the three Hermitian angular momentum operators on endpoint \(a=1,2\) of site \(i\), with squared length \(L(L+2)/4\). Put \(T_i=s_{i1}+s_{i2}\). Modulo scalars the complex span of the first derivatives of pure return motions contains \[
+  T_i^2,\qquad C_{ij}=T_i\cdot T_j,\qquad
+  D_{ij}=T_i\cdot(s_{j1}-s_{j2})\quad(i\ne j).                  \tag{3}
+\] Here \(T_i^2=T_i\cdot T_i\). For two endpoints the positive crossing squared acts in spin \(b\) by \(A^{4b(b+1)-2L(L+2)}\) by the ribbon rule. At zero all its eigenvalues equal one, so the derivative is \(-2s\cdot s'\) for those endpoints. The derivatives of the projectors sum to zero. A square inside a pair gives the first operator in (3) up to sign and scalar. Move one whole pair around one endpoint of another pair. On the first three positions with the pair at \(12\) the word is \[
+ \sigma_2\sigma_1^2\sigma_2
+   =(\sigma_2\sigma_1^2\sigma_2^{-1})\sigma_2^2 .
+\] Sliding the cap past the single strand twice cancels the motion after closing. The derivative is \(-2T_i\cdot s_{ja}\), since crossings specialize to switches at one. Conjugating by exchanges of whole pairs and by half twists within a pair, which preserve the returns, gives either endpoint at any other site. Taking sums and differences gives (3). These particular pure motions have constant term identity.
+
+We show that the complex Lie algebra generated on \(W\) by (3) contains \(\mathfrak{sl}(W)\). The same holds with arbitrary scalar shifts of the generators, by passage to commutators.
+
+\Needspace{90pt}\subsection{3. Which entries are nonzero?}\label{open-spin-which-entries-are-nonzero}
+
+We give the details of an elementary spin calculation. Under conjugation by the total spin, the three components of the angular momentum of one factor of \(V_a\otimes V_b\) transform as a vector, of spin one. Consequently they connect spins differing by at most one. Between any two consecutive spins \(l,l+1\) in the decomposition the three entries cannot all vanish. If they did, self-adjointness would give a common proper invariant subspace consisting of all spins at most \(l\), invariant under this factor and the total spin. It would be invariant under both factors separately, contradicting irreducibility for the product group.
+
+In the invariant space on four spins, couple the first pair and the second pair to the same spin \(l\), then take their singlet. Whenever both \(l\) and \(l+1\) occur, the dot product of a chosen angular momentum from each pair has a nonzero matrix element between these two lines. Indeed the three maps \(B_\nu:V_l\to V_{l+1}\) for the first pair form the nonzero vector just described. The corresponding maps for the other pair, using conjugate models for its two irreducibles, are \(c\overline{B_\nu}\) with a common \(c\ne0\). The spin-one representation has real Cartesian coordinates and occurs once in \(\operatorname{Hom}(V_l,V_{l+1})\) by the Clebsch--Gordan rule. Pairing the two coevaluation vectors therefore gives, up to nonzero normalization, \[
+                  c\sum_{\nu=1}^3 \operatorname{Tr}(B_\nu^*B_\nu)\ne0 .
+\] In either pair the difference of its two angular momenta has twice the off-diagonal entry of the first, since the sum preserves each spin. The same conclusion holds in the lowering direction by taking adjoints.
+
+For a fixed nonzero summand of (2), the \(C_{ij}\) generate the full unital associative algebra on it. To see this, omit zero sites and couple the positive spins \(a_1,\ldots,a_r\) from left to right. Paths of intermediate spins \(p_0=0,p_1,\ldots,p_r=0\) give a basis, with \[
+              |p_{j-1}-p_j|\le a_j\le p_{j-1}+p_j .
+\] The partial Casimirs, squared lengths of the prefix sums, are linear combinations of the \(C_{ij}\) and scalars on this summand. They separate the paths by the eigenvalues \(p_j(p_j+1)\). Thus the individual path projections belong to the associative algebra.
+
+Paths are connected by changing a single intermediate spin by one. The coordinatewise maximum of two paths satisfies both inequalities. To reach this maximum from either path, choose a coordinate of least current value among those still needing an increase. An obstruction to raising it would require a neighbor smaller by the full positive edge weight. This neighbor would also have to increase, contrary to the choice. For paths differing only at \(p_j\) by one, the dot product at sites \(j,j+1\) has nonzero entry by the four-spin argument applied to \(p_{j-1},a_j,a_{j+1},p_{j+1}\). The unchanged prefix and suffix supply the same intertwiners on both sides. Multiplying by the path projections gives matrix units along the edges and then along every path.
+
+\Needspace{90pt}\subsection{4. Irreducibility across the tuples}\label{open-spin-irreducibility-across-the-tuples}
+
+The \(T_i^2\) distinguish all tuples by their joint eigenvalues. It remains to connect the tuples with nonzero summands by the \(D_{ij}\). For integer spins the possible totals of a list form an integer interval, from the excess of the largest spin over all others if positive, or zero otherwise, up to the sum. For the empty list use just zero. This follows inductively by coupling an interval \([u,v]\) with spin \(a\). The resulting intervals \([|b-a|,b+a]\) for \(u\le b\le v\) leave no integer gap and the new minimum is \(\max(0,u-a,a-v)\). In particular the condition on (2) is that no entry exceed the sum of the others.
+
+Suppose two admissible nonzero tuples differ only at \(j\), there by one. Choose another positive site \(i\), of spin \(a\). Write \(b,b+1\) for the choices at \(j\). The possible totals of the remaining sites meet each of \[
+                         [|a-b|,a+b],\qquad [|a-b-1|,a+b+1].
+\] The displayed intervals also meet each other since \(a\ge1\). Three pairwise intersecting integer intervals have a common integer \(s\). Couple the remaining sites to \(s\). The four-spin argument on \((a,s)\) and the two endpoints of \(j\) gives a nonzero entry of \(D_{ij}\) between these tuples.
+
+These edges connect all tuples. Add a one at every empty site in turn, then decrease a largest entry whenever it exceeds one. In the second operation all sites are positive. A second entry tied for largest still has the decreased entry and at least one other positive site opposite it, since \(m\ge3\). Thus the polygon inequalities persist. This reaches the all-ones tuple. By the path projections in subsection 3 and the tuple projections, any invariant subspace for (3) is a sum of whole tuple spaces. Connectivity and the nonzero entries force irreducibility.
+
+\Needspace{90pt}\subsection{5. Obtaining a Lie algebra on three lines}\label{open-spin-obtaining-a-lie-algebra-on-three-lines}
+
+We now use brackets alone. Call a site active when its spin is positive. The operator \(D_{ij}\) changes only the spin at \(j\), by at most one. The successive gaps \(2b+2\) of \(b(b+1)\) are distinct. Polynomial interpolation in \(\operatorname{ad}(T_j^2)\) isolates the part raising \(j\) from zero to one. Denote it by \(B\). For \(a\ne j\) the bracket \([C_{ja},B]\) is left multiplication alone, since \(j\) has spin zero on its source. This remains true after any sequence of those left multiplications. On a target with spin one at \(j\), the eigenvalues of \(C_{ja}\) at an active site \(a\) of spin \(b\) are \[
+                            b,\quad -1,\quad -b-1 .
+\] At an inactive site the only eigenvalue is zero. Interpolation in the adjoint actions thus selects any prescribed activity pattern away from \(j\). These selections preserve all site spins on the target.
+
+Choose three different sites \(i,k,j\). Select the sources supported precisely on \(i,k\). The resulting arrow has sources \((b,b,0)\) and targets \((b,b,1)\) in this order of sites, with \(1\le b\le L\). All these invariant lines have dimension one and every indicated entry is nonzero by subsection 4.
+
+For \(L\ge2\) bracket this arrow with the part of \(D_{jk}\) raising \(k\) from one to two, isolated as above. Again only left multiplication survives since \(T_j\) kills the source. Only \(b=1\) remains. This gives a single nonzero matrix unit, up to scale, from \((1,1,0)\) to \((1,2,1)\). The final step has nonzero entry by subsection 4 with \(j\) as the active site. Interchanging \(i,k\) gives an arrow from the same source to \((2,1,1)\). For \(L=1\) the first selection already gives a single unit from \((1,1,0)\) to \((1,1,1)\). Changing which site is added gives a second source with the same target. The algebra is closed under adjoints because its generators are Hermitian. The two units, their adjoints and brackets give the full traceless algebra supported on these three lines.
+
+Suppose the algebra contains \(\mathfrak{sl}(U)\) supported on a proper subspace \(U\) of dimension at least three. By irreducibility some element has a nonzero component from \(U\) to \(U^\perp\). Take a generic traceless diagonal on \(U\), with entries \(\lambda_i\), extended by zero. Each weight \(-\lambda_i\) is distinct from the other such weights, zero, the \(\lambda_j\) and the differences \(\lambda_j-\lambda_k\). Indeed none of these forbidden equalities holds identically on the trace hyperplane in dimension at least three. Interpolation in the adjoint action isolates a nonzero map from one coordinate line to a single new line in \(U^\perp\). Its adjoint and brackets with the old units give the traceless algebra on the enlarged space. Induction proves the Lie assertion.
+
+\Needspace{90pt}\subsection{6. Returning to the rational parameter}\label{open-spin-returning-to-the-rational-parameter}
+
+Start with \(P=P_{i,L}|_{W_{m,n}}\). At \(A=1\) it is a nonzero proper projection. Two sites of spin \(L\) including \(i\) can couple to zero, and two active sites omitting \(i\) can also do so. The span of its classical value and all iterated commutators with the generators (3) is the whole endomorphism space. Indeed it is stable under \(\mathfrak{sl}(W)\). Some commutator is nonzero since the projection is nonscalar, and simplicity gives every traceless endomorphism. The projection itself has nonzero trace.
+
+The rational span on the left of (1) is stable under \(\operatorname{Ad}\rho(g)-I\) for every pure return motion. Apply successive such differences to \(P\) using the motions in subsection 2, dividing each time by \(q-1\). On any matrix regular at one these operations remain regular and specialize to the corresponding commutators, since \(q-1=h+O(h^2)\). The preceding paragraph gives full rank at one after taking complex spans. A nonzero maximal minor there gives full rank over \(F\), proving (1).

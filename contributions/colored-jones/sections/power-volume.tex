@@ -1,0 +1,40 @@
+\papersection{Volume and finite tests}{What a finite test forces about volume}{power-volume}
+\emph{The examples on three strands require increasingly complicated knot complements. One ordinary test in characteristic two suffices to force arbitrarily large hyperbolic volume if a discrepancy in another color has been fixed.}
+
+\Needspace{90pt}\subsection{1. Statement}\label{power-volume-statement}
+
+Let \(\mathcal D\) be a fixed condition on finitely many reduced colored Jones evaluations in finite rings, false on the unknot. Fix \(H>0\). There is a positive integer \(N\) such that for any knot \(K\) admitting a closed three-braid presentation, \[
+       \mathcal D(K),\qquad V_K(t)=1\quad\text{in }\mathbb F_2[t]/(t^N-1)
+       \quad\Longrightarrow\quad
+       K\ \text{hyperbolic},\quad {\rm vol}(S^3\setminus K)>H .        \tag{1}
+\] Here \(t\) denotes the Jones variable and is invertible in the test ring. The assertion is nonvacuous for the discrepancy \(J_3(2^{-4})\ne 1\) over \(\mathbb F_{23}\) by \hyperref[note-power-three]{the three-strand theorem (\S\ref*{note-power-three})}. For example one may impose the ordinary tests with \(N=j!\) successively and impose the same other-color discrepancy each time. For any choices of witnesses the volumes tend to infinity, omitting at most a finite initial segment of nonhyperbolic knots.
+
+\Needspace{90pt}\subsection{2. Coefficientwise reduction}\label{power-volume-coefficientwise-reduction}
+
+First we need detection with all coefficients retained, reduced modulo an integer \(m>1\). We use \href{https://arxiv.org/pdf/0808.2716v4\#page=27}{Futer, Kalfagianni and Purcell, Theorem 5.1 and §6.1} for Schreier's normal form and comparison with the Jones calculation. In the notation of \hyperref[note-power-three]{the trace calculation (\S\ref*{note-power-three})}, write \(2h\) for the exponent sum, even for a knot. With \(B\) the displayed two-dimensional braid action after division of each crossing by \(A\), \[
+                         V=t^h(t+t^{-1}+\operatorname{tr} B).
+\] This follows by inserting \(\delta^2-2=t+t^{-1}\) and the writhe normalization. Put \(C=(\sigma_1\sigma_2)^3\). The generic form is \[
+               C^k\prod_{i=1}^s \sigma_1^{p_i}\sigma_2^{-q_i},
+         \qquad p_i,q_i>0,\quad s\ge1 .
+\] At \(t=-x\) the central element acts by \(-x^3 I\) and the two letters of the product act by \[
+              \begin{pmatrix}x&1\\0&1\end{pmatrix},\qquad
+              \begin{pmatrix}1&0\\1&x^{-1}\end{pmatrix}.
+\] The extreme exponents in the trace are \(3k+\sum p_i\) and \(3k-\sum q_i\), with coefficient \((-1)^k\) at each. To reach the top, every first-kind letter must use its upper diagonal entry, forcing the intervening triangular products to return to that same index. The lower diagonal gives the other extreme. Both extremes survive modulo \(m\) and their sum is \(2h\).
+
+If \(V=1\) coefficientwise modulo \(m\), the trace must be \[
+                       x+x^{-1}+(-1)^h x^{-h}.
+\] For \(|h|\ge2\) its extreme exponents have sum different from \(2h\). For \(|h|=1\) it is one monomial. For \(h=0\) the extremes force \(k=0\), \(\sum p_i=\sum q_i=1\), giving the unknot. The only nongeneric forms that close to knots are \((\sigma_1\sigma_2)^h\) with \(3\nmid h\), by permutation. Their trace is \(-t^h\), so again coefficientwise equality forces the unknot, here \(h=\pm1\).
+
+\Needspace{90pt}\subsection{3. Compressing to a single finite ring}\label{power-volume-compressing-to-a-single-finite-ring}
+
+By \href{https://arxiv.org/pdf/0808.2716v4\#page=32}{Futer, Kalfagianni and Purcell, Theorems 5.5 and 5.6}, a generic braid outside the conjugacy classes of \(\sigma_1^a\sigma_2^b\) closes to a hyperbolic link with volume greater than \(4v_3s-277\), where \(v_3\) is the volume of a regular ideal tetrahedron. Thus the cases excluded by the conclusion of (1) are covered by finitely many expressions of three kinds. Use the generic form with bounded \(s\), the exceptional two powers, and the torus words. Allow \textbf{arbitrary integer exponents} in those expressions once the forms have been chosen. Fix the permutation residues to retain knots.
+
+In characteristic two each \(V-1\), multiplied by a nonzero Laurent denominator depending only on the expression, becomes a sum \[
+                            \sum_i t^{L_i(n)}
+\] with integral affine exponents in the remaining parameters. Indeed \(C\) is scalar, triangular powers use the geometric sum \((1-t^a)/(1-t)\) or its inverse-variable version, and torus exponents can be fixed modulo three. Fix parities first for \(h\). The statement also holds for powers with negative exponents.
+
+If (1) failed for every \(N\), compactness would give a single expression and a profinite parameter with \(\mathcal D\) and with all the ordinary tests zero after subtracting one. The test for a common multiple implies the tests for its divisors. The discrepancy condition is open and closed by \hyperref[note-power-knots]{continuity after division (\S\ref*{note-power-knots})}. After clearing denominators we have a zero sum of monomials in every cyclic ring. At this parameter, choose \(N\) separating all distinct values of the finite list \(L_i\) in \(\widehat{\mathbb Z}\). Degrees modulo \(N\) give a basis, even for even \(N\), so each group of equal profinite exponents occurs an even number of times.
+
+Impose these equalities as affine equations. Smith normal form gives integer solutions arbitrarily close to the profinite parameter, and hence one satisfying \(\mathcal D\). At that integer parameter the cleared Laurent polynomial vanishes in characteristic two. Cancellation in the Laurent domain gives coefficientwise equality, contradicting the preceding paragraph. No cancellation of a denominator in a finite ring was used.
+
+This is a different conclusion from \hyperref[note-power-local]{the general local-global theorem (\S\ref*{note-power-local})}. Here the eigenvalues used for the parameter powers are monomials after fixing residues. This allows a single positive characteristic without passage to higher powers of its prime. The three-braid hypothesis enters both the coefficientwise argument and the control by volume.

@@ -1,0 +1,62 @@
+\papersection{Unbounded exponents}{Relations with arbitrary integer exponents}{torus-relations}
+For context, \href{https://arxiv.org/pdf/1704.04694v4\#page=3}{Ostafe, Sha, Shparlinski and Zannier, Theorem 2.1} study multiplicatively dependent abelian points of algebraic curves in a torus under a noncontainment hypothesis. Our inputs are integral formal series in any number of variables and we restrict the arguments to torsion of large prime power order.
+
+The equality test for two colors leaves open a different question. Can large powers coincide, with exponents chosen after the root of unity is known? We give a uniform answer for products of a fixed number of integral series. The powers are unrestricted.
+
+\Needspace{90pt}\subsection{1. The relation lattice}\label{torus-relations-the-relation-lattice}
+
+Take \(F_1,\ldots,F_s\in1+(X_1,\ldots,X_n)^2\mathbb Z[[X_1,\ldots,X_n]]\). For \(e\in\mathbb Z^s\) put \(F^e=\prod_i F_i^{e_i}\). For a rational subspace \(V\) of the exponent space define \[
+                 L(V)=\{e:F^e|_V=1\}
+\] using the \hyperref[note-torus-lines]{formal subtorus convention (\S\ref*{note-torus-lines})}. Write \(F^e(\zeta^x)\) as shorthand for evaluation at the coordinates \(\zeta^{x_j}-1\).
+
+\Needspace{58pt}\textbf{Theorem.} There is a finite list of rational subspaces such that for every sufficiently large prime \(p\), every primitive \(p^b\)-th root \(\zeta\) with \(b\ge1\), and every \(x\in\mathbb Z_p^n\), some \(V\) on the list contains \(x\) modulo \(p^b\) and satisfies \[
+          \{e:F^e(\zeta^x)\text{ is a root of unity}\}
+             =\{e:F^e(\zeta^x)=1\}=L(V).                          \tag{1}
+\] In particular one subspace works for \textbf{all} relations at that point. We evaluate in the local cyclotomic field. In the knot application the values are algebraic numbers.
+
+A nonzero linear term would allow \(F=1+X\) to give roots of unity of unbounded order. For integral units of constant term one, we may remove the linear terms by multiplication by integral monomials in the \(1+X_j\). This preserves the relations modulo roots of unity. Equality to one in (1) is for the adjusted units.
+
+\Needspace{90pt}\subsection{2. Directions of translation invariance}\label{torus-relations-directions-of-translation-invariance}
+
+Write \(D_j=(1+X_j)\partial_{X_j}\) and \(\partial_v=\sum v_jD_j\). Put \(L_c=\sum c_i\log F_i\) for a vector of characteristic-zero scalars \(c\). We only differentiate the formal logarithms. Their derivatives \(D_j\log F_i\) have integral coefficients. For a rational subspace \(U\) let \(C_U\) be the rational space of exponents satisfying \(\partial_u L_c=0\) for every \(u\in U\). In logarithmic coordinates this means invariance under translation in \(U\). For integral \(c\), it means \(F^c\) descends to the quotient torus. Indeed in an adapted integral basis its series is independent of the \(U\) variables, and setting these variables to zero keeps all coefficients integral.
+
+The incidence \(\partial_v L_c=0\) is a finite union of products \[
+                               U\times C_U .                       \tag{2}
+\] To prove this, first suppose \(v,c\) are algebraic. For every \(j\), \(G=D_j L_c\) is integral away from finitely many primes and satisfies \(\partial_v G=0\). Thus \(\partial_{\sigma v}G=0\) for every Galois conjugate of \(v\). Indeed reduce \(\partial_v^p G=0\) at the primes giving \(\sigma\) as in \hyperref[note-torus-lines]{the Frobenius argument (\S\ref*{note-torus-lines})}. Each fixed coefficient of \(\partial_{\sigma v}G\) vanishes at infinitely many places. It follows that \(\partial_{\sigma v} L_c\) is constant. Its value at zero is zero by the linear term hypothesis. Therefore \(c\in C_U\) for the smallest rational space \(U\) containing \(v\).
+
+The incidence is cut out by finitely many bilinear equations, obtained by taking coordinates in a basis of the span of the \(D_j\log F_i\). On each irreducible component apply the algebraic point argument of the theorem on directions, subsection 3, to its projection onto \(v\). On a dense set the smallest rational space is the same \(U\). Hence the entire component lies in \(U\times C_U\). The converse is immediate. This proves (2). By clearing denominators in the Nullstellensatz identities for the finite union, the same description holds modulo every sufficiently large prime. All \(C_U\) are given by rational linear equations. We include all intersections of the listed \(U\) and their corresponding \(C_U\), which does not enlarge the incidence.
+
+\Needspace{90pt}\subsection{3. Retaining linear independence to sufficient precision}\label{torus-relations-retaining-linear-independence-to-sufficient-precision}
+
+Let \(G_1,\ldots,G_d\) be a rationally independent list of integral series, \(d>0\). With \([k]\) denoting the coordinatewise power map in the formal multiplicative group, form \[
+             D(X)=\det\big(G_i([2^j]X)\big)_{1\le i\le d,\ 0\le j<d}.
+                                                                    \tag{3}
+\] This integral series is nonzero. First restrict to a single rational line retaining independence by the finite rank test in the theorem on directions. On that line ordinary elimination gives a basis with distinct lowest degrees \(l_i\). The lowest coefficient of (3) after row operations is a product of nonzero leading coefficients times the Vandermonde on \(2^{l_i}\).
+
+Write \(\varphi=(p-1)p^{b-1}\). Outside the finite union of proper spaces attached to (3) by \hyperref[note-torus-towers]{the digit estimate (\S\ref*{note-torus-towers})}, its reduction along \([x](T)\) has order at most \(B(1+p+\cdots+p^{b-1})<\varphi-1\) for \(p\) large enough. Hence the reductions of the \(G_i([x](T))\) are independent through degree \(\varphi-2\). A relation to that precision would persist after every substitution \(T\mapsto(1+T)^{2^j}-1\) and contradict the determinant bound.
+
+Start with the full space \(V\), with \(x\) taken modulo \(p^b\). In the coordinates of \(V\) choose the \(G_i\) from the Euler logarithmic derivatives of the restricted \(F_i\) to be a basis for their span. We use the derivatives \textbf{after} restriction. If (3) puts \(x\) in an exceptional space modulo \(p^b\), shrink \(V\) to one such space and repeat. When the list of derivatives is empty the restricted series are constant and no test is needed. The tree is finite by strict dimension decrease. All changes of coordinates and basis, including expressing the other derivatives in the selected basis, are therefore independent of \(p\) up to finitely many choices. At a terminal space take an integral representative of \(x\) in its lattice. This does not change the evaluations.
+
+\Needspace{90pt}\subsection{4. Descent by one cyclotomic level}\label{torus-relations-descent-by-one-cyclotomic-level}
+
+We prove (1) by induction on dimension. For \(x=0\bmod p^b\) take the zero space. This includes dimension zero. Otherwise divide out the common power of \(p\) in \(x\), reducing the height and raising \(\zeta\) to that power. A lattice containment at the new height gives the desired one at the original height. Assume now that \(x\) is primitive. Use the terminal \(V\) and coordinates just obtained. In these coordinates \(v=x\bmod p\) is nonzero.
+
+Let \(E_b=\mathbb Q_p(\zeta)\), \(E_{b-1}=\mathbb Q_p(\zeta^p)\), \(\pi=\zeta-1\) and \(d_0=p^{b-1}\). We use \(v_\pi(\pi)=1\). The polynomial \(\Phi_{p^b}(1+T)\) is Eisenstein, since it reduces to \(T^\varphi\) and has constant coefficient \(p\). Thus \(v_\pi(p)=\varphi\) and the integer ring is \(\mathbb Z_p[\pi]\). Indeed the terms of an expansion on \(1,\pi,\ldots,\pi^{\varphi-1}\) over \(\mathbb Q_p\) have distinct valuations modulo \(\varphi\). Compare \href{https://math.stanford.edu/~conrad/154Page/handouts/undergraduate-number-theory.pdf\#page=54}{Conrad and Landesman, §10}.
+
+Let \(K\) be the subgroup of \(e\in\mathbb Z^s\) for which \(z=F^e(\zeta^x)\) belongs to \(E_{b-1}\). It is saturated. Indeed for every \(\tau\) fixing \(E_{b-1}\) one has \(v_\pi(\tau\pi-\pi)\ge d_0\), since \(\tau\zeta/\zeta\) is a \(p\)-th root. Write \(z=g(\pi)\) with \(g\in1+T^2\mathbb Z_p[[T]]\). Factoring differences of powers gives \[
+                              v_\pi(\tau z/z-1)\ge d_0+1.
+\] A nonidentity root of unity cannot lie this close to one. Its order must be a power of \(p\) to reduce to one, by factoring out the prime-to-\(p\) part and using the geometric sum. For order \(p^j>1\) its distance has valuation \(\varphi/\varphi(p^j)\le d_0\), by the Eisenstein calculation. Hence if any positive power of \(z\) is in \(E_{b-1}\), then \(\tau z=z\) for all such \(\tau\), which proves saturation. In particular every relation up to a root of unity belongs to \(K\).
+
+For \(e\in K\), reducing \(g\) modulo \(p\) through degree \(\varphi-1\) gives a series in \(T^p\). In fact the integral \(z\) in the lower field is a polynomial over \(\mathbb Z_p\) in \(\zeta^p-1\), and the integer ring upstairs modulo \(p\) is \(\mathbb F_p[T]/(T^\varphi)\). Hence \((1+T)g'/g\) vanishes through degree \(\varphi-2\) in the reduction. By the chain rule it is the restriction of \(\partial_x L_e\) along \([x]\). The independence in subsection 3 implies that all its coordinates in the chosen basis vanish modulo \(p\). We may therefore apply (2) with \(v=x\bmod p\) and \(c=e\bmod p\).
+
+Intersect all the spaces \(U\) in (2) containing \(v\) modulo \(p\) and denote the intersection by \(U_0\). The collection is nonempty since \(c=0\) always works. Reduction commutes with these finitely many intersections for large \(p\), so \(U_0\) has positive dimension. The containment \(C_U\subset C_{U_0}\) shows that every \(e\in K\) reduces into \(C_{U_0}\) modulo \(p\). The lattice \[
+                            C=C_{U_0}\cap\mathbb Z^s
+\] lies in \(K\), since its products depend only on the quotient coordinates, whose exponents in \(x\) are divisible by \(p\). Thus \(C\subset K\subset C+p\mathbb Z^s\), where the last containment uses an integral basis for the saturated lattice \(C\).
+
+In fact \(C=K\). Write \(e=c+p e'\) with \(c\in C\). Saturation gives \(e'\in K\). Iteration shows that every integral linear form vanishing on \(C\) takes values divisible by every power of \(p\) on \(K\). Such forms cut out \(C\) in \(\mathbb Z^s\).
+
+\Needspace{90pt}\subsection{5. Recovering all relations at once}\label{torus-relations-recovering-all-relations-at-once}
+
+Split \(V=U_0\oplus W\) in adapted integral coordinates, so \(x=(x',p y)\). Restrict the individual units to \(W\). For exponents in \(C\) the product is already independent of the first coordinates. Its value is the product of the restricted units at \((\zeta^p)^y\). For \(b>1\) apply induction on \(W\) and obtain one space \(W'\subset W\) containing \(y\) modulo \(p^{b-1}\) on which every torsion relation downstairs is identically one. For \(b=1\) take \(W'=0\).
+
+Every torsion relation upstairs belongs to \(C\). Consequently every such product is identically one on \(U_0\oplus W'\), which contains \(x\) modulo \(p^b\). Conversely every identity there evaluates to one. This proves (1). Only finitely many restrictions and complementary lattices were used at each step and the dimension strictly decreased. Thus a single finite list and a single excluded set of primes work for unbounded height and unbounded exponents.

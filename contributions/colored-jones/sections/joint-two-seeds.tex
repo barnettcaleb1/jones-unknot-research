@@ -1,0 +1,71 @@
+\papersection{A finite divisibility test}{A finite divisibility test for an infinite set of knots}{joint-two-seeds}
+The \hyperref[note-joint-lift]{integral lift (\S\ref*{note-joint-lift})} uses an unlimited supply of different corrections. When can an infinite set of actual knots be reduced to a finite set for the \hyperref[note-joint-signs]{proper-divisibility question (\S\ref*{note-joint-signs})}, subsection 6? We give one mechanism based on multiplicities of factors.
+
+\Needspace{90pt}\subsection{1. A criterion from two initial polynomials}\label{joint-two-seeds-a-criterion-from-two-initial-polynomials}
+
+Suppose a sequence of knots \(K_m\), \(m\ge0\), has a common nonconstant ordinary polynomial \(v\), and put \(f_m=J_3(K_m;q)\). Assume \[
+ \begin{aligned}
+  f_m&=f_0+s_m(f_1-f_0),\qquad
+  s_m=\sigma_m(\mathrm i(q-q^{-1}))^2,\\
+  \sigma_0(x)&=0,\quad \sigma_1(x)=1,\quad
+  \sigma_{m+1}(x)+\sigma_{m-1}(x)=x\sigma_m(x).
+ \end{aligned}                                                   \tag{1}
+\] The squares in (1) are integral Laurent polynomials since \(\sigma_m\) has definite parity. Allow arbitrary finite connected sums with repetitions.
+
+\Needspace{58pt}\textbf{Theorem.} It is decidable from \(f_0,f_1\) whether two such sums with equal ordinary polynomial admit proper divisibility in color three. One can compute a finite list of indices such that existence for the whole sequence is equivalent to existence using the list. Beyond an effective cutoff, no proper divisibility is possible if only later indices are used.
+
+This concerns \textbf{finite products}. The argument for stabilization of the two colors of a limit of products and group inverses in \hyperref[note-joint-signs]{the finite-library criterion (\S\ref*{note-joint-signs})} needs a finite library. We make no such stabilization claim here.
+
+If \(f_1=f_0\), the result is immediate since equality of powers of \(v\) forces equal numbers of summands. Otherwise take \(G=\gcd(f_0,f_1-f_0)\) with \(G(1)=1\), and put \[
+              R_m=f_m/G=F+s_m B,\qquad \gcd(F,B)=1 .
+\] In a comparison of equal lengths the copies of \(G\) cancel. For \(r=\mathrm i q\) one has \(x=r+r^{-1}\) and \(\sigma_m(x)=(r^m-r^{-m})/(r-r^{-1})\). Therefore \[
+              s_m-s_n=\sigma_{m-n}(x)\sigma_{m+n}(x).
+\] For distinct nonnegative indices all nonzero roots are roots of unity. A common irreducible divisor of \(R_m,R_n\) cannot divide \(B\) and hence divides \(s_m-s_n\). Constant nonunits are excluded by \(R_m(1)=1\). Thus any noncyclotomic irreducible in \(R_m\) occurs at that index alone among the remainders.
+
+\Needspace{90pt}\subsection{2. Only finitely many possible denominator indices}\label{joint-two-seeds-only-finitely-many-possible-denominator-indices}
+
+Let \(\partial=q\,d/dq\). By \hyperref[note-dubrovnik-ideal]{the order-four difference divisor (\S\ref*{note-dubrovnik-ideal})}, \(c=(\partial^2\log R_m)(1)\) is independent of \(m\). If \(R_m\) has only cyclotomic factors, its span is at most \(c\). Indeed \(\Phi_1\) and prime-power cyclotomic factors are excluded by evaluation at one. For every other index \(b>1\) the Möbius product gives \[
+   (\partial^2\log\Phi_b)(1)
+       =\frac{b^2}{12}\prod_{\ell\mid b,\ \ell\ {\rm prime}}(1-\ell^{-2})
+       \ \ge\ \varphi(b).
+\] For the equality expand \(\log((e^{ah}-1)/(ah))\) through \(h^2\), whose coefficient is \(a^2/24\). For the inequality divide the middle expression by \(\varphi(b)\), giving \(\tfrac1{12}\prod_{\ell^a\parallel b}\ell^{a-1}(\ell+1)\). Two distinct primes suffice. Sum over factors, since Laurent units contribute zero.
+
+For \(m\ge1\) the outer exponents of \(s_m\) are \(\pm(2m-2)\). Once both ends of \(s_m B\) extend beyond \(F\), the span of \(R_m\) equals \(4m-4+\operatorname{span}B\). Choose \(M\) so that this domination holds and the span exceeds \(c\) for all \(m\ge M\). Every such index has an irreducible factor unique to it among all remainders.
+
+Let \(a_m\) be the numerator multiplicity minus the denominator multiplicity of \(K_m\) in a proposed quotient. Then \(\sum a_m=0\). Divisibility forces \(a_m\ge0\) at every index with a unique irreducible factor. In particular a relation supported only on indices at least \(M\) is zero.
+
+\Needspace{90pt}\subsection{3. Compressing the possible numerators}\label{joint-two-seeds-compressing-the-possible-numerators}
+
+Let \(S\) collect the distinct irreducible factors of all purely cyclotomic remainders below \(M\). A unit adds no factors. Outside \(S\) there can be no negative valuation contributions after canceling common indices. For \(m\ge M\) we need only the vector \[
+                  (\operatorname{ord}_\phi R_m)_{\phi\in S}.      \tag{2}
+\] To obtain a finite set of representatives multiply \(R_m\) by \((r-r^{-1})^2\). The result is \[
+                    (r-r^{-1})^2F+(r^{2m}-2+r^{-2m})B.
+\] The number of monomials is bounded by a constant \(b_0\) computed from \(F,B\). A nonzero Laurent polynomial with at most \(b_0\) monomials cannot vanish to order \(b_0\) at a nonzero argument. Apply \(\partial^j\), \(0\le j<b_0\), and use the Vandermonde determinant of the distinct exponents.
+
+At a chosen root of each \(\phi\) these derivatives are polynomial functions of \(m\) on each residue class modulo a common multiple of the orders of the values \(r^2\). Their coefficients lie in a computable cyclotomic field. On each class record the identically zero derivatives and the finite integer root sets of all the other derivative polynomials. These sets can be found by expanding in a rational basis and using a nonzero coordinate. Subtract the fixed denominator orders. The finitely many exceptions and one further index at least \(M\) per residue class now represent all vectors (2).
+
+Replace each later numerator index in a witness by its representative, retaining multiplicity. The sum of the \(a_m\) remains zero. All valuations in \(S\) are unchanged and the remaining valuations are nonnegative. If any later index occurred, at least one still occurs positively and contributes an irreducible factor unique to it. Thus divisibility remains proper. Adding the initial segment to the representatives and applying the finite matrix criterion proves the theorem.
+
+\textbf{A sufficient condition in the other direction.} Continue to assume \(f_1\ne f_0\). If any \(R_j\) is a unit or a squarefree product of cyclotomic factors, choose \(m\) in the residue class of \(j\) preserving \(r^{2j}\) at all its roots. No factor is \(\Phi_4\) by evaluation at one, so the denominator in the preceding formula is nonzero there. Hence \(R_j\mid R_m\) for arbitrarily large such \(m\), and eventually the span increases. This would give a proper pair.
+
+\Needspace{90pt}\subsection{4. Origin in a balanced pair of twist regions}\label{joint-two-seeds-origin-in-a-balanced-pair-of-twist-regions}
+
+One source of (1) is \(K_m=K(1,-m,m)\) in \href{https://doi.org/10.2969/jmsj/95419541}{Taizo Kanenobu, Infinitely many knots with the same polynomial invariant, II}. We use Proposition 8 and the proof of Lemma 11, pp.~8--11 of the society preprint. Proposition 8 gives the common nonconstant ordinary polynomial. The two-seed recurrence here follows by simplifying the balanced expression in that proof.
+
+Let \([m]\) here denote the conventional regular-isotopy Kauffman polynomial of the whole balanced diagram. With \(a,x\) the source variables, the proof of Lemma 11 gives \[
+ \begin{aligned}
+ {[m]}&=[0]+\sigma_m^2([1]-[0])+a^{-1}\mu_F B_m,\\
+ B_m&=-a^{-1}x\sigma_m^2+
+              (\sigma_{m+1}-a^{-1}\sigma_m)\tau_m+a^{-m}\tau_{-m}.
+ \end{aligned}
+\] Here \(\mu_F\) is the extra-circle value. The formula before cancellation uses \([1,1,-1]\) for the second seed. This has the same bracket as \([1]\) by the \(m=1\) instance itself, since \(B_1=0\). The twist quantities obey \(\tau_0=\tau_1=0\) and \(\tau_{m+1}+\tau_{m-1}=x(\tau_m+a^{-m})\). Thus with \(E=a^2-ax+1\), \[
+                  E\tau_m=x(a^{1-m}-\sigma_m+a\sigma_{m-1})
+\] by the recurrence in both directions. Write \(l,u,v\) for three consecutive values of \(\sigma\) centered at \(m\), and \(b=a^{1-m}\). Then \[
+   a E B_m/x=-E u^2+(av-u)(b-u+al)+a^2+bu-abv=0
+\] using \(l+v=xu\) and \(lv=u^2-1\). The fraction-field calculation proves the Laurent identity.
+
+Use the translation of Lickorish as in \href{https://inspirehep.net/files/5fb31ffa7fa05c363c296bee976fff98\#page=7}{Kauffman and Lambropoulou, equation (3)}. At \(a=\mathrm i q^{-2}\) and \(x=\mathrm i(q-q^{-1})\), the bracket of the whole knot is \((\mathrm i q^{-2})^{w_m}f_m\) with diagram writhe \(w_m\), by \hyperref[note-dubrovnik-ideal]{the spin-one specialization (\S\ref*{note-dubrovnik-ideal})}. Simultaneous inversion of \(q\) leaves \(s_m\) unchanged.
+
+To check the units without reading writhe signs from a figure, note that \(s_m\) has value zero for even \(m\) and one for odd \(m\) at \(q=1\), with first derivative zero. Since \(f_m(1)=1\) and \(f_m'(1)=0\), the logarithmic derivative of the bracket at one gives \(w_m=w_0\) for even \(m\) and \(w_m=w_1\) for odd \(m\). Now \(s_2\) has order exactly two there. The third colors agree through degree three by the difference divisor. The \(m=2\) identity therefore forces the two seed brackets to agree through degree one, giving \(w_1=w_0\). This proves (1) with no residual unit.
+
+The decision reduction needs no evaluation of these two seeds. We make no claim here about which verdict the complete sequence gives. The finite reduction uses the special factorization of \(s_m-s_n\) and does not cover arbitrary equal-Jones pairs.

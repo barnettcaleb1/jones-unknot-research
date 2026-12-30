@@ -1,0 +1,74 @@
+\papersection{The Newton transform}{Transport of actual recurrence curves}{aj-newton}
+\emph{An annihilator obtained by summation can have spurious factors. To force factors in the minimum, take an arbitrary annihilator of the output back to one of the input. Two elementary difference operators make this reversible on an open set.}
+
+\Needspace{90pt}\subsection{1. Conventions and the claim}\label{aj-newton-conventions-and-the-claim}
+
+Use \(q=t^4\), \(q^{1/2}=t^2\), and specialize at \(t=-1\). The variables \(x\) and \(l\) denote a multiplicative coordinate on a lattice and the forward shift, so \(lx=qxl\). Put \(k=x+x^{-1}\). On indices \(i\ge0\) put \(x=q^{i+p}\) for \(p=1\) or \(1/2\). Consider the Newton expansion \[
+   F_i=\sum_{j=0}^i P_j(x)\,s_j D_j,\qquad
+   P_j(x)=\prod_{b=0}^{j-1}(1-q^{p+b}x)(1-q^{p+b}/x).               \tag{1}
+\] Use the following two choices, writing \((q)_j=\prod_{b=1}^j(1-q^b)\).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Outer.} \(p=1,\ s_j=1\).
+\item
+  \textbf{Inner.} \(p=1/2,\ s_j=1/(q)_j\).
+\end{itemize}
+
+The diagonal is nonzero. All sequences can be taken over \(\mathbb Q(t)\). Let \(J=q^j\) and \(E\) shift \(j\) up by one. A row means a Laurent operator with Laurent polynomial coefficients. It is a relation if it acts by zero on a positive tail. Call a point of a torus \textbf{forced} for a sequence if every relation specializes to zero at it. We work at generic points of curves over \(\mathbb C\), allowing field extensions. Relations here are exact over \(\mathbb Q(t)\) before specialization.
+
+Assume that the relations of \(F\) are closed under \((x,l)\mapsto(x^{-1},l^{-1})\). This is an automorphism, including in the noncommutative algebra. For example the closure holds if \(F\) extends by reflection and tail equations continue to negative indices. We verify it in the applications below.
+
+\textbf{Newton transport.} Let \(x\) be nonconstant. Relate the commutative coordinates by \[
+ \begin{aligned}
+ J&=\frac{xl+1}{l+x},\qquad d=1-kJ+J^2,\\
+ E_{\rm out}&=1/d,\qquad E_{\rm in}=(1-J)/d .
+ \end{aligned}\tag{2}
+\] Require \(l\ne0\), \(J\) finite, \(J\ne 0,1\) and \(d\ne0\). In either version of (1), \[
+       (x,l)\text{ forced for }F
+           \quad\Longleftrightarrow\quad (J,E)\text{ forced for }D .
+\] No variation of \(J\) is required for this assertion. In the outer case, let \(H_j\) be the coefficient using the monic basis \(\prod_{b=1}^j(k-q^b-q^{-b})\), so \(H_j=(-1)^jq^{j(j+1)/2}D_j\). The shift on \(H\) then has symbol \(-JE\). Its inverse is \[
+              -1/(JE)=k-J-J^{-1}
+               =\frac{l(x^2-1)^2}{x(l+x)(1+xl)} .
+\] Together with \(J\) this is exactly \href{https://arxiv.org/pdf/math/0504305\#page=9}{Garoufalidis and Sun, (12)} with their \(M=x\). We specify the monic basis to avoid brace normalization ambiguities. Their \href{https://arxiv.org/pdf/math/0504305\#page=27}{§5.2, Question 4} concerns the \textbf{classical} peripheral curve. Our assertion compares two recurrence curves on a chart. It requires an AJ input to replace one by the classical curve.
+
+\Needspace{90pt}\subsection{2. Two lowering operators}\label{aj-newton-two-lowering-operators}
+
+Set \(a=q^p\), \(c=a/q\), and for \(r=0,-1\) put \[
+ b_r(x)=\frac{x^r(1-ax)}{(ax-c/x)(x-x^{-1})},\qquad
+ B_r=b_r(x)(l-1)+b_r(x^{-1})(l^{-1}-1).
+\] The shift ratio minus one on \(P_j\) is \[
+       \frac{P_j(qx)}{P_j(x)}-1
+              =\frac{(1-J)(ax-c/x)}{(1-ax)(1-cJ/x)}.
+\] Adding the two terms after a common denominator gives \[
+        B_{-1}P_j=-(1-J)P_{j-1},\qquad
+        B_0P_j=-cJ(1-J)P_{j-1}.
+\] For \(j=0\) both outputs are zero. Multiplication by \(k\) sends \(P_j\) to \((aJ+(aJ)^{-1})P_j-(aJ)^{-1}P_{j+1}\). Thus the following operators on the right, acting on \(D\), intertwine (1) with the operators on the left: \[
+ \begin{aligned}
+ k&\longmapsto aJ+(aJ)^{-1}
+                 -(cJ)^{-1}\frac{s_{j-1}}{s_j}E^{-1},\\
+ B_{-1}&\longmapsto T=-(1-qJ)\frac{s_{j+1}}{s_j}E,\qquad
+ B_0\longmapsto aJT .
+ \end{aligned}                                                      \tag{3}
+\] Use zero below index zero for the first row. The ratios appearing with \(E^{-1}\) are \(1,1-J\) respectively. The operator \(T\) is \((qJ-1)E\) or \(-E\). Hence the displayed operators are Laurent. Define their left partners on an entire sequence by (1) and triangular inversion. For sufficiently large \(i\) these are the ordinary difference operators just given. Indeed each shifted sum uses only \(j\le i+1\), and \(P_{i+1}\) vanishes at the unshifted node while its lowering can still contribute. This also explains why the two descriptions of a fixed word agree on a tail, irrespective of exceptional low indices.
+
+In commutative symbols put \(l=(xJ-1)/(x-J)\). Then \(B_{-1}=(J-1)/d\), \(B_0=JB_{-1}\) directly. Formula (2) gives these same values and the correct \(k\) on the right of (3).
+
+\Needspace{90pt}\subsection{3. Taking an output equation back to the input}\label{aj-newton-taking-an-output-equation-back-to-the-input}
+
+Suppose there is a relation for \(F\) with nonzero symbol at \((x,l)\). By adding the reflected row or multiplying their difference on the left by \(x-x^{-1}\) we can choose an invariant one still nonzero there. Express that row in \(k,B_{-1},B_0\) after a left multiplication by a polynomial in \(k\) whose specialization is nonzero.
+
+Here are details of the clearing. For highest shift \(m>0\) the operators \(B_0^m\) and \(B_{-1}B_0^{m-1}\) have leading coefficients \(b_0(x)b_0(qx)\cdots b_0(q^{m-1}x)\) and \(x^{-1}\) times that product. Divide the desired coefficient by the first. Decompose the result as \(u(k)+x^{-1}v(k)\) over \(\mathbb Q(t,k)\). Reflection determines the opposite coefficient. Subtraction lowers \(m\), ending in a rational function of \(k\). Every step is regular at \(t=-1\) over the rational function field in \(x\). Indeed the leading product has nonzero reduction, and the quadratic decomposition uses only division by \(x-x^{-1}\) and reflection. Consequently there is a common polynomial denominator in \(k\) with nonzero reduction, which remains nonzero because \(x\) varies.
+
+The resulting word sum, acting by the triangular convention, has output supported on finitely many \(i\). Multiply on the left by \(\prod_i(k-q^{i+p}-q^{-i-p})\) over those indices. The result vanishes everywhere and the additional symbol is a power of \(k-2\), nonzero. Apply (3). Invertibility of (1) implies the transported operator kills \(D\) everywhere with the boundary convention. Its tail is a Laurent relation and by (2) its symbol is nonzero at \((J,E)\). This proves one implication.
+
+\Needspace{90pt}\subsection{4. Taking an input equation forward}\label{aj-newton-taking-an-input-equation-forward}
+
+Conversely start with a relation on \(D\) nonzero at \((J,E)\). Left multiply by a large positive shift and a power of \(J\) so the result kills \(D\) at every \(j\ge0\) and is a polynomial \(\sum_{r=0}^R p_r(J)E^r\). Over the inner lattice \(E=-T\). Over the outer lattice multiply on the left by \[
+                  \prod_{i=1}^R(q^iJ-1).
+\] Since \(T^r=\prod_{i=1}^r(q^iJ-1)E^r\), the resulting operator in both cases is polynomial in \(J,T\) with powers of \(T\) on the right. Now left multiply by a sufficiently high power of \(T\). Since \(TJ=qJT\), every monomial is a scalar times \(J^b T^r\) with \(0\le b\le r\). These are words in \(T,JT\) up to powers of \(q\). No clearing multiplier lost the nonzero symbol because \(J\ne0,1\) and \(E\ne0\).
+
+Replace the words by their left partners under (3). They annihilate \(F\) on a tail and give a nonzero symbol by (2). Clear their rational denominators on the left. They are products of monomials and factors reducing to nonzero functions of \(x\). This finishes both directions.
+
+\textbf{Endpoint precaution.} Discarding finitely many \emph{input} errors before applying the Newton sum would allow those errors to affect every later output. Shifting the input relation until it is exact from index zero prevents this. In the opposite direction one must kill the finite output error before inverting. These are different operations.

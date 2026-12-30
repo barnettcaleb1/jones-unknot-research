@@ -1,0 +1,48 @@
+\papersection{Connected powers}{Counting terms on connected powers}{joint-power}
+Take connected sums of one knot with itself and allow a different recurrence for every sum. Even the distance between consecutive shifts is free.
+
+\Needspace{90pt}\subsection{1. A test for propagation}\label{joint-power-a-test-for-propagation}
+
+Put \(q=t^4\), \(M=t^{2n}\) and \(f_n=J_n(K;t^4)\). The reduced sequence of the connected sum of \(m\) copies is \(f_n^m\). Let \(s_m(K)\) be the least number of distinct pairs of shift and meridian exponent in a nonzero equation \[
+                 \sum_{i=1}^s c_i(t) M^{a_i} f_{n+\ell_i}^m=0 ,
+                 \qquad c_i\in\mathbb Q(t)^\times.                \tag{1}
+\] Here \(a_i,\ell_i\) are integers and we require equality on infinitely many positive indices where the colors are defined. This is equivalent to equality on a tail by \hyperref[note-joint-sparse]{Taylor polynomiality (\S\ref*{note-joint-sparse})}. Such equations exist by \(q\)-holonomicity. The shifts of a power lie in the span of the degree-\(m\) products of a basis for the shift space of \(f\) over \(\mathbb Q(t,M)\). Clear denominators.
+
+\textbf{Term bound.} If every color equals one then \(s_m=2\). If any color differs from one then for every \(m\ge1\), \[
+                         m+2s_m\le s_m^2 .                         \tag{2}
+\] This also gives (2) with \(2s\) in place of \(s_m\) for any \(s\)-term equation on the signed unreduced colors of the connected sum. Passing to reduced colors costs at most two monomials per term, as in \hyperref[note-joint-sparse]{the support calculation (\S\ref*{note-joint-sparse})}.
+
+Consequently implication (A) of the introduction is equivalent to the following assertion. For each \(K\) with \(V_K=1\) the numbers \(s_m(K)\) are bounded along some infinite subsequence, with the bound allowed to depend on \(K\). Even one power with \(s_m<1+\sqrt{m+1}\) suffices for an individual knot. The difficult part would be to produce such an equation from ordinary equality.
+
+\hyperref[note-aj-rank]{Order one (\S\ref*{note-aj-rank})} only forces termination of the Habiro expansion. A formal expansion with \(H_0=1\), \(H_2=q^2-1\) and all remaining coefficients zero has ordinary value one and a different third color. Every power has order one by cross multiplication. The proof below still forces its term counts to grow. No classical realization of this example is asserted.
+
+\Needspace{90pt}\subsection{2. Ratios after discarding powers of the variable}\label{joint-power-ratios-after-discarding-powers-of-the-variable}
+
+Suppose at least one color detects \(K\). For distinct fixed shifts \(i,j\), write \[
+                  \frac{f_{n+i}}{f_{n+j}}=t^{b_n} U_n/V_n
+\] in lowest terms, with \(U_n,V_n\) ordinary polynomials nonzero at zero. Then \[
+                \max(\deg U_n,\deg V_n)\ \ge\ 2n-O(1).              \tag{3}
+\]
+
+Fix \(u\) large enough that both its shifted colors are positive. At every root of \(t^{4(n-u)}=1\) the two colors at \(n\) equal the respective ones at \(u\) by \hyperref[note-color-interpolation]{Habiro's formula (\S\ref*{note-color-interpolation})}. The node \(q^r+q^{-r}\) is unchanged, and beyond the earlier cutoff one factor vanishes. Cross multiplication \textbf{before} evaluation gives \[
+         t^{b_n} U_n f_{u+j}\equiv V_n f_{u+i}\pmod{t^{4(n-u)}-1}.
+\] There is no division at these roots. Both products without \(t^{b_n}\) have support in one interval of width \(B=\max(\deg U_n,\deg V_n)+O_u(1)\).
+
+If \(2B<4(n-u)\), each product separately has distinct residues for its exponents. A matching pair of nonzero coefficients gives \(b'\equiv b_n\bmod 4(n-u)\) with \(|b'|\le B\). Replacing \(b_n\) by \(b'\) puts both products in an interval of width at most \(2B\), so the congruence is an equality. It makes the two ratios at \(n\) and \(u\) differ only by \(t^{b_n-b'}\). All colors have value one and derivative zero at one by the double zeros of the positive-index Habiro terms. Thus \(b_n=b'\).
+
+For large \(n\) equality of the ratios is impossible. The first nonzero coefficient of \(f_n(e^h)-1\) as a polynomial in \(n\) is some nonconstant \(P(n^2)\), since it vanishes at \(n=1\). In the ratio this coefficient becomes \(P((n+i)^2)-P((n+j)^2)\), still nonconstant since the degree in \(n\) before differencing is positive and even. It equals its value at \(u\) only finitely often. This proves (3).
+
+\Needspace{90pt}\subsection{3. An Euler Wronskian}\label{joint-power-an-euler-wronskian}
+
+Clear scalar denominators in (1) and absorb initial powers of \(t\) into the monomials so the remaining polynomials \(c_i\) are nonzero at zero. Their total degree \(C=\sum_i\deg c_i\) is independent of \(n\). At a sufficiently large index take a minimally dependent subset over \(\mathbb Q\) of the terms of (1), of size \(L\le s\). It contains two different shifts. Terms with a common shift have a common color factor and their other factors have disjoint supports for large \(n\) since the \(a_i\) are distinct within the group.
+
+Strip initial Laurent powers from all the chosen colors and remove their common polynomial gcd. Absorb the changes of individual powers into the monomials and shift all terms together to minimum exponent zero. The resulting columns are \[
+                t^{u_i}c_i(t)P_i(t)^m,\qquad
+                \min_i u_i=0,\quad \gcd_i P_i=1,\quad P_i(0)\ne0 .
+\] Write \(Q=\sum_i u_i\), \(H=\max_i\deg P_i\) and \(S=\sum_i\deg P_i\). Now \(H>C\) by (3), since a ratio of two \(P_i\) has reduced numerator and denominator of degrees at most \(H\). There are only finitely many shift pairs to consider.
+
+Use the Wronskian of any \(L-1\) columns with rows \((t\,d/dt)^a\) for \(0\le a\le L-2\). It is nonzero. Column reduction to distinct degrees gives a nonzero leading Vandermonde determinant. Minimal dependence makes all choices proportional over \(\mathbb Q\). This is a polynomial \(abc\) argument, compare \href{https://arxiv.org/abs/0707.0434v3}{de Bondt}. The Euler derivative preserves divisibility by each power of \(t\), which removes all costs for the meridian exponents.
+
+Let \(W\) be the common degree of the determinants. Omit a minimum-\(u_i\) column at zero to see an order at least \(Q\). At any nonzero root of the product of the \(P_i\), omit a column with \(P_i\) nonvanishing there. Each retained column keeps at least \((m-L+2)_+\) copies of its polynomial by the product rule. Finally omit a column of degree \(H\) in the list of \(P_i\) to bound the degree above. Thus \[
+                Q+(m-L+2)_+S\le W\le Q+C+m(S-H).
+\] It follows that \(mH\le (L-2)S+C\), with \(S\le LH\) and \(C<H\). Integrality gives \(m\le L(L-2)\le s(s-2)\). This proves (2). In the constant case one term cannot vanish and the first difference supplies two.

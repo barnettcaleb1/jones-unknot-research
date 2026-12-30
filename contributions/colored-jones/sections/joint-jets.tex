@@ -1,0 +1,46 @@
+\papersection{A finite realization theorem}{Which finite Taylor data come from one knot?}{joint-jets}
+Can an ordinary Jones polynomial that looks trivial to high order force other colors even slightly closer to triviality? Here is a proposed obstruction. For any \(N\ge6\) there is a nontrivial smoothly doubly slice knot of Alexander polynomial one for which \[
+ \operatorname{ord}_{q=1}(V-1)=N+1,\qquad
+ \operatorname{ord}_{q=1}(J_3-1)=6.
+\] The \hyperref[note-joint-sharp]{sharp one-point result (\S\ref*{note-joint-sharp})} even achieves order five in color three. In the two-point problem one can prescribe the data in every color simultaneously, with a power allowed. The power matters for integrality. At the prime five two restrictions remain even for the first nonzero coefficient. We compute both and show that they exhaust the obstruction after inverting two and three.
+
+\Needspace{90pt}\subsection{1. Finite data at two points}\label{joint-jets-finite-data-at-two-points}
+
+Take two series \(F^\sigma\in 1+(s,U)\mathbb Z[[s,U]]\), where \(\sigma=+1,-1\). Give \(s,U\) weights \(1,2\). Write \[
+ U_n=(1+s)^n+(1+s)^{-n}-2,\qquad F^\sigma_n(s)=F^\sigma(s,U_n).
+\] The positive sign tests every dimension \(n\ge1\). The negative sign tests the \textbf{odd} positive dimensions only. For a knot insert \(q=\sigma(1+s)\) and \(Y=\sigma(2+U)\) in the \hyperref[note-global-constraint]{Habiro expansion (\S\ref*{note-global-constraint})}. Its specialization is \(J_n(K;\sigma(1+s))\) in these dimensions. This is an integral formal series since all odd indexed factors \(Y-Y_i\) vanish at the origin. Truncating through any weight therefore involves only finitely many terms.
+
+Call a pair \textbf{admissible through \(N\)} if it satisfies the following three conditions to the indicated precision. Comparisons of series in two variables are through weight \(N\). In one variable they are through degree \(N\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(F_1^\sigma=1\) and \(F^\sigma(0,U)=1\) for both signs.
+\item
+  Both series agree with \(1\) through weight five.
+\item
+  For a primitive fifth root \(\zeta\), put \(\pi=\zeta-1\) and \(v=\zeta^{-2}-1\). Evaluate the truncations in \(\mathbb Z[\zeta]\) and require \[
+   F^-_3(\pi)=F^+_2(v)^2,\qquad F^-_5(\pi)=F^+_2(v)
+   \quad \bmod \pi^{N+1}.
+  \]
+\end{itemize}
+
+The first condition holds for knots with \(\Delta=1\) by the root order one and two cases of \hyperref[note-global-constraint]{the specialization formula (\S\ref*{note-global-constraint})}, with \(N_2(x)=\Delta(-x)\). The second fixes our base at low orders. The third follows for knots from \href{https://arxiv.org/pdf/1003.0022v2\#page=20}{Morrison, Peters and Snyder, Theorem 3.4} and \href{https://arxiv.org/pdf/1003.0022v2\#page=45}{Corollary 4.16}. They use highest-weight labels and a square root of our variable. Divide by the unknot evaluations and apply Galois conjugation. In our conventions \(J_3(-\zeta)=V(\zeta^{-2})^2\) and \(J_5(-\zeta)=V(\zeta^{-2})\). Both \(\pi\) and \(v\) have the same valuation, so higher Taylor terms do not enter the displayed test. A Laurent polynomial with negative exponents can be evaluated in the quotient ring by inverting its unit argument.
+
+\textbf{Finite realization theorem.} For every \(N\ge6\) there is a nonnegative integer \(e_N\) such that for every pair admissible through \(N\) a single smoothly doubly slice knot \(K\) with \(\Delta_K=1\) satisfies \[
+       J_n(K;\sigma(1+s))\equiv F^\sigma_n(s)^{6^{e_N}}
+                            \pmod {s^{N+1}}
+\] in all indicated dimensions at once. The knot can be taken to agree with the unknot on all finite-type invariants of degree at most five. Conversely that agreement together with \(\Delta=1\) implies admissibility for the knot's own data. For any fixed modulus coprime to six we can realize the unpowered truncation modulo that modulus. Equality after taking a power also holds in the two-variable coordinates themselves.
+
+\Needspace{90pt}\subsection{2. The first difference}\label{joint-jets-the-first-difference}
+
+Admissible truncations are a group for multiplication. Take a quotient trivial in weights below \(d\), \(6\le d\le N\). Its coefficients of \(s^d\) in the dimensions under consideration have the form \[
+       A(X),\quad B(X),\qquad X=n^2,\qquad
+       A,B\in P_m(\mathbb Z),\quad m=\lfloor(d-1)/2\rfloor,
+\] where \(P_m\) consists of polynomials of degree at most \(m\) vanishing at one. Indeed \(U_n=n^2s^2+O(s^3)\), so a weight-\(d\) monomial \(s^{d-2j}U^j\) contributes \(X^j\). The term \(s^0U^{d/2}\) is absent by the first condition. This also proves by the first unequal weight that comparing all dimensions detects equality of the integral truncations. This last inference is over characteristic zero.
+
+Divide the two fifth-root congruences for the errors from one by \(\pi^d\) and reduce modulo \(\pi\). The residue field is \(\mathbb F_5\), \(v/\pi\equiv-2\), and \(3^2,5^2\) reduce to \(4,0\). We obtain \[
+ \boxed{ B(4)\equiv 2(-2)^d A(4),\qquad B(0)\equiv (-2)^d A(4)\pmod5.} \tag{1}
+\] Squaring gives the factor two because the constant coefficient is one. Keeping integral coordinates until after this division avoids Taylor factorials.
+
+Our construction will first realize these leading pairs up to factors of two and three. We give the \hyperref[note-joint-symbol]{geometric input (\S\ref*{note-joint-symbol})}, compute the \hyperref[note-joint-lattice]{index of the generated lattice (\S\ref*{note-joint-lattice})}, and then \hyperref[note-joint-lifting]{lift through the desired order (\S\ref*{note-joint-lifting})}. The construction does not give an upper bound for the crossing numbers of the resulting knots.

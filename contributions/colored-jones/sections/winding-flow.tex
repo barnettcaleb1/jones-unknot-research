@@ -1,0 +1,79 @@
+\papersection{Iteration at winding one}{Separating colored Jones sequences by winding-one iteration}{winding-flow}
+\emph{At winding one the first nonzero difference of two colored sequences stays fixed under iteration. Higher coefficients separate the remaining colors. The relevant finite-dimensional operator is differentiation along the vector field at the trivial character.}
+
+\Needspace{90pt}\subsection{1. A criterion at a single point}\label{winding-flow-a-criterion-at-a-single-point}
+
+Use the \hyperref[note-winding-one]{annular satellite operation (\S\ref*{note-winding-one})} with \(q=e^h\). Fix one zero-framed pattern \(P\) of absolute winding one and let \(T=S_P\). Write \[
+      T=1+hD+O(h^2),\qquad D=H_P(y)\frac{d}{dy},\qquad
+      H_P(1+X)=\lambda X+\sum_{i\ge2} h_i X^i .
+\] There is no constant term since \(T_a(1)=1\) for every Chebyshev polynomial of the first kind. Consider either of the following hypotheses.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Simple zero.} \(\lambda\ne0\), \(h_i/\lambda\ge0\) for all \(i\ge2\), and \(h_2/\lambda>0\).
+\item
+  \textbf{Double zero.} \(\lambda=0\) and \(h_2\ne0\).
+\end{itemize}
+
+Suppose the colored Jones sequences of \(K,L\) differ. Set \[
+  \begin{aligned}
+   \mu&=\min_n\operatorname{ord}_h\big(J_n(K;e^h)-J_n(L;e^h)\big),\\
+   p(n^2)&=[h^\mu]\big(J_n(K;e^h)-J_n(L;e^h)\big),\qquad k=\deg p.
+  \end{aligned}
+\] The \hyperref[note-color-interpolation]{Habiro expansion (\S\ref*{note-color-interpolation})} gives a nonzero polynomial \(p\) with \(p(1)=0\) and \(1\le k\le\lfloor\mu/2\rfloor\). Indeed the term of index \(i\) starts in order \(2i\), and at order \(a\) each coefficient of \(e^{nh}+e^{-nh}\) is a polynomial in \(n^2\) of degree at most \(\lfloor a/2\rfloor\).
+
+\Needspace{58pt}\textbf{Theorem.} Under either hypothesis, put \(\delta_n(r)=J_n(P^r(K))-J_n(P^r(L))\) for integer \(r\ge0\), including the initial pair at \(r=0\). Then \[
+ \begin{aligned}
+   \#\{r\ge0:\delta_n(r)=0\}&\le k-1 &&\text{for each }n\ge2,\\
+   \#\{(r,n):r\ge0,\ n\ge2,\ \delta_n(r)=0\}&\le\binom{k}{2} .
+ \end{aligned}                                                     \tag{1}
+\] The same bounds hold for agreement through order \(\mu+k-1\) at \(h=0\). In particular the ordinary Jones polynomials at any infinite set of stages determine the original colored sequence. If \(P(U)=U\) and one tower starts at the unknot, infinitely many ordinary polynomials equal to one force the initial sequence to be identically one. Neither implication supplies further stages from the initial ordinary polynomial.
+
+\Needspace{90pt}\subsection{2. The leading difference as a functional on jets}\label{winding-flow-the-leading-difference-as-a-functional-on-jets}
+
+Write \(v_n(y)=U_{n-1}(y)/n\) and \(b_n=(n/[n])v_n\). On \(h\)-independent polynomials set \(\ell(f)=[h^\mu](E_K-E_L)(f)\). The \(v_n\) form a basis. As \([n]/n=1+O(h^2)\), the difference vanishes below order \(\mu\) on the whole annular module and \(\ell(v_n)=p(n^2)\).
+
+In the coordinate \(X=y-1\) we have \[
+    v_n(1+X)=\sum_{j=0}^{n-1}
+        \frac{2^j}{(2j+1)!}\prod_{a=1}^j(n^2-a^2)\,X^j.           \tag{2}
+\] Indeed \(\sum_{n\ge1}U_{n-1}(1+X)t^{n-1}=((1-t)^2-2Xt)^{-1}\) gives the coefficient \(2^j\binom{n+j}{2j+1}\) before dividing by \(n\). For every fixed \(j\) the product in (2) also gives zero when \(1\le n\le j\). Thus \([X^j]v_n(1+X)\) for \(1\le j\le k\) form a basis of the polynomials in \(n^2\) of degree at most \(k\) vanishing at \(n=1\). Expressing \(p\) in that basis proves that \(\ell\) is a nonzero linear combination of the first \(k\) positive Taylor coefficients at \(y=1\). This is equality of functionals because they agree on every \(v_n\).
+
+As \(H_P(1)=0\), the operator \(D\) preserves both constants and the ideal \((X^{k+1})\). Work on the \(k\)-dimensional space of jets modulo constants, represented by \(X\mathbb Q[X]/(X^{k+1})\). We claim that for each \(n\ge2\) the classes \[
+                   v_n,Dv_n,\ldots,D^{k-1}v_n                      \tag{3}
+\] form a basis.
+
+\textbf{Simple zero.} Introduce a formal coordinate \(X=Y(t)=t+O(t^2)\) solving \[
+                   H_P(1+Y(t))=\lambda tY'(t).
+\] Writing \(Y_j=[t^j]Y\), the equation at \(j\ge2\) is \[
+        (j-1)Y_j=\sum_{i=2}^j (h_i/\lambda)[t^j]Y(t)^i .
+\] Only earlier coefficients occur on the right. This gives a unique solution, with every \(Y_j>0\) by induction using \(i=2\). The substitution is invertible on the jet space. By the chain rule it converts \(D\) to \(\lambda t\,d/dt\). For \(n\ge2\) each \(c_j=[t^j]v_n(1+Y(t))\) with \(j\ge1\) is strictly positive by (2), already from the linear term. In these coordinates the columns (3) have entries \(c_j(j\lambda)^i\) for \(1\le j\le k\) and \(0\le i<k\). The numbers \(j\lambda\) are distinct, so the determinant is a nonzero row scaling of a Vandermonde determinant.
+
+\textbf{Double zero.} Here \(DX^a=a h_2 X^{a+1}+O(X^{a+2})\) for \(a\ge1\). After removal of the constant, \(D^i v_n\) begins with \[
+                 \frac{n^2-1}{3}\,i!\,h_2^i X^{i+1}.
+\] The columns (3) are triangular with nonzero diagonal. This proves the claim in both cases.
+
+\Needspace{90pt}\subsection{3. From derivatives to iterates}\label{winding-flow-from-derivatives-to-iterates}
+
+Fix \(n\ge2\) and take the least \(j=j_n\ge0\) with \(\ell(D^jv_n)\ne0\). It exists and is less than \(k\) by (3). Define an additive functional on the ring of continuous \(\mathbb Q[[h]]\)-linear annular operators by \[
+    L_j(B)=[h^{\mu+j}](E_K-E_L)(B b_n).
+\] Since \(T-1=hD+O(h^2)\), one has \(L_j((T-1)^i)=0\) for \(i>j\) and \(L_j((T-1)^j)=\ell(D^jv_n)\). The binomial formula now gives \[
+   [h^{\mu+j}]\delta_n(r;e^h)=L_j(T^r)
+         =\sum_{i=0}^j\binom ri L_j((T-1)^i).                       \tag{4}
+\] This is a polynomial in \(r\) of degree exactly \(j\), so at most \(j\) distinct stages can agree to the stated precision. The Lean declaration \texttt{Jones.Unipotent.agreements} verifies this counting step from the two conditions on \(L_j\).
+
+At order \(\mu\) the coefficient for every \(r\) is \(p(n^2)\), since \(T\) is the identity modulo \(h\). Thus at most \(k-1\) dimensions have \(j_n\ge1\). More generally, \[
+          \#\{n\ge2:j_n\ge a\}\le k-a\qquad(1\le a\le k-1).          \tag{5}
+\] Indeed if the set is nonempty, the functionals \(\ell,\ell D,\ldots,\ell D^{a-1}\) are independent. Otherwise their first dependent row is a combination of earlier rows, so by composition with \(D\) every later row is also in their span. This would make \(\ell D^i v_n=0\) for every \(i\) for any \(n\) in the set, contradicting (3). The listed \(v_n\) thus lie in a subspace of dimension \(k-a\). Any \(s\le k\) such columns at distinct dimensions are independent. In (2) divide each column by \(n^2-1\) and use the first \(s\) positive coefficients. They are polynomials of degrees \(0,\ldots,s-1\) with nonzero leading coefficients evaluated at distinct squares. This proves (5). Summing over \(a\) gives \(\sum_{n\ge2}j_n\le k(k-1)/2\), as required in (1). Conversely equality of the initial colored sequences implies agreement at every stage by linearity of the annular evaluations.
+
+\textbf{Finite reconstruction.} For \(M\ge2\), put \(b=\lfloor M/2\rfloor\). For any fixed \(n\ge2\), Taylor coefficients of the dimension-\(n\) outputs through order \(M+b-1\) at any \(b\) distinct stages suffice to recover every initial dimension through order \(M\). For the uniqueness assertion, a difference first appearing by order \(M\) would violate (1). For reconstruction compare to the known tower starting at the unknot. At each order \(s=2,\ldots,M\) subtract the already known lower-order terms of the initial evaluation difference, extended linearly over \(\mathbb Q[[h]]\) from the basis \(v_m\). Explicitly, if \(E_K-E_U=\sum_{a\ge2} h^a\ell_a\) on constant inputs, subtract \(\sum_{a<s} h^a \ell_a(T^r b_n)\) from the observed difference, acting coefficientwise on the known input \(T^r b_n\). The initial orders zero and one of the difference vanish by Habiro's formula. For the residual functional the argument of (4) at \(\mu=s\) gives polynomials of degree at most \(j\) for \(0\le j<\lfloor s/2\rfloor\), even if their top coefficients happen to vanish. Interpolation in \(r\) recovers the coefficient of \(r^j\) times \(j!\), which is the residual order-\(s\) functional applied to \(D^j v_n\). The basis (3) with \(k=\lfloor s/2\rfloor\) determines that functional, since its values on \(v_m\) are polynomial in \(m^2\) of degree at most \(\lfloor s/2\rfloor\) vanishing at \(m=1\). The factor \([m]/m\) relating the two bases has this same degree bound at every order, so converting back recovers the desired normalized data.
+
+\Needspace{90pt}\subsection{4. Examples and limitation}\label{winding-flow-examples-and-limitation}
+
+For the Mazur pattern the vector field coefficient is \(4\epsilon y(1-y^2)\). Here \(\lambda=-8\epsilon\), \(h_2/\lambda=3/2\) and \(h_3/\lambda=1/2\). The simple-zero criterion therefore applies to the pattern and its mirror.
+
+More generally the criterion holds if there is at least one crossing with \(a_c b_c\ne0\) and all such crossings have the same sign in a chosen diagram. Indeed \(m=|a_c-b_c|\) is then odd and at least three for each contributing crossing. The coefficients \(u_i=[X^i]T_m(1+X)\) satisfy \[
+              (i+1)(2i+1)u_{i+1}=(m^2-i^2)u_i,
+\] by differentiating \(T_m(\cos s)=\cos(ms)\) twice to get its differential equation. Thus the positive-degree coefficients of \(T_1(1+X)-T_m(1+X)\) are nonpositive with the first two strictly negative. The common crossing sign gives the required ratios.
+
+If \(H_P(1+X)=O(X^3)\), including \(H_P=0\), the first derivative alone cannot give this argument for ordinary observations. On jets of order two let \(\ell(f)=30[X^2]f(1+X)\). Then \(\ell(v_n)=(n^2-1)(n^2-4)\), a possible first polynomial at order four of a formal Habiro difference with only the index-two coefficient equal to one. Yet \(\ell(v_2)=0\) and \(\ell(D^jv_2)=0\) for all \(j\ge1\), because \(D\) kills this two-jet space. This is a failure of the spanning argument. It gives no assertion about the higher satellite coefficients or about the realization of the formal difference by knots.

@@ -1,0 +1,67 @@
+\papersection{Recovery for doubles}{Recovering one of every two coefficients}{aj-repair}
+\emph{The formal change in the preceding section is impossible inside the very construction used to produce the original knots. A symmetry at roots of even order imposes relations between the initial conditions of the cyclotomic recurrence.}
+
+\Needspace{90pt}\subsection{1. Statement}\label{aj-repair-statement}
+
+Fix a clasp sign. Allow every integral twist and every companion. Write \(H_j(S)\) for the monic Habiro coefficients of the resulting Whitehead double \(S\), with the constant coefficient \(H_0=1\) known. Partition the positive indices into pairs \[
+                       (1,2),\ (3,4),\ (5,6),\ \ldots
+\]
+
+\textbf{Recovery theorem.} Knowing either coefficient in every pair, with the choice allowed to change arbitrarily between pairs, determines all the coefficients. More precisely, one coefficient per pair from pair \(a\) onward determines the other coefficients in those same pairs. The assertion is linear and holds on the finite \(\mathbb Q(q)\)-linear span of these sequences for the chosen clasp. For fixed twist, the full output determines the full colored companion sequence.
+
+In particular, \textbf{the even-indexed positive coefficients determine the ordinary Jones polynomial} of any such double. If two outputs with that clasp have different ordinary polynomials, then either their second coefficients differ or some later pair differs at both entries. If the first coefficient is the only one changed, the new sequence cannot even be a linear combination of outputs in this class.
+
+\Needspace{90pt}\subsection{2. A finite equation at each even order}\label{aj-repair-a-finite-equation-at-each-even-order}
+
+Use the negative clasp, the other following by \(q\mapsto q^{-1}\). Write \(v=q^{1/2}\) and \(z_n=v^{2n+1}+v^{-2n-1}\). By the two triangular inversions of \hyperref[note-aj-correspondence]{the comparison theorem, §2 (\S\ref*{note-aj-correspondence})}, \[
+ q^{\ell n(n+1)}j_{C,2n+1}
+   =\sum_{j=0}^n T_j \prod_{b=0}^{j-1}(z_n-z_b),\qquad
+                T_j=\frac{v^{-j}}{(q)_j}H_j(S).                    \tag{1}
+\] In fact the outer monic conversion gives \(D_j=(-1)^j q^{-j(j+1)/2}H_j(S)\), and the inner conversion supplies the scalar \((-1)^j q^{j^2/2}/(q)_j\). The resulting factor is independent of both twist and companion.
+
+Let \(m=2s+1\) with \(s\ge1\), and put \(q=e^{\pi i/m}\) of order \(2m\), \(v=e^{\pi i/(2m)}\). The nodes \(z_0,\ldots,z_{m-1}\) are distinct, in decreasing order, and \(z_{m-1-n}=-z_n\). For \(0\le n<m\) we have \[
+ j_{C,2n+1}(q)=j_{C,2m-2n-1}(q)
+\] by the ordinary Habiro expansion since the arguments \(q^b+q^{-b}\) coincide for \(b,2m-b\). The two twist exponents before multiplication by \(\ell\) differ by \(m(m-1-2n)\), divisible by \(2m\). Consequently the degree at most \(2s\) interpolant \[
+                 P(Z)=\sum_{j=0}^{2s} T_j
+                                \prod_{b=0}^{j-1}(Z-z_b)
+\] is \textbf{even}. This follows by comparing \(P(Z)\) and \(P(-Z)\) at the \(2s+1\) nodes, with no singular denominators in (1). The same statement holds for any finite linear combination at levels avoiding its poles.
+
+\Needspace{90pt}\subsection{3. Triangular recovery}\label{aj-repair-triangular-recovery}
+
+For \(b=s,s-1,\ldots,a\), the vanishing coefficient of \(Z^{2b-1}\) is \[
+        0=T_{2b-1}-c_b T_{2b}
+                +\sum_{j=2b+1}^{2s} T_j
+                      [Z^{2b-1}]\prod_{i=0}^{j-1}(Z-z_i),           \tag{2}
+\] where \[
+        c_b=\sum_{i=0}^{2b-1}z_i
+            =\frac{\sin(2b\pi/m)}{\sin(\pi/(2m))}\ne0 .
+\] Both pivots are nonzero since \(0<2b<m\). Thus either member of each pair determines the other at this root, working downwards. To compare two candidate sequences subtract them. Equation (2) forces each unknown difference at each sufficiently large level to vanish. For each fixed index this gives infinitely many distinct zeros of a rational function in \(q\), proving the theorem. For fixed twist, (1) gives the companion's odd colors, and Taylor continuation as in \hyperref[note-aj-odd]{the odd-color calculation (\S\ref*{note-aj-odd})} recovers all dimensions.
+
+The identity actually imposes one independent condition per pair at the chosen root. Any prescribed one coordinate per pair and constant term give a unique even interpolant in this basis. The linear algebra alone cannot impose a second condition.
+
+\Needspace{90pt}\subsection{4. A finite version for the ordinary coefficient}\label{aj-repair-a-finite-version-for-the-ordinary-coefficient}
+
+Suppose two negative-clasp doubles have \(H_{2b}\) equal for \(1\le b\le S\). Then \[
+          \prod_{s=1}^S\Phi_{4s+2}(q)\ \mid\
+                  H_1(S_1)-H_1(S_2)
+\] by (2) and cyclotomic minimality. The same is true for the positive clasp. This conclusion still holds when the matching index in each later pair is chosen from that pair instead of always being even. If the difference is supported in a specified Laurent interval of width smaller than \(\sum_{s=1}^S\varphi(4s+2)\), it must vanish. This compares ordinary polynomials using actual initial values of the cyclotomic sequence.
+
+For the \hyperref[note-aj-edit]{formal edit (\S\ref*{note-aj-edit})}, take the original clasp sign. All even coefficients were preserved and \(H_1\) was changed by a nonzero polynomial. The recovery theorem excludes the edited sequence from that span, for every choice of depth. In particular the additional constraints at roots of unity cannot all be met by arranging invisibility at just a finite list of levels.
+
+\textbf{Scope.} This gives an example of a geometric restriction on the admissible initial conditions even for Alexander-trivial knots. The proof uses the paired nodes on the \emph{companion} side of (1). There is no such representation supplied for an arbitrary knot. Even inside this class the recovery equations by themselves do not imply that a zero \(H_1\) forces every other coefficient to vanish.
+
+\Needspace{90pt}\subsection{5. If some initial pairs are missing}\label{aj-repair-if-some-initial-pairs-are-missing}
+
+Suppose two outputs use the same clasp and twist and coincide in at least one place in each sufficiently late pair. As proved above the output coefficient difference now has finite support. For \textbf{nonzero twist} this forces equality of the full companion sequences. For \textbf{zero twist} it is equivalent to finite support of the companion coefficient difference. If the latter is nonzero with last index \(b\), the output difference has last index exactly \(2b\).
+
+Here are details. Assume the output difference is nonzero with last index \(r\). By (1), for a polynomial \(P\) of degree \(r\) over \(\mathbb Q(v)\) we have \[
+       j_{C,N}-j_{C',N}=q^{-\ell(N^2-1)/4}P(v^N+v^{-N})
+\] at every positive odd \(N\). Put \(q=e^h\) and \(v=e^{h/2}\). The identity extends in Laurent series in \(h\) to every positive \(N\) by polynomiality in \(N\) of each coefficient. The left-hand coefficient in order \(n\) has degree at most \(n\) in \(N\), by Habiro's expansion. The coefficients \(P_i(N)\) of the evaluated polynomial \(P\) on the right have degree at most \(i+c\) for a fixed \(c\), since its finitely many scalar coefficients have bounded pole order. Absorb \(q^{\ell/4}\) into these scalars.
+
+If \(\ell\ne0\) take \(D=\max_i(\deg P_i-2i)\) over nonzero terms. This maximum exists and only finitely many indices achieve it. Some term is nonzero since a nonzero polynomial cannot vanish on all the distinct generic nodes. At order \(n\) large the coefficient of \(N^{2n+D}\) on the right is \[
+       \frac{(-\ell/4)^n}{n!}
+       \sum_{\deg P_i-2i=D}\operatorname{lc}(P_i)
+                    (-\ell/4)^{-i}\frac{n!}{(n-i)!}.
+\] For \(i<0\) interpret the last ratio as a reciprocal rising product. This sum is a nonzero rational function of \(n\) since the largest index has a strictly largest degree at infinity. Thus it is nonzero eventually, contradicting the degree bound. Output equality forces companion equality as in §3.
+
+If \(\ell=0\), equality holds as rational functions of \(v\) for each positive \(N\). Reflect \(v\mapsto-v\). For even \(N\) the argument of \(P\) is fixed, so the coefficients of \(P\) are themselves even in \(v\) by evaluation at infinitely many nodes. For odd \(N\) the argument changes sign, so \(P\) is even in that argument too. It is therefore a polynomial in \(q^N+q^{-N}\) of degree \(r/2\) over \(\mathbb Q(q)\). Uniqueness of the monic Newton coefficients gives last index \(r/2\). Conversely a companion difference of last index \(b\) gives a polynomial in \(v^N+v^{-N}\) of degree \(2b\). Its odd-node coefficients in (1) end at exactly that index. This proves both directions.

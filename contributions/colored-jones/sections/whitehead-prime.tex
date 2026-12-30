@@ -1,0 +1,108 @@
+\papersection{Recovering singular colors}{Recovering the Kashaev value from ordinary Jones data}{whitehead-prime}
+\emph{At a fixed odd level, the ordinary Jones polynomials of iterated untwisted Whitehead doubles give a finite system of measurements. Taking one derivative lets them see a color whose quantum dimension vanishes.}
+
+\Needspace{90pt}\subsection{1. Two results at one root}\label{whitehead-prime-two-results-at-one-root}
+
+Fix an odd integer \(p\ge5\), a primitive \(p\)th root \(\zeta\) and \(m=(p-3)/2\). Work with zero framing and dimension labels. Let \(K_j\) result from \(j\) successive untwisted Whitehead doublings of \(K\), starting at \(K_0=K\).
+
+\textbf{Proposed theorem.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(p\) is prime, for any specified sequence of clasp signs the \(m\) ordinary Jones values \(V_{K_j}(\zeta)\) at \textbf{any \(m\) distinct stages} determine \(J_n(K;\zeta)\) for every \(p\nmid n\).
+\item
+  For any odd \(p\) there is a choice of \(p-1\) words in the two clasp signs, all of length \(1+\lceil\log_2(p-1)\rceil\), depending only on the level. The ordinary Jones values and first derivatives at \(\zeta\) for their outputs determine the first \(p-1\) positive Habiro coefficients of \(K\) at \(\zeta\). In particular they determine \(J_n(K;\zeta)\) for \textbf{every} \(n\), including \(J_p(K;\zeta)\).
+\end{enumerate}
+
+In particular at \(\zeta=e^{2\pi i/p}\) the latter value gives the Kashaev invariant in the convention of \href{https://arxiv.org/pdf/math/9905075\#page=15}{H. Murakami and J. Murakami, Theorems 2.1 and 4.9}. Changing chirality conjugates the value. Both statements are exact linear recovery claims, allowing the known constant term. Neither presupposes a volume conjecture. Compare \href{https://arxiv.org/pdf/math/0508138\#page=17}{Zheng, §6}, where derivatives of unreduced colored invariants occur in the opposite problem of finding the asymptotics for a Whitehead double. We use first derivatives of the ordinary outputs for finite-level recovery, with no asymptotic estimate.
+
+\Needspace{90pt}\subsection{2. Cyclotomic truncation}\label{whitehead-prime-cyclotomic-truncation}
+
+Use (1)--(2) of \hyperref[note-whitehead-transfer]{the Whitehead transform (\S\ref*{note-whitehead-transfer})}, with \(q=v^2\) and a primitive \(p\)th root \(\xi\) satisfying \(\xi^2=\zeta\). Let \(z=v-1\), \(\varpi=\xi-1\). For two companions form the difference coordinates \(y_a(v)=z^{2a}\delta H_a(v^2)\), \(a\ge1\). The update is \[
+ y'_i=z^i\sum_{a\ge1} A_{ia}(v)y_a,\qquad
+ A_{ia}=(-1)^i\omega_{\epsilon,i}\frac{\{i\}!}{z^i}
+             z^{2i-2a}d_{ai}.
+\] A prime on the state means a doubling. Each entry is in \(\mathbb Z[v^{\pm1}]\). Indeed the scaled monic basis \(z^{-2i}N_i(2+z^2 x)\) has integral Laurent coefficients, as does \(z^{-2a}S_a(2+z^2 x)\). Recall \(S_a(Z)=\prod_{j=1}^a(Z^2-u_j^2)\), \(N_i(Z)=\prod_{j=1}^i(Z-u_{2j-1})\), \(u_j=v^j+v^{-j}\). At \(v=1\) the matrix is upper triangular with column \(a\) given by the coefficients of \[
+ B_a(x)=4^a\prod_{j=1}^a(x-j^2)
+ \quad\text{in the basis}\quad
+ C_i(x)=\prod_{j=1}^i(x-(2j-1)^2)
+\] times row factors \(r_i=\pm 2^i i!\) which are units modulo \(p\) for \(1\le i<p\) when \(p\) is prime.
+
+Write \(\Phi=\Phi_p(v)\). Three truncations will be used.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(i\le m\), \(a\ge m+1\), we have \(\Phi\mid A_{ia}\). The first \(m+1\) nodes \(u_{2j-1}(\xi)\) are distinct and represent the nonzero residues up to sign. Their squares are the distinct \(u_b(\xi)^2\) for \(1\le b\le m+1\). Hence \(S_a\) vanishes there and all the first \(m+1\) Newton coefficients vanish.
+\item
+  For \(i\le m\), \(a\ge p\), we have \(\Phi^2\mid A_{ia}\). Each such node evaluated as a function of \(v\) gives two vanishing factors of \(S_a\), indexed by a nonzero residue and its negative. The Newton denominators are nonzero at \(\xi\).
+\item
+  For \(i<p\), \(a\ge p\), we have \(\Phi\mid A_{ia}\). At \(\xi\) the factorization \(S_p(Z)=N_p(Z)\prod_{j=1}^p(Z+u_j)\) holds because the odd labels run over all residues. This argument respects repeated nodes.
+\end{itemize}
+
+\Needspace{90pt}\subsection{3. Arbitrary stages at prime level}\label{whitehead-prime-arbitrary-stages-at-prime-level}
+
+First take \(p\) prime. The first truncation closes the first \(m\) coordinates at \(\xi\). The ordinary difference reads the first coordinate up to a nonzero factor since \[
+     \delta V(q)=(q^2+q^{-2}-q-q^{-1})\delta H_1(q).
+\] All colors prime to \(p\) use only these \(m\) coordinates by the Newton expansion. The first \(m\) of them, in dimensions \(2,\ldots,m+1\), give an invertible triangular test.
+
+Use the discrete valuation with uniformizer \(\varpi\) and residue field \(\mathbb F_p\) in \(\mathbb Q(\xi)\). This follows also from the Eisenstein polynomial \(\Phi_p(1+z)\). The reduction of \(A(\xi)\) on this block is the matrix at 1 reduced modulo \(p\). It is invertible upper triangular, and the first row of its inverse has no zero. Indeed before the row factors, its entry in column \(k\) equals \[
+              \frac{C_k(4)}{12}
+            =\frac{\prod_{b=1}^k(4-(2b-1)^2)}{12}.
+\] The first vanishing numerator modulo \(p\) occurs at \(b=(p-1)/2=m+1\).
+
+For any nonzero vector let \(\mu\) be its minimum valuation and \(k\) the largest index achieving it. Reduce after division by \(\varpi^\mu\), obtaining \(w\). If the first nonzero index of \(\overline A w\) is \(j\), the next minimum and last index satisfy \[
+                     1\le k'\le\mu'-\mu\le j\le k .
+\] The row factors \(\varpi^i\) give the first three inequalities and triangularity gives the last. If \(k'=k\), then \(\overline A w\) is supported at \(k\) alone, so \(w_1\ne0\) by the inverse row. Every exact zero observation therefore strictly lowers \(k\). At most \(m-1\) such zeros can occur. This proves injectivity on arbitrary vectors over \(\mathbb Q(\xi)\) for any \(m\) stages, hence invertibility of the measurement matrix over \(\mathbb C\) as well.
+
+\Needspace{90pt}\subsection{4. A second observation using derivatives}\label{whitehead-prime-a-second-observation-using-derivatives}
+
+Return to arbitrary odd \(p\ge5\). Call indices \(1\le i\le m\) low and \(m<i<p\) high. At \(\xi\) the matrix on the first \(p-1\) coordinates is invertible. To see this, change variables \(Y=Z^2-2\). At that point the map \[
+ \mathbb C[Y]\Big/\prod_{b=1}^p (Y-\zeta^b-\zeta^{-b})
+ \ \longrightarrow\ \mathbb C[Z]/N_p(Z),\qquad Y\longmapsto Z^2-2
+\] is an isomorphism. The nodes \(u_b(\xi)\) are nonzero, with no two distinct nodes negatives of each other because the order is odd. Squaring therefore identifies their images bijectively, with nonzero derivative at every node. The multiplicities at both ends are two except at the trivial class where they are one. This proves the claim by interpolation with derivatives. The bases \(S_a\) and \(N_i\) for \(0\le a,i<p\) give this map. The constant basis vector splits off since all positive terms vanish at \(u_1\). The remaining row factors in the transformation are nonzero since \(i<p\).
+
+The matrix at \(\xi\) has zero block from high to low, so both diagonal blocks are invertible. Suppose now that the low input values agree. In difference coordinates form the vector \[
+      x_i=\begin{cases}
+          (y_i/\Phi)(\xi),&1\le i\le m,\\
+          y_i(\xi),&m<i<p.
+      \end{cases}
+\] Division here uses the simple zero in \(v\). The low equality persists at every step. The three truncations in §2 give an autonomous linear update for \(x\), since terms with \(a\ge p\) vanish even after the low division. Let \(T_\epsilon\) be its matrix. In terms of \(B_{ia}(v)=z^i A_{ia}(v)\), \(1\le i,a<p\), it has diagonal blocks those of \(B(\xi)\), zero block from low to high and high-to-low block \((B_{ia}/\Phi)(\xi)\). Thus both \(T_\epsilon\) are invertible. The ordinary derivative difference is a nonzero multiple of \(x_1\), using \(dq/dv=2\xi\) and the displayed ordinary difference formula.
+
+\Needspace{90pt}\subsection{5. Why two signs suffice}\label{whitehead-prime-why-two-signs-suffice}
+
+The row factors in the Whitehead transform give \[
+              T_+T_-^{-1}=\operatorname{diag}(\gamma_i),\qquad
+              \gamma_i=(-1)^i\xi^{i(i+3)} .
+\] Adjacent entries differ since \(\gamma_{i+1}/\gamma_i=-\xi^{2i+4}\ne1\) at odd order.
+
+Put \(T=T_-\) and \(\Gamma=\operatorname{diag}(\gamma_i)\). Let \(E_a\) be the span of the first \(a\) coordinate rows, truncated at \(p-1\) rows. For \(1\le i\le m+1\) the row \(e_i^{\mathsf T}T_+\) is supported through \(2i\). At columns \(a=2i-1,2i\) its coefficients are both nonzero. Indeed the generic Newton coefficient there is \[
+          d_{ai}=
+             \frac{\prod_{b=1}^a(u_{2i+1}^2-u_b^2)}
+                  {\prod_{j=1}^i(u_{2i+1}-u_{2j-1})},
+\] by evaluation at \(u_{2i+1}\), since the earlier nodes are already roots of \(S_a\). The denominator stays nonzero. For \(i\le m\) the numerator has a zero precisely when \(p-2i-1\le a\). That happens for these two columns exactly when \(a>m\), since \(p=2m+3\). The single factor with \(b=p-2i-1\) then vanishes simply, by factoring the difference of \(q\) powers and using \(p\nmid 2(2i+1)\). This zero is removed by the low-row division. For \(i=m+1\) the test node has label \(p\) and the numerator has no zeros, with no division needed.
+
+Thus for \(a\ge1\) we have \[
+               E_a T+ E_a T\Gamma=E_{2a}.
+\] Indeed row one of \(T\) and its diagonal translate separate columns one and two. Once columns through \(2i-2\) have been obtained as individual rows, remove their contributions from row \(i\) and its translate. Their remaining two columns separate since the adjacent weights differ. Stop once all coordinates have been reached. The reverse inclusion follows by support.
+
+Let \(W_b\) be the observation space spanned by \(e_1^{\mathsf T}\) times words of length \textbf{exactly} \(b\) in the two matrices. Then \(W_1=E_1 T\) and \[
+          W_{b+1}=(W_b+W_b\Gamma)T,\qquad
+          W_b=E_{2^{b-1}} T\qquad (b\ge1).
+\] Thus at \(b=1+\lceil\log_2(p-1)\rceil\) the space is full. Choose a basis of actual words from that level. The same words work for every primitive root by Galois conjugation of the nonzero determinant. The choice of clasp at the last operation rescales the first row. There are at most \(2^{b-1}\) different row directions at level \(b\), so this depth is optimal for full rank of the indicated linear system at a single level.
+
+Finally the restrictions of these rows to low columns span all low rows. Since the lower left block of each \(T_\epsilon\) is zero, those restrictions are exactly the observations of the low \textbf{value} system up to a fixed nonzero factor. Thus equality of the ordinary values on the chosen words first forces low equality. Equality of derivatives now forces \(x=0\), in particular equality of every high value. This recovers \(H_1,\ldots,H_{p-1}\) at the root. Every further Newton term vanishes there in every dimension. For explicit recovery, first solve for the low values, subtract the observations of a formal lift with those low entries constant in \(v\) in scaled coordinates and all high entries zero, then invert the derivative system for the residual vector. In doing this use differences from the unknot throughout. This proves the claim.
+
+\textbf{Limitation.} A proof using only the first high coefficient would be insufficient. The node \(u_p=2\) can see all the higher Newton terms up to index \(p-1\). Also the two-sign argument above uses a space generated by words. It gives no arbitrary-stage guarantee for first derivatives with a single fixed clasp. Nothing in the argument produces data for a second knot from just the first ordinary polynomial.
+
+\Needspace{90pt}\subsection{6. Before specializing the parameter}\label{whitehead-prime-before-specializing-the-parameter}
+
+Over \(\mathbb Q(v)\) the same argument is simpler. There is no truncation or row division. Use the matrix \(T\) for one clasp on the entire difference sequence of Habiro coefficients, now without the rescaling by \(z^{2i}\). Its rows have finite support and the ratio of the two row multipliers is \(\gamma_i=(-1)^i v^{i(i+3)}\). Both terminal entries of every row are nonzero by the formula for \(d_{ai}\) above. No infinite matrix inversion is needed. The same induction gives \(W_b=E_{2^{b-1}} T\).
+
+Consequently the ordinary Jones polynomials of the words of length \(b\ge1\), fixing only the last clasp and varying all earlier choices, are equivalent by an invertible linear transformation on \textbf{differences} to the list \[
+                      J_3,J_5,\ldots,J_{2^b+1}
+\] of the original knot. Indeed the first \(2^{b-1}\) rows of \(T\) compute the corresponding positive \(T_i(K)\) of \hyperref[note-whitehead-transfer]{the Whitehead transform (\S\ref*{note-whitehead-transfer})} up to nonzero multipliers. Those coefficients are equivalent to the odd colors by triangular evaluation at \(u_{2i+1}\). There are exactly as many rows with the last clasp fixed as entries of the list. Thus all are needed for this linear inversion on formal data.
+
+The same induction at the odd root implies that the basis in §5 can use a fixed final clasp. For ordinary polynomial comparisons at the unknot, the baseline term is always one, since an untwisted Whitehead double of the unknot is the unknot.

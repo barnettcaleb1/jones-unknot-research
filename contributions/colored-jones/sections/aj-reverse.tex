@@ -1,0 +1,69 @@
+\papersection{The classical curve}{Identifying the classical curve}{aj-reverse}
+\emph{We compute the critical graph and find the signed filling equation of Li, Li and Sun. This is the step where the sign of the twist and the choice of forward shift enter.}
+
+\Needspace{90pt}\subsection{1. Returning to the signed recurrence}\label{aj-reverse-returning-to-the-signed-recurrence}
+
+Continue \hyperref[note-aj-transfer]{the transfer calculation (\S\ref*{note-aj-transfer})} and write \[
+       \Delta(X)=\delta(X,0)=1-\ell(2-X-X^{-1}).
+\] Both roots are simple, nonzero and different from \(1,-1\) since \(2-1/\ell\ne\pm2\) for \(\ell\in\mathbb Z\setminus\{0\}\). Pick either root \(\alpha\). Take \(X=\alpha e^x\) so that \(\partial_x=X\partial_X\).
+
+We explain why the \hyperref[note-aj-critical]{formal lemma (\S\ref*{note-aj-critical})} applies to a recurrence of the actual sequence. Put \(t=-e^{h/4}\), so \(M=t^{2N}=e^{Nh/2}\), and keep \(M\) independent with \(X=M^2\). Multiplying the unreduced relation by \(t^2-t^{-2}\) gives \[
+ \sum_r H_r(t,M)(t^{2r}M-t^{-2r}M^{-1})
+                          \mathcal F(Xe^{rh},h)=0.                \tag{1}
+\] This first holds on all lines \(\log M=Nh/2\) for \(N\) large. At \((M,h)=(1,0)\) every term is regular by (4)--(6) of the transfer calculation. A nonzero first homogeneous term in \((\log M,h)\) could not vanish on all those lines, so (1) is an identity there. Its coefficients in \(h\) are rational in \(M\) by (8) of that calculation. Thus it holds over \(\mathbb C(M)\) coefficientwise, hence also near either lift of \(\alpha\). At order zero this gives the abelian factor \(L-1\) by \(\mathcal F(X,0)=1/\Delta(X)\).
+
+Use the formal lemma at \(\alpha\) with the marks and \(G\) of (7)--(9) in the transfer calculation. All operator coefficients are regular there since \(D_0(\alpha)\ne0\). The extra multiplier in (1) specializes to \(M-M^{-1}\), a unit there. Consequently \[
+ H(-1,M,L)=0,\qquad L=\exp(-W_x),\qquad M^2=X=\alpha e^{x(u)}
+                                                                    \tag{2}
+\] on the formal critical graph. A row from the rational saturation with polynomial coefficients meets the tail hypothesis. A nonzero clearing polynomial evaluated at \(M=t^{2N}\) is nonzero for all large \(N\), by eventual separation of the exponents of its distinct monomials.
+
+\Needspace{90pt}\subsection{2. The classical coordinates}\label{aj-reverse-the-classical-coordinates}
+
+Set \(K=X+X^{-1}\), \(J=e^s\), \(y_i=e^{s_i}\), with \(s_i=\sum_{b\le i}p_b\), \(s=s_d\) as in the transfer calculation. Here \(J\) denotes an auxiliary variable of LLS. The stationary equations and \(W_u=0\) give \[
+       p_i=u\epsilon D_0 e^{G_{p_i}},\qquad
+       \epsilon D_0\sum_i e^{G_{p_i}}=1,\qquad
+       s=u,\qquad J=e^u.                                          \tag{3}
+\] By partial differentiation at fixed marks, \(\delta_x=-\partial_x\log D_0\) on the graph. Thus \(-u\delta_x\) cancels the derivative of the denominator \(D_0\) in \(G\). We get \[
+ \begin{aligned}
+ L&=\exp\left(\int_0^s\partial_x\log D(X,v)\,dv\right)
+    =\frac{(1-XJ)(1-X^{-1})}{(1-X)(1-X^{-1}J)}
+    =\frac{XJ-1}{X-J},\\
+ J&=\frac{XL+1}{L+X}.
+ \end{aligned}                                                     \tag{4}
+\] A logarithmic derivative here means the derivative divided by the function. All denominators are units at the basepoint. Thus (4) agrees with \href{https://arxiv.org/pdf/2611.24826v1\#page=10}{LLS §3.4, just before (14)}, including forward-shift chirality.
+
+Put \[
+  R=(J-1)(1-KJ+J^2),\qquad e=1+J-K,\qquad
+  Z=2+(J-1)e=J+(1+R)/J.
+\] Differentiating the integrals in \(G\) and using \(s=u\) in (3) gives \[
+       e^{p_i}-1=\epsilon R\exp(\partial_{p_i}Q_\epsilon).
+                                                                    \tag{5}
+\] Indeed multiplication by \((e^{p_i}-1)/p_i\) clears the exponential of the subtracted \(f(p_i)\), and \(u(e^s-1)/s=J-1\).
+
+For \(\ell>0\) put \(w_i=y_i^{-1}\) and for \(\ell<0\) put \(w_i=y_i\). In either case \(w_0=1\). For the positive case \(\partial_{p_i}Q_+=2\sum_{b=i}^{d-1}s_b\), giving \[
+       w_{i-1}/w_i-1=R\prod_{b=i}^{d-1}w_b^{-2}.
+\] For the negative case \(\partial_{p_i}Q_-=-2\sum_{b=i}^{d}s_b+p_i\). Multiply (5) by \(-e^{-p_i}\) to get \[
+       w_{i-1}/w_i-1=R\prod_{b=i}^{d}w_b^{-2}.
+\] Consecutive equations therefore give \(w_{i-1}+1/w_i=w_i+1/w_{i+1}\). At \(i=d\) the terminal value of \(w_{d-1}+1/w_d\) is \(J+(1+R)/J\) in both cases. Hence \[
+               w_{i-1}=Z-1/w_i,\qquad w_d=J^{-\epsilon}.          \tag{6}
+\]
+
+\Needspace{90pt}\subsection{3. The signed filling factor}\label{aj-reverse-the-signed-filling-factor}
+
+Define \(T_0=1\), \(T_1=Z-1+e\) and extend by \(T_{k+1}=ZT_k-T_{k-1}\) for all integers. These are the LLS trace polynomials. For the recurrence \(w_{i-1}=Z-1/w_i\), set \(A_{-1}=1\), \(A_0=w_d\), and \(A_{i+1}=ZA_i-A_{i-1}\). Then \(w_{d-i}=A_i/A_{i-1}\), with all \(A_i\) units at \(u=0\). Thus \(A_d-A_{d-1}=0\).
+
+For positive twist the sequence \(J(A_i-A_{i-1})\) starts at \(1-J\) and \(Z-1-J=(1-J)(K-J)\). Since \(T_{-1}=K-J\), the sequence equals \((1-J)T_{-i}\). For negative twist \(A_i-A_{i-1}\) starts at \(J-1\) and \(J(Z-1)-1=(J-1)T_1\). Thus it equals \((J-1)T_i\). We conclude \[
+                            T_{-\ell}=0.                            \tag{7}
+\] Here cancellation uses the domain \(\mathbb C[[u]]\) and \(J=e^u\ne1\). By \href{https://arxiv.org/pdf/2611.24826v1\#page=10}{LLS (16)}, clearing (4) gives precisely \(P_{-\ell}(M,L)=0\).
+
+The meridian is nonconstant. At fixed \(K\), \(T_1=J^2+(1-K)J+1\), \(T_{-1}=K-J\) and \(Z\) is monic quadratic in \(J\). The degree of \(T_k\) is \(2k\) for \(k>0\) and \(-2k-1\) for \(k<0\) by induction, with leading coefficient \(1\) and \(-1\) respectively. A constant meridian would contradict (7) since \(e^u\) is nonconstant. Thus the evaluation \(\mathbb C(M)\to\mathbb C((u))\) is injective, even when \(M'(0)=0\).
+
+By \href{https://arxiv.org/pdf/2611.24826v1\#page=14}{LLS §5.1} the polynomial \(P_{-\ell}\) is irreducible over \(\mathbb C(M)\). Hence (2) and (7) imply divisibility in \(\mathbb C(M)[L^{\pm1}]\) by the minimal polynomial of the series \(L\), and over \(\mathbb Q(M)\) by division. This factor differs from \(L-1\) by (4) since \((X+1)(J-1)\ne0\). This proves the negative-clasp assertion. For the opposite clasp apply \href{https://arxiv.org/pdf/2611.24826v1\#page=30}{LLS (44), §8.2} to reflect both companion and pattern. It changes \(\ell\) to \(-\ell\), takes \((t,M)\) to \((t^{-1},M^{-1})\) and keeps the shift direction.
+
+\Needspace{90pt}\subsection{4. Reverse inclusion}\label{aj-reverse-reverse-inclusion}
+
+For a negative-clasp torus satellite take \(a=\eta rs-\ell\) as in LLS. The classical estimate (41) bounds the classical polynomial by \((L-1)P_aP_{-\ell}\) under divisibility. \href{https://arxiv.org/pdf/2611.24826v1\#page=30}{LLS §8.4} gives \((L-1)P_a\mid f_S\) already, including \(a=0\). The new factor supplies \(P_{-\ell}\mid f_S\). Since the localized classical polynomial counts distinct factors once, these statements give \[
+                       A_S\mid f_S .
+\] Reflection gives the other clasp, and LLS Corollary 8.3 covers the untwisted case. No estimate for the multiplicities is needed. The extra quadratic established in LLS Theorem 1.1 is compatible with this result.
+
+\textbf{Scope.} This argument selects the companion-abelian factor for arbitrary companions. For torus companions the other factors are covered by the separate input from LLS. When \(\ell=0\), the denominator of the transfer calculation is identically one at zero marks. This method supplies no extra factor for general untwisted doubles. That is precisely the case important to the ordinary Jones question.

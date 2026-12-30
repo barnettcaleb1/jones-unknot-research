@@ -1,0 +1,68 @@
+\papersection{Collisions of moving colors}{Collisions of moving colors}{torus-colors}
+\Needspace{90pt}\subsection{1. A finite pattern at every high prime}\label{torus-colors-a-finite-pattern-at-every-high-prime}
+
+Fix a knot \(K\). Write \[
+               B(h,z)=\mathcal J_K(e^h,e^z).
+\] Call \(r\in\mathbb Q\) a trivial direction if \(B(h,rh)=1\). At an integer dimension \(n\ge1\) this means exactly \(J_n=1\) as a Laurent polynomial. Suppose some color is nontrivial. Then \(B\) depends on \(z\), since \(B(h,h)=1\). It is even in \(z\).
+
+\Needspace{58pt}\textbf{Theorem.} There is a finite set \(P_K\) of ordered rational pairs \((r,s)\) with \(s\ne\pm r\), namely those with \[
+                         B(h,rh)=B(h,sh).                          \tag{1}
+\] For all sufficiently large primes \(p\), every \(m=p^b\), \(b\ge1\), and every primitive \(m\)-th root \(\xi\), two colors \(i,j\ge1\) agree at \(\xi\) exactly when \[
+      j\equiv\pm i\pmod m
+      \quad\text{or}\quad
+      (i,j)\equiv(r,s)\pmod m\ \text{for some }(r,s)\in P_K .        \tag{2}
+\] The primes excluded include all denominators. The two colors may vary with \(m\) without restriction.
+
+\Needspace{58pt}\textbf{Proof.} Take the difference of the two integral series with three multiplicative variables, one shared quantum parameter and two independent colors. At \(1\) their completed series are integral by \hyperref[note-color-interpolation]{the Habiro expansion (\S\ref*{note-color-interpolation})}. At a prime-power torsion tuple \((\xi,\xi^i,\xi^j)\) the local value is the difference of the usual colors. Indeed restriction to either integral color line already truncates the corresponding Newton series to a Laurent polynomial.
+
+Apply \hyperref[note-torus-lines]{the theorem on directions (\S\ref*{note-torus-lines})} and \hyperref[note-torus-towers]{the uniform estimate (\S\ref*{note-torus-towers})}. Set the first exponent to one, leaving a finite union of rational affine spaces in the two color coordinates. This slicing commutes with reduction modulo all powers of sufficiently large primes. One may use ordinary rational row reduction on the finite list of systems, excluding primes in denominators and in nonzero pivots. Inconsistent slices stay inconsistent.
+
+A nonconstant polynomial coefficient of \(B(h,rh)\) in \(h\) gives a polynomial \(P(r)\) of positive even degree. Each line of agreement has both projections nonconstant, and so has the form \(s=ar+b_0\) with \(P(r)=P(ar+b_0)\). Comparing the leading coefficients gives \(a=\pm1\) by rationality. Comparing the next coefficients gives \(b_0=0\) by evenness. The two sign lines actually occur. This leaves just the finitely many points in (1) and proves (2).
+
+\Needspace{90pt}\subsection{2. Comparing Galois orbits}\label{torus-colors-comparing-galois-orbits}
+
+Assume now that the Habiro expansion is infinite. For each \(m\) as above let \(\xi\) be primitive. There is a finite set \(E_K\subset\mathbb Q\), independent of both \(p\) and \(b\), with the following properties. Discard the dimensions congruent modulo \(m\) to a member of \(E_K\).
+
+\begin{itemize}
+\tightlist
+\item
+  The remaining values \(J_i(K;\xi)\), one per dimension modulo sign and \(m\), have pairwise disjoint Galois orbits.
+\item
+  Each remaining value generates the full cyclotomic field if some color changes on inverting the Jones variable. If all colors are inversion symmetric it generates the maximal real subfield.
+\end{itemize}
+
+In particular the number of exceptions at \textbf{each} height is bounded by one constant. It is unnecessary to discard all lifts of finitely many residues modulo \(p\).
+
+\Needspace{58pt}\textbf{Proof.} Apply the same two theorems in four variables to the equality \[
+                              B(h,z)=B(h',z').
+\] Here the variables are logarithms in characteristic zero. We will specialize the four exponents modulo \(m\) to \((1,i,u,uj)\) with \(u\) a unit. These are exactly the comparisons of one color with a Galois conjugate of another.
+
+Consider a rational linear subspace of the formal equality locus. If one projection to a pair of coordinates is surjective, it is an isomorphism. In fact a nonzero kernel would let the other pair vary along a line on which \(B\) is constant, and the line passes through zero. If the other projection has dimension one or zero, the surjective side would therefore be constant. If it has dimension two, the kernel gives a nonzero translation direction of invariance everywhere. A series with this invariance is a series in one linear form. It could equal one on both \(z=h\) and \(z=-h\) only by being constant. This rules out a kernel. The same argument rules out an image of dimension less than two for an isomorphism onto the first pair, by taking the kernel of the second projection. Hence the subspace is the graph of an invertible rational symmetry.
+
+Write \(h'=Ah+B_0 z\) and \(z'=Ch+Dz\). If \(B_0\ne0\) then \(h,h'\) are independent, contradicting \hyperref[note-torus-grid]{the rational interpolation theorem (\S\ref*{note-torus-grid})}. If \(B_0=0\), reflection of \(z\) gives two axes of symmetry of the right-hand polynomial coefficients in the slope, centered at \(0\) and \(C/A\). A nonconstant polynomial in characteristic zero cannot have a nonzero translation period. Thus \(C=0\). Equivalently, compare \(P((C+Dr)/A)\) and \(P((C-Dr)/A)\) in their next-to-leading coefficients.
+
+It remains to determine \(A,D\). Every nonzero coefficient of \(h^a z^b\) requires \(A^a D^b=1\). Some homogeneous term of positive degree has at least two nonzero monomials since it vanishes at \((1,1)\). Their exponent pairs are linearly independent. Therefore \(A,D\) are rational roots of unity, both signs. The sign of \(z\) is free. A negative sign of \(h\) is available precisely when all colors are inversion symmetric, since the integral slopes determine the homogeneous parts.
+
+All other subspaces have projections of dimension at most one each. To meet the required exponents both must be nonvertical lines, for all sufficiently large primes. Thus both dimensions belong to a fixed finite set of rational slopes modulo \(m\). Take their union for \(E_K\). Outside this set the only allowed comparisons have \(j=\pm i\) and \(u=1\), or also \(u=-1\) in the symmetric case. The stabilizer computation gives the claimed fields.
+
+\Needspace{90pt}\subsection{3. What can still happen at exceptional dimensions?}\label{torus-colors-what-can-still-happen-at-exceptional-dimensions}
+
+To locate the value one in (2), compare with dimension one. This gives a finite set of trivial rational directions, including \(1\) and \(-1\). At a sufficiently large prime power, any two distinct such directions remain distinct modulo \(m\). Conversely every nonzero residue with value one comes from such a direction. The dimension congruent to zero is covered by the same argument. It corresponds to the formal direction zero when this direction is trivial.
+
+In particular a failure of propagation would have to give a finite set containing both \(1\) and \(2\). The theorem gives no argument forbidding this. If instead the whole sequence is trivial, every dimension has value one, and the two projections argument does not apply.
+
+These conclusions separate two different phenomena. The finite collision list uses only integrality of the joint series and its identification with colors. The conclusion about Galois orbits uses knot-specific restrictions, in particular the bound on degrees at roots of unity. For a terminating sequence a nonconstant Laurent polynomial can have a larger linear symmetry group. We do not claim that such a polynomial is realized by a knot.
+
+\Needspace{90pt}\subsection{4. An alternative for two knots}\label{torus-colors-an-alternative-for-two-knots}
+
+Take two knots \(K,L\) with nonconstant joint series and suppose at least one Habiro expansion is infinite. At each sufficiently large prime power \(m\) ask which nonzero residues \(i\bmod m\) give a value on \(K\) conjugate to some value at a nonzero residue on \(L\).
+
+Either the number of such residues is uniformly bounded, or \textbf{all} residues match by one fixed rule. The latter occurs precisely if there are nonzero rational \(A,D\) such that \[
+                    B_K(h,z)=B_L(Ah,Dz).                            \tag{3}
+\] Then \(j=(D/A)i\bmod m\) on the second knot suffices with the automorphism \(\xi\mapsto\xi^A\). The absolute values of \(A,D\) are uniquely determined.
+
+Indeed use the two different series in subsection 2. Both still take value one along their two sign lines and neither has a translation direction. Hence any surjective projection again supplies an invertible linear change. The grid theorem excludes mixing, and evenness removes \(C\) just as before. Two such changes differ by a symmetry of one series, proving uniqueness up to signs. Each remaining subspace imposes a fixed rational slope in the first pair. Conversely the graph of (3) is a rational subspace of zero directions, so evaluation on its lattice gives the rule at all these levels.
+
+For example, setting \(h=0\) gives the necessary condition \[
+                        \Delta_K(e^z)=\Delta_L(e^{Dz}).
+\] If both Alexander polynomials are nonconstant and have the same breadth, comparison of highest exponents forces \(|D|=1\). The substitution uses the normalized reciprocal Alexander expansion. More generally, if (3) requires \(|D/A|\ne1\), then on one of the two knots there is a trivial rational direction of absolute value greater than one. This follows by applying (3) and its inverse to the lines of dimension one. The set of possible directions is finite even when some reduced dimensions are allowed to have denominators.

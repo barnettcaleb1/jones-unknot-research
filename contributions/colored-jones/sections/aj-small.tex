@@ -1,0 +1,57 @@
+\papersection{Small companions}{Passing reverse inclusion to Whitehead doubles}{aj-small}
+\emph{For a small knot the meridian trace has finite fibers. This controls the exceptional loci in the recurrence comparison. It also makes the argument work when the pattern is untwisted.}
+
+\Needspace{90pt}\subsection{1. Statement}\label{aj-small-statement}
+
+Let \(C\) be a knot in \(S^3\) whose exterior is small, meaning it contains no closed essential surface. Suppose its classical peripheral polynomial divides its specialized Jones recurrence after localization in the meridian, \(A_C\mid f_C\), with distinct factors counted once in \(A_C\). Then for either clasp, with any integral twist, the Whitehead double \(S\) of \(C\) satisfies \[
+                              A_S\mid f_S .
+\] This is a proposed one-direction inheritance theorem. The output need not be small. It can have extra quantum components, as in \href{https://arxiv.org/pdf/2611.24826v1\#page=2}{Li, Li and Sun, Theorem 1.1}. Examples of the input hypothesis include the hyperbolic two-bridge knots of \href{https://arxiv.org/pdf/1111.5258\#page=2}{Lê and Tran, Theorem 2(b)}, using smallness as in their verification of Theorem 1.
+
+We prove the negative-clasp case. Reflection gives the positive case by \href{https://arxiv.org/pdf/2611.24826v1\#page=30}{LLS (44)} and preserves smallness and reverse inclusion. We use the \hyperref[note-aj-correspondence]{recurrence comparison (\S\ref*{note-aj-correspondence})}. In particular the abelian companion branch at nonzero twist is carried by that comparison itself.
+
+\Needspace{90pt}\subsection{2. The meridian facts}\label{aj-small-the-meridian-facts}
+
+We need only the following two conditions on the companion character variety over \(\mathbb C\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The meridian trace has finite fibers.
+\item
+  On each irreducible character curve with varying meridian trace, the value 2 is attained.
+\end{enumerate}
+
+Here and below character curves use \(\mathrm{SL}_2\). For the unknot both facts are immediate. For a nontrivial small knot, the meridian cannot be a boundary slope. Apply \href{https://marc-culler.info/static/home/papers/CyclicSurgery.pdf\#page=30}{Culler, Gordon, Luecke and Shalen, Theorem 2.0.3} to the irreducible knot exterior with first Betti number one. The meridional filling is \(S^3\), so is neither Haken nor a nontrivial lens-space sum. The planar fiber alternative gives \(S^1\times S^2\) after filling. The remaining alternative supplies a closed essential surface.
+
+By \href{https://msp.org/agt/2013/13-4/agt-v13-n4-p04-p.pdf\#page=1}{Culler--Shalen theory in the form of Chesebro, Theorem 1.1}, the meridian trace has a pole at every ideal point of a character curve. Otherwise one obtains a closed essential surface or a surface of meridional boundary slope. A positive-dimensional fiber would contain an affine curve, which must have an ideal point. This proves finiteness. A nonconstant trace on the smooth projective model takes the value 2 and does so away from all ideal points. This proves the second fact and also excludes components of dimension greater than one by the fiber dimension bound.
+
+A useful consequence is that no horizontal curve of actual companion eigenvalues \((y,v)\) can have \[
+                           v^2=-y^b                               \tag{1}
+\] for any integer \(b\). Indeed such a curve would dominate a character curve with varying meridian trace. Pass to the corresponding character curve by taking the closure of the graph with eigenvalues. The two eigenvalues are algebraic over the character coordinates by their quadratic characteristic equations. The trace identity \[
+               (\operatorname{tr}\lambda)^2=2-(y^b+y^{-b})
+\] therefore holds on the whole character curve since the right side is polynomial in \(\operatorname{tr}\mu=y+y^{-1}\). At trace 2 it forces longitude trace zero. If the meridian is identity, normal generation makes the representation trivial. If it is nontrivial unipotent, its centralizer in \(\mathrm{SL}_2\) has only traces \(\pm2\). Both contradict the identity.
+
+\Needspace{90pt}\subsection{3. Generic satellite representations}\label{aj-small-generic-satellite-representations}
+
+Choose any horizontal component of the satellite eigenvalue curve and work generically. The peripheral image is constructible, so a dense set comes from actual representations. We can use an extension of the function field to choose matrices. Use the marking in \href{https://arxiv.org/pdf/2611.24826v1\#page=27}{LLS §§2, 7.2--7.3} and the \hyperref[note-aj-companion]{companion calculation (\S\ref*{note-aj-companion})}. Write \(Q\) for the outer meridian and \(Y\) for the source axis meridian. Put \[
+ P=Y^{-1}QY,\quad W=PQ^{-1}P^{-1}Q,\quad [Y,W]=1 .
+\] The companion meridian and longitude are \(W^{-1}\) and \(YW^\ell\). If \(W\) is scalar then normal generation makes the companion image central, its longitude trivial, and \(Y\) scalar. If \(P,Q\) have a common line, \(W\) is upper triangular unipotent in an adapted basis. Unless it is scalar it has a unique eigenline, which \(Y\) preserves. Thus in either case the pattern is reducible. The outer longitude has zero peripheral homology by linking number zero and has eigenvalue one. This is covered by the abelian factor of the Jones recurrence, which follows already by taking the order-zero term of the Habiro expansion with the meridian independent near 1. The resulting series is a unit there. The tail equation holds formally by the lowest homogeneous term argument in \hyperref[note-aj-reverse]{the curve calculation, §1 (\S\ref*{note-aj-reverse})}.
+
+Now assume \(P,Q\) have no common line. Normalize as in LLS, using \(X=M^2\) and \(K=X+X^{-1}\): \[
+ P=\begin{pmatrix}M&1\\0&M^{-1}\end{pmatrix},\qquad
+ Q=\begin{pmatrix}M&0\\1-J&M^{-1}\end{pmatrix}.
+\] Then \(Z=\operatorname{tr}W=2+(J-1)(1+J-K)\), and \(J\ne1\), \(J\ne K-1\) since those two choices give a common eigenline. In particular \(Z\ne2\). Both \(W\) and \(Y\) are nonscalar, so write \[
+           Y^{-1}=D I-BW,\quad B\ne0,\qquad e=1+J-K .
+\] The equation \(PY^{-1}=Y^{-1}Q\) gives \(D=B(1-e)\) by its upper-right entry. Also \(e\ne0\). The computation of \href{https://arxiv.org/pdf/2611.24826v1\#page=27}{LLS §7.3} applies since \(Y\) is affine linear in \(W\), giving \(L=(XJ-1)/(X-J)\). In particular \(J\) is finite and equals \((XL+1)/(X+L)\).
+
+\Needspace{90pt}\subsection{4. Ruling out constant trace and the remaining exceptions}\label{aj-small-ruling-out-constant-trace-and-the-remaining-exceptions}
+
+If \(Z\) is constant, the companion has only finitely many possible characters by §2. For irreducible characters this gives finitely many conjugacy classes of the pair \((W,Y)\). For reducible companions at \(Z\ne\pm2\), the two peripheral matrices are simultaneously diagonalizable and the finite character list again gives finitely many possibilities up to conjugation. At \(Z=-2\) a reducible companion is triangular with all Wirtinger meridians of diagonal \((-1,-1)\). Such matrices commute, so the longitude is trivial and \(Y=W^{-\ell}\). The nonscalar \(W\) of trace \(-2\) has a single conjugacy class. Thus in every case \(B,D\) are constant on the generic component since they are unique for each pair and invariant under conjugation. Then \(e=1-D/B\) is fixed, \(J=1+(Z-2)/e\) is fixed, and \(K=1+J-e\) is fixed. This contradicts horizontality.
+
+Consequently \(Z\) varies. Take companion eigenvalues \((y,v)\) with \(y=u^{-1}\), and let \(r=v y^\ell\) be the eigenvalue of \(Y\) on the same line. The \hyperref[note-aj-correspondence]{classical inverse formulas (\S\ref*{note-aj-correspondence})} give \(A=B-D=Be\ne0\), \[
+       d=Z-K=1/(AB),\qquad
+       J=(yr^2+1)/(y+r^2).
+\] The case \(J=0\) would force (1) with \(b=-2\ell-1\). Thus all chart conditions hold. The companion pair is on a horizontal component, so \(f_C(y,v)=0\) by the hypothesis. The comparison theorem gives \(f_S(M,L)=0\). This holds for every irreducible horizontal factor and proves the claim.
+
+\textbf{Limit of the argument.} For general companions one needs control of fixed-trace characters, including the joint translation parameter of two commuting parabolic matrices. Knowing their eigenvalues does not specify this parameter. This proof does not remove the two hypotheses of §2 and does not supply reverse inclusion for the companion from the topology of its satellite alone.

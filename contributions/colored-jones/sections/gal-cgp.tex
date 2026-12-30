@@ -1,0 +1,57 @@
+\papersection{Zero surgery and the root sum}{Which frequencies survive zero surgery?}{gal-cgp}
+There is a precise reason the two norms in \hyperref[note-gal-towers]{the field calculation (\S\ref*{note-gal-towers})} can differ. A surgery formula with a cohomology parameter retains the frequencies that become identified in the ordinary surgery sum. This calculation also gives a proposed deduction of \href{https://arxiv.org/pdf/2009.13285v1\#page=4}{Beliakova and Hikami, Conjecture 2.5} from the genus bound of López Neumann and van der Veen. We use the normalizations of that preprint throughout this section. Its results for double twists and its torus-knot calculation motivate the argument.
+
+\Needspace{90pt}\subsection{1. The periodicity part}\label{gal-cgp-the-periodicity-part}
+
+Use the shifted ADO numerator \(N_p(y)\) of \hyperref[note-global-constraint]{the genus calculation (\S\ref*{note-global-constraint})}. Here \(p\ge2\) is the order of \(\xi=e^{2\pi i/p}\) and need not be prime. Put \[
+      h(y)=y+y^{-1}-2,\qquad C_j=\prod_{a=1}^j(y+y^{-1}-\xi^a-\xi^{-a}).
+\] The key inputs are \href{https://arxiv.org/pdf/2003.09854\#page=24}{Willetts, Theorem 57} in \href{https://arxiv.org/pdf/2009.13285v1\#page=3}{Beliakova and Hikami, Theorem 2.1} conventions, and \href{https://arxiv.org/pdf/2211.15010\#page=4}{López Neumann and van der Veen, Theorem 2}. They give \[
+        N_p(y)=\Delta_K(y^p)\sum_{j\ge0}H_j(\xi)C_j,\qquad
+        \deg_{y+y^{-1}} N_p\le(p-1)g(K).                            \tag{1}
+\] For the symmetry convention compare \href{https://arxiv.org/pdf/2211.15010\#page=29}{López Neumann and van der Veen, §5.6}. Their degree is the span, and the shift in their variable does not change it. The first identity is in the completion at \(h(y^p)=0\). See the genus calculation for the change of variable and repeated-node argument. Here \(H_j\) equals the coefficient called \(a_j\) in \href{https://arxiv.org/pdf/2009.13285v1\#page=1}{their (1.2)}, since both products use the factors \(y+y^{-1}-q^a-q^{-a}\).
+
+Suppose \(g(K)\le1\) and write \(\Delta_K(y)=1+c h(y)\). Since \(C_{j+p}=h(y^p)C_j\), comparison of coefficients in (1) gives \[
+ N_p(y)=\sum_{j=0}^{p-1}H_j(\xi)C_j,\qquad
+ H_j(\xi)=-c\,H_{j-p}(\xi)\quad(j\ge p).
+\] At one the reciprocal Alexander polynomial gives \(H_k(1)=(-c)^k\). Hence for all \(n,k\ge0\) \[
+ H_{n+kp}(\xi)=H_n(\xi)H_k(1),\qquad
+ \frac1{\Delta_K(y)}=\sum_{k\ge0}H_{kp}(\xi)h(y)^k.                 \tag{2}
+\] This gives all parts of their Theorem 2.2 in genus one. In particular \(c=0\) causes no division and the tail then vanishes. At order one use the reciprocal Alexander expansion and \(N_1=1\) as in their §2.
+
+\Needspace{90pt}\subsection{2. A Laurent polynomial of the surgery}\label{gal-cgp-a-laurent-polynomial-of-the-surgery}
+
+For general \(K\) and \textbf{odd} \(p>1\), write \[
+ h(y)N_p(y)=\sum_i b_i y^i,\qquad
+ G_{K,p}(T)=\sum_{k\in\mathbb Z} b_{kp}T^k.                         \tag{3}
+\] The coefficients are symmetric. In particular the exponent of \(T\) has absolute value at most \(\lfloor((p-1)g+1)/p\rfloor\). We use \(M_0=S^3_0(K)\) with its meridian class. In the scaling of \href{https://arxiv.org/pdf/2009.13285v1\#page=7}{Beliakova and Hikami, (3.9)--(3.11)} the two sums are \[
+ \operatorname{WRT}_{\rm BH}(M_0)=pG_{K,p}(1),\qquad
+ \operatorname{CGP}_{\rm BH}(M_0,\lambda)
+       =\frac{pG_{K,p}(T)}{T+T^{-1}-2},\qquad T=e^{2\pi i\lambda}.   \tag{4}
+\] Here \(\lambda\in\mathbb C/2\mathbb Z\) is nonintegral. We spell out the factors since the invariant used for the field calculation has a different normalization.
+
+At \(y=\xi^l\), \(1\le l\le p-1\), the factor \(\Delta_K(y^p)\) is one, and the specialization is \(J_l(\xi)\). The specialized sum is finite by \(C_l=0\). In the WRT sum the multiplier \(\{l\}^2\) is exactly \(h(\xi^l)\) and the missing term at zero has weight zero. Hence summing over the full residue group keeps the \(p\)-multiples, each with weight \(p\).
+
+For the CGP sum use \(x=\lambda+2n+1\) for \(0\le n<p\), and \(y=e^{2\pi i x/p}\). The shifted ADO argument is \(y\) or its inverse, with identical value. In the notation \(\{x\}=e^{\pi ix/p}-e^{-\pi ix/p}\) the squared modified dimension in (3.9) there is \[
+     \frac{\{x\}^2}{\{px\}^2}=\frac{h(y)}{T+T^{-1}-2}.
+\] Indeed (3.9) gives \(d(x-1)=\{x\}/\{p(x-1)\}\), and \(\{p(x-1)\}=-\{px\}\). Since \(p\) is odd the \(y\) run once over all \(p\)-th roots of \(T\). Therefore their sum of \(i\)-th powers is zero unless \(p\mid i\), when it is \(pT^{i/p}\). This proves (4). We use their raw WRT sum before the optional normalization mentioned on p.~8. For example the unknot gives \(G=-2\) and \(\operatorname{WRT}_{\rm BH}=-2p\). For odd primes the invariant normalized as on \href{https://msp.org/gt/2010/14-4/gt-v14-n4-p04-p.pdf\#page=6}{Ohtsuki, p.~1998} is \(-G(1)/2\). Indeed his sum uses one representative of each pair of nonzero opposite residues, then divides by the corresponding unknot sum.
+
+Since \(\lambda\) varies and changing the generator of the infinite cyclic first homology just inverts \(T\), the whole polynomial in (3) is determined by the cohomology-decorated surgery invariant. This argument uses the actual sum formula. It does not try to recover \(G(T)\) from the one value at \(T=1\).
+
+\Needspace{90pt}\subsection{3. The comparison part}\label{gal-cgp-the-comparison-part}
+
+If \(g(K)\le1\), the only possible nonconstant terms of (3) come from exponents \(p,-p\). Both have coefficient \(H_{p-1}(\xi)\) by monicity in (1). Thus \[
+          G_{K,p}(T)=G_{K,p}(1)+(T+T^{-1}-2)H_{p-1}(\xi).
+\] Substituting in (4) gives exactly \[
+       \operatorname{CGP}_{\rm BH}(M_0,\lambda)
+       =\frac{\operatorname{WRT}_{\rm BH}(M_0)}
+                    {\{p\lambda\}^2}+pH_{p-1}(\xi).               \tag{5}
+\] This is the requested extension of their Theorem 2.3. Combined with (2) it proves the two assertions of Conjecture 2.5 in these conventions. Their own proof for double twists already isolates the exceptional index by the root sum in \href{https://arxiv.org/pdf/2009.13285v1\#page=8}{§3.4}. The input replacing that family calculation is the genus bound. In particular \(H_{p-1}(\xi)\) is determined by the oriented zero surgery for genus-one presentations. The argument compares presentations within that class.
+
+\Needspace{90pt}\subsection{4. The lift and the value}\label{gal-cgp-the-lift-and-the-value}
+
+For \(\Delta_K=1\) write \[
+       C_K(q)=-\tfrac12[y^0]h(y)\mathcal J_K(q,y).
+\] By \hyperref[note-gal-energy]{the zero-surgery calculation (\S\ref*{note-gal-energy})} with \(L\) the unknot, this is Ohtsuki's Taylor series of \(M_0\) with pole zero. It has an integral Habiro lift by the factorial estimate. The half is harmless because \(\mathcal J_K\) is symmetric. At odd primes (1) gives the exact identities \[
+         C_K(\xi)=-\tfrac12[T^0]G_{K,p}(T),\qquad
+         \tau_p^{SO(3)}(M_0)=-\tfrac12G_{K,p}(1).                  \tag{6}
+\] For \(K=L\#\overline L\) with \(\Delta_L=1\) these are precisely the two norms for \(L\) at an odd prime in \hyperref[note-gal-towers]{the field calculation (\S\ref*{note-gal-towers})}. All integer exponents of \(T\) other than zero contribute to their difference. In genus at most one and Alexander polynomial one, the difference of the second and the first is \(-H_{p-1}(\xi)\). We next give a case in which this discrepancy persists at every large prime.

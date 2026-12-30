@@ -1,0 +1,66 @@
+\papersection{Colored growth from ordinary values}{Reading colored growth from the ordinary polynomial}{real-growth}
+One ordinary Jones value on each member of a tower distinguishes three cases. It can also recover the maximum quadratic coefficient of the breadth in odd dimensions. The argument combines two different ways to prevent cancellation. The recurrence controls consecutive colors at a fixed complex argument. The Whitehead formula at a real point then adds the squares with positive weights.
+
+\Needspace{90pt}\subsection{1. A tower depending only on the input knot}\label{real-growth-a-tower-depending-only-on-the-input-knot}
+
+For any knot \(K\), let \(C=K\#(-K)\) where \(-K\) is its reversed mirror. Set \[
+      L_r=W_-^r(C\# C),\qquad T_r(q)=V_{L_r}(q),\qquad m_r=2^r+1.
+\] Use the clasp of \hyperref[note-real-kernel]{the positive kernel (\S\ref*{note-real-kernel})}. Write \(w_n\) for the Laurent breadth of the reduced \(J_n(K)\), and put \[
+                    a=\limsup_{n\to\infty,\ n\ {\rm odd}} w_n/n^2.
+\]
+
+\Needspace{58pt}\textbf{Theorem.} For every \(q>1\) the number \(T_r(q)\) is strictly positive when \(r\ge1\). The following alternatives hold for all sufficiently large real \(q\) and also for all \(q>1\) outside a countable set. Both exclusions may depend on \(K\).
+
+\begin{itemize}
+\tightlist
+\item
+  If all colors equal one then \(T_r=1\) identically.
+\item
+  If the last nonzero Habiro coefficient has index \(b>0\), then \[
+                     \log_q T_r(q)=4b m_r+O_q(r).
+  \]
+\item
+  If infinitely many Habiro coefficients are nonzero then \(a\ge1/2\) and \[
+                     \log_q T_r(q)=2a m_r^2+O_q(m_r).              \tag{1}
+  \]
+\end{itemize}
+
+The implied constants may depend on the knot. The same alternatives hold for \(\deg_+ T_r\) in place of the logarithm, with degree zero in the first case. All three statements use ordinary polynomials of knots. No colored components in a surgery diagram are needed.
+
+\Needspace{90pt}\subsection{2. The observation and the breadth}\label{real-growth-the-observation-and-the-breadth}
+
+Put \(G_n(q)=J_n(K;q)J_n(K;q^{-1})=J_n(C;q)\). Its upper exponent is \(w_n\), with lower exponent \(-w_n\). By \hyperref[note-real-towers]{the real moments (\S\ref*{note-real-towers})}, \[
+         T_r(q)=\sum_{s=0}^{2^{r-1}}\pi_{r,s}\,G_{2s+1}(q)^2,
+           \qquad \pi_{r,2^{r-1}-j}\ge\gamma_{1/q}^r q^{-j}.        \tag{2}
+\] The coefficient at \(s=0\) is bounded below by a positive constant since \(G_1=1\). For \(0<Q=1/q<1\) the constant \(\gamma_Q=(1-Q)\prod_{i\ge1}(1-Q^i)^2\) tends to one as \(Q\to0\).
+
+We first prove the lower bound on \(a\) without a periodicity assumption. For \(h\ge0\) put \(d_h=2h+1\) and \(Y_h=q^{d_h}+q^{-d_h}\). Interpolate \(G_{d_h}\) on these nodes. Its divided difference \[
+             A_b=\sum_{h=0}^b
+                  \frac{G_{d_h}}{\prod_{0\le i\le b,\,i\ne h}(Y_h-Y_i)}
+\] is integral Laurent. Indeed a finite truncation of the Habiro expansion of \(C\) gives the exact finitely many values, and division by a monic polynomial at each Newton step needs no scalar denominator. The extreme powers of the denominator are opposite, of absolute value \[
+                 h d_h+\sum_{i=h+1}^b d_i\ \ge\ d_h(d_h-1)/2 .
+\] If \(a<1/2\), then for all large \(b\) every summand vanishes at both zero and infinity. At large \(h\) use the displayed bound and at each fixed \(h\) let \(b\) increase. Thus \(A_b=0\) eventually. Polynomial interpolation gives \(G_n=P(q,q^n+q^{-n})\) on all odd dimensions for one polynomial with Laurent coefficients. Expanding at \(q=e^z\) gives polynomial coefficients in \(n\) on both sides, hence the identity extends to all positive dimensions. Consequently \(w_n=O(n)\) everywhere. By \hyperref[note-aj-rank]{the order criterion (\S\ref*{note-aj-rank})}, the Habiro expansion of \(K\) terminates. This proves the claimed lower bound in the infinite case.
+
+\Needspace{90pt}\subsection{3. Passing to one real point}\label{real-growth-passing-to-one-real-point}
+
+In the finite case \(J_n(K;q)\) is a polynomial of degree \(b\) in \(q^n+q^{-n}\) with leading coefficient \(H_b(q)\). Exclude its zeros and those of \(H_b(q^{-1})\). Then \(|G_n(q)|\) is bounded above by a constant times \(q^{2bn}\) and below by another positive constant times \(q^{2bn}\) for large \(n\). The upper bound and the last summand in (2) give the asserted linear growth in \(m_r\).
+
+In the infinite case the quasi-polynomial degree theorem gives \(w_n\le a n^2+O(n)\) on odd dimensions, with equality up to \(O(n)\) on one fixed odd progression. The coefficient bound in \hyperref[note-real-records]{the evaluation theorem (\S\ref*{note-real-records})} gives \(|G_n(q)|\le q^{a n^2+O_q(n)}\) there and on every other odd progression. This proves the upper bound in (1) since the weights sum to one.
+
+Apply (2) of the evaluation theorem on the chosen progression. There is a fixed \(D\) such that for every sufficiently large \(r\) some odd \(n\) in \([m_r-D,m_r]\) satisfies \[
+                         |G_n(q)|\ge q^{a m_r^2-O_q(m_r)}.
+\] This uses the last full block of the prescribed length in the progression below \(m_r\). Since \(j=(m_r-n)/2\) is bounded, (2) of this section gives the lower bound in (1). There is no exchange of a degree limit and a numerical evaluation limit.
+
+For the polynomial assertion fix \(r\) first and send \(q\) to infinity in (2). Every summand is a square times a positive rational function. Its leading term cannot cancel against those of the others. We have \[
+  \max_{0\le j\le2^{r-1}}\big(2w_{m_r-2j}-j\big)
+       \le \deg_+ T_r\le 2\max_{0\le j\le2^{r-1}} w_{m_r-2j}.
+\] Here the lower estimate uses the limit of \(\gamma_{1/q}\) and the upper one uses row sum one. The same progression argument or the finite formula \(w_n=2bn+O(1)\) finishes the proof.
+
+\Needspace{90pt}\subsection{4. The remaining implication}\label{real-growth-the-remaining-implication}
+
+Since diagrams are countable, a single real \(q>1\) outside one countable exceptional set works for every knot. At such a parameter the following is equivalent to propagation from the ordinary color, statement (A) of the introduction: \[
+                 V_K=1\quad\Longrightarrow\quad
+                   \liminf_{r\to\infty}2^{-r}\log_q T_r(q)<8.       \tag{3}
+\] Indeed if propagation holds all \(T_r\) are one by iteration. Otherwise \(H_1(K)=0\) on the ordinary fiber, so any positive last index is at least two. Such a knot has limit at least eight, and infinite support gives limit \(+\infty\). The degree version of (3) has no parameter choice. One can also use a sequence of real parameters tending to infinity, asking for the displayed inequality at some arbitrarily large fixed parameters for each knot.
+
+The hypothesis in (3) concerns only the original knot, while its conclusion concerns satellites with unbounded wrapping. Neither the coefficient bound nor the recurrence proves that upper estimate from \(V_K=1\). An all-color counterexample to detection would satisfy (3) automatically.

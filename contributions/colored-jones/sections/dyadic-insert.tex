@@ -1,0 +1,74 @@
+\papersection{The ordinary congruences}{Every third-color residue at an ordinary polynomial close to one}{dyadic-insert}
+How much of the ordinary Jones polynomial must be used at once to control the next color? Suppose that every coefficient of \(V-1\) vanishes modulo a high power of two. Even if we then restrict to knots with \textbf{one and the same exact ordinary polynomial}, a third-color measurement in characteristic two can take every value. The same freedom holds at all finite precisions over almost every point of the characteristic-two line. We specify the quantifiers below.
+
+\Needspace{90pt}\subsection{1. The theorem}\label{dyadic-insert-the-theorem}
+
+Write \(q=A^{-4}\), \(V=J_2\) and \(\Lambda=\mathbb Z[q,q^{-1}]\) in the zero-framed reduced normalization. There is a finite exceptional set of monic irreducibles over \(\mathbb F_2\), including \(q\). Take any nonempty finite list of distinct irreducibles outside it. Choose monic integral lifts \(g_i\) and define \[
+ R=\prod_i(\mathbb Z/2^{k_i})[q,q^{-1}]/(g_i^{h_i}),\qquad k_i,h_i\ge1.
+\] Reciprocal points may occur together and a point can be conjugate to its own inverse.
+
+\Needspace{58pt}\textbf{Theorem.} For all \(r,D_0,M\ge1\) there exists a polynomial \(v\in\Lambda\) attained by knots such that \[
+\begin{aligned}
+ &v-1\in (2^r)\cap\big(M,(q^2-1)^{D_0}\big),\qquad v(-1)=1,\\
+ &v(e^h)=1+96b h^4+O(h^5)\quad\text{for a positive integer }b,\\
+ &\{J_3(K)\bmod R: V_K=v\}=R .
+\end{aligned}                                                     \tag{1}
+\] Here \(v\) may depend on all the finite data, including \(R\). It is always different from one. For any \textbf{two} prescribed answers in \(R\) the knots realizing them at a common \(v\) can be taken as closures on three sites with a single extra tangle generator. The construction of the whole fiber assertion also uses connected sums. We make no claim about crossing cost.
+
+\href{https://arxiv.org/pdf/1610.05560v2\#page=3}{Eliahou and Fromentin (EF), Definition 3.1 and Theorem 5.3} construct the generator and ordinary polynomials congruent to one modulo increasing powers of two. We use a second property of this generator. In the third color it breaks the relation between a braid at \(q\) and its dual at \(q^{-1}\). This allows \href{https://ems.press/content/serial-article-files/42880\#page=2}{Pink's strong approximation theorem} to control the third color with the same residue characteristic as the ordinary congruence. We then use a trace interchange as in \href{https://www.math.purdue.edu/~eremenko/Pdf/horowitz.pdf\#page=9}{Horowitz, Example 5.2}. Compare the \hyperref[note-split-norm]{norm construction at split primes (\S\ref*{note-split-norm})}. The ordinary congruence in (1) holds on the entire Laurent polynomial independently of its support.
+
+We give the two tangle calculations here, the \hyperref[note-dyadic-image]{matrix image (\S\ref*{note-dyadic-image})} next and the \hyperref[note-dyadic-close]{passage to knots (\S\ref*{note-dyadic-close})} last. The companion calculation uses only the single tangle.
+
+\Needspace{90pt}\subsection{2. A positive error in the ordinary polynomial}\label{dyadic-insert-a-positive-error-in-the-ordinary-polynomial}
+
+Use horizontal composition in \href{https://arxiv.org/pdf/1610.05560v2\#page=2}{EF, §2} as stacking. Write \(I\) for the horizontal pair and \(e\) for the other planar pair. Write \(+\) for horizontal sum, \(*\) for vertical sum, and a minus sign for switching all crossings. An integer is a horizontal sum of crossings. In this notation \[
+ T_{10}=((((1/2)+1)*2)+(-3))*2,\qquad E=T_{10}+(-T_{10}),
+ \qquad 1/2=1*1 .
+\] Reading the successive steps \(1/2,+1,*2,+(-3),*2\), the endpoint matchings are \(e,e,I\), crossed, \(I\), with no closed components. Thus \(E\) is a pure two-string tangle of writhe zero with both strands directed along the stack. The two switched copies cancel in writhe.
+
+In the ordinary pair basis a positive crossing is \((A,A^{-1})\) and a circle is \(\delta=-A^2-A^{-2}\). Horizontal product is \[
+         (f,g)(F,G)=(fF,fG+gF+\delta gG).
+\] Interchange the coordinates of both factors and of the output for vertical product. By this rule, equivalently from \href{https://arxiv.org/pdf/1610.05560v2\#page=5}{EF, Lemma 4.2}, the pair of \(E\) is \[
+\begin{aligned}
+ F&=25+\sum_{j=1}^7 a_j(A^{4j}+A^{-4j}),\\
+ G&=\sum_{j=1}^7 b_j(A^{4j-2}+A^{2-4j}),\\
+ (a_j)&=(-18,6,6,-12,10,-6,2),\\
+ (b_j)&=(12,-30,36,-30,18,-8,2).
+\end{aligned}                                                       \tag{2}
+\] In particular \(E=I\) both modulo two and modulo \(A^8-1\) in the diagram algebra. For the second equality evaluate at \(A^4=\pm1\) and use the monic divisor. With \(A=e^x\) the coefficients of \(x^j\) for \(j=0,\ldots,4\) are \[
+       F:\ (1,0,0,0,16384),\qquad G:\ (0,0,0,0,8192).
+\] Indeed sum the signed powers of the exponents in (2) and divide by \(j!\).
+
+\textbf{Insertion rule.} Insert \(b\) copies of \(E\) into a braid closing to the unknot, retaining every original letter. The result is a knot of determinant one and has the expansion in (1). The number of braid strands can be arbitrary.
+
+The permutation and writhe are unchanged. At \(q=-1\) the ordinary operator is unchanged by (2), so the value is one. At degree four only single insertions contribute. In the turnback term, cutting the original knot at the two coherently oriented sites leaves two arcs running between opposite faces in exchanged order. The turnback joins them to one circle. At \(A=1\) its reduced bracket is \((-1)^c\) for \(c\) crossings, by knot normalization. The original writhe has parity \(c\), even if one needs to reorient some arcs after the turnback. Thus the turnback contributes with the same sign as the identity. Substituting \(x=-h/4\) gives \((16384+8192)/4^4=96\) per insertion. The formula also adds under connected sum. In particular increasing modular accuracy here leaves the order of the first ordinary error unchanged.
+
+\textbf{Dependence on the marking.} More generally, inserting \(E\) into any knot diagram at a pair of parallel strands changes the coefficient of \(h^4\) by \(96\). At a pair of antiparallel strands it changes it by zero. In the latter case the exterior arcs connect the two ends of each face to one another, since connecting them across would either contradict orientation or give two original components. The turnback therefore produces two circles and its contribution changes from \(1\) to \(-2\) at \(A=1\) after the common writhe correction. This also follows by switching crossings at \(A=1\), leaving the unoriented bracket unchanged. The writhe contribution of the switched copies in \(E\) still cancels. The coefficient change is \((16384-2\cdot8192)/4^4=0\).
+
+There is no ideal obstruction from the two open coefficients alone. With \(s=A^4+A^{-4}\) and \(H=2s^3(s-1)(s-2)^2\), expansion in (2) gives \[
+      G=-\delta H,\qquad F=1+\delta^2 H,\qquad F+\delta G=1.
+\] Thus a cap on the pair absorbs the insertion exactly. This is a statement about its ordinary bracket. It does not justify deleting the insertion in other closures.
+
+\Needspace{90pt}\subsection{3. The third color of the same insertion}\label{dyadic-insert-the-third-color-of-the-same-insertion}
+
+Use the \hyperref[note-split-norm]{channel basis of the norm calculation (\S\ref*{note-split-norm})}, subsection 2. Put \(d=q+1+q^{-1}\), \(f=d^2-d-1\). The positive crossing on the two-site channel basis is \(X=\operatorname{diag}(q^2,-q,q^{-1})\). Quarter-turn acts by \(C\) where \[
+ (Cu)_0=(u_0+du_1+fu_2)/d,\qquad
+ (Cu)_j=u_j+((Cu)_0-u_0)/(1-d)\quad(j=1,2).
+\] The identity column is \(\mathbf 1=(1,1,1)^t\). The two sites fuse without multiplicity. Thus horizontal product multiplies entries and vertical product takes \(u,v\) to \(C((Cu)\odot(Cv))\) with \(\odot\) entrywise product. We have \(CX\mathbf1=X^{-1}\mathbf1\) by rotation. The operator for appending the integer \(2\) vertically and the eigenvalue columns are therefore \[
+\begin{aligned}
+ B&= C\operatorname{diag}(CX^2\mathbf1) C,\qquad
+ U= B X^{-3}B X C X^{-2}\mathbf1,\\
+ D&=\operatorname{diag}\big(U_j(q)U_j(q^{-1})\big)_{j=0}^2 .
+\end{aligned}                                                       \tag{3}
+\] Here \(U\) is for \(T_{10}\) and \(D\) for \(E\). Switching every crossing convention exchanges the two commuting factors in \(D\). The distinction between \(CX^2\mathbf1\) and \(X^{-2}\mathbf1\) matters. Replacing one by the other in \(B\) would rotate the wrong pair.
+
+On three sites the total spins \(0,1,2,3\) have multiplicities \(1,3,2,1\). In the block of size three the braid generators are \(X,CXC\) and the insertion acts by \(D\). The other blocks are also regular and invertible at all but finitely many characteristic-two places. To see this, use the \hyperref[note-power-three]{projected matching modules (\S\ref*{note-power-three})}, subsection 3. The quantum integers for the finitely many projectors are nonzero rational functions modulo two, as are the crossing eigenvalue differences. Interpolate the two-site insertion in the crossing using (3). Thus the same three eigenvalues, when nonzero, give invertibility on each smaller block. One can adjoin an invertible fourth root of \(q^{-1}\) by a finite free extension for these computations.
+
+Here is an exact nonvanishing certificate. In \(\mathbb F_{128}\) take \(q^7+q+1=0\). This polynomial is irreducible since it has no linear factor and for a root in the quadratic or cubic field one would have \(q^7=q\) or \(q^7=1\), respectively, when \(q\ne0\). Encode field elements by the seven binary coefficients starting with the constant bit. With \(\chi(Z)=\operatorname{tr}(Z)\operatorname{tr}(Z^{-1})-1\), direct substitution gives \[
+\begin{aligned}
+ U(q)&=(16,91,51)^t,\qquad U(q^{-1})=(121,113,82)^t,\\
+ (D_{00},D_{11},D_{22})&=(1,27,55),\\
+ \chi(DX)&=15,\qquad \chi(DX^{-1})=77,\qquad
+ \operatorname{tr}(XCX^{-1}C)=95 .
+\end{aligned}
+\] The integers on the right are bit encodings. These nonvanishings and inequalities therefore hold generically over \(\mathbb F_2(q)\). The computation gives no guarantee that this particular place lies outside all exceptional sets in the approximation theorem. An earlier attempt with \(q^5+q^2+1=0\) would fail the invertibility test since the middle entry of \(D\) vanishes there.

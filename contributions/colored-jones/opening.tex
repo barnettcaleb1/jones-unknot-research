@@ -1,0 +1,233 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{What the colored Jones sequence remembers}{cover}
+\eyebrow{Jones unknot research}\hfill{\sffamily\small\color{muted}Working paper 01\quad 29 December 2026}\par
+\vspace{26pt}
+{\fontsize{30}{33}\selectfont\bfseries What the colored Jones\\sequence remembers\par}
+\vspace{7pt}
+{\fontsize{15}{19}\selectfont\color{muted}Whitehead satellites, recurrence curves\\and the problem of unknot detection\par}
+\vspace{18pt}
+{\sffamily Project directed by Caleb Barnett\quad\textperiodcentered\quad Research draft with Codex\par}
+\vspace{13pt}
+{\color{teal}\hrule height .9pt}
+\vspace{13pt}
+\eyebrow{Abstract}\par
+When can one recover a sequence of knot invariants from a single one of its entries? We give a quantitative answer when the observed knot is allowed to change. Take two knots with different reduced colored Jones sequences and follow matching sequences of untwisted Whitehead doubles. Across the entire tower, only finitely many pairs of stage and dimension \(n\ge2\) can give identical polynomials. The bound is linear in the degree of the first nonzero Taylor coefficient in the squared dimension. A determinant of lattice paths controls the small odd dimensions that the first coefficient can miss.
+
+Transporting recurrences through Newton interpolation gives results on the cyclotomic curve and one direction of the AJ conjecture for satellites. We propose a negative answer to the injectivity part of Garoufalidis and Lê's Question 1.2. For reciprocal fillings of a fixed hyperbolic link, the unified invariant loses quadratically many independent skeins even after quotienting by orientation-preserving symmetries.
+
+Two doubles with opposite clasps followed by zero surgery give a positive inner product on colored sequences over ordered Laurent series. Its leading measure is supported on the odd dimensions. A variance from two closed manifolds detects any discrepancy from the trivial sequence.
+
+The Galois mean of the exterior Turaev--Viro values tends to an odd integer or grows at least linearly. After one Whitehead double, either all original colors are trivial or the exterior values generate the maximal real cyclotomic field at every power of every sufficiently large prime. We obtain a second test for triviality of all colors from Ohtsuki's series of a single zero surgery. A frequency calculation gives the two assertions of Beliakova and Hikami's genus-one conjecture. When two colored sequences differ, we can choose two consecutive stages whose color ratios give a basis of the local cyclotomic field after taking logarithms, at every sufficiently large prime.
+\vfill
+{\color{rulegrey}\hrule height .65pt}\vspace{7pt}
+{\sffamily\color{muted}\small
+\textbf{Status.} The Jones unknot conjecture remains open in this work. These arguments have received internal AI checks and partial Lean verification. No external specialist review or priority assessment has been obtained. See the \hyperref[verification]{verification record} for the precise scope.\par}
+\vspace{5pt}
+\hyperref[contents]{\textsf{\textbf{Contents}}}\hfill\hyperref[overview]{\textsf{\textbf{Read the reduction}}}\hfill\hyperref[note-whitehead-all]{\textsf{\textbf{Simultaneous separation}}}
+\clearpage
+\phantomsection\label{contents}\pdfbookmark[0]{Contents}{toc}
+\begingroup\setlength{\parskip}{0pt}\fontsize{10.7}{12.6}\selectfont
+\contentshead{Results and proofs}
+\itemlink{}{Introduction and main results}{overview}
+\input{outline}
+\grouphead{}{Conclusions and apparatus}
+\itemlink{}{What remains to be proved}{open}
+\itemlink{}{Lean verification and assumptions}{verification}
+\itemlink{}{References and source versions}{refs}
+\endgroup
+
+\front{overview}{Introduction and main results}{The detection problem}
+Let \(K\) be a knot in \(S^3\), and let \(J_n(K;q)\) be its reduced zero-framed Jones polynomial in dimension \(n\). Every color of the unknot is one. Dimension one is constant on all knots. The ordinary Jones polynomial is \(V_K=J_2(K)\). Our question is whether \(V_K=1\) forces \(K\) to be the unknot.
+
+\subsection{Two questions that should be separated}
+Consider the following two statements, each quantified over all knots.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item If \(J_2(K)=1\), then \(J_3(K)=1\).
+\item If \(J_n(K)=1\) for every \(n\), then \(K\) is the unknot.
+\end{enumerate}
+Together they are equivalent to the Jones unknot conjecture. The nontrivial direction uses the ordinary value of an untwisted Whitehead double. For either clasp, this value is one exactly when \(J_3(K)=1\). Thus (A) can be applied repeatedly to ordinary values. The iteration theorem of \Sec{whitehead-transfer} then gives the hypothesis of (B). Both (A) and (B) are open steps in this argument.
+
+The AJ approach concerns (B). The recurrence of the unknot has only the abelian factor at the classical specialization. By \href{https://arxiv.org/pdf/math/0405353v3\#page=2}{Dunfield and Garoufalidis}, the classical peripheral curve of a nontrivial knot has more information. Retention of a suitable additional component in the recurrence would therefore suffice. We use the word \emph{reverse} for the divisibility \(A_K\mid f_K\) over the meridian field, with \(A_K\) reduced and \(f_K\) the specialized primitive recurrence. This direction permits extra factors of the kind found by \href{https://arxiv.org/pdf/2611.24826v1\#page=2}{Li, Li and Sun}. A result in this direction alone would still leave (A).
+
+\subsection{The effect of changing the knot}
+\result{I}{Separation.}
+Start with two distinct sequences. At each stage use any one clasp on both sides. Let \(p(n^2)\) be the first nonzero coefficient of the initial difference at \(q=1\), viewed across all dimensions. Let \(k=\deg p\). At most \(k-1\) pairs of stage and even dimension can give equal polynomials. Over all dimensions \(n\ge2\) the corresponding bound is \(\max(3k-4,0)\). See \Sec{whitehead-transfer} and \Sec{whitehead-all}.
+
+The proof tracks the cost of an equality. Even dimensions cost distinct roots immediately. The first polynomial can already vanish at a whole interval of odd dimensions. For these a second Taylor comparison forces missing coordinates at the \emph{next} stage. Counting disjoint paths bounds how many coordinates can be missing. For \(k=1\) there are no coincidences at all. Given an annihilator for the original difference, the indicial polynomial of \Sec{color-interpolation} gives a finite version. The resulting sample size is sharp in a formal space of finite expansions. The argument gives no reason that an initial coincidence must recur.
+
+\result{XV}{A fixed discrepancy.}
+In \Sec{joint-integral} we determine every ordinary Taylor truncation possible at a fixed Alexander polynomial. In \Sec{joint-sharp} the first \(2r\) orders in \(r\) dimensions including one control those orders in all dimensions when \(\Delta=1\). Order \(2r+1\) can escape in every other dimension at once. By \Sec{joint-prime} the examples may be prime. The knots may change with precision.
+
+\clearpage
+\subsection{The information in an equation}
+\result{II}{Transport.}
+For \(x=M^2\) and longitude \(l\), set
+\[
+    J=\frac{1+xl}{x+l},\qquad E_H^{-1}=x+x^{-1}-J-J^{-1}.
+\]
+On the chart of \Sec{aj-newton} these give a comparison in both directions between the actual specialized recurrence supports for the colors and the monic Habiro coefficients. The key operation is to transport an \emph{arbitrary} equation in the opposite direction to test the minimum. Squaring the shift when restricting to odd colors is treated separately in \Sec{aj-odd}.
+
+In \Sec{aj-genus} we obtain a proposed negative answer to the genus question of \href{https://arxiv.org/pdf/math/0504305v2\#page=27}{Garoufalidis and Sun}. For \(J(4,2m)\), \(m\ge3\), a component has geometric genus \(m-1\). We use the undivided braces of \href{https://arxiv.org/pdf/0802.4074v2\#page=5}{their subsequent paper}. Section \ref{note-aj-genus} compares the two printed conventions and identifies where that choice enters.
+
+\result{III}{Satellite inheritance.}
+Applying the transform twice gives a common set of coordinates for the satellite and its companion. For small companions satisfying reverse divisibility we obtain that divisibility for all their Whitehead doubles, including twist zero (\Sec{aj-correspondence} and \Sec{aj-small}). For arbitrary companions the nonzero twist alone forces the classical twist factor. A formal expansion at an Alexander root gives an independent proof in \Sec{aj-transfer}--\Sec{aj-reverse} and a refinement for multiplicities in \Sec{aj-memory}. The consequence for torus companions addresses \href{https://arxiv.org/pdf/2611.24826v1\#page=30}{Li, Li and Sun, v1, \S8.4}. Their extra quantum factor is compatible with this implication.
+
+\result{IV}{Initial conditions.}
+A recurrence on a tail can be insensitive to a change of the first coefficient. In \Sec{aj-gonality}--\Sec{aj-repair} we construct a formal sequence that shares extensive data with a knot and violates (A), and prove a recovery theorem that rules out precisely this change within the original Whitehead construction. Part IV gives complementary tests from specializations. A weaker input than full reverse divisibility that suffices for (B) is isolated in \Sec{aj-companion}--\Sec{aj-collapse}.
+
+\result{V}{Geometry missed by all colors.}
+Let \(h(S)\) be the longest zero Jordan block of \((V-V^{\mathsf T})^{-1}V\) for the Seifert matrix of \(S\). Part VI identifies it with a distance needed to fill cycles in the infinite cyclic cover. The degree \(D\) of the full two-loop numerator satisfies \(D\le2(d+h(S))\) with \(2d\) the Alexander breadth. Mutant pairs with identical colored sequences can have arbitrarily different minima of \(h(S)\).
+
+\clearpage
+\subsection{How far is a finite test from the exact hypothesis?}
+\result{VI}{The first missing color.}
+Given the entire ordinary polynomial, we ask for the complex numbers \(q\ne0\) where the value of \(J_3(K;q)\) is determined for every knot. By \Sec{dubrovnik-ideal} they are exactly the roots of unity of orders
+\[
+                          1,\ 2,\ 4,\ 5,\ 6,\ 10.
+\]
+The proof gives an ideal over the integers. One pair discussed by Kwon realizes its generator. The same argument isolates a particular missing factor in the Dubrovnik polynomial when the ordinary value is one. Equality between arbitrary knots does not supply that factor.
+
+\result{VII}{Agreement at the same root.}
+Let \(r=3p\) for a sufficiently large prime \(p\). There are knots with at most three bridges whose ordinary polynomials agree with one to any prescribed finite order at every root of order less than \(3r\), yet whose color-three values at \(\exp(2\pi\mathrm i/r)\) stay a fixed positive distance from one. A variant keeps unknotting number one with a lower bound proportional to \(1/r\). In both conclusions \(V_K\ne1\).
+
+In \Sec{root-commutator}, a power of a three-strand twist loses its channel distinction in the ordinary representation and retains it in dimension three. Passing to the lower central series improves ordinary precision. The issue is to keep a nonzero response after arbitrarily many such steps. A unitary estimate compares the original commutator to each subgroup in that series. Its constant depends only on the dimension. Thus one can fix the separating root and then take arbitrarily many derivatives in the ordinary color.
+
+\result{XVI}{Prescribing higher values.}
+Fix any dimension cutoff \(m\ge2\). A prime genus-one knot can pass any finite list of finite-ring tests through that cutoff and agree with the unknot on all finite-type invariants of any prescribed degree. By \Sec{joint-hierarchy}, higher colors can simultaneously take arbitrary prescribed residues at certain rational points. The knots can have unknotting number one and be smoothly doubly slice. Their ordinary polynomials differ from one.
+
+\result{VIII}{A rank test for (B).}
+In \Sec{core-growth} a Laurent polynomial in the shift, chosen to kill all low levels at once, bounds how many colors can be linearly dependent across levels. In \Sec{core-kernel} a missed classical curve of the specified kind forces a linearly growing kernel on surgery cores. Proving a suitable upper bound on this kernel would detect the curve.
+
+\result{IX}{Failure of injectivity.}
+In \Sec{core-symmetry} two knots exchanged by an isometry have arbitrarily many independent even parallels with equal measurements in pairs. The proof uses equivariant hyperbolization and isolated characters. On long fillings of a fixed hyperbolic knot, however, isometries fix the core. In \Sec{core-grid}, interpolation near the complete hyperbolic structure proves independence of an entire box of mixed parallels. In \Sec{core-mutation} a mutated link retains the quantum effect of interchanging the two cores although the mapping class group fixes both individually.
+
+In \Sec{core-pattern} we keep one annular pattern fixed while varying the filling and multiplying the pattern by a test color. A polynomial in the filling coefficient bounds the total number of zeros, unless every test vanishes. The pattern \(z+t^2+t^{-2}\) starts with the ordinary Jones question at the original filling. Its persistent vanishing is exactly equality in all colors.
+
+\clearpage
+\subsection{Congruences and geometric complexity}
+\result{X}{Which finite tests can certify an identity?}
+In \Sec{power-local}--\Sec{power-knots}, fix a diagram with variable powers of specified braids. A color-three discrepancy in a fixed finite ring can coexist with exact ordinary equality if and only if it survives every finite list of ordinary tests, allowing a different parameter for each list. The proof uses derivatives on a curve and separation of roots of unity across residue discs. Without the restriction to fixed powers this equivalence fails even on three strands (\Sec{power-three}). The finite imitations require unbounded hyperbolic volume (\Sec{power-volume}).
+
+For a diagram with \(s\) crossings choose any smoothing with \(k\) circles. The rank \(D=s+1-k\) measures the complexity of the state surface. In \Sec{power-state}, four-coloring a plane graph bounds the contact order of \(V-1\) when it is nonzero. Compressing the diagram also gives a finite decision procedure for the existence of a failure of (A) with \(D\) at most any given bound. In \Sec{twist-slices}--\Sec{twist-witness} we decide existence of a counterexample to detection itself under the same bound. On an affine family with \(s\) twist sites where the polynomial is identically one, \(s+1\) suitably spaced unknot tests suffice. The first possible rank of a failure remains unbounded by our argument.
+
+Compare the order of the choices. Fix one color-three observation in the field of order 23. For every finite list of ordinary tests, a different knot can pass the list while failing the chosen observation. Within one diagram with specified braid powers this would produce a classical failure of (A). On general words the same conclusion would contradict the elementary trace argument for three strands. Thus it matters how the approximants are described, even when every approximant is a knot in the three-sphere.
+
+\result{XVI}{Universal formulas and individual recurrences.}
+In \Sec{joint-differential}, two Whitehead doublings let us prescribe derivatives at positive and negative powers independently over finite rings. Interpolation excludes every nonzero universal differential polynomial identity over \(\mathbb Q(q)\) between these measurements. In \Sec{joint-sparse}, even a linear recurrence chosen separately for each knot must sometimes use either a long interval of shifts or many meridian powers in one coefficient.
+
+\result{XI}{Can one exceptional knot produce others?}
+\Sec{satellite-probes} tests dependence on the ordinary polynomial using a pair of equal ordinary polynomials and a Newton polygon. By \Sec{satellite-twists}, at an unknot base a nonlocal operation passing these comparisons would already produce counterexamples by twisting. By \Sec{satellite-isolated}, any nontrivial knot with \(V=1\) and either \(J_3=1\) or \(J_4=1\) would give infinitely many distinct examples. Neither higher equality follows here.
+
+\result{XII}{The frequency of agreement.}
+In \Sec{state-cut} a pair of disjoint crossing sets detects the optimal state rank of a shadow. After fixing all other crossings one gets a nonsingular matrix of signed determinants. In \Sec{shadow-rank} the same sets give an explicit upper bound on the probability of any prescribed Jones polynomial. We apply it to random knots in \Sec{shadow-majority} and to deciding existence above any given positive frequency in \Sec{shadow-threshold}.
+
+\clearpage
+\subsection{Interpreting the probability statements}
+For the probability results the sample space is one planar immersion of a circle, with every assignment of its crossings equally likely. Even when the immersion is complicated, many assignments may simplify immediately. The event being counted must be specified. In \Sec{shadow-majority} we consider both the actual unknot and the identity of polynomials. To count the latter it suffices for an upper bound to follow a single Taylor coefficient. The sharp example gives actual unknots. In \Sec{shadow-threshold} we restrict to shadows on which the two events differ. Whether even one such shadow exists is the original question.
+
+In \Sec{switch-propagate}, a successful switch at minimum diagram complexity would have to connect two distinct counterexamples. Orienting the edges from positive crossings to negative ones gives a strict descent using instanton homology. This need not produce any edge.
+
+\result{XIII}{Changing the test at each step.}
+By \Sec{winding-expand}, (A) is equivalent to allowing a choice between dimensions three and four, even on the restricted inputs \(M\#(-M)\). The first Taylor difference behaves polynomially in the winding. For winding one the constant action is the identity, and \Sec{winding-one} computes its derivative. Under the conditions in \Sec{winding-flow}, the ordinary polynomial observed along the iterates determines every initial color.
+
+In \Sec{cumulants} and \Sec{weighted-satellite} we compare differential order in the annulus and the Alexander polynomial. At winding zero \Sec{winding-zero} computes the highest derivative by counting cycles. Combining the three winding regimes gives \Sec{winding-detect}. For propagation it would suffice to preserve ordinary equality under one suitable operation per knot. This existence step remains open.
+
+\result{XVII}{How large must a recurrence be?}
+For a fixed knot \Sec{joint-power} turns (A) into a question about term counts across connected powers. At genus one \Sec{joint-period} gives a superpolynomial lower bound on recurrence order. In \Sec{joint-avoid} the periodic part of the degree rules out equations of bounded length on prescribed affine lists of colors. These examples have \(V\ne1\).
+
+\result{XVIII}{Recognizing an actual knot.}
+Generic limits in \Sec{joint-variations} have divergent higher series. With the tests in \Sec{joint-radius} and \Sec{joint-signs}, \Sec{joint-lift} determines all Laurent third colors over ordinary series one. For products from two seeds see \Sec{joint-two-seeds}.
+
+\result{XIX}{What a quantum invariant generates.}
+For actual exteriors \Sec{galois-mean} and \Sec{gal-cyclic} bound a Galois mean at primes. In \Sec{gal-gap} one recurrence controls all levels. When the Alexander polynomial is one, the factorial divisor in \Sec{gal-factorial} forces the stronger bounds in \Sec{gal-height}.
+
+A shorter route starts with \Sec{gal-energy}. An unweighted list of frequencies gives a series of a closed three-manifold. Summing frequencies in each residue first gives a different norm, the Turaev--Viro invariant of the exterior. Their difference is small at prime powers. The arithmetic of integral Taylor series in \Sec{gal-field} then determines the field in \Sec{gal-towers}. For the application after one Whitehead double, the direct factorial estimate of \Sec{whitehead-transfer} suffices.
+
+\result{XX}{Zero surgery.}
+In \Sec{gal-cgp} we deduce the two assertions in Beliakova and Hikami's genus-one conjecture from a later genus estimate and their surgery calculation. The correction term matters for the distinction between lifting a perturbative series and interpolating the finite values. In \Sec{gal-no-lift} we give an obstruction to the second operation in the integral Habiro ring. At a fixed prime, \Sec{gal-stages} shows that the corrections at any \(p-1\) distinct positive stages determine the complete specialized colored sequence. In \Sec{gal-band} the stage is fixed instead, and the first discrepancy determines an interval of nonvanishing corrections.
+
+\result{XXI}{Let both colors vary.}
+The exponential tangent cone argument in \Sec{torus-lines} and the uniform torsion bound in \Sec{torus-towers} reduce coincidences at all powers of large primes to rational linear equations. In \Sec{torus-grid} two independent quantum parameters force a terminating expansion. Consequently, with infinite support, all but a bounded number of colors have disjoint Galois orbits up to sign at each such level (\Sec{torus-colors}). The weight of one repeated value in zero surgeries of connected sums recovers the ordinary test in \Sec{torus-moments}.
+
+\result{XXII}{Multiplicative independence.}
+A single rational subspace controls all integer exponents at a torsion point in \Sec{torus-relations}. We apply this to products of moving colors in \Sec{torus-products}. In \Sec{torus-rank} the multiplicative rank at prime powers approaches the number of available colors for knots of Alexander polynomial one with nontrivial sequence. For a direct route to the basis theorem, go from \Sec{whitehead-transfer} and \Sec{gal-band} to \Sec{torus-basis}. We use it in \Sec{torus-phases} to prescribe signs of imaginary parts of closed-manifold invariants at several levels simultaneously.
+
+\result{XXIII}{A positive measure on dimensions.}
+Read \Sec{odd-measure} after \Sec{whitehead-transfer} and the constant-term calculation in \Sec{gal-energy}. We double \emph{after} taking a connected sum. The two clasp signs give a positive measure at the leading order. In \Sec{odd-surgery} only one test knot is needed to recover every coefficient. In \Sec{odd-evaluation} the ordinary dimension lies outside the support, making its evaluation unbounded in the leading norm. \Sec{odd-exceptions} counts failures of two observations along a single tower.
+
+\result{XXIV}{Ordinary values at a real point.}
+The kernel of \Sec{real-kernel} has positive minors wherever triangularity permits. In \Sec{real-towers}, ordinary measurements on connected sums followed by doubling give exact moments. In \Sec{real-records} a contraction argument controls consecutive numerical values of a recurrence. Together these give \Sec{real-growth}. For a specified tower starting with two copies each of the knot and its reversed mirror, the logarithm of the ordinary value at any sufficiently large fixed real parameter stays zero, grows on the scale \(2^r\), or grows on the scale \(4^r\). Which occurs tells us whether the original colored sequence is trivial, has positive finite Habiro length, or has infinite expansion.
+
+\result{XXV}{Torsion and peripheral multiplicity.}
+In \Sec{transport-cut} through \Sec{transport-compress} we propose the transport formula of Marché's Question 2.3 on the regular locus specified there. In \Sec{transport-local} we construct a local test that survives division by a scalar. By \Sec{transport-derivative} the divided operator differentiates a half-density on each sheet. In \Sec{transport-rank} this bounds the multiplicity of a factor by counting independent square roots of torsion forms. A deficit in the recurrence forces an invisible subspace in \Sec{core-kernel}. Sections \ref{note-transport-series} and \ref{note-transport-cyclic} compare all orders and explain a limitation of using first order alone.
+
+\result{XXVI}{A conditional reverse inclusion.}
+Section \ref{note-transport-functional} recovers formal identities from a local test at one point. For \Sec{transport-filling} and \Sec{transport-visible} we assume local asymptotic results of Peng's December 2026 preprint. Under these assumptions a real arc on the hyperbolic component, in the sense specified in \Sec{transport-visible}, forces its factor to occur in the colored recurrence. The preceding parts are independent of the preprint.
+
+\result{XXVII}{The doubled exterior.}
+Sections \ref{note-double-arc} and \ref{note-double-phase} use the same conditional calculus to express the leading norm on an interval as a square. The expression includes positive-dimensional fibers. Section \ref{note-double-cubic} treats the singular abelian points over simple Alexander roots. Under explicit regularity assumptions \Sec{double-radical} reduces Frohman and Kania-Bartoszynska's Conjecture 6.1 to a question about which arcs have positive leading measure. Section \ref{note-double-endpoint} gives one sufficient condition. The colored norm involves more information than a single fixed color.
+
+\result{XXVIII}{Signs and algebraic continuation.}
+Sections \ref{note-double-sign} and \ref{note-double-orbit} restrict the possible cancellations within a group of equal Chern--Simons values. The arithmetic tests require hypotheses on the covering or its ramification.
+
+\result{XXIX}{Selecting an individual representation.}
+Sections \ref{note-state-select}--\ref{note-state-abelian} propose a conditional derivation of Charles and Marché II, Conjectures 4.1--4.3, using the local analytic input specified in \Sec{state-select}. A pair of insertions on the double produces a smooth scalar equation. Transverse fillings then fix the normalization. Section \ref{note-state-turn} applies the resulting local wave to a connected covering of a real character circle. The argument allows multiple lifts and does not give equality of microsupports in general.
+
+\result{XXX}{How many contributions can hide a boundary curve?}
+Sections \ref{note-state-pair} and \ref{note-state-degree} consider a nontrivial knot of Alexander polynomial one with only regular irreducible compact characters. Under the local input of \Sec{state-select}, a finite Habiro expansion requires at least four irreducible lifts somewhere. For disjoint embedded image circles the lower bound is six everywhere on them, rising to eight on circles preserved by the sign twist. No general upper bound is known to us that contradicts these requirements.
+
+\result{XXXI}{How expensive is high precision?}
+Sections \ref{note-jet-conjugation} and \ref{note-jet-closure} construct knots of unknotting number one and bridge number at most three. Their ordinary polynomials agree with the unknot to order at least \(r\) at every \(N\)th root of unity, yet the sixth Taylor coefficient in dimension three remains nonzero. The diagram size is linear in \(N\) and polynomial in \(r\), with a large absolute exponent. This argument is independent of the analytic assumptions in the preceding parts. A later ordinary coefficient certifies that none of the examples solves the detection problem. Section \ref{note-jet-query} deduces a lower bound for adaptive exact measurements, even with free answers.
+
+\result{XXXII}{What constraints come from a fixed knot?}
+In \Sec{open-spin} through \Sec{open-rings} we cut even the unknot into arcs. After division by the closing value the open states in different colors are jointly Zariski dense in the allowed affine spaces. At suitable arithmetic parameters we get exact interpolation. Subsection 7 of \Sec{open-all} shows why finding one further polynomial equation valid for all openings with ordinary value one would suffice for (A).
+
+\result{XXXIII}{Approximating incompatible data.}
+Sections \ref{note-multi-interval} and \ref{note-multi-plat} show that the ordinary answer of the unknot and all higher answers of a trefoil can be approached by one sequence of knots, on a fixed short arc for each color. No single knot has these exact answers. Section \ref{note-whole-circle} returns to the entire unit circle and gives an example where the ordinary polynomial stays exactly fixed and nonconstant while the third color has unbounded mean absolute value.
+
+\result{XXXIV}{Repeated roots and prime divisors.}
+In \Sec{split-norm}, two knots with equal ordinary polynomials can have independently specified valuations of their third-color norms at finitely many split primes. The common polynomial can vary. In contrast, a bound over one entire fiber at infinitely many prime levels would give (A). Section \ref{note-multiplicity-cost} replaces the prime divisors by repeated polynomial roots and bounds their orders using a decomposition on a curve.
+
+\result{XXXV}{An integral estimate for powers.}
+Sections \ref{note-spectral-growth} and \ref{note-spectral-braids} give a formula with bounded error for the logarithmic Mahler measure of any color as arbitrary fixed braids are repeated. It remains valid after prescribing the ordinary polynomial. Section \ref{note-spectral-kernel} detects a nonidentity action of a pure braid commutator by linear growth for a suitable knot closure. None of the bounds controls the complexity of the diagrams needed for an entire ordinary fiber.
+
+\result{XXXVI}{A fixed multiplier.}
+Using a five-strand braid of Bigelow and an idea of Ren, \Sec{bigelow-pattern} constructs a pattern of wrapping three and winding one. Its insertion multiplies the ordinary polynomial by one fixed nonconstant factor \(F\) regardless of meridional twist. Section \ref{note-bigelow-prime} verifies the prime satellite condition for nontrivial companions.
+
+\result{XXXVII}{A test among prime ribbon knots.}
+If (A) fails, \Sec{prime-growth} forces logarithmic Mahler measure of the third color growing at least linearly with crossing number on prime ribbon knots of ordinary polynomial \(F\). Section \ref{note-prime-channels} forces exponential growth of the absolute value on a fixed arc even with arbitrary twisting. Repeated roots of individual polynomials can behave differently. The needed upper bounds remain open.
+
+\result{XXXVIII}{An action at one embedding.}
+In \Sec{regulator-period} we compare the two normalizations of the logarithmic regulator. We take as (R) the number field case of Mares's Theorem 1. Sections \ref{note-regulator-order} and \ref{note-regulator-instanton} give a proposed consequence for Conjecture 1.19 of Nozaki, Sato and Taniguchi. Their filtered instanton value would be transcendental throughout the parameter range. We replace numerical selection of a representation by an exact bound on rational denominators. This part is independent of quantum asymptotics.
+
+\result{XXXIX}{Cancellation between lifts.}
+Section \ref{note-regulator-double} uses (R) to separate phases over a geometric component at any field embedding. For \Sec{regulator-cut} the additional input (P) is a specific single insertion expansion of Peng. Under these two hypotheses \Sec{regulator-visible} extends the geometric factor argument to a compact arc on any conjugate, without regularity assumptions on the competing characters.
+
+\result{XL}{The volume of the exterior.}
+The same inputs in \Sec{regulator-volume} give a lower bound for the simplicial volume of any exterior with matching colors. If both knots satisfy the compact arc hypothesis, volumes of corresponding long hyperbolic fillings agree. Section \ref{note-regulator-real} gives a finite test for the arc when the Alexander polynomial is one. Its outcome is unknown in general. Section \ref{note-volume-order} gives a geometric order law independent of (R) and (P). With both inputs it identifies the knots satisfying the arc condition as the least-volume hyperbolic members of any colored fiber containing such a member.
+
+\result{XLI}{How close can the ordinary polynomial be to one?}
+For each prescribed precision, one ordinary polynomial can be congruent to one modulo a high power of two and still admit \emph{every} third-color answer on any chosen finite list of good local tests. The ordinary polynomial is exactly the same across these knots. Section \ref{note-dyadic-insert} states the quantifiers and computes its positive fourth Taylor coefficient. Sections \ref{note-dyadic-image} and \ref{note-dyadic-close} combine strong approximation with a trace interchange. This obstructs a continuity argument for propagation. It leaves exact equality to one open.
+
+\result{XLII}{Removing the fourth coefficient.}
+The five-strand argument in \Sec{triple-twist} makes a tangle disappear to any prescribed ordinary Taylor order and keeps its entire action on the chosen finite third-color tests. In \Sec{folded-insert} the same freedom as in Part XLI survives even exact agreement with the unknot in arbitrarily many derivatives at all roots of order dividing \(2^a\), for any chosen \(a\). A separate ordinary value certifies inequality of the two polynomials.
+
+\result{XLIII}{A four-square question.}
+For Alexander polynomial one, \Sec{trace-four} identifies the compact arc condition across field conjugates with failure of a single reduced norm equation on the original curve. The arithmetic equivalence uses neither (R) nor (P). The link to detection still needs both, and the norm equation has no known general answer here.
+
+\result{XLIV}{Two parallel copies.}
+In the splitting sequence of a cable, \Sec{cable-exchange} bounds all odd-page cancellations together by one and gives a concordance invariant. The dot calculation of \Sec{cable-dots} works on every page. Using the maps of Ren and Willis, \Sec{cable-threshold} gives the two-strand case of Ren's thesis Conjecture 1.6.6(1), with an exact framing threshold. The uniformity over strand counts remains open here. See \Sec{cable-first} for the link with the first differential. A failure in passing from the ordinary polynomial to color three would require exponential growth of cancellation in both exchange sectors of \Sec{cable-balance}.
+
+\result{XLV}{Symmetry and collisions.}
+If the first implication fails, \Sec{cable-rate} forces the maximum squared modulus of color three on the unit circle to exceed ten. A control with a different ordinary polynomial shows how much loss the marked complex alone permits. For many parallel copies \Sec{through-symmetric} gives a model over symmetric functions of splitting weights. In \Sec{through-collision} each pair of coincident weights imposes a divisor on the same minors. Their product gives lower bounds on every initial sum of cancellation pages. The missing input for detection is an upper bound.
+
+\result{XLVI}{Two directions of inclusion.}
+In \Sec{aj-fixed} passing to invariant rows preserves both radical tests. The difference between the full ideal and the ideal generated by fixed elements has zero multiplication and is supported at four sign pairs. The extra factors reported by Li, Li and Sun affect the inclusion opposite to the one useful in \Sec{aj-companion} and \Sec{aj-transfer}.
+
+\subsection{A guide to independent review}
+Start with the valuation inequalities in \Sec{whitehead-transfer} and the last term in \Sec{whitehead-all}. For the character curves, check the ends of the Newton transform in \Sec{aj-newton}, the squared eigenvalue in \Sec{aj-genus} and the change of variables in \Sec{aj-critical}. For propagation, check the extra factor in \Sec{dubrovnik-ideal} and both representations in \Sec{root-commutator}.
+
+For the algorithms, inspect \Sec{power-local}, \Sec{power-three} and the preservation of knots by compression in \Sec{power-state}. For random shadows start with \Sec{shadow-rank} and \Sec{shadow-majority}. The positive threshold procedure additionally needs the filling arguments.
+
+\subsection{Reading conventions}
+The numbered sections each have their own local equations and subheadings. Links between them carry the destination section number. We use \(j_N\) and \(J_N\) for reduced colors. In the recurrence sections \(J\) without a dimension is a coordinate, \(q=t^4\), and the signed specialization is at \(t=-1\). In the interpolation sections \(v^2=q\), while in the gluing formulas \(v\) can denote a longitude. The matrices \(V\) in Part VI are Seifert matrices. The polynomial \(V_K\) always denotes the ordinary invariant.

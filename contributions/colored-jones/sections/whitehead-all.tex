@@ -1,0 +1,75 @@
+\papersection{Separation in every dimension}{Simultaneous separation in every color}{whitehead-all}
+\emph{The iteration theorem observes the ordinary Jones polynomial. One can actually count agreements across all dimensions at once. The extra ingredient is a determinant that counts disjoint paths.}
+
+\Needspace{90pt}\subsection{1. A bound with no color cutoff}\label{whitehead-all-a-bound-with-no-color-cutoff}
+
+Use the two towers in \hyperref[note-whitehead-transfer]{the iteration theorem (\S\ref*{note-whitehead-transfer})}, starting at stage zero and using the same clasp on both sides at each step. Suppose the original sequences differ. Write \(\delta J_n(i)\) for the difference in reduced dimension \(n\) at stage \(i\). Set \(z=v-1\), \(q=v^2\) and \[
+ \mu_i=\min_n\operatorname{ord}_{q=1}\delta J_n(i),\qquad
+ p_i(n^2)=[z^{\mu_i}]\delta J_n(i),\qquad
+ k_i=\deg p_i,\qquad k=k_0 .
+\] By the descent calculation \(1\le k\le\lfloor\mu_0/2\rfloor\).
+
+\Needspace{58pt}\textbf{Theorem.} Count only dimensions \(n\ge2\). Over the entire tower \[
+ \begin{aligned}
+ \#\{(i,n): n\ {\rm even},\ \delta J_n(i)=0\}&\le k-1,\\
+ \#\{i:\ \delta J_n(i)=0\ {\rm for\ some}\ n\}&\le 2(k-1),\\
+ \#\{(i,n):\ \delta J_n(i)=0\}&\le \max(3k-4,0).
+ \end{aligned}                                                     \tag{1}
+\] Thus agreement on \textbf{any infinite set of distinct pairs} of stages and nontrivial dimensions is equivalent to equality of the original colored sequences. One may choose the dimension after seeing both knots at each stage. The bounds apply in particular when one initial knot is the unknot.
+
+\Needspace{90pt}\subsection{2. Counting extra roots}\label{whitehead-all-counting-extra-roots}
+
+Write \(C_j(x)=\prod_{b=1}^j(x-(2b-1)^2)\). The first nonzero \(C\)-coordinate of \(p_i\) is at a position \(j\ge k_{i+1}\) by descent, since all leading row factors are nonzero. Thus \(C_{k_{i+1}}\mid p_i\). Every agreeing dimension outside the first \(k_{i+1}\) odd dimensions supplies a further root at its square. For any finite set \(E_i\) of such dimensions, \[
+                      |E_i|+k_{i+1}\le k_i .                       \tag{2}
+\] Summing proves the first bound. This part even counts dimensions where just the coefficient in order \(\mu_i\) vanishes. Allowing both parities at a single stage, \(p_i(1)=0\) leaves at most \(k_i-1\) further roots.
+
+\Needspace{90pt}\subsection{3. The odd dimensions that remain}\label{whitehead-all-the-odd-dimensions-that-remain}
+
+Put \(w'_s\) equal to the coefficient of \(B_s(x)=4^s\prod_{b=1}^s(x-b^2)\) in \(p_{i+1}\). If \(w'_s\ne0\) for some \(1\le s\le k_{i+1}\), then \[
+                \operatorname{ord}_{q=1}\delta J_{2s+1}(i)
+                              =\mu_{i+1}-s.                       \tag{3}
+\] Indeed the Whitehead formula expresses the next \(y_j\) as \(z^{2j}\) times a unit at zero, times \(\{j\}!\) times the current \(\delta T_j\). Its order is at least \(\mu_{i+1}\), with equality at \(s\). The factorial has order \(j\), so \(\delta T_j\) has order at least \(\mu_{i+1}-3j\). In the expansion of \(\delta J_{2s+1}(i)\) the multiplier \(N_j(u_{2s+1})\) has order exactly \(2j\) for \(1\le j\le s\), since each factor has a nonzero quadratic term. Index zero cancels. The last term attains the strictly smallest order, proving (3).
+
+First suppose \(k_i=k_{i+1}=k_{i+2}=r\). Then \(p_i\) and \(p_{i+1}\) are both nonzero multiples of \(C_r\). Write \(B_s^*=4^{-s} B_s\) and expand \(C_r=\sum_s b_{rs}B_s^*\). We have \(b_{rr}=1\), \(b_{r0}=0\) for \(r>0\) and \[
+ b_{r+1,s}=b_{r,s-1}+\big((s+1)^2-(2r+1)^2\big)b_{rs}.
+\] This is multiplication by \(x-(2r+1)^2\). For \(1\le s\le r\) the parenthesis is negative. Induction from \(b_{11}=1\) gives strict sign \((-1)^{r-s}\) for \(1\le s\le r\), since whenever both summands occur they have the same sign. Consequently all \(w'_s\) in this range are nonzero. Combining (2), (3) and \(\mu_{i+1}=\mu_i+r\) gives \[
+ \operatorname{ord}_{q=1}\delta J_n(i)=
+ \begin{cases}
+   \mu_i+r-s & n=2s+1,\quad 1\le s<r,\\
+   \mu_i & \text{all other }n\ge2 .
+ \end{cases}                                                       \tag{4}
+\] In particular there are no agreements at stage \(i\).
+
+Charge each exceptional stage to a strict drop, either its own or, if its degree stays constant, the next one. Each drop from height \(r\) is charged at most twice, both times at height \(r\). This proves the second bound and gives \(2\sum_{r=2}^k(r-1)=k(k-1)\) as a first bound on all pairs.
+
+\Needspace{90pt}\subsection{4. A linear bound by disjoint paths}\label{whitehead-all-a-linear-bound-by-disjoint-paths}
+
+We claim that if \(p\) has degree \(d\ge1\), is divisible by \(C_h\) for \(1\le h\le d\), and is expanded in \(B_1,\ldots,B_d\), at most \(2(d-h)\) coefficients vanish. Suppose instead that the nonzero coordinates \(a_1<\cdots<a_u\) number \(u<2h-d\). Evaluate at the last \(u\) of the first \(h\) odd squares, with \[
+ n_j=2(h-u+j)-1,\qquad 1\le j\le u .
+\] Then \(a_j\le d-u+j<n_j\) because \(2h-d-u\ge1\). The matrix \(B_{a_i}(n_j^2)\) is invertible. Indeed \[
+          B_a(n^2)=\frac{4^a(2a+1)!}{n}\binom{n+a}{2a+1}
+\] for \(n>0\), including the zero case. After scaling, the entry counts northeast lattice paths from \((a_i+1,-2a_i-1)\) to \((n_j,0)\).
+
+For completeness, expand the determinant by permutations. Among path families with an intersection, use the first common vertex in a fixed topological order of the finite rectangle and the first two source labels meeting there. Exchange their tails. This is a sign-reversing involution. Disjoint families preserve order. In fact at the height of the higher of two sources, its path starts strictly left of the other path. On each successive horizontal row their occupied intervals must stay disjoint and in that order. Finally a disjoint family exists by going east first and then north to each corresponding endpoint. This proves positive determinant, the disjoint-path method of \href{https://doi.org/10.1112/blms/5.1.85}{Lindström} and \href{https://www.sciencedirect.com/science/article/pii/0001870885901215}{Gessel and Viennot}. The vanishing evaluations of \(p\) now contradict nonzero support, proving the claim.
+
+Apply this to \(p_{i+1}\) with \(d=k_{i+1}\) and \(h=k_{i+2}\). By (3), any agreeing odd dimension \(2s+1\) with \(1\le s<k_{i+1}\) requires \(w'_s=0\). Combining with (2), the number of agreements at stage \(i\) is at most \[
+               (k_i-k_{i+1})+2(k_{i+1}-k_{i+2}).
+\] Summing gives at most \((k_0-1)+2(k_1-1)\le3(k-1)\). The last drop saves one more. Put \(\phi(r)=\max(2(r-1)-1,0)\). For \(d\ge h\ge1\) we have \[
+             \min\{d-1,2(d-h)\}\le\phi(d)-\phi(h).
+\] Indeed the second term gives equality with the right side when \(h>1\), and if \(h=1\) use the first. Only \(d-1\) small odd dimensions are available. Thus their total over the entire tower is at most \(\phi(k_1)\). Adding \(k_0-1\) gives the last bound of (1).
+
+\textbf{Application to detection.} If \(K\) agrees with the unknot in color two but the sequences differ, then \(k\ge2\). When \(k=2\), the initial agreement uses the entire even bound and forces \(k_1=1\). Since \(C_1\) has just the root 1, every nontrivial color of every later stage detects the difference. The theorem allows that first equality. Producing further equalities from it remains the issue.
+
+\Needspace{90pt}\subsection{5. A finite test from a recurrence}\label{whitehead-all-a-finite-test-from-a-recurrence}
+
+For a nonzero recurrence \(P\) of the \textbf{initial difference} use the indicial polynomial \(I_P\) of \hyperref[note-color-interpolation]{the interpolation argument, (7) (\S\ref*{note-color-interpolation})}. Let \[
+ R(P)=\max\big(\{0\}\cup\{r\ge1:I_P(2r)=0,\ r\text{ integral}\}\big).
+\] This number is computable from the row, without knowing the first Taylor order. If \(R(P)=0\) the initial sequences coincide. Otherwise \textbf{any \(R(P)\) distinct pairs of stage and even dimension determine equality of the initial sequences}, in the sense that equality at the chosen pairs suffices. Indeed for different sequences \(p_0(n^2)\) has degree \(2k\) in \(n\) and the indicial calculation gives \(I_P(2k)=0\). Changing from \(v-1\) to \(\log q\) multiplies the leading coefficient by a nonzero scalar. Thus \(k\le R(P)\) and (2) rules out so many coincidences. This uses a row for the starting difference only. No equations for the successive satellites have to be computed.
+
+\textbf{Sharpness in the formal space.} Let \(R\ge1\) and allow arbitrary initial differences with coordinates \(H_1,\ldots,H_R\) in \(\mathbb Q(v)\), and with every other coordinate zero, including the constant one. Define further stages by the linear Whitehead transform. For any fixed clasp choices, \textbf{every} square matrix obtained by reading these \(R\) unknowns at \(R\) distinct pairs of stage and even dimension is invertible over \(\mathbb Q(v)\).
+
+To prove this, a common scalar clears the starting denominators. Formulas (1) and (2) of \hyperref[note-whitehead-transfer]{the iteration proof (\S\ref*{note-whitehead-transfer})} preserve finite support and regularity at one. Each nonzero initial vector has \(k\le R\) because its first polynomial is a linear combination of \(B_1,\ldots,B_R\). Every step in the descent and root count holds for these differences. Consequently the linear measurement map has zero kernel. Fewer than \(R\) linear measurements have nonzero kernel by dimension. The common recurrence \[
+                       P_R=\prod_{a=-R}^R(L-q^a)
+\] annihilates the initial differences since they are Laurent polynomials of degree between \(-R\) and \(R\) in \(q^n\). Its first operator at one is \((L-1)^{2R+1}\), giving \(R(P_R)=R\). Thus the count cannot be improved using this recurrence alone.
+
+For example, at \(R=2\) any two distinct ordinary stages recover both unknowns. This does not say that two observations taken on a knot with an infinite expansion recover its first two coordinates. The later coordinates can contribute to the observations. Nor does sharpness in the formal space assert that the vectors vanishing at \(R-1\) observations occur as differences of knots.

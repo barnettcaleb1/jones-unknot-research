@@ -1,0 +1,72 @@
+\papersection{A bound for repeated roots}{Repeated factors in a colored polynomial}{multiplicity-cost}
+A growth test on the whole circle can be replaced by a condition on repeated factors. We give a bound in terms of how the polynomial is assembled from algebraic functions. It allows unbounded exponents, arbitrarily high degree of the field used to split the matrices, and even linear growth of logarithmic Mahler measure. The unsolved step is to control the indicated data on a full ordinary Jones fiber.
+
+\Needspace{90pt}\subsection{1. The criterion}\label{multiplicity-cost-the-criterion}
+
+For a nonzero Laurent polynomial \(P(t)\), let \(m_\alpha(P)\) be its order of vanishing at \(\alpha\in\mathbb C^*\). Write \(\mu(P)\) for the largest of these orders. Given a nonempty ordinary Jones fiber \(V=v\), define \[
+ b_v(n)=\max_{V_K=v,\ c(K)\le n}\mu(J_3(K)),
+\] where \(c\) is crossing number and the empty maximum is zero. Use reduced zero-framed invariants. We specify root locations in \(t=q\). To compute \(\mu\) one can also use \(t=A\) with \(q=A^{-4}\), since this substitution is unramified away from zero and infinity.
+
+\Needspace{58pt}\textbf{Proposition.} Propagation from \(J_2=1\) to \(J_3=1\) holds for knots if and only if some nonempty fiber satisfies \(\liminf b_v(n)/n=0\). For sufficiency one can even test each fixed \(\alpha\) separately, replacing \(\mu\) by \(m_\alpha\) and taking a possibly different nonempty fiber and subsequence for each \(\alpha\). It suffices to use algebraic \(\alpha\) off the unit circle with \[
+                    \operatorname{Re}(\alpha/|\alpha|)>
+                               2/(|\alpha|+|\alpha|^{-1}).
+\]
+
+Indeed, if propagation holds take \(v=1\). Otherwise choose \(J_2(K)=1\) and \(P=J_3(K)\ne1\). It is nonconstant by its value and derivative at one, and has a root in the displayed region by \hyperref[note-joint-signs]{the two-sign argument, subsection 7 (\S\ref*{note-joint-signs})}. For every fixed \(L\) in a proposed fiber take \(L\mathbin{\#}K^{\# a}\). Its third color is \(J_3(L)P^a\). A connected sum of diagrams realizes crossing number at most \(c(L)+a c(K)\). Taking \(a=\lfloor(n-c(L))/c(K)\rfloor\) for large \(n\) proves a lower limit of at least \(m_\alpha(P)/c(K)>0\) on every fiber. No crossing number additivity is needed. This use of powers is related to \hyperref[note-joint-power]{the recurrence test (\S\ref*{note-joint-power})}, which instead counts terms of an equation involving varying colors.
+
+\Needspace{90pt}\subsection{2. A bound from a decomposition}\label{multiplicity-cost-a-bound-from-a-decomposition}
+
+Let \(X\) be a smooth connected projective complex curve and \(t:X\to\mathbb P^1\) a map of degree \(d\ge1\). Write \(v_p\) for the order at a point of \(X\) and \(e_p\) for the ramification index. Suppose, as meromorphic functions on \(X\), \[
+                   P(t)=f_1+\cdots+f_r
+\] with the \(f_i\) linearly independent over \(\mathbb C\). Let \(B\subset\mathbb C^*\) be any finite set containing the branch values there and the images there of all zeros and poles of the \(f_i\). Put \[
+ D=\binom r2,\qquad
+ h=\sum_{p:\ t(p)\in B} \left(\min_i v_p(f_i)\right)_+ ,
+ \qquad x_+=\max(x,0).
+\] The common-zero term \(h\) is essential. For example a single summand \((t-2)^N\) has \(D=0\).
+
+\textbf{Multiplicity bound.} We have \[
+ \sum_{\alpha\in\mathbb C^*\setminus B}
+       \big(m_\alpha(P)-r+1\big)_+
+    +\sum_{\alpha\in B}m_\alpha(P)
+    \le D|B|+h/d.                                                \tag{1}
+\] In particular \(\mu(P)\le r-1+D|B|+h/d\).
+
+This is an application of the function-field Wronskian method in \href{https://doi.org/10.1017/S0305004100066184}{Brownawell and Masser} and \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa64/aa6418.pdf\#page=3}{Zannier, proof of Theorem 1, equations (5)--(8)}. We retain the excess orders at ordinary points and account for the exceptional fibers in the base coordinate. Here is a direct proof.
+
+Let \(\partial=t\,d/dt\) on the function field and form \[
+       W=\frac{\det(\partial^{j-1} f_i)_{1\le j,i\le r}}
+                    {\prod_i f_i} .
+\] This meromorphic function is nonzero. At a regular point above \(\mathbb C^*\) away from the summand poles, a constant change of basis gives distinct vanishing orders by eliminating leading terms. Independence of germs follows from independence of functions. The ordinary derivative determinant has nonzero leading coefficient by the Vandermonde formula for falling factorials of the orders. Replacing the derivative by \(\partial\) multiplies the determinant by \(t^D\).
+
+Above zero or infinity choose a local coordinate \(z\) with \(t=z^{\pm e_p}\). Then \(\partial\) preserves the order filtration, so \(W\) has no pole. At \(t(p)=\alpha\in\mathbb C^*\) take \(t=\alpha+z^{e_p}\). Each derivative lowers order by at most \(e_p\). For \(\alpha\in B\) replace a column of minimum \(v_p(f_i)\) in the numerator by the column of \(P\). The determinant is unchanged by multilinearity. Hence \[
+          v_p(W)\ge e_p m_\alpha(P)-\min_i v_p(f_i)-D e_p .
+\] For \(\alpha\notin B\) all entries of the original matrix are regular and the denominator is a unit. In the replaced matrix the whole column of \(P\) has order at least \((m_\alpha(P)-r+1)_+\), since \(e_p=1\). Sum these estimates. The order sum of \(W\) is zero, and \(\sum_{t(p)=\alpha} e_p=d\). Division by \(d\) gives (1), even with the signed sum in place of \(h\) before taking the positive parts.
+
+\Needspace{90pt}\subsection{3. Arbitrary powers of braid operators}\label{multiplicity-cost-arbitrary-powers-of-braid-operators}
+
+Consider an expression \[
+           P_{\mathbf a}(t)=
+              \sum_{i=1}^R c_i(t)\prod_{j=1}^s
+                   \lambda_{ij}(t)^{a_j},\qquad a_j\in\mathbb Z,       \tag{2}
+\] in a common finite extension of \(\mathbb C(t)\), represented by the curve \(X\). Assume each \(c_i\) is nonzero and each \(\lambda_{ij}\) is a unit at all points over \(\mathbb C^*\). Take \(B\) to contain all nonzero finite branch values and the corresponding images of zeros and poles of the \(c_i\). Define \[
+             H=\max_i\frac1d\sum_{p:\ t(p)\in B} (v_p(c_i))_+ .
+\] Whenever the output is a nonzero Laurent polynomial, \[
+        \mu(P_{\mathbf a})\le R-1+\binom R2|B|+H.                     \tag{3}
+\] Indeed choose a basis among the actual summands over \(\mathbb C\) and write the output in that basis. Discard terms with zero coefficient and absorb the remaining nonzero constants. This yields \(r\le R\), with \(h/d\le H\) by using any one retained summand. Taking a minimum over all original terms before removing cancellations could incorrectly hide common zeros.
+
+Apply this to any \hyperref[note-power-knots]{fixed wiring with variable braid powers (\S\ref*{note-power-knots})}, for any fixed color, with \(t=A\). Use the parallel cables in the Chebyshev formula. In each box the matrix and its inverse are Laurent integral on the matching algebra by the crossing formula. Thus every eigenvalue and its inverse satisfy monic equations over the Laurent ring, giving valuation zero above \(\mathbb C^*\). The box actions are generically diagonalizable by the short-arc argument in subsection 2 there. Over one splitting field decompose each power into eigenvalues raised to that power times fixed spectral projections. Contract the projections against the fixed wiring. Division by the simple circle contributes to the fixed coefficients. The writhe correction is a Laurent unit and can be omitted from multiplicity calculations. This gives (2) with all its stated hypotheses. In particular no collision of eigenvalues at a specialized parameter invalidates (3), since those poles or ramification points have already been allowed.
+
+There is no need for a common wiring in the following sufficient condition. Suppose for arbitrarily large \(n\) all knots of crossing number at most \(n\) in one nonempty ordinary fiber admit expressions (2) for \(J_3\) with \[
+              R-1+\binom R2|B|+H=o(n)                                 \tag{4}
+\] uniformly along those \(n\). Then propagation follows by (3) and subsection 1. This test concerns an algebraic representation of the output. The representation may change with the knot, and it need not be an actual diagram. Even a fixed bound on \(|B|,H\) and \(R=o(\sqrt n)\) would suffice. The spectral argument proves a uniform bound for each fixed wiring, with no such bound established for any full fiber. At the other extreme expressing \(P\) as the single term \(P\) charges its entire breadth in \(H\), usually giving no improvement.
+
+\Needspace{90pt}\subsection{4. Separation from a bound on Mahler measure}\label{multiplicity-cost-separation-from-a-bound-on-mahler-measure}
+
+We compare (3) with \hyperref[note-whole-circle]{the whole-circle criterion (\S\ref*{note-whole-circle})} on the formal fiber of the \hyperref[note-joint-lift]{integral lift (\S\ref*{note-joint-lift})}. Let \(M\) be the \hyperref[note-dubrovnik-ideal]{third-color difference divisor (\S\ref*{note-dubrovnik-ideal})}. Take an algebraic function \(\lambda\) satisfying \[
+    \lambda+\lambda^{-1}=2-M(q)^2,\qquad
+    P_a=1+(\lambda^a+\lambda^{-a}-2)^2,\qquad a\ge1.
+\] Both \(\lambda\) and \(\lambda^{-1}\) are integral over the Laurent ring, and the quadratic equation defines at most two sheets. The powers give (2) with at most five summands, constant coefficients, and branch values confined in \(\mathbb C^*\) to the fixed zeros of the discriminant. Thus (3) bounds all root multiplicities uniformly.
+
+Recursion for the symmetric powers gives \(P_a\in\mathbb Z[q^{\pm1}]\) and \(M^4\mid P_a-1\), since \(\lambda^a+\lambda^{-a}\) is an integral polynomial of \(2-M^2\) taking value two at two. As \(M\) is reciprocal, so are \(P_a\) and \((P_a-1)/M\). The latter vanishes at both signs and is real on the unit circle. By the integral lifting result each \(P_a\) is therefore attained in the completion with ordinary series one, even using Alexander-polynomial-one approximants. This makes no assertion that a single classical knot realizes the pair.
+
+On the unit circle \(M\) is real. Where \(|M|\le2\), the two eigenvalues have modulus one and \(1\le P_a\le17\). This includes a fixed neighborhood of one. Elsewhere the two eigenvalues are real so \(P_a\ge1\) again. Since \(M(e^{2\pi i/3})=18\), on some fixed subarc one eigenvalue has modulus at least two. On that arc \(P_a\ge(2^a-2)^2\) for \(a\ge2\). The logarithmic Mahler measure grows at least linearly, and at most linearly by the bounded spectral radius on the circle. Thus a uniform multiplicity bound can hold in a regime of unbounded logarithmic measure even with the integral formal restrictions. The collection of these examples is not required to contain their connected powers.

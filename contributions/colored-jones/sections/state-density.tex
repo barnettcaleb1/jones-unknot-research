@@ -1,0 +1,59 @@
+\papersection{A scalar equation}{A smooth scalar equation from the double}{state-density}
+We use the same \hyperref[note-state-select]{conditional calculus and interior selection (\S\ref*{note-state-select})}. Work with just one selected regular lift. Use the negative trace of a primitive slope \(X\) as real coordinate \(x\) on the arc, and another primitive slope \(P\) with negative trace \(p\) so that \((x,p)\) are coordinates in the ambient surface. Such slopes exist. In a basis of eigenangles the forbidden differentials are determined by the two conditions of being stationary along the arc and of having zero sine. The first excludes one line of slopes. The second excludes a proper subgroup as the boundary character is noncentral. More explicitly start with a primitive slope with nonzero sine, complete to a basis and add its integer multiples to the other member. Infinitely many choices have nonzero sine, and at most one is parallel to the line of zero derivative. Write \(p=p_0(x)\) on the selected arc.
+
+\Needspace{90pt}\subsection{1. Putting a variable test next to the exterior}\label{state-density-putting-a-variable-test-next-to-the-exterior}
+
+Put \(v_k(s)=u_k^\rho(s)\) and \(v_k=v_k(\varnothing)\). Take \(g\) a smooth compactly supported function on the coordinate interval. Use the pairing linear in the first entry \[
+        k^{-b}\left\langle B_k g(X_k)v_k(s),\,w_k\right\rangle,
+      \qquad
+        b=\begin{cases}1&\text{irreducible},\\0&\text{abelian}.\end{cases}    \tag{1}
+\] Here \(B_k\) is a product of boundary cutoffs supported in the selected patch. Take \(w_k\) from the \textbf{same selected lift} with any additional fixed skeins and smooth spectral tests. Allow, for example, \(w_k=B_k P_k v_k\). The product in (1) deliberately puts \(g(X_k)\) on the inside.
+
+The supported characters of the double form a clean family with action zero. In the irreducible case this is \hyperref[note-double-arc]{the computation of the gluing circle (\S\ref*{note-double-arc})} for a single sheet with point fiber. In the abelian case the bend is absorbed by the stabilizer. Both halves are abelian around the same axis, with equal boundary values, so the glued representation is abelian. The degree-zero difference onto the torus invariants is surjective. The two degree-one groups have the same one-dimensional image with each map injective. Thus \(h^1(D)=h^0(D)=1\), and the actual based family of dimension three is clean. In both cases the stated power gives an expansion starting at order zero with integer steps.
+
+The coefficient at every order is the integral of \(g(x)\) against a smooth density on the interval. In fact integration along the clean family first gives finitely many derivatives of \(g\) times smooth densities. Integrate by parts along \(x\). Write \[
+                 \int g(x)\,\Lambda_{B,w,x}(s)\,dx                  \tag{2}
+\] for the resulting formal expansion with \(h=t_k+1\), a coordinate in \(1/k\) with nonzero first derivative. The coefficients are unique by testing all \(g\). They are Laurent-linear on the skein module by the selection lemma. The spectral identity \(g(X_k)X_k=(xg)(X_k)\) gives \[
+                \Lambda_{B,w,x}(X s)=x\,\Lambda_{B,w,x}(s)           \tag{3}
+\] to all orders. For the reference choice \(B=B_0\) identically one on a smaller patch and \(w=B_0v\), the leading density on the empty skein is nonzero there. This follows from (10.4) of \href{https://hexagonmath.org/pdf/2612.02653v1\#page=47}{Peng} on the connected clean diagonal family, with positive torsion density and constant phase. Positivity also follows by localizing the squared norm on smaller intervals, as in \hyperref[note-double-phase]{the phase argument (\S\ref*{note-double-phase})}.
+
+\Needspace{90pt}\subsection{2. Counting derivatives after the integration by parts}\label{state-density-counting-derivatives-after-the-integration-by-parts}
+
+Fix \(x=x_*\) and let \(\mathfrak m\) denote the maximal ideal of the selected exterior character in the complex classical skein algebra at \(-1\). For every product of \(2j+1\) elements of \(\mathfrak m\) there is a lift in the exterior skein module whose density (2) vanishes there through order \(j\) for every fixed \(B,w\) of the indicated kind.
+
+Indeed use disjoint unions of representatives, including their linear combinations, on separate sets of tubes. This lifts the classical product. The individual symbols on the closed critical manifold vanish along the fiber over \(x_*\). More precisely each vanishes at each based critical point there, so it has weight at least one in the \hyperref[note-transport-filling]{derivative count (\S\ref*{note-transport-filling})} in a chart centered at that point. The derivative bound is independent of the number of tubes.
+
+For clarity the spectral function \(g\) itself uses at most \(2r\) derivatives in its symbol of order \(r\). In the left symbol product of \href{https://hexagonmath.org/pdf/2612.02653v1\#page=20}{Peng §4.3} the term of product order \(l\) differentiates each factor at most \(l\) times. In the inverse recursion of Lemma 4.4, the term of order \(r\) has poles of order at most \(2r+1\) in \(z-x\). The initial inverse has a simple pole. In passing from a lower order \(s\) one gains at most \(l\) differentiations of that inverse symbol and one more inverse, where \(l\le r-s\) and \(r-s\ge1\). This proves the assertion by the scalar Cauchy formula. Subsequent composition and stationary phase consume at most two more derivatives per order, counted across all factors together. If \(a\) derivatives have fallen on \(g\), at most \(2j-a\) were available to remove zeros of the other factors. Integration by parts gives those factors at most \(a\) further derivatives, including any differentiation of their restrictions to the critical manifold. The total cost is still at most \(2j\). This proves the vanishing claim. The same lifts work for all finite sums of such products by linearity.
+
+This argument does not give a product on the quantum exterior skein module. We need the freedom to \textbf{choose} a lift of a classical product.
+
+\Needspace{90pt}\subsection{3. A uniqueness lemma}\label{state-density-a-uniqueness-lemma}
+
+At \(x_*\) form the difference \[
+             D(s)=\Lambda(s)-\Lambda(1)\,
+                          \frac{\Lambda_0(s)}{\Lambda_0(1)},         \tag{4}
+\] where \(\Lambda_0\) denotes the reference choice, \(1\) the empty skein and \(\Lambda\) any test (2). We claim \(D=0\). In particular \(\Lambda(1)\) need not be invertible.
+
+Suppose \(j\) is the first nonzero order of \(D\). The coefficient \(D_j\) kills \(h\) times the module, so it descends to the classical algebra. By the preceding count it kills \(\mathfrak m^{2j+1}\), since we may now use \textbf{any} lift with the specified reduction. It kills the ideal generated by \(x-x_*\) by (3), and kills constants by construction. These properties force zero. Indeed \[
+              \mathfrak m\ \subset\ (x-x_*)+\mathfrak m^2
+                   \quad\Longrightarrow\quad
+              \mathfrak m\ \subset\ (x-x_*)+\mathfrak m^a
+                           \quad(a\ge1)
+\] by multiplying the latter inclusion by \(\mathfrak m\) and using the first. The first inclusion is exactly the tangent-space condition for this coordinate. Here we use the scheme identification of \hyperref[note-transport-local]{the order-zero layer (\S\ref*{note-transport-local})}. For an irreducible the germ is smooth by \hyperref[note-transport-cut]{transversality (\S\ref*{note-transport-cut})}. For an abelian representation with the stated Alexander condition the smooth three-dimensional based germ consists of conjugates of the diagonal family. Locally order the two distinct eigenvalues of the meridian and diagonalize. The other matrices are then forced to be the diagonal abelian ones since the family already fills the smooth germ. Equivalently one can use the étale choice of eigenvalue on the distinct-eigenvalue open set, on which the quotient is the diagonal-meridian slice modulo diagonal conjugation. The slice germ is the smooth eigenvalue curve, fixed by that conjugation. Thus the same cotangent calculation applies there. This proves (4) is zero. The algebraic induction with a symbol map and lift hypothesis is formalized in the verification record.
+
+\Needspace{90pt}\subsection{4. Obtaining the operator}\label{state-density-obtaining-the-operator}
+
+The series \[
+                       \lambda_s(x,h)=\frac{\Lambda_0(s)}{\Lambda_0(1)}
+\] has smooth coefficients on a smaller interval. Its leading term is the symbol of \(s\) at the lift, by the leading density rule. Fix a smooth asymptotic sum in \(1/k\) with these coefficients after substitution for \(h\), extending by cutoffs beyond the smaller interval. This can be done by summing the terms with successively later level cutoffs so the tails satisfy each of the countably many smooth seminorm bounds. Use the same notation for the resulting spectral multiplier.
+
+\textbf{Conditional scalar equation.} On the smaller patch, \[
+                  v_k(s)=\lambda_s(X_k,h)v_k+O(k^{-\infty})         \tag{5}
+\] microlocally. To prove it take \(B\) a product localized there and identically one near the point of interest. Test against \(w_k=B_kv_k(s)\) and against \(w_k=B_k f(X_k)v_k\) for each coefficient \(f\) of the multiplier. In (1) we can take \(g=1\) on the \(x\)-projection of the boundary support by using a bump and dropping the difference by locality. For the second term of (5) use the multiplier coefficients themselves in place of \(g\). Equality of the two expansions follows by (4). Subtracting the second arguments with the conjugate coefficients gives \[
+                 \|B_k(v_k(s)-\lambda_s(X_k,h)v_k)\|^2
+                             =O(k^{-\infty}).
+\] Indeed at any requested accuracy truncate far enough to absorb the fixed polynomial norm bounds from the selection lemma. Ellipticity removes \(B\) near the chosen point.
+
+In particular use \(s=P\cdot1\). Now \[
+              (P_k-\lambda_P(X_k,h))v_k=O(k^{-\infty})              \tag{6}
+\] with real principal symbol \(p-p_0(x)\) and nonvanishing differential. We can take the leading extension real everywhere. Equation (6) is a smooth Toeplitz equation. It gives no Laurent polynomial annihilator independent of level, and no global simple-root assertion for the colored recurrence.

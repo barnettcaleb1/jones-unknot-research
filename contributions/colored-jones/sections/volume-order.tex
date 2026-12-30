@@ -1,0 +1,34 @@
+\papersection{Order of filling volumes}{An order law for hyperbolic filling volumes}{volume-order}
+The geometric statement in subsections 1 and 2 is independent of both preprint inputs in the volume transfer.
+
+\Needspace{58pt}\textbf{Theorem.} Take two connected complete oriented finite-volume hyperbolic 3-manifolds with one cusp each and fixed oriented peripheral bases. Suppose the unfilled volumes are equal. If the volumes of corresponding sufficiently long fillings are always ordered in one direction then the marked logarithmic peripheral germs coincide, and the filling volumes eventually agree. In particular if the germs differ, each strict inequality occurs on infinitely many primitive slopes.
+
+Write \(V_i(p,q)\) for the filled volumes. Assume \(V_2(p,q)\ge V_1(p,q)\) on all sufficiently long primitive slopes.
+
+\Needspace{90pt}\subsection{1. The shape already agrees}\label{volume-order-the-shape-already-agrees}
+
+Take bases with upper half-plane cusp shapes. Use \href{https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1016/0040-9383\%2885\%2990004-7/fulltext.pdf\#page=20}{Neumann--Zagier, Theorem 1A and (47), (52)--(56)}. The leading volume drop is \(\pi^2/Q_i(p,q)\) with \(Q_i=|p+q\tau_i|^2/\operatorname{Im}\tau_i\). For a primitive direction \((r,s)\) take \((p,q)=N(r,s)+w_0\) with \(\det((r,s),w_0)=1\). Multiplying the drop inequality by \(N^2\) and taking limits shows \(Q_2(r,s)\ge Q_1(r,s)\). By homogeneity and continuity this holds on the plane. Both positive definite forms have determinant one. In a basis making the first the identity the second has both eigenvalues at least one with product one, giving equality and a common shape \(\tau\). Equivalently, writing the two shapes as \(a+iy,b+iw\), test the inequality at \((1,0)\) and \((-b,1)\). This gives \(w\le y\) and \((a-b)^2+y^2\le wy\), hence equality.
+
+\Needspace{90pt}\subsection{2. The sign of the first differing coefficient}\label{volume-order-the-sign-of-the-first-differing-coefficient}
+
+Let \(v_i(u)=\tau u+O(u^3)\) be the odd holomorphic longitude logarithms as functions of the meridian logarithm in the conventions of (52). Let \(p u_i+qv_i(u_i)=2\pi i\). For \(q\ne0\), the exact formula (53) gives \[
+ V_i(p,q)-V_i(\infty)
+ =-\frac{\pi}{2q}\operatorname{Re}u_i+\operatorname{Im}f_i(u_i),
+ \qquad 4df_i=v_i\,du-u\,dv_i,\quad f_i(0)=0,
+\] where \(V_i(\infty)\) denotes the unfilled volume. Indeed \(\operatorname{Im}(u_i\overline{v_i})=-2\pi\operatorname{Re}(u_i)/q\).
+
+Suppose \(v_2-v_1=a u^m+O(u^{m+2})\) with \(a\ne0\), \(m\ge3\) odd. Fix a direction as above with \(s\ne0\) and put \(z=p+q\tau\) and \(h=2\pi i/z\). Here \(|q|\) and \(|z|\) are comparable to \(N\). The holonomy equations give \(u_i=h+O(N^{-3})\), since \(q/z\) stays bounded and \(u_i\to0\). Indeed \(u_i=h+O(|u_i|^3)\) first gives \(|u_i|\le2|h|\) and then the claimed error. Subtracting them and using the divided difference of \(v_2-\tau u\) of size \(O(N^{-2})\) gives \[
+ u_2-u_1=-\frac{q}{z}a h^m+O(N^{-m-2}).
+\] In the volume difference the linear term thus contributes \(\tfrac14\operatorname{Im}(a h^{m+1})+O(N^{-m-3})\). The change of argument of \(f_2\) costs \(O(N^{-m-3})\) since \(f_2'=O(u^3)\). Integrating the differential gives \((f_2-f_1)(u)=\frac{1-m}{4(m+1)}a u^{m+1}+O(u^{m+3})\). Consequently \[
+ V_2(p,q)-V_1(p,q)=\frac{1}{2(m+1)}\operatorname{Im}(a h^{m+1})+O(N^{-m-3}).
+\] After multiplication by \(N^{m+1}\) the limit takes both signs as \((r,s)\) varies. Indeed the arguments of \(r+s\tau\) for primitive directions with \(s\ne0\) are dense on the circle. The limit is strictly negative for some fixed direction, contradicting the assumed inequality. Equivalently, nonnegativity extends by positive scaling and continuity from a dense set of rays to \(\operatorname{Im}(a z^{m+1})\ge0\) for every complex \(z\). Taking an \((m+1)\)st root of \(-i/a\) contradicts this. The two germs coincide by holomorphicity. The small holonomy solutions are unique since the nonlinear part after division by \(z\) has derivative uniformly less than one on a sufficiently small disk. Thus (53) gives equality for every long primitive slope, including directions near the meridian.
+
+\Needspace{90pt}\subsection{3. Transfer of the compact arc}\label{volume-order-transfer-of-the-compact-arc}
+
+Now return to the \hyperref[note-regulator-volume]{volume transfer (\S\ref*{note-regulator-volume})}. Under (P), (R), identical reduced colors, a compact arc on a geometric conjugate for \(K\), and hyperbolicity of \(K'\) with equal unfilled volume, the result above applies. Each transferred representation on the long fillings of \(E'\) now attains the positive volume bound. It is conjugate to the marked oriented filling holonomy. In particular the projected peripheral holonomies match on every sufficiently long slope.
+
+Moreover \(K'\) inherits the compact arc hypothesis. Choose \(Z\) there to contain infinitely many matched compact pairs with distinct squared meridian traces, possible by the same finite-component argument. For this component, the closure of the second linear character image after transport is irreducible of positive dimension. It contains lifts on \(E'\) of the oriented projective filling holonomies. After conjugations the latter converge to complete holonomy, and the linear representations on \(E'\) have a convergent subsequence by choosing convergent lifts on finitely many generators and passing to fixed signs. The limiting lift is a smooth point on a unique curve by \href{https://arxiv.org/pdf/1001.2242\#page=3}{Menal-Ferrer--Porti, Theorems 0.3--0.4}. Hence the closure equals that curve. Transport back. The original infinitely many second compact characters on this conjugate are irreducible because the longitude is nontrivial and every reducible compact representation of a knot exterior is abelian.
+
+In particular, among hyperbolic knots sharing the entire colored sequence of a knot satisfying the arc hypothesis, the knots with the arc are exactly those attaining the least exterior volume. Indeed the comparison in the other direction applies whenever the second knot has the arc.
+
+This argument does not handle a comparator of strictly greater unfilled volume, and does not establish an isometry from equality of volumes.

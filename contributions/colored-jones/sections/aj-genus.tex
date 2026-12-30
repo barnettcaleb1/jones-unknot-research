@@ -1,0 +1,48 @@
+\papersection{The genus question}{The cyclotomic curve has unbounded genus}{aj-genus}
+\emph{Garoufalidis and Sun asked if the genus is always zero. In the normalization of their twist-knot formulas, the proposed answer is no. The meridian squared and the longitude, considered up to simultaneous inversion, retain the canonical projective character curve.}
+
+\Needspace{90pt}\subsection{1. Statement and conventions}\label{aj-genus-statement-and-conventions}
+
+Take the reduced colored Jones polynomial \(j_N\) in dimension \(N\) and write \[
+          j_N=\sum_{j=0}^{N-1} H_j(q)
+                  \prod_{b=1}^j (q^N+q^{-N}-q^b-q^{-b}).
+\] Let \(C(E_H,J)\) be the specialization at \(q=1\) of the primitive minimal recurrence for \(H_j\), with \(J=q^j\) and \(E_H\) the forward shift. We use the localization in \href{https://arxiv.org/pdf/math/0504305\#page=5}{Garoufalidis and Sun, §1.4 and Definition 1.2}. Clear denominators and divide out common coefficient factors before specialization. We work on the torus and take the geometric genus of each reduced component, that is, the genus of its smooth projective model. Only components with nonconstant \(J\) will matter.
+
+\textbf{Proposed theorem.} For the double twist knots \(J(4,2m)\), \(m\ge3\), there is a component of \(C=0\) birational over \(\mathbb C\) to the canonical \(\mathrm{PSL}_2\) character curve, hence of genus \(m-1\). The same birationality conclusion holds for a hyperbolic knot in \(S^3\) of positive canonical projective genus whenever the geometric peripheral component occurs in the specialized Jones recurrence. In particular the cyclotomic genera are unbounded.
+
+\textbf{Normalization matters.} \href{https://arxiv.org/pdf/math/0504305\#page=27}{Garoufalidis and Sun, §5.2, Question 5} is interpreted here with precisely the convention of \href{https://arxiv.org/pdf/0802.4074\#page=5}{their follow-up, §2(a)--(d), equations (3)--(4)}. There the paired undivided braces give the monic basis above, and they explicitly identify the recurrence with the earlier \(C\). In \href{https://msp.org/agt/2006/6-4/agt-v6-n4-p02-p.pdf\#page=4}{the earlier paper just after (2)} the printed braces include a division by \(q^{1/2}-q^{-1/2}\). Taken literally this replaces \(H_j\) by \((q^{1/2}-q^{-1/2})^{2j}H_j\). That rescaling is singular at \(q=1\).
+
+For a direct check take the trefoil convention \(j_2=q+q^3-q^4\). We get \[
+               H_1=(j_2-1)/(q^2+q^{-2}-q-q^{-1})=-q^2 .
+\] This is what their \href{https://arxiv.org/pdf/math/0504305\#page=29}{table, \(C_1=E+q^2Q\)} requires with \(H_0=1\). The other convention would give a different answer. We do not transport a zero set through the singular rescaling.
+
+\Needspace{90pt}\subsection{2. The quotient in recurrence coordinates}\label{aj-genus-the-quotient-in-recurrence-coordinates}
+
+Use \(x=M^2\) and \(l=L\). The \hyperref[note-aj-odd]{odd-color note, §1 (\S\ref*{note-aj-odd})} gives descent from the signed recurrence to equations in \((x,l)\) of the reduced sequence, and reflection. Thus \hyperref[note-aj-newton]{Newton transport (\S\ref*{note-aj-newton})} applies with \(p=1\). Its invariant coordinates are \[
+ k=x+x^{-1},\qquad J=(1+xl)/(x+l),\qquad
+ E_H^{-1}=k-J-J^{-1}.                                             \tag{1}
+\] They are invariant under simultaneous inversion. They separate its orbits generically because \(x\) solves \(x^2-kx+1=0\) and \(l=(xJ-1)/(x-J)\). Conversely \(k\) is recovered from \((E_H,J)\). This is the rational map \href{https://arxiv.org/pdf/math/0504305\#page=9}{of Garoufalidis and Sun (12)} with the shift inverted as for their opposite polynomial.
+
+For the cyclotomic sequence the forced points with varying \(J\) are precisely the zeros of \(C\) there. The valuation argument of \hyperref[note-aj-odd]{the odd-color argument (\S\ref*{note-aj-odd})} applies verbatim. Passing from \(\mathbb Q(q)\) to \(\mathbb Q(t)\) with \(q=t^4\) adds only scalar extensions of relations. The coefficients \(H_j\) belong to \(\mathbb Q(q)\), so separate a cleared relation in the basis \(1,t,t^2,t^3\). Evaluation at \(t=-1\) is unramified over \(q=1\). Tail rows can be made exact by clearing negative shifts and killing finitely many indices by factors \(J-q^b\), which have nonzero reduction at varying \(J\). Thus on the chart with \(x,J\) varying, \(J\ne0,1\), \(l\ne0\) and \(1-kJ+J^2\ne0\), (1) identifies precisely the recurrence support modulo inversion. The identical assertion for the classical peripheral support requires a separate hypothesis.
+
+\Needspace{90pt}\subsection{3. Why the genus is retained}\label{aj-genus-why-the-genus-is-retained}
+
+Let \(Y\) be the canonical projective character curve of the complement. By \href{https://arxiv.org/pdf/math/9802022\#page=14}{Dunfield, Theorem 3.1}, restriction to the boundary is birational onto its image. Here the hyperbolic complement has one cusp and the component contains a discrete faithful character. The generic character is irreducible. Projective representations of knot groups lift to \(\mathrm{SL}_2\), since the obstruction lies in \(H^2\) of the exterior with mod-two coefficients, which is zero. The exterior here is aspherical. Lifts differ by a sign on the meridian and agree on the preferred longitude by abelianization. See also \href{https://arxiv.org/pdf/0902.2195\#page=5}{Macasieb, Petersen and van Luijk, §2.1}.
+
+Choose the eigenvalues \((M,l)\) on a common eigenline of a peripheral lift. The generic ambiguity in \((x,l)\) is exactly simultaneous inversion. In particular we have a rational map from \(Y\) to the quotient of the \((x,l)\) torus by that involution. One can check rationality by adjoining a lift and eigenline over an algebraic closure of the function field. All choices give the same quotient point, which therefore descends in characteristic zero. The quotient point in turn determines the peripheral projective character. For example the squared trace on the slope \((a,b)\) is \[
+                   2+x^a l^{2b}+x^{-a}l^{-2b}.
+\] It follows from Dunfield's theorem that this quotient image is birational to \(Y\).
+
+If \(Y\) has positive genus, \(x\) varies. Indeed a locus of constant \(x\) gives only a rational peripheral image, parametrized by \(l\). The same argument excludes \(l=-x\) and every constant \(J\), since in each of these cases \(x\) parametrizes the image. A nonconstant map from a rational curve to a positive-genus curve is impossible by Riemann--Hurwitz. Finally \(1-kJ+J^2=0\) would require \(J=x\) or \(x^{-1}\) and hence \(x^2=1\) or an invalid longitude. Thus (1) is defined on the generic point and identifies this image birationally with its transform in \((E_H,J)\).
+
+The hypothesis on the geometric component places it on the specialized Jones recurrence. By §2 its transform lies on the cyclotomic recurrence. The latter has nonzero specialization by primitivity, so the image curve is an entire irreducible component. This proves the general statement.
+
+For \(J(4,2m)\) with \(m\ge3\) the two twist parameters are unequal, even, and have product greater than four. These are hyperbolic knots by \href{https://arxiv.org/pdf/0902.2195\#page=2}{Macasieb, Petersen and van Luijk, introduction}. Their Theorem 1.1(1) gives an irreducible projective curve of genus \[
+                    (4/2-1)(2m/2-1)=m-1 .
+\] \href{https://arxiv.org/pdf/1111.5258\#page=2}{Lê and Tran, Theorem 2(b)} gives AJ for these unequal double twists. Only inclusion of the geometric component is used. This finishes the proof. Taking \(m=3\) already gives genus two.
+
+\Needspace{90pt}\subsection{4. Another consequence for the proposed map}\label{aj-genus-another-consequence-for-the-proposed-map}
+
+The same calculation explains an obstruction to density in \href{https://arxiv.org/pdf/math/0504305\#page=27}{Garoufalidis and Sun, Question 4}. Use the negative-clasp examples of \href{https://arxiv.org/pdf/2611.24826v1\#page=2}{Li, Li and Sun, Theorem 1.1 and §§3.4, 7.4}, with torus companion. Their recurrence has an extra component with \[
+             J^2-kJ+k+3=0,\qquad J=(1+xl)/(l+x),
+\] coprime to the classical equation. On it \(k\) varies, \(J\) varies, \(1-kJ+J^2=-k-2\) does not vanish identically and the clearing locus \(l=-x\) is excluded generically. Therefore (1) puts this component on the opposite cyclotomic curve. A generic image point recovers the source up to simultaneous inversion in \((x,l)\), and up to meridian sign before squaring. Both preserve the classical peripheral set. Thus the classical set cannot dominate this component. This is a negative instance of the proposed density, conditional only on the cited result of Li, Li and Sun. It is compatible with their result that the exact AJ equality fails even after taking radicals.

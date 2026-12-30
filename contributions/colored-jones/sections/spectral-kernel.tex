@@ -1,0 +1,52 @@
+\papersection{Braid kernels and fixed ordinary polynomials}{Braid kernels from logarithmic growth}{spectral-kernel}
+A braid can act by a scalar and escape a growth test. Passing to the commutator subgroup of the pure braid group removes exactly the first-order ambiguity needed for the following result. We use the generic framed action \(\rho_j\) on the full tensor product with uniform color of dimension \(j\ge2\), or equivalently on the sum of all its multiplicity spaces.
+
+\Needspace{90pt}\subsection{1. A finite choice of closing braids}\label{spectral-kernel-a-finite-choice-of-closing-braids}
+
+Let \(g\in[P_s,P_s]\) on \(s\ge2\) strands. In this section \(P_s\) denotes the pure braid group. Form \[
+ C=\sigma_1^{k_1}\cdots\sigma_{s-1}^{k_{s-1}},
+ \qquad k_i\in\{-1,1,3,\ldots,2j-3\}.
+\] Each \(C\) has cycle permutation. Write \(K_n(C)\) for the knot obtained by closing \(Cg^n\).
+
+\textbf{Kernel test.} If \(\rho_j(g)=I\), each sequence \(J_j(K_n(C))\) is constant. Otherwise for at least one of these \(C\) there is \(a>0\) with \[
+                    m(J_j(K_n(C)))=a n+O(1),\qquad n\to+\infty.        \tag{1}
+\] For the ordinary polynomial \textbf{every} initial closure \(K_0(C)\) in this test is an unknot. Also for every fixed \(C\) the multiplicities of nonzero roots of the observed polynomials stay bounded even in (1).
+
+To prove this, recall the generic spectral argument for \hyperref[note-power-knots]{braid boxes (\S\ref*{note-power-knots})}. Projecting a parallel cable to the required color gives an invariant summand by naturality, regular at \(t=A=1\). The braid and its inverse have eigenvalues integral over the Laurent ring by the calculation for the whole cable. On pure braids the action at one is identity. The first derivative at one is additive under products of such matrices. Thus \[
+                   \rho_j(g)=I+O((t-1)^2).                           \tag{2}
+\] It follows that every eigenvalue \(\lambda\) equals \(1+O((t-1)^2)\) on every sheet. Subtract identity and divide by \((t-1)^2\) before taking eigenvalues to see the boundedness. A monomial eigenvalue is therefore one. If \(\rho_j(g)\ne I\), semisimplicity gives an eigenvalue other than one. By \hyperref[note-spectral-braids]{the spectral criterion (\S\ref*{note-spectral-braids})}, subsection 3, some conjugate has modulus different from one on a regular arc. The product of the conjugate moduli is one, so we can choose one of modulus greater than one.
+
+Let \(E\) be its spectral projection. The categorical trace of \(E\) is nonzero. In the decomposition by total label it is the sum of the quantum dimensions times the corresponding ordinary ranks. At one all the dimensions have the same sign, since the labels have a common parity, and at least one rank is positive. This argument specializes the trace formula and does not require the projection to be regular at one.
+
+The span of the \(\rho_j(C)\) contains identity. Indeed the local crossing \(R\) has \(j\) nonzero eigenvalues with distinct squares by the ribbon formula. Interpolate \(R\) as a polynomial in \(R^2\) of degree at most \(j-1\), then multiply by \(R^{-1}\). This puts \(I\) in the span of the specified odd powers at each position. Multiply in the indicated order. Hence some \(C\) has \(\operatorname{Tr}_q(\rho_j(C)E)\ne0\). Combine equal eigenvalues and discard the terms with identically zero trace coefficient. The selected term remains. Among the remaining terms there are no vanishing subsums for large \(n\). Indeed the different eigenvalues have nonconstant ratios since they all specialize to one, so their exponent vectors separate. Apply subsection 3 of \hyperref[note-spectral-growth]{the cancellation argument (\S\ref*{note-spectral-growth})} to each possible subsum along any putative infinite sequence of zeros. Thus the coefficient of the eigenvalue is visible and (1) follows by integrating the maximum over the surviving spectra. The writhe normalization is independent of \(n\), and dividing by a fixed dimension does not change the slope. The constant case follows from the same trace formula. At \(j=2\) the two powers are \(-1,1\), so the initial braid destabilizes one strand at a time. The multiplicity assertion follows from \hyperref[note-multiplicity-cost]{the divisor estimate (\S\ref*{note-multiplicity-cost})}.
+
+\Needspace{90pt}\subsection{2. Keeping one polynomial fixed}\label{spectral-kernel-keeping-one-polynomial-fixed}
+
+Let \(S\) be an actual \(s\)-strand string link, with no closed component and the identity matching from bottom to top. Let \(S_j\) be its endomorphism in color \(j\), and close \[
+                         C g^n S g^{-n}                             \tag{3}
+\] for any fixed braid \(C\) with cycle permutation. The following conditions are equivalent for each \(j\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(S_j\) commutes with \(\rho_j(g)\).
+\item
+  For every such \(C\), the entire color \(j\) polynomial of (3) is constant in \(n\).
+\item
+  For every such \(C\), its logarithmic Mahler measure is bounded for \(n\ge0\).
+\end{enumerate}
+
+One only needs to test a finite spanning set of closing braids here. We do not assert that the short list from subsection 1 spans the full matrix algebra.
+
+Here are details of the span. The pure braid image spans the direct sum of endomorphism algebras on the multiplicity spaces. Indeed at \(t=1\) the limits of pure braid differences from identity divided by \(t-1\) give the pairwise spin dot products up to a nonzero factor and addition of scalars, by the channel eigenvalues of a crossing squared and permutation of the strands. Prefix Casimirs separate every successive spin path, including its last spin. For a fixed last spin the path projections and neighboring dot products generate the matrix units by \hyperref[note-open-spin]{the four-spin argument (\S\ref*{note-open-spin})}, subsection 3. In this application keep the last spin fixed instead of zero. All intermediate spins have prescribed parity modulo one, the coordinatewise maximum still gives an admissible path, and increasing by one connects the paths exactly as there. Equivalently append the dual of the fixed final spin and close to the singlet. All moves are at intermediate vertices before the final spin. Lifting these products of first differences gives full rank by a nonzero minor at one. They lie in the generic linear span since products of pure braids are pure. Multiplying by one fixed cycle braid proves the claim for closing braids. The trace pairing on the direct sum is nondegenerate by its nonzero block weights.
+
+The first two implications follow by cancellation and the fixed writhe. If the commutator is nonzero, some component \(E_\lambda S_j E_\mu\) for \(\lambda\ne\mu\) is nonzero. Group all components having the same quotient \(\lambda/\mu\). Their sum is still nonzero since multiplying on either side by the projections separates them. The span argument provides a fixed \(C\) with nonzero trace against that sum. Equation (2) also holds for the eigenvalue ratios, so this nonconstant quotient cannot be a monomial. The argument for (1) now gives positive linear growth. This proves the equivalence.
+
+In particular an ordinary commutation and a failure of commutation in color three would produce unbounded third-color logarithmic measure at \textbf{one fixed ordinary polynomial}. Such an example would refute a uniform estimate valid on every ordinary fiber. It would leave the possibility of a bound on some other fiber. We have no such realization, and choosing \(C\) by the span argument does not prescribe its ordinary answer.
+
+\Needspace{90pt}\subsection{3. A limitation of a two-smoothing construction}\label{spectral-kernel-a-limitation-of-a-two-smoothing-construction}
+
+One approach on three strands would prescribe the two smoothings of one crossing in a tangle to be the identity braid and a braid with hyperbolic modular action. This particular prescription is impossible. In the double cover branched over the strands, a braid gives a once-punctured torus times an interval, marked on the two faces. The two possible fillings over the smoothing ball are solid tori since the branch tangles there are trivial. Remove that torus to get the common manifold \(X\). In rational first homology the map from \(X\) to either filling is surjective with kernel spanned by at most one element, the filling slope, by Mayer--Vietoris.
+
+Identify the two punctured torus faces using the identity filling. The two inclusions of their first homology into \(H_1(X;\mathbb Q)\) have difference of rank at most one, since the difference vanishes in the identity filling. It has rank at most one in the braid filling as well. Both inclusions there are isomorphisms onto first homology. Thus the induced transition matrix \(B\) satisfies \(\operatorname{rank}(B-I)\le1\). The two lifts of a marking differ by the deck involution, acting by minus identity, so either lift of a hyperbolic matrix contradicts this test. This only excludes the specified pair of braid smoothings. It gives no general restriction to scalar commutants for string links.

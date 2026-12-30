@@ -1,0 +1,102 @@
+\papersection{The new matrix in each color}{Why the closure sees a new matrix in every color}{joint-trace}
+\emph{We need one factor whose size is exactly the color and which can be changed without moving any smaller factor. Two classical angular momentum operators supply the generators.}
+
+\Needspace{90pt}\subsection{1. Where the size comes from}\label{joint-trace-where-the-size-comes-from}
+
+Keep \(x=\sigma_1^2\), \(y=\sigma_2^2\), \(\pi=\sigma_1\sigma_2\) and \(K_u=\widehat{\pi u}\). Write \(J_d(K;t)\) for the zero-framed reduced Jones polynomial in dimension \(d\), normalized to one on the unknot, with \(J_2=V\) and \(t=A^{-4}\). Use the framed crossing \(A1+A^{-1}e_i\) with circle \(\delta=-A^2-A^{-2}\). Work first over \(\mathbb Q(A)\).
+
+Set \(r=d-1\) and \(j=r/2\). Put the Jones--Wenzl projection of label \(r\) on each of the three \(r\)-strand cables. In spin notation this puts spin \(j\) at each site. The pair of sites 1 and 2 can be in spin \(l=0,1,\ldots,r\). At a given total spin \(s\), the admissible \(l\) satisfy \[
+                  |s-j|\le l\le \min(r,s+j).
+\] Here \(s-j\) is integral. Each admissible \(l\) labels one basis vector. Thus \(s=j\) is the only block of multiplicity \(d\), all others having multiplicity strictly smaller. In particular nothing grows exponentially in this argument. We will call the \(s=j\) block the distinguished block.
+
+Write \(M_s\) for the framed braid matrices. The closed reduced invariant has the form \[
+ J_d(K_u;t)=\theta_r^{-w(\pi u)}
+   \sum_s \frac{\Delta_{2s}}{\Delta_r}\,
+   \operatorname{Tr}(M_s(\pi)M_s(u)),\qquad
+ \theta_b=(-1)^b A^{b(b+2)},\quad
+ \Delta_b=(-1)^b\frac{A^{2b+2}-A^{-2b-2}}{A^2-A^{-2}}.
+\] Here \(w\) is the exponent sum. In particular the coefficient inside the sum at \(s=j\) is one. These are the usual fusion and ribbon rules. See \href{https://msp.org/pjm/1994/164-2/pjm-v164-n2-p07-p.pdf\#page=5}{Masbaum and Vogel, 1994}. The trace weight follows by closing a diagonal matrix unit, which leaves the simple loop of label \(2s\). An off-diagonal unit has zero trace by cyclicity. The twist follows by taking the \(b\) individual curls and the \(b(b-1)\) crossings on the top projector. Every turnback on that projector vanishes. The squared crossing of two bundles in channel \(l\) consequently acts by \[
+            \theta_{2l}/\theta_r^2=A^{e_l},
+          \qquad e_l=4l(l+1)-2r(r+2).
+\]
+
+The block spaces and channel projectors can be taken rational and regular at \(A=1\). Here are details to separate this assertion from any diagonalization at a point where all squared crossings coincide. The Jones--Wenzl recursion only divides by quantum dimensions, nonzero at one. Use the crossingless diagrams between cables projected on each end. At one these are the classical intertwiners by Schur--Weyl duality, as explained in \hyperref[note-power-knots]{the three-strand conventions (\S\ref*{note-power-knots})}. The ranks of the idempotent cuts of the diagram spaces are constant near one by their traces. The elementary trivalent map for an admissible triple joins the prescribed numbers of pairs of strands between the three projectors. At one it is nonzero, since its polynomial on three symmetric powers is, up to sign, a product of powers of the three determinant brackets. Composing these intertwiners in a tree gives the classical pair-channel basis at one. Independence persists by a nonzero minor. Changing the tree to use sites 2 and 3 is therefore also regular at one. This gives the claimed regular projectors and the specialized classical operators used below.
+
+For background, the three-site centralizers and the two pair Casimirs are standard in \href{https://arxiv.org/abs/2206.11150v1}{Crampé and collaborators, Askey--Wilson braid algebra and centralizer}. Compare also \href{https://arxiv.org/abs/0909.1881v1}{Kuperberg on Zariski density of Jones braid representations}. Below we give the density argument for the particular pure, equally colored three-site action we use.
+
+\Needspace{90pt}\subsection{2. A two-variable calculation at the classical point}\label{joint-trace-a-two-variable-calculation-at-the-classical-point}
+
+By self-duality the distinguished multiplicity space at one can be realized as the \(\mathrm{SL}_2\)-invariants on four symmetric powers of degree \(r\). With columns \((x_i,y_i)\) put \[
+ [ij]=x_i y_j-y_i x_j,\qquad U=[12][34],\quad W=[14][23].
+\] The \(r+1\) vectors \(b_i=U^i W^{r-i}\) form a basis. Independence follows since \(U/W\) is nonconstant, and the dimension is \(r+1\) by §1. Write \(D_{ab}=x_a\partial_{x_b}+y_a\partial_{y_b}\) and \(T_{ab}=D_{ab}D_{ba}\). On two equal powers \(T_{ab}\) is scalar \(l(l+1)\) in spin \(l\). It commutes with the simultaneous group action and on the highest vector \([ab]^{r-l}x_a^l x_b^l\) the two differentiations give factors \(l\) and \(l+1\). It is self-adjoint in the polynomial inner product with orthogonal monomials of squared norms the products of their exponent factorials.
+
+The two operators act as \[
+ \begin{aligned}
+ T_{12} b_i&=(r-i)(r-i+1)b_i+(r-i)^2 b_{i+1},\\
+ T_{23} b_i&=i(i+1)b_i+i^2 b_{i-1},
+ \end{aligned}
+\] with absent terms omitted. Indeed \(D_{12},D_{21}\) kill \(U\), while \(T_{12} W=2W+U\) and \((D_{12}W)(D_{21}W)=W(U+W)\) by \([13][24]=U+W\). Interchanging columns 1 and 3 exchanges \(U,W\) with a common minus sign. Also \(T_{32}=T_{23}\) here, since the commutator of \(D_{32}\) and \(D_{23}\) is a difference of Euler operators on equal degrees.
+
+Since the first diagonal has distinct values, choose eigenvectors \(f_i=b_i+\sum_{k>i} c_{ik}b_k\). These form an orthogonal basis. The second operator takes \(f_i\) into the span of the \(f_k\) with \(k\ge i-1\), with coefficient \(i^2\) at \(i-1\) for \(i>0\). Self-adjointness then gives an irreducible tridiagonal matrix, with every edge present in both directions.
+
+\textbf{Consequence.} The traceless parts of \(T_{12}\) and \(T_{23}\) generate \(\mathfrak{sl}_d\). In the adjoint action of the first on the second, the off-diagonal weights in use are precisely \(\pm2,\pm4,\ldots,\pm2r\). Interpolate on these distinct numbers and zero to isolate each adjacent matrix unit. Commutators give the rest of the traceless algebra. Differences between nonadjacent eigenvalues may coincide with these weights. Tridiagonality is the reason the coincidences cause no problem.
+
+\Needspace{90pt}\subsection{3. One arithmetic evaluation in each color}\label{joint-trace-one-arithmetic-evaluation-in-each-color}
+
+For \(d\ge3\) choose a positive rational \(a_d=b^d\) with \(b\) rational, sufficiently close to one and distinct from it. On the distinguished block specialize \(A=a_d\). Multiply each of the two generator matrices by \(b^{-\sum_l e_l}\) to obtain determinant one. The group \(F\) is free, so this defines a representation. The scalar disappears on the commutator subgroup.
+
+The Zariski closure of the powers of each normalized generator contains the torus obtained by keeping its eigenprojectors fixed and varying \(b\) in the eigenvalues \(b^{d e_l-\sum e_k}\). Indeed the powers of the chosen \(b\) are Zariski dense in the multiplicative group. Thus the Lie algebra contains the corresponding two exponent operators. Their limits as \(a_d\) tends to one are \(4d\) times the traceless parts in §2. The full-rank minor of a finite list of Lie words stays nonzero near one. Consequently the closure is all of \(\mathrm{SL}_d\) by dimension and connectedness. We fix one such rational choice per \(d\).
+
+Now use \href{https://weisfeiler.com/boris/papers/1984-plms.pdf\#page=2}{Matthews, Vaserstein and Weisfeiler, Congruence properties of Zariski-dense subgroups I, main theorem, p.~515}. Our group is finitely generated, Zariski dense, and the ambient rational group is connected, simply connected and absolutely almost simple. Its reductions are onto \(\mathrm{SL}_d(\mathbb F_p)\) for every sufficiently large prime \(p\). Remove also primes at most \(d\), primes dividing numerator or denominator of \(b\), and primes spoiling the finitely many changes of basis, inverse matrices, trace weights or normalizations. Call the remaining cofinite set \(P_d\).
+
+At any finite list of distinct primes in \(P_d\), the joint image is the full product. To see this inductively, a nontrivial common quotient of one factor and the earlier product would retain a \(p\)-subgroup of class \(d-1\) from the new factor. In the earlier product all \(p\)-subgroups are abelian by the cross-characteristic argument of \hyperref[note-joint-context]{the preceding section, §3 (\S\ref*{note-joint-context})}. Since \(d\ge3\) this is impossible.
+
+\Needspace{90pt}\subsection{4. Reading the large factor}\label{joint-trace-reading-the-large-factor}
+
+Let \(v\) be any current word. Append a commutator word \(u\) that acts trivially in every smaller spin block at the specified primes. By \hyperref[note-joint-context]{the independence lemma (\S\ref*{note-joint-context})}, the distinguished block of \(u\) can still be prescribed arbitrarily in each of the special linear groups. In the same operation we can fix any finite list of measurements of identity degree below \(d\) with finite target rings, each factoring through a finite quotient of the word group. For a block we keep the group image in the full matrix algebra, which satisfies the required standard identity. At any requested lower central depth \(D\) we take \(u\in\gamma_{\max(2,D)}F\), so the exponent sum is zero.
+
+The smaller terms in §1 and the writhe correction are now fixed. In the distinguished trace we can vary \[
+                        M_j(\pi v)g_p,
+                     \qquad g_p\in\mathrm{SL}_d(\mathbb F_p).
+\] The actual matrices on the commutator subgroup are the determinant-normalized ones, and the multiplier on the left is invertible. The displayed matrices therefore range over all matrices with a fixed nonzero determinant. Companion matrices of monic degree-\(d\) polynomials with fixed constant term realize every trace. After the fixed nonzero scalar and fixed additive term, the reduced knot value is still arbitrary.
+
+This last step uses the actual closure. Density of an open braid representation alone would not give scalar independence.
+
+\Needspace{90pt}\subsection{5. Prescribing both mirror values}\label{joint-trace-prescribing-both-mirror-values}
+
+We can prescribe an arbitrary \textbf{pair} of residues at each chosen prime, for the knot and its mirror, subject to the same constraints of identity degree below \(d\). Shrink \(P_d\) by finitely many primes as necessary.
+
+In the fusion summand of total label \(2s\), reflect a morphism from that simple object to the three bundles in a horizontal plane. Compose with a second such morphism to obtain a scalar endomorphism of the simple object. This gives a bilinear form. It is nonsingular at one by the classical adjoint pairing of \hyperref[note-power-knots]{the matching algebra (\S\ref*{note-power-knots})}, up to an overall sign from the cup convention. Equivalently, the two tree bases and their upside-down dual trees have a diagonal pairing with nonzero classical bubbles. Thus the form stays nonsingular for the rational specialization chosen sufficiently close to one and at all remaining primes. The two adjacent positive braid generators are self-adjoint for this form. As planar matching operators they are fixed by reversal of the stacking direction with coefficients unchanged. In particular the cabling of a crossing is fixed since reversing the list of elementary crossings gives another reduced word for the same involutive bundle interchange.
+
+At this same value of \(A\) the mirror replaces each generator in order by its inverse. The resulting matrix is the adjoint of the inverse of the original word matrix. Its trace is therefore the trace of that inverse. The twist exponent changes sign, and every smaller block remains fixed for the mirror as well. Denote the new distinguished matrix by \(Z\) and its fixed determinant by \(D\). In \(\det(XI-Z)\) the coefficients of \(X^{d-1}\) and \(X\) are \[
+        -\operatorname{Tr}(Z),\qquad
+        (-1)^{d-1}D\operatorname{Tr}(Z^{-1}).
+\] These are distinct positions when \(d\ge3\). Prescribe them independently and keep the constant coefficient \((-1)^dD\). The companion matrix argument in subsection 4 realizes both prescribed traces. The identity \(J_d(-K;t)=J_d(K;t^{-1})\) uses the reverse mirror \(-K\), with reversal harmless by self-duality. Thus the two tests can equivalently be taken at reciprocal arguments.
+
+\Needspace{90pt}\subsection{6. Why the scalar hypotheses hold}\label{joint-trace-why-the-scalar-hypotheses-hold}
+
+Every \(J_c(K_u;t)\) has \hyperref[note-joint-context]{identity degree (\S\ref*{note-joint-context})} at most \(c\) by the block formula, incorporating writhe as a multiplicative scalar. Multilinearity gives the same identity in the integral Laurent ring, so it specializes even at singular parameters. This also covers the reciprocal argument.
+
+At a unit of any finite commutative ring this measurement factors through a finite group. Adjoin a fourth root \(A\) of \(t^{-1}\) if needed by a monic relation, giving a free extension. Let \(M\) be the characteristic and \(k\) the order of \(A\). Use the parallel expansion and cancellation of \hyperref[note-power-knots]{the finite test argument (\S\ref*{note-power-knots})} over \[
+       (\mathbb Z/M)[A^{\pm1}]/\big((A^k-1)\Delta_{c-1}\big).
+\] The writhe factor and the invertible matrices of the unprojected parallel braids take values in finite groups. These determine the unreduced value there since each parallel cable closes after the same fixed initial braid. Cancel the dimension in the Laurent ring before specializing, exactly as in that argument. The finite group image therefore determines the reduced value everywhere claimed.
+
+This proves exact identity degree \(d\) for \(d\ge3\). Otherwise a color-\(d\) test at a single good prime could itself be frozen among the lower measurements in subsection 4, contradicting arbitrary prescription. In dimension two the difference of \(xy\) and \(yx\) in the framed algebra is \((1-A^{-4})^2(e_1e_2-e_2e_1)\). Closing after \(\pi\) gives \[
+       V_{K_{xy}}-V_{K_{yx}}
+       =(-A^3)^{-6}(1-A^{-4})^2 A^{-2}(1-\delta^2)\ne0.
+\] In fact the normalized closures of \(e_1e_2\) and \(e_2e_1\) are both one. The linear terms of \(\pi\) cancel in the difference, and its \(e_1e_2\) term leaves \(e_1e_2-e_1^2\). Thus degree one fails. The constant first color has degree one by definition.
+
+\Needspace{90pt}\subsection{7. Arbitrary precision at the chosen primes}\label{joint-trace-arbitrary-precision-at-the-chosen-primes}
+
+All prescriptions in subsections 4 and 5 hold in \(\mathbb Z/p^e\) at every \(e\ge1\), with a separate precision for each prime. Take the remaining primes at least five and exclude \(a_d^8=1\bmod p\) so the reciprocal arguments are distinct. We give the group argument since the nilpotence class of a congruence kernel can grow with the precision.
+
+Write \(\Gamma\) for the determinant-one image of \(F\) at our fixed rational point. Given an off-diagonal matrix unit \(E\), surjectivity modulo \(p\) supplies a member \(I+E+pL\) over \(\mathbb Z_{(p)}\). Its \(p\)th power is \(I+pE\) modulo \(p^2\). Indeed the terms using one \(pL\) contribute \(p\) times \[
+       \sum_{i=0}^{p-1}(I+iE)L(I+(p-1-i)E),
+\] zero modulo \(p\) inside the sum since the powers of \(i\) through degree two sum to zero there. Products add first corrections. Conjugating \(E_{ij}\) by \(I+E_{ji}\) gives \(E_{ij}+E_{jj}-E_{ii}-E_{ji}\). Lift the conjugator to obtain all traceless corrections. For \(k\ge1\) the \(p\)th power takes \(I+p^k L\) to \(I+p^{k+1}L\) modulo \(p^{k+2}\). This gives every traceless correction in every successive layer. These are the only corrections required by the determinant equation. Hence the image is full at each prime power by induction.
+
+For \(d\ge3\), \(\mathrm{SL}_d(\mathbb Z/p^e)\) is perfect. A unit pivot exists in a primitive column over this local ring. Row additions, signed row swaps and diagonal pairs \(\operatorname{diag}(u,u^{-1})\) reduce to the identity. For the last two operations use \[
+ (I+uE_{12})(I-u^{-1}E_{21})(I+uE_{12})
+      =\begin{pmatrix}0&u\\-u^{-1}&0\end{pmatrix}
+\] on two rows and multiply by the corresponding matrix at \(-1\) to get the diagonal. Every elementary matrix is a commutator using a third index.
+
+The congruence kernel of reduction to the field is solvable by its successive layers. In a common nontrivial quotient in the Goursat argument, kill the images of the solvable kernels from \textbf{both} sides. Their product is solvable and normal, so the perfect quotient still has nontrivial image. The contradiction over fields applies as before. This proves joint surjectivity at distinct primes and independence from smaller measurements, even with finite rings of unrelated characteristic on the smaller side. The closure calculation needs only invertible trace multipliers, an invertible Gram matrix and companion matrices of fixed unit determinant. All are available over these local rings. In particular the two independently specified values can be zero divisors.

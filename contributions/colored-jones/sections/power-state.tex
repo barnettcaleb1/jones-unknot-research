@@ -1,0 +1,78 @@
+\papersection{State surfaces}{A finite reduction from a state surface}{power-state}
+\emph{The diagram need not be specified in advance. The number of independent cycles in a smoothing graph suffices to give a finite decision problem for the implication from color two to color three. A second consequence is a bound on the contact order of any nonidentity ordinary polynomial with one. The four-color theorem enters the estimate.}
+
+\Needspace{90pt}\subsection{1. The geometric bound}\label{power-state-the-geometric-bound}
+
+Choose either planar smoothing at each crossing of a knot diagram on the sphere. For the resulting state \(\sigma\), draw its \(k\) circles and a short marker across each of the \(s\) smoothing sites. The abstract graph \(G\) has one vertex per circle and one edge per marker. It is connected, allowing loops and multiple edges. Put \[
+       D(\sigma)=s+1-k,\qquad
+       d(K)=\min_{\text{diagrams and states of }K}D(\sigma).
+\] The first number is the cycle rank of \(G\) and the first Betti number of the surface obtained by capping the circles with disks and adding the crossing bands. We allow both orientable and nonorientable surfaces of this form. In particular \(d(K)\le 2g_{\rm can}(K)\) by taking Seifert smoothings in a diagram attaining the canonical genus. The minimum is over state surfaces, with no identification with unrestricted spanning surfaces. For related settings compare \href{https://arxiv.org/pdf/0907.1038v1\#page=14}{Stoimenow, Theorem 2.9 and the generator description} and \href{https://arxiv.org/abs/1408.4493v3}{Kalfagianni and Lee on crosscap numbers}.
+
+\Needspace{58pt}\textbf{Theorem.} For each nonnegative \(d\) it is decidable whether there exists a knot with \(d(K)\le d\), \(J_2=1\) and \(J_3\ne1\) as Laurent polynomials. For such a bounded class, finitely many colors to finite Taylor order determine agreement of complete colored sequences between two knots in the class. The decision assertion concerns the first two nonconstant colors and does not require finding the all-color cutoff.
+
+For an individual state of rank \(D\), if \(V_K\ne1\), then at any \(a\in\mathbb C^\times\), \[
+       \operatorname{ord}_a(V_K-1)
+         \ \le\ D+\frac{(1+3D/2)4^D+3(1+D)2^D+2}{6}-D\,{\bf1}_{a=-1}.                    \tag{1}
+\] This includes the ordinary point \(a=1\). The \hyperref[note-aj-gonality]{genus-one construction (\S\ref*{note-aj-gonality})} shows why a bound at one in terms of ordinary Seifert genus would fail.
+
+\Needspace{90pt}\subsection{2. Compression to two-strand twists}\label{power-state-compression-to-two-strand-twists}
+
+\textbf{Lemma.} The class \(d(K)\le d\) is exactly the knot outputs of a finite, constructible list of planar wirings with at most \(\max(1,3d-3)\) integer two-strand twist boxes and no other crossings, including the crossingless unknot. Each wiring has all-turnback rank at most \(d\). The integer lengths can have either sign or be zero.
+
+Initially put a box at each crossing, with its axis chosen to make the chosen smoothing the turnback \(e\) rather than the straight pair \(I\). The graph is read from the turnback circles. Remove bridges first. At a bridge, the circles and other markers on the two sides of the deleted marker form disjoint connected sets. A simple loop through the crossing separates the two sides and meets the projection nowhere else. For instance take the boundary facing the other set of a small regular neighborhood of one set, and slide its intersection with the marker to the crossing. Thus the crossing is nugatory. Untwist it by turning over the tangle on one side about an axis in the projection plane bisecting the segment between its two attachment points. Interchange those points by the half-turn that undoes the crossing in the neck. This reflects the projection of the tangle and switches its internal crossings. Carry the internal smoothings along. The two old circles at the bridge join into one and the other circles persist. This reduces \(s\) and \(k\) by one and preserves \(D\). Iterate until the graph is bridgeless or only a circle remains.
+
+At a degree-two vertex with distinct incident edges the two markers must lie on the same side of its circle. Otherwise no path could join their far ends avoiding the vertex, by the Jordan curve theorem. Such a path exists since the edges are not bridges. Nothing lies on the opposite side by connectedness. Undoing the two smoothings therefore exhibits an empty bigon between the crossings. A path with degree-two internal vertices is a row of two-strand crossings, and its braid word reduces to a single integer power. At an internal crossing successive bigons use the opposite turnback arcs. Replacing that row by a single marked box suppresses the internal vertices of the path, preserving cycle rank even when its signed power is zero.
+
+If the entire graph is a cycle, open the row at one vertex and retain a single box with its outside connections. This includes the one-loop case. Otherwise every remaining vertex has degree at least three. With \(s'\) edges and \(k'\) vertices we have \(3k'\le2s'\) and \(s'-k'+1=D\), giving \(s'\le3D-3\). There are only finitely many planar wirings of bounded size, constructible by pairing ends and retaining spherical embeddings with their marked axes.
+
+Conversely a nonempty twist of length \(m\) replaces one slot by \(|m|\) crossings and adds \(|m|-1\) interior circles in the turnback state. An empty slot removes one marker and changes the smoothing to \(I\), decreasing the circle count by at most one. Thus no assignment increases the rank. This proves the lemma. The assertion on whole sequences now follows by taking the maximum of the \hyperref[note-power-knots]{uniform determination bounds (\S\ref*{note-power-knots})} over pairs of wirings.
+
+\Needspace{90pt}\subsection{3. A finite decision without a degree cutoff}\label{power-state-a-finite-decision-without-a-degree-cutoff}
+
+Use \(t=A^{-4}\) again. Fix a wiring with \(s\) slots and \(k\) turnback circles. For lengths \(m_i\) let \(n=\sum m_i\) over those slots where the strands are oriented parallel, with local positive half twist of positive sign for parallel strands. Fix the parities first. This fixes connectivity and the orientation data up to simultaneous reversal. For \(Y\) a subset of the slots let \(k(Y)\) count circles after using \(I\) on \(Y\) and \(e\) elsewhere. Put \(m(X)=\sum_{i\in X}m_i\).
+
+The twist-bracket expansion of \href{https://arxiv.org/pdf/math/0605631v3\#page=3}{Champanerkar and Kofman, Proposition 2.1} can be written \[
+ \begin{aligned}
+ t^{-3n/2}\delta^D V_K(t)
+      &=\sum_X (-t)^{-m(X)}G_X(t),\\
+ G_X(t)&=\sum_{Y\subseteq X}(-1)^{|X|-|Y|}
+                            \delta^{|Y|+k(Y)-k}.
+ \end{aligned} \tag{2}
+\] Indeed \(\delta(AI+A^{-1}e)^m=A^m(\delta I-e+(-t)^m e)\) by \(e^2=\delta e\). Choose \(\delta I-e\) in \(X\) and then \(\delta I\) in \(Y\). Use bracket one on a single circle and writhe \(2n-\sum_i m_i\). The half powers in (2) can be handled in the variable \(t^{1/2}\).
+
+Subtract \(t^{-3n/2}\delta^D\) on the right. Expand each fixed coefficient as monomials. Their scalar coefficients are fixed integers and their exponents are integral affine in the parameters in the square root variable. List all partitions of the terms for which the sum of the coefficients within each part is zero. In each part impose equality of the exponents. Smith normal form gives finitely many affine integer lattices, whose union is exactly the ordinary identity set. Coincidences between different parts do no harm.
+
+On one such lattice evaluate the unreduced difference in dimension three. It is a finite sum of contractions of matrix powers with affine exponents, by \hyperref[note-power-knots]{the cabling calculation (\S\ref*{note-power-knots})}. By taking tensor products over the variable slots and a direct sum over the terms this becomes \[
+                    \lambda\big(M_1^{x_1}\cdots M_b^{x_b}v\big)
+\] with commuting invertible matrices over \(\mathbb Q(A)\) of some common size \(r\). Indeed on each factor all the parameter steps are powers of the same matrix. Matrix entries can be treated as vectors by left multiplication on the matrix space. By Cayley-Hamilton and invertibility, all integer powers lie in the span of the first \(r\) nonnegative powers. Thus vanishing on \(0\le x_i<r\) is sufficient for identical vanishing. This is a finite procedure for the implication, with no claim that its cost makes direct implementation attractive. It does not decide recognition of the unknot on the all-color fiber.
+
+\Needspace{90pt}\subsection{4. Bounding contact by coloring faces}\label{power-state-bounding-contact-by-coloring-faces}
+
+For (1) we may use the original state, with one slot per crossing. Write \(\beta(X)\) for the cycle rank of the subgraph on \(X\). The exponent of \(\delta\) in (2) is even and lies between zero and \(2\beta(Y)\). Switching the edges of a spanning forest first joins different circles each time. Every remaining switch increases the exponent by zero or two. Hence the Laurent support of \(G_X\) in \(t\) lies in \([-\beta(X),\beta(X)]\). Also \(G_X=0\) if \(X\) has a bridge. Pair a subset missing that bridge with the subset including it. The switch necessarily joins two circles, leaving the exponent unchanged and reversing the sign.
+
+The graph \(G\) is planar as an abstract graph. Cut the sphere along the state circles. In each region collapse each boundary component to a vertex to obtain a plane graph with the markers as edges. These graphs are glued at single vertices along the tree dual to the circles. Such vertex identifications preserve abstract planarity, even though the cyclic orders read from the state need not be the plane orders.
+
+Every bridgeless \(X\) is a union of two binary cycles of \(G\), where cycles may be disconnected or empty. Embed \(X\) in the plane and apply the \href{https://www.sciencedirect.com/science/article/pii/S0095895697917500}{four-color theorem} to its loopless dual. Label the faces by \(\mathbb F_2^2\). The difference across each edge is nonzero and the differences sum to zero around every vertex, counting both incidences of a loop. The two coordinate functions extended by zero outside \(X\) are the required cycles.
+
+Fix a spanning tree of \(G\). The \(D\) complementary edges give independent binary coordinates on the cycle space. Each coordinate appears in exactly half of its \(2^D\) vectors. Select one ordered pair representing each possible support \(X\). This selection is injective, and \(\beta(X)\) is at most the number of complementary edges in its union. Each coordinate occurs in three quarters of all ordered pairs for \(D>0\), giving \[
+        \sum_{X\ {\rm bridgeless}}(2\beta(X)+1)
+                   \le (1+3D/2)4^D .
+\] For \(D=0\) the empty support alone gives the bound.
+
+For a sharper count let \(w(X)\) be one plus twice the number of complementary edges in \(X\), so \(w(X)\ge 2\beta(X)+1\). Every union of two cycles is bridgeless. Count each union with multiplicity, adding three copies of every single cycle and two extra copies of the empty set. Every bridgeless support now occurs at least six times. In fact the empty set gets \(1+3+2\) copies. A nonempty binary cycle \(x\) has the pairs \((x,0),(0,x),(x,x)\) and three single copies. A support which is not a cycle requires an independent pair \(x,y\). The six ordered pairs of distinct members of \(\{x,y,x+y\}\) have the same union, since the third member is the binary sum of the other two. Thus \[
+ 6\sum_{X\ {\rm bridgeless}}(2\beta(X)+1)
+       \le (1+3D/2)4^D+3(1+D)2^D+2 .
+\] Here the single-cycle contribution uses the half-frequency of each complementary edge.
+
+Subtraction of the target in (2) adds at most \(D+1\) terms. A nonzero Laurent sum of \(M\) distinct monomials has multiplicity at most \(M-1\) at any nonzero point. Apply successive Euler derivatives and the Vandermonde determinant on the exponents. The same proof works on a local square root branch. Since \(\delta\) has a simple zero at \(t=-1\) and no other nonzero zero, removing the prefactor gives (1).
+
+\Needspace{90pt}\subsection{5. Precision and geometry}\label{power-state-precision-and-geometry}
+
+The same compression bounds coefficientwise divisibility. Take the reduced wiring from the lemma with \(s\le \max(1,3d-3)\), \(d=d(K)\). In (2) the sum of the absolute coefficients of each power of \(\delta\) in the expansion of \(G_X\) is at most \(4^d\), since its exponent is at most \(2d\). There are \(3^s\) pairs \(Y\subseteq X\) in total. The subtracted target contributes at most \(2^d\). Hence if \[
+      V_K\equiv1\pmod m\quad\text{coefficientwise},\qquad
+      m>3^{\max(1,3d-3)}4^d+2^d ,
+\] then \(V_K=1\) in characteristic zero. In fact the cleared difference has every coefficient divisible by \(m\) and smaller than \(m\) in absolute value. This argument does not bound the span of the original polynomial. For comparison, the \href{https://arxiv.org/pdf/1610.05560v2\#page=8}{Eliahou and Fromentin construction, Theorem 5.3 and its proof} gives nonidentity polynomials congruent to one modulo arbitrarily high powers of two. The displayed bound forces their minimum state rank to tend to infinity.
+
+There is also a consequence for finite rings of growing size in \textbf{fixed} characteristic. In the \hyperref[note-power-volume]{volume conclusion (\S\ref*{note-power-volume})}, the minimum state ranks of the three-braid witnesses tend to infinity. Indeed the reduced wiring gives a diagram with at most \(\max(1,3d-3)\) twist regions. By \href{https://arxiv.org/pdf/math/0012185v2\#page=24}{Agol and Thurston, Appendix to Lackenby} the hyperbolic volume is at most \(10v_3(\max(1,3d-3)-1)\). This applies to the actual knot, regardless of whether its compressed diagram is a three-braid.
+
+A growing number of tests forces growing geometry in this example. It does not follow that an exact counterexample would require infinite rank. The finite decision above takes \(d\) as input and does not bound the least \(d\) of a possible failure.

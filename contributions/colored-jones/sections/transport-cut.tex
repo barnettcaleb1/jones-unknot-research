@@ -1,0 +1,70 @@
+\papersection{The first correction}{First-order transport at a transverse cut}{transport-cut}
+What does an equation in the skein module of a knot exterior say beyond its zero set? Its first correction should determine how a volume form varies along that set. We propose an answer to \href{https://arxiv.org/pdf/1510.09111v3\#page=5}{Marché, Question 2.3, equation (4)} on the following locus. The result concerns actual relations in the skein module. Extending it to relations in an evaluation kernel is a separate problem.
+
+\Needspace{90pt}\subsection{1. The proposed theorem}\label{transport-cut-the-proposed-theorem}
+
+Let \(M\) be compact, oriented, connected, with nonempty boundary \(S\) consisting of closed surfaces \(S_i\) of positive genus \(g_i\). For any space \(N\) write \(X(N)\) for the \(\mathrm{SL}_2(\mathbb C)\) character space. Take an irreducible representation \(\rho\) of \(M\) such that
+
+\begin{itemize}
+\tightlist
+\item
+  on each boundary torus the image contains an element with distinct eigenvalues, and on each higher genus component the restriction is irreducible,
+\item
+  with adjoint coefficients, \[
+   \dim H^1(M)=d=\sum_i\max(1,3g_i-3).
+  \]
+\end{itemize}
+
+For a knot exterior the hypotheses reduce to the peripheral condition and \(\dim H^1=1\) at an irreducible representation. They permit multiple sheets of the restriction map. We use each sheet separately.
+
+Work with the Kauffman bracket over \(\mathbb C[\epsilon]/(\epsilon^2)\) at \(t=-1+\epsilon\). Use the multicurve splitting on surfaces and set \[
+ (f+\epsilon f')*(g+\epsilon g')
+  =fg+\epsilon\big(f'g+fg'+\tfrac12\{f,g\}\big),\qquad
+ X_f g=\{f,g\}.                                                    \tag{1}
+\] Thus the bracket here is \textbf{defined by the commutator}. A simple curve at order zero acts as minus the trace. The first factor lies closer to the outside of the boundary collar. Equation (1) is \href{https://arxiv.org/pdf/1510.09111v3\#page=4}{Marché, §2.2, (3)}. This fixes the scale of the Goldman form. Reversing the surface reverses the bracket.
+
+Let \(f+\epsilon f'\) send the empty skein to zero in the first-order skein module of \(M\). Then \(f\) vanishes on the restriction image. Near \(\rho\) this image has a smooth immersed Lagrangian sheet. Lift \(X_f\) to it. With \(T_M\) the adjoint Reidemeister torsion volume, our claim is \[
+                    -2 f'|_{X(M)}=\operatorname{div}_{T_M} X_f .   \tag{2}
+\] Here restriction of a boundary function includes pullback, and divergence means \(\mathcal L_X T/T\). We use the volume convention of \href{https://arxiv.org/pdf/1510.09107\#page=11}{Marché, §§4.2--4.3}, normalizing the torus generators by \(\mathrm{Tr}(\xi_i^2)=2\) on a local eigenvalue cover. Constant factors and signs do not affect (2). Rescaling the volume by a function \(b\) would add \(X_f(b)/b\) to the divergence.
+
+In particular any two such lifts of the same \(f\) have identical first corrections on this locus. Where Marché's exactness hypothesis holds this gives his formula for \(\Upsilon\). We assert no global exactness, no existence of a boundary lift of an arbitrary classical relation, and no formula across singular sheets. We use the coefficient in his displayed (4). It is also forced by multiplying a relation on the left by \(g\) in (1).
+
+\Needspace{90pt}\subsection{2. Cutting a relation}\label{transport-cut-cutting-a-relation}
+
+Take a relative Heegaard splitting \(M=H\cup_\Sigma C\). Here \(H\) is a handlebody, \(\Sigma=\partial H\) has genus \(g\ge2\) after stabilization, and \(C\) is obtained from \(S\times[0,1]\) by attaching one-handles to the inner side. Its boundary is \(-\Sigma\sqcup S\). One may take a collar and the zero- and one-handles of a relative handle decomposition from \(S\), absorbing the zero-handles along a forest. Turning the remaining handles upside down gives \(H\).
+
+For each multicurve on \(S\) choose a representative missing the attaching disks. Push it through the product region onto \(\Sigma\), with surface framing. This gives a \textbf{linear} lift denoted by a tilde. The parallel surfaces have the same orientation when oriented as \(S=\partial M\) and \(\Sigma=\partial H\). The lift need not preserve products. In the first-order module of \(\Sigma\) we can write \[
+   \widetilde f+\epsilon\widetilde {f'}
+        =(a+\epsilon a')+(b+\epsilon b'),                         \tag{3}
+\] where the first summand dies in \(H\) and the second in \(C\). In the second map the underlying multicurve module is identified with that on \(-\Sigma\). This reverses the order of stacking and preserves the coefficients.
+
+Indeed start with \(\Sigma\) times an interval, attach two-handles on the two distinct sides, then cap any spheres. The kernel is the \textbf{sum as modules} of the two kernels. By \href{https://arxiv.org/pdf/math/9911120\#page=4}{Przytycki, Lemma 4.1}, a two-handle adds the relations from sliding over its disk. For simultaneous attachments put links and local skein balls off all co-cores. An isotopy in general position crosses one co-core at a time. At such a crossing the rest of the link misses all co-cores and pushes into the original collar relative to the sliding ends. Thus the slide is already a relation on the side of that handle. Capping balls makes no change by avoidance of their centers. This argument uses no division in the coefficient ring. Applying it to the pushed relation gives (3).
+
+\Needspace{90pt}\subsection{3. The transverse intersection}\label{transport-cut-the-transverse-intersection}
+
+In the smooth irreducible part of \(X=X(\Sigma)\) put \(A=X(H)\) and \(B=X(C)\) by restriction, locally at the chosen point. Both fundamental group maps from the cutting surface are onto by the two-handle descriptions, so these restrictions are embeddings here. In particular the surface representation is irreducible. Write \(s=3g-3\). Then \(X,A,B\) are smooth of dimensions \(2s,s,s+d\). To see the assertion for \(C\), its fundamental group is the free product of the boundary groups and a free group from the remaining one-handles. A torus representation in the stated locus is a simultaneous diagonalization with two eigenvalues varying and a conjugacy orbit of dimension two. A higher genus surface representation here is smooth by duality, since \(H^2\) vanishes. Add three parameters per free generator and remove three for overall conjugation. This also shows that \(p:B\to X(S)\) is a submersion.
+
+The tangent spaces are adjoint \(H^1\). In the long exact sequence of a three-manifold and its boundary, restriction in degree one and the next connecting map are dual by Poincaré--Lefschetz duality. The image is its own symplectic orthogonal. Thus \(A\) is Lagrangian and the graph of \(p\) in \(-X\times X(S)\) is Lagrangian. In particular \(B\) is coisotropic and \[
+                 (TB)^\perp=\ker dp .
+\] For \(M\) restriction is injective in degree one since the image already has dimension \(d\). Mayer--Vietoris identifies \(T A\cap T B\) with \(H^1(M)\) because \(H^0(\Sigma)=0\). The dimensions give transversality. The intersection \(D=A\cap B\) is locally \(X(M)\), by gluing representations whose restrictions are irreducible and hence have only central stabilizer. More explicitly one can choose a local conjugation slice on the surface and glue agreeing representatives there. The map \(p|_D\) is a Lagrangian immersion.
+
+The volume on \(D\) obeys \[
+              T_D\,T_X=\mathrm{const}\cdot T_A\,T_B               \tag{4}
+\] in the determinant identification for \(0\to TD\to TA\oplus TB\to TX\to0\). Here \(T_D=T_M\), and \(T_X\) is symplectic volume. Use cellular cochains of the pieces and the common surface. The exact sequence of complexes identifies the alternating determinants of the cell bases up to a constant, by duplicating each common cell and then taking the difference. Changes of lifts have determinant one. Passing to cohomology cancels the coboundary bases with their lifts in adjacent degrees. Degree zero vanishes throughout. Degree two on \(M\) maps isomorphically to degree two on \(C\) by transversality and \(H^2(\Sigma)=H^2(H)=0\). The same torus generators pair these groups by restriction. The surface torsion is symplectic volume up to a constant by \href{https://arxiv.org/pdf/1804.07504v2\#page=1}{Witten's formula in Heusener--Porti, Theorem 1}. This proves (4).
+
+\Needspace{90pt}\subsection{4. Why the correction descends}\label{transport-cut-why-the-correction-descends}
+
+For \(a\) vanishing on \(A\), the Hamiltonian field \(X_a\) is tangent to \(A\). Use (3) and the following three facts. \[
+\begin{aligned}
+               -2a'|_A &= \operatorname{div}_{T_A} X_a,\\
+                2b'|_B &= \operatorname{div}_{T_B} X_b,\\
+      \operatorname{div}_{T_B} X_{\widetilde f} &=0,\qquad
+                      dp(X_{\widetilde f})=X_f .
+\end{aligned}                                                     \tag{5}
+\] The last line includes tangency to \(B\). The first is the \hyperref[note-transport-handle]{handlebody formula (\S\ref*{note-transport-handle})}. The second and third are proved in \hyperref[note-transport-compress]{the compression body argument (\S\ref*{note-transport-compress})}. The plus sign in the second line comes from \(-\Sigma\). Since \(b|_B=0\), the field \(X_b\) is tangent to \(B\) and vertical. It follows that \(X_a=X_{\widetilde f}-X_b\) preserves both \(A\) and \(B\), and on \(D\) lifts precisely \(X_f\).
+
+The local flow of \(X_a\) acts on the exact tangent sequence of (4). Taking logarithmic derivatives of (4) along that flow gives \[
+ \operatorname{div}_{T_D} X_a
+ =\operatorname{div}_{T_A} X_a+\operatorname{div}_{T_B} X_a
+                           -\operatorname{div}_{T_X} X_a.
+\] The last term vanishes by Hamiltonian invariance. Substituting (5) gives \(-2a'-2b'=-2\widetilde {f'}\) on \(D\), as required. This use of the flow of \textbf{one} ambient vector field avoids making any choice of independent transverse derivatives on the two sides.

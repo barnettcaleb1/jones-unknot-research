@@ -1,0 +1,70 @@
+\papersection{One residue characteristic}{From finite rings back to polynomial identities}{power-local}
+\emph{Suppose a diagram has places to insert powers of fixed braids. For every finite list of congruences one can choose the exponents to make the ordinary polynomial one, while keeping a discrepancy in color three at one fixed finite-ring substitution. Must some one choice give the exact identity with that discrepancy? We prove that it must. The proviso about fixed braids matters even on three strands.}
+
+\Needspace{90pt}\subsection{1. The arithmetic statement}\label{power-local-the-arithmetic-statement}
+
+Let \(R=\mathbb Z[A^{\pm1}]\). Consider a map \(F:\mathbb Z^s\to R\) given by finite sums of contractions of fixed tensors over \(R\) with matrices \[
+                         M^{l(n)},\qquad M\in{\rm GL}_d(R),
+\] where \(l\) is integral affine. The matrices may have different sizes and need not commute. Assume that each is semisimple over \(\overline{\mathbb Q(A)}\) and that its specialization at \(A=1\) has finite order. Evaluation in a finite commutative ring with \(A\) a unit is periodic in \(n\). It thus extends to \(\widehat{\mathbb Z}^s\), the product of the spaces \(\mathbb Z_\ell^s\) over rational primes \(\ell\).
+
+\Needspace{58pt}\textbf{Theorem.} For each such expression, for every sufficiently large prime \(p\), \[
+ \overline{\{n\in\mathbb Z^s:F(n)=0\}}
+  =\{\nu\in\widehat{\mathbb Z}^s:F(\nu)=0
+       \text{ in every finite ring of }p\text{-power size}\}.                 \tag{1}
+\] All substitutions of units for \(A\) are understood. The closure uses the \textbf{full} profinite topology, including congruences prime to \(p\). In fact only quotients of valuation rings of finite unramified extensions of \(\mathbb Q_p\) will be needed. Arbitrary simultaneous equations with a common period for the matrices at one have the same density conclusion if all finite rings are used.
+
+The question resembles Skolem's exponential local-global problem. Compare \href{https://arxiv.org/pdf/1404.0764v1}{Huang, Schweizer and Wang, Theorems 6 and 14}, \href{https://arxiv.org/pdf/1101.3045v2}{Sun on function fields, Theorem 1} and \href{https://arxiv.org/pdf/1610.05921v2}{Sun on rank one, Theorem 2}. Here a single residue characteristic gives both a characteristic-zero derivative and roots of unity of order prime to that characteristic. The specialization at one rules out the separate problem of exponential equations in non-torsion constants.
+
+\Needspace{90pt}\subsection{2. Splitting on a curve}\label{power-local-splitting-on-a-curve}
+
+Pass to finitely many classes \(n=b+m x\) so all varying matrices specialize to the identity at one. Multiplication by \(m\) identifies the completed parameter space with the corresponding open and closed subgroup. Put fixed powers in the constant tensors. Take a smooth projective curve \(C\) over \(\overline{\mathbb Q}\) by normalizing the projective line in a common splitting field of the characteristic polynomials over \(\overline{\mathbb Q}(A)\). Each varying eigenvalue is a unit at every point over \(A=1\), since both matrix and inverse are integral there. Its value there is one.
+
+Let \(S\) consist of the zeros and poles of the eigenvalues. Take a basis \(f_1,\ldots,f_r\) of the group of rational functions with divisor supported on \(S\), normalized to take value one at a chosen point above \(1\). The divisor map identifies this group with a subgroup of \(\mathbb Z^S\). We use the full group, including functions whose powers might occur among products of eigenvalues. Write \(f^v=\prod_j f_j^{v_j}\). Spectral decomposition gives \[
+                     F(b+m x)=\sum_{i=1}^d c_i f^{L_i(x)},                \tag{2}
+\] with \(c_i\) rational functions and \(L_i\) integral linear maps into \(\mathbb Z^r\). Subtraction of a fixed target is allowed. The data, curve and marked points descend to some number field \(K\). If \(r=0\) the expression is constant and (1) is immediate.
+
+Exclude finitely many primes. We require an unramified place above \(p\), smooth projective geometrically integral reduction and unchanged divisor columns of the \(f_j\). Indeed, take a projective model, remove the image of its nonsmooth locus and shrink for geometric integrality. Extend the finitely many points as disjoint sections and remove the vertical parts of the finitely many divisors. Thus the reduced columns remain independent. Exclude also the reductions of the finitely many points needed to make \(A\) and \(f_j\) units and all the coefficients regular. The number of geometric points omitted is bounded independently of residue field extension.
+
+\Needspace{90pt}\subsection{3. What a single residue disc decides}\label{power-local-what-a-single-residue-disc-decides}
+
+Fix \(\xi\) with \(\nu=b+m\xi\) on the right of (1). Work at any remaining residue point \(P\) over any finite extension of the residue field. Smoothness gives a lift and a local parameter \(u\) identifying the completed neighborhood with \(\mathcal O[[u]]\) for the corresponding unramified valuation ring. For a unit \(g\) let \(\omega(g(P))\) be the unique root of unity of order prime to \(p\) lifting its residue. Then for \(\alpha\in\widehat{\mathbb Z}\), \[
+ g^\alpha=\omega(g(P))^\alpha
+        \left(1+\left(\frac{g}{\omega(g(P))}-1\right)\right)^{\alpha_p}.     \tag{3}
+\] The binomial series converges in the maximal ideal topology and gives the limit of integer powers. Equation (2) with \(x=\xi\) vanishes as a germ. Every specialization at \(u\in p\mathcal O\) is zero modulo every \(p^a\) by hypothesis and continuity. A nonzero series with integral coefficients cannot have zeros accumulating at zero, by domination of its first nonzero term there.
+
+Over the rational function field of \(C\) with constants extended to \(\overline{\mathbb Q}_p\), take a minimal linear dependence of the germs \(f^{L_i(\xi)}\). Divide by the first term including its rational coefficient, making it one. Differentiate with respect to a separating parameter on \(C\). The logarithmic derivative of each remaining term is rational by (3), since \[
+                        d\log(g^\alpha)=\alpha_p\,d\log g .
+\] Minimality makes all these logarithmic derivatives zero. Indeed differentiation gives a relation missing the first germ, and the others remain independent after common division. Thus for each exponent difference \(\beta=L_i(\xi)-L_1(\xi)\) in this dependence, \[
+                 \sum_j\beta_{j,p}\,d\log f_j=d\log h
+\] for a rational function \(h\) over the extended constants. Taking residues gives the divisor of \(h\) as the same linear combination of divisor columns.
+
+This divisor has ordinary integer entries and support in \(S\). Its principality descends to \(\overline{\mathbb Q}\). For a degree-zero divisor the existence of a nonzero section is unchanged by extending the constant field, by \href{https://stacks.math.columbia.edu/tag/02KH}{flat base change}. Such a section realizes principality. Our choice of basis and independence of its columns over \(\mathbb Q_p\) now force \(\beta_p\in\mathbb Z^r\).
+
+It follows that (2) vanishes separately in the classes of \(L_i(\xi)_p\) modulo \(\mathbb Z^r\). Every relation is a sum of minimal ones, by subtracting a multiple of a minimal relation to remove one term at a time. The classes are independent of the disc.
+
+\Needspace{90pt}\subsection{4. Separating the other primes}\label{power-local-separating-the-other-primes}
+
+In one class choose a reference exponent \(L_0(\xi)\). Subtract it from all exponents. Absorb the resulting integral \(p\)-components \(v_i\) into the coefficients using \(f^{v_i}\). Group by equality of the remaining vectors \(\beta_i=L_i(\xi)-L_0(\xi)-v_i\) in \(\widehat{\mathbb Z}^r\). We get, for distinct \(\beta_i\) with zero \(p\)-component, \[
+            \sum_{i=1}^k b_i z_i(P)=0,\qquad
+            z_i(P)=\prod_j \omega(f_j(P))^{\beta_{ij}}.                 \tag{4}
+\] Each \(b_i\) lies in \(K(C)\), independent of \(P\). This is an identity of rational functions over extended constants, since the \(z_i(P)\) are constant on the disc and expansion of rational functions into germs is injective.
+
+\textbf{Separation lemma.} For any fixed positive integer \(D\) there is a common residue point where all \(z_i(P)^D\) are distinct.
+
+For each pair difference \(\beta\ne0\), fix \(\ell\ne p\) where \(\beta_\ell\ne0\). Choose a large integer \(L\) common to all pairs. Take \(N=\ell^a\) so large that \(\beta\bmod N\) has additive order exceeding \(L^r\). Among the first \(L^r+1\) multiples, two representatives in \([0,N)^r\) lie in one of the \(L^r\) equal boxes. Their difference gives \[
+                 0\ne v\equiv u\beta\bmod N,\qquad |v_j|<N/L .
+\] The multiplier \(u\) need not be invertible. Take arbitrarily large extension sizes \(Q\) for which every chosen \(N\) divides \(Q-1\). If the associated two \(D\)-th powers agree, reducing and raising to the power \(u(Q-1)/N\) gives \[
+                   \left(\bar f^v(P)\right)^{D(Q-1)/N}=1.
+\] The reduced function \(\bar f^v\) is nonconstant by independence of divisors. The number of such points is bounded by the pole degree of the powered function, hence by \[
+                   \frac{D(Q-1)}{L}\sum_j \deg(f_j).
+\] Choose \(L\) to put the sum of these bounds below \(Q/2\). The \href{https://stacks.math.columbia.edu/tag/03W2}{Weil bound for curves} gives \(Q+O(\sqrt Q)\) available points after the fixed omissions. This proves the lemma.
+
+Choose \(D\) divisible by every prime at most \(k\) and sufficiently divisible that \(K\cap\mathbb Q^{\rm cyc}\subseteq\mathbb Q(\zeta_D)\), where the superscript denotes the union of cyclotomic fields. This is possible since \(K\) is finite over \(\mathbb Q\). Apply the lemma. Let \(M\) be a common order of the \(z_i(P)\). There is an \(h\ge1\) with \(h\equiv1\bmod D\) and \[
+                    \gcd(h+jD,M)=1\quad(0\le j<k).
+\] At each prime dividing \(M\) outside \(D\) fewer than all residues are excluded. Use the Chinese remainder theorem. Thus \(k\) automorphisms of \(\mathbb Q(\zeta_{MD})\) fixing its intersection with \(K\) extend over \(K\), raising the roots to powers \(h+jD\). Apply them to (4), which lies in a constant extension of \(K(C)\). The Vandermonde system on the distinct \(z_i(P)^D\) gives \(b_i z_i(P)^h=0\) for every \(i\).
+
+\Needspace{90pt}\subsection{5. Returning to integers}\label{power-local-returning-to-integers}
+
+Within each resulting group the differences \(L_i(\xi)-L_j(\xi)\) are \textbf{diagonal integers}, and with these differences fixed the terms sum identically to zero. Require the same differences of an integer input \(x\) by a system of integral affine equations. It has the profinite solution \(\xi\). Integer solutions are dense in its completed solutions by Smith normal form. In diagonal coordinates \(d y=c\) for \(d\ne0\) forces \(d\mid c\) and has a unique integral solution, while unused coordinates are free. This proves the difficult inclusion of (1). The reverse follows from continuity.
+
+For simultaneous equations take the common period first. The augmented affine rows together generate a subgroup of the finite-rank free abelian group \(\mathbb Z^{s+1}\), so only finitely many rows are needed. Each individual expression can use its own good prime. This argument for infinitely many equations requires the common period.

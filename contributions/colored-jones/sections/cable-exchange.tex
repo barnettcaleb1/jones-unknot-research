@@ -1,0 +1,65 @@
+\papersection{Exchange during splitting}{Splitting two parallel copies while retaining the exchange}{cable-exchange}
+Two parallel copies of a knot see the third color. After splitting them the result sees only the ordinary polynomial. Keeping the interchange of the parallels leaves room for at most one cancellation on all odd pages combined. The even pages and the change in filtration on survivors are separate problems.
+
+\Needspace{90pt}\subsection{1. Grading and statement}\label{cable-exchange-grading-and-statement}
+
+Use unreduced rational Khovanov homology \(H\), quantum grading \(q\), homological grading \(h\) and \(l=h-q\). This last grading is the negative of Gujral and Levine's. Write \(L\) for the zero-framed two-parallel of \(K\) and \(P(x)=\sum\dim H^{h,q}(K)x^l\). For the two-component link \(L\), \(a=q/2\) is integral. Let \(C_+(x),C_-(x)\) record the corresponding dimensions in \emph{even} and \emph{odd} \(a\) respectively, with one correction. Move one generator at \((h,q)=(0,0)\) from \(+\) to \(-\).
+
+\Needspace{58pt}\textbf{Theorem.} There are nonnegative integral Laurent polynomials \(R_\pm\) such that \[
+ C_\pm(x)=\frac{P(x)^2\pm P(-x^2)}2+(1+x)R_\pm(x).
+\] In the \href{https://arxiv.org/pdf/1303.6240v1\#page=2}{Batson--Seed splitting sequence, Theorem 1.1} with weights \((1,-1)\), let \(E_1=H(L)\) and let \(d_r\) lower \(a\) by \(r\). Then \[
+ \sum_{r\text{ odd}}\operatorname{rank}d_r\le 1.
+\] If present this single odd arrow touches the exceptional annulus line at the origin. The first claim refines the splitting rank bound separately in two sectors. The second controls the parity of all filtration drops.
+
+\Needspace{90pt}\subsection{2. The involution on the pages}\label{cable-exchange-the-involution-on-the-pages}
+
+Model the motion \(S\) interchanging the two parallels by a half rotation of the two points inside each normal disk, with the core parameter fixed. On ordinary homology its action \(\sigma\), after fixing a global sign, is \(1+E\), with \(E\) the annulus cap followed by the annulus cup and \(E^2=-2E\). See \href{https://arxiv.org/pdf/1505.04386v1\#page=22}{Grigsby, Licata and Wehrli, Propositions 9 and 10(1)}. Their identities hold in the formal bracket before applying the annular functor. Alternatively place the knot, its cable and the entire movie in a ball in the annulus, with the projection in a disk missing the puncture, so that all annular weights are zero. The cup and cap factor through \(H(\varnothing)=\mathbb Q\) and their reverse composite is a torus, hence nonzero by \href{https://arxiv.org/abs/math/0502527v1}{Rasmussen}. The orientation reversal of one parallel when using the annuli costs no grading shift because the linking number is zero. Thus \(\sigma\) has exactly one negative line in bidegree \((0,0)\).
+
+Use \href{https://arxiv.org/pdf/2009.03406v2\#page=3}{Gujral--Levine (GL), Theorem 1.6 and §2.1}. The weighted motion maps the filtered splitting complex for \(w=(1,-1)\) to the one for \(-w\), preserving \(l\), with first page map \(\sigma\). The operator \(Z=(-1)^a\) takes the second complex back to the first, since \(d_+\) preserves \(a\) and \(d_-\) lowers it by one and is linear in weight differences. Their composite \(T\) acts on \(E_1\) as \(Z\sigma\). This is an involution on every page by induction. We prove the assertion for total homology separately below. Since each \(d_r\) raises \(l\) by one and lowers \(a\) by \(r\), undoing \(Z\) on each page gives an operator that commutes with \(d_r\) for even \(r\) and anticommutes for odd \(r\). Its negative eigenspace starts as one line and is carried to subquotients. An even differential is zero into and out of this line, by bidegree. An odd differential interchanges the signs. If it is nonzero, either it sends the line nontrivially to the other space or its image is the line. These are exclusive since it squares to zero. In both cases it has rank one and the line disappears. This proves the second claim.
+
+\Needspace{90pt}\subsection{3. Which exchange is seen after splitting?}\label{cable-exchange-which-exchange-is-seen-after-splitting}
+
+On total homology identify \(H_{BS}\) with \(H(K)\otimes H(K)\) via ordered separation of the components by crossing changes followed by horizontal splitting. The shift of \(l\) is zero, because the algebraic number of crossings changed is zero. This identification does \textbf{not} preserve quantum degree. The operator \(T\) becomes \[
+ Z_{\rm split}\,\tau,\qquad \tau(v\otimes w)=(-1)^{h(v)h(w)}w\otimes v,
+ \qquad Z_{\rm split}=(-1)^{(q(v)+q(w))/2}.
+\] Here are details of the comparison up to one overall nonzero scalar.
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://arxiv.org/pdf/2009.03406v2\#page=29}{GL Theorem 7.1 and Lemma 7.2} separate a partition-preserving movie, with partitions indexed by the moving components. Their distinct weights differ by a unit. On the two individual strands the satellite motions transport parallel copies along paths in the normal disk. After identifying each copy with the core, each component movie is isotopic rel ends to the identity because the path contracts in the disk when the other strand is forgotten. Reordering tensor factors produces precisely the Koszul sign in homological degree.
+\item
+  Ordered separation at a fixed end can use either choice of the upper component, keeping the same output order of tensor factors. To compare, first separate with component one above. Apply GL Theorem 7.1 to its horizontal splitting movie but choose component two above. The further crossing changes at the input switch all mixed crossings and the further changes at the output are empty. The new movie separates horizontally with two above. The composite of crossing changes at the input agrees up to a scalar with using two above from the beginning, by \href{https://arxiv.org/pdf/2009.03406v2\#page=26}{GL Lemmas 6.2, 6.5}. The horizontal movies can be taken to be the same translations in projection. This removes the order issue caused by the interchange.
+\item
+  \(Z\) is transported through the splitting isomorphism up to scalar when all weights are negated. In GL Definition 6.1 and Remark 6.4, the two crossing-change terms have quantum shifts differing by two, and only one has a weight-difference factor. Thus conjugation by \(Z\) changes the relative sign exactly as required. In the horizontal translations only R2 and R3 occur. The R2 maps have degree-zero terms, and in R3 the correction to the degree-zero map has quantum degree \(-2\) and is linear in differences of weights. See \href{https://arxiv.org/pdf/2009.03406v2\#page=19}{GL Figures 8--9 and proof of Theorem 4.1}. Hence the same conjugation gives the negated-weight maps.
+\end{itemize}
+
+In the tensor flip a crossing contributes odd parity for a positive 1-resolution or a negative 0-resolution, giving the parity of \(h\) on each factor. See \href{https://arxiv.org/pdf/2009.03406v2\#page=11}{GL, Remark 2.18 and Theorem 3.5}.
+
+The global scalar is \(1\). Indeed the alternating trace by \(l\) on the first page is \(-2\), since the ordinary contribution with \(Z\) is the unreduced link polynomial at quantum variable \(i\), zero by its unknot factor, and the exceptional line contributes the correction \(-2\). On the split tensor product only diagonal terms contribute to the trace. Such terms have even \(l\), sign \((-1)^h\) for the graded flip, and \(Z_{\rm split}=-1\) since a knot has odd \(q\). Thus the alternating trace before inserting the unknown scalar is \(-\chi H(K)=-2\) as well. Alternating traces are preserved by the sequence and passage to associated graded. This fixes the scalar. In particular \(T^2=1\) on \textbf{total homology}. The filtered projectors \((1\pm T)/2\) induce the limiting eigenspaces on associated graded.
+
+Now the trace graded by \(l\) on total homology is \(-\sum(-1)^h\dim H^{h,q}(K)x^{2l}=P(-x^2)\). Dimensions on the two eigenspaces of \(T\) are therefore the half-sums in the first claim. Every page differential preserves the \(T\)-eigenspaces, removing one pair of consecutive \(l\) degrees per rank. This proves the first claim, including nonnegativity.
+
+\Needspace{90pt}\subsection{4. The size of the change in quantum degree}\label{cable-exchange-the-size-of-the-change-in-quantum-degree}
+
+On total homology take the transported filtration from the splitting sequence and the ordinary split quantum filtration. In each \(l\) and \(T\)-eigenspace use a simultaneous adapted basis. Such a basis exists for any two finite filtrations by taking successive complements in intersections to the sums of the two immediate lower intersections. Write \((a,b)\) for the half-quantum degrees in cable and split filtrations respectively, and \(\epsilon\) for the eigenvalue. On the two associated gradeds the signs after removing \(Z\) are respectively \(\epsilon(-1)^a\) and \(\epsilon(-1)^b\). The former has at most one negative line, at the origin. The latter is the graded flip. Consequently the polynomial counting basis elements with \(a-b\) odd by \(l\) is \[
+ \frac{P(x)^2+P(-x^2)}2+\eta,\qquad \eta\in\{-1,0,1\}.
+\] The constant correction is zero if the exceptional line dies, and otherwise changes the count by one in one direction. This is a statement about joint associated graded dimensions. It does not require a canonical choice of basis.
+
+In particular the number with an odd shift is at least \((\dim H(K)^2-4)/2\). A count of filtration changes without their Euler signs mixes genuine losses with changes required by the flip itself.
+
+\Needspace{90pt}\subsection{5. A concordance test}\label{cable-exchange-a-concordance-test}
+
+For any framing \(m\) take the coherent cable \(L_m=K_{2,2m}\). At the start of the sequence the sign line still has dimension one. It is the annulus cup \(A_m\), now at \((h,q)=(2m,6m)\). Indeed opposing the orientations of the two parallels puts the annulus in degree zero. Passing to coherent orientation changes the negative crossing count by \(-2m\). The argument of subsection 2 still works, with no use of the split grading.
+
+Define \(b_m(K)=0\) if the line survives, \(+r\) if it supports an outgoing arrow on page \(r\), and \(-r\) if it is hit on that page. Thus every nonzero value is odd. For fixed \(m\) this number is invariant under smooth concordance.
+
+Take a concordance \(C\) between \(K_0\) and \(K_1\). Its oriented normal disk bundle can be trivialized so that the prescribed equal framings occur at both ends. A nonvanishing section extending an initial framing exists since the annulus retracts onto its initial boundary. The push-off is disjoint, so the final linking number equals the initial one. Take two parallel copies \(D\) of \(C\) in this framing. They define a genuine weighted cobordism for \(w\to w\) and induce maps \(F_r\) on pages. At \(E_1\), sliding the half rotation through the normal disk bundle gives \(\sigma_1F_1=\pm F_1\sigma_0\). Indeed the two movies of surfaces are described by disk angle functions on \(C\) which have the same specified real values \(0,\pi\) on the two boundary collars. Interpolating the functions keeps the two sections disjoint, giving isotopy rel boundary. There is no need to claim isotopy of a doubled \emph{movie of level diagrams} at the critical points of \(C\).
+
+Here \(A_{K_j}\) and \(B_{K_j}\) denote cup and cap at framing \(m\). Oppose the orientations for the ordinary surface maps. At the bracket level this only changes grading shifts and cube signs.
+
+The sign is positive. In ordinary homology \(B_{K_1}F_1 A_{K_0}\) is a torus evaluation, hence \(\pm2\). Sandwiching the projective commutation relation by these two maps therefore fixes the sign, since each is negative for the respective exchange. Equivalently, \(F_1\) is a nonzero map of the negative lines. It preserves \(h,q\), hence commutes with \(T_1\), and by induction \(F_r\) commutes with \(T_r\) and with \(Z\) in the respective bidegrees. It identifies the lines through every page before either one dies. The reversed concordance gives a second such map in the opposite direction. No invertibility on the rest of homology is required.
+
+At the first death page, an incoming arrow on one side maps to an incoming arrow on the other side by the map out of the first side. An outgoing arrow on one side forces an outgoing arrow on the other by the map into the first side. Thus the page and direction agree, proving \(b_m(K_0)=b_m(K_1)\).
+
+For a slice knot \(b_0(K)=0\), by comparison with the crossingless unlink. In contrast, if \(H(K)\) has no two opposite \(l\) degrees, the split answer has no \(l=0\) and the line must die. We identify the first possible death in \hyperref[note-cable-first]{the framing test (\S\ref*{note-cable-first})}. No cup joining two distinct weights was used as a weighted cobordism.

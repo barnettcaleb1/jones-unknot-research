@@ -1,0 +1,44 @@
+\papersection{The sharp order for a finite set}{The sharp order for any finite choice of colors}{joint-sharp}
+Retaining just the positive expansion gives a stronger integral statement. The ordinary Lie algebra alone suffices. In particular the sixth-order separation in \hyperref[note-joint-lifting]{the two-point example (\S\ref*{note-joint-lifting})} improves by one order when we ask for the earliest possible separation at \(+1\).
+
+\Needspace{90pt}\subsection{1. The exact threshold}\label{joint-sharp-the-exact-threshold}
+
+\Needspace{58pt}\textbf{Theorem.} Fix a finite set \(S\) of distinct positive dimensions containing \(1\) and write \(r=|S|\). Use reduced polynomials and \(s=q-1\). If \(\Delta_K=1\) and the colors in \(S\) agree with one through order \(2r\), then every color agrees through order \(2r\).
+
+For every \(N\ge 2r+1\) there exists a smoothly doubly slice knot \(K\) of Alexander polynomial one with \[
+ \operatorname{ord}_{q=1}(J_n(K;q)-1)=
+ \begin{cases}
+  \infty & n=1,\\
+  N+1 & n\in S,\quad n>1,\\
+  2r+1 & n\notin S .
+ \end{cases}                                                     \tag{1}
+\] The same knot works for every unmeasured dimension, including arbitrarily large ones. Its finite-type invariants agree with those of the unknot through degree \(2r\).
+
+For the lower bound suppose that \(d\le2r\) is the first order at which some color differs. Use the \hyperref[note-joint-jets]{positive coordinate calculation (\S\ref*{note-joint-jets})}. The bound there uses only the diagonal \(F^+(0,U)=1\), color one and agreement at lower weights. Thus the leading polynomial has degree at most \(\lfloor(d-1)/2\rfloor<r\) in \(n^2\) and has \(r\) distinct roots. This is impossible.
+
+\Needspace{90pt}\subsection{2. A one-point realization theorem}\label{joint-sharp-a-one-point-realization-theorem}
+
+Consider integral series \(F(s,U)\) with \[
+          F(0,U)=1,\qquad F(s,U_1)=1,\qquad
+          U_j=(1+s)^j+(1+s)^{-j}-2.
+\] They are precisely \(1+s(U-U_1)\mathbb Z[[s,U]]\). Indeed factor out \(s\) and apply formal division by \(U-U_1\), or translate \(U\) by \(U_1\). They agree with one below weight three. At every finite precision \(L\) there is a power \(2^e\) depending only on \(L\) such that \(F^{2^e}\) is realized through weight \(L\) by a smoothly doubly slice knot with \(\Delta=1\).
+
+\Needspace{58pt}\textbf{Proof.} At weight \(d\ge3\) take only the ordinary wheels of \hyperref[note-joint-lattice]{the lattice calculation (\S\ref*{note-joint-lattice})}, with \(2j\) legs and \(d-2j\) bigons for \(1\le j\le m=\lfloor(d-1)/2\rfloor\). At least one bigon is present. The columns on \(X-1,\ldots,X^m-1\) are triangular with diagonal magnitudes \[
+                         2\cdot4^{d-2j}.
+\] The proof there of these entries uses a wheel trace and the ordinary adjoint form, valid also at \(d=3,4,5\). The columns are integral by expansion at \(+1\) on the surgery knots. Their index is a power of two, so multiplying by that index suffices for every correction at this degree. Apply the \hyperref[note-joint-lifting]{lifting induction (\S\ref*{note-joint-lifting})} starting at three, skipping the zero errors by taking trivial corrections. If the desired profile is trivial through weight \(t\), we may therefore arrange agreement with the unknot through degree \(t\) for every finite-type invariant as well, provided \(t\le L\). This last assertion is about our choice of construction.
+
+Equivalently, the leading polynomials in one expansion have full span over \(\mathbb Z[1/2]\) at \textbf{every} order \(d\ge3\). The argument by successive roots in \hyperref[note-joint-completion]{the completion (\S\ref*{note-joint-completion})} also works over this smaller coefficient ring. No negative sign condition is imposed here.
+
+\Needspace{90pt}\subsection{3. Attaining the threshold}\label{joint-sharp-attaining-the-threshold}
+
+Use precision \(L=N+1\) and prescribe \[
+       F(s,U)=1+s\prod_{i\in S}(U-U_i)+s^{N-1}(U-U_1).
+\] The two conditions of subsection 2 hold. In a dimension outside \(S\) the first summand after one contributes \[
+              s^{2r+1}\prod_{i\in S}(n^2-i^2)+O(s^{2r+2})
+\] with nonzero coefficient. For a measured dimension it vanishes identically. The last summand starts at order \(N+1\) with coefficient \(n^2-1\) for \(n>1\). Raising to \(2^e\) multiplies each first nonzero coefficient by the same nonzero integer. This proves (1). Since there is an unmeasured dimension, the knot is nontrivial.
+
+\textbf{Consequences.} For \(S=\{1,2\}\) the ordinary polynomial can agree with one to any prescribed finite order while \textbf{every} color above two first differs at order five. Even simultaneous testing of many large dimensions has a sharp limitation depending only on their number. For example, replacing dimension two by an arbitrarily large single dimension leaves the threshold at five.
+
+One can omit the final summand of \(F\) and work through precision \(N\). Then \(F\) itself, before any power, is a Laurent polynomial in \(q\) and \(Y=2+U\) in the Habiro basis. Its positive expansions have a group-like representative over \(\mathbb Z[1/2]\) by the same construction. The two-point example has the additional virtue of matching a \textbf{single} Laurent sequence at both signs. One-point realization makes no such assertion.
+
+The threshold theorem gives a necessary condition for a propagation proof. On \(\Delta=1\) knots any argument that the full identity \(V=1\) forces even one additional color to agree through order five must use information beyond an a priori fixed number of ordinary Taylor coefficients at \(+1\). No bound is asserted when the amount of information can depend on the input knot.

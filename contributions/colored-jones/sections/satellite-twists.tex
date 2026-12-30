@@ -1,0 +1,45 @@
+\papersection{Simultaneous twists}{From equal companions to a line of twists}{satellite-twists}
+\emph{Even part of the comparison test has a geometric consequence. For a construction based at the unknot, either the disks reduce to places for ordinary connected sums, or the test itself supplies nontrivial knots with polynomial one, without putting in any companion.}
+
+\Needspace{90pt}\subsection{1. What one comparison sees}\label{satellite-twists-what-one-comparison-sees}
+
+Use the \hyperref[note-satellite-probes]{satellite notation (\S\ref*{note-satellite-probes})}. We first claim \[
+ [h^4]\big(V_{P(D)}(e^h)-V_{P(B)}(e^h)\big)
+            =-20\sum_i\ell_i^2(\ell_i^2-1).                      \tag{1}
+\] Only the values \(c_\alpha(1)\) multiply the fourth-order differences. For a fixed disk let \(c_{i,j}\) sum these values over tuples with \(j_i=j\). At \(A=1\), for \(g\in SU(2)\) with eigenvalues \(e^{\pm\mathrm i x}\), one has \[
+       \sum_j c_{i,j}\frac{\chi_j(g)}{j+1}
+             =\tfrac12\operatorname{tr}(g^{\ell_i})=\cos(\ell_i x),
+\] where \(\chi_j\) is the character of the \(j\)th symmetric power. Indeed insert \(g\) on the fundamental strands through the disk. By \hyperref[note-power-knots]{the alternating tensor model (\S\ref*{note-power-knots})}, the crossings at one permute factors, and transport across a turn converts \(g\) to \(g^{-1}\). Following the single component therefore gives the normalized trace on the right. Signs from turning and from writhe are fixed by the value one at \(g=1\). Averaging over conjugation of \(g\) gives the normalized character on each isotypic component by Schur's lemma.
+
+For \(w=|\ell_i|\ge1\) use \(2\cos(wx)=\chi_w-\chi_{w-2}\), with \(\chi_{-1}=0\). At \(w=0\) only the constant character occurs. By independence of characters and the fourth-order formula for \(R_j\), \[
+       \sum_j c_{i,j}R_j
+       =\frac{(w+1)R_w-(w-1)R_{w-2}}2=5w^2(w^2-1)
+\] for \(w\ge2\), with both sides of the outer equality zero also for \(w=0,1\). Multiplying by \(-4\) and summing gives (1). Thus even the single equality at \(D,B\) forces every \(|\ell_i|\le1\).
+
+\Needspace{90pt}\subsection{2. A triangular array of comparisons}\label{satellite-twists-a-triangular-array-of-comparisons}
+
+\Needspace{58pt}\textbf{Proposition.} Assume equality of the ordinary polynomials after applying \(P\) to each pair \[
+ D^{\#(r+1)}\mathbin{\#}B^{\#s'},\qquad
+ D^{\#r}\mathbin{\#}B^{\#(s'+1)},\qquad
+ r,s'\ge0,\quad r+s'<R .
+\] Then \(V_{L(n,\ldots,n)}=V_L\) for every integer \(n\).
+
+Group tuples by the distinct pairs \((a,b)=(X_\alpha(D),X_\alpha(B))\) and write \(c(a,b)\) for the sum of their coefficients. The hypothesis gives \[
+           \sum_{a,b} c(a,b)(a-b)a^r b^{s'}=0 .
+\] For a chosen pair, take the product over all other pairs of linear polynomials vanishing there and nonzero at the chosen pair. A coordinate difference suffices at each factor. The degree is at most \(R-1\), so linear combination isolates \(c(a,b)(a-b)=0\). The fourth-order comparison leaves only the lowest tuple on the diagonal.
+
+Even when a group contains different tuples, the second coefficient of \(b\) determines \(\sum_i j_i(j_i+2)\). Thus the simultaneous twist multiplier is constant on each group. The surviving lowest tuple has multiplier one by (1) and parity. Its coefficient is \(V_L\) by setting \(n=0\). This argument does not allow twisting arbitrary slots independently.
+
+\Needspace{90pt}\subsection{3. When changing the twists changes the knot}\label{satellite-twists-when-changing-the-twists-changes-the-knot}
+
+\textbf{Geometric dichotomy.} Let \(b_i\) be strictly positive integers. Either the axes simultaneously bound disjoint disks meeting \(L\) in at most one point each, or each knot type occurs finitely often on \(L(nb_1,\ldots,nb_s)\). In the second case at most \(s\) parameters in any progression of step thirteen give the unknot.
+
+Apply the \hyperref[note-twist-slices]{geometric reductions (\S\ref*{note-twist-slices})}. All surviving coefficients are sums over disjoint nonempty subsets of the inputs. No such sum is constant on this line. If a nonempty reduced system remains, the \hyperref[note-twist-fibers]{fiber argument (\S\ref*{note-twist-fibers})} forces a nonempty block sum to be constant on each of finitely many pieces for any given knot type. Each piece meets the line at most once. The sharper unknot count follows from the slice theorem, since each surviving coordinate moves by at least thirteen.
+
+If the reductions delete everything, build the disks by reversing them. An axis deleted by a disk can be shrunk into a small ball off the disks already chosen. An axis deleted by an annulus to a meridian can be moved to a tiny meridian at a fresh point of \(L\). For a merger move the deleted axis along the annulus to a close zero parallel of the retained axis. Its linking with the latter is zero, so it can be placed on the boundary of a parallel copy of the retained disk. In each step move the returning axis in the complement of the link already present. Auxiliary disks need only be disjoint at the end of the move. Pull the whole system of disks back by the ambient isotopy. This proves the assertion, including the simultaneous requirement.
+
+With these disks the insertion is just connected sum on the once-punctured disks, up to orientation and the prescribed mirrors. Indeed replacing the neighborhood of each axis by the companion exterior identifies its meridian with the companion longitude and its longitude with the companion meridian, with signs fixed by the marking. Cutting the axis exterior along the disk exhibits the passages tied into the corresponding parallel long knot. These gluings depend only on the marked axes, so one may use the new disks. Unpunctured disks contribute nothing.
+
+In particular take \(L=U\). If the triangular tests pass and these disks do not exist, then the diagonal family alone contains infinitely many distinct knots with polynomial one. At least one of \(n=13,26,\ldots,13s\) gives a counterexample since zero already gives the unknot. No example meeting the hypotheses is known here.
+
+\textbf{One slot.} Conversely for \(L=U\) and a single axis, if every twist gives polynomial one, only a channel with zero twist exponent can survive by Vandermonde separation in (1) of \hyperref[note-satellite-probes]{the satellite calculation (\S\ref*{note-satellite-probes})}. The exponents are distinct. The character identity above forces \(|\ell_1|\le1\), since for winding at least two there are two nonzero character coefficients. The surviving label is therefore the lowest one. The satellite depends only on the ordinary polynomial. For several slots equal sums of exponents can hide different formal products.

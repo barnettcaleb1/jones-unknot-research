@@ -1,0 +1,68 @@
+\papersection{The first differential}{The first differential and the next framing}{cable-first}
+We use the coherent grading on \(L_m\) and the cups \(A_m,D_m\) of \hyperref[note-cable-threshold]{the threshold theorem (\S\ref*{note-cable-threshold})}. A positive crossing has oriented 0-resolution. The signed page \(b_m\) was defined in \hyperref[note-cable-exchange]{the exchange calculation (\S\ref*{note-cable-exchange})}.
+
+\Needspace{58pt}\textbf{Theorem.} For any knot, \[
+ \begin{aligned}
+ b_m(K)=-1&\quad\Longleftrightarrow\quad m\le d(K)-2,\\
+ b_m(K)=+1&\quad\Longleftrightarrow\quad m\ge2-d(\bar K).
+ \end{aligned}
+\] In particular an incoming first differential persists under negative-to-positive crossing changes of the core. By mirroring, an outgoing one persists under positive-to-negative changes. The proof gives no such monotonicity for higher pages.
+
+\Needspace{90pt}\subsection{1. Exact first differential}\label{cable-first-exact-first-differential}
+
+Take unequal weights in the \href{https://arxiv.org/pdf/1303.6240v1}{Batson--Seed deformation}, in the conventions of \href{https://arxiv.org/pdf/2009.03406v2\#page=13}{Gujral--Levine, §§3.1--3.3}. Write \(d\) for the forward differential and \(B\) for the weighted sum of reverse saddles. Thus \(dB+Bd=0\), and \(d_1=[B]\) on \(E_1=Kh\). Each mixed reverse saddle has nonzero coefficient. In the sign convention of the exchange calculation, negative signed death means an arrow \textbf{into} the negative exchange line.
+
+\textbf{Lemma.} For every framing, \[
+ A_m\in \operatorname{im}(d_1) \quad\Longleftrightarrow\quad D_{m+1}=0. \tag{1}
+\] In particular for \(m=0\) the signed death is \(-1\) iff \(D_1=0\). By mirror duality it is \(+1\) iff \(D_1(\bar K)=0\). This is an ordinary cup. The proof does not promote a cup joining different weights to a weighted cobordism.
+
+To see this, present \(L_m\) by inserting two adjacent negative twists in the parallel pair of \(L_{m+1}\), with the two marked crossings first in the cube order. They are both mixed. Use the four faces \(00,01,10,11\) of that pair. In the following table subtract \((2m,6m)\) throughout, and use coherent orientation on the original link. In \(00\) both resolutions are turnbacks, giving a small circle and the unknot obtained by cutting the annulus strip. In either middle face just the latter unknot occurs. Its spanning disk is the remaining strip on an interval, irrespective of knotting of the core. The table gives the ordinary homologies for differentials \textbf{internal to each face}.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{center}\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}cc@{}}
+\toprule
+face & homology and shift \((h,q)\) \\
+\midrule
+\(00\) & \(Kh(U\sqcup U)[0,2]\) \\
+\(10,01\) & \(Kh(U)[1,3]\) each \\
+\(11\) & \(Kh(L_{m+1})[-2m,-6m-2]\) in the coherent grading on \(L_{m+1}\) \\
+\bottomrule
+\end{tabular}\end{center}
+}
+
+For example, orient the exterior strip oppositely to compute the unknot faces. Switching its mixed signs adds \(2(m+1)\) to the exterior negative count relative to coherent orientation. The two removed negative crossings account for \(-2\) in height and \(-4\) in quantum shift, then add \(|v_{\rm pair}|\) to both. For \(11\) the shifts before the common subtraction are \((0,-2)\).
+
+Projection \(\pi\) to \(00\) detects \(A_m\). With opposite orientations, both marked negative crossings become positive and both 0-resolutions are oriented. Their projections are induced by the two resolving saddles, by \href{https://arxiv.org/pdf/2108.04810v2\#page=19}{Hayden--Sundberg, Lemma 5.4, Figure 11}. Capping the resulting unlink after those saddles and the annulus cup gives a connected closed orientable surface of Euler characteristic zero. Its evaluation is \(\pm2\) by \href{https://arxiv.org/abs/math/0502527v1}{Rasmussen}, so \(\pi(A_m)\ne0\) in the span of \(X\otimes X\).
+
+By \href{https://arxiv.org/pdf/1505.04386v1\#page=22}{GLW, Propositions 9 and 10(1)}, in any framing the exchange has exactly the single negative line \(A_m\), and by the negated-weight exchange calculation \(d_1\) anticommutes with exchange. Thus the only possible image of \(d_1\) from relative \((1,2)\) is on this line. This only uses the exchange on the first page. The linking-number shift used for the line changes no commutation identity.
+
+An ordinary cycle of relative degree \((1,2)\) can be made zero in \(00\) by subtracting an ordinary boundary, since the internal \(00\) homology there is zero. Then its two middle coordinates are cycles for their internal differentials. Write \(M=\mathbb Q^2\) for their homology in that degree, one minimum generator per unknot. Such a vector extends to a cycle exactly when it is in the kernel of \[
+ f:M\longrightarrow H^{2,2}(11)
+\] induced by the two forward saddles to \(11\). Indeed an internal primitive of the sum of the resulting two cocycles gives the required final coordinate. For such a representative \(\pi B\) is the map \[
+ g:M\longrightarrow H^{0,0}(00)
+\] of the two reverse saddles. The \(11\) correction cannot reach \(00\) by a single edge.
+
+Each coordinate of \(g\) is nonzero. It splits off the little circle, \(X\mapsto X\otimes X\), up to a nonzero weight and sign. Each coordinate of \(f\) is \(\pm D_{m+1}\). The untwisted open piece of strip is closed back by the missing band, with the dot represented by \(X\) on the unknot. Both saddles give the same strip up to isotopy. The two maps kill a common nonzero vector. Take the ordinary edge image of \(H^{0,2}(00)\) in \(M\). The map into either middle coordinate merges the little circle, so it is nonzero (take the unit on the small circle and \(X\) on the other). The composite to \(11\) vanishes by \(d^2=0\). The composite back to \(00\) by the reverse map vanishes in internal homology by projecting \(dB+Bd=0\) to \(00\to00\) on an internal cycle. Consequently if \(D_{m+1}\ne0\), both \(f\) and \(g\) have rank one with the same kernel. If \(D_{m+1}=0\), all vectors extend and some have nonzero image under \(g\). This proves (1).
+
+For mirror duality identify the dual cube by complementing resolutions and using the Frobenius pairing. Both ordinary and reverse saddles transpose, up to the ordinary cube vertex signs. The checkerboard assignment on the mirror can be chosen so the product of crossing shading sign and over-minus-under weight agrees up to a common sign. Alternatively use the incoming checkerboard signs on a fixed component, which depend on the oriented shadow. Thus the image condition for the mirror is the outgoing condition on the original. The annulus line is dual to the annulus cap by the nonzero torus pairing. Thus (1) and the threshold theorem give both equivalences.
+
+\subsubsection{Direct link to the crossing-change morphism}\label{cable-first-direct-link-to-the-crossing-change-morphism}
+
+In a small part of \(L_m\) create a negative-positive Reidemeister II pair and switch the negative crossing to positive, obtaining \(L_{m+1}\). In \href{https://arxiv.org/pdf/2009.03406v2\#page=26}{GL, Definition 6.1 and Remarks 6.3--6.4}, the part on the old 0-resolution is the identity to the new 1-resolution, of coherent degree \((2,4)\). This leading part is an ordinary chain map, factoring by projection to the turnback unknot and inclusion into the new crossing. In opposite orientation the first is the positive resolving saddle and the second is its mirrored time reverse, by Hayden--Sundberg and duality. The first takes \(A_m\) to \(\pm2X\) by the torus evaluation. The second restores the strip of framing \(m+1\), carrying \(X\) to \(\pm D_{m+1}\). Here the residual kink on the turnback is removed by Reidemeister I. One can see the band marking directly by cutting the target strip along a spanning interval inside the switched half twist. In the small ball the two short ends of the cut strip are the turnback smoothing, and the omitted rectangle is the resolving band. Thus (1) detects precisely the vanishing of the leading crossing-change map on the exceptional class. The invertibility of the full GL map does not imply injectivity of this leading part.
+
+\Needspace{90pt}\subsection{2. Positive diagrams}\label{cable-first-positive-diagrams}
+
+\textbf{Claim.} For any diagram of a positive knot with \(w\) crossings, \(s\) Seifert circles, and \(g=(w-s+1)/2\), one has \[
+ Kh^{2m,6m-2}(L_m;\mathbb Q)=0\quad(1\le m\le g)
+\] in coherent orientation. Here \(g\) is just the genus of the diagram surface. Hence every nontrivial positive knot has signed death \(-1\), including the positive trefoil. Every nontrivial negative knot has signed death \(+1\).
+
+Double the positive diagram using its blackboard framing, obtaining \(4w\) positive crossings, \(2s\) oriented state circles, and linking \(w\). The count \(2s\) follows by tracing the four oriented resolutions of each parallelized crossing, which parallel the original smoothing. Put \(N=2(w-m)\) negative twists in one row. Filter the ordinary cube by the location of the first turnback in that row. This is iteration of the subcomplex for the 1-resolution of a negative crossing, with the 0-resolution as quotient. A piece with \(k\) crossings still in the row, \(1\le k\le N\), resolves the next crossing as a turnback. It is an unknot with the remaining \(k-1\) twists as kinks. Its negative count is \(2w\) since one parallel is now run backward and the remaining twists become positive. The unknot's shifted degrees in the full cube are \[
+ h=2w-k,\qquad q=2h+2m\quad\text{or}\quad 2h+2m+2 .
+\] Indeed the \(N-k\) prior negative identity smoothings each give a shift \((0,-1)\), and the turnback step gives \((2w-k,6w-3k+1)\) before inserting the unknot labels of degree \(\pm1\). Thus no such piece contributes \((2m,6m-2)\).
+
+The final all-identity piece is the positive double shifted by \((0,-N)\). A state at \(h=2m>0\) there has at most \(2s+h-2\) circles. The first change from the oriented state merges distinct circles and every other change adds at most one. To see the first assertion, the two consistently directed parallel arcs in an oriented smoothing cannot belong to one oriented simple circle, by the inside/outside distinction on the strip between them. Thus \[
+ q\ge h+4w-N-(2s+h-2)=4g+2m>6m-2.
+\] The claimed vanishing now follows by the successive exact sequences. A nontrivial positive knot has \(g\ge1\) as a genus-zero diagram surface would be a disk.
+
+Taking \(m=1\) in this vanishing statement gives \(b_0(K)=-1\) for every nontrivial positive knot. Thus \(b_0\) distinguishes the two trefoils from each other and from the smooth concordance class of the unknot. No relation identifying \(b_0\) from the ordinary Jones polynomial follows.

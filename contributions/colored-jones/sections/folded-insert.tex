@@ -1,0 +1,60 @@
+\papersection{An exact list of derivatives}{One exact ordinary polynomial with arbitrarily many prescribed derivatives}{folded-insert}
+The difference between two congruences in the \hyperref[note-dyadic-insert]{earlier construction (\S\ref*{note-dyadic-insert})} is significant. There the errors at degree four were multiples of a large integer. Here the first arbitrarily many derivatives agree \textbf{exactly}, including at both signs. The polynomial still differs from one, as certified by a separate evaluation.
+
+\Needspace{90pt}\subsection{1. A simultaneous approximation theorem}\label{folded-insert-a-simultaneous-approximation-theorem}
+
+Use \(\Lambda=\mathbb Z[q,q^{-1}]\), \(V=J_2\) and the rings \[
+      R=\prod_i (\mathbb Z/2^{k_i})[q,q^{-1}]/(g_i^{h_i})
+\] as in \hyperref[note-dyadic-insert]{the insertion theorem (\S\ref*{note-dyadic-insert})}. We may enlarge its fixed finite exceptional set. Write \(m_i\) for the multiplicative order of \(q\) modulo \((2,g_i)\). It is odd.
+
+\Needspace{58pt}\textbf{Theorem.} For any such finite nonempty list, any \(r,d\ge1\) and any even \(N\) coprime to every \(m_i\), there is one ordinary Jones polynomial \(v\) such that \[
+ \begin{aligned}
+     &0\ne v-1\in 2^r(q^N-1)^d\Lambda,\\
+     &\{J_3(K)\bmod R: V_K=v\}=R .
+ \end{aligned}                                                       \tag{1}
+\] In particular \(N\) can be any power of two greater than one. One may realize any prescribed pair at a possibly different common \(v\) using closures of three-string tangles without the final connected sums. The construction can depend on every precision.
+
+\Needspace{90pt}\subsection{2. Two positions of the same insertion}\label{folded-insert-two-positions-of-the-same-insertion}
+
+Use the tangle \(E\) of \hyperref[note-dyadic-insert]{the ordinary calculation (\S\ref*{note-dyadic-insert})}, with \(F+\delta G=1\) for its two coefficients. Work from input to output, writing operators in matrix order. Let \(U\) take three sites to five by introducing a cup at positions \(1,2\) and sending the original three sites straight to \(3,4,5\). Let \(C\) take five sites to three by capping \(2,3\) and retaining \(1,4,5\) in that order. Thus \(CU=I\) by straightening a bent strand. For a pure five-strand braid \(W\) define \[
+                    T(W)= C W E_{12} W^{-1} U.                       \tag{2}
+\] Here the subscript locates the two strings of \(E\) and every other site is straight. The result is a three-string tangle with identity permutation and no closed components. Deleting \(E\) gives the identity even before taking brackets. With the outer strands coherently oriented the internal strand at position 2 runs backward. The signed crossing counts of \(W\) and \(W^{-1}\) cancel, since \(E\) preserves the positions. The two copies in \(E\) have opposite signed counts also for this orientation. The bend has no kink. Hence the replacement has writhe zero.
+
+Two calculations of (2) will be used.
+
+\begin{itemize}
+\tightlist
+\item
+  In the ordinary action if \(W\) acts as identity modulo an ideal, so does \(T(W)\), because \(E_{12}U=(F+\delta G)U=U\). Also if \(E\) acts as identity then \(T(W)\) does, with no condition on \(W\).
+\item
+  Let \(Z=\sigma_2\sigma_1\sigma_3\sigma_2\) exchange the blocks \(12\) and \(34\), leaving position 5 fixed. Put \(L=Z\sigma_1^{-4}\), of exponent sum zero. Wherever \(W\) acts as \(L\), the middle operator in (2) is \(E_{34}\). Indeed a crossing commutes with \(E\) on its pair in the ordinary and third colors, by the channel decomposition. Sliding the two-string coupon through the block exchange takes it from \(12\) to \(34\). Equivalently use \(Z\sigma_1 Z^{-1}=\sigma_3\) and interpolate \(E\) in the crossing on its distinct eigenvalues. This holds generically and after clearing the finitely many denominators. Consequently \(T(W)\) acts as the original \(E\) on the first two outer sites. The strand from site 3 inside the five-site diagram exits at position 1, while 4 and 5 are unchanged.
+\end{itemize}
+
+These are computations with fixed framings and the same diagram. In particular the second identity uses only the action of \(L\). Substituting its actual permutation for that of \(W\) in a connectivity argument would be unwarranted.
+
+\Needspace{90pt}\subsection{3. Finite targets for the exchange}\label{folded-insert-finite-targets-for-the-exchange}
+
+Use the third-color actions on five sites over the factors of \(R\). One may take the left regular action on the doubled-strand diagram algebra with each pair projected by \(1-e/\delta\), adjoining \(A\) with \(A^4=q^{-1}\). More explicitly, a projected unit acts on the projected summand of the algebra and by the identity on the complementary summand. Thus equality of actions implies equality of the projected elements, by applying them to the projector. The extension is finite free and faithful and may be decomposed into local factors. In a residue field the fourth root is unique in characteristic two.
+
+Here are the order conditions of the \hyperref[note-triple-twist]{five-strand lemma (\S\ref*{note-triple-twist})}. On two spin-one strands the eigenvalues are \(q^2,-q,q^{-1}\) and on three the full twist has possible eigenvalues \(q^{6-j(j+1)}\) for \(j=0,1,2,3\). Indeed the twist of label \(2j\) is \(A^{4j(j+1)}\), and one divides by the three individual twists of label 2. The annihilating polynomials obtained by taking each distinct generic eigenvalue once hold as diagram identities. This follows from the generic fusion decomposition on two and three sites, tensored with the remaining identities. They remain valid over these rings since the doubled-strand diagram algebra is free before projection. Exclude the finitely many places of collisions or zero denominators, including \(\delta=0\). In residue fields the crossing orders then divide \(m_i\) and the full twists have odd order. These exclusions are independent of \(N\). The \hyperref[note-triple-twist]{five-strand lemma (\S\ref*{note-triple-twist})} therefore gives a single \(W\) with the first behavior modulo \((q^N-1)^d\) and the second at every third-color target.
+
+We may simultaneously prescribe the second behavior at any finite list of \textbf{ordinary} local rings over two for which the residual order of \(q\) is coprime to \(N\) and greater than three. Indeed the crossing eigenvalues are \(A,-A^{-3}\) and the triple twist eigenvalues are \(A^{6},A^{-6}\) by the proof of the lemma. Each pair is distinct in the residue field, where \(A\) has the same odd order as \(q\).
+
+\Needspace{90pt}\subsection{4. Keeping an exact witness}\label{folded-insert-keeping-an-exact-witness}
+
+First choose all words in \hyperref[note-dyadic-close]{the pair construction (\S\ref*{note-dyadic-close})} with the old generator \(E\) on the first two of the three sites. Use precision \(r\) there. For (1) choose the pairs for all elements of \(R\) and the indicated connected sums. For just two answers use a single pair. This gives a common old polynomial \(v_0\ne1\) by its positive fourth coefficient. The choices have all been made before selecting \(W\).
+
+Pick an odd prime \(\ell>3\) coprime to \(N\) large enough that \(\Phi_\ell(A)\) does not divide \(v_0(A^{-4})-1\). This is possible by degree after clearing Laurent powers. Its image in \(\mathbb Z[A]/(\Phi_\ell)\) is nonzero and so remains nonzero modulo some \(2^k\) by freeness. In the resulting finite ring every residual \(A\) has order \(\ell\), since \(A^\ell=1\) and \(\Phi_\ell(1)=\ell\) is odd. Take all its local factors as auxiliary ordinary targets in subsection 3.
+
+Replace each occurrence of \(E\) by the \textbf{same} \(T(W)\). This changes neither the permutation nor the writhe and preserves every prescribed third-color answer. In the ordinary action modulo \(2^r\) it is important that \(T(W)\) might differ from \(E\). The triviality of the old words \(Q\) persists nonetheless. In \hyperref[note-dyadic-close]{the construction of \(Q\) (\S\ref*{note-dyadic-close})}, subsection 1, the derived word before inverse replacement is trivial modulo \(2^r\) for \textbf{any} assignment of the extra letter to an operator congruent to identity modulo two. This follows by the same commutator induction on its normal closure. The inverse replacement was by a positive power with exponent one less than a multiple of \(2^{r-1}\). It is still valid since any \(I+2M\) satisfies \((I+2M)^{2^{r-1}}=I\) modulo \(2^r\). Here \(T(W)\) has precisely the required reduction by subsection 2.
+
+The ordinary polynomial is still exactly common. Every three-string tangle acts in the two ordinary blocks of sizes at most two, so the cyclic trace interchange in \hyperref[note-dyadic-close]{the pair proof (\S\ref*{note-dyadic-close})}, subsection 2, applies to the new \(Q\) without changing the words. Modulo \((q^N-1)^d\) every replacement now acts as identity. The remaining braid closes to the unknot. The two divisibilities descend from the diagram algebra since reduced closure is integral and \(\mathbb Z[A^{\pm1}]\) is free on \(1,A,A^2,A^3\) over \(\Lambda\). They combine to give divisibility by the product since \(q^N-1\) is monic, by division modulo \(2^r\) after clearing powers. At the auxiliary ordinary target, in contrast, every replacement acts as the old insertion, so the new common polynomial \(v\) still differs from one. This proves (1).
+
+\Needspace{90pt}\subsection{5. A limit of actual knots}\label{folded-insert-a-limit-of-actual-knots}
+
+For each \(n\) in the \hyperref[note-dyadic-close]{limiting statement (\S\ref*{note-dyadic-close})}, subsection 3, one can now impose \[
+               0\ne V_{K_n}-1=V_{L_n}-1\in
+                       2^n(q^{2^n}-1)^n\Lambda .
+\] Thus every derivative at every fixed root of dyadic order agrees eventually with the unknot's as an exact algebraic number. The third-color limits in the two sequences are still arbitrary. The new pairs even pass the exact fourth-order test which rejects all pairs in the previous construction.
+
+At each stage the auxiliary target depends on the old polynomial. No fixed diagram or bound on its size has been obtained, and we have not shown this at levels \(N\) sharing odd factors with the specified residue orders. A test using the entire ordinary polynomial, including its support, still has information that these simultaneous measurements lose.

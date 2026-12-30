@@ -1,0 +1,66 @@
+\papersection{Several surgery cores}{Independent parallels at several surgery cores}{core-grid}
+\emph{At a hyperbolic cusp, a trace can serve as a local coordinate. After simultaneous fillings, the trace coordinates of certain isolated characters come from a perturbed rectangular grid of angles. We show that this grid detects a full box of polynomial degrees, even when the filling coefficients grow at very different rates.}
+
+\Needspace{90pt}\subsection{1. A lower bound before evaluation}\label{core-grid-a-lower-bound-before-evaluation}
+
+Let \(E\) be a compact connected orientable \(3\)-manifold with \(k\ge1\) boundary tori whose interior is complete hyperbolic of finite volume. Choose a peripheral basis \((b_i,c_i)\) on each torus. Fill along \(b_i+n_i c_i\) for integers \(n_i\), and write \(Y_{\mathbf n}\) for the closed manifold. The \(i\)-th core \(C_i\) is represented by \(c_i\). Choose any framing.
+
+\Needspace{58pt}\textbf{Theorem.} There are constants \(\epsilon>0\) and \(N\) depending only on the marked exterior such that for all \(\min_i |n_i|\ge N\) the mixed parallels \[
+                   \coprod_{i=1}^k C_i^{(j_i)},
+            \qquad 0\le j_i\le \lfloor\epsilon |n_i|\rfloor             \tag{1}
+\] are linearly independent in the Kauffman bracket skein module over \(\mathbb Q(t)\). Their number grows at least as \(\epsilon^k\prod_i |n_i|\).
+
+For one cusp compare \href{https://arxiv.org/pdf/2612.22281v1\#page=11}{Detcherry, §7} and \hyperref[note-core-kernel]{the missing-curve estimate (\S\ref*{note-core-kernel})}. In several variables the assertion is about a prescribed rectangular set of links. Merely counting isolated characters would not prove their independence.
+
+\Needspace{90pt}\subsection{2. Filling near a product of arcs}\label{core-grid-filling-near-a-product-of-arcs}
+
+Take a lift of the complete holonomy to \(\mathrm{SL}_2(\mathbb C)\). By \href{https://arxiv.org/pdf/1111.4338v1\#page=2}{Menal-Ferrer and Porti, Theorem 1.1 and Corollary 1.3}, the functions \(\operatorname{tr}(c_i)\) together give local coordinates on the character variety near this character. Each initial trace is \(2\) or \(-2\). Move slightly into the real intervals \((-2,2)\) and write \[
+          z_i=e^{i\theta_i},\qquad \operatorname{tr}(c_i)=z_i+z_i^{-1}.
+\] Choose a closed product of small real intervals centered at \(\theta_i^*\) in \((0,\pi)\), with a complex polydisk neighborhood on which these are still coordinates and all characters are irreducible. The eigenvalues of \(c_i\) are distinct. On its \(z_i\) eigenline, \(b_i\) acts by the nonzero holomorphic function \[
+          y_i=\frac{\operatorname{tr}(b_i c_i)-z_i^{-1}\operatorname{tr}(b_i)}
+                         {z_i-z_i^{-1}}.
+\] Shrink to fix holomorphic logarithms \(y_i=e^{i\beta_i(\theta)}\) on a neighborhood of the closed polydisk. Both \(\beta\) and its derivative are bounded there.
+
+For every real point \(\theta\) in the smaller product of intervals there is an isolated character of the filled manifold at a point \(\theta'\) with \[
+                        |\theta'_i-\theta_i|\le B/|n_i|                \tag{2}
+\] for one fixed \(B\). Indeed choose integers \(s_i\) with \(|2\pi s_i-n_i\theta_i|\le\pi\). The map \[
+                  w_i\longleftarrow (2\pi s_i-\beta_i(w))/n_i
+\] maps the closed polydisk into itself for large \(\min |n_i|\), by the margin around the real product. Its Lipschitz constant in the sup norm is then less than one. Its fixed point satisfies (2) with \(B=\pi+\sup\|\beta\|_\infty\). Both eigenvalues of each filling slope are one. The peripheral pair is simultaneously diagonalizable, so these are genuine representations of the filling. The integers \(s_i\) are locally constant on solutions of the filling equations. Uniqueness for this tuple therefore gives an isolated character, since the character variety of a quotient group embeds by pullback and our coordinates describe a neighborhood in the entire exterior character variety. No actual unitary representation is required.
+
+\Needspace{90pt}\subsection{3. Interpolation with errors in complex directions}\label{core-grid-interpolation-with-errors-in-complex-directions}
+
+We prove that if a set satisfies (2) throughout the real product, it detects every nonzero polynomial \(P\) in the \(k\) traces of individual degrees at most \(d_i=\lfloor\epsilon |n_i|\rfloor\). Increase \(N\) so each \(d_i\ge1\). Choose \(0<a<\pi/4\) so that the intervals of radius \(2a\) about the centers are inside the given intervals.
+
+First, for a polynomial \(R\) of degree at most \(m\ge1\) in one variable, \[
+  \max_{|z|=1}|R(z)|\le (\pi e/a)^m
+           \max_{|\theta-\theta^*|\le a}|R(e^{i\theta})|.            \tag{3}
+\] Use Lagrange interpolation at \(m+1\) equally spaced angles in the small interval. The distance between nodes \(j,\ell\) is at least \(4a|j-\ell|/(\pi m)\) by the chord formula. Thus the denominator for \(j\) has modulus at least \((4a/(\pi m))^m j!(m-j)!\), while each numerator has modulus at most \(2^m\). Summing gives (3) by \(m!\ge(m/e)^m\).
+
+Put \(\sigma=\cos(a/2)\) and \(\tau=\cos a\). Choose a positive integer \(C\) with \[
+                   (\pi e/a)^2(\tau/\sigma)^C<1 .
+\] Form an ordinary polynomial in the \(z_i\), \[
+ T(z)=P(z_1+z_1^{-1},\ldots,z_k+z_k^{-1})
+        \prod_i\left[z_i^{d_i}
+        \left(\frac{1+e^{-i\theta_i^*}z_i}{2}\right)^{C d_i}\right].
+\] It is nonzero since the substitutions in separate variables are dominant. Its maximum modulus \(M\) on the unit torus is positive. At any maximizing point, every angular coordinate is within \(2a\) of the corresponding center modulo \(2\pi\). Otherwise freeze all other coordinates and apply (3) to the polynomial before inserting this coordinate's last weight, with \(m=2d_i\). The maximum after weighting outside radius \(2a\) is bounded by \(\tau^{Cd_i}(\pi e/a)^{2d_i}\) times the unweighted maximum inside radius \(a\). Inside that smaller interval the weight is at least \(\sigma^{Cd_i}\) in modulus, a contradiction.
+
+Take the maximizing angles \(\theta\) in the real product, and a point \(\theta'\) from (2). Put \(\delta_i=\theta'_i-\theta_i\). In individual degrees \(D_i=(C+2)d_i\), repeated one-variable maximum modulus gives \[
+          |T(z)|\le M\prod_i\max(1,|z_i|)^{D_i}.
+\] For an outside coordinate this follows by applying the disk bound to the reciprocal polynomial. Hence \[
+ G(w)=T\big((e^{i(\theta_i+w\delta_i)})_i\big),\qquad
+ \max_{|w|=4}|G(w)|\le M\exp\big(4k(C+2)B\epsilon\big).
+\] Choose \(\epsilon\) so the last exponential is at most two. If \(G(1)=0\), then \(G(w)/(w-1)\) is entire with modulus at most \(2M/3\) on \(|w|=4\) but modulus \(M\) at zero. This contradicts maximum modulus. Thus the chosen point detects \(P\).
+
+\Needspace{90pt}\subsection{4. Passing to generic skeins}\label{core-grid-passing-to-generic-skeins}
+
+There are finitely many tuples of rounding integers for each \(\mathbf n\). At their isolated characters, (1) evaluates at \(t=-1\) as the monomials in the negatives of the core traces. The interpolation result proves independence. Use \href{https://arxiv.org/pdf/2612.22281v1\#page=10}{Detcherry, proof of Theorem 1.5} as in \hyperref[note-core-symmetry]{the symmetry argument (\S\ref*{note-core-symmetry})} to conclude generic independence. The argument works inside any sufficiently small product of arcs as above, with a possibly smaller constant \(\epsilon\). The auxiliary primes in that proof may depend on the filling. If a fixed Laurent skein over \(\mathbb Q[t^{\pm1}]\) in the exterior has nonvanishing classical value on the chosen neighborhood, adjoining it to each of the links in (1) preserves independence by the same proof. The distinguished skein lies on the exterior side and all parallels on the filling side. Clear constant denominators before reducing. At the auxiliary prime a primitive twice-prime root reduces to \(-1\), so the added coefficients specialize to prime-field elements just as in \hyperref[note-core-kernel]{the missing-curve argument (\S\ref*{note-core-kernel})}.
+
+This lower bound tests skeins before quantum evaluation. If a nonvanishing classical decoration is known to have zero boundary state at every sufficiently large quantum level, its entire box of mixed parallels after gluing lies in the kernel of that evaluation. Even without such a decoration, two different elements of the box can have equal evaluations.
+
+\Needspace{90pt}\subsection{5. What survives saturation}\label{core-grid-what-survives-saturation}
+
+Let \(X\) denote the irreducible component through a holonomy lift and let \(x\) be a Laurent skein of \(E\) whose classical function is nonzero somewhere on \(X\). It cannot vanish on the whole product of real arcs in §2. In the trace coordinates this follows by the one-variable identity theorem successively in each variable and Zariski density of a nonempty complex open set in the smooth locus of \(X\). Choose a smaller product where it stays nonzero. The decorated assertion now applies to \(x\) for \textbf{every} sufficiently long tuple in this system, with constants allowed to depend on \(x\).
+
+In particular \(x\) cannot be torsion over the Laurent ring. Otherwise a nonzero scalar would kill it in every filling. Let \(I\) be the kernel of the action of the boundary skein algebra on the empty link, meaning the left ideal of operators sending that vector to zero. Even after saturating \(I\) by all nonzero scalar Laurent polynomials, its specialization at \(t=-1\) vanishes on the peripheral image of \(X\). Indeed the exterior skein produced by such an operator is scalar torsion. This gives the geometric component inclusion for any number of cusps. Compare \href{https://arxiv.org/pdf/2612.22281v1\#page=4}{Detcherry, Theorem 1.12}, which treats a single torus and components with a proper restriction map. Here we impose no properness on the rest of the character variety. We make no claim on components without the local coordinates used in §2. This conclusion concerns skein relations. A recurrence that annihilates all the colored measurements need not a priori be a skein relation.
+
+For example, if \(E\) is a hyperbolic knot exterior and all its reduced colors were one, the longitude plus \(t^2+t^{-2}\) would pair to zero against every original solid-torus test. It does so for the unknot since its longitude bounds a zero-framed disk in the exterior, and the whole colored sequence determines all these tests. Its specialization \(2-\operatorname{tr}(\lambda)\) is nonzero generically on \(X\). Thus this particular invisible skein would be non-torsion. On long reciprocal fillings its products with the core parallels would give independent kernel elements by §4 and the gluing argument of \hyperref[note-core-kernel]{the missing-curve estimate (\S\ref*{note-core-kernel})}. The obstruction is already present in this one explicit boundary element.

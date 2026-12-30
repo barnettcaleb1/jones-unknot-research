@@ -1,0 +1,58 @@
+\papersection{Growth in the two sectors}{How much cancellation can be assigned to even pages?}{cable-rate}
+We strengthen the estimate in \hyperref[note-cable-balance]{the signed comparison (\S\ref*{note-cable-balance})} and separate its two costs. We then give a control where the individual knot has fixed marked homology data. It is essential that its ordinary Jones polynomial differs from one.
+
+\Needspace{90pt}\subsection{1. A stricter rate on the unit circle}\label{cable-rate-a-stricter-rate-on-the-unit-circle}
+
+\Needspace{58pt}\textbf{Proposition.} Suppose \(V_K=1\) and \(p=J_3(K)\ne1\). Put \(F=p(t)p(t^{-1})\). Then \[
+                 \lambda=\max_{|t|=1}F(t)>10 .
+\] In particular ten can replace seven in the sufficient test of subsection 3 of the signed comparison.
+
+\Needspace{58pt}\textbf{Proof.} Put \(N=\operatorname{span}p>0\), \(r_j=[t^j]F=r_{-j}\) and \(s=\operatorname{sign} r_N\). The parity moments in the signed comparison give \(r_0\ge7\). This integer is odd by \(p(1)=1\). The average of \(F\) over the \(N\) points \(t^N=s\) is \(r_0+2|r_N|\). Thus \(\lambda\le10\) would require \(r_0=7\) and \(r_N=s\). The nonnegative function \(D=10-F\) has average one on this grid.
+
+For \(0<j<N\) the grid average of \(t^{-j}D\) is the integer \(-(r_j+s r_{N-j})\) of absolute value at most one. If it is nonzero then \(t^{-j}\) is constant on the support of the sampled \(D\), by equality in the triangle inequality. The angular derivative of \(D\) vanishes at every other grid point by nonnegativity on the entire circle. This derivative has grid average zero by conjugation. Thus its product with \(t^{-j}\) also has average zero, which gives \[
+           jr_j+(j-N)s r_{N-j}=0.
+\] Together these equations would give \(s r_{N-j}=\pm j/N\), impossible. So every intermediate grid coefficient vanishes. By Fourier inversion \(F=9\) at every grid point. Since \(F(1)=1\) this forces \(s=-1\) and \(r_j=r_{N-j}\).
+
+In the following sums \(1\le j<N\). Evaluation at one gives \(\sum r_j=-2\). The second Euler derivative at one vanishes by \((t^2-1)^4\mid p-1\), hence \(\sum j^2 r_j=N^2\). Writing \(y_j=j/N\), symmetry now gives \[
+ \sum_j\big(y_j^2+(1-y_j)^2-3/4\big)r_j=7/2.
+\] The weights have absolute value at most \(1/4\), so \(\sum|r_j|\ge14\). Integrality and Parseval for normalized Haar measure give the contradiction \[
+       79=49+2(14+1)\le \int F^2\le 10\int F=70 .
+\]
+
+\Needspace{90pt}\subsection{2. How much the split space can absorb}\label{cable-rate-how-much-the-split-space-can-absorb}
+
+Write \(d\) for the reduced rational Khovanov rank of \(K\) and \(g\) for the dimension of the homology of the connecting differential on reduced homology. Here are the needed marked-complex facts. Use \href{https://arxiv.org/pdf/math/0411447}{Khovanov's Frobenius extension}, with a marked variable \(X\) and every other dot squaring to \(X^2\). This is the system with handle parameter zero and constant parameter \(X^2\), using the marked dot as the variable. The complex is free over \(\mathbb Q[X]\). Reduction modulo \(X\) gives reduced homology after the common quantum shift, and reduction modulo \(X^2\) gives ordinary homology. The connecting map on the former is computed by dividing the lifted differential by \(X\). It squares to zero by the lift over the polynomial ring. If its rank is \(b\), the ordinary rank is \(2d-2b=d+g\).
+
+On a connected sum the marked complexes tensor over \(\mathbb Q[X]\). At every resolution the marked circles become a single marked circle, a merge substitutes the marked dot and a split on that circle inserts \(X\otimes 1+1\otimes X_{\rm new}\). Thus the tensor rule includes the differential. The connecting map is the tensor differential by the same division. Künneth gives multiplicativity of both \(d\) and \(g\). Both are unchanged by reflection since the dual marked cube interchanges the two reduced conventions, identified by multiplying by the dot.
+
+For \(R_j=\#^j(K\#(-K))\), \(j\ge1\), let \(D_\epsilon\) record the signed contribution removed by all even arrows in one sector of the zero-parallel splitting. Explicitly, an arrow of rank \(b'\) on page \(r\) from \((a,l)\) contributes \((-1)^l b'(t^a-t^{a-r})\). In the notation of the signed comparison, put \[
+ U_j=d^{2j}+g^{2j},\qquad S_{j,\epsilon}=(U_j^2-2\epsilon)/2 .
+\] Then \[
+ \begin{aligned}
+ 2L_\epsilon&\le S_{j,\epsilon}-\|B_\epsilon\|_{\rm c},\\
+ \|C_\epsilon-D_\epsilon\|_{\rm c}&\le S_{j,\epsilon},&
+ \|D_\epsilon\|_{\rm c}&\le 2 E_\epsilon .
+ \end{aligned}                                                     \tag{1}
+\] Indeed the split space has dimension \(U_j^2\) and exchange trace \(-2\) by \hyperref[note-cable-exchange]{the exchange calculation (\S\ref*{note-cable-exchange})}, so its two sector dimensions are \(S_{j,\epsilon}\). Each signed cell sum costs at most its dimension. There is no odd arrow by sliceness.
+
+For any \(K\) with \(\lambda>d^4\), it follows for each sign that \[
+             \lim_{j\to\infty}\|D_\epsilon(R_j)\|_{\rm c}^{1/j}
+                           =\lambda .                               \tag{2}
+\] The proof of the circle lower bound on \(\|C_\epsilon\|_{\rm c}\) in the signed comparison uses only \(\lambda>1\). For the upper bound, the number of exponents is \(O(j)\) and each coefficient is bounded by \(3\lambda^j+2\). Now \(S_{j,\epsilon}=O(d^{4j})\). This proves (2), including possible cancellation between different even pages. We have no general inequality \(\lambda>d^4\) under the hypotheses of subsection 1.
+
+\Needspace{90pt}\subsection{3. The same marked complex with unbounded even losses}\label{cable-rate-the-same-marked-complex-with-unbounded-even-losses}
+
+Take \(W_n\) from subsection 5 of \hyperref[note-whole-circle]{the circle calculation (\S\ref*{note-whole-circle})}. To fix the identification, \href{https://personal.math.ubc.ca/~liam/files/preprint.pdf\#page=7}{Watson, Figure 7 and the first sentence of §8} puts the six-braid \((1,1,-2,1,-5,-5,4,-5)\) between the two boxes. The outside return joins positions 1 and 6. The other returns pair 2 with 3 and 4 with 5, with the twists on 3 and 4 just inside the caps. Thus the opposite boxes are the Kanenobu knots with opposite half-twist parameters, up to simultaneous reversal of convention. By \href{https://arxiv.org/pdf/1106.5559v1\#page=4}{Greene and Watson, Figure 1 and Theorem 7} their ordinary Khovanov homology is constant. \href{https://arxiv.org/pdf/1405.0683\#page=11}{Qazaqzeh and Mansour, Proposition 4.6} gives rank 26 on \(q-2h=\pm1\) at the origin.
+
+The determinant gives \(d\ge25\), and \(d\) is odd by the Euler characteristic at one. Hence \(d=25\) and \(g=1\). In fact the graded homotopy type over the marked polynomial ring above is constant. To see this, pivot on a nonzero entry of least \(X\) order. Homogeneity makes every entry a scalar times a monomial, so homogeneous row and column operations isolate the pivot. The adjacent arrows on the pair are zero since \(X\) is regular. Iterating and discarding unit pairs leaves twelve \(X\) pairs and one line, since \(d=25\) and \(b=12\). A higher power would need two further generators. With the reduced grading, a pair starting at \((h,q)\) leaves ordinary classes at \((h,q-1)\) and \((h+1,q+3)\), forcing \(q=2h\). The free line similarly has \(q=2h\) and has \(h=0\) since after \(X=1\) the marked Lee summand is in homological degree zero by \href{https://arxiv.org/pdf/math/0210213}{Lee's description of the orientation generators}. Equivalently the marked choice selects one of the two idempotents of the knot. The ordinary ranks on the lower diagonal now give the starts of all pairs after removing the contribution of this line.
+
+\Needspace{58pt}\textbf{Proposition.} Fix any positive \(j\). On \(R_j\) formed using \(K=W_n\) as \(n\to\infty\), both \(L_\epsilon\) stay bounded, while \[
+     \|D_+\|_{\rm c}=\Theta_j(n^{2j}),\qquad
+     \|D_-\|_{\rm c}=\Theta_j(n^{2j-1}).
+\]
+
+\Needspace{58pt}\textbf{Proof.} All errors in (1) coming from the split space are bounded in \(n\). Use \(x=t+t^{-1}\), \(t=\exp(i(\pi/2-\pi/(2n)))\). The calculation in the signed comparison gives \(f_n=J_3(W_n)=-64/x+65+O(x)\), with \(x\) replaced by \(-x\) at \(-t\). By reciprocity take the even and odd parts of \((1+x)f_n^{2j}\), up to constant corrections. Their leading terms are \(64^{2j}x^{-2j}\) and \(64^{2j-1}(64-130j)x^{1-2j}\). These prove the lower bounds.
+
+For the reverse bounds write \(f_n=P_n+Q_n\) using (2) of the circle calculation. Here \(P_n=16(r^n+r^{-n}-2)/x\), \(r=-t^2\), is odd in \(t\), of coefficient norm \(O(n)\) by geometric summation, with \(\|xP_n\|_{\rm c}\le64\). The remainder has bounded norm. The term \(P_n^{2j}\) goes entirely to the even part, and multiplying it by \(x\) costs only \(O_j(n^{2j-1})\). Every other term already has the smaller bound. This proves both estimates.
+
+For large fixed \(n\) we can also let \(j\) grow. Since \(\lambda\) tends to infinity with \(n\) and \(d=25\), (2) gives arbitrarily large exponential rates at one fixed marked homotopy type. The fixed ordinary value of the companions is \(t^{-4}\Phi_{10}(t)^2\). This leaves room for a restriction specific to the value one.

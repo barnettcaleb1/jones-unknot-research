@@ -1,0 +1,58 @@
+\papersection{Detection and recurrence order}{What would suffice for unknot detection?}{aj-rank}
+\emph{The colored Jones sequence has two logically separate jobs. It can see more than the ordinary polynomial, and it can be compared to the classical boundary curve. The AJ approach bears directly on the second job.}
+
+\Needspace{90pt}\subsection{1. Two implications}\label{aj-rank-two-implications}
+
+Let \(f_K\) denote the primitive colored recurrence at \(t=-1\) in the \hyperref[note-aj-transfer]{signed convention (\S\ref*{note-aj-transfer})}. Let \(A_K\) include the abelian factor, working over \(\mathbb Q(M)\) with Laurent powers of \(L\). The full AJ equality has \href{https://arxiv.org/abs/2611.24826}{reported counterexamples even after taking radicals}. The following would suffice for detection by all colors.
+
+\textbf{One-factor assertion.} For every nontrivial \(K\), \(f_K\) has some irreducible factor other than \(L-1\).
+
+In fact one only needs recurrence order greater than one, a weaker requirement since \href{https://letu.math.gatech.edu/Papers/Lectures_Luminy_2014_new.pdf\#page=29}{the abelian factor is forced}. If every reduced color is one the signed recurrence is that of the quantum dimensions \([n]\) and has order one. Its first-order relation is obtained by cross multiplication by \([n]\) and \([n+1]\), clearing the common scalar denominator and writing the coefficients in \(M\). It works on every integer, including zero. Its primitive specialization has just the factor \(L-1\).
+
+The reverse inclusion \(A_K\mid f_K\) for every \(K\) would give the one-factor assertion by \href{https://arxiv.org/pdf/math/0405353\#page=2}{Dunfield and Garoufalidis, Theorem 1.1 and Corollary 1.4}. The part needed is a nonabelian curve varying in meridian, distinct from the abelian line. This implication for colored detection is classical. Our \hyperref[note-aj-reverse]{twisted reverse inclusion (\S\ref*{note-aj-reverse})} supplies the inclusion only under its stated hypotheses.
+
+To deduce ordinary detection one still needs the implication \[
+               J_2(K)=1\qquad\Longrightarrow\qquad
+                            J_n(K)=1\ \text{for all }n .
+\] There is an especially short test for this implication. For all knots, ask only whether \(J_2=1\) implies \(J_3=1\). By the two terms in the Whitehead transform at index one this says that ordinary equality to the unknot persists under one untwisted Whitehead doubling. If it holds for every knot, apply it again to the output. By \hyperref[note-whitehead-transfer]{the Whitehead iteration theorem (\S\ref*{note-whitehead-transfer})}, the original propagation assertion is equivalent to requiring infinitely many ordinary equalities to the unknot along some sequence of untwisted Whitehead doubles of each ordinary Jones-unit knot. The converse to the short test follows by taking dimension three. There is no such implication in an equality of specialized recurrence polynomials alone.
+
+\Needspace{90pt}\subsection{2. Exactly what order one would mean}\label{aj-rank-exactly-what-order-one-would-mean}
+
+Let \(w_n\) be the breadth in \(q\) of the reduced color \(J_n\). The following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The signed recurrence has order one.
+\item
+  \(w_n=O(n)\).
+\item
+  \(w_n<n(n-1)\) for every sufficiently large \(n\).
+\item
+  There are only finitely many nonzero Habiro coefficients \(H_i\).
+\end{enumerate}
+
+For the first implication see \href{https://letu.math.gatech.edu/Papers/Lectures_Luminy_2014_new.pdf\#page=29}{Lê, Proposition 5.10}. Changing the variable to \(q=t^4\) rescales breadth, and removing \([n]\) subtracts linear breadth. The second implies the third.
+
+To prove the substantial converse, take \(K\) summed with its mirror, with reduced color \(Q_n=J_n(q)J_n(q^{-1})\). Its support lies in \([-w_n,w_n]\). Write \(Y_n=q^n+q^{-n}\) and use \href{https://arxiv.org/pdf/2108.07553\#page=4}{Habiro's expansion and Newton inversion}. The coefficient with index \(b-1\) for this sum is \[
+        \sum_{n=1}^b\frac{Q_n}{\prod_{1\le j\le b,\ j\ne n}(Y_n-Y_j)} .
+\] The extreme exponents of the denominator are \(\pm E_{n,b}\) with \[
+  E_{n,b}=\sum_{1\le j\le b,\ j\ne n}\max(n,j)
+     =\frac{b(b+1)+n^2-3n}{2}\ge n(n-1).
+\] Under condition 3 every summand vanishes at zero and infinity for all sufficiently large \(b\). Indeed the large \(n\) satisfy the strict inequality, and at the finitely many smaller indices \(E_{n,b}\) tends to infinity. The sum is Laurent so must vanish. This proves finite support for the mirror sum.
+
+Its finite expansion has uniformly bounded coefficient norm and linear breadth, so \(w_n=O(n)\) and \[
+        \sum_j c_{n,j}^2=[q^0]Q_n=O(1),\qquad J_n=\sum_j c_{n,j}q^j .
+\] Integrality gives \(\sum|c_{n,j}|=O(1)\). Habiro's formula gives \(J_n(1)=1\) and \(J_n'(1)=0\) since each positive-index term has a double zero. For either extreme exponent \(e\) this implies \[
+                |e|=\left|\sum_j(e-j)c_{n,j}\right|
+                          \le w_n\sum_j |c_{n,j}|=O(n).
+\] Apply the same inversion directly to \(J_n\) to obtain condition 4. Finite support in turn gives \(J_n=F(q,q^n)\) Laurent and symmetric in the second variable. Multiply by the quantum dimension and cross multiply consecutive values to get an order-one relation valid on all integers. Order zero is impossible because the sequence never vanishes on positive colors and a Laurent coefficient vanishing on every positive color is zero.
+
+Thus outside the order-one case \(w_n\ge n(n-1)\) infinitely often.
+
+\Needspace{90pt}\subsection{3. Why the untwisted case matters}\label{aj-rank-why-the-untwisted-case-matters}
+
+Order one is preserved and reflected by untwisted Whitehead doubling. If the last nonzero Habiro index is \(b\), then the new last index is \(2b\). Indeed in (1) of \hyperref[note-whitehead-transfer]{the iteration calculation (\S\ref*{note-whitehead-transfer})} the top term of \(S_b\) gives \(d_{b,2b}=1\), and the diagonal multiplier in (2) there is nonzero. Conversely if the double has finite support then only finitely many \(T_i\) are nonzero. Thus the odd dimensions have the form \(J_n=P(v,v^n+v^{-n})\) for a polynomial \(P\) with coefficients rational in \(v\), \(q=v^2\), by the odd-color expansion in the same calculation. This equality extends to every positive dimension. After clearing denominators the two sides expanded at \(v=e^h\) have coefficients polynomial in \(n\), on the left by Habiro's expansion, so equality at the odd integers suffices. The resulting linear breadth gives order one by §2.
+
+This gives a precise sufficient target. If the ordinary equality propagates as in §1, and the untwisted Whitehead double of every nontrivial companion has recurrence order at least two, ordinary Jones detection follows. For a nonzero twist our factor theorem forces order at least \(1+\deg_L P_{-\ell}\), even on the unknot companion. That lower bound alone has no power to separate companions. The multiplicity refinement in \hyperref[note-aj-memory]{the companion calculation (\S\ref*{note-aj-memory})} measures an additional piece of information before specialization.

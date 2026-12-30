@@ -1,0 +1,110 @@
+\papersection{Integral lifting}{The exact integral image in color three}{joint-lift}
+The realization question in \hyperref[note-joint-signs]{the two-sign calculation (\S\ref*{note-joint-signs})} has a positive answer for the integral completion. We can prescribe a nonconstant \textbf{Laurent polynomial} in dimension three while retaining the whole ordinary series of the unknot. This works even within the closure of smoothly doubly slice knots with Alexander polynomial one. The passage from compatible approximations to a single knot is essential here.
+
+\Needspace{90pt}\subsection{1. Statement and an explicit polynomial}\label{joint-lift-statement-and-an-explicit-polynomial}
+
+A limit means a sequence of knots eventually constant modulo each integral Vassiliev filtration term. Identify sequences with the same stabilized classes. Write \(s\) for the local variable in \(q=\pm(1+s)\). The two series of color three exist by \hyperref[note-joint-symbol]{the finite-type property (\S\ref*{note-joint-symbol})}. Fix \[
+ \begin{aligned}
+ M(q)&=-q^{-10}(q^2-1)^4\Phi_4(q)\Phi_5(q)\Phi_6(q)\Phi_{10}(q),\\
+ x(q)&=q^{-4}-1,\qquad y(q)=q^{-2}(q^{-1}-q),\qquad
+ \xi=e^{\pi\mathrm i/4}.
+ \end{aligned}
+\]
+
+\Needspace{58pt}\textbf{Theorem.} Among integral limits with ordinary Jones series one, the common Laurent polynomials giving both third-color series are exactly \[
+             1+M F,\quad F\in\mathbb Z[q^{\pm1}],\quad
+             F(1)=F(-1),\qquad F(\xi)\in\mathbb R.                \tag{1}
+\] If all knots are required to have Alexander polynomial one, replace \(F(1)=F(-1)\) by \(F(1)=F(-1)=0\). In both cases the approximants may also be required to be smoothly doubly slice.
+
+For example take \(F=y\). The first discrepancies with one in the two third-color series are \(320s^5\) and \(-960s^5\). For every \(N\ge5\) one can realize the target through degree \(N\) by a prime smoothly doubly slice knot of Alexander polynomial one whose ordinary discrepancy has order exactly \(N+1\). These knots can be chosen compatibly. In particular no single knot of this sequence has ordinary polynomial one.
+
+We prove a stronger series statement. For \(G\in\mathbb Z[[x,y]]\) put \[
+                 L_G(q)=1+M(q)G(x(q),y(q)) .                     \tag{2}
+\] Both substitutions converge formally in \(s\). All these targets occur, and with Alexander polynomial one all those with \(G(0,0)=0\) occur. Conversely these exhaust the two series in the respective cases.
+
+\Needspace{90pt}\subsection{2. Constraints and the lifting problem}\label{joint-lift-constraints-and-the-lifting-problem}
+
+Write \(D\) for the reduced Dubrovnik polynomial and \(P\) for the \hyperref[note-dubrovnik-ideal]{four-factor divisor (\S\ref*{note-dubrovnik-ideal})} in the variables \(x=a^2-1,y=az\). These variables specialize to the functions in (2), and \(P\) specializes to \(M\).
+
+To justify taking the limit of \(D\) in \(\mathbb Z[[x,y]]\), its part of total degree \(r\) has finite type at most \(r\). Indeed set \(x=tX,y=tY\) with independent \(X,Y\), choose \(a=\sqrt{1+tX}\) near one, and work first over \(\mathbb Q(X,Y)[[t]]\). The extra circle \(1+(a-a^{-1})/z\) becomes \(1+X/Y\), so descending skein reduction gives regular framed evaluations. A crossing difference with writhe corrections is a smoothing difference times a multiple of \(z\) plus a crossing times a multiple of \(a-a^{-1}\). At multiple sites keep the original crossing signs for the remaining writhe factors even on smoothed diagrams. Each marked site supplies a factor \(t\). As the coefficients for knots are integral in the original coordinates by parity, the assertion follows over the integers too.
+
+Consequently the four ordinary restrictions pass to limits. When the ordinary series is one, the \hyperref[note-joint-signs]{first division (\S\ref*{note-joint-signs})} gives \(D-1=PG\) formally. The leading homogeneous divisor is monic in \(x\), so the successive corrections determine the quotient in each total degree. If the Alexander polynomial is one, the \hyperref[note-joint-sharp]{positive threshold (\S\ref*{note-joint-sharp})} with colors \(1,2\) gives agreement in dimension three through degree four, so \(G(0,0)=0\). For Laurent targets necessity in (1) follows from the cyclotomic norm argument of the two-sign calculation. Conversely its conditions give a lift of \(F\) to the parity subring by \hyperref[note-dubrovnik-ideal]{the image calculation (\S\ref*{note-dubrovnik-ideal})}, subsection 3. Expand that lift at the origin to obtain \(G\) with \(G(0,0)=F(1)\).
+
+At degree \(d\ge5\) write \(V,A,B\) for the degree-\(d\) coefficients of a correction to the unknot in ordinary color at \(1\), and in color three at \(1,-1\) respectively. All the corrections agree with the unknot on all finite-type invariants of orders below \(d\). Their coefficients add under connected sum. For \(V=0\) put \[
+ U_+=A/(-10(-2)^d),\qquad U_-=B/(-30\cdot2^d).
+\] By \hyperref[note-joint-signs]{the two divisions (\S\ref*{note-joint-signs})} they are integers equal modulo four. The same proof applies to differences between a knot with ordinary agreement through \(d\) and our target \(1+PG\), provided the two third-color values match below \(d\). Indeed subtract \(G\) after the first division of the actual knot, then use the second division unchanged. The goal is therefore to generate the entire lattice \(U_+\equiv U_-\pmod4\) in the kernel of \(V\).
+
+\Needspace{90pt}\subsection{3. A theta with two decorated paths}\label{joint-lift-a-theta-with-two-decorated-paths}
+
+For \(i,j\ge1\) take the theta graph with a bare edge and \(i,j\) legs on the other two paths. Order the legs on the circle around the cycle made by those paths, out on one path and back on the other. Write \(Q_{ij}\) for the degree \(i+j+1\) class. Replacing any trivalent vertex by a triangle increases the degree by one. All graphs used here, including those with triangle or bigon insertions, remain connected, with at least two cycles and without forks. Hence the clasper construction of \hyperref[note-joint-symbol]{the surgery construction (\S\ref*{note-joint-symbol})} applies with either sign in the indicated degree, giving smoothly doubly slice knots with Alexander polynomial one. No PBW averaging is involved.
+
+For a metric Lie (super)algebra \(\mathfrak g\) and simple module \(W\), use \(\Omega\) on \(\mathfrak g\otimes W\), the first action adjoint. Write \(\tau\) for supertrace on this tensor product divided by \(\operatorname{sdim}W\), using ordinary dimension and trace in the even case. Set \(t_r=\tau(\Omega^r)\). In order \(V,A,B\), the three trace sequences are \[
+ 2(-1)^r+2^r,\qquad
+ \frac{5(-2)^r+3\cdot2^r+4^r}{3},\qquad
+ (-4)^r-2^r+6^r.
+\] Indeed \(C_k=-2k(k+1)\) in both calculations. In the ordinary cases the spin-one adjoint tensored with spin \(1/2\) has mixed Casimir eigenvalues \(-1,2\) with multiplicities \(4,2\), and with spin one has \(-2,2,4\) with multiplicities \(5,3,1\). In the super case the adjoint has highest weight two, \(W\) has highest weight one, and the summands have highest weights \(3,2,1\). Half the Casimir difference gives \(-4,2,6\), and the normalized superdimensions are \(1,-1,1\). These decompositions follow from the weight strings in the surgery calculation.
+
+The ordered theta evaluates, with one common choice of vertex signs, to \[
+ Q_{ij}=\tau(\mathcal A(\Omega^i)\Omega^j),\qquad
+ \mathcal A(M)=\sum_\alpha (X_\alpha\otimes1) M(Y_\alpha\otimes1),
+\] where \(\sum X_\alpha\otimes Y_\alpha\) is the inverse metric acting in two adjoints, including the super signs. Cut the two cycles (rim and knot) just before the first bare-edge endpoint on the rim and the first leg on the knot. Each spoke inserts \(\Omega\) because the trivalent tensor acts by the adjoint along the rim. The bare edge inserts the two adjoint operators on opposite sides of the first \(i\) spokes. Moving the second end past the intervening \emph{whole} spoke operators introduces no further sign because each is even. Closing the two lines gives precisely the normalized trace above.
+
+For even \(M\), the conjugation Casimir on the first endomorphism factor of \(\operatorname{End}(\mathfrak g)\otimes\operatorname{End}(W)\) is \[
+       C^{(1)}M=2C_{\rm ad}M-2\mathcal A(M).
+\] Expand the two graded commutators. The two outside terms give the scalar Casimir on the adjoint, and supersymmetry of the inverse tensor identifies the mixed terms. On simultaneous invariants the first and second conjugation Casimirs agree. Replace the second generator in each product by the negative action on the other factor, supercommute the two actions, then replace the remaining generator and use supersymmetry.
+
+The ordinary endomorphism factors split without multiplicity, with common spins \(0,1\) for \(V\) and \(0,1,2\) for \(A\). In the super case \(W\otimes W^*\) has highest weights \(0,1,2\), and the adjoint endomorphisms have \(0,1,2,3,4\) once each, by multiplying the weight strings. Thus on invariants the channels are lines indexed by the common labels, and \(\mathcal A\) acts on label \(k\) by \(C_{\rm ad}+k(k+1)\). The label-zero line is \(I\) and the adjoint line is \(\Omega\), since the action maps carry the adjoint into the two endomorphism algebras. Distinct lines are orthogonal for \(\tau(MN)\) by invariance of the supertrace pairing and self-adjointness of the conjugation Casimir. The respective projections of \(\Omega^i\) are \((t_i/t_0) I\) and \((t_{i+1}/t_2)\Omega\).
+
+For ordinary weights the two eigenvalues on those lines are \(-4,-2\) and that on the remaining line, if present, is \(2\). For the super weight the respective values are \(-12,-6,-10\). Consequently \[
+ \begin{aligned}
+ Q_{ij}^{\rm ord}&=2t_{i+j}-6 t_i t_j/t_0-4t_{i+1}t_{j+1}/t_2,\\
+ Q_{ij}^{\rm sup}&=-10t_{i+j}-2t_i t_j+4t_{i+1}t_{j+1}/48 .
+ \end{aligned}
+\] These are rational computations of integer weights. In the first formula for \(V\) the remainder after projecting to \(I,\Omega\) is zero, so the same formula works even though there is no third line.
+
+For clarity on signs, \(Q_{1,d-2}\) gives \(-2t_{d-1},-6t_{d-1}\) in the ordinary and super calculations. Use its negative for the ordered \(T_d\) of \hyperref[note-joint-integral]{the ordinary construction (\S\ref*{note-joint-integral})}. A triangle inserted at a vertex multiplies by \(2\) in each ordinary calculation and \(6\) in the super one with a common choice of sign. In fact the trace of three adjoint matrices is half the trace with the last two replaced by their bracket. The super identity follows by graded transpose, skew adjointness and graded cyclicity. Exchanging the last two entries gives the negative Koszul sign. The adjoint trace forms are \(-4,-12\) times the chosen metric, by evaluating on \(H,H\). A common sign reversal removes the minus. Denote this operation by \(R\).
+
+\Needspace{90pt}\subsection{4. Two integral directions}\label{joint-lift-two-integral-directions}
+
+Direct substitution yields \[
+ \begin{array}{c|rrr}
+ &V&A&B\\ \hline
+ Q_{22} & -60 & -320 & -18240\\
+ R T_4 &24 &64 &5184\\
+ T_5 &36 &256 &9216
+ \end{array}
+\] Thus \(Q_{22}+RT_4+T_5\) gives \((0,0,-3840)\), exactly \((U_+,U_-)=(0,4)\). The combination \(2T_5-3RT_4\) from the same argument gives \((0,320,2880)\), or \((1,-3)\). Each further triangle sends \((U_+,U_-)\) to \((-U_+,3U_-)\). At every \(d\ge5\) we therefore have a column with \(U_+=\pm1\) and a second with \((U_+,U_-)=(0,4\cdot3^{d-5})\).
+
+\textbf{Removing the extra threes.} For every \(d=k+6\) with \(k\ge0\), take \[
+                         2Q_{2,k+3}-Q_{3,k+2}.
+\] Its negative weight divided by \(2^d\) is \[
+             R_k=648(-2)^k+21-1647\cdot3^k\equiv3\pmod9.          \tag{3}
+\] Indeed put \(u_r=(-2)^r-1+3^r\). Then \(t_r=2^r u_r\) for the super trace, so \[
+ 3B(Q_{ij})/2^{i+j}=-30u_{i+j}-6u_i u_j+u_{i+1}u_{j+1}.
+\] Twice this expression at \((2,k+3)\) minus its value at \((3,k+2)\) gives \(6R_k\) by expanding powers. The same formula works at \(k=0\), when the two paths have merely been exchanged.
+
+Cancel the ordinary weight of this combination by \hyperref[note-joint-integral]{the integral correction of size twelve (\S\ref*{note-joint-integral})}. Its ordinary coefficient is divisible by twelve by the necessity argument there. Every correcting diagram has \(B/2^d\) an integer multiple of nine. Indeed \(T_d\) gives \(3u_{d-1}\) after division and \(u_{d-1}\equiv0\bmod3\). For \(T_3\) with bigons each insertion multiplies the normalized negative weight by \(\pm6\). Cancel \(U_+\) with the first column from degree five raised by triangles, which also has \(B/2^d\) divisible by nine in these degrees. Thus \(U_-=4m\) for some integer \(m\) satisfying \[
+               -30\cdot 4m\equiv 3\pmod9,\qquad m\equiv-1\pmod3 .
+\] Bézout with \(4\cdot3^{d-5}\) now gives four. The two available directions may therefore be taken to be \((1,l)\) and \((0,4)\) with \(l\equiv1\bmod4\). This generates the full lattice. The proof uses integer combinations of the diagrams with a common sign choice for each copy across all three weights.
+
+\Needspace{90pt}\subsection{5. Simultaneous lifting}\label{joint-lift-simultaneous-lifting}
+
+Start with the unknot. For \(G(0,0)=0\) it agrees through order four at all required points. At each \(d\ge5\) first restore the ordinary series through degree \(d\) by the integral correction of size twelve. This may change both third-color coefficients at \(d\). Compute the remaining pair of discrepancies against (2). By subsection 2 they are in the lattice just realized in the kernel of the ordinary coefficient. Correct them there. All changes belong to the integral Vassiliev filtration term \(\mathcal V_d\). They preserve the Alexander polynomial, and the signed surgery summands are smoothly doubly slice. This proves the claim with Alexander polynomial one, including compatibility. If \(G\) starts in total degree \(r>0\), one may begin at degree \(4+r\).
+
+To obtain arbitrary constant terms of \(G\), take wheels with \(j\) legs in rim order, then \(d-j\) triangle replacements, calling the result \(W_{d,j}\). A wheel gives \(t_j\) by the same ordered trace without the bare edge. For one cycle the graph clasper, sign and leading diagram arguments in \hyperref[note-joint-symbol]{the surgery construction (\S\ref*{note-joint-symbol})} are unchanged. The no-fork hypothesis still supplies double sliceness by \href{https://arxiv.org/pdf/math/0102102\#page=3}{Garoufalidis and Levine, Theorem 6}. We omit the step requiring two cycles for \(S\)-equivalence.
+
+At \(d=4\) use \(2W_{4,4}-3W_{4,3}\), which gives \((V,A,B)=(0,160,480)\). This spans the required diagonal since the normalized values are equal in degree four. Thereafter ordinary corrections must handle multiples of six. Indeed \(V_K-1\) is divisible by \(\Phi_3\) by the first Habiro factor, and cubic vanishing at one forces \(V_K(\mathrm i)=1\) by the Gaussian norm argument in the ordinary construction. Thus \((q-1)^d\Phi_3\Phi_4\) divides the ordinary difference if it starts at degree \(d\ge4\). Its degree-\(d\) coefficient is divisible by six. The difference \(W_{d,d}-W_{d,d-1}\) gives \(6(-1)^d\) in ordinary color. Use this correction in place of twelve in the induction from degree five onward.
+
+For the prime example, truncate the first construction at degree \(N\). If necessary use a degree-\((N+1)\) correction of size twelve to make the ordinary coefficient there nonzero. The fifth coefficient in color three certifies nontriviality. Apply \hyperref[note-joint-prime]{the prime pattern (\S\ref*{note-joint-prime})} through degree \(N+1\). Both extra steps preserve the prescribed class through degree \(N\), hence compatibility as \(N\) varies.
+
+\Needspace{90pt}\subsection{6. Each ordinary series has the same freedom}\label{joint-lift-each-ordinary-series-has-the-same-freedom}
+
+Let \(R\) be any reference limit and keep its ordinary series fixed. Then the possible \textbf{additive} differences of the two third-color series from those of \(R\) are exactly the substitutions of \[
+                         P G,\qquad G\in\mathbb Z[[x,y]] .
+\] If the reference and all approximants must have the same fixed Alexander polynomial, impose \(G(0,0)=0\). In particular for a fixed actual reference knot the Laurent answer is the translate of (1) by its third color minus one, with the corresponding constant-term condition.
+
+For necessity use the first division on the difference of the two limiting Dubrovnik series. With a fixed Alexander polynomial the positive Habiro coordinates of two approximants have equal diagonals at \(s=0\) by \hyperref[note-global-constraint]{the specialization formula (\S\ref*{note-global-constraint})}. Compare approximants agreeing in ordinary color through order four. The first differing weight through order four, if present, would give a polynomial of degree at most one in squared dimension, since the pure diagonal term cancels. It vanishes at \(1,4\), which is impossible. This is the argument of \hyperref[note-joint-sharp]{the positive threshold (\S\ref*{note-joint-sharp})} applied to a difference. Hence \(G(0,0)=0\) also for a common nontrivial Alexander polynomial. The norm argument of \hyperref[note-joint-signs]{the two-sign calculation (\S\ref*{note-joint-signs})}, subsection 5, applies verbatim to a Laurent difference, since it uses only agreement of ordinary series.
+
+Conversely the limiting Dubrovnik series \(D_R\) has constant term one. Construct a correction with target (2) using \(G/D_R\) and take connected sums with the reference sequence. The third-color difference is exactly the desired substitution of \(PG\) by multiplicativity, and the ordinary series stays fixed. At every order the connected sum of two converging sequences converges, since the filtration is preserved by connected sum with any knot.
+
+This determines the joint image for the two observables in the integral completion. It leaves open whether an actual knot supplies a nontrivial point over the ordinary polynomial one. Even the much smaller question of proper divisibility for an actual pair in \hyperref[note-joint-signs]{the finite-library criterion (\S\ref*{note-joint-signs})} is left open.

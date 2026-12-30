@@ -1,0 +1,53 @@
+\papersection{The first derivative}{The first derivative of a satellite operation}{winding-one}
+\emph{An annular pattern acts on every Jones color by one linear operator. To first order, inserting the pattern into the solid torus is polynomial substitution. For winding one its infinitesimal action is a polynomial vector field, computable from Aicardi's partial linking polynomial.}
+
+\Needspace{90pt}\subsection{1. Coordinates and framings}\label{winding-one-coordinates-and-framings}
+
+Use \(q=e^h=A^{-4}\) with \(A=-e^{-h/4}\) and \(d=-A^2-A^{-2}\). The framed Kauffman bracket assigns \(1\) to the empty diagram and \(d\) to a trivial circle. Let \(x\) be the zero-framed core of the solid torus, \(y=-x/2\). The annular skein and the multiplication by parallel copies of the core give the polynomial algebra in \(y\). In \href{https://msp.org/pjm/1994/164-2/pjm-v164-n2-p07-p.pdf\#page=7}{Masbaum and Vogel, §2, pp.~365--366} the simple of label \(n-1\) is \((-1)^{n-1}U_{n-1}(y)\) with value \((-1)^{n-1}[n]\) on the unknot. Here \(T_b(\cos s)=\cos(bs)\) and \(U_{n-1}(\cos s)=\sin(ns)/\sin s\) are the Chebyshev polynomials of the first and second kind, and \([n]=\sinh(nh/2)/\sinh(h/2)\). Hence the normalized basis and its evaluation on a zero-framed companion \(K\) satisfy \[
+      b_n(y,h)=\frac{U_{n-1}(y)}{[n]},\qquad E_K(b_n)=J_n(K;e^h).
+\] All coefficients are regular at \(h=0\). The change from \(b_n(y,h)\) to \(b_n(y,0)\) is diagonal with factors \(n/[n]=1+O(h^2)\).
+
+Mark a solid torus by the zero-framed neighborhood of the unknot. For a knot \(P\) inside it let \(S_P\) be the linear operation of embedding a smaller solid torus as the neighborhood of \(P\), using its zero framing in this marking. Thus \(S_P(x^m)\) is the framed skein of \(m\) zero parallels of \(P\). Insertion into the zero framing of \(K\) preserves the relative linking numbers in the solid torus. Indeed the difference of linking numbers in the two embeddings factors through a bilinear form on the homology of the torus neighborhood as a solid torus. A bounding chain within it computes the same intersection number in both embeddings. The difference on a pair of zero-parallel cores vanishes. In particular \[
+            E_{P(K)}(f)=E_K(S_P f),\qquad
+            E_{P^r(K)}(f)=E_K(S_P^r f).                         \tag{1}
+\] All operations can first be read on polynomials with coefficients in \(\mathbb Q[[h]]\). In the \(h\)-adic completion each specified precision still involves just finitely many monomials. Each operation preserves divisibility by \(h\) and extends continuously.
+
+\Needspace{90pt}\subsection{2. The vector field}\label{winding-one-the-vector-field}
+
+For an oriented annular diagram of \(P\) let \(w\) be its winding, \(s_c\) the crossing sign at \(c\), and \(a_c,b_c\) the two windings after the oriented smoothing at \(c\). Thus \(a_c+b_c=w\). Define \[
+      H_P(y)=\frac12\sum_c s_c\big(T_w(y)-T_{a_c-b_c}(y)\big).
+\] Then for every polynomial \(f\), \[
+         S_P f(y)=f(T_w(y))+h H_P(y) f'(T_w(y))+O(h^2),          \tag{2}
+\] where the prime differentiates only the polynomial variable. In particular, for \(|w|=1\) the first operator is the identity and the next is \(D=H_P(y)d/dy\).
+
+The coefficients here are established topological data. Aicardi's partial linking polynomial in \href{https://arxiv.org/pdf/math/9906137v1\#page=5}{Tchernov, Definition 1.4.1 and §§1.4.2--1.4.3} is \[
+        A_P(t)=\frac12\sum_{c:\ a_cb_c\ne0} s_c(t^{a_c}+t^{b_c}).
+\] With signs chosen as in the oriented skein relation below, \[
+        H_P(y)=\frac12\sum_i [t^i]A_P(t)\,(T_w(y)-T_{2i-w}(y)).
+\] The omitted crossings contribute zero. For fixed \(w\), the coefficients at \(i,w-i\) agree, the coefficients at \(0,w\) vanish, and the other pairs have distinct values of \(|2i-w|\) different from \(|w|\). Thus \(H_P\) also determines \(A_P\). A reversal of the sign convention negates both first derivatives.
+
+\Needspace{58pt}\textbf{Proof of (2).} For an oriented annular link \(L\) let \(B_L=(-A^3)^{-\operatorname{wr}(L)}\langle L\rangle\) with total writhe in its planar annular diagram. The local curl and crossing identities give \[
+             q^{-1}B_+ - q B_-=(q^{1/2}-q^{-1/2})B_0.
+\] For a knot this normalization gives its zero-framed skein. For pairwise linking zero and individually zero-framed components, it likewise gives their framed skein, since total writhe equals the sum of the individual writhes.
+
+At \(h=0\) one has \(B_L=\prod_i(-2T_{w_i}(y))\) for component windings \(w_i\). Indeed at \(A=-1\) the two local resolutions have coefficients \(-1,-1\). For a mixed crossing the two windings after merging are \(a+b,a-b\) up to sign, and the identity \(2T_a T_b=T_{a+b}+T_{a-b}\) gives this skein relation for the proposed product. At a self-crossing use the same identity with one resolution split. On crossingless diagrams the formula holds directly, proving the claim.
+
+At a self-crossing of the pattern, taking the coefficient of \(h\) gives \[
+     [h](B_+-B_-)=-4T_w+4T_aT_b=2(T_{a-b}-T_w).
+\] Switch every crossing, keeping the annulus fixed. The result is the mirror with \(A\) inverted, so its coefficient of \(h\) is the negative of the original. During the switches the winding pairs are unchanged. Summing the signed differences and dividing by two gives \([h]B_P=-2H_P\).
+
+It remains to justify the substitution on every power. Orient the zero parallels alike. Change crossings only between different components to order them by height, keeping each individual diagram. They then give the product \(B_P^m\) in the annular skein. Indeed the layers can be separated in their height intervals, and stacking on an annulus multiplies the polynomials in the core. The pairwise linking numbers vanish before and after because each final layer lies above a plane separating it from every lower layer. For components of windings \(a,b\) the mixed skein difference in degree one is \[
+       (8T_aT_b-2T_{a+b})\prod_{i\ \mathrm{other}}(-2T_{w_i}).
+\] It depends only on the windings. The signed count of these changes for each pair is its linking number difference, hence zero. It follows that \(S_P(x^m)=B_P^m+O(h^2)\), which proves (2). This argument gives no multiplicativity to all orders.
+
+\Needspace{90pt}\subsection{3. A concrete pattern}\label{winding-one-a-concrete-pattern}
+
+Orient the Mazur pattern \(Q\) in \href{https://arxiv.org/pdf/2005.12795v2\#page=2}{Petkova and Wong, Figure 1} to have winding one. From top to bottom the three crossings in that annular projection have visit word \(ABC CBA\) up to cyclic order and reversal. The outer passage has winding contribution \(-1\), and the middle and inner passages each contribute \(1\), counting intersections with the bottom radial cut. Each of \(A,B\) therefore separates windings \(-1,2\). These two crossings have the same sign \(\epsilon\). The adjacent occurrences of \(C\) enclose the inner passage and split \(1,0\). Thus \[
+           H_Q=\epsilon(T_1-T_3)=4\epsilon y(1-y^2).
+\] This computation applies to either mirror upon changing \(\epsilon\). The pattern on the unknot gives the unknot, also noted in \href{https://arxiv.org/pdf/2005.12795v2\#page=2}{Petkova and Wong, Theorem 1.0.1}.
+
+One can check the transition directly. Write \(v_n=U_{n-1}/n\). For \(n\ge2\), \[
+   D v_n=\epsilon\left(
+      \frac{(n-2)(n+1)}n v_{n-2}+2v_n
+                 -\frac{(n+2)(n-1)}n v_{n+2}\right)
+\] where the first term is omitted at \(n=2\). This follows from \((1-y^2)U'_{n-1}=yU_{n-1}-nT_n\) and \(2y U_j=U_{j+1}+U_{j-1}\) with \(U_{-1}=0\). In particular \(D v_2=2\epsilon(v_2-v_4)\) and every upward coefficient on even dimensions is nonzero. Therefore \(v_2,Dv_2,\dots,D^r v_2\) span \(v_2,v_4,\dots,v_{2r+2}\) for each \(r\). This identifies the first derivative alone. Equality just at the starting stage does not imply equality at the next stage.

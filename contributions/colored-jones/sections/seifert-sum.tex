@@ -1,0 +1,42 @@
+\papersection{Operations on surfaces}{What changes under cutting and cabling?}{seifert-sum}
+\emph{The length and the rank measure different features of a surface. One takes a maximum under connected sum, and the other adds. Winding through a cable stretches a Jordan block.}
+
+\Needspace{90pt}\subsection{1. Two minima}\label{seifert-sum-two-minima}
+
+For a knot put \[
+ H(K)=\min_{S}h(S),\qquad E(K)=\min_{S} e(S)
+\] using the \hyperref[note-seifert-height]{surface definitions (\S\ref*{note-seifert-height})}. Both minima range over all connected Seifert surfaces in \(S^3\). There is no simultaneous minimization assumed. For Alexander polynomial one, \href{https://arxiv.org/pdf/1611.02679\#page=7}{Feller and Lewark, Lemma 6} give an integral basis with \[
+     V=\begin{pmatrix}0&I+P\\ P^{\mathsf T}&0\end{pmatrix},
+     \qquad P\ \text{strictly upper triangular}.
+\] In this basis \(L=\operatorname{diag}(-P^{\mathsf T},I+P)\), so \(h(S)\) is the nilpotency index of \(P\) (zero for the empty matrix) and \(e(S)\) is its rank. This identifies the quantities directly in a familiar normal form. The same definitions by \(L,V\) work in the presence of nontrivial Alexander data.
+
+\Needspace{58pt}\textbf{Proposition.} For knots \(K,K'\), \[
+ H(K\# K')=\max\{H(K),H(K')\},\qquad
+ E(K\# K')=E(K)+E(K').
+\] The upper bounds follow using boundary connected sums of minimizing surfaces. Their Seifert forms are direct sums. We give the reverse argument since the surface minimizing either quantity could have extra handles.
+
+\Needspace{90pt}\subsection{2. Compression}\label{seifert-sum-compression}
+
+First consider a subspace \(W\) of dimension \(b\) killed by \(V\) or by \(V^{\mathsf T}\). Use rational coefficients. It is isotropic for \(J=V-V^{\mathsf T}\), and both \(W\) and its symplectic orthogonal \(W^\perp\) are invariant under \(L\), since \(L\) acts as zero or one on \(W\) and has adjoint \(I-L\). The restriction of the Seifert form to \(W^\perp\) descends to \(W^\perp/W\). Indeed both possible pairings with \(W\) vanish there. On that quotient the induced \(L\) is precisely the operator of the induced form. Its minimal polynomial divides the old one, so \(h\) cannot increase.
+
+The rank of the form decreases by at least \(b\). After transposition if needed, take \(VW=0\). In a basis of \(W\), a complement to \(W\) in \(W^\perp\), and dual partners of \(W\), the first \(b\) rows of \(V\) pair nonsingularly with the last \(b\) columns by the intersection form, and vanish on the other columns. Adjoining that block to any nonsingular minor of the quotient proves the assertion. The genus drops by \(b\), so \(e\) cannot increase either.
+
+Suppose now a compression disk for \(S\) is given disjoint from the knot, and retain the component with the knot as boundary. A nonseparating compression takes precisely this quotient with \(W\) spanned by its boundary class. The push into the disk side of \(S\) bounds a parallel disk disjoint from the old surface, so one of the two radicals contains \(W\). Classes on the compressed surface have representatives off the new disks, with the same linking numbers, giving the asserted quotient.
+
+For a separating compression the discarded surface \(F\) is closed of genus \(b\). The two compressed surfaces give an orthogonal splitting for the intersection form on the old surface, and their Seifert pairings, including cross pairings, are computed off the capping disks. Choose the side of \(F\) away from the retained surface. Let \(W\) be the kernel of inclusion from \(H_1(F;\mathbb Q)\) to that side. It has dimension \(b\). Indeed Mayer--Vietoris in the sphere identifies \(H_1(F)\) with the direct sum of the two sides' first homologies. Each side has zero second homology by Alexander duality and Euler characteristic half that of its boundary by doubling. Pushing cycles of \(W\) into the chosen side gives bounding chains there, disjoint from \(F\) and the retained surface. Consequently \(W\) is in one radical of the old form, using representatives away from the capping disks. The chains may meet the removed tube since only those representatives matter. A push to the negative side gives the transposed form. It is Lagrangian in the summand of \(F\), so \(W^\perp/W\) gives exactly the retained surface. This includes deletion of a sphere with \(b=0\).
+
+\Needspace{90pt}\subsection{3. The decomposing sphere}\label{seifert-sum-the-decomposing-sphere}
+
+Make a surface of the connected sum transverse to a decomposing sphere. Their intersection consists of one arc and circles. Each circle bounds a disk on the sphere missing both knot points because the arc connects those points and misses the circle. Use an innermost such disk to compress and delete closed pieces, moving the caps off the sphere. This removes at least one circle and creates none. By §2 neither quantity increases. Cutting along the remaining arc gives surfaces for the two summands, with the boundary arcs on the sphere providing the standard closures. Their homologies add directly and all cross linkings vanish by separation. The maximum and sum on this final surface are at least the two claimed lower bounds.
+
+For instance, taking many copies of a knot with \(E>0\) makes \(E\) arbitrarily large with \(H\) fixed. The \hyperref[note-seifert-examples]{examples with unbounded \(H\) (\S\ref*{note-seifert-examples})} require different information.
+
+\Needspace{90pt}\subsection{4. The parallel surface}\label{seifert-sum-the-parallel-surface}
+
+Take \(p\ge1\) parallel copies of a surface and join successive copies by the \(p-1\) bands of the \((p,1)\) cable. This adds no homology beyond that of the copies. Order them so the block Seifert form has \(V\) on and above the diagonal and \(V^{\mathsf T}\) below, by comparing the heights of the push-offs. Its operator \(L_p\) has \(L\) on and above the diagonal, \(L-I\) below.
+
+\textbf{Claim.} On this surface the longest zero block has length \(p h(S)\), and the rank excess is \((p-1)g+e(S)\). In particular \(H(K_{p,1})\le pH(K)\).
+
+For the pencil \(I+(t-1)L_p\), subtract each original output row from the following row, from bottom to top. In block variables \(x_i\) the new rows are \(x_{i+1}-t x_i\). Change coordinates in the source to \(x_1\) and these same differences. Eliminating them leaves the first output \[
+ x_1+(t-1)L(1+t+\cdots+t^{p-1})x_1=(I+(t^p-1)L)x_1.
+\] These operations are invertible over the polynomial ring. Thus the pole order at zero of the inverse pencil is multiplied by \(p\), with the zero case included, and the nullity at zero stays fixed. By the adjoint symmetry these quantities are the longest zero block and the number of zero blocks of the new operator. Subtracting this nullity from \(pg\) gives the claimed excess. This calculation concerns the specified surface. Equality after minimizing requires a lower bound.

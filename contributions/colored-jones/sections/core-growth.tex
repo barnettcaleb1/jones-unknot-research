@@ -1,0 +1,108 @@
+\papersection{Growth of the core rank}{A rank gap for surgery cores}{core-growth}
+\emph{Values for different colors in one filled manifold are functions on the roots of unity. Measure their linear span over the rational functions. The proposed bound separates two possibilities for a fixed knot. The rank stays one for every reciprocal filling, or it grows at least as a cube root in both directions.}
+
+\Needspace{90pt}\subsection{1. The test}\label{core-growth-the-test}
+
+Let \(F=\mathbb Q(t)\), \(q=t^4\), \(w=t^2\). Write \(S\) for forward shift in the dimension \(j\), \(M\) for multiplication by \(w^j\), and \[
+ U_j=[j]J_j(K;q),\qquad [j]=\frac{w^j-w^{-j}}{w-w^{-1}} .
+\] Use the odd extension to all integers. Let \(\mathcal R\) be all primitive roots of order \(4d\) for all \(d\ge 3\). Work in the \(F\)-vector space of complex functions on \(\mathcal R\) modulo finite support, with rational multipliers evaluated away from poles.
+
+At each such root \(U\) has period \(2d\) by \href{https://arxiv.org/pdf/2108.07553v4\#page=4}{Habiro's expansion}. Indeed the Newton expansion in \(q^j+q^{-j}\) truncates uniformly there, as the first \(d\) factors already include a zero. For integer \(n\) define \(U^{(n)}\) at this root by multiplying the Fourier mode \(j\mapsto w^{\ell j}\) by \[
+                         t^{n(\ell^2-1)}.                           \tag{1}
+\] This is well-defined modulo \(2d\) in \(\ell\). Set \(e_n\) equal to the dimension over \(F\) spanned by the functions \(U^{(n)}_j\) as \(j\) varies. The rank combines all levels. At a single level all the entries are scalars. We give the surgery interpretation separately below.
+
+Take any nonzero all-integer recurrence \[
+                     \sum_{a,b} c_{ab}(t)M^a S^b U=0,               \tag{2}
+\] with Laurent polynomial coefficients in \(\mathbb Q[t^{\pm1}]\) and finite support. Existence follows from \href{https://arxiv.org/abs/math/0309214v3}{Garoufalidis and Lê} and the extension argument in \hyperref[note-aj-odd]{the odd-color calculation (\S\ref*{note-aj-odd})}. Write \(W\) for the difference between the largest and smallest \(b\) in its support, \(g\) for the number of distinct \(a\).
+
+\textbf{Proposed theorem.} If the reduced colors have finite Habiro support, then \(e_n=1\) for every integer \(n\). Otherwise, for \(|n|>W\), the rank is finite and satisfies \[
+                         |n|-W\le 64g^2 e_n^3 .                 \tag{3}
+\] In particular bounded rank on any subsequence with \(|n|\to\infty\) characterizes recurrence order one, by \hyperref[note-aj-rank]{the breadth criterion (\S\ref*{note-aj-rank})}. For detection by all colors it would suffice to prove \(e_n>1\) for just one \(n\) for each nontrivial knot. This last input is open here.
+
+\Needspace{90pt}\subsection{2. Finite filters}\label{core-growth-finite-filters}
+
+A filter is a nonzero polynomial in \(S\) over \(F\). The operation (1) commutes with every filter and is invertible. Thus a fixed filter killing \(U^{(n)}\) at all indices simultaneously for infinitely many roots must kill \(U\) as a Laurent-rational sequence. Indeed each fixed index then gives a rational function vanishing at infinitely many points.
+
+A filter killing \(U\) forces finite Habiro support. Solving the constant-coefficient recurrence shows the pole orders of \(U_j\) at zero and infinity are \(O(j)\) for positive \(j\), since each forward step costs at most a fixed constant. Thus the reduced Laurent polynomials have linear breadth. Apply \hyperref[note-aj-rank]{the breadth criterion (\S\ref*{note-aj-rank})}.
+
+Conversely finite support gives \(J_j=G(q^j+q^{-j})\) for a fixed polynomial over \(F\). Each of the finitely many modes of \([j]G\) is multiplied by a fixed Laurent monomial in (1), regardless of collisions at individual roots. Hence \(e_n\le1\). It is nonzero since the resulting Laurent sum in \(w^j\) cannot vanish on all integer \(j\) over \(F\), and \(U_1=1\).
+
+\Needspace{90pt}\subsection{3. A recurrence with small degree growth}\label{core-growth-a-recurrence-with-small-degree-growth}
+
+Assume \(|n|>W\) and write \(u=U^{(n)}\). Conjugating \(M^a\) by (1) gives \(t^{na^2}M^a S^{na}\), directly on the Fourier modes. The transformed recurrence thus has shifts \(b+na\). The largest and smallest shifts occur uniquely, since the \(b\)-intervals for different \(a\) are disjoint. Translate the index to put the smallest shift at zero. The recurrence takes the form \[
+              \sum_{a} w^{aj} p_a(S) u_j=0,                         \tag{4}
+\] where an operator on \(u_j\) acts on the sequence before reading index \(j\). Put \(D=\max_a\deg p_a\). There is just one term of degree \(D\), at \(a_*\), and one constant term. Both have coefficients that are fixed nonzero Laurent polynomials times a monomial depending on \(j\). In particular \(e_n\le D\). The case \(D=0\) would give zero identically outside finitely many roots, impossible by invertibility. The two extreme terms allow propagation in both directions outside a \textbf{single finite exceptional set} for all indices.
+
+For \(j\ge0\) express \(u_j\) in a fixed \(F\)-basis of its span selected from the initial entries. Up to index \(J\), these coordinates have a common polynomial denominator of degree \(O(J+1)\), apart from powers of \(t\). Indeed only a fixed leading coefficient needs to be inverted at each step. Both endpoint pole orders of every coordinate are at most \[
+                    \gamma j^2+O(j+1),\qquad
+                    \gamma=\frac{1}{|n|-W}.                         \tag{5}
+\] For a shift \(i<D\) belonging to \(p_a\), the ratio of its coefficient to the leading one costs at most \(2|a-a_*|j+C\) at either end in the step solving for index \(j+D\). The shift gap satisfies \(D-i\ge (|n|-W)|a-a_*|\), so \[
+                 \gamma((j+D)^2-(j+i)^2)\ge 2|a-a_*|j.
+\] A linear term of sufficiently large slope absorbs \(C\) since \(D-i\ge1\). Induction proves (5). Only \(\gamma\) needs to be uniform. Throughout the argument with growing precision we first fix \(K,n\) and the recurrence.
+
+\Needspace{90pt}\subsection{4. How many filtered entries suffice?}\label{core-growth-how-many-filtered-entries-suffice}
+
+For a polynomial \(R\) of degree \(m\) with nonzero constant term, the span of \(R(S)u\) is already generated by the first \[
+                             D+(g-1)m                              \tag{6}
+\] entries starting at zero. To prove this, apply \(\prod_b R(w^{-b} S)\) to (4), using \(b\) here for the \(g\) distinct frequency indices. Moving past \(w^{aj}\) changes each \(S\) into \(w^aS\). The factor with \(b=a\) acts as \(R(S)\), so the new recurrence for \(R(S)u\) has rows \[
+                     p_a(S)\prod_{b\ne a} R(w^{a-b} S).
+\] The same single terms control the extreme shifts. Both coefficients are again invertible over \(F\) for every index, giving (6). For a polynomial divisible by a power of \(S\) remove this power first and translate the starting index, since any consecutive window of the required length works.
+
+Suppose now the support is infinite. Among all filtered sequences choose \(v=P(S)u\) with \textbf{least rank} \(r\) over \(F\). This is positive. In fact the filtered recurrence just proved propagates in both directions off a fixed finite set of roots. Rank zero would make a whole generating window zero there, and §2 would give finite support. Thus \(1\le r\le e_n\). Choose \(r\) entries of \(v\) giving a basis \(v^*\) of its span. At all but finitely many roots this basis evaluates to a nonzero vector. To see this, express one fixed generating window in the basis, discard its finitely many exceptions and use the recurrence and §2. This reasoning is needed since an individual nonzero class of functions need not be almost everywhere nonzero.
+
+Coordinates of \(v_j\) in this basis still satisfy (5) and the common denominator estimate. Filtering uses a fixed finite number of shifts and taking coordinates on the subspace uses a fixed rational matrix. The identities between evaluated entries and these coordinates hold \textbf{simultaneously} in \(j\ge0\) off a fixed finite set. Start with the original generating window for \(u\), propagate using (4), then apply the fixed filter and coordinate change. In the last step all coordinate vectors for \(v\) belong algebraically to the chosen subspace.
+
+\Needspace{90pt}\subsection{5. One polynomial for many levels}\label{core-growth-one-polynomial-for-many-levels}
+
+Let \(B\) tend through positive integers. Use \[
+ N_B=\sum_{d=3}^B\varphi(4d),\qquad L=2rB,\qquad
+ H=\left\lfloor N_B/(2r)\right\rfloor .
+\] There is a nonzero \(Q(t,S)\in\mathbb Q[t,S]\) of degrees at most \((H,L)\) which annihilates every sequence with \(u_{j+d}=-u_j\) at each primitive \(4d\)-th root for \(3\le d\le B\). Require its remainder modulo \(S^d+1\) to vanish coefficientwise modulo \(\Phi_{4d}(t)\). The number of rational linear conditions is at most \[
+                  \sum_{d=3}^B d\,\varphi(4d)\le BN_B<(H+1)(L+1).
+\] This applies to \(U\) by the reduced periodicity and the sign of \([j+d]\), hence to \(v\) since both (1) and filtering commute with shifts. The polynomial can change with \(B\). No single annihilator of all levels was asserted.
+
+The span of \(Q(t,S)v\) has rank exactly \(r\). It is contained in the span of \(v\), and \(QP\) is a nonzero filter, so minimality forces equality. By (6) select \(r\) independent entries at indices below \(D+(g-1)(L+\deg P)\). Their \(r\) coordinate rows in the basis \(v^*\) form an invertible matrix. Computing them uses only \(v_j\) with \[
+                    0\le j\le gL+O(1).
+\] Clear the common denominator and shift by a power of \(t\) to obtain a polynomial matrix \(C_B\). By (5) its entry degrees are bounded by \[
+                    H+2\gamma(gL)^2+O(B).
+\] Indeed the spread before applying \(Q\) is at most twice the pole bound plus the degree of the common denominator, and \(Q\) increases spread by at most \(H\).
+
+At every tested root outside the \textbf{fixed} exceptions of §4 the matrix kills the nonzero column of values of \(v^*\). We use the actual periodic vectors here. There are no new exceptional sets from \(Q\) or inversion of \(C_B\). Thus the nonzero determinant has degree at least \[
+                 \sum_{d=3}^B\varphi(4d)-O(1)\ge B^2/4-O(1).
+\] For the last inequality, \(\varphi(4d)\ge2\varphi(d)\) and the number of coprime ordered pairs in \([1,B]^2\) is \(2\sum_{d\le B}\varphi(d)-1\). At most \(B^2\sum_{j\ge2}j^{-2}\le3B^2/4\) pairs have a common divisor larger than one.
+
+Compare with \(r\) times the entry degree to obtain \[
+      N_B-O(1)\le N_B/2+8\gamma g^2 r^3 B^2+O(B).
+\] Thus \((|n|-W)B^2\le64g^2 r^3 B^2+O(B+1)\). Taking the limit proves (3) since \(r\le e_n\). The cube arises because the degree in the shift needed to make a useful filter is proportional to \(rB\), the pole bound is quadratic in this length, and the determinant has size \(r\). We make no optimality claim.
+
+\Needspace{90pt}\subsection{6. Which surgery measurement is this?}\label{core-growth-which-surgery-measurement-is-this}
+
+Give the exterior its meridian and preferred longitude \((\mu,\lambda)\). Glue the complementary solid torus with the new meridian and longitude \((\mu+b\lambda,\lambda)\). This gives the integral homology sphere \(Y_b=S^3_{1/b}(K)\), with \(b=0\) denoting the original filling. Insert the surgery core with the longitude framing. Use Kauffman bracket Witten--Reshetikhin--Turaev (WRT) evaluations at the roots in §1. With the convention that the right disk twist of the unknot exterior takes \(\mu\) to \(\mu+\lambda\), the rank on the span of this core's parallels is \(e_{-b}\). Reversing twist convention interchanges \(b\) and \(-b\).
+
+Here is the identification. Write \(S_k(z)\) for the annular polynomials starting with \(1,z\) and satisfying \(S_{k+1}=zS_k-S_{k-1}\). Use the signed test \((-1)^{j-1}S_{j-1}\) on the inserted torus for \(j\ge1\). These tests and ordinary parallels span the same space by triangularity. These are skeins even above the level cutoff.
+
+At the fixed root represent the exterior state by a skein in the unknot exterior solid torus with the same marking. This uses \href{https://arxiv.org/pdf/0912.4706v3\#page=25}{Gilmer and Masbaum, Remark 11.3} at their \(p=2d\). The cylinder implementing a change of gluing acts on the exterior by the inverse boundary change, which extends in this model by \(-b\) disk twists. The extended weight contributes a common nonzero scalar independent of the insertion, by their Theorem 11.2. Such scalars, including a common vacuum normalization, do not affect linear dependence across levels.
+
+Expand the representative in \(S_k\) of the exterior core. In the original filling the contribution of \(S_k\) is its Hopf pairing with the signed test. By \href{https://arxiv.org/pdf/math/0306345v1\#page=3}{Masbaum, formulas (2)--(4)} it is \[
+ [j]S_k(-w^j-w^{-j})=(-1)^k\frac{w^{(k+1)j}-w^{-(k+1)j}}{w-w^{-1}}.
+\] The twist acts by \((-1)^k t^{k(k+2)}\). This is \((-1)^{\ell-1}t^{\ell^2-1}\) on both frequencies \(\ell=\pm(k+1)\), unchanged under \(\ell\mapsto\ell+2d\). Only odd frequencies occur in the original vector \(U\), since \(U_{j+d}=-U_j\). Hence the sign is one there. This proves the claimed identification. Extending (1) without the sign to the whole periodic space is useful for the algebra since \(M\) switches frequency parity.
+
+\Needspace{90pt}\subsection{7. Consequence for unified invariants}\label{core-growth-consequence-for-unified-invariants}
+
+\href{https://arxiv.org/pdf/2307.09135v2\#page=4}{Garoufalidis and Lê, Theorem 1.1, (4) and Question 1.4} introduce the module of unified values of parallels of a knot in an integral homology sphere and ask how to prove independence in the Habiro ring. The following consequence gives a growing lower bound on the rank for the \textbf{dual knot}, without identifying a predetermined independent set.
+
+Restrict §1 to odd \(d\) and denote the resulting rank by \(e_n^{\rm odd}\). The proof works verbatim using only these \(d\) in the definition of \(N_B\). Now \(N_B\ge B^2/8-o(B^2)\). Indeed twice the sum of \(\varphi(d)\) over odd \(d\le B\) bounds the count of coprime pairs of odd integers in the square from above. There are \(B^2/4+O(B)\) odd pairs, and the number sharing an odd divisor \(m\ge3\) is bounded by \[
+ \sum_{m=3}^B (B/(2m)+1)^2 \le B^2/8+O(B\log B).
+\] This gives (3) with \(128\) in place of \(64\).
+
+For clarity, take an algebraically split surgery presentation of the pair with surgery coefficients \(\pm1\) and a zero-framed test knot unlinked algebraically from the surgery components, as in \href{https://arxiv.org/pdf/math/0605314v1\#page=58}{Habiro, §15.2}. For a test by parallels all test framings and pairwise linking numbers remain zero. The span of the unified values specializes at these roots to the span of the above measured values, up to common nonzero factors. To see the convention change explicitly, remove the surgery framings first. For surgery color of dimension \(k\) the signed test contributes the usual quantum-group color at framing zero, by \href{https://arxiv.org/pdf/2307.09135v2\#page=8}{Garoufalidis and Lê, Lemma 2.2} and linearity on parallels. The unsigned fundamental test parallels themselves contribute one minus sign each. In a bracket surgery sum the weight after passing to the signed colors is \([k]\) and the framing factor for coefficient \(f=\pm1\) is \[
+                        ((-1)^{k-1}t^{k^2-1})^f.
+\] For odd \(d\), pair each odd \(k\) between 1 and \(d-1\) with \(d-k\). The zero-framed color value is unchanged by \href{https://arxiv.org/pdf/1010.4750v2\#page=17}{Beliakova, Chen and Lê, Proposition 4.1, Remark 4.2}, since the linking matrix is zero and \(w\) has order \(2d\). Also \([d-k]=[k]\). The framing ratio is \((t^{d^2})^f\), independent of the odd \(k\), so retaining only odd dimensions changes the result by common nonzero factors since \(t^{d^2}=\pm\mathrm i\). In the odd sum the framing signs disappear. This is the \(\mathrm{SO}(3)\) surgery prescription of the same paper, §4.2, with zero correction from the test linking matrix. On enlarging the sum to a full odd period, \(k\) and \(2d-k\) contribute equally since both the quantum dimension and the zero-framed invariant change sign by their (27)--(28). The \(k=d\) term vanishes.
+
+By \href{https://arxiv.org/pdf/2307.09135v2\#page=9}{Garoufalidis and Lê, Theorem 2.4 and (35)} these are the required specializations, including the signs on parallels. Clearing denominators, every dependence of the unified values gives a dependence of the measured functions. In fact the rank of their parallel module over \(F\) equals \(e_{-b}^{\rm odd}\).
+
+To see the reverse implication on relations, clear denominators and group the terms as \(\sum_{i=0}^3 t^i A_i(q)\) with \(A_i\) in the integral Habiro ring. For each sufficiently large odd prime order of \(q\), the primitive lifts \(t\) and \(-t\) both occur. Vanishing at these two lifts gives \(A_i^2=qA_{i+2}^2\) at \(q\) for \(i=0,1\). By \href{https://arxiv.org/pdf/math/0605314v1\#page=3}{Habiro, §1.2, Proposition 1.1 and (1.2)}, the equalities hold in the ring and Taylor expansion at one is injective. In \(\mathbb Z[[x]]\) with \(q=1+x\), an equality \(A^2=(1+x)B^2\) forces \(A=B=0\). Reduce modulo two. Squares have only even powers, so the odd terms force \(B=0\) modulo two, then \(A=0\) modulo two. Divide both series by two in the power series ring and repeat. This proves the claimed equality of ranks.
+
+For every fixed knot with infinite Habiro support this yields rank growing at least as \(|b|^{1/3}\) in the sense of a positive constant lower bound on the ratio for large \(|b|\).
+
+For example every knot with nonconstant Alexander polynomial meets the hypothesis. Finite support would make the coefficientwise limit at \(q=\exp(h/j)\) a Laurent polynomial in \(\exp h\). By \hyperref[note-global-constraint]{the Melvin--Morton--Rozansky argument (\S\ref*{note-global-constraint})} it is the reciprocal of the symmetric Alexander polynomial, so the latter would be a unit. This example leaves the case of trivial Alexander polynomial open. No inference from \(J_2=1\) alone to rank one has been established.

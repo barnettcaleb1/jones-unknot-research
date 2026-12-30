@@ -1,0 +1,86 @@
+\papersection{Symmetric weights}{Symmetric weights on the through strands}{through-symmetric}
+The top annular grading of a parallel cable retains the reduced colored Jones polynomial. It also simplifies the motion exchanging two adjacent copies. On this grading each ordinary exchange acts as the identity. We use that fact to replace the individual component weights of a splitting deformation by their elementary symmetric functions. The terms linear in the resulting coordinates give anticommuting operators on the original homology.
+
+\Needspace{90pt}\subsection{1. Which homology is being deformed?}\label{through-symmetric-which-homology-is-being-deformed}
+
+Cut an oriented knot \(K\) at a point. Close the resulting long knot in a thickened annulus, crossing a fixed meridional disk once. Take \(n\) coherently oriented parallels with framing zero in the standard embedding in the three-sphere. Draw them so that each crosses the seam of the annular diagram once. We use even Khovanov homology over \(\mathbb Q\), with homological degree \(h\), quantum degree \(q\) and annular grading \(k\). Set \[
+             a=(q-n)/2,\qquad \ell=h-q+n=h-2a.
+\] The number \(a\) is integral since the closed link has \(n\) components. Take the associated graded for the annular filtration at \(k=n\), and write \(N_n(K)\) for the homology of this complex. Put \(N_0(K)=\mathbb Q\) in degree zero.
+
+Each essential circle of a resolution uses at least one seam point. To reach \(k=n\) there must be \(n\) such circles, each using one point and carrying the label of annular weight \(+1\). Cutting at the seam therefore retains exactly the resolutions with all \(n\) strands running through. Each free circle contributes the usual Frobenius space \(\mathbb Q[X]/(X^2)\) with labels \(1,X\) in quantum degrees \(1,-1\). A merge into a through strand sets the extra dot to zero. A split from a through strand inserts a dotted free circle. These follow from multiplication and \(\Delta(1)=1\otimes X+X\otimes1\) by retaining the label \(1\) on each through strand. A saddle losing through strands has zero projection. The crossingless through generator has \((h,a)=(0,0)\).
+
+This gives \href{https://arxiv.org/pdf/math/0302060v1\#page=20}{Khovanov's reduced colored theory, §5, equation (9) and Proposition 4}. In his cut presentation the distinguished matching joins the two groups of \(n\) ends in order across the cut. Coupling with the module for this matching kills the other matchings and sets the open dots to zero. Our orientation choice gives the same normalization as alternating the orientations, since reversing any component changes the crossing shifts by multiples of linking numbers, all zero here. We take the oriented resolution of a positive crossing to be the zero resolution and use the variable \(t\) for two quantum steps. See also \href{https://arxiv.org/pdf/0807.1432v3\#page=27}{Grigsby--Wehrli, Remark 5.15} for the cut description over the field of two elements and the mirror appearing when the resolution convention is reversed. Indexing color by dimension gives \[
+ N_1(K)=\widetilde{Kh}(K),\qquad
+ \sum_{h,a}(-1)^h t^a\dim N_n(K)^{h,a}=J_{n+1}(K;t).                 \tag{1}
+\]
+
+We use \href{https://arxiv.org/pdf/2103.01269v1\#page=6}{Martin, Theorems 2.1 and 3.1 and Corollary 3.2} for the through interpretation of the top grading and the annular extension of \href{https://arxiv.org/pdf/1303.6240v1\#page=2}{Batson--Seed splitting}. There are related constructions in other theories. \href{https://arxiv.org/pdf/2602.17435v2\#page=82}{Sano, Propositions 4.9--4.11} relates the splitting perturbation to the \(y\)-ified Khovanov complex and compares the filtrations. Proposition 4.9 there uses diagrams without crossingless circle components. See also \href{https://arxiv.org/abs/2612.02249}{Sano's work on Koszul duality}. \href{https://arxiv.org/pdf/2107.09590v1\#page=7}{Hogancamp--Rose--Wedrich, Remark 1.15 and §7} study a splitting deformation in triply graded colored link homology. They distinguish their parameters from symmetric functions of uncolored variables. Here the elementary symmetric functions occur literally, through the motion of parallel copies in the annulus. We assume no identification of these deformations.
+
+\Needspace{90pt}\subsection{2. The ordered weights}\label{through-symmetric-the-ordered-weights}
+
+Give the parallel components weights \(w_1,\ldots,w_n\) of bidegree \((2,2)\) in \((h,q)\). The splitting differential adds to the ordinary differential a sum of reverse saddles of degree \((-1,-2)\), each multiplied by a signed weight difference. Both directions of a saddle preserve or lower \(k\). This is why the construction uses the associated graded at \(n\). A differential on the full cube may send a vector of weight \(n\) to lower annular weight.
+
+Translation of all weights by the same amount has no effect. Subtract the average from each and use \(w_i\) from now on for the centered weights. Work over \[
+   R=\mathbb Q[w_1,\ldots,w_n]/(w_1+\cdots+w_n),\qquad
+   \mathfrak m=(w_1,\ldots,w_n).
+\] The polynomial differential has degree \((1,0)\). After specializing the weights to constants, it raises \(\ell\) by one and preserves the increasing filtration by \(a\). The spectral sequence begins at \(E_1=N_n(K)\), and \(d_r\) lowers \(a\) by \(r\).
+
+We need local equivalences over \(R\) before inverting any weight differences. \href{https://arxiv.org/pdf/2009.03406v2\#page=18}{Gujral--Levine, Theorems 3.6 and 4.1 and Figures 7--10} give filtered equivalences for oriented, weighted, shaded diagrams with compatible data across a Reidemeister move. Their maps, inverse maps and homotopies come from formal cobordisms in the move disk. Birth and death there use a trivial circle, and the saddle observation applies in either direction. Thus these local identities pass to the annular associated graded, including the weight-dependent correction for the third move. The term of weight degree zero is the ordinary map. A term of polynomial degree \(j\) in a degree-zero map shifts the underlying \((h,q)\) by \((-2j,-2j)\). We only use moves in the annulus. A homotopy obtained after filling the puncture need not respect \(k\).
+
+For a specialization to a characteristic-zero field let \(\mathcal B\) partition the copies by equality of weights. By Martin's splitting theorem the total homology, with its \(\ell\) grading, is \[
+                          \bigotimes_{B\in\mathcal B} N_{|B|}(K).       \tag{2}
+\] Indeed, after separating the blocks into disjoint subannuli, the top grading comes only from the top of every block. Each block is a parallel of the indicated size. The linking shifts vanish and the subtractions in \(\ell\) add. The limit page is the associated graded for the induced filtration on this total homology. The identification (2) need not preserve quantum degree.
+
+\Needspace{90pt}\subsection{3. From exchanges to symmetric polynomials}\label{through-symmetric-from-exchanges-to-symmetric-polynomials}
+
+Write \(e_i=e_i(w_1,\ldots,w_n)\) for the elementary symmetric functions. The invariant ring is \[
+                  S=R^{S_n}=\mathbb Q[e_2,\ldots,e_n].
+\] Indeed averaging lifts an invariant modulo \(e_1\) to a symmetric polynomial, and a symmetric polynomial divisible by \(e_1\) has symmetric quotient. The assertion follows from the fundamental theorem of symmetric polynomials.
+
+\textbf{Symmetric descent theorem.} There is a complex on \(S\otimes N_n(K)\) with differential \(\delta\) vanishing at the origin whose extension to \(R\) is homotopy equivalent to the ordered splitting complex on the top grading. The model is unique up to a homogeneous isomorphism over \(S\) inducing the chosen ordinary identification. We fix a cut and checkerboard convention throughout.
+
+\Needspace{58pt}\textbf{Proof.} At zero weights split the ordinary complex into homology representatives and contractible pairs. Cancel these pairs over \(R\) by homogeneous elimination. The pivots are units since a coefficient with nonzero constant term between fixed homogeneous generators is constant. Equivalently, lift the contraction by the perturbation series, in which every positive-order correction to a degree-zero map lowers the underlying height \(h\) by at least two. The bounded range of heights makes the series finite. The result on \(R\otimes N_n(K)\) has differential \(D\) with entries in \(\mathfrak m\).
+
+An adjacent exchange in the normal disk of the annular knot is an annular isotopy taking one weighting to the permuted weighting. At zero weights \href{https://arxiv.org/pdf/1505.04386v1\#page=20}{Grigsby--Licata--Wehrli, Definition 6, Remark 8, Convention 1 and Proposition 9} give the exchange in the formal annular category as the identity plus the cable cobordism of a turnback. The latter removes the adjacent two strands and puts them back, so it factors through the remaining \(n-2\) parallels. Their annular weight \(n\) is zero. Thus we can choose the sign of each exchange map to give the identity on \(N_n(K)\). The turnback argument takes place only at zero weights. A turnback joining distinct weights would not be an allowed weighted cobordism.
+
+Lift each permutation \(\pi\) separately to a braid of the parallel points. Compose its weighted local maps and transport the result via the inclusion and projection of the two contractions. With the superscript denoting permutation of variables this gives \[
+             F_\pi D=D^\pi F_\pi,\qquad F_\pi(0)=1.                     \tag{3}
+\] No compatibility between the chosen lifts is required.
+
+Suppose \(D^\pi-D\) has entries in \(\mathfrak m^r\) for every \(\pi\), initially with \(r=1\). Let \(G\) be the average of the \(F_\pi\) and \(\bar D\) the average of the \(D^\pi\). Since \(G-1\) strictly lowers underlying height, the inverse \(G^{-1}\) is polynomial. From (3), \[
+ GDG^{-1}-\bar D
+    =\left(\frac1{n!}\sum_{\pi\in S_n}
+                  (D^\pi-\bar D)(F_\pi-1)\right)G^{-1}.              \tag{4}
+\] Every summand on the right has order at least \(r+1\). The average \(\bar D\) is symmetric. Replacing \(D\) by \(GDG^{-1}\) and the intertwiners by \(G^\pi F_\pi G^{-1}\) therefore advances the symmetry by one order. The new intertwiners still reduce to the identity. A term of weight degree \(j\) in the differential has underlying height shift \(1-2j\), so after finitely many steps all entries belong to \(S\). The square of this differential is zero over \(S\) since it is zero over \(R\).
+
+Given two descended answers with the same ordinary identification, compose the ordered equivalences to obtain an intertwiner reducing to the identity. Its variable permutations intertwine the same two differentials. Their average has entries in \(S\) and is invertible by the height argument. This proves uniqueness. The same proof works after identifying the two ordinary spaces by the map of a chosen diagram equivalence.
+
+The Lean file \texttt{SymmetricStep.lean} checks the noncommutative averaging identity (4), the improvement by one filtration step, invertibility under a nilpotence hypothesis, and invariant conjugacy. The geometric intertwiners, the grading estimates, iteration and the identification of the invariant ring are supplied above.
+
+\Needspace{90pt}\subsection{4. The operators and connected sum}\label{through-symmetric-the-operators-and-connected-sum}
+
+Put \(\mathfrak a=(e_2,\ldots,e_n)\) in \(S\). Define \(D_i\) by \[
+         \delta\equiv\sum_{i=2}^n e_iD_i\pmod{\mathfrak a^2}.
+\] Here each \(e_i\) counts once in \(\mathfrak a/\mathfrak a^2\) even though it has degree \(i\) in the original weights. Conjugation by an invariant isomorphism reducing to the identity leaves this expression unchanged modulo \(\mathfrak a^2\). Hence the operators are determined by the ordinary identification. Reversing the global shading convention negates the ordered weights and multiplies \(D_i\) by \((-1)^i\).
+
+The operators have bidegrees \((1-2i,-2i)\), and the degree-two part of \(\delta^2\) in the independent variables \(e_i\) gives \[
+              D_i^2=0,\qquad D_iD_j+D_jD_i=0\quad(i\ne j).             \tag{5}
+\] In particular \(N_n(K)\) carries an action of an exterior algebra. Terms such as \(e_2^2\) and \(e_4\) have the same ordered weight degree. Thus a single generic choice of weights need not exhibit all the \(D_i\) as its successive page differentials.
+
+For a connected sum made by stacking the two cut presentations, use the same weight on the continuations of each strand. Match checkerboard colors along the seam and order the crossings of the first factor first. A resolution losing through strands in either piece cannot recover them by stacking. Joining two through resolutions creates no additional free circle. The surviving saddles act inside their own factor by the rules of subsection 1, also for the reverse saddles. The cube signs give the graded tensor differential, using normalized homological degrees as in \href{https://arxiv.org/pdf/2009.03406v2\#page=11}{Gujral--Levine, Remark 2.18 and Theorem 3.5}. The grading \(q-n\) adds since the \(n\) essential labels are counted once in the composite.
+
+It follows that the ordered complex of the stack is the tensor product over \(R\). The tensor product over \(S\) of the two descended models is already minimal, meaning that its differential vanishes at zero weights. Uniqueness therefore gives, under the stacking identification, \[
+ \begin{aligned}
+ N_n(K\#K')&=N_n(K)\otimes N_n(K'),\\
+ D_i(v\otimes v')&=D_iv\otimes v'+(-1)^{h(v)}v\otimes D_iv'.
+ \end{aligned}                                                       \tag{6}
+\] This uses the specified based presentations. It does not require a preferred transport between different cuts. In particular the dimensions of the homologies of the individual \(D_i\) multiply under connected sum.
+
+\Needspace{90pt}\subsection{5. Isolating one operation}\label{through-symmetric-isolating-one-operation}
+
+Fix \(2\le i\le n\). Over a field containing a primitive \(i\)th root of unity take all \(i\)th roots once each, with \(n-i\) additional weights zero. Their sum vanishes. Their monic root polynomial is \(z^{n-i}(z^i-1)\), so only \(e_i\) is nonzero among the generators of \(S\), with value \((-1)^{i+1}\). Scale the tuple by a formal parameter \(u\). The differential starts in order at least \(i\) and the coefficient of \(u^i\) is \((-1)^{i+1}D_i\).
+
+Thus the first possible arrow in this direction is \(d_i=(-1)^{i+1}D_i\). All pages with index indivisible by \(i\) have zero differential, since the specialized model preserves \(a\) modulo \(i\). Moreover \(d_1\) vanishes in every direction, as \(S\) has no linear polynomial in the centered weights. Writing \(P_j(y)=\sum_\ell\dim N_j(K)^\ell y^\ell\), splitting the \(i\) nonzero weights and retaining the zero block gives the coefficientwise inequality \[
+       \sum_\ell\dim H(N_n(K),D_i)^\ell y^\ell
+                     \ \ge\ P_1(y)^i P_{n-i}(y).                     \tag{7}
+\] Indeed the left side measures page \(i+1\) and the right side measures the limit by (2). Extension of the coefficient field preserves these dimensions. This argument constrains the homologies of the operators. It supplies no upper bound for later cancellations and no identification of the quantum filtration on survivors with the split one.

@@ -1,0 +1,72 @@
+\papersection{Individual roots and fixed arcs}{Prime satellites of connected powers and common roots}{prime-channels}
+For the \hyperref[note-bigelow-pattern]{specific winding-one pattern (\S\ref*{note-bigelow-pattern})} the integral estimate admits a pointwise strengthening. We can also say exactly when high root multiplicity survives passage to a prime satellite. The two answers are different.
+
+\Needspace{90pt}\subsection{1. The three coefficients}\label{prime-channels-the-three-coefficients}
+
+Let \(P_n\) be the pattern of \hyperref[note-bigelow-prime]{the prime satellite construction (\S\ref*{note-bigelow-prime})}, in framing \(n\) relative to the zero framing, with the positive full twist convention of \hyperref[note-satellite-probes]{the satellite calculation (\S\ref*{note-satellite-probes})}. The opposite convention replaces \(n\) by \(-n\). There are \textbf{three nonzero} rational functions \(a,b,c\) of \(A\) such that \[
+ J_3(P_n(C))=aJ_3(C)+b A^{16n}J_5(C)+c A^{40n}J_7(C).                 \tag{1}
+\] The absence of a constant channel is exact. In particular, suppose \(V_K=1\) and \(J_3(K)\) is nonconstant. For all \(r\ge1\) and \(n\in\mathbb Z\), \[
+ X_{r,n}=P_n(K^{\#r})
+\] is prime, with the same ordinary polynomial \(F\) of span 123. Uniformly in \(r\ge1\), \(n\in\mathbb Z\) and for \(\alpha\in\mathbb C^*\), \[
+ m_\alpha(J_3(X_{r,n}))=
+ r\min_{i=3,5,7}m_\alpha(J_i(K))+O_K(1).                          \tag{2}
+\] Thus even with varying twists this construction gives unbounded root multiplicity \textbf{exactly} when the three input polynomials share a nonzero root. In the positive case \(n=0\) suffices and the resulting prime examples have diagrams of \(O_K(r)\) crossings by using a fixed framed long diagram for each copy. The multiplicities then prove infinitude of the knot types. No implication from \(V_K=1\) to the common-root condition is known here.
+
+\Needspace{90pt}\subsection{2. Why the vacuum channel vanishes}\label{prime-channels-why-the-vacuum-channel-vanishes}
+
+Write \(W_j\) for the simple of highest weight \(j\). In the three-strand cut colored by \(W_2\) each total label \(j=0,2,4,6\) contributes the trace on its multiplicity space times \([j+1]/[3]\), with the common writhe correction \(A^{-8}\). For an extra full twist the eigenvalue is \(A^{j(j+2)-8}\) after correcting framing since the algebraic winding is one.
+
+Start with the invariant space of \(W_2^{\otimes3}\). After the collar and addition of the cup, the state is invariant on five factors. On this space the word \[
+ \sigma_4\sigma_3\sigma_2\sigma_1^2\sigma_2\sigma_3\sigma_4
+\] is scalar. It takes the fifth factor around the other four, a double braiding. The first four factors must fuse to \(W_2\) in every invariant. On the trivial summand of \(W_2\otimes W_2\) the double braiding is scalar by the ribbon identity, the same on every multiplicity. The conjugate \(y\) in the Bigelow word is therefore scalar here too. The commutator \(\beta=[x,y]\) acts as identity. Thus the central crossing conjugated by \(\beta\) has the action of \(\sigma_2\) itself on these invariants. With only \(\sigma_2\), the fifth and fourth strands added by the cup run untouched to the outputs, and the bottom cap contracts two of the first three strands. The resulting morphism factors through \(W_2\), so the trivial channel is zero. This proof uses the same simple on every strand, including the two from the cup. The trivial channel in this calculation is treated explicitly because geometric wrapping gives only an upper bound on the labels.
+
+At \(A=-1\) the character calculation for winding one gives \((a,b,c)=(1,0,0)\). The companion tensor check \texttt{checks/geometric-spin.py} gives, modulo \(101\) at \(A=2\), the four multiplicity traces \((0,49,82,1)\), dimensions \((1,36,47,94)\) and coefficients \((0,14,37,28)\). It uses the same fundamental cup \(C_{01}=A,C_{10}=-A^{-1}\) and cap \(-C\) as the ordinary calculation, in the two-spin symmetric basis \(00,01+A^2 10,11\). Crossings are doubled, the double cup is projected and the double cap is restricted. The multiplicity trace of label \(j\) is the ordinary trace in weight \(j\) minus that in weight \(j+2\) by the weight lists of the simples. These are identities over the generic field before reduction. The only divisions in the displayed calculation are by units at the indicated specialization.
+
+The inverse specialization \(A=51\) in this field gives traces \((0,86,33,59)\), the same dimensions and coefficients \((0,99,54,37)\). Indeed on a pair the projector subtracts the cup times the cap divided by the circle, and each doubled crossing uses the adjacent positions \(2,1,3,2\) in order. Use both specializations to conclude \[
+         bb^*\ne cc^*,\qquad R^*(A)=R(A^{-1}),
+\] by \(37\cdot54\ne28\cdot37\) modulo 101. In particular, \(b A^{16n}+c A^{40n}\) never vanishes identically for any integer \(n\). Otherwise \(2^{24n}=-37/28=60\) modulo \(101\), impossible since \((2^{24n})^{25}=1\) and \(60^{25}=91\). Every subsum containing \(a\) survives at \(A=-1\). This matters if different colors happen to coincide.
+
+\Needspace{90pt}\subsection{3. Uniformity even with moving twists}\label{prime-channels-uniformity-even-with-moving-twists}
+
+Set \(u_i=J_i(K;A^{-4})\) and \(f_i=d_i A^{e_i n}u_i^r\) with \(d_i=a,b,c\) and \(e_i=0,16,40\). For a finite set \(S\subset\mathbb P^1\) containing \(0,\infty\) and all zeros and poles of the \(d_i,u_i\), every \(f_i\) is an \(S\)-unit. Group identical \(u_i\) first for \textbf{bounded} \(n\) only. The grouped coefficients are nonzero by the preceding paragraph.
+
+For all large \(r\) with arbitrary \(n\), the three terms are independent over \(\mathbb C\) unless \(n\) belongs to a bounded set. Indeed a proportional pair has constant ratio. For a minimal three-term dependence, rescale and divide by a term to get nonconstant \(z\) with \(z,1-z\) both \(S\)-units. The degree of \(z\) is at most \(|S|-2\) since the three fibers over \(0,1,\infty\) have together at most \(|S|\) distinct points and total ramification of a degree-\(d\) rational map is \(2d-2\). The same bound holds for each pair ratio in that dependence. Two distinct \(u_i\) have a ratio with a zero or pole away from \(0,\infty\), for a Laurent unit ratio would be one by their values and derivatives at one. Thus the degree of the corresponding ratio of terms grows at least linearly in \(r\) independently of \(n\). Among equal \(u_i\), the distinct twist exponents give linear growth in \(|n|\) instead. This proves the assertion. For bounded \(n\), after grouping, the same argument using only \(r\) gives independence for all large \(r\), enlarging \(S\) for the finitely many possible grouped coefficients.
+
+For independent terms, divide each by the \(r\)th power of the Laurent gcd of the \(u_i\), taken up to a unit. To handle any fixed poles after division, multiply also by a single common Laurent denominator of the \(d_i\) before applying the estimate. The resulting terms are Laurent and their minimum order at any point of \(\mathbb C^*\) is nonnegative and bounded by the maximum order of a fixed cleared coefficient since at least one normalized base is a unit there. The same holds in a bounded twist group by the noncancellation just proved. The Wronskian estimate in \hyperref[note-multiplicity-cost]{the multiplicity note (\S\ref*{note-multiplicity-cost})}, subsection 2 with \(X=\mathbb P^1\), bounds the multiplicities of the cleared and divided sum uniformly. This gives (2) after restoring the fixed denominator. For the finitely many small \(r\) use the same estimate on an independent subset with \(u_i^r\) absorbed into fixed coefficients, so the bound is uniform in \(n\) as well. Substitution \(q=A^{-4}\) is unramified off zero and infinity.
+
+\Needspace{90pt}\subsection{4. A test with three prime knots}\label{prime-channels-a-test-with-three-prime-knots}
+
+For an arbitrary fixed companion \(L\), let \(Y_j=P_j(L\#K^{\#r})\) for \(j=0,1,2\). All three are prime, with ordinary polynomial \(F V_L\). In the single expression \[
+ J_3(Y_2)-(A^{16}+A^{40})J_3(Y_1)+A^{56}J_3(Y_0)
+    =a(1-A^{16})(1-A^{40})J_3(L)J_3(K)^r
+\] every root of \(J_3(K)\) grows in multiplicity linearly, without a common-root hypothesis. This statement concerns a linear combination, not an individual prime knot. A sublinear upper bound in crossing number for the multiplicities of all nonzero such combinations of prime triples in even one fiber \(F V_L\) would imply propagation. Indeed use a hypothetical failure as \(K\) and take one fixed nonzero root of \(J_3(K)\).
+
+There is also a product version. For any fixed companion \(C\) let \(f_i=J_3(P_{n+i}(C))\), \(x=A^{16}, y=A^{40}\), and \(D_n(C)=\det(f_{i+j})_{0\le i,j\le2}\). Factoring through the Vandermonde matrix of \(1,x,y\) gives \[
+ \begin{aligned}
+ D_n(C)&=D_n(U)J_3(C)J_5(C)J_7(C),\\
+ D_n(U)&=abc(xy)^n((1-x)(1-y)(x-y))^2\ne0.
+ \end{aligned}
+\] Thus on \(K^{\#r}\) the quotient by \(D_n(U)\) has multiplicity exactly \(r\) times the \textbf{sum} of the three input multiplicities. This distinguishes loss of multiplicity on each prime from loss of information in the twist data. Neither the linear combination nor the determinant has been realized here as a single knot invariant of the same kind.
+
+\Needspace{90pt}\subsection{5. A fixed arc of exponential growth}\label{prime-channels-a-fixed-arc-of-exponential-growth}
+
+Let \(H=K\mathbin{\#}(-K)\), \(Z_{r,n}=P_n(H^{\#r})\), and on \(|A|=1\) put \[
+ S_j(A)=|J_j(K;A^{-4})|^2,\qquad M(A)=\max_{j=3,5,7} S_j(A).
+\] Regard \(S_j\) also as a Laurent polynomial by multiplying by the reciprocal. The following statement applies to any \(K\).
+
+\Needspace{58pt}\textbf{Theorem.} Outside a finite set on the circle, locally uniformly in \(A\) and uniformly over \textbf{all integers} \(n\), \[
+                 |J_3(Z_{r,n};A^{-4})|\asymp M(A)^r
+                    \qquad (r\to\infty).                            \tag{3}
+\] Here the comparison is by strictly positive constants on each compact subset of the complement. Also \[
+                 m(J_3(Z_{r,n}))=r\int\log M+O(1)
+\] uniformly in \(n\), where \(m\) denotes logarithmic Mahler measure.
+
+\Needspace{58pt}\textbf{Proof.} Delete the poles and zeros of \(a,b,c\), the zeros of \(M\), and the finitely many coincidences between distinct functions among the \(S_j\). Near each remaining point one fixed group of identical functions attains the maximum. All other terms are smaller by a uniform exponential factor on sufficiently short compact arcs.
+
+With \(z=A^{8n}\) the coefficient of that largest group is a nonempty subsum of \[
+                           a+bz^2+cz^5.
+\] We claim that away from finitely many more points of the \(A\)-circle all such subsums are bounded away from zero on compact arcs \textbf{for every \(|z|=1\)}. For a single term this is immediate. For just the second and third, delete zeros of \(bb^*-cc^*\). For any group containing \(a\) let \(p(z)\) denote the subsum and \(k\) its degree over \(\mathbb Q(A)\). If \(k>0\), form the resultant in degree \(k,k\) of \(p\) and \(z^k p^*(1/z)\), the star acting only on coefficients. It is nonzero since at \(A=-1\) these forms specialize to \(1,z^k\) in affine coordinates, or \(Y^k,X^k\) in homogeneous coordinates. For a unit-circle root at a regular value of \(A\) on the circle the two forms would have a common root by complex conjugation. Delete the zeros and poles of these finitely many resultants. Compactness now proves the claim. It gives (3) by the reverse triangle inequality, without any control on the size of \(n\).
+
+No group of equal bases disappears identically for any twist, by the same argument. The integral claim follows from the \hyperref[note-prime-growth]{uniform integral theorem for satellites (\S\ref*{note-prime-growth})}. The local comparison alone would require more work near the deleted points to justify integration.
+
+\textbf{Consequence for detection.} If \(V_K=1\) and \(J_3(K)\ne 1\), then \(m(J_3(K))>0\). There is a closed arc of positive length on which \(M>1\) and (3) is uniform. On the corresponding \(q\)-arc, shrinking it if needed, every \(Z_{r,n}\) has exponentially large absolute third color for every sufficiently large \(r\), independently of the choice of twists. All are prime ribbon knots with the same \(V=F\). In particular \textbf{one may test at individual points of any fixed dense set}. At each such point take the maximum of \(1\) and the absolute third colors on this entire prime ribbon fiber up to crossing number \(N\). It would suffice that its logarithm divided by \(N\) have lower limit zero. Use \(n=0\) and the linear diagram bound in the growth theorem. This criterion allows the subsequence to depend on the point. The required upper bound remains open.

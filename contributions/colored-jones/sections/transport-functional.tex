@@ -1,0 +1,57 @@
+\papersection{A local scalar test}{Localizing a scalar test on several sheets}{transport-functional}
+This section is algebraic. It states exactly what is needed from a numerical invariant of a filled manifold to distinguish a relation in the evaluation kernel from a relation in the exterior. We use the \hyperref[note-transport-local]{local modules (\S\ref*{note-transport-local})} and the \hyperref[note-transport-series]{common formal frame (\S\ref*{note-transport-series})}.
+
+\Needspace{90pt}\subsection{1. A finite-order hypothesis}\label{transport-functional-a-finite-order-hypothesis}
+
+Let \(x_i\) be finitely many distinct transverse characters of the exterior over the same smooth point of the same boundary curve \(V\). Use the same notation and hypotheses as in the common frame construction. In particular the meridian coordinate \(w\) is unramified at each. We consider a linear test \[
+           \Lambda:\mathcal S(E;\mathbb C[t^{\pm1}])\longrightarrow
+                                          \mathbb C[[h]],\qquad t=-1+h.
+\] Linearity here is over the Laurent ring via the indicated substitution. Require the following.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Modulo \(h\) the test is \(\sum_i b_i u(x_i)\) on a skein of symbol \(u\), for given complex numbers \(b_i\).
+\item
+  On the cutting surface ring \(R_N\) let \(\mathfrak m\) be the ideal of skeins whose symbols vanish at all \(x_i\). At every \(N\) the test modulo \(h^N\), pulled back to the cutting surface, kills \(\mathfrak m^p\) for some \(p=p(N)\).
+\item
+  For a specified set \(\mathcal Z\) of Laurent boundary operators, \(\Lambda(P z\cdot\varnothing)=0\) for every Laurent boundary \(P\) and \(z\in\mathcal Z\).
+\end{enumerate}
+
+Condition 2 is a finite-jet condition. It allows the number of derivatives to grow without bound with \(N\). We will prove there are simultaneous constants \[
+       c_i(h)\in\mathbb C[[h]],\qquad
+       c_i(0)=b_i/\Psi_i(0,0),\qquad
+       \sum_i c_i(h)\, z\Psi_i=0\quad(z\in\mathcal Z).              \tag{1}
+\] Here \(z\) acts on functions of \(w,h\) by the common boundary action. Equation (1) is an identity of formal functions of the meridian. Even if the test is defined at a single meridian value, its consequences extend to the entire formal neighborhood.
+
+\Needspace{90pt}\subsection{2. Factoring the test}\label{transport-functional-factoring-the-test}
+
+Modulo \(h^N\) the test factors through the direct sum of the \(w\)-completed local tests at the \(x_i\). To see this form \[
+                         B=R_N/\mathfrak m^p .
+\] Modulo \(h\) this ring splits into the product of the jets of order less than \(p\) at the distinct characters of the cutting surface, by the Chinese remainder theorem. They are distinct because the map on groups from the surface is onto. The reduction is finite-dimensional and \(h\) is nilpotent, so \(B\) is finite-dimensional as well.
+
+Idempotents lift through \(h B\). For instance \(a\mapsto 3a^2-2a^3\) preserves the reduction of an approximate idempotent and squares the order of its error since the new error is divisible by \((a^2-a)^2\). Each lifted idempotent \(e\) is central. In fact \(\operatorname{ad}_e\) is nilpotent by the commutator bound, whereas on \(e B(1-e)\) and \((1-e)B e\) it acts by \(1\) and \(-1\). Both spaces therefore vanish. Products of distinct lifted idempotents are nilpotent idempotents, hence zero, and the complementary idempotent of their sum vanishes likewise. This splits \(B\) into the corresponding blocks \(B_i\).
+
+Each denominator nonzero at \(x_i\) becomes invertible in \(B_i\), by inversion first modulo \(h\) and then across a nilpotent ideal. Thus the quotient map to this block extends to the local surface ring. The functional on the block kills the images of both localized slide ideals. Indeed in \(B\) it kills the images of both global ideals. The block projections are multiplications by central idempotents and every element of the block, including an inverse, comes from \(R_N\). Multiply on the permitted side for each ideal. The resulting functional therefore factors through \(L_{N,x_i}\). It is continuous in \(w\) because the pushed centered meridian is nilpotent in the block, already nilpotent modulo \(h\). This proves the factorization at order \(N\).
+
+The image of the cutting surface is dense in the sum of these completed modules at each order. At layer zero one can prescribe any finite jets at the distinct points of the exterior scheme by the Chinese remainder theorem and the surface surjection. At finite order first work modulo \(w^k\). Repeat the prescription for the successive \(h\)-layers, using the layer calculation for this quotient in \hyperref[note-transport-series]{the common frame argument (\S\ref*{note-transport-series})}. Taking \(k\) arbitrary gives the density. Consequently the continuous functional on the direct sum is unique at each order. The functionals at successive orders agree on reduction by that same density. This constructs a single formal test on the sum, with the given leading evaluation in the original frames.
+
+\Needspace{90pt}\subsection{3. Recovering every Taylor coefficient}\label{transport-functional-recovering-every-taylor-coefficient}
+
+In the common frames put \(D=F/h\), so \(D\bmod h=v(w)d/dw\) with \(v\) a unit. All operators act identically on the different coordinates. Write \(Y_z=(z\Psi_i)_i\). The extended functional kills \(P Y_z\) for every boundary operator, by condition 3. The same holds for every word in \(D\) and multipliers in \(O=\mathbb C[[w,h]]\). For polynomial multipliers clear all powers of \(h\) used in forming \(D\) and use that \(w\) is a shifted boundary skein. Division is valid in the target. Pass to series by continuity at every order.
+
+In fact the ordinary derivative \(d/dw\) is in the \(h\)-adic closure of this operator algebra. Each coefficient \(D_j\) of \(h^j\) in \(D\) is a differential operator of order at most \(j+1\). Indeed the \((j+2)\)-fold commutator of \(F\) with multiplication by \(w\) is divisible by \(h^{j+2}\). Taking the coefficient of \(h^{j+1}\) gives the corresponding zero commutator for \(D_j\). For any continuous operator \(T\) on \(\mathbb C[[w]]\) with \((r+1)\)-fold commutator zero, put \(\delta T=[T,w]\). Expanding \(T w^m\) by commutation and applying to \(1\) gives \[
+                  T=\sum_{l=0}^r\frac{(\delta^l T)(1)}{l!}
+                                        \left(\frac{d}{dw}\right)^l
+\] on monomials, hence everywhere by continuity. Now start with \(v^{-1}D\). At each order \(j\ge1\) the error is a finite differential operator, since these are closed under composition. Subtract \(h^j\) times that expression with every derivative replaced by \(v^{-1}D\). This removes the error to the next order and proves the claim.
+
+The test thus kills every vector of the form \(w^\ell (d/dw)^k Y_z\). The Taylor projection \[
+              a\longmapsto \sum_{\ell\ge0}\frac{(-w)^\ell}{\ell!}
+                                \left(\frac{d}{dw}\right)^\ell a
+                       = a(0,h)
+\] converges \(w\)-adically and follows on monomials from the binomial theorem. Apply it to each derivative. This proves vanishing of the test on every constant Taylor vector of \(Y_z\). Take \(c_i(h)\) to be the value of the extended test on the constant basis vector in frame \(e_i\). Since the empty vector there has coordinate \(\Psi_i\), this proves (1), with the stated initial coefficients.
+
+If some \(z\) has symbol nonzero at the common boundary point, it acts invertibly on the completed functions by successive solution in the \(h\)-layers. Equation (1) then gives \[
+                         \sum_i c_i(h)\Psi_i=0.                     \tag{2}
+\] Thus a cancellation at the point would have to extend to a relation with coefficients constant in the meridian. In particular if any one \(\Psi_i\) with \(b_i\ne0\) is independent of all the others over \(\mathbb C((h))\), no such \(z\) can occur.

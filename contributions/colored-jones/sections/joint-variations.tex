@@ -1,0 +1,57 @@
+\papersection{Independent higher series}{Higher colors with the whole ordinary series fixed}{joint-variations}
+At a single knot each reduced color is a Laurent polynomial. On a limit in the integral finite-type filtration even the strongest possible ordinary agreement does not impose this restriction on the other colors. We give a result about the entire fiber and then a test for the missing restriction in \hyperref[note-joint-radius]{the next section (\S\ref*{note-joint-radius})}.
+
+\Needspace{90pt}\subsection{1. What a generic limit looks like}\label{joint-variations-what-a-generic-limit-looks-like}
+
+Let \(\mathcal X\) be the closure of the classes of smoothly doubly slice knots with Alexander polynomial one in the inverse limit of the discrete integral quotients by \(\mathcal V_{j+1}\). Here the filtration is the one in \hyperref[note-joint-integral]{the integral image theorem (\S\ref*{note-joint-integral})}. A cylinder through \(j\) consists of the points agreeing with a given point in that quotient. The metric of first disagreement is complete, since a Cauchy sequence stabilizes in each discrete quotient. Every point is a limit of knots and is group-like for the diagonal. Connected sum is continuous and preserves this class.
+
+Use \(q=e^h\) and \(\partial=d/dh\). For \(Z\in\mathcal X\) write \[
+     F_{n,\sigma}(Z;h)=J_n(Z;\sigma e^h)
+\] as shorthand for the limit of Taylor coefficients, for \(\sigma=+1\) in every dimension and \(\sigma=-1\) in odd dimensions. This is defined by \hyperref[note-joint-symbol]{the finite-type property (\S\ref*{note-joint-symbol})}. The constant term is one in both cases. Each coefficient through degree \(j\) depends only on the cylinder through \(j\).
+
+Fix \textbf{any} ordinary series \(F_{2,+}\) attained on \(\mathcal X\), including the constant one. Denote its closed fiber by \(\mathcal Y\).
+
+\Needspace{58pt}\textbf{Theorem.} On a dense countable intersection of relatively open sets in \(\mathcal Y\) the following hold together.
+
+\begin{itemize}
+\tightlist
+\item
+  The series \(F_{n,\sigma}(Z;kh)\) for \(n\ge3\), signs as above and all nonzero integers \(k\) are differentially algebraically independent over \(\mathbb Q(e^h)\). There is no nonzero polynomial in finitely many of the series and their derivatives of arbitrary orders that gives zero as a formal series.
+\item
+  Every one of these series has complex radius of convergence zero.
+\end{itemize}
+
+Both conclusions hold in particular inside the cylinder through degree five specified by the \hyperref[note-joint-integral]{example with coefficient \(640\) (\S\ref*{note-joint-integral})} in the ordinary fiber of one. Thus there are many ways to continue the same discrepancy while keeping \textbf{all} ordinary coefficients equal to those of the unknot. None of the generic continuations can come from a knot.
+
+\Needspace{90pt}\subsection{2. Varying one leading coefficient in the fiber}\label{joint-variations-varying-one-leading-coefficient-in-the-fiber}
+
+Fix finitely many distinct pairs \((n,\sigma)\) as in the theorem. At every sufficiently large integer \(d\), one can change the degree-\(d\) coefficient at any one chosen pair by every multiple of some nonzero integer, with no change at the other listed pairs through \(d\). This can be done at every point of \(\mathcal Y\) without changing \textbf{any} finite-type invariant of order below \(d\).
+
+To see this, first work at the unknot. Interpolate over the rationals in \(X=n^2\), separately for the two signs. Require zero at \(X=1\) in both and at \(X=4\) for the positive sign. Prescribe value one at the desired pair and zero at all other listed pairs. For all large \(d\) the degrees are at most \(\lfloor(d-1)/2\rfloor\). By \hyperref[note-joint-lattice]{the leading lattice (\S\ref*{note-joint-lattice})} some integer multiple of this pair is realized by connected sums of surgery knots, with changes lying in \(\mathcal V_d\). Only full rational rank is needed here. For positive arguments alone the \hyperref[note-joint-sharp]{ordinary wheels (\S\ref*{note-joint-sharp})} suffice. Both signs of each surgery class are available. Replacing \(s\) by \(e^h-1\) leaves the leading coefficients unchanged.
+
+The ordinary series of this correction already agrees with one through order \(d\). Restore it to one at every later order by \hyperref[note-joint-integral]{the integral induction (\S\ref*{note-joint-integral})} starting at \(d+1\). The resulting correction lies in \(\mathcal X\) with ordinary series one. Multiply the given point by this correction under connected sum. Multiplicativity and the constant one give exactly the desired change. This construction uses no division in the completed knot ring.
+
+\Needspace{90pt}\subsection{3. The first variation of a proposed identity}\label{joint-variations-the-first-variation-of-a-proposed-identity}
+
+Fix a nonempty relative cylinder in \(\mathcal Y\). If there are polynomial identities holding throughout that cylinder, take a nonzero one \(P\) of minimum total degree in the variables \[
+             X_{n,\sigma,k,j}=\partial^j F_{n,\sigma}(Z;kh).
+\] Combine repeated variables and clear denominators in \(\mathbb Q(e^h)\) first. A nonzero constant polynomial in the variables cannot vanish. In characteristic zero some partial derivative of \(P\) is a nonzero polynomial of smaller degree. By minimality it evaluates to a nonzero series at some point \(Z\) of the cylinder.
+
+Write \(P_i\) for the partial derivative at this point with respect to variable \(i=(n,\sigma,k,j)\). Put \[
+          r=\min_{i:P_i\ne0}\big(\operatorname{ord}_h P_i-j\big).
+\] Choose a pair \((n,\sigma)\) attaining this \textbf{global} minimum. For every sufficiently large \(d\) apply subsection 2 to this pair, including all the pairs in \(P\) in the list. Stay in the cylinder. At a variable of the chosen pair the change is \[
+          c_d k^d(d)_j h^{d-j}+O(h^{d-j+1}),\qquad
+            (d)_j=d(d-1)\cdots(d-j+1)
+\] for the same \(c_d\ne0\) at every \(k,j\). At any other variable the change is \(O(h^{d-j+1})\). Every term at least quadratic in the changes has order greater than \(d+r\) once \(d\) is large, since the maximum derivative order is fixed. Subtract the two values of \(P\) and take the coefficient of \(h^{d+r}\). After division by \(c_d\) this gives \[
+               \sum_{k,j} [h^{r+j}]P_{n,\sigma,k,j}\ k^d(d)_j=0       \tag{1}
+\] for every sufficiently large \(d\), restricted to the selected pair. At least one coefficient is nonzero.
+
+For distinct nonzero bases \(k\), the sequences \(k^d p_k(d)\) cannot sum to zero on a tail unless all polynomials \(p_k\) vanish. Indeed the forward shift minus \(k\) lowers the degree at base \(k\) and preserves the degree of every nonzero term at another base. Annihilate all but one base in turn. The falling factorials have distinct degrees at a fixed base. This contradicts (1), including when both signs of \(k\) occur.
+
+\Needspace{90pt}\subsection{4. From cylinders to a single point}\label{joint-variations-from-cylinders-to-a-single-point}
+
+For each possible nonzero polynomial the set of its zeros is closed, since after clearing denominators each Taylor coefficient is continuous. It has empty relative interior by subsection 3. There are countably many such polynomials. For each pair \((n,\sigma)\) and integer \(l>0\), also require a coefficient at some \(d>l\) of magnitude greater than \(l^d\). This condition is open and dense by subsection 2, and imposing it for every \(l\) gives radius zero, preserved under nonzero rescaling.
+
+Intersect all these open dense sets. Explicitly, starting in any relative cylinder, take nested nonempty closed subcylinders in the successive open sets with precisions tending to infinity. Completeness gives the required point. This also explains how the quantifiers here differ from the \hyperref[note-joint-differential]{absence of universal identities on actual knots (\S\ref*{note-joint-differential})}. Every actual knot individually satisfies a polynomial equation for each fixed color, with coefficients depending on the knot. No such point belongs to the intersection.
+
+\textbf{Finite consequence on actual knots.} Prescribe a nonempty cylinder in this fiber and finitely many nonzero differential polynomials in the listed observables. Some single actual representative of the cylinder avoids all these equations at once and matches the prescribed ordinary series through any specified finite order. Indeed at a point of the intersection each cleared equation has a first nonzero coefficient. Choose a representative of sufficiently high precision to retain these finitely many witnesses. One may insist that its ordinary polynomial first deviate from the prescribed series at a designated sufficiently late order, by \hyperref[note-joint-integral]{an integral correction (\S\ref*{note-joint-integral})} if needed. For the unit fiber one can then use \hyperref[note-joint-prime]{prime representatives (\S\ref*{note-joint-prime})} to retain all those finite witnesses. No individual representative is required to belong to the exact fiber.

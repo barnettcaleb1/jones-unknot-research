@@ -1,0 +1,78 @@
+\papersection{The integral ordinary image}{All ordinary Taylor data at a fixed Alexander polynomial}{joint-integral}
+Fix an oriented knot \(K_0\) and put \(s=q-1\). We give the entire image through any finite Taylor order while holding the Alexander polynomial fixed. The integer multiplier allowed in \hyperref[note-joint-sharp]{the one-point realization theorem (\S\ref*{note-joint-sharp})} disappears for this single observable. This leads to a compatible sequence of actual knots with a fixed, nonzero fifth coefficient in color three and ordinary agreement to arbitrary order.
+
+\Needspace{90pt}\subsection{1. Statement and necessity}\label{joint-integral-statement-and-necessity}
+
+Set \[
+ D(q)=(q-1)^3(q+1)(q^2+1)(q^2+q+1),\qquad
+                  D(1+s)=12s^3+O(s^4).
+\] \textbf{Integral image theorem.} For every \(L\ge0\), among knots with \(\Delta_K=\Delta_{K_0}\) the possible truncations of \(V_K(1+s)\) through degree \(L\) are precisely the truncations of \[
+                      V_{K_0}(1+s)+D(1+s)\mathbb Z[[s]].           \tag{1}
+\] In fact each truncation is realized by \(K_0\#C\) with \(C\) smoothly doubly slice and \(\Delta_C=1\), obtained by the surgeries of \hyperref[note-joint-symbol]{the geometric construction (\S\ref*{note-joint-symbol})}. The knot remains \(S\)-equivalent to \(K_0\) and admits an invertible concordance from \(K_0\) in the sense of Garoufalidis and Levine. Thus the same image holds within that restricted class. Each formal target in (1) admits a choice of representatives agreeing in the \textbf{integral} Vassiliev filtration at every preceding order.
+
+\textbf{Necessity.} Write \(V=1+H_1(Y_2-Y_1)\) with \[
+                Y_2-Y_1=q^{-2}(q-1)^2(q^2+q+1).
+\] The \hyperref[note-global-constraint]{specialization at order one (\S\ref*{note-global-constraint})} fixes \(H_1(1)\) from \(\Delta\), as the linear coefficient of its reciprocal in \(Y-2\). At order two set \(x=1\), so \(Y=2\), \(Y_1=-2\), \(Y_2=2\). Only \(H_0,H_1\) contribute, and \(\Delta(1)=1\) gives \(1+4H_1(-1)=\Delta(-1)\). This fixes \(H_1(-1)\) as well.
+
+Therefore the Laurent difference is divisible by all displayed factors except possibly \(q^2+1\). At \(q=i\) both values are in \(\{1,-1\}\) by the classical Jones evaluation, reviewed in \href{https://arxiv.org/pdf/2204.12259\#page=2}{Aiello, Baader and Ferretti, §2}. The difference is a multiple of \((i-1)^3\) in the Gaussian integers, so cannot be \(\pm2\) by taking norms. Monic division gives the remaining factor. This proves necessity even for the Laurent difference. It is the converse that concerns finite truncations only.
+
+\Needspace{90pt}\subsection{2. Generating exactly twelve}\label{joint-integral-generating-exactly-twelve}
+
+Fix \(d\ge3\). Take a theta graph with three paths between its two vertices. Leave one path bare, attach one leg to the second path and attach \(d-2\) legs to the third path. Attach to the knot first the single leg and then the remaining legs consecutively, in order along their path. This connected diagram has degree \(d\), cycle rank two and no forks. We choose vertex signs so that its ordinary Lie weight in dimension \(n\) is \[
+ T_d(n)=\frac{2}{n}\left((n+2)(1-n)^{d-1}
+                 + n2^{d-1}+(n-2)(1+n)^{d-1}\right)           \tag{2}
+\] for \(n\ge2\). At \(n=1\) the right side is zero as required.
+
+To check (2), leave the long path open at its ends. The short sides and the two original vertices give a triangle with three external legs, including the one going to the knot. Its tensor on \(x,y,z\) is, up to sign, \(\operatorname{tr}_{\rm ad}(\operatorname{ad}_x\operatorname{ad}_y\operatorname{ad}_z)\). Each adjoint matrix is skew for the invariant form. Taking transposes and cycling the trace shows this is half the trace with the last two entries replaced by their commutator. The adjoint trace form is \(-4\) times our form by evaluation at \(H\). Thus the triangle is a single trivalent vertex times \(\pm2\).
+
+The remaining cycle runs beside the cut knot strand with \(d-1\) ordered connections between them. Each inserts the inverse form tensor \(\Omega\) acting in the adjoint and the dimension-\(n\) module. Close and divide by \(n\) to obtain twice the normalized trace of \(\Omega^{d-1}\). In spin \(k=(n-1)/2\) tensored with spin one the spins are \(k+1,k,k-1\), omitting the negative spin for \(n=2\). This follows immediately by multiplying the weight strings. Half the difference of the total and the two individual Casimirs gives \(1-n,2,1+n\) on these summands. Their dimensions give exactly (2). The \hyperref[note-joint-symbol]{symbol argument (\S\ref*{note-joint-symbol})} identifies the resulting number with the first allowed coefficient of a surgery knot, with either overall sign.
+
+In dimension two this reads \[
+                   T_d(2)=4(2^{d-2}+(-1)^{d-1}).
+\] A second diagram takes the \(d=3\) graph and inserts \(d-3\) bigons on an internal edge, giving \(12\cdot4^{d-3}\) by the adjoint trace calculation. The first integer divided by twelve is an odd integer, since \(2\equiv-1\bmod3\) and \(d\ge3\). The second divided by twelve is a power of two. Their greatest common divisor before division is twelve. Explicitly \[
+  3\big((-1)^{d-1}-2^{d-2}\big)T_d(2)+4(12\cdot4^{d-3})=12.
+\] As both signs of both diagrams are available, each multiple of twelve is achieved by a single connected sum, with all lower finite-type invariants unchanged from the unknot.
+
+\Needspace{90pt}\subsection{3. Sufficiency and the first surviving higher color}\label{joint-integral-sufficiency-and-the-first-surviving-higher-color}
+
+Start at \(K_0\). When the current value agrees with a prescribed target in (1) below order \(d\), their difference belongs to \(D(1+s)\mathbb Z[[s]]\) by necessity. The multiplier vanishes below degree \(d-3\), so the coefficient to correct is divisible by twelve. Insert the corresponding correction by connected sum. The normalized constant one makes the correction additive at this order. All the surgeries preserve \(S\)-equivalence and give the stated invertible concordances, either applied directly along disjoint small arcs or on separate unknot summands. The resulting change lies in \(\mathcal V_d\) over \(\mathbb Z\). Starting at \(d=3\) and continuing gives (1) and compatibility without any division in the knot ring.
+
+\textbf{Corollary.} There is an integral group-like limit of actual smoothly doubly slice knots with \(\Delta=1\) such that its ordinary Jones series is one and \[
+             J_n(1+s)=1+16(n^2-1)(n^2-4)s^5+O(s^6).
+\] For every \(N\ge5\) one can take the approximating knot to have \(\operatorname{ord}_{q=1}(V-1)=N+1\) and exactly the displayed fifth coefficients. In particular the color-three coefficient is the fixed integer \(640\).
+
+\Needspace{58pt}\textbf{Proof.} Formula (2) gives \(T_4=4(X-1)\) and \(T_5=4(X-1)^2\), \(X=n^2\). Combine four copies of the degree-five diagram with three copies of the degree-four diagram with a bigon inserted and sign chosen for multiplier \(-4\). The order-five coefficient is \[
+                 4T_5-12T_4=16(X-1)(X-4).
+\] Start from this surgery knot, whose \(V\) agrees with one through order five. Apply the induction for \(K_0\) the unknot with target one starting at degree six. The corrections affect no finite-type invariant of order five, giving the fixed formula in every color. Each successive change lies in the indicated integral filtration. The argument for the diagonal in \hyperref[note-joint-completion]{the completion (\S\ref*{note-joint-completion})} now applies directly over the integers. To arrange exact order \(N+1\) at a finite stage, if necessary add a degree-\((N+1)\) correction of size twelve to the order-\(N\) representative. This extra change leaves all compatible quotients through \(N\) alone.
+
+This sharpens the ordinary case of \hyperref[note-joint-sharp]{the threshold theorem (\S\ref*{note-joint-sharp})} by retaining the same coefficient at every stage. It still permits the knot to change with \(N\). Passing from this integral group-like limit to the class of a single knot is an additional realization problem.
+
+\Needspace{90pt}\subsection{4. Which Alexander polynomials permit every ordinary test at one?}\label{joint-integral-which-alexander-polynomials-permit-every-ordinary-test-at-one}
+
+\textbf{Equivalence.} The following are equivalent for an arbitrary knot \(K_0\).
+
+\begin{itemize}
+\tightlist
+\item
+  For every \(L\) there is a knot with Alexander polynomial \(\Delta_{K_0}\) whose ordinary polynomial agrees with one through degree \(L\) at \(q=1\).
+\item
+  The coefficient of \(z^2\) in the Conway polynomial of \(K_0\) vanishes and \(\Delta_{K_0}(-1)=1\).
+\item
+  Such approximations exist compatibly in the integral Vassiliev filtration, of the form \(K_0\#C_L\) with \(C_L\) smoothly doubly slice and \(\Delta_{C_L}=1\).
+\end{itemize}
+
+\Needspace{58pt}\textbf{Proof.} The degree-two term of \(V_{K_0}-1\) is minus three times the stated Conway coefficient by the first specialization, since \(Y-2=z^2\) in the Conway variable. Also each approximation has the same ordinary value \(\Delta_{K_0}(-1)\) at \(-1\). This integer differs from one by a multiple of \(2^{L+1}\), since divisibility by \((q-1)^{L+1}\) holds in the integral Laurent ring. This proves necessity.
+
+Conversely the two Alexander conditions give divisibility by \((q-1)^3(q+1)\Phi_3(q)\) of the original \(V_{K_0}-1\). The same Gaussian integer argument supplies \(\Phi_4\). Thus the constant target one belongs to (1). Apply the integral construction. The last implication to the first assertion is immediate.
+
+This identifies the precise residual information from the Alexander polynomial for ordinary approximation at one. In particular, it would take additional input to deduce more about the Alexander polynomial of a single Jones-trivial knot using arbitrarily deep finite tests. The approximations stay in a single smooth concordance class, since every correction knot is slice. Neither changing that class nor changing the Seifert form up to \(S\)-equivalence accounts for the failure of finite detection.
+
+\Needspace{90pt}\subsection{5. Lifting while retaining every invariant up to a chosen order}\label{joint-integral-lifting-while-retaining-every-invariant-up-to-a-chosen-order}
+
+Here is a local version that also describes the topology of the limit. Fix \(K_0\) and measure agreement of knots through \(j\) by equality modulo \(\mathcal V_{j+1}\) over the integers. This is exactly agreement on all invariants of order at most \(j\) with arbitrary abelian group targets, since the universal quotient itself is one such target. Measure series agreement by equality modulo \(s^{j+1}\).
+
+Take the set of limits of actual knots of the form \(K_0\#C\), where \(C\) ranges over connected sums of the correction knots from subsection 2, including the unknot. Take limits with respect to the first measure of agreement, allowing the constant sequences. On this closed space the ordinary series maps \textbf{each neighborhood of agreement through \(j\) onto the whole neighborhood of agreement through \(j\) in (1)}. The map has a section preserving the exact first degree of disagreement. More explicitly, after choosing a starting point it lifts a target agreeing through \(j\) without changing any invariant through \(j\).
+
+Indeed, for two targets first differing at order \(d\), the discrepancy there is a multiple of twelve, by factoring out \(D\). The same holds at any actual representative in the space. At a limit, membership in (1) follows because the set is closed. In fact given agreement with such a series to every finite precision, the coefficients of the multiplier by \(D\) are successively unique over the integers and hence compatible. A representative sequence can be connected summed term by term with any fixed correction and still gives a limit in the space. Start the preceding induction at the given point, taking the unknot for zero error and fixing one correction per degree and integer multiple once and for all. Corrections at order \(d\) preserve agreement through \(d-1\). Completeness gives the lift. The two lifted points agree up to the first unequal order of their targets, where the ordinary coefficient itself distinguishes them. This proves the assertion about the section. The same reasoning started at an actual knot and stopped at finite precision gives actual representatives while preserving all the earlier invariants.
+
+Thus completion solves the lifting problem at every order. The obstruction to concluding anything from the lift about a single actual knot is exactly the possible failure of that lift to be represented by a knot. No completeness assumption about the set of knots is justified by the construction.

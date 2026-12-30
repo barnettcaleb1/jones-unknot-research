@@ -1,0 +1,99 @@
+\papersection{The prime Galois mean}{The prime Galois mean of a knot exterior}{galois-mean}
+The sum of squares formula of Detcherry, Kalfagianni and Yang measures all colors at one level. Taking a Galois mean converts this sum to an integer coefficient count. We relate its growth to termination of the Habiro expansion.
+
+Let \(E_K\) be a knot exterior in \(S^3\). For an odd prime \(p>3\) and \(\zeta=\exp(2\pi i/p)\) put \[
+ T_p(K)=\frac1{p-1}\sum_{a=1}^{p-1} TV_p(E_K,\zeta^a).
+\] Use \href{https://arxiv.org/pdf/1701.07818v3\#page=2}{Detcherry--Kalfagianni--Yang, arXiv:1701.07818v3, p.~2, Theorem 1.1(2)}, \href{https://arxiv.org/abs/1701.07818}{version history}. This is a mean over Galois conjugates at one level, including nonunitary specializations. All Jones polynomials below are reduced and zero framed with color indexed by dimension. Inverting the polynomial variable has no effect on the squared norms.
+
+\Needspace{58pt}\textbf{Theorem.} For every \(K\), \(T_p\ge1\). Exactly one of the following holds, taking limits through the primes.
+
+\begin{itemize}
+\tightlist
+\item
+  Infinitely many Habiro coefficients are nonzero. Then \(T_p\to+\infty\). If the Alexander polynomial has \(r>0\) distinct nonzero complex roots, we obtain \(\liminf T_p/p\ge 1/(8r)\).
+\item
+  The Habiro expansion terminates. Write \(J_n(q)=P(q,q^n)\), where \(P\) is Laurent integral and invariant under inversion of its second argument. Put \[
+     R(t,X)=(X-X^{-1})P(t^2,X^2),\qquad C=\frac12\sum_{i,j}\big([t^i X^j]R(t,X)\big)^2
+  \] where the square is of the coefficient, i.e.~\(C=\tfrac12\|R\|_{\ell^2}^2\). Then for \textbf{every sufficiently large prime} \[
+                     T_p=\frac{pC-1}{p-1}.
+  \] Here \(C\) is a positive odd integer. It is 1 precisely when every \(J_n=1\). The value 3 is impossible. If \(V_K=1\), the value 5 is impossible as well.
+\end{itemize}
+
+Thus all-color unknot detection is equivalent to \(\lim T_p(K)\ge5\) for every nontrivial knot. Equality \(TV_p(E_K,\zeta^{a_p})=1\) at even one primitive root per prime for infinitely many primes already forces every \(J_n=1\), by Galois conjugation. The theorem does not assert the converses to any volume conjecture. For example proving even unboundedness of this mean for every nontrivial knot would exclude every positive finite Habiro length as well as settle the all-color question. The proof supplies no topology forcing that lower bound. The separate ordinary-to-colored implication would still remain. The \hyperref[note-gal-gap]{recurrence argument (\S\ref*{note-gal-gap})} strengthens divergence to linear growth, including for Alexander polynomial one.
+
+\Needspace{90pt}\subsection{1. Exact sum of squares}\label{galois-mean-exact-sum-of-squares}
+
+Put \(F_n(t)=(t^n-t^{-n})J_n(t^2)\) and write \(u_{n,b}\) for the sum of its integer coefficients at exponents congruent to \(b\bmod p\). In the cited theorem \(q=A^2=t\), with \(A\) a primitive \(2p\)-th root, and their Jones variable is \(t^2\). Their unknot factor \([n]\) and \((\eta'_p)^2\) give \[
+ TV_p(E_K,t)=p^{-1}\sum_{n=1}^{(p-1)/2}|F_n(t)|^2 .
+\] A framing monomial or sign is harmless here. The right side is algebraic using complex conjugation \(t\mapsto t^{-1}\), hence the asserted conjugacy. Include \(t=1\) at zero cost in the sum of squared moduli of the \(F_n\). Fourier orthogonality gives \[
+             T_p=\frac{1}{p-1}\sum_{n=1}^{(p-1)/2}\sum_{b\bmod p} u_{n,b}^2 .       \tag{1}
+\] The row sum is zero and \(\sum b u_{n,b}\equiv F_n'(1)=2n\ne0\bmod p\), hence every row costs at least two. This proves the lower bound.
+
+In fact \(T_p=1\) iff \textbf{all} \(J_n(\zeta)=1\) for \(1\le n\le(p-1)/2\), with no Alexander hypothesis. The reverse follows by conjugation. For the forward direction each row must be \(t^a-t^b\) modulo \(t^p-1\). The moments of orders one and two give \(a-b=2n\) and \(a^2-b^2=0\) in \(\mathbb F_p\), by \(J_n(1)=1\) and \(J_n'(1)=0\) (Habiro expansion below). Thus \(a=n,b=-n\) in the field. This even proves equality of the reduced evaluations at every color not divisible by \(p\) since the Habiro formula is invariant under changing the color by sign or by a multiple of \(p\) at this root. Dividing by \(t^n-t^{-n}\) at the excluded multiples would be incorrect.
+
+\Needspace{90pt}\subsection{2. Bounded residue supports force finite Habiro support}\label{galois-mean-bounded-residue-supports-force-finite-habiro-support}
+
+Here is the central argument. For every fixed \(s\), if the expansion is infinite, then for all large \(p\) at most \(O_{K,s}(1)\) rows have support of size at most \(s\). This yields divergence by (1) and integrality, since \(s\) is arbitrary.
+
+Let \(M_r(n)=\sum_e \big([t^e]F_n(t)\big)e^r\), with the coefficient taken before multiplication by \(e^r\). This is an integer polynomial in \(n\) of degree at most \(r\). Indeed \(M_r(n)=r![h^r]F_n(e^h)\), and the integral Habiro expansion \[
+ J_n(q)=\sum_{j\ge0} H_j(q)\prod_{a=1}^j (q^n+q^{-n}-q^a-q^{-a})
+\] has order at least \(2j\) in each term at \(q=e^{2h}\), with degree in \(n\) at most the Taylor order. See \href{https://arxiv.org/pdf/2108.07553\#page=4}{Garoufalidis--Kashaev, §2.2, (2)}. Form the infinite Hankel matrix \((M_{i+j}(x))_{i,j\ge0}\) over \(\mathbb Q(x)\). At a row color \(n\) of residue support at most \(s\) it reduces modulo \(p\) to a sum of at most \(s\) rank-one matrices, since \(M_r(n)\equiv\sum_b u_{n,b}b^r\). Integrality holds before specialization, since after truncation each exponential in \(h\) has integral affine exponent in the color, and multiplication by \(r!\) clears its Taylor denominator. Thus if any minor of size \(s+1\) is a nonzero polynomial, the exceptional row count is at most the degree of that polynomial at all sufficiently large primes. We only need to show finite rank implies termination.
+
+Suppose the rank is finite. Write \(L_i(x)=M_i(x)/x^i\) in the local ring \(\mathcal O=\mathbb Q[x^{-1}]_{(x^{-1})}\) of rational functions regular at infinity. The Hankel rank stays finite by row and column scaling. The \(\mathcal O\)-span of the shifts of the sequence \((L_i)\) embeds in \(\mathcal O^d\) by projection to \(d\) pivot coordinates of its \(d\)-dimensional rational span. It is finite free since \(\mathcal O\) is a PID. The shift preserves this module, so Cayley--Hamilton yields a monic annihilator with coefficients regular at infinity. For all large integers \(n\) specialize at \(x=n\). Every exponent \(e\) of \(F_n\) contributes a nonzero multiple of \((e/n)^i\) to \(L_i(n)\). These sequences are linearly independent by Vandermonde, including \(e=0\) with \(0^0=1\). Therefore every \(e/n\) is a root of the specialized monic polynomial. Its coefficients stay bounded, and the elementary Cauchy root bound gives \(|e|\le C_0 n\) uniformly. The outer exponents of \(F_n\) are twice those of \(J_n\) plus \(n\) at the top and minus \(n\) at the bottom, so \(J_n\) has exponents in \([-Bn,Bn]\) for some integer \(B\).
+
+Here is a direct proof of termination from this linear bound. Compare \hyperref[note-aj-rank]{the order-one criterion (\S\ref*{note-aj-rank})}. Interpolate \(J_u(q)\) at \(2B+1\) distinct positive integer colors \(u\) by \(\sum_{j=-B}^B a_j(q)q^{ju}\) over \(\mathbb Q(q)\). At any root with \(q^{n-u}=1\), the Habiro evaluations for \(n\) and \(u\) agree term by term, including the terms killed by the shorter truncation. After clearing a fixed denominator the discrepancy at \(n\) thus has \((2B+1)n-O(1)\) distinct roots, since two sample sets share at most \(|u-u'|\) roots. Its breadth is at most \(2Bn+O(1)\), so it vanishes identically for large \(n\). Evenness and polynomiality in color of the Taylor coefficients after clearing denominators extend the identity to every integer color using the even Habiro continuation. Hence the interpolating Laurent polynomial is invariant under \(M\mapsto M^{-1}\) and is a polynomial in \(M+M^{-1}\). Uniqueness of Newton interpolation in the monic Habiro basis forces termination. This finishes the exceptional row bound. It also proves that infinite Habiro support forces the number of nonzero terms of \(F_n(t)\) itself to tend to infinity as \(n\) grows, by the same nonzero-minor argument in characteristic zero.
+
+\Needspace{90pt}\subsection{3. The finite case and the gap}\label{galois-mean-the-finite-case-and-the-gap}
+
+With finite support, \(P(q,M)\) is the finite Habiro sum with \(q^n\) replaced by \(M\). The \hyperref[note-global-constraint]{coefficientwise Melvin--Morton--Rozansky theorem, as in the genus note (\S\ref*{note-global-constraint})} gives \(P(1,M)\Delta_K(M)=1\). Both are symmetric Laurent polynomials, normalized at one, so both are 1. In particular \(R(1,X)=X-X^{-1}\).
+
+Write \(R=\sum_{i,j}c_{ij}t^i X^j\). In (1) double the color range to all \(n\bmod p\), counting the zero row at \(n=0\), by antisymmetry in \(X\). Each pair of terms contributes \(c_{ij}c_{i'j'}\) times the count of solutions of \(i+jn\equiv i'+j'n\bmod p\). For \(p\) larger than all fixed index differences this is \(p\) for equal terms, zero for distinct terms in the same \(X\)-degree, and one for different \(X\)-degrees. The latter contribution totals \[
+ (\sum c_{ij})^2-\sum_j(\sum_i c_{ij})^2=-2.
+\] This proves the exact finite-case formula.
+
+Write \(R=\sum_{a>0,\ a\ \mathrm{odd}} f_a(t^2)(X^a-X^{-a})\). Then \(C=\sum_a \|f_a\|_2^2\), \(f_1(1)=1\), and \(f_a(1)=0\) for \(a>1\). The norm is odd. If only \(f_1\) occurs then \(J_1=1\) forces \(f_1=1\), and thus all colors are trivial. If \(C=3\) there must be one other \(a\ge3\), with \[
+ f_1=q^c,\qquad f_a=\pm q^d(1-q^b),\quad b>0.
+\] By \(J_1=1\), \[
+ 1-q^c=\pm q^{d-(a-1)/2}(1-q^b)(1+q+\cdots+q^{a-1}).
+\] Comparing breadths and derivatives at one gives \(|c|=a+b-1=ab\), hence \(b=1\), \(|c|=a\). Evaluating \(J_2\) at \(q=-1\) gives \(-1\pm 2a\) since \((q^a-q^{-a})/(q-q^{-1})\) evaluates to \(a\) for odd \(a\). This is incompatible with \(|J_2(-1)|=|\Delta_K(-1)|=1\). Alternatively \(P(-1,M)=1\) by \hyperref[note-global-constraint]{the \(r=2\) ADO identity (\S\ref*{note-global-constraint})}, which contradicts \(f_a(-1)\ne0\) directly.
+
+\Needspace{90pt}\subsection{4. A finite-level congruence in the Alexander-trivial case}\label{galois-mean-a-finite-level-congruence-in-the-alexander-trivial-case}
+
+For \(\Delta_K=1\), truncate the Habiro sum at \(j=p-1\), replace \(q\) by \(t^2\) and \(M\) by \(X^2\), multiply by \(X-X^{-1}\), and reduce modulo \(t^p-1,X^p-1\) to a coefficient array \(R_p\). This truncation computes every folded row of (1) exactly, by the factor indexed by \(a=n\) for \(1\le n<p\). At \(X=1\) it is zero. Since \(H_j(1)=0\) for \(j>0\) by coefficientwise MMR, \(R_p(1,X)=X-X^{-1}\). The pair count in subsection 3 now works at \textbf{every} prime \(p>3\) with the reduced indices. Thus \[
+ T_p=1+\frac{p}{p-1}(C_p-1),\qquad C_p=\tfrac12\|R_p\|_2^2\in 1+2\mathbb Z_{\ge0}.
+\] Indeed rows in \(X\)-degree \(a\) and \(-a\) are opposite, and summing one representative of each pair gives odd squared norm by reduction mod two at \(t=1\). Equality \(T_p=1\) requires \(R_p=t^i(X-X^{-1})\) for some \(i\bmod p\). The color \(n=1\) then forces \(i=0\). In particular \(V_K=1\) cannot be silently substituted for \(T_p=1\). The latter at one level already constrains all reduced colors at that level. The signed norm argument in this finite-level formula uses \(\Delta_K=1\).
+
+\Needspace{90pt}\subsection{5. An extra gap conditional on the ordinary Jones equality}\label{galois-mean-an-extra-gap-conditional-on-the-ordinary-jones-equality}
+
+If \(V_K=1\), finite support with \(C=5\) is impossible as well. Use \(P(-1,M)=1\) from the \(r=2\) ADO identity as above. Write \(a=2k+1\), \(k\ge1\). Subtracting \(J_1\) from \(J_2\) gives \[
+  \sum_{k\ge1} f_{2k+1}(q) D_k(q)=0,\qquad
+  D_k(q)=\sum_{i=-k}^k(q^{2i}-q^i)
+   =q^{-2k}\frac{(1-q^k)(1-q^{k+1})(1-q^{2k+1})}{1-q^2}.
+\] Thus a nonconstant \(P\) requires at least two indices \(k\ge1\). Since each costs at least two squares, \(C=5\) forces exactly two, \(k<l\), each \(f\) a signed monomial times \(1-q^b\) with \(b>0\) even by \(f_{2k+1}(-1)=f_{2l+1}(-1)=0\). Their ratio has equal vanishing orders at any pair of opposite nonzero complex arguments. But \(D_l/D_k\) has a zero at a primitive \((2l+1)\)-st root and is a unit at its negative of order \(4l+2\). This contradicts the displayed identity. The same reasoning excludes two such binomials regardless of the norm of \(f_1\).
+
+Consequently if \(V_K=1\) and some color differs, the prime Galois mean has limit at least 7, possibly infinite. This isolates a gap in values for the propagation problem. It does not show that \(V_K=1\) supplies an upper bound.
+
+\Needspace{90pt}\subsection{6. Linear growth of the number of terms on average}\label{galois-mean-linear-growth-of-the-number-of-terms-on-average}
+
+Assume \(\Delta_K\ne1\) and let \(r\) count its distinct nonzero complex roots. The following two bounds concern integer coefficients before and after collecting exponents modulo a prime. Write \(\nu(F)\) for the number of nonzero terms. Then \[
+ \begin{aligned}
+    \liminf_{N\to\infty} N^{-2}\sum_{n=1}^N \nu(F_n)&\ge\frac1{2r},\\
+    \liminf_{p\to\infty} p^{-2}
+         \sum_{n\bmod p}\#\{b:u_{n,b}\ne0\}&\ge\frac1{4r}.
+ \end{aligned}                                                   \tag{3}
+\] In the second sum use antisymmetry to take all residues, including a zero row. In particular \(\liminf T_p/p\ge1/(8r)\). Also \(\nu(F_n)\le2\nu(J_n)\), so the first bound gives a linear average lower bound on the number of terms in the reduced polynomials.
+
+The point is to use \textbf{multiplicity} in the Hankel argument. Write \(\partial=t\,d/dt\) and \[
+              f(t)=\frac{t-t^{-1}}{\Delta_K(t^2)},\qquad
+              a_j=[x^j]M_j(x)=(\partial^j f)(1).
+\] The last identity is the coefficientwise Melvin--Morton--Rozansky limit applied to \(F_n(e^{h/n})\) in characteristic zero. Both sides are integers, so it can then be reduced modulo any prime.
+
+Let \(d\) be half the Alexander span, \(D(z)=z^d\Delta_K(z)\), and let \(G\) be the product of the distinct irreducible factors of \(D\) over \(\mathbb Q\), taken primitive over \(\mathbb Z\). Work either over \(\mathbb Q\) or modulo a sufficiently large prime, preserving degrees, multiplicities, distinctness and nonzero constant terms. For an integer \(s\ge1\) set \(L=r(s-1)+1\). In prime characteristic require \(L<p\) and \(2d+s<p\).
+
+\textbf{Rank claim.} The matrix \((a_{i+j})_{0\le i<s,\ 0\le j\le L}\) has rank \(s\). A nonzero combination of the first \(s\) Euler derivatives of \(f\) cannot be identically zero. At a pole of order \(e\) away from zero and infinity the highest derivative used has strictly largest pole order, since the successive factors \(e,e+1,\ldots\) do not vanish. Such a pole exists because \(\Delta_K(1)=1\) and \(D\) has positive degree.
+
+With denominator \(D(t^2)G(t^2)^{s-1}\) that combination has numerator of the form \(t^{2d-1}B(t^2)\) with \(\deg B\le L\). In fact each derivative adds at most one to each pole order, preserves oddness, and preserves the bounds \(O(t^{2d-1})\) at zero and \(O(t^{1-2d})\) at infinity. As \(t^2-1\) has a simple zero at one, the order of vanishing of the combination there is at most \(L\). Its first \(L+1\) Euler derivatives cannot all vanish there, since the change from Taylor coefficients is triangular with nonzero factorials on the diagonal. This proves the claim.
+
+Select \(s\) independent columns. On those columns take the determinant with entries \(M_{i+j}(x)\). Its coefficient at degree equal to the sum of row and column indices is the nonzero determinant just chosen. This degree is at most \(sL\) since the column indices are distinct. At any color \(n\) with matrix rank \(k\) the polynomial determinant has a zero of multiplicity at least \(s-k\) if \(k<s\). Indeed constant invertible column operations can make \(s-k\) columns vanish there. So for a set of \(m\) distinct colors the sum of their ranks is at least \[
+                              ms-sL .                             \tag{4}
+\] Each rank is bounded by the support count via the moment representation. In characteristic zero use the colors \(\pm1,\ldots,\pm N\), with \(F_{-n}=-F_n\), and \(s=\lfloor N/r\rfloor\). In characteristic \(p\) use all residues and \(s=\lfloor p/(2r)\rfloor\). Both size conditions hold eventually. Substitution in (4) proves (3).

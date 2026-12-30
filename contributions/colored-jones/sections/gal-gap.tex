@@ -1,0 +1,82 @@
+\papersection{Growth at every level}{A growth alternative at every level}{gal-gap}
+The Hankel argument in \hyperref[note-galois-mean]{the prime mean theorem (\S\ref*{note-galois-mean})} detected divergence, and the \hyperref[note-gal-cyclic]{cyclic inverse (\S\ref*{note-gal-cyclic})} supplied rates when the Alexander polynomial was nontrivial. A different argument gives a linear lower bound even when the Alexander polynomial is one. It analyzes the two ends of each component of a finite Fourier support by the same recurrence. This is where the fact that the entire sequence belongs to one knot is used.
+
+\Needspace{90pt}\subsection{1. Statement and normalization}\label{gal-gap-statement-and-normalization}
+
+Use \(F_n(t)=(t^n-t^{-n})J_n(t^2)\) for positive colors. For \(m>8\) and a primitive \(m\)-th root \(t\) put \[
+     W_m(t)=
+     \begin{cases}
+       TV_m(E_K,t)&m\ \text{odd},\\
+       TV_{m/2}(E_K,t)&m\ \text{even}.
+     \end{cases}
+\] Thus \(m\) denotes the \textbf{order of the parameter}. We use \href{https://arxiv.org/pdf/1701.07818v3\#page=2}{Detcherry, Kalfagianni and Yang, Theorem 1.1, both parts}. Write \(\mathcal T_m\) for the mean of \(W_m(t)\) over primitive \(t\) of order \(m\). At primes this is \(T_p\).
+
+\Needspace{58pt}\textbf{Theorem.} If the Habiro expansion terminates, then \(\mathcal T_m\) tends to the same odd integer \(C\) as at primes. Otherwise there is an effective constant \(c>0\) such that at every sufficiently large order \[
+                            \mathcal T_m\ge c m.                   \tag{1}
+\] A recurrence and exact initial colors suffice to compute a threshold beyond which a single mean below \(cm\) implies termination. One may enlarge the threshold to make the converse hold too. The result concerns the mean. It gives a lower bound for at least one conjugate at each large order, and no such bound for a preferred conjugate.
+
+\textbf{Corollary.} Every color is trivial if and only if at infinitely many orders tending to infinity one can choose a primitive argument giving a rational value \(W_m(t)=o(m)\) along those orders. In particular \(W_m(t)=1\) suffices. The implication uses no Alexander hypothesis.
+
+\Needspace{90pt}\subsection{2. The Fourier support}\label{gal-gap-the-fourier-support}
+
+Compute a polynomial in \(X\) modulo \(X^m-1\) by taking \[
+        (X-X^{-1})\sum_{j=0}^{m-1}H_j(t^2)
+                 \prod_{a=1}^j(X^2+X^{-2}-t^{2a}-t^{-2a})
+                 =\sum_{b\bmod m}\beta_b(t)X^b .
+\] At \(X=t^n\) it equals \(F_n(t)\) for every positive \(n\). The terms of index at least \(m\) in the full expansion would already vanish by choosing \(a\) congruent to \(n\) in \(1,\ldots,m\). Thus the values extend periodically to all residues. They are odd in \(n\), and if \(m\) is even the shift by \(m/2\) negates them. In both normalizations, \[
+           W_m(t)=\frac1{2m}\sum_{n\bmod m}|F_n(t)|^2
+                  =\frac12\sum_{b\bmod m}|\beta_b(t)|^2.           \tag{2}
+\] Indeed for odd \(m\) the cited formula sums over the positive half of the colors with coefficient \(1/m\). For even \(m=2r\) it sums over \(1,\ldots,r-1\) with coefficient \(1/(2r)\), and both omitted endpoints have value zero. Orthogonality gives the second equality.
+
+Let \(S\) be the residues with \(\beta_b(t)\ne0\). It is independent of the choice of primitive root by conjugacy, and nonempty since \(F_1(t)=t-t^{-1}\). Each nonzero coefficient is an algebraic integer whose product of conjugates has absolute value at least one. The arithmetic-geometric mean inequality gives \[
+                              \mathcal T_m\ge |S|/2.                \tag{3}
+\]
+
+If the Habiro expansion terminates, the finite list \(f_a\) of \hyperref[note-galois-mean]{the prime argument (\S\ref*{note-galois-mean})}, subsection 3, gives \(W_m(t)=\sum_{a>0}|f_a(t^2)|^2\) once \(m\) separates the fixed exponents of \(X\). The primitive average of any fixed \(t^j\), \(j\ne0\), tends to zero. Indeed Möbius inversion gives numerator \(\sum_{d\mid\gcd(m,|j|)}d\mu(m/d)\) over denominator \(\varphi(m)\). This proves the limit and gives an effective bound. If \(W_m(t)\) is rational for one primitive \(t\), it equals the mean. In the terminating case the fixed Laurent polynomial \(\sum_a f_a(t^2)f_a(t^{-2})\) then takes a rational value. Once \(\varphi(m)\) exceeds the width of its exponent interval including zero, this forces a constant polynomial by cyclotomic minimality. Its value at one is one by the finite case of the prime theorem. Thus \(C=1\). Together with (1) and the criterion for \(C=1\) this proves the corollary.
+
+\Needspace{90pt}\subsection{3. Gaps impose arithmetic conditions on both ends}\label{gal-gap-gaps-impose-arithmetic-conditions-on-both-ends}
+
+Use \href{https://arxiv.org/pdf/math/0309214\#page=3}{Garoufalidis and Lê, Theorem 1} to choose a nonzero relation \[
+                  \sum_{i=0}^r A_i(t,t^n) F_{n+i}(t)=0
+                               \quad(n\ge n_0),
+\] with Laurent polynomial coefficients over \(\mathbb Q\). Multiplying a recurrence for the reduced invariant by the quantum dimension factor is accomplished by substituting \(t^2\) for its parameter and clearing the factors \(t^{n+i}-t^{-n-i}\). Shift by a common power of \(X\) so that the collective \(X\) exponents of the \(A_i(t,X)\) range from \(0\) to \(D\). Set \[
+              C_j(t,Z)=\sum_i ([X^j]A_i(t,X)) Z^i .
+\] Both \(C_0,C_D\) are nonzero. Take \(r\ge1\), increasing the bound if needed.
+
+At the primitive root, the recurrence holds on every residue by periodicity. Fourier transformation gives, with \(b\) read cyclically, \[
+                     \sum_{j=0}^D C_j(t,t^{b-j})\beta_{b-j}=0.      \tag{4}
+\] Cut the cyclically ordered set \(S\) at each forward distance greater than \(D\) between successive active residues. If there is no cut then \(m\le D|S|\). Otherwise consider a component with first residue \(b\) and last residue \(b+w\), where \(0\le w<m\) is its forward length. Apply (4) at \(b\) and at \(b+w+D\). There is only one nonzero candidate coefficient at each end. Hence \[
+                        C_0(t,t^b)=C_D(t,t^{b+w})=0 .
+\] This also applies to singleton components and \(D=0\).
+
+Let \(H\) be the larger of the two spans in \(t\) of the monomials of \(C_0,C_D\), and \(k\) the larger number of distinct monomials in either one. Put \[
+        P=\prod_{\ell\le k,\ \ell\ {\rm prime}}\ell,\qquad L=P r! .
+\] For each endpoint \(b'\) there is an integer \(a\) such that \[
+                        L b'\equiv a\pmod m,\qquad |a|\le LH .    \tag{5}
+\] Indeed choose a minimal vanishing subsum and two terms with exponent pairs \((e,i),(f,j)\). By \href{https://doi.org/10.1112/S0025579300005210}{Mann's theorem on relations between roots of unity}, \(m\) divides \(P(e-f+(i-j)b')\). To recall the proof, divide all roots in the subsum by its first one. Let \(N\) be the least common multiple of the resulting orders. For \(\ell^u\Vert N\) group terms by powers of a primitive \(\ell^u\)-th root, taking exponents modulo \(\ell\) over \(\mathbb Q(\zeta_{N/\ell})\). If \(u>1\), the extension has degree \(\ell\), so every group vanishes separately. Minimality forces only the group of residue zero, contradicting \(N\). For \(u=1\) the only dependence is the sum of all \(\ell\) powers, so none can be missing by the same argument. Hence \(N\mid P\). For \(m>PH\), distinct pairs giving the divisibility have \(i\ne j\). Multiply by \(r!/(i-j)\) to obtain (5) with \(a=L(f-e)/(i-j)\).
+
+\Needspace{90pt}\subsection{4. A short component lifts to bounded integer exponents}\label{gal-gap-a-short-component-lifts-to-bounded-integer-exponents}
+
+Suppose \(Lw+2LH<m\). Subtract (5) for the two endpoints. The congruence gives the exact equality \(Lw=a_{\rm last}-a_{\rm first}\) by the strict bound. All intermediate residues \(b+i\), \(0\le i\le w\), consequently have \(L(b+i)\) represented between \(-LH\) and \(LH\). No inverse of \(L\) modulo \(m\) is needed.
+
+For \(D>0\), either the whole support has these representatives or \[
+                |S|\ge (m-2LH)/(LD).
+\] Indeed this follows in the case without cuts, and otherwise any offending component has \(Lw\ge m-2LH\) whereas \(w\le D(|S|-1)\). When \(D=0\) the bounded representatives always exist.
+
+Write \(E\) for shift in color, and form the fixed monic polynomial \[
+                 Q(E)=\prod_{a=-LH}^{LH}(E^L-t^a).
+\] When the support has bounded representatives, \(Q(E)F\) vanishes at \(t\) in every positive color. This follows mode by mode, as \(E\) acts on mode \(b\) by \(t^b\). If it happens for unbounded \(m\), then \(Q(E)F\) is identically zero as a sequence of Laurent polynomials, by fixing one color at a time.
+
+The equation \(Q(E)F=0\) forces all exponent intervals of \(F_n\) to lie in \([-Bn,Bn]\) for some constant \(B\). Use induction on \(n\) with the fixed exponent range of its recurrence coefficients and the finitely many initial polynomials. The same holds for \(J_n\) by removing \(t^n-t^{-n}\) and replacing \(t^2\) by \(q\). The interpolation proof in \hyperref[note-galois-mean]{the prime argument (\S\ref*{note-galois-mean})}, subsection 2, now forces termination. Conversely termination gives bounded support at large orders, so the preceding argument yields \(Q(E)F=0\). Thus the equation is itself a termination criterion. In particular \(D=0\) implies termination.
+
+Combining with (3) gives \(\liminf\mathcal T_m/m\ge1/(2LD)\) for infinite expansions. For sufficiently large primes the constant can be sharpened to \(1/(2Dr^2)\). At primes larger than \(k\) no factor \(P\) is needed in the endpoint congruence. At the two ends of an individual component take a common denominator dividing the product of the two positive denominators, hence at most \(r^2\). As long as \(r^2(w+2H)<m\) the same lifting gives the exact difference of the rational endpoints, and every intermediate term satisfies the original bound with \(L\). This proves the sharper constant by the same argument.
+
+\Needspace{90pt}\subsection{5. Why one sufficiently large level suffices}\label{gal-gap-why-one-sufficiently-large-level-suffices}
+
+The cutoff can be computed without knowing termination in advance. Put \(G_n=(Q(E)F)_n\). It is a fixed linear combination of shifts of \(F\) over \(\mathbb Q(t)\). Reduce shifts using the given recurrence over \(\mathbb Q(t,X)\) with \(X\mapsto tX\) at each step. Linear dependence in the resulting finite-dimensional space gives a recurrence for \(G\) with Laurent coefficients. All denominator exceptions and all specialized zeros of the last nonzero coefficient are bounded effectively. Indeed a fixed nonzero Laurent polynomial in \((t,X)\) can vanish identically at \(X=t^n\) only at a collision of two different exponent pairs. Beyond these exceptional colors the recurrence propagates zero from a finite initial segment.
+
+Compute that segment of \(G\), and take \(\varphi(m)\) larger than the breadth of every nonzero entry in it. Such an eventual cutoff is effective, for example by \(\varphi(m)\ge\sqrt{m/2}\) from the prime factorization. If a single such level has only bounded representatives, all entries in that segment vanish at a primitive root of order \(m\), hence vanish identically. This gives \(Q(E)F=0\) and termination. Taking \(c=1/(4LD)\) for \(D>0\) and \(m>4LH\) suffices for the implication from a small mean. For \(D=0\) take any positive constant since termination is automatic.
+
+For the other direction, if the prefix is zero one may compute the finite expansion. For instance its last nonzero Habiro index \(b\) gives extreme \(X\) exponents \(\pm(2b+1)\) in the polynomial \((X-X^{-1})P(t^2,X^2)\) of the prime argument. These extreme coefficients stay nonzero for large orders. The representatives in (5) and subsection 4 then require \(2b+1\le H\) by taking \(m\) arbitrarily large. Compute the coefficients up to this bound by triangular interpolation in the initial colors. Their finite absolute coefficient sums bound the mean, and enlarging the cutoff makes it smaller than \(cm\). This completes the effective claim.
+
+The theorem compares different properties of the entire colored sequence. It gives no implication from the single observation \(V_K=1\) to a sublinear mean.

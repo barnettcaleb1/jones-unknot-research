@@ -1,0 +1,81 @@
+\papersection{The ADO degree bound}{Recovering low Habiro coefficients from high ones}{global-constraint}
+We use the genus bound for the Akutsu--Deguchi--Ohtsuki (ADO) polynomial in the root-of-unity specialization of Willetts' unified invariant. They give restrictions on actual knot data beyond formal integral interpolation.
+
+\Needspace{90pt}\subsection{1. A recurrence with an explicit starting index}\label{global-constraint-a-recurrence-with-an-explicit-starting-index}
+
+Use the conventions of \hyperref[note-color-interpolation]{the interpolation argument (\S\ref*{note-color-interpolation})}. In the zero-framed reduced normalization let \[
+ Y=x+x^{-1},\quad Y_i=q^i+q^{-i},\quad
+ C_j(Y,q)=\prod_{i=1}^j(Y-Y_i),\qquad
+ J_n(q)=\sum_{j\ge0} H_j(q) C_j(Y_n,q).
+\] Here \(H_0=1\), \(H_j\in\mathbb Z[q^{\pm1}]\), and \(V_K=J_2=1\) is equivalent to \(H_1=0\). See \href{https://people.mpim-bonn.mpg.de/stavros/publications/descendants.colored.jones.pdf\#page=4}{Garoufalidis--Kashaev, §2.2, (2)}. Write \[
+ \Delta_K(x)=D(Y)=\sum_{i=0}^d c_i(Y-2)^i,\qquad c_0=1,
+ \qquad d\le g=g(K).
+\] The \(c_i\) are the even Conway coefficients. Set \(H_k=0\) for \(k<0\).
+
+\Needspace{58pt}\textbf{Proposition 1.} For every integer \(r\ge1\), \[
+ \boxed{\displaystyle
+ \sum_{i=0}^d c_i H_{j-ir}(q)\equiv0\pmod{\Phi_r(q)}
+ \qquad\text{whenever } j>(r-1)g .}                         \tag{1}
+\]
+
+\textbf{Inputs and conventions.} At \(\zeta=e^{2\pi i/r}\) let \(W_r=x^r+x^{-r}-2\), a monic degree-\(r\) polynomial in \(Y\). For \(r\ge2\) use the shifted ADO polynomial \(N_r\) in the convention of \href{https://arxiv.org/pdf/2009.13285\#page=3}{Beliakova--Hikami, Theorem 2.1 and §3}, from \href{https://arxiv.org/pdf/2003.09854}{Willetts}. The specialization formula is \[
+ N_r(x)= D(2+W_r)\sum_{j\ge0} H_j(\zeta)C_j(Y,\zeta).          \tag{2}
+\] The variable in this convention has \(N_2(x)=\Delta_K(-x)\), with the minus sign essential. The span in \(x\) is at most \(2(r-1)g\) by \href{https://arxiv.org/pdf/2211.15010\#page=4}{López Neumann--van der Veen, Genus bounds for twisted quantum invariants, Theorem 2}. A change of variable multiplying \(x\) by a root of unity does not affect span. For the shifted normalization compare \href{https://arxiv.org/pdf/2610.08638\#page=2}{their later paper, §1.1}. For \(r=1\) take \(N_1=1\). Then (2) is \href{https://people.mpim-bonn.mpg.de/stavros/publications/printed/asymptotics_of_the_colored_jones_function_of_a_knot.pdf\#page=2}{the coefficientwise Melvin--Morton--Rozansky theorem of Bar-Natan and Garoufalidis, as stated in Garoufalidis--Lê, Theorem 1.2}. Indeed, specialize \(q=e^{h/n}\) and take the coefficientwise limit of \(J_n\) in \(h\), so each \(C_j\) tends to \((e^h+e^{-h}-2)^j\) and vanishes through degree \(2j-1\) before taking the limit.
+
+\Needspace{58pt}\textbf{Proof.} At the root, each consecutive block of \(r\) factors of \(C_j\) multiplies to \(W_r\), since \[
+ \prod_{i=1}^r x^{-1}(x-\zeta^i)(x-\zeta^{-i})
+ =x^{-r}(x^r-1)^2 .
+\] Thus (2) makes sense modulo every \(W_r^m\). This is the full specialization in \href{https://arxiv.org/pdf/2003.09854\#page=22}{Willetts, Lemma 51 and Corollary 53} and \href{https://arxiv.org/pdf/2003.09854\#page=24}{Theorem 57}. He uses \(Q=e^{\pi i/r}\) and \(A=Q^\alpha\) for dimension \(\alpha+1\), so \(x=\zeta A^2\). In his root completion the square of its parameter \(A^r-A^{-r}\) is \(W_r\).
+
+In particular \(N_r\) is symmetric in \(x,x^{-1}\), since a Laurent polynomial divisible by every \(W_r^m\) is zero. Hence \(N_r\) is a polynomial of degree at most \((r-1)g\) in \(Y\). Multiplication by \(W_r^i\) simply shifts the basis \(C_j\) to \(C_{j+ir}\). Modulo \(W_r^m=C_{rm}\) the first \(rm\) basis elements form a basis by monic triangularity. The comparison in this quotient is legitimate also in the Laurent variable since the Laurent ring over \(\mathbb Q(\zeta)\) is free with basis \(1,x\) over its symmetric subring, and adjoining \(A\) with \(A^2=\zeta^{-1}x\) is likewise free. Taking \(rm>j\) gives (1) by cyclotomic minimality. Repeated nodes cause no ambiguity. \(\square\)
+
+\textbf{Context.} Beliakova--Hikami's Theorem 2.2 gives a periodicity formula on double twists. See also \href{https://arxiv.org/pdf/2611.35491}{Fang--Zhou, Corollaries 4.20 and 6.11} for related eventual recurrence criteria. The information used below is the exact threshold in the symmetric Newton basis, including when it allows \emph{backwards} recovery.
+
+\Needspace{90pt}\subsection{2. A global constraint on a putative Jones-unit knot}\label{global-constraint-a-global-constraint-on-a-putative-jones-unit-knot}
+
+Suppose \(d=g>0\). Substituting \(j=rd+s\) in (1) gives for every \(s\ge0\) and every \(r\ge2\) \[
+ c_d H_s(\zeta)=-\sum_{k=1}^{d} c_{d-k}H_{s+kr}(\zeta).       \tag{3}
+\] Thus the following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(V_K=1\).
+\item
+  \(\sum_{k=1}^d c_{d-k}H_{1+kr}\equiv0\bmod\Phi_r\) at every \(r\ge2\).
+\item
+  That congruence holds at infinitely many orders.
+\end{enumerate}
+
+Indeed \(c_d\ne0\) and a nonzero Laurent polynomial has finitely many nonzero roots. The test uses only indices greater than 1. More generally a fixed \(H_s\) is determined by these distant residues and \(D\). The threshold matters. If \(g>d\) this argument requires \(s>r(g-d)-g\), so it cannot by itself recover a fixed \(H_s\) at unbounded orders.
+
+\textbf{Corollary 2.} For two knots each satisfying \(d=g\), agreement of the Habiro coefficients outside a set of asymptotic density zero forces agreement of all colored Jones polynomials. The two Alexander polynomials need not be given beforehand.
+
+\Needspace{58pt}\textbf{Proof.} At \(q=1\) the coefficient differences are the Taylor coefficients in \(u\) of \(1/D(2+u)-1/D'(2+u)\), where here \(D'\) denotes the second knot's polynomial. A density-zero support gives arbitrarily long late blocks of zeros. The denominator has constant coefficient 1 and finite degree, so one sufficiently long such block beyond the numerator degree forces eventual zero by the homogeneous recurrence. The rational function is therefore polynomial, which forces \(D=D'\) by coprimality of each numerator 1 with its denominator and the normalization at 2. If \(d=0\) both knots have genus zero. Otherwise, if some \(H_s\) differs, for every sufficiently large \(r\) at least one of the \(d\) indices \(s+kr\) in (3) must differ. Allowing \(r\le(N-s)/d\) counts each index at most \(d\) times. So there are at least \(N/d^2-O(1)\) discrepant indices up to \(N\), a contradiction. \(\square\)
+
+This excludes finite changes such as the sharpness constructions in \hyperref[note-color-interpolation]{the interpolation argument (\S\ref*{note-color-interpolation})} between knots with maximal Alexander span. A change deep in the sequence cannot repair a discrepancy at low color without propagating it to a positive fraction of indices.
+
+\textbf{Complementary case.} If \(\Delta=1\) and \(g\ge1\), then (1) gives \[
+ \prod_{r=1}^{\lceil j/g\rceil}\Phi_r(q)\mid H_j(q)
+ \qquad(j\ge1).                                                \tag{4}
+\] For every nonzero \(H_j\) its span is at least \(\sum_{r\le L}\varphi(r)\), where \(L=\lceil j/g\rceil\). This is at least \((2-\pi^2/6)L^2/2\), since among ordered pairs in \([1,L]^2\) at most \(L^2\sum_{m\ge2}m^{-2}\) have a common divisor greater than 1. Thus any nonzero tail must have quadratic span along its support. In particular the infinite formal sequence \(H_1=0,\ H_j=(q-1)^j\) for \(j\ge2\) in \hyperref[note-annular-test]{the annular calculation, §5 (\S\ref*{note-annular-test})} cannot come from a knot. Its values at 1 force \(\Delta=1\), whereas its span is linear. Already the \(r=2\) specialization below rules it out.
+
+\Needspace{90pt}\subsection{3. A second derivative law at the other end, for all genera}\label{global-constraint-a-second-derivative-law-at-the-other-end-for-all-genera}
+
+\Needspace{58pt}\textbf{Proposition 3.} If \(V_K=1\), then \(J_n(-1)=1,\ J_n'(-1)=0\) and \[
+ J_n''(-1)=
+ \begin{cases}
+ 0 & n\text{ odd},\\
+ (n^2-4)\Delta_K''(-1)/4 & n\text{ even}.
+ \end{cases}                                                  \tag{5}
+\] The derivatives of \(J_n\) are in \(q\) and those of \(\Delta_K\) in \(x\).
+
+\Needspace{58pt}\textbf{Proof.} From \(r=1\) we get \(c_1=-H_1(1)=0\) and \(H_2(1)=-c_2\). At \(r=2\), with \(W=Y^2-4\), (2) gives \[
+ \frac{D(-Y)}{D(Y^2-2)}
+ =1+W\big(H_2(-1)+(Y+2)H_3(-1)\big)+O(W^2).
+\] The missing term is \((Y+2)H_1(-1)=0\). At \(Y=2\) this gives \(D(-2)=1\). Taking the derivative at \(Y=-2\) gives \(-4H_2(-1)=3c_1=0\). At \(Y=2\) it now gives \(16H_3(-1)=-D'(-2)=\Delta_K''(-1)/2\). In particular \(D(Y)-1\) is divisible over \(\mathbb Z\) by \((Y-2)^2(Y+2)\), so \(4\mid c_2\). The divided difference \((H_2(1)-H_2(-1))/2\) reduces modulo 2 to either endpoint derivative \(H_2'(\pm1)\), so those derivatives are even.
+
+Write \(q=-e^h\). Then \(Y_n=(-1)^n(2+n^2h^2+O(h^4))\). The first possible correction to 1 in \(J_n\) is \(C_2H_2\) and \(C_2\) vanishes to order at least two while \(H_2(-1)=0\). All \(C_j\) with \(j\ge4\) have at least two vanishing factors, each of order at least two. At odd \(n\), \(C_3\) also has two such factors. At even \(n\), \(C_3=16(n^2-4)h^2+O(h^4)\). Comparing the coefficient of \(h^2\) proves (5), including the conversion to ordinary derivatives since the first derivative vanishes. \(\square\)
+
+For \(\Delta=1\) the two root expansions in fact give \(H_j(1)=H_j(-1)=0\) for every \(j>0\). The two endpoint laws and the moving-root constraints restrict realizability. Neither forces all the remaining Habiro coefficients to vanish.

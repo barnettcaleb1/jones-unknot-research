@@ -1,0 +1,62 @@
+\papersection{Reconstruction from surgery}{Reconstructing the colors from surgery corrections}{gal-stages}
+For \(p\ge5\) prime put \(\xi=e^{2\pi i/p}\) and choose \(v\) of order \(p\) with \(v^2=\xi\). Fix one sequence of untwisted Whitehead doublings, with arbitrary prescribed signs. Write \(K_s\) for the result at stage \(s\), starting with \(K_0=K\). The correction at a positive stage is \[
+     E_s=C_{K_s}(\xi)-\tau_p^{SO(3)}(S^3_0(K_s))
+           =H_{p-1}(K_s;\xi).                                       \tag{1}
+\] Here \(C\) is the constant-term lift in \hyperref[note-gal-cgp]{the surgery calculation (\S\ref*{note-gal-cgp})}. By that argument the correction is also accessible by the cohomology parameter, using one nonintegral parameter and the ordinary surgery sum.
+
+\Needspace{58pt}\textbf{Theorem.} The corrections at \textbf{any \(p-1\) distinct positive stages} determine the \(p-1\) numbers \(H_i(K;\xi)\) for \(1\le i<p\). In particular they give all \(J_n(K;\xi)\), including the Kashaev value in dimension \(p\). At the same prime, the ordinary normalized surgery values alone at \textbf{any \((p-3)/2\) distinct stages}, including stage zero if desired, determine all colors with \(p\nmid n\).
+
+This differs from \hyperref[note-whitehead-prime]{the ordinary polynomial test (\S\ref*{note-whitehead-prime})}. In that test, accessing the full list at a single level used derivatives and a choice of words in two signs. Here the last coordinate is observed through a surgery correction along one prescribed sequence. The assertion about ordinary surgery values alone has a smaller target.
+
+\Needspace{90pt}\subsection{1. The state}\label{gal-stages-the-state}
+
+Use differences from the unknot. Set \(D=p-1\) and \(x_{s,i}=H_i(K_s;\xi)\) for \(1\le i\le D\). Work over \(\mathbb Q(\xi)\) at \(\pi=v-1\), writing \(\nu(\pi)=1\). The full update is \[
+                   x_{s+1,i}=\pi^i\sum_{j=1}^D L_{s,ij} x_{s,j}.    \tag{2}
+\] In the unscaled coordinates here the matrix satisfies \[
+ \begin{aligned}
+     L_{s,ij}&=0 &&(2j<i),\\
+     \nu(L_{s,ij})&=0 &&(j\le i\le 2j),\\
+     \nu(L_{s,ij})&\ge 2(j-i) &&(j>i).
+ \end{aligned}                                                       \tag{3}
+\] Indeed by \hyperref[note-whitehead-transfer]{the doubling formula (\S\ref*{note-whitehead-transfer})} it is the change of basis entry \(d_{ji}\) times the row factor \((-1)^i\omega_{\epsilon,i}\{i\}!/\pi^i\). The latter is a unit since \(i<p\). Terms with \(j\ge p\) do not contribute by the \(N_p\mid S_p\) argument of \hyperref[note-whitehead-prime]{the prime-level proof (\S\ref*{note-whitehead-prime})}, subsection 2. The last inequality is integrality after scaling both monic bases there. The middle assertion follows by setting \(v=1\) before reducing modulo \(p\). In the expansion of \((4s+s^2)^j\) in powers of \(s\), the coefficient of \(s^i\) is \(\binom{j}{i-j}4^{2j-i}\), nonzero modulo \(p\) for these indices.
+
+\Needspace{90pt}\subsection{2. An adapted basis on a finite time interval}\label{gal-stages-an-adapted-basis-on-a-finite-time-interval}
+
+Allow any size \(D\) and any matrices satisfying (3) over a discretely valued field. Fix the final time \(M\). For \(1\le k\le D\) define \[
+           F_k(i)=\sum_{r\ge0}(\lceil i/2^r\rceil-k)_+ .
+\] It vanishes through \(k\), increases strictly thereafter and for \(i>k\) satisfies \[
+                    F_k(i)=i-k+F_k(\lceil i/2\rceil).
+\] We will choose an input for (2) whose state at each \(s\le M\) is \(\pi^{ks} w_s\), where \(w_s\) reduces to a nonzero multiple of the \(k\)-th coordinate vector and \[
+                         \nu(w_{s,i})=F_k(i)\quad(i>k).             \tag{4}
+\] This is a choice of basis in a vector space. We do not need to realize the input by a knot.
+
+Set \(w_{0,k}=1\), \(w_{0,i}=\pi^{F_k(i)}\) for \(i>k\), and \(w_{M,i}=0\) for \(i<k\). Use the equations for \(0\le s<M\) \[
+ \begin{aligned}
+   \pi^{k-i}w_{s+1,i}&=\sum_j L_{s,ij}w_{s,j} &&(i<k),\\
+   w_{s+1,i}&=\pi^{i-k}\sum_j L_{s,ij}w_{s,j} &&(i\ge k).
+ \end{aligned}
+\] There are \((M+1)D\) equations for as many unknowns, including the boundary conditions. Modulo \(\pi\), the first group is lower triangular with unit diagonal in the coordinates \(i<k\) at each time \(s<M\). These coordinates must all vanish, as they do also at \(M\). The last group makes the coordinates above \(k\) zero modulo \(\pi\) at all positive times. The prescribed initial values give the same property at time zero. Coordinate \(k\) evolves by successive multiplication by units. This unique solution in the residue field implies that the determinant is a unit. We thus have an integral solution over the valuation ring.
+
+To prove (4), start at time zero. In row \(i>k\) no index below \(j_0=\lceil i/2\rceil\) contributes. If \(j_0\le k\), the sole unit contribution comes from \(k\). Otherwise the unique term of lowest valuation comes from \(j_0\), by strict increase of \(F_k\) beyond \(k\). In either case (3) makes the responsible entry a unit. The recursion for \(F_k\) now proves (4) at the next time. The \(D\) initial vectors so obtained form a basis because their reductions are the coordinate vectors.
+
+\Needspace{90pt}\subsection{3. Counting possible cancellations}\label{gal-stages-counting-possible-cancellations}
+
+Suppose a scalar linear observation at each time \(s\) has valuation \(ks+b_k\) on the \(k\)-th basis solution, for finite \(b_k\) independent of time. A nonzero input with nonzero basis coefficients \(c_k\) on a set \(I\) can have zero observation only if the minimum \[
+                   \min_{k\in I}\{ks+b_k+\nu(c_k)\}
+\] is attained at least twice. There are at most \(|I|-1\) such times. Indeed every minimizing slope at a later time is at most every minimizing slope at an earlier time, by comparing the two affine functions at both times. At a tie select the least minimizer. These selections strictly decrease, and none is the largest member of \(I\).
+
+For the last coordinate (4) gives \(b_k=F_k(D)\) also for \(k=D\). Choose \(M\) to contain the observations in question. It follows that any \(D\) distinct observations give an injective linear map, hence an invertible one. Formula (1) now gives the first assertion. Knowing the first \(p-1\) positive Habiro coefficients suffices since every product of length \(p\) vanishes at a color specialized to \(\xi\).
+
+For the second assertion put \(m=(p-3)/2\). The first \(m\) coordinates evolve autonomously by \hyperref[note-whitehead-prime]{the prime-level truncation (\S\ref*{note-whitehead-prime})}. In the full residue sum for ordinary surgery all positive indices above \(m\) vanish since their product contains the factor at the color or its negative. For \(1\le i\le m\) the coefficient of \(H_i\) is \[
+                -\tfrac12[y^0] h(y) C_i(y,\xi),
+                   \qquad h(y)=y+y^{-1}-2 .
+\] Here \(C_i\) is the product of the first \(i\) factors in (1) of \hyperref[note-gal-cgp]{the surgery calculation (\S\ref*{note-gal-cgp})}. Its product with \(h\) has degree \(i+1<p\), so only the constant term enters. The coefficient reduces to \[
+                  -\tfrac12(-1)^{i+1}\binom{2i+2}{i+1}
+                    \ne0\pmod{\pi}
+\] since \(2i+2<p\). Apply subsection 2 in size \(m\). As every coefficient of this functional is a unit and \(w_s\) reduces to a single nonzero coordinate, the valuation is exactly \(ks\), so now \(b_k=0\). The constant contribution of \(H_0\) is known. The same count proves the second assertion since every color prime to \(p\) uses only the low block.
+
+\Needspace{90pt}\subsection{4. Consequence for direct lifts}\label{gal-stages-consequence-for-direct-lifts}
+
+Suppose at infinitely many positive stages the ordinary normalized zero-surgery values are given by a single integral Habiro element for that stage, at the matched primitive arguments for \textbf{every} odd prime. Then every color of \(K\) is one. In fact the matched-argument uniqueness argument in \hyperref[note-gal-no-lift]{the obstruction to direct evaluation (\S\ref*{note-gal-no-lift})} implies that each such element must be the constant-term lift. For this step the valuation of the difference only needs to be at least \(p-1\), which follows from the factor \(\{p-1\}!\) for any companion. All the observations (1) on those stages are therefore zero at each prime. The theorem recovers zero positive coordinates at each prime, and specialization at infinitely many primes gives the polynomial identities in each dimension.
+
+The converse follows from the doubling formula applied to trivial data. In fact the forward argument works with a common unbounded set of primes for the selected stages. At any one prime with a nontrivial initial block at most \(p-2\) positive stages can have zero correction. The quantifier on primes matters. A first exceptional prime depending on the stage cannot simply be discarded in this argument.

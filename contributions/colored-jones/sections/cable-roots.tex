@@ -1,0 +1,76 @@
+\papersection{The zero dimension}{Cancellation before division}{cable-roots}
+\emph{Given any knot, use two cables with opposite twists, their connected sum and one more cable. The result has every reduced color equal to one at any prescribed finite set of roots of unity of order greater than two. The main issue is the colors of vanishing quantum dimension.}
+
+\Needspace{90pt}\subsection{1. What a single cable measures}\label{cable-roots-what-a-single-cable-measures}
+
+Use the reduced zero-framed colored Jones polynomial \(J_n(K;q)\) indexed by dimension, \(J_2=V_K\). Put \(J_{-n}=J_n\) and \[
+ [n]=\frac{q^{n/2}-q^{-n/2}}{q^{1/2}-q^{-1/2}},
+ \qquad Y_j=q^j+q^{-j},\qquad D=q\,\partial_q .
+\] Write \(C_{p,\epsilon}(K)\) for a cable of winding \(p>1\) with meridional coefficient of absolute value one. Label its two signs \(\epsilon=\pm1\) by the formula below. Changing Jones chirality exchanges the two labels. The pattern on the unknot is the unknot. Define \[
+ \mathcal L_n=\{1-n,3-n,\ldots,n-1\}.
+\] The unreduced cabling formula of \href{https://arxiv.org/pdf/0807.2679\#page=1}{van der Veen, Theorem 1}, in the zero-framed form of \href{https://arxiv.org/pdf/1405.3887\#page=3}{Ruppe, (1.3)}, after subtracting the unknot contribution, reads \[
+\begin{aligned}
+ &[n]\big(J_n(C_{p,\epsilon}(K))-1\big)\\
+ &\qquad=\sum_{\ell\in\mathcal L_n}
+ q^{\epsilon(p(\ell^2-n^2+1)/4+\ell/2)}
+ [1+p\ell]\big(J_{1+p\ell}(K)-1\big).
+\end{aligned} \tag{1}
+\] In Ruppe's notation take \((r,s)=(\epsilon,p)\), \(q=t^4\) and \(k=\ell/2\). The signed quantum dimension absorbs the odd extension of his \textbf{unreduced} polynomial. Work locally with a consistent fractional power of \(q\).
+
+Fix a root \(\zeta\) of order \(r>2\) and let \(r\mid p\). For any integer \(a\equiv 1\bmod r\), \[
+       J_a(K;\zeta)=1,\qquad (DJ_a(K))(\zeta)=(a-1)A_\zeta(K).
+                                                               \tag{2}
+\] Indeed use \href{https://people.mpim-bonn.mpg.de/stavros/publications/descendants.colored.jones.pdf\#page=4}{Habiro's expansion in dimension notation} \[
+    J_a=1+\sum_{j\ge1}H_j(q)\prod_{i=1}^j(Y_a-Y_i),
+    \qquad H_j\in\mathbb Z[q^{\pm1}].
+\] Only differentiation of the first factor can contribute. It gives \((a-1)(\zeta-\zeta^{-1})\). Thus \[
+ A_\zeta(K)=(\zeta-\zeta^{-1})
+       \sum_{j\ge1} H_j(\zeta)\prod_{i=2}^j(Y_1(\zeta)-Y_i(\zeta)).
+\] The second occurrence of \(Y_1\) at \(i=r-1\) truncates the sum. Extending past \(|a|\) is valid because the extra products vanish identically as Laurent polynomials. In particular \(A_\zeta\) adds under connected sum by (2) with \(a=1+r\).
+
+At the root, the factor before \(J_{1+p\ell}-1\) in (1) is just \(\zeta^{\epsilon\ell/2}\). Indeed \(((\ell-1)^2-n^2)/4\) is integral. The extra twist sign \(\zeta^{\epsilon p\ell/2}\) cancels \([1+p\ell] (\zeta)=\zeta^{p\ell/2}=\pm1\). The right side vanishes and its \(D\) derivative is \[
+       p A_\zeta(K)\sum_{\ell\in\mathcal L_n}\ell\,\zeta^{\epsilon\ell/2}
+       =2\epsilon p A_\zeta(K) (D[n])(\zeta).                \tag{3}
+\] The equality uses \([n]=\sum q^{\ell/2}\) and symmetry of the index set. Consequently \[
+\begin{aligned}
+ r\nmid n:\quad &J_n(C_{p,\epsilon};\zeta)=1,\quad
+    (DJ_n(C_{p,\epsilon}))(\zeta)=2\epsilon p A_\zeta(K)
+                     \frac{(D[n])(\zeta)}{[n] (\zeta)},\\
+ r\mid n:\quad &J_n(C_{p,\epsilon};\zeta)-1=2\epsilon p A_\zeta(K).
+\end{aligned}                                                    \tag{4}
+\] Here \(C_{p,\epsilon}\) has companion \(K\). In the second line \([n]\) has a simple zero. In particular the missing colors can detect a genuine defect. At \(r=3\), \(DJ_2(\zeta)=-3A_\zeta\) by using \(a=-2\), and the trefoil has nonzero derivative there.
+
+\textbf{Logarithmic invariant.} For \(\xi=e^{\pi i/r}\) and \(\zeta=\xi^2\) this is a familiar invariant up to normalization. Use \href{https://arxiv.org/pdf/1406.1287\#page=1}{Jun Murakami, equation (2)}, with his unreduced polynomial \(V_a(x)=[a]_xJ_a(x^2)\), \([a]_x=(x^a-x^{-a})/(x-x^{-1})\), choosing the same chirality. It gives \[
+   \gamma^{(r)}_1(K)-\gamma^{(r)}_1(U)=2(\xi-\xi^{-1}) A_\zeta(K).
+\] Indeed \(DJ_{2r-1}(\zeta)=-2r A_\zeta\) by using \(1-2r\) in (2), \([2r-1]_\xi=-1\), and \(x\partial_x=2D\) on functions of \(x^2\).
+
+\textbf{A direct obstruction.} If the ordinary Jones polynomial of this cable is one, then \(A_\zeta(K)=0\). Indeed \((D[2])(\zeta)/[2] (\zeta)=(\zeta-1)/(2(\zeta+1))\) is nonzero. Thus the cable then has the unknot value even in every color divisible by \(r\) at this root. This implication concerns the specified winding.
+
+\Needspace{90pt}\subsection{2. A simultaneous construction}\label{cable-roots-a-simultaneous-construction}
+
+Put \[
+   L_p(K)= C_{p,+}(K)\ \#\ C_{p,-}(K).
+\] For \(r\nmid n\) the two values in (4) are one and the derivatives cancel. Multiplicativity gives \(J_n(L_p(K))-1=O((q-\zeta)^2)\) in these colors. The same holds for any connected sum of such knots and their reverse mirrors, since the argument applies also at \(\zeta^{-1}\).
+
+Let \(B\) be any such sum. Choose \(P\) with \(r\mid P\). For \(C_{P,+}(B)\) every input color \(1+P\ell\) on the right of (1) is prime to \(r\), hence the right side has a double zero. Division loses at most one order. We obtain \[
+        \boxed{J_n(C_{P,+}(B);\zeta)=1\quad\text{for every } n\ge1.}
+\] The first derivative also vanishes when \(r\nmid n\). Both windings can be chosen simultaneously for any finite list of orders. This proof works for arbitrary companions, with no hypothesis on the Alexander polynomial.
+
+\textbf{The entire logarithmic list.} For every \(1\le s\le r\) we get \(\gamma_s^{(r)}(C_{P,+}(B))=\gamma_s^{(r)}(U)\). In Murakami's equation (2) the unreduced differences in colors \(s,2r-s\) both have double zeros. For \(s<r\) this follows from the first derivative assertion and for \(s=r\) the quantum dimension supplies the extra zero. In fact the proof worked with these unreduced double zeros before division.
+
+At \(r=2\) take even windings. For odd \(a\), \(Y_a-Y_1\) has at least a double zero at \(-1\). A single even cable therefore already gives the unreduced double zeros by (1), and every reduced value is one. At \(q=1\) every reduced knot color is one by the same expansion.
+
+\textbf{Precedent.} \href{https://users.math.msu.edu/users/kalfagia/RTW6.pdf\#page=2}{Kalfagianni, Theorem 1.2} obtains simultaneous agreement in unreduced colors at a finite list of roots, including hyperbolic examples for sufficiently large orders. Her variable in the dimension is our square root of \(q\). At a vanishing dimension, equality of unreduced values alone leaves the reduced value unknown. Our argument forces a second order of vanishing before division and uses satellites. No claim of priority or hyperbolicity is made.
+
+\Needspace{90pt}\subsection{3. A stronger obstruction using the whole defect}\label{cable-roots-a-stronger-obstruction-using-the-whole-defect}
+
+For a fixed knot let \(G(n)=n[h^s] (J_n(K;e^h)-1)\), where \(s\) is the first order at which \textbf{some} color differs from one. Assume such an order exists. Then \(G\) is an odd nonzero polynomial with \(G(1)=0\). Indeed each Habiro product has order at least \(2j\) and every coefficient of \(Y_n(e^h)\) is a polynomial in \(n^2\). The leading term of (1) at \(q=e^h\) yields \[
+ n[h^s] (J_n(C_{p,\epsilon}(K);e^h)-1)
+       =\sum_{\ell\in\mathcal L_n}G(1+p\ell).                       \tag{5}
+\] No lower term occurs. In particular the ordinary response, multiplied by two, is \(R(p)=G(p+1)-G(p-1)\). This is a nonzero polynomial since \(G\) has positive degree. If \(\deg G=2b+1\), then \(R\) is even of degree \(2b\), with \(R(0)=0\). Therefore at most \(b-1\) distinct positive integer windings can give Jones one for \textbf{either} sign. Each survivor requires a separate argument.
+
+\textbf{The first colored order survives every winding.} If \(G\) leads with \(a n^{2b+1}\), the right side of (5) leads with \(a p^{2b}n^{2b+1}\) as a polynomial in \(n\). Odd powers of \(\ell\) sum to zero. The leading even term is \((2b+1)a p^{2b}\ell^{2b}\) and the sum of \(\ell^{2b}\) has leading term \(n^{2b+1}/(2b+1)\) by the power sum formula. Thus \(s,b\) are unchanged. On \(L_p\) the coefficient doubles. For every fixed \(p\), at most \(b-1\) positive outer windings can therefore give ordinary Jones one on the cable of \(L_p\).
+
+More strongly, for all sufficiently large \(p\) the coefficient in (5) is nonzero simultaneously for all \(n\ge2\). Pair the terms of indices \(\ell,-\ell\) for \(\ell>0\). Their sum is \(R(p\ell)\) and has the same strict sign for all \(\ell\ge1\) once \(p\) exceeds all positive roots. A possible central term is zero. Accordingly \(L_p(K)\) still has nontrivial ordinary Jones for all sufficiently large \(p\). The plus and minus labels in §2 cancel at the chosen roots and add at the first positive Taylor order.
+
+These formulas exclude winding-independent vanishing through this mechanism. If every color of \(K\) is already one, (1) instead makes every cable in question have every color one. No statement here rules out such a companion.

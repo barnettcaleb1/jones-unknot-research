@@ -1,0 +1,152 @@
+\papersection{A factorial divisor}{A factorial divisor when the Alexander polynomial is one}{gal-factorial}
+The prime-level estimate in \hyperref[note-gal-cyclic]{the cyclic inverse argument (\S\ref*{note-gal-cyclic})} uses a pole of the inverse Alexander polynomial. Here we use the absence of all such poles. We obtain many simultaneous cyclotomic divisors, with their multiplicities.
+
+\Needspace{90pt}\subsection{1. Statement}\label{gal-factorial-statement}
+
+Let \(H_j(t)\) denote the integral Habiro coefficients as in \hyperref[note-global-constraint]{the genus calculation (\S\ref*{note-global-constraint})}. In this section \(t\) is the Jones variable, so it corresponds to \(t^2\) in the Fourier calculation. Write \((t;t)_b=\prod_{a=1}^b(1-t^a)\).
+
+\Needspace{58pt}\textbf{Theorem.} The following properties of a knot are equivalent.
+
+\textbf{(i)} Its normalized Alexander polynomial is one.
+
+\textbf{(ii)} For some positive integer \(C\), at every \(j\ge0\), \[
+                 (t;t)_{\lfloor j/C\rfloor}\mid H_j(t)
+                   \quad\text{in }\mathbb Z[t^{\pm1}].               \tag{1}
+\]
+
+\textbf{(iii)} \(H_j(1)=0\) for all sufficiently large \(j\).
+
+The constant may depend on a braid presentation. Condition (ii) is stronger as a divisibility statement than the product of distinct cyclotomic factors in the genus calculation. It is automatic that (ii) implies (iii). For the implication (iii) \(\Rightarrow\) (i), the coefficientwise Melvin--Morton--Rozansky identity expresses the reciprocal of the Alexander polynomial as a finite Laurent polynomial. Symmetry and normalization force the result.
+
+Here is the estimate needed for (i) \(\Rightarrow\) (ii). Let \(\omega\) have order \(r\ge1\) and write \[
+ Y=X+X^{-1},\quad C_j(Y,t)=\prod_{i=1}^j(Y-t^i-t^{-i}),\qquad
+ \mathcal J(t,X)=\sum_{j\ge0} H_j(t) C_j(Y,t).
+\] The series at \(t=\omega e^h\) makes sense formally near every \(X^r=1\). For \(\Delta_K=1\), independently of \(r\), the different centers give expansions of the same polynomial at each order, with \[
+     f_l(Y)=[h^l]\mathcal J(\omega e^h,X)\in\mathbb Q(\omega)[Y],
+              \qquad \deg f_l\le B r(l+1).                          \tag{2}
+\] Here and below \(B\) may be increased to a positive integer depending only on a fixed braid.
+
+For the existence of loop expansions see \href{https://arxiv.org/pdf/2603.01619\#page=4}{Garoufalidis and Wheeler, Corollary 1.5}, and at one see Rozansky's result as stated by \href{https://people.mpim-bonn.mpg.de/stavros/publications/printed/asymptotics_of_the_colored_jones_function_of_a_knot.pdf\#page=4}{Garoufalidis and Lê, Theorem 1.6}. Compare \href{https://arxiv.org/pdf/2611.35491\#page=59}{Fang and Zhou, Theorem 7.1} on uniform pole bounds. We need the growth of the Laurent degree in the free color variable at \textbf{both} ends, including how the constant depends on the root order. We give the trace proof to fix these dependencies. It uses Rozansky's perturbation of the Burau action and the decomposition at roots in \href{https://arxiv.org/pdf/2112.15204\#page=10}{Martel and Willetts, Proposition 23}.
+
+\Needspace{90pt}\subsection{2. Braid normalization}\label{gal-factorial-braid-normalization}
+
+For the proof of (2), use an \(n\)-strand braid of writhe \(w\) with the first position cut. Write \(b_0=(w-n+1)/2\), and use \(Z=X/t\) and \(s^{-2}=Z\). We will first vary \(t\) with \(Z\) fixed. All final answers are independent of the square root in \(s\).
+
+An edge index is a nonnegative integer. The first position has index zero at both cut ends. On return arcs the indices agree. At a crossing let \(a\) be the incoming over-index and \(b\) the incoming under-index. The outgoing over-index is \(a-k\), and the outgoing under-index \(b+k\), where \(0\le k\le a\). The positive crossing has overpass first. Put \[
+ R_+(a,b,k)=s^{k-a-b}t^{-ab}\genfrac{[}{]}{0pt}{}{a}{k}_t
+                      \prod_{i=1}^k(1-Zt^{-a+i}),                  \tag{3}
+\] using the ordinary Gaussian binomial with factorials \(\prod_{j=1}^m(1-t^j)\). For a negative crossing use \[
+ R_-(a,b,k)=t^{k(a-b-k)}R_+(a,b,k)|_{s\mapsto s^{-1},\,t\mapsto t^{-1}}
+                                                                   \tag{4}
+\] with \(Z\) inverted in that substitution. Sum the products over all indices with each actual return index \(l\) contributing \(t^l\). Multiply by \(Z^{b_0}\).
+
+Here is the normalization check. With \(q^{-2}=t\), use the normalization of \href{https://arxiv.org/pdf/0912.2114\#page=8}{Jackson and Kerler, (20)--(23)}, with the modules and partial trace as in \href{https://arxiv.org/pdf/2112.15204\#page=6}{Martel and Willetts, Definition 6 and Theorem 33}. Here \(q\) is an auxiliary quantum group parameter. Take the transpose of the local braiding. Its input \((a,b)\) corresponds to output \((a,b)\) of the original, with original input \((b+k,a-k)\). The symmetric quantum binomial is \(q^{k(a-k)}\genfrac{[}{]}{0pt}{}{a}{k}_t\). Pulling \(s q^{-(a-k)-i}\) out of each of the \(k\) factors for \(i=0,\ldots,k-1\) cancels this power together with \(q^{k(k-1)/2}\) in the original formula. The remaining factor \(q^{2ab}\) is \(t^{-ab}\). This proves (3). Transposing a product reverses the word, which does not affect the knot invariant. Rotation through a half turn about a horizontal line in the projection plane reverses the levels and exchanges over and under, preserving the braid letters in reversed order and reversing the knot orientation.
+
+For (4), write the positive action as the diagonal \(s^{-a-b}t^{-ab}\), the triangular transfer from \(a\) to \(b\), and a swap, in order of application. Inverting the triangular part multiplies each transfer of size \(k\) by \((-1)^kt^{k(k-1)/2}\), by Gaussian binomial inversion since the products in (3) concatenate over successive transfers. Apply the inverse diagonal on the output. This yields (4). At \(s=q^{N-1}\) the highest-vector crossing scalar has been removed. The factors of \(K\) on the returns give \(s^{n-1}\) times the indicated weights. The remaining twist correction is \(s^{-w}\), since the full positive twist scalar \(q^{(N^2-1)/2}\) divided by \(q^{(N-1)^2/2}\) is \(s\). One can also check the residual scalar by closing the second strand of one positive crossing with the first strand at index zero. Only zero transfer and zero return index contribute, leaving the factor \(s\) from \(K\). Thus the prefactor is \(Z^{b_0}\). At \(N=2\) the two one-particle transitions at a positive crossing have off-diagonal entries \(s^{-1}\) and upper left entry \(1-t\), agreeing with the ordinary Jones convention by diagonal conjugation.
+
+\Needspace{90pt}\subsection{3. Why this computes the desired series}\label{gal-factorial-why-this-computes-the-desired-series}
+
+At any center \(t=\omega\), \(Z^r=1\), each block of \(r\) consecutive terms in the product in (3) vanishes. This holds for (4) too. Along the cut knot every index is bounded by the sum of the transfers \(k\), since it starts at zero. Thus only finitely many states can contribute at any fixed total Taylor order. In any contributing state the total exponent of \(s\) is even, since \(a-k+b\) sums to an even number by conservation of the weighted sum around the braid. At a positive crossing the change of position times index is \(a-b-k\), and the negative gives its opposite. This proves independence of the root in \(s\).
+
+After \(Z=t^{N-1}\) the trace is the ordinary finite-dimensional calculation. Indeed a jump from \(a\ge N\) to \(a-k<N\) gives a zero factor in (3) or (4). Any excursion above the allowed range must eventually come back, as the terminal index is zero. On the remaining indices the local matrices are the transposes of the finite-dimensional restrictions. Hence the trace gives \(J_N(t)\).
+
+Now work near any \(\xi^r=1\). For infinitely many positive \(N\) with \(\omega^N=\xi\), the trace and the integral expansion agree under \(X=t^N\). In the variables \(h,\log(X/\xi)\) this tests the lines \((h,Nh)\). A nonzero first homogeneous term cannot vanish on all these lines. Thus the two series agree. This argument uses the full knot permutation, and it fixes the dependence on the color variable without evaluating a divergent trace.
+
+\Needspace{90pt}\subsection{4. The quotient and the residue of an index}\label{gal-factorial-the-quotient-and-the-residue-of-an-index}
+
+For now \(t=\omega e^h\) with \(Z\) fixed, and write \(D=Z^r\). At a crossing set \[
+       a=rA+a_*,\quad b=rB+b_*,\quad k=rK+c,\qquad
+                    0\le a_*,b_*,c<r.
+\] Let \(\eta=[c>a_*]\) and \(\gamma=[b_*+c\ge r]\). The two large output indices are \[
+                      A-K-\eta,\qquad B+K+\gamma .
+\] Call the first adjustment a borrow and the second a carry. On any trace the total numbers of borrows and carries agree. Denote this common number by \(d\).
+
+\textbf{Local expansion.} Fix the residues and let \(\epsilon\) denote the crossing sign. Set \(s_0=s^{r\epsilon}\), \(S=D^\epsilon\). Up to a nonzero rational function of \(s,\omega\) depending just on the residues, each weight is \[
+ h^\eta\,(A-K)^\eta
+ \binom{A}{K}s_0^{K-A-B}(1-S)^K
+              \exp\left(\sum_{l\ge1} h^l P_l(A,B,K)\right),         \tag{5}
+\] where \(\deg P_l\le l+1\). Use \(0\le K\le A\) and drop the zero term when \(\eta=1\) and \(K=A\). The rational functions can have poles only at \(D=1\) away from \(s=0,\infty\).
+
+\Needspace{58pt}\textbf{Proof.} At \(m=rM+b\) with \(0\le b<r\), the Gaussian factorial has leading term \[
+             h^M(-r^2)^M M!\prod_{j=1}^{b}(1-\omega^j)
+\] since each full block has one vanishing factor and the product of the other constants is \(r\). Thus the quotient for \(a,k,a-k\) gives the binomial and \((A-K)^\eta\) in (5). After removal of this leading term, each log coefficient at order \(l\) is a sum of \(j^l\) times constants periodic in \(j\). This includes multiples of \(r\), where we expand the logarithm of \((e^{jh}-1)/(jh)\). The sums have degree at most \(l+1\) in \(M\) by summing each residue separately.
+
+In the product in (3), \(K\) blocks give \((1-D)^K\) at leading order. The final block has fewer than \(r\) factors. Once again the logarithmic coefficients are sums of polynomials of degree \(l\) with periodic coefficients, here in \(a-i\) with fixed residue of \(a\). This gives degree at most \(l+1\). The powers of \(t\) in (3) and (4) give constants depending only on residues and a quadratic correction at order one. The quotient index of \(k\) is denoted by \(K\) only within the trace calculation, independently of the name of the knot. The remaining power of \(s\) after removing the displayed power of \(s_0\) is \(s^{\epsilon(c-a_*-b_*)}\). The returns have linear corrections.
+
+We will use two bounds. First, after the \(d\) forced factors \(h\) and the \(d\) explicit factors \(A-K\) have been set aside, a coefficient of additional order \(m\) is a polynomial of degree at most \(2m\) in the large indices. Second, at either \(s=0\) or \(s=\infty\) the residue prefactor in (5) has pole order at most \(4r\) per letter. The positive-order terms of the logarithm have no poles at either end. In fact the only variable part to check comes from \(\log(1-z e^{u h})\) with \(z\) a root of unity times \(Z\) or \(Z^{-1}\). Its order-\(l\) coefficient for \(l>0\) is a scalar multiple of \((z\,d/dz)^{l-1}(z/(1-z))\), bounded at both ends. Finite sums over residues never increase the maximum pole order.
+
+\Needspace{90pt}\subsection{5. An affine generating function}\label{gal-factorial-an-affine-generating-function}
+
+For a matrix \(P\) with rows indexed by input edges and columns by output edges, let \(u,v\) be independent columns of variables. With a further column \(w\) and multi-indices \(\nu\ge0\), use \[
+ \sum_{\nu}[w^\nu]\,\exp(v^{\mathsf T}w)
+                     \prod_e (u_e+(Pw)_e)^{\nu_e}
+    =\frac{\exp(v^{\mathsf T}(I-P)^{-1}u)}{\det(I-P)}.               \tag{6}
+\] This is the affine form of MacMahon's formula. For small complex \(P,u\) on a fixed polydisk the left side is the integral, with the usual \((2\pi\mathrm i)^{-1}\) factors, of \[
+              \frac{\exp(v^{\mathsf T}w)\prod_e dw_e}
+                   {\prod_e (w_e-u_e-(Pw)_e)}
+\] over the product of its boundary circles. Indeed expand the geometric series on those circles. Change variables by \(w\mapsto (I-P)w-u\). The new cycle can be deformed back to the original by scaling \(P,u\) to zero, without crossing any coordinate hyperplane. Taking the residue at zero gives the right side. This proves the formal identity at zero. Below the limiting matrix has a directed graph without cycles. A fixed diagonal change of scale along a topological ordering makes all its entries small, so the identity applies near that matrix too. Equivalently one can mark all transitions with a common variable, prove (6) at zero, and specialize by local finiteness.
+
+\Needspace{90pt}\subsection{6. Application to the braid}\label{gal-factorial-application-to-the-braid}
+
+Take edges between crossings on the cut knot, including both free ends, and identify each returning pair as one edge. Each crossing has incoming edges \(i,j\) in over, under order and outgoing \(i',j'\) in the same order. Extra straight vertices with identity substitution can always be inserted to keep these edges distinct. Use \[
+            (Pw)_i=s_0^{-1}w_{i'}+(1-S)w_{j'},\qquad
+            (Pw)_j=s_0^{-1}w_{j'} .
+\] The initial column is zero and the terminal row zero. Thus, with no sources on the terminal row and no insertions on the initial column, both free indices in (6) are forced to zero. The crossing-free unknot can be handled directly.
+
+A diagonal change of basis multiplying each transition by the ratio of the factors on its output and input, with factor \(s^{-r(l-1)}\) at position \(l\), changes the two rows to \[
+             S w_{i'}+(1-S)w_{j'},\qquad w_{j'} .
+\] Indeed at a positive crossing the overpass moves one position to the right, while a negative crossing moves it one to the left. The transition \(i\to j'\) stays at the same position. Hence \(I-P\) is diagonally equivalent by similarity to \href{https://arxiv.org/pdf/2206.12298v3\#page=2}{the long Alexander matrix of Bar-Natan and van der Veen, (1) and (2)} at \(D=Z^r\). Consequently for some integer \(a_0\), \[
+                \det(I-P)=D^{a_0}\Delta_K(D).                          \tag{7}
+\] Only equality up to a Laurent unit is needed. Subdividing a straight edge does not change the determinant, by eliminating the added variable with pivot one. At \(D=1\) the transitions follow individual strands of the cut knot, a single open path. This proves the acyclicity used in subsection 5.
+
+Fix the small indices and residues of all transfers, subject to the residue equations and the zero cut indices. Mark the three transitions \(i\to i',i\to j',j\to j'\) separately by scalar variables multiplying their weights. Use \(P\) for this marked matrix until evaluating the marks at 1.
+
+\begin{itemize}
+\tightlist
+\item
+  With no adjustments, the term selecting the second transition \(K\) times in \((Pw)_i^A(Pw)_j^B\) is precisely the large-index binomial and weight in (5), with output powers \(A-K,B+K\).
+\item
+  For a borrow apply \(P_{ii'}\partial_{u_i}\), using the marked first transition, before setting sources to zero. It replaces the power \(A-K\) on \(w_{i'}\) by \(A-K-1\) and multiplies the term by \(A-K\). This includes the zero term when \(A=K\). The marked weight has its original exponent.
+\item
+  For a carry apply \(\partial_{v_{j'}}\). This multiplies by \(w_{j'}\) and increases the second output by one. It works independently of the borrow.
+\end{itemize}
+
+Consequently matching all large indices is exactly coefficient extraction in (6). The three mark exponents are still \(A-K,K,B\). Polynomials in all large indices and transfers can therefore be inserted by the corresponding Euler derivatives, each mark times differentiation in that mark. Apply them to the \textbf{whole} expression, including the borrow prefactors. Return weights can be inserted by the same operators using the input index at the next crossing.
+
+\Needspace{90pt}\subsection{7. Counting the denominators}\label{gal-factorial-counting-the-denominators}
+
+Let the Taylor order be \(l\) and the number of borrows, also the number of carries, be \(d\). Terms with \(d>l\) have already disappeared. At \(u=v=0\) the \(2d\) source derivatives on the right of (6) give a sum over bijections of \(d\) products of entries of \((I-P)^{-1}\). Each product has \(d\) factors. Including the initial denominator of (6) costs at most \(d+1\) powers of \(\det(I-P)\).
+
+Each Euler derivative costs at most one more power. The local expansion requires at most \(2(l-d)\) derivatives. The total denominator at the unmarked matrix is therefore bounded, apart from powers of \(s\) and \(1-D\), by \[
+                          \Delta_K(D)^{2l+1-d}.                        \tag{8}
+\] In particular no carry or borrow contributes to the top power at any positive order.
+
+There is no analytic continuation assumption in this summation. One can first work at fixed small indices with the indicated marks near 1. Each transfer of \(K\) whole blocks gives \((1-S)^K\). With any fixed derivative order the extra power of \((1-D)^{-1}\) is uniformly bounded, since the local expansion has only finitely many residue types. A bound on the sum of the large transfers bounds every edge index by following the open path from zero, allowing also the bounded adjustments. The sums after clearing these finitely many powers are thus locally finite as expansions at \(D=1\). They agree with (6).
+
+\Needspace{90pt}\subsection{8. The two Laurent degrees}\label{gal-factorial-the-two-laurent-degrees}
+
+Use \(\Delta_K=1\) from now on. Write \(e\) for the size of the matrix and \(c_0\) for the number of crossings. The entries of the marked matrix, even after differentiation in the marks, have absolute exponents in \(s\) at most \(2r\). Thus any marked minor or determinant, and any mark derivative of either, has absolute exponents at most \(2re\). Specialize the marks \textbf{after} differentiating. The denominator at that point is a power of a monomial by (7). Its reciprocal before taking powers therefore also costs at most \(2re\) at either end.
+
+More explicitly, before the Euler derivatives, a source term with \(d\) inverse entries has \(d\) cofactors and determinant denominator of power \(d+1\). Each differentiation either changes a numerator, or adds one differentiated determinant and raises the denominator power by one. There are at most \(2(l-d)\) differentiations. Including the borrow prefactors, the residues and \(Z^{b_0}\), the pole order at either zero or infinity is at most \[
+         4re(2l+1)+rd+4rc_0+2|b_0|.
+\] The positive-order logarithmic terms have already been accounted for in subsection 4. This bound concerns the actual rational functions at the ends, before clearing any powers of \(1-D\).
+
+There are no remaining finite nonzero poles. The only possible ones lie at \(D=1\), and regularity at each of them follows from subsection 3 and the local summation in subsection 7. The answer is unchanged under \(s\mapsto-s\) by the same trace, so it is Laurent in \(Z\). Now put \(Z=(X/\omega)e^{-h}\). Taking a coefficient at fixed \(X\) uses only earlier coefficients and their Euler derivatives, which do not increase either Laurent degree. The Laurent polynomial is symmetric under \(X\mapsto X^{-1}\) since the original series is symmetric at the centers. This gives (2), for example with \(B=8(e+|b_0|+c_0+1)\).
+
+\Needspace{90pt}\subsection{9. From the two-variable bound to the individual divisors}\label{gal-factorial-from-the-two-variable-bound-to-the-individual-divisors}
+
+Set \(u_{jl}=[h^l]H_j(\omega e^h)\). We claim \(u_{jl}=0\) for \(j>Br(l+1)\). Induct on \(l\). In \(f_l\) subtract the terms with \(u_{ja}\) for \(a<l\). By induction these involve only \(j\le Brl\) and each corresponding coefficient of \(C_j\) has degree at most \(j\) in \(Y\). The remainder is a polynomial of degree \(\le Br(l+1)\) and agrees with \[
+                        \sum_{j\ge0} u_{jl} C_j(Y,\omega)
+\] at every center, to all Taylor orders. The same reasoning starts at \(l=0\) without subtractions. For any \(Nr>Br(l+1)\) reduce modulo \[
+              C_{Nr}(Y,\omega)=X^{-Nr}(X^r-1)^{2N}.
+\] All terms with \(j\ge Nr\) vanish. A polynomial in \(Y\) of degree less than \(Nr\) giving zero in this quotient must be zero, by multiplying by \(X^{Nr-1}\) and counting degrees. Thus monic triangularity forces the claim up to \(j=Nr-1\). This uses every center, including repeated nodes. Let \(N\) increase.
+
+Take \(C=B+1\). For \(l<\lfloor j/(Cr)\rfloor\) we have \(Br(l+1)<j\), so \(\Phi_r(t)^{\lfloor j/(Cr)\rfloor}\) divides \(H_j\) by Taylor expansion, cyclotomic minimality and Gauss's lemma. These are exactly the multiplicities in (1). This proves the theorem.
+
+\Needspace{90pt}\subsection{10. A shorter argument at one}\label{gal-factorial-a-shorter-argument-at-one}
+
+The prime case of the next estimate needs only a linear lower bound on the orders at one. It has an independent proof. At \(r=1\) the argument of subsection 9 with Rozansky rationality gives \(\operatorname{ord}_1 H_j\to\infty\) without any degree estimate. Indeed at each order there are finitely many lower-order terms to subtract and the remainder still has finite degree.
+
+Choose a recurrence \(\sum_{i=0}^b A_i(t,t^j)H_{j+i}(t)=0\) by \href{https://arxiv.org/pdf/math/0309214v3\#page=15}{Garoufalidis and Lê, Theorem 4}. Their indexing starts at color one. Every nonzero coefficient has a constant order at one for sufficiently large \(j\), since the Taylor coefficients after \(t=e^h\) are polynomials in \(j\) and at least one of these polynomials is nonzero. Let \(i_0\) be the first index of minimum eventual order.
+
+Suppose the expansion is infinite. Put \(v(n)=\min_{k\ge n}\operatorname{ord}_1 H_k\), with order of zero infinite. Take the \textbf{last} \(k\) attaining this finite minimum and apply the recurrence at \(j=k-i_0\). All terms to the right of \(i_0\) have higher order. Thus an earlier term must have order at most that of this term, and its coefficient has strictly higher order than the coefficient at \(i_0\). Therefore \(i_0>0\) and \(v(n-i_0)\le v(n)-1\) for every large \(n\). This proves \(\operatorname{ord}_1 H_n\ge n/b-O_K(1)\). No specialization to a prime is needed until the application.

@@ -1,0 +1,60 @@
+\papersection{Multiplicity and evaluation}{Counting repeated boundary factors by torsion}{transport-rank}
+For a torus boundary a single classical equation may cut many sheets at once. Its multiplicity in a quantum relation can be tested by functions of one complex variable. We give a geometric lower bound for that multiplicity and a separate bound for the loss under evaluation.
+
+\Needspace{90pt}\subsection{1. The functions to count}\label{transport-rank-the-functions-to-count}
+
+Work in the exterior \(E\) of a knot in \(S^3\). Choose an irreducible boundary character curve \(V\) with varying meridian trace and a nonempty finite collection of branches over a common open disk in \(V\). Require each branch to satisfy \hyperref[note-transport-cut]{the transverse hypotheses (\S\ref*{note-transport-cut})}. Use the same coordinate \(x\) on the disk, the meridian skein at order zero. Shrink the disk away from ramification, intersections and poles. Write the adjoint torsion forms of the branches as \(t_i(x)\,dx\). Define \[
+         r_V=\dim_{\mathbb C}\operatorname{span}\{\sqrt{t_i(x)}\}_i.
+\] These are functions on the disk. Branch signs, nonzero constant normalizations of the individual volumes and a common change of coordinate do not affect the number. Nor does further restriction of the disk.
+
+\textbf{Multiplicity bound.} Let \(P\) be a Laurent boundary operator which kills the empty skein in the generic skein module of \(E\). Then \[
+                 \operatorname{ord}_V P|_{t=-1}\ \ge\ r_V.             \tag{1}
+\] A zero specialization has infinite order here. In particular a factor counted just once requires all its torsion ratios to be constant.
+
+Compare \href{https://hexagonmath.org/pdf/2612.00050v3\#page=26}{Nguyen, Theorems 1.4 and 4.1 and Conjecture D1 in §7.1}. His algebraic bound uses the cyclic dimension of a divided operator on a localized lattice. Here we obtain a divided action separately on each regular sheet, identify it by the half-density formula, and use it without assuming global freeness or a reduced whole fiber. We give a lower bound. Equality in D1 in general would require controlling higher corrections. In particular (1) is for the \textbf{peripheral} ideal. A colored recurrence can belong only to the larger evaluation ideal.
+
+\Needspace{90pt}\subsection{2. The weighted initial equation}\label{transport-rank-the-weighted-initial-equation}
+
+Choose a regular boundary function \(f\) of order one along \(V\), with multicurve lift \(F\) of first correction zero. The ambient surface is smooth symplectic generically along \(V\). Its local ring at the prime of \(V\) is a discrete valuation ring, so a numerator of a local uniformizer suffices. Write \(X_f=v\partial_x\) on the disk, shrinking so \(v\) has no zeros. Put \(\partial=v\partial_x\) and \(\psi_i=\sqrt{v t_i}\). The \hyperref[note-transport-derivative]{divided action (\S\ref*{note-transport-derivative})} on sheet \(i\) reduces to \[
+             \partial+\tfrac12(v'+v t_i'/t_i)
+                       =\psi_i^{-1}\partial\psi_i.                   \tag{2}
+\] In the last expression \(\psi_i\) acts by multiplication. Thus the leading column of \(F^j\) on the empty vector at order \(h^j\) is \((\psi_i^{-1}\partial^j\psi_i)_i\).
+
+For any Laurent operator \(P\) with finite classical order \(m\) along \(V\) use boundary fractions at the prime of \(V\) to write, through order \(m\), \[
+             P=\sum_{l=0}^{m} h^l Q_l F^{j_l}\pmod{h^{m+1}}.         \tag{3}
+\] Skip zero layers. At the first step take \(j_0=m\), lift the classical quotient by \(f^m\) to a fraction \(Q_0\), subtract \(Q_0 F^m\) and divide the remainder by \(h\). Repeat, taking the order of the new symbol as \(j_l\) and lifting its unit part. This uses the successive layers of the \textbf{boundary} algebra as in \hyperref[note-transport-local]{the local test (\S\ref*{note-transport-local})}. Every retained \(Q_l\) has nonzero residue \(q_l\) in \(\mathbb C(V)\). Only finitely many denominators need be avoided.
+
+Set \[
+          d=\min_l(l+j_l)\le m,\qquad
+          B=\sum_{l+j_l=d} q_l\partial^{j_l}.
+\] No two surviving exponents \(j_l\) agree. Hence \(B\) is a nonzero ordinary differential operator, of order at most \(d\). The empty vector under \(P\) starts at order at least \(d\), with column \((\psi_i^{-1} B\psi_i)_i\) there. This follows from (2) and the fact that \(Q_l\) acts on the indicated layer by its residue. For a peripheral relation that column vanishes by (1) of the local test, even if a scalar had to be cleared. An ordinary differential equation of order \(k\) has solution space of dimension at most \(k\) near an ordinary point, by uniqueness from \(k\) initial values. This proves (1).
+
+Equivalently the columns in (2) for \(0\le j<r_V\) have full rank over meromorphic functions on the disk. A dependence would again give a differential equation of smaller order. The rank computed at one exceptional point can be smaller.
+
+\Needspace{90pt}\subsection{3. Loss of multiplicity under evaluation}\label{transport-rank-loss-of-multiplicity-under-evaluation}
+
+Return to \(D\) in the notation of \hyperref[note-core-kernel]{the missing-curve argument (\S\ref*{note-core-kernel})}, the submodule of the generic peripheral image killed by all solid torus tests. It is stable under the boundary action since an extra collar skein can be put on the test side. Use \(r(D)\) for its meridional rank as there. For a finite set of distinct curves as in §1, let \(m_V\) be the minimum order of the specialization of the primitive signed recurrence on the eigenvalue curves above \(V\). Then \[
+     r(D)\ \ge\ \sum_V d_\mu(V)\max(0,r_V-m_V),                     \tag{4}
+\] where \(d_\mu(V)=[\mathbb C(V):\mathbb C(x)]\). This measures even a partial loss of a repeated factor.
+
+Indeed take a single rational Laurent evaluation relation \(z\) attaining these orders simultaneously. The two symmetrizations of the recurrence in \hyperref[note-core-kernel]{the missing-curve argument (\S\ref*{note-core-kernel})} cannot both have higher order at a chosen lift achieving the minimum. The multiplier \(M-M^{-1}\) is invertible there and the inversion quotient is étale generically, since the meridian varies. Take a rational linear combination avoiding the finitely many bad choices. Then \(z\cdot\varnothing\in D\).
+
+Choose \(f\) now of order one at all the selected curves. For each curve choose an element of its prime ideal of order one there and nonzero on the other curves, by avoiding a finite union of proper complex linear subspaces. Multiply these elements. Use (3) on \(z\) at each \(V\) to obtain \(d_V,B_V\) and set \[
+            R_V=\dim_{\mathbb C}\operatorname{span}\{B_V\psi_i\}_i
+                                      \ge r_V-m_V.
+\] The inequality is again the bound on the dimension of the solution space. At order \(d_V+j\), the images of \(F^j z\) on the empty vector give the columns \[
+                     \left(\psi_i^{-1}\partial^j B_V\psi_i\right)_i.
+\] The first \(R_V\) columns are independent over meromorphic functions by §2, applied to \(B_V\psi_i\).
+
+For each \(V\) choose \(d_\mu(V)\) boundary functions forming a basis on \(V\) over \(\mathbb C(x)\) and vanishing on the other selected curves. They exist by localizing the coordinate ring in the meridian. The quotients by the selected primes become finite field extensions, so one can use the Chinese remainder theorem and then clear meridian denominators. Lift these functions to operators \(p_{V,k}\).
+
+We claim that the elements \[
+              p_{V,k} F^j z\cdot\varnothing,\qquad
+         1\le k\le d_\mu(V),\quad 0\le j<R_V
+\] are independent over the meridian rational function field with scalars \(\mathbb C(t)\). They lie in the scalar extension of \(D\) since \(z\) came from rational coefficients. This extension preserves meridional rank. In any dependence clear denominators on the left, including a further nonzero meridian polynomial if necessary to get equality before meridian localization. For each nonzero coefficient take its order in \(h\) as a polynomial in the meridian, and minimize this order plus \(j\), say at \(b\). At a curve \(V\) attaining the minimum read layer \(b+d_V\). All terms indexed by other curves disappear because their basis functions vanish there. The remaining relation between the independent columns has coefficients in \(\mathbb C(V)\), linear combinations of the chosen basis with coefficients in \(\mathbb C(x)\). At least one such combination is nonzero, a contradiction. This proves the stronger lower bound with \(R_V\) in (4).
+
+\Needspace{90pt}\subsection{4. A test in function fields}\label{transport-rank-a-test-in-function-fields}
+
+Pass to a common finite field of algebraic functions containing the \(t_i\) over \(\mathbb C(V)\). This is possible by the cochain determinant definition of torsion, using finite extensions to choose local frames if needed. Distinct classes of \(t_i\) modulo squares in this field give linearly independent square roots, even over that field. Indeed adjoining the roots gives a multiquadratic extension. Equal sign characters for two roots would make their ratio fixed, hence put the two radicands in the same square class. Projection onto the distinct characters separates the terms. Thus one can lower bound \(r_V\) just by comparing parity of orders at places. For two branches the precise criterion for \(r_V=2\) is that their torsion ratio vary.
+
+For an all-colors counterexample the recurrence specializes to just \(L-1\) up to meridian units and monomials, by \hyperref[note-aj-rank]{the recurrence criterion (\S\ref*{note-aj-rank})}. Consequently every selected nonabelian boundary curve distinct from that line costs its full \(r_V d_\mu(V)\) in the invisible submodule. An upper bound excluding such a submodule would be further input. No assertion of injectivity of evaluation is used here.

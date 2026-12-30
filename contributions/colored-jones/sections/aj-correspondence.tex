@@ -1,0 +1,57 @@
+\papersection{Whitehead satellites}{The recurrence of a Whitehead double on both sides of the gluing torus}{aj-correspondence}
+\emph{On an open set, losing an outer component is equivalent to losing both longitude lifts on the companion. This comparison holds for arbitrary knots, including twist zero. It does not assume the AJ conjecture.}
+
+\Needspace{90pt}\subsection{1. Statement}\label{aj-correspondence-statement}
+
+Write \(S=W_{-,\ell}(C)\) in the convention of \href{https://arxiv.org/pdf/2611.24826v1\#page=6}{Li, Li and Sun, §§2--3}, with any integer \(\ell\). Use \(f\) for the primitive, signed, unreduced Jones recurrence specialized at \(t=-1\). Work at the generic point of a complex curve and allow finite covers for eigenvalues. Write \((M,L)\) for outer variables and \((y,v)\) for meridian and longitude of the companion. Put \[
+ \begin{aligned}
+  X&=M^2,\qquad K=X+X^{-1},\qquad J=(XL+1)/(X+L),\\
+  d&=1-KJ+J^2,\qquad Z=2+(J-1)(1+J-K),\\
+  y+y^{-1}&=Z,\qquad w=(yJ-1)/(y-J),\qquad v^2=y^{-2\ell}w .
+ \end{aligned}                                                      \tag{1}
+\] Assume that \(K,Z\) vary, that \(J\) is finite and different from \(0,1\), and that \(d\ne0\). Take all eigenvalues nonzero. The companion coordinates are then defined, since \[
+                1-ZJ+J^2=(1-J)d.                                  \tag{2}
+\]
+
+\textbf{Proposed theorem.} On this chart the actual recurrence curves satisfy \[
+        f_S(M,L)=0\quad\Longleftrightarrow\quad
+                     f_C(y,v)f_C(y,-v)=0 .                         \tag{3}
+\] All equalities here mean vanishing in the function field. No quotient of a larger computed annihilator is used. The condition is independent of the choice of the roots in (1), since inversion on \(y\) replaces \(w\) by \(w^{-1}\) and the recurrence support is inversion invariant. Mirror the knots to treat the other clasp.
+
+\Needspace{90pt}\subsection{2. One coefficient sequence, two interpolations}\label{aj-correspondence-one-coefficient-sequence-two-interpolations}
+
+Use \(q=t^4\) and the kernel in \hyperref[note-aj-transfer]{the transfer calculation, (2) (\S\ref*{note-aj-transfer})}. Write \(g_n=q^{\ell n(n+1)}j_{C,2n+1}\) and \[
+ D_j=\sum_{n=0}^j
+ \frac{q^j(1-q)(q)_j(-1)^n q^{n(n+1)/2}}
+      {(q)_{j-n}(q)_{j+n+1}}[2n+1]g_n .
+\] The triangular expression for the reduced satellite color in dimension \(i+1\) is precisely the \textbf{outer} Newton sum of \hyperref[note-aj-newton]{the interpolation argument (\S\ref*{note-aj-newton})} with these \(D_j\). This is the satellite identity \href{https://arxiv.org/pdf/2611.24826v1\#page=8}{LLS (7)} with the arbitrary companion input from \href{https://arxiv.org/pdf/math/0508138\#page=5}{Zheng (2.9)}.
+
+The \textbf{inner} Newton sum of the very same coefficients is \(g_n\) at \(y=q^{n+1/2}\). To see this, let \(T\) be the displayed matrix from \(g\) to \(D\), and let \(A\) be the inner interpolation matrix. On the input, multiplication by \(y+y^{-1}\) is diagonal with distinct entries \(z_n\). Direct division of successive rows of \(T\) gives \[
+ T\operatorname{diag}(z_n)=
+ \big(q^{1/2}J+q^{-1/2}J^{-1}
+          -q^{1/2}J^{-1}(1-J)E^{-1}\big)T,\qquad J=q^j .
+\] Indeed the off-diagonal coefficient times the ratio \(T_{j-1,n}/T_{jn}\), using its positive magnitude before the minus sign, is \(q^{-1/2-j}(1-q^{j-n})(1-q^{j+n+1})=z_j-z_n\). The right operator is exactly multiplication transported by \(A\) in (3) of the interpolation argument. Thus \(AT\) commutes with the diagonal and is itself diagonal. Its diagonal entries are one, since \[
+ A_{jj}=(-1)^j q^{-j(j+1)/2}(q)_{2j}/(q)_j,\qquad
+ T_{jj}=1/A_{jj}.
+\] Here \([2j+1]=q^{-j}(1-q^{2j+1})/(1-q)\). This proves the inverse assertion using only finite sums.
+
+\Needspace{90pt}\subsection{3. Proof of (3)}\label{aj-correspondence-proof-of-3}
+
+The reduced satellite and \(g\) satisfy reflection and tail continuation by \hyperref[note-aj-odd]{the odd-color argument, §1 (\S\ref*{note-aj-odd})}. On the outer side Newton transport sends \((X,L)\) to \((J,1/d)\) for \(D\). On the inner side it sends \((y,w)\) to \[
+       \left(\frac{yw+1}{y+w},\ \frac{1-J}{1-ZJ+J^2}\right)
+                              =(J,1/d).
+\] Both sides satisfy the chart hypotheses. As \(K,Z\) vary, the outer and inner forced points detect the primitive minima. This uses §1 of the odd-color argument for the meridian square and §2 for the two longitude signs and the twist. Combining these equivalences proves (3). Crucially, we did \textbf{not} localize at the intermediate coordinate \(J\). The argument therefore also applies to constant \(J\) other than the listed exceptions.
+
+\Needspace{90pt}\subsection{4. Comparison with the classical gluing}\label{aj-correspondence-comparison-with-the-classical-gluing}
+
+For a companion representation with meridian \(y=u^{-1}\) and longitude \(v\), the axis eigenvalue in the source convention is \(r=v u^{-\ell}\), and hence \(w=r^2\). We check the marking by computing the inverse transformation. Suppose \(u\) and \(K\) vary and put \[
+ B=\frac{r-r^{-1}}{u-u^{-1}},\qquad
+ D=\frac{ur-u^{-1}r^{-1}}{u-u^{-1}},\qquad A=B-D .
+\] These letters are scalar functions, unrelated to the coefficient sequence. For \(AB\ne0\), \[
+ J=1+(Z-2)B/A=\frac{yw+1}{y+w},\qquad
+ K=Z-\frac1{AB},\qquad e=A/B=1+J-K,
+\] by \(D^2+B^2-ZBD=1\). Thus (1) is exactly the classical gluing of \hyperref[note-aj-companion]{the companion calculation, §3 (\S\ref*{note-aj-companion})}. The qualification \(J\ne0\) excludes \(w=-1/y\) and \(AB\ne0\) excludes \(w=1,-y\). If the classical branch belongs to the chart, its occurrence in \(f_C\) suffices for survival in \(f_S\). Conversely, if \textbf{both} signs are missing on the companion, even the satellite recurrence misses the image. A branch can survive through an extra factor with the opposite sign.
+
+This sharpens the status of the single-twist test for detection. For example, start with a nonabelian component with varying \(u\) and \(v^2\ne1\) in \hyperref[note-aj-companion]{the companion construction, §4 (\S\ref*{note-aj-companion})}. At a pole of \(u\) choose the mirror if necessary so \(v\) is regular. Then \(w=v^2/u^2\) vanishes there to order at least twice the pole order. It cannot be \(1,-y,-1/y\), and \(K\) varies by the pole argument there. The extra component at twist one survives exactly under the sign test (3). Thus the satellite does not supply missing companion information in that chart.
+
+\textbf{Outside the chart.} The abelian line and the exceptional meridians need separate arguments. In particular the additional quadratic of \href{https://arxiv.org/pdf/2611.24826v1\#page=28}{Li, Li and Sun} has \(Z=-2\), where the proposed equivalence makes no assertion. A zero-twist satellite of an abelian companion has \(w=1\), another excluded locus. Neither case contradicts the transport.

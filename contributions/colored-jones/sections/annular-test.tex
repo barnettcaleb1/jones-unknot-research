@@ -1,0 +1,93 @@
+\papersection{Bing doubling}{The Jones polynomial through the Bing double}{annular-test}
+Suzuki's formulas turn a problem about a knot in a solid torus into a question about odd colors. The last section gives an algebraic obstruction to using annular degree growth alone for unknot detection.
+
+\Needspace{90pt}\subsection{1. The question}\label{annular-test-the-question}
+
+Let \(P_K\) be one component of the untwisted Bing double of \(K\), inside the solid torus complementary to the other component. Both components are unknots. The Bing construction in \href{https://arxiv.org/pdf/2609.11084v2\#page=2}{Ren, Remark 1.3, v2} relates detecting the unknot with all colored Jones polynomials to detecting positive wrapping in this solid torus. In particular \(P_K\) has positive wrapping for a nontrivial companion. What can the usual Jones polynomial alone tell us about the entire sequence of annular brackets?
+
+Write \(d_m\) for the polynomial degree in the annular core of the bracket colored by \textbf{highest weight} \(m\) (dimension \(m+1\)). Our conclusions are
+
+\begin{itemize}
+\tightlist
+\item
+  The coefficient at core degree \(2m\) in each color, taken over all \(m\), determines every colored Jones polynomial of \(K\). There is an exact divisibility test on these individual top coefficients equivalent to \(V_K=1\).
+\item
+  Exactly one of two growth laws holds. Either the Habiro expansion has a last nonzero index \(d\) and \(d_m=4d\) for \(m\ge 2d\), or \(d_m=2m-O_K(1)\) for all large \(m\). For nonconstant Alexander polynomial the second law has a uniform bound in terms of its degree.
+\item
+  The divisibility test is compatible with both regimes for formal colored sequences, even with Alexander polynomial one and a polynomial loop expansion. An additional condition on realizability is needed.
+\end{itemize}
+
+\Needspace{90pt}\subsection{2. Exact diagonalization}\label{annular-test-exact-diagonalization}
+
+Use the positive quantum dimension convention of \href{https://arxiv.org/pdf/1305.0602}{Suzuki, §§2--3 and §6.1}, with \(q=v^2\), \(\{j\}=v^j-v^{-j}\), \([j]=\{j\}/\{1\}\), \(\{j\}!=\prod_{s=1}^j\{s\}\) and \(u_j=v^j+v^{-j}\). Work over \(\mathbb Q(v)\) in the annular representation ring \(\mathbb Q(v)[Z]\), \(Z=V_1\) the core. The simple characters \(V_m\) are monic of degree \(m\), with \(V_0=1\) and \(V_{m+1}=ZV_m-V_{m-1}\). All framings below are zero. Changes of conventions for the sign of the core do not affect annular degree.
+
+For \(i\ge0\) put \[
+ N_i(Z)=\prod_{j=1}^i (Z-u_{2j-1}),\qquad
+ P'_i=N_i/\{i\}!,\qquad
+ S_i(Z)=\prod_{j=1}^i(Z^2-u_j^2),\qquad
+ F_i=\prod_{j=2}^{2i+1}\{j\}.
+\] Here \(S_i\) is Suzuki's product in \(V_2=Z^2-1\). Let \(\mathcal F_K(V_m)=[m+1]J_{m+1}(K)\) be unreduced evaluation, using the reduced \(J_n\) of \hyperref[note-color-interpolation]{the interpolation argument (\S\ref*{note-color-interpolation})}. Let \(\mathcal B_K\) be the operator inserting a color into \(P_K\). Define \[
+ T_i=\mathcal F_K(S_i)/F_i .
+\]
+
+For the Hopf pairing \(\langle f,V_j\rangle=[j+1]f(u_{j+1})\) the nodes \(u_j\) are distinct. Its nondegeneracy also follows from \href{https://arxiv.org/pdf/1305.0602\#page=17}{Suzuki, Lemma 6.1, citing Habiro}, which gives \(\langle P'_i,S_j\rangle=\delta_{ij}F_i/\{i\}!\). \href{https://arxiv.org/pdf/1305.0602}{Suzuki, Lemma 3.1, Theorem 3.2 and Proposition 6.2} identify \[
+ \langle \mathcal B_K(P'_i),P'_j\rangle
+ =\delta_{ij}(-1)^i \mathcal F_K(S_i).
+\] Indeed Suzuki's coefficient of \(P'_\ell\) in the doubled component evaluation is \(\delta_{ij}(-1)^i \alpha_{i,\ell}\{\ell\}!\), and the sum without the common factor is precisely \(S_i\). Hence \[
+ \mathcal B_K(P'_i)=(-1)^i\{i\}!\,T_i S_i. \tag{1}
+\] The coefficient of \(P'_i\) in \(V_m\) for \(i\le m\) is \([m+1]S_i(u_{m+1})\{i\}! /F_i\), which never vanishes. In particular the coefficient at \(i=m\) is \(\{m\}!\) by monicity. Distinct \(S_i\) have distinct degrees and \(T_0=1\). Thus \[
+ [Z^{2m}]\mathcal B_K(V_m)=(-1)^m(\{m\}!)^2T_m,\qquad
+ d_m=2\max\{i\le m:T_i\ne0\}. \tag{2}
+\]
+
+\Needspace{90pt}\subsection{3. Reconstructing the missing even colors}\label{annular-test-reconstructing-the-missing-even-colors}
+
+Expansion of \(V_{2s}\) in the basis \(S_0,\ldots,S_s\) of even polynomials up to degree \(2s\) has coefficients \(\langle V_{2s},P'_i\rangle\{i\}!/F_i\). Evaluating on \(K\) gives \[
+ J_{2s+1}=\sum_{i=0}^s T_i N_i(u_{2s+1}). \tag{3}
+\] This triangular system determines the \(T_i\) uniquely. The next step proves integrality and recovers ordinary color two from these odd colors.
+
+In \href{https://people.mpim-bonn.mpg.de/stavros/publications/descendants.colored.jones.pdf\#page=4}{Habiro's expansion as normalized by Garoufalidis and Kashaev, §2.2, equation (2)} one has \[
+ J_n=\sum_{k\ge0}H_k S_k(u_n),\qquad H_k\in\mathbb Z[q^{\pm1}],\qquad H_0=1 .
+\] The sum truncates at \(k=n-1\). Change polynomial bases over \(\mathcal R=\mathbb Z[v^{\pm1}]\) by writing \[
+ S_k=\sum_{i=\lceil k/2\rceil}^{2k}d_{ki} N_i.
+\] All \(d_{ki}\) are integral Laurent polynomials by monicity. The lower bound holds because \(N_{\lceil k/2\rceil}\) divides \(S_k\). By (3), \[
+ T_i=\sum_{k=\lceil i/2\rceil}^{2i} d_{ki}H_k\ \in\mathcal R. \tag{4}
+\] Indeed at \(u_{2s+1}\) every term with \(i>s\) vanishes, and the retained terms use only \(k\le 2s\).
+
+For every \(n\ge1\) and \(L\ge0\), change basis in the finite sum through \(k=\max(2L,n-1)\). Its coefficients through \(i=L\) are already exact by (4), so \[
+ J_n-\sum_{i=0}^L T_i N_i(u_n)\ \in\ N_{L+1}(u_n)\mathcal R. \tag{5}
+\] The products on the right either vanish or have order \(2(L+1)\) at \(v=1\), since \(u_a-u_b=v^{-a}(v^{a-b}-1)(v^{a+b}-1)\). This recovers all even colors as Laurent polynomials by uniqueness of Taylor series.
+
+\textbf{The test for \(V_K=1\).} Set \(b_0=0\) and successively form \[
+ b_i=\frac{b_{i-1}+T_i}{u_2-u_{2i+1}}\qquad(i\ge1).
+\] Then \(V_K=1\) if and only if all \(b_i\) belong to \(\mathcal R\). Indeed \(N_{L+1}(u_2)b_L=\sum_{i=1}^L T_iN_i(u_2)\) by induction. Equation (5) gives integrality if \(J_2=1\). Conversely integrality even at unboundedly many \(L\) forces \(J_2-1\) to have infinite vanishing order. For instance the first step requires \(u_2-u_3\) to divide \(T_1\). The corresponding primitive fifth roots are only the beginning of this condition.
+
+\Needspace{90pt}\subsection{4. Annular degree dichotomy}\label{annular-test-annular-degree-dichotomy}
+
+If the last nonzero \(H_k\) has index \(d\), then \(T_{2d}=H_d\) by (4) and \(T_i=0\) for \(i>2d\). Conversely suppose the \(T_i\) have finite support. Write \(G(Z)=\sum_i T_i N_i(Z)\). By (5), \(J_n=G(u_n)\) for every \(n\). Replacing \(v\) by \(-v\) fixes all \(J_n\) and all even-index \(u_{2s}\). Therefore the coefficients of \(G\) are fixed too, by agreement on infinitely many distinct nodes. On odd-index nodes this involution now gives \(G(u_{2s+1})=G(-u_{2s+1})\). So \(G\) is even. Expanding it as a polynomial in the \(S_k\) and using uniqueness by triangularity at \(u_n\) proves finite support of the \(H_k\). In particular all the annular degrees vanish exactly when the colored Jones polynomials of \(K\) are all one.
+
+For infinite support use \href{https://arxiv.org/pdf/1305.0602\#page=18}{Suzuki, Lemma 6.3}, \[
+ F_iT_i=\sum_{k=0}^i(-1)^k
+ \begin{bmatrix}2i+1\\k\end{bmatrix}
+ \mathcal F_K(V_{2i-2k})
+\] with symmetric quantum binomials. This sequence is \(q\)-holonomic by \href{https://arxiv.org/pdf/math/0309214\#page=8}{Garoufalidis and Lê, Theorem 1 and §§2.2--2.4}, using affine reindexing, products and finite summation. One can use \(v\) as base. A forward recurrence of order \(r\) for \(F_iT_i\) has nonzero leading coefficient for all sufficiently large indices, since a nonzero Laurent polynomial in \(v,v^i\) can vanish identically in \(v\) for only finitely many \(i\). Therefore \(r\) consecutive late zeros would force eventual vanishing. With infinite support, (2) gives \(2m-2(r-1)\le d_m\le2m\) for all sufficiently large \(m\).
+
+\textbf{Alexander bound.} Put \(\Delta_K(x)=D(x+x^{-1})\) with \(D(2)=1\). The \href{https://people.mpim-bonn.mpg.de/stavros/publications/printed/asymptotics_of_the_colored_jones_function_of_a_knot.pdf\#page=2}{Melvin--Morton--Rozansky limit, Garoufalidis and Lê, Theorems 1.2 and 1.5} gives \[
+ \sum_{i\ge0}T_i(1) y^i=\frac1{D((2+y)^2-2)}. \tag{6}
+\] To see this, let \(q=e^{h/n}\) and take \(n\) to infinity in (5) coefficientwise in \(h\). Through order \(2L+1\) the first \(L+1\) summands suffice. Their limits are \(T_i(1)(e^{h/2}+e^{-h/2}-2)^i\). The limit on the other side is \(1/\Delta_K(e^h)\). Substitute \(y=e^{h/2}+e^{-h/2}-2\), an injective substitution on power series, to get (6). If \(\deg D=g>0\), the reciprocal has a denominator of degree \(2g\) and constant term 1. It has infinite support and no block of \(2g\) consecutive zero coefficients by its constant-coefficient recurrence. Thus \[
+ 2m-2(2g-1)\ \le d_m\le 2m
+\] for every \(m\). Finite annular degree growth in the sense of bounded \(d_m\) requires \(\Delta_K=1\).
+
+\textbf{An exact criterion for trivial Alexander polynomial.} In fact \(\Delta_K=1\) if and only if \(T_i\) tends to zero in the \((v-1)\)-adic topology. The converse is immediate from (6), since an eventually zero sequence \(T_i(1)\) makes the reciprocal a polynomial. For necessity put \(q=e^s\), let \(y=Z-2\), and form \[
+ B(s,y)=\sum_{i\ge0} T_i(e^{s/2})N_i(2+y).
+\] In this expression the nodes defining \(N_i\) are evaluated at \(v=e^{s/2}\). Each factor has zero constant term in \((s,y)\), so the sum converges formally. Substitute \(s=h/n\) and \(y=e^{h/2}+e^{-h/2}-2\). By (5) the result is \(J_n(e^{h/n})\). At each fixed power of \(h\) this is polynomial in \(1/n\). Uniqueness of coefficients in the weak asymptotic expansion of \href{https://people.mpim-bonn.mpg.de/stavros/publications/printed/asymptotics_of_the_colored_jones_function_of_a_knot.pdf\#page=3}{Garoufalidis and Lê, Theorem 1.5} identifies \([s^r]B(s,y)\) after the substitution for \(y\) with \(P_{K,r}(e^h)\) when \(\Delta_K=1\). It is even in \(h\), hence a symmetric Laurent polynomial in \(e^h\), thus a polynomial in \((2+y)^2-2\). Consequently \([s^r]B\) is polynomial in \(y\) for every \(r\).
+
+Induct on \(r\). Terms involving derivatives of \(T_i\) of order less than \(r\) in this coefficient vanish for all sufficiently large \(i\) by induction. Subtract their finite polynomial contribution. What remains is \(\sum_i y^i [s^r]T_i(e^{s/2})\), again a polynomial. This proves eventual vanishing of each Taylor coefficient and the criterion.
+
+\Needspace{90pt}\subsection{5. Where a geometric argument is required}\label{annular-test-where-a-geometric-argument-is-required}
+
+Take formal Habiro data \(H_0=1,\ H_1=0,\ H_k=(q-1)^k\) for \(k\ge2\). They give \(J_2=1\) and satisfy every integral quotient condition above. They also give \(T_i(1)=0\) for every \(i>0\). At \(q=e^{h/n}\) each coefficient in the expansion in \(h/n\) involves only finitely many \(k\) and is a Laurent polynomial in \(e^h\), as required by the polynomial form of the loop expansion for \(\Delta=1\). This sequence is \(q\)-holonomic. The factor \(S_k(u_n)=\prod_{j=1}^k\{n-j\}\{n+j\}\) for \(k<n\) is a product of quantum factorial ratios. Multiplication by \((q-1)^k\) and summation over \(2\le k<n\) preserve holonomicity by the same closure properties as above. Thus its formal annular operator (1) has \(d_m=2m-O(1)\). Truncating the same example at any \(d\ge2\) instead gives terminal degree \(4d\).
+
+In fact the infinite example has \(d_m=2m\) in \textbf{every} color. For \(i\ge3\) the first possible term of (4) has \(k=\lceil i/2\rceil\). At \(v=1\) the expansion of \(S_k\) is that of \(y^k(4+y)^k\) in powers of \(y\). Thus \(d_{ki}(1)\) is \(1\) or \(4k\), so this term survives at order \(k\) and all others have higher order. For \(i=2\) the first contributing index \(k=2\) has \(d_{2,2}(1)=16\). For \(i=1\) equation (3) gives \(T_1 N_1(u_3)=(q-1)^2 S_2(u_3)\ne0\).
+
+No knot realization is asserted. In particular, even a proof of maximal annular degree in every color for all geometric Bing doubles of nontrivial companions would leave a distinct step. One would still have to explain why a geometric Bing operator of that degree must fail an integral quotient somewhere. This separates a question of geometric wrapping from a question about cancellations among different colors.

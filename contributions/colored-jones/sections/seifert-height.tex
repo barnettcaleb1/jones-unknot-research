@@ -1,0 +1,72 @@
+\papersection{The two-loop bound}{A surface bound from two loops}{seifert-height}
+\emph{Adding tubes can inflate the size of a Seifert matrix. The pole of its inverse pencil at zero is more informative. For an Alexander-trivial knot the length of a single Jordan chain bounds the degree of the full two-loop polynomial.}
+
+\Needspace{90pt}\subsection{1. The proposed bound}\label{seifert-height-the-proposed-bound}
+
+For a connected oriented Seifert surface \(S\) of genus \(g\) with matrix \(V\) in \(S^3\), put \[
+ J=V-V^{\mathsf T},\qquad L=J^{-1}V,\qquad
+ e(S)=\operatorname{rank}_{\mathbb Q} V-g .
+\] Write \(h(S)\) for the length of a longest Jordan block of \(L\) at zero, with value zero when there is none. This is the least \(i\ge0\) with \(\ker L^i=\ker L^{i+1}\). Changing basis conjugates \(L\). Transposing \(V\) replaces \(L\) by \(I-L\), which has the same Jordan data by the argument below.
+
+Write \(d\) for the largest exponent in the symmetric Alexander polynomial \(\Delta\) and \(D\) for the largest exponent in \(t_1\) of the \textbf{full} Ohtsuki two-loop polynomial \(\Theta_K\) after \(t_3=(t_1t_2)^{-1}\). Take \(D=0\) if it vanishes. Thus \(D\) refers to the numerator without Alexander denominators.
+
+\Needspace{58pt}\textbf{Theorem.} For every such \(S\), \[
+ \boxed{\quad D\le 2(d+h(S))\le 2\min\{g,e(S)+1\}.\quad}       \tag{1}
+\] The input is the surface formula of \href{https://msp.org/gt/2007/11-3/gt-v11-n3-p04-p.pdf\#page=57}{Ohtsuki, Proposition 4.1 and Lemma 4.2}. His \href{https://msp.org/gt/2007/11-3/gt-v11-n3-p04-p.pdf\#page=62}{Theorem 4.7 and proof, pp.~1418--1421} give \(D\le2g\). We change the support estimate in that proof. All sums over bands still run over the original surface. There is no claim that unused bands can be removed topologically.
+
+\href{https://math.berkeley.edu/~teichner/Papers/Alexander.pdf\#page=5}{Garoufalidis and Teichner, Proposition 2.3} give a three-generator obstruction for knots admitting \(e(S)=0\). The proposed estimate measures how far an arbitrary surface must be from that case. It applies even when the Alexander polynomial is nontrivial.
+
+\Needspace{90pt}\subsection{2. Where the length enters}\label{seifert-height-where-the-length-enters}
+
+The adjoint of \(L\) for \(J\) is \(I-L\) since \(L^{\mathsf T}J=-V^{\mathsf T}\). Hence the Jordan partitions at zero and one coincide. Since \[
+                t^g\Delta(t)=\det(tV-V^{\mathsf T})
+                        =\det(I+(t-1)L),
+\] the multiplicity of one, hence also of zero, is \(g-d\). There are \(2g-\operatorname{rank}V=g-e(S)\) blocks at zero. In the singular case this gives \[
+                 h(S)\le g-d,\qquad h(S)\le e(S)-d+1.
+\] In the nonsingular case \(d=e(S)=g\) and Ohtsuki's theorem suffices. The empty case follows from the unknot. Henceforth set \(m=d+h(S)\) and assume \(h(S)>0\), so \(d\le m-1\).
+
+The entries of the Laurent matrix \[
+                 B(t)=\Delta(t)(tV-V^{\mathsf T})^{-1}
+\] are supported in \([-m,m-1]\). Indeed they are cofactors times \(t^{-g}\). Inverting \(I+(t-1)L\) at zero gives a pole of order at most \(h(S)\), entirely on the generalized eigenspace at one. On a block \(I+N\) of length \(b\), the inverse is \[
+                  t^{-1}\sum_{j=0}^{b-1}((1-t)N/t)^j .
+\] Multiplication by \(\Delta\) loses at most \(d\) more powers. The other endpoint follows from \(B(t^{-1})=-t B(t)^{\mathsf T}\). This step uses the largest block, even when there are many blocks.
+
+\Needspace{90pt}\subsection{3. Checking the band formula}\label{seifert-height-checking-the-band-formula}
+
+Present the given surface as a disk and \(2g\) bands with the feet in symplectic pairs. Shrink the disk into a ball. The band cores outside it are the framed tangle in (27) of Ohtsuki. This uses the embedded surface itself, without adding or removing tubes. An abstract matrix in the same \(S\)-equivalence class need not be realized on this knot. Use the band basis of \href{https://msp.org/gt/2007/11-3/gt-v11-n3-p04-p.pdf\#page=57}{Ohtsuki, pp.~1413--1416}, with \(V=A+\bigoplus_i E_{12}\) and \(A\) symmetric. Set \(Z_{2i-1}=z_i,\ Z_{2i}=w_i\). The indices \(X\) range over all \(2g\) bands. To fix the transpose and the denominator in the contraction, put \[
+ s=t^{1/2},\qquad c=s-s^{-1},\qquad
+ U=\bigoplus_i\begin{pmatrix}0&s\\-s^{-1}&0\end{pmatrix},
+ \qquad R=cA+U=sV-s^{-1}V^{\mathsf T}.
+\] Use the negatively signed inverse in the proof of Lemma 4.2, directly \[
+ -\begin{pmatrix}A&I\\I&cU\end{pmatrix}^{-1}
+ =\begin{pmatrix}-cR^{-1}&-R^{-1}U\\-UR^{-1}&UR^{-1}A\end{pmatrix}.
+\] Multiply on the left using \(U^2=-I\) and \(AR^{-1}U=UR^{-1}A\), the latter from \(U=R-cA\). This calculation fixes our convention independently of any placement of transposes or exterior determinant factors in the printed formulas. The labels \(F\) are the entries after multiplying this matrix by \(\Delta\) \textbf{once}, since \(\Delta R^{-1}=sB\).
+
+Their supports satisfy \[
+\begin{array}{c|c}
+ \text{labels}&\text{interval}\\ \hline
+ XX&[-m,m]\\
+ zX&[1-m,m]\\
+ wX&[-m,m-1]\\
+ zz,\ ww&[1-m,m-1]\\
+ zw&[2-m,m]\\
+ wz&[-m,m-2].
+\end{array}                                                       \tag{2}
+\] Reversing an edge negates its exponents. For the first three rows use \(-(t-1)B\) and rows of \(-tB,B\). For the last three, \(A\) has odd columns of \(V\) and even columns of \(V^{\mathsf T}\). Thus \(zz,ww\) use off-diagonal entries of \(tBV,BV^{\mathsf T}\) up to sign. These coincide there by \[
+                         tBV=\Delta I+BV^{\mathsf T}.
+\] Their supports therefore lie in the intersection of the two intervals. Finally \[
+ F_{z_iw_j}=t(BV^{\mathsf T})_{2i,2j}
+           =t^2(BV)_{2i,2j}-t\Delta\,\delta_{ij}.
+\] The first expression bounds the top by \(m\), the second bounds the bottom by \(2-m\) since \(d\le m-1\). This covers the diagonal as well. Reversal gives the last row.
+
+\Needspace{90pt}\subsection{4. From individual edges to the polynomial}\label{seifert-height-from-individual-edges-to-the-polynomial}
+
+Here is how (2) enters \href{https://msp.org/gt/2007/11-3/gt-v11-n3-p04-p.pdf\#page=62}{the calculation of (28)}. A power of \(t\) on a diagram shifts an edge exponent by one with sign determined by orientation. Orient the edge from its first to its second end. The marks in the band terms can shift a first \(z\) by \(-1\) and a first \(w\) by \(+1\). At the second end the signs reverse. Each such shift is optional for this upper bound. There is no shift on an \(X\) end. Hence the mixed \(zX,wX\) rows cost at most one in their short direction. Equal letters \(zz,ww\) cost at most one in either direction. Opposite letters \(zw,wz\) cost up to two, respectively down or up. All resulting intervals stay in \([-m,m]\).
+
+More explicitly, \(\beta_1+\beta'_1\) uses unmarked contractions. The first three summands in \(12\beta_2\) are two-leg wheels. The third carries \(t-1\) on the two pre-existing edges. The remaining four-leg trees have a pre-existing central edge with exponents of absolute value at most one, including the two-index term with central \(t-1\). Expand sums of powers in the labels by linearity. The external marks follow the \(z,w\) rule above, including when both land on one edge. For clarity, take the \(i<j\) tree directly from \href{https://msp.org/gt/2007/11-3/gt-v11-n3-p04-p.pdf\#page=59}{p.~1415}. Its two marked ends are \(z_i,z_j\). Pairing the two \(z\) ends cancels the shifts on their edge and leaves the \(w\) ends unmarked. In the crossed pairing, orient both edges from the \(i\) side to the \(j\) side. The factors in their respective variables are \[
+               t^{-1}F_{z_iw_j}(t),\qquad t F_{w_i z_j}(t).
+\] The second mark is at the arriving end. This is also obtained by reversing the edge with \(t^{-1} F_{z_j w_i}(t)\). The \href{https://msp.org/gt/2007/11-3/gt-v11-n3-p04-p.pdf\#page=63}{display on p.~1419} appears to print two negative shifts. We use the original marked tree in the stated common orientation. Pairing on each side internally puts the central \(t-1\) at one, giving zero.
+
+In \(\beta_3+\beta'_3\) one contracts the two tripods, each unmarked or with one marked \(z\) or \(w\). A pairing internal to a tripod has a separating edge evaluated at one. A bare edge with label \(1,t^{\pm1}\) receives the numerator \(\Delta,t^{\pm1}\Delta\), also within the interval. In the language of the original proof, the possible overshoots \(t\Delta\) and \(t^2 F_{w_i z_i}\) on pp.~1419--1420 are harmless here. Their coefficients in degree \(m+1\) vanish separately. This is why the cancellation in Lemma 4.9 is unnecessary for singular \(V\).
+
+After clearing the three Alexander denominators each edge power lies in \([-m,m]\). The exponent of \(t_1\) after eliminating \(t_3\) is a difference of two such powers. Permutations and simultaneous inversion preserve the bound. This proves (1).

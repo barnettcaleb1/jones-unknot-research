@@ -1,0 +1,56 @@
+\papersection{Mutants and sharpness}{Sharp bounds and invisible differences}{seifert-examples}
+\emph{There are two different losses of information. The first correction at the ordinary expansion point can miss an arbitrarily long chain in the Seifert matrix. Even all colors together cannot determine the minimum length.}
+
+\Needspace{90pt}\subsection{1. The sharp range}\label{seifert-examples-the-sharp-range}
+
+Use the notation \(H,E,D,d\) of the \hyperref[note-seifert-height]{surface bound (\S\ref*{note-seifert-height})} and \hyperref[note-seifert-sum]{surface minima (\S\ref*{note-seifert-sum})}. If \(\Delta=1\) and \(K\) has a surface of genus \(g>0\) with \(D\ge2g-1\), then \[
+                  H(K)=g,\qquad E(K)=g-1 .
+\] Indeed, every surface has \(h\ge\lceil D/2\rceil\) and \(e\ge\lceil D/2\rceil-1\). On the given surface the zero eigenspace has algebraic multiplicity \(g\) and at least one block. Thus \(h\le g\) and \(e\le g-1\) there. In particular every genus-minimizing surface has a single block of length \(g\) at zero, and likewise at one.
+
+Consider the generalized Kinoshita--Terasaka and Conway knots, with the positive twist parameter fixed at one and the other parameter \(r\ge2\). Use \(r\) for Ohtsuki's \(n\), and the notation of \href{https://arxiv.org/pdf/math/0303225\#page=3}{Ozsváth--Szabó, Theorems 1.1--1.2 and the surrounding construction}. Both Alexander polynomials are one. The surfaces and the full degrees are given in \href{https://msp.org/gt/2007/11-3/gt-v11-n3-p04-p.pdf\#page=66}{Ohtsuki, Example 4.13 and Propositions 4.14--4.15}. The last two columns follow by the preceding argument.
+
+\[
+ \begin{array}{c|cc|cc}
+     &g&D&H&E\\\hline
+  KT_{r,1}&r&2r-1&r&r-1\\
+  C_{r,1}&2r-1&4r-2&2r-1&2r-2
+ \end{array}
+\]
+
+These are Conway mutants. Every reduced \(\mathfrak{sl}_2\) color is unchanged. In the four-point space with equal colors, decompose two adjacent strands into their multiplicity-free intermediate spins. The three mutation half-turns preserve each resulting basis vector. They can exchange its two identical vertices or reverse their two pairs of legs, giving two equal signs whose product is one. The intermediate spins are integers and have positive self-duality indicator. One can also see this in the unoriented bracket by rotating the planar fusion tree, including its symmetric projectors. For knots the zero framing agrees after mutation.
+
+\textbf{Conclusion.} At \emph{identical complete colored Jones data} both \(H\) and \(E\) can differ by an arbitrarily large amount across pairs. This uses no proposed correspondence at the negative expansion point. Neither row is asserted to have ordinary Jones polynomial one.
+
+\Needspace{90pt}\subsection{2. An example visible at the ordinary expansion point}\label{seifert-examples-an-example-visible-at-the-ordinary-expansion-point}
+
+Use the first specialization of the full numerator \[
+                       P(Y)=\Theta_K(Y,Y^{-1},1).
+\] Its largest exponent is at most \(D\) by symmetry, taking the second independent variable to be one. Equivalently it is the reduced two-loop polynomial multiplied by \(Y+Y^{-1}-2\) in \href{https://msp.org/gt/2007/11-3/gt-v11-n3-p04-p.pdf\#page=8}{Ohtsuki's convention, p.~1364}.
+
+For the three-strand pretzel \(K=P(-3,5,7)\), \href{https://msp.org/gt/2007/11-3/gt-v11-n3-p04-p.pdf\#page=38}{Ohtsuki, Example 3.6} gives \(\Delta=1\) and reduced polynomial \(2(Y+Y^{-1}+4)\), up to the sign of the mirror. Here \(-15-21+35+1=0\) and \(-3+5+7-105=-96\). Its pretzel surface has genus one. For the \((p,1)\) cable, \(p\ge1\), the Alexander polynomial stays one and the full two-loop polynomial just acquires the substitution \(t_i\mapsto t_i^p\), by \href{https://arxiv.org/pdf/math/0310216\#page=11}{Ohtsuki's cabling theorem, preprint Theorem 3.1}. The torus term is the unknot and the Alexander derivative is zero. So the first specialization alone has largest exponent \(2p\). The parallel surface has genus \(p\). Consequently \[
+             H(K_{p,1})=p,\qquad E(K_{p,1})=p-1.
+\] This realizes equality in the cabling bound. Compare connected sums, which can grow the rank excess without increasing the longest required block.
+
+\Needspace{90pt}\subsection{3. A limitation that persists at every finite order}\label{seifert-examples-a-limitation-that-persists-at-every-finite-order}
+
+There are actual knots with \(\Delta=1\) and \textbf{the entire two-loop polynomial zero} at every prescribed radius \(M\ge2\). Indeed take \(D_M\) to be \(KT_{M,1}\) summed with its reverse mirror. The full polynomial cancels by \href{https://math.berkeley.edu/~teichner/Papers/Alexander.pdf\#page=4}{Garoufalidis--Teichner, §2}. The maximum law gives \(H(D_M)=M\). Each color is a product \(f(q)f(q^{-1})\), so every color is reciprocal. These examples are smoothly slice. Delete a trivial short arc to express the original knot as the closure of a proper arc in a ball. Its product with an interval is an embedded disk in the product four-ball, after rounding corners. Its boundary is the indicated sum since the two end balls have opposite boundary orientations. Thus even in the smooth concordance class of the unknot the radius is unbounded.
+
+Fix \(N\). There is a constant \(b_N\) such that for each integer \(M>\max\{b_N,1\}\) two connected sums of such knots \(K_+,K_-\) satisfy \[
+ \begin{aligned}
+    H(K_+)&= M,\qquad H(K_-)\le b_N,\\
+    J_n(K_+;q)&\equiv J_n(K_-;q)
+                \pmod{(q^2-1)^{N+1}}\qquad\text{for every } n\ge1.
+ \end{aligned}
+\] They can also agree on \textbf{every} ordinary finite-type invariant through order \(N\), with values in any abelian group. This result is independent of the proposed interpretation of \(B\). It compares all derivatives in the specified orders at both signs, in every color at once.
+
+\Needspace{58pt}\textbf{Proof.} Let \(\mathcal C\) be the monoid generated by the \(D_i\) for \(i\ge2\) under connected sum. All terms, including the empty sum, have \(\Delta=1\) and \(\Theta=0\). We combine two finite generation observations.
+
+First take the free abelian group on knot types, with multiplication induced by connected sum. Quotient by the subgroup of alternating resolutions of knots with \(N+1\) double points. This is an ideal and the quotient is a finitely generated abelian group under addition. Indeed at each order \(j\le N\) the alternating resolutions modulo the next order are generated by one representative for each of the finitely many chord diagrams on \(j\) chords. Crossings away from the prescribed vertices can be changed freely in that quotient. To see that these suffice, identify small oriented neighborhoods of corresponding vertices. The intervening arcs can be homotoped relative to their endpoints in the complement of those balls, which is simply connected. A generic homotopy crosses strands at isolated times, adding one double point. This proves finite generation by descending through the orders, including order zero.
+
+Let \(I\) be the augmentation ideal in the quotient. It has \(I^{N+1}=0\), since a knot minus the unknot is a sum of single crossing differences, and products use disjoint crossing sets. Knot classes belong to the abelian unit group \(1+I\). It is finitely generated because the successive quotients of \(1+I^j\) embed into the additive groups \(I^j/I^{j+1}\). Agreement of knot classes gives the asserted finite-type equalities by the definition using alternating resolutions.
+
+Second, the color tests land in a finitely generated abelian group too. At \(q=\pm1\) every color of a knot with \(\Delta=1\) is one, by the \hyperref[note-global-constraint]{Habiro specializations at orders one and two (\S\ref*{note-global-constraint})}. Truncating each expansion at \(q=\pm(1+x)\) thus gives a unit in \(1+x\mathbb Z[x]/(x^{N+1})\), again finitely generated by the filtration argument. It suffices to record only \(N+1\) positive dimensions of each parity. Indeed put \(x=e^h-1\). In the integral expansion each factor \(Y_n-Y_i\) is of order at least two when the center is positive or when \(n,i\) have the same parity. Thus products with more than \(2N+2\) factors are invisible, and the coefficient of \(h^j\) is a polynomial in \(n\) of degree at most \(j\) on each parity, using \(Y_n=(\pm1)^n 2\cosh(nh)\). Terms with \(i=n\) vanish identically so the same truncation works even in small dimensions. Interpolation suffices. Divisibility at the two signs combines by the coprime monic factors over the rationals and integral monic division.
+
+Map \(\mathcal C\) into the product of these finitely generated abelian groups. Reduced knot colors multiply under connected sum. The subgroup generated by the image is generated by the images of finitely many knots \(B_i\) in \(\mathcal C\). Let \(b_N=\max_i H(B_i)\), including the unknot in the list. Take \(K=D_M\). Express its image as an integral combination of these generators. Move negative terms across the equality, implementing each side with actual connected sums. One side contains \(K\), the other uses only the \(B_i\). The maximum law in \hyperref[note-seifert-sum]{the cutting argument (\S\ref*{note-seifert-sum})} proves the two bounds, independently of all multiplicities.
+
+The argument gives neither a fixed comparison knot nor agreement with the unknot at this finite order. The summands used here are composite. Its force comes from one bound independent of \(M\) even though the common finite data may vary.

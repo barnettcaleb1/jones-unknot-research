@@ -1,0 +1,269 @@
+% Build with pdfLaTeX twice. No external figures or bibliography required.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,amsmath,newpxmath,microtype,booktabs,tikz,fancyhdr}
+\usepackage[scaled=.89]{inconsolata}
+\usepackage[scale=.95]{sourcesanspro}
+\definecolor{sea}{HTML}{006460}
+\definecolor{ink}{HTML}{183144}
+\definecolor{rust}{HTML}{934222}
+\usepackage[colorlinks,allcolors=sea,pdfauthor={Caleb Barnett},
+ pdftitle={A 43-crossing counterexample in the random knot model}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}Random knot diagrams}
+\fancyhead[R]{\small\sffamily Caleb Barnett}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research note \enspace / \enspace December 2026}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\parthead}[2]{\par{\Large\sffamily\bfseries\color{ink}%
+ \textcolor{sea}{#1}\quad #2}\par\medskip}
+\newcommand{\result}[1]{\textsf{\bfseries\textcolor{sea}{#1}}}
+\newcommand{\uri}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\U}{\mathcal U}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\color{sea}KNOT THEORY\quad / \quad RANDOM DIAGRAMS}\par\medskip
+{\fontsize{24}{26}\selectfont\sffamily\bfseries\color{ink}
+A 43-crossing counterexample\\in the random knot model\par}
+\medskip
+{\large Caleb Barnett}\quad\href{https://barnettcaleb1.github.io}{\textsf{barnettcaleb1.github.io}}
+\par\medskip
+\result{Abstract.}
+On a fixed knot shadow, choose each overstrand independently and uniformly.
+Ducharme and Peters proposed that the free $(2,n)$ diagram maximizes the
+probability of the unknot among minimal free diagrams with $n+2$ crossings.
+At $n=41$, two three-crossing shadows separated by nested curls give
+a strictly larger probability. The key is that a crossing can be nugatory
+without bounding a loop of length one. A Lean companion proves the
+comparison for two explicit diagram expressions.
+
+\bigskip
+\parthead{1}{The comparison}
+A \emph{shadow} is the image of an immersed circle in the plane with only
+ordinary transverse double points. Its $N$ vertices have $2^N$ assignments
+of crossing information. Let $\U(S)$ count the assignments on $S$ which
+give unknots. Different assignments count separately, even when
+they give the same knot.
+
+A shadow is \emph{minimal} in the sense of \cite[Definitions 3.3--3.4]{DP}
+if it has no loop of length one. Equivalently, in the cyclic list of crossing
+visits no letter occurs twice consecutively. Indeed, the intervening edge
+would start and end at the same vertex. This definition allows separating
+vertices when each side contains a crossing.
+
+\result{Theorem.} Let $T$ be the free $(2,41)$ diagram of
+\cite[Figure 11, left]{DP}. There is a minimal shadow $R$ with the same
+number of crossings such that
+\[
+  \U(T)\ \le\ 2^{42}+2\binom{41}{20}
+       \ <\ 6^2\,2^{37}\ \le\ \U(R).
+\]
+This refutes Conjecture 5.8 on p.~651 of the journal article
+\cite{DP} (Conjecture 5.6 in the second preprint version).
+
+The two bounds as probabilities are approximately $56.119\%$ and exactly
+$56.25\%$. Neither exceeds the $75\%$ bound discussed separately in
+\cite[Consequence 5.9]{DP}. The example is composite. It leaves open what
+happens if one restricts the maximization to prime shadows. We make no
+claim that 43 is the first crossing number at which the proposed maximum
+fails.
+
+\newpage
+\parthead{2}{Nesting a crossing around a summand}
+Draw a strand from the top of a rectangle to its bottom. A long trefoil
+shadow $C$ is the three-crossing two-strand braid with its right endpoints
+joined around the right side. Its left endpoints are free. Its visit word
+is $ABCABC$.
+
+For a long diagram $D$, form $W(D)$ by putting $D$ on the returning part
+of a single curl. The first visit to the crossing $X$ takes the strand into
+$D$ and the second visit takes it out. Thus $W$ inserts an $X$ at either
+end of the visit word of $D$. Use a fresh crossing at each insertion.
+The following drawings specify all the connections. Each shaded box is
+expanded before assigning crossing information.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.87pt,draw=ink,
+ box/.style={fill=sea!7,draw=sea,rounded corners=2pt},text=ink]
+\begin{scope}[xshift=6mm]
+\draw (0,2.95)--(0,2.45) (0,.55)--(0,.05);
+\draw (.94,2.45)..controls(.94,3.13)and(1.66,3.13)..(1.66,2.45)
+ --(1.66,.55)..controls(1.66,-.13)and(.94,-.13)..(.94,.55);
+\foreach \y in {2.45,1.8167,1.1834}{
+\draw (0,\y)..controls(0,\y-.22)and(.94,\y-.4133)..(.94,\y-.6333);
+\draw (.94,\y)..controls(.94,\y-.22)and(0,\y-.4133)..(0,\y-.6333);}
+\node at (.8,-.43) {$C$};
+\end{scope}
+\begin{scope}[xshift=4.5cm]
+\draw (0,2.95) --(0,2.68) .. controls (0,2.37)and(1,2.12)..(1,1.87)
+  (1,1.87)--(1,1.58) (1,.76) --(1,.55) ..controls(1,-.08)and(1.97,-.08)..(1.97,.55)
+ --(1.97,2.68)..controls(1.97,3.26)and(1,3.26)..(1,2.68)
+ ..controls(1,2.37)and(0,2.12)..(0,1.87)--(0,.05);
+\draw[box] (.54,.76) rectangle (1.46,1.58);
+\node at (1,1.17) {$D$};
+\node[above,text=rust] at (.5,2.40) {\small $X$};
+\node at (.98,-.43) {$W(D)$};
+\end{scope}
+\begin{scope}[xshift=10.1cm]
+\draw (0,2.61)--(0,2.25) (0,1.57)--(0,1.18) (0,.48)--(0,.16)
+ ..controls(0,-.14)and(-1.92,-.14)..(-1.92,.32)
+ --(-1.92,2.63)..controls(-1.92,3.13)and(0,3.13)..(0,2.61);
+\draw[box] (-.6,1.57) rectangle (.6,2.25);
+\draw[box] (-1.16,.48) rectangle (1.16,1.18);
+\node at (0,1.91) {$C$};
+\node at (0,.83) {$W^{37}(C')$};
+\node at (-.35,-.43) {$R$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Stack $C$ above $W^{37}(C')$ for a second copy $C'$ and close on the
+left. The result $R$ is a single immersed circle with cyclic word
+\[
+  ABCABC\ X_1\cdots X_{37}\ DEFDEF\ X_{37}\cdots X_1.
+\]
+In particular $X_{37}$ has the entire second trefoil between its visits,
+and $X_1$ has the first trefoil on its other side. No adjacent pair
+coincides, including the last and first letters. Thus $R$ is minimal.
+
+\result{Lower bound.} On each trefoil choose a triple of signs containing
+both signs. Somewhere in the triple two consecutive signs differ. A second
+Reidemeister move cancels that pair, and a first move removes the remaining
+curl. This reduces each long trefoil to a strand relative to its endpoints.
+After reducing $C'$, remove the nested curls, starting with $X_{37}$.
+Both signs of each curl work. Reducing $C$ now leaves a circle.
+Consequently
+\[
+              \U(R)\ge 6\cdot 6\cdot 2^{37}=4\,947\,802\,324\,992.
+\]
+The connected-sum probability law is already in \cite[Theorem 3.6]{DP}.
+The point here is where to place the removable crossings so that the
+initial minimality test sees none of them as length-one loops.
+
+\newpage
+\parthead{3}{An upper bound from a single coloring}
+The twist count is known \cite[Theorem 5]{H}, \cite[Theorem 5.7]{DP}.
+We derive the needed direction independently to specify the precise
+test formalized in Lean.
+
+Read a diagram downwards. A cup inserts two adjacent slots and a cap
+joins two adjacent slots. Start with one strand, create a cup to its
+left, run the $41$ crossings of box $B$ on slots $2,3$, then run the
+two crossings of box $A$ on slots $1,2$. Cap slots $2,3$ and close
+the remaining strand to the input outside on the left.
+
+\result{Identification of the drawing.}
+Name the ports of each braid box $\mathrm{TL},\mathrm{TR},\mathrm{BR},\mathrm{BL}$
+clockwise starting at top left. The initial cup, middle strand, cap and exterior arc give respectively
+\[
+ A_{\rm TL}B_{\rm TL},\qquad A_{\rm TR}B_{\rm BL},\qquad
+ A_{\rm BR}B_{\rm BR},\qquad A_{\rm BL}B_{\rm TR}.
+\]
+Turn $A$ by $180^\circ$ and $B$ clockwise by $90^\circ$, arranging
+$A$ above $B$. In the new names the first two connections are the
+right and left inner arcs, joining the bottom of $A$ to the top of $B$.
+The last two go around the left and right sides from the top of $A$ to
+the bottom of $B$. This gives the twist drawing of \cite[Figure 11]{DP}.
+The single traversal reads
+$B_1\cdots B_{41} A_1 A_2 B_{41}\cdots B_1 A_1 A_2$,
+which also checks minimality.
+
+\result{Coloring.} In a Fox coloring modulo $m$, twice the overstrand
+color equals the sum of the understrand colors. A crossing of sign
+$\epsilon=\pm1$, where $+1$ means the incoming left strand is over,
+acts on two colors by
+\[
+              (x,y)\longmapsto (x,y)+\epsilon(x-y)(1,1).
+\]
+The difference is unchanged, so the displacements add along a box.
+Let $N=2k-41$ when $k$ signs of $B$ are positive. Write the two signs
+of $A$ as $-s_1,-s_2$. Starting with input zero and cup color one gives
+\[
+ (1,1,0)\longmapsto(1,1+N,N)\longmapsto(D,D+N,N),
+ \qquad D=1+(s_1+s_2)N.
+\]
+The integer $D$ is odd. If $|D|>1$, reduce modulo $|D|$.
+The cap colors agree, the output is zero and the interior color one
+survives. This is a nonconstant coloring of the closure. An unknot
+has only constant colorings for every modulus \cite[Lemma 2.2(a)]{P}.
+
+\result{Count.} We need $|D|=1$. Opposite $s_i$ allow all $2^{41}$
+choices in $B$. For two equal $s_i$ the odd integer $N$ must be
+$-s_1$, allowing either $k=20$ or $k=21$ according to the sign. Hence
+\[
+         \U(T)\le 2^{42}+2\binom{41}{20}=4\,936\,304\,385\,544 .
+\]
+The difference of the bounds is $11\,497\,939\,448$, proving the theorem.
+
+\newpage
+\parthead{4}{What the proof assistant checks}
+The library uses diagrams built from a wire, a cup, a cap, a signed crossing,
+stacking and horizontal juxtaposition. Erasing the signs keeps the entire
+composition tree. A resolution is a member of the fiber of this erasure.
+The sample space therefore remembers two distinct assignments even when
+a diagram symmetry interchanges them.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.63\linewidth}@{}}
+\toprule
+\textsf{Lean module} & \textsf{Role in the comparison}\\
+\midrule
+\texttt{Jones.Diagram} & Local moves in context and preservation of Fox
+colorings, including nonzero colors in the interior.\\[3pt]
+\texttt{Jones.Walk} & Connect slot ports, consume each edge once, and test
+successive visits cyclically.\\[3pt]
+\texttt{Shadow.Counts} & Bound the sizes of the two subsets by binomial
+layers.\\[3pt]
+\texttt{Shadow.Twist} & Produce the modular coloring from the signed word.\\[3pt]
+\texttt{Shadow.Rival} & Reduce both mixed triples and all nested curls.\\[3pt]
+\texttt{Shadow.Assignments} & Prove bijections onto the full resolution sets.\\[3pt]
+\texttt{Shadow.Extreme} & Check the two unsigned traversals and combine the
+bounds.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last five module names have the common prefix \texttt{Jones.}
+The declarations below live in the \texttt{Shadow} namespace.
+
+\result{Closed formal statement.}
+\texttt{diagram\_counterexample} checks the two minimality tests,
+the two cardinalities $2^{43}$ and failure of the extremal assertion for
+equivalence to a wire under the specified diagram moves.
+Only the two unsigned traversals require direct evaluation of the drawings.
+
+\result{Topological application.}
+\texttt{comparison\_of\_bounds} applies to any predicate on diagrams with
+the two implications used above. For the unknot predicate the reductions
+in Section 2 preserve the closure by local isotopies. The colorings in
+Section 3 rule out the unknot by Fox invariance. Lean's predicate also
+permits modulus zero, interpreted as integer colors. A nonconstant integer
+coloring stays nonconstant after reduction modulo some integer greater
+than one. These interpretations and identification with the published
+drawing are paper arguments. Completeness of the move system is unnecessary.
+
+\small
+\result{Provenance.} This companion to the random-crossings section of
+\emph{What the colored Jones sequence remembers} was developed with
+OpenAI Codex. Checks are internal. Priority has not been established and there
+has been no external review. The comparison leaves Jones unknot detection open.
+
+\begin{thebibliography}{3}\small
+\bibitem{DP} A. Ducharme and E. Peters.
+\href{https://doi.org/10.2140/involve.2020.13.633}{Combinatorial random knots}.
+\emph{Involve} \textbf{13} (2020), 633--654. See also
+\uri{1912.06286v2}{arXiv:1912.06286v2}.
+\bibitem{H} A. Henrich, R. Hoberg, S. Jablan, L. Johnson, E. Minten and L. Radovi\'c.
+\uri{1210.6934}{The theory of pseudoknots}.
+\emph{J. Knot Theory Ramifications} \textbf{22} (2013), 1350032.
+\bibitem{P} J. H. Przytycki.
+\uri{math/0608172}{3-coloring and other elementary invariants of knots}.
+\emph{Banach Center Publ.} \textbf{42} (1998), 275--295.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,155 @@
+\papersection{Prime factors of cyclotomic norms}{Prescribing divisors of whole cyclotomic norms}{split-norm}
+Suppose we try to control the logarithmic growth of the third color by comparing its values at all conjugates of an ordinary Jones evaluation. At a split prime even the valuations of the products over \textbf{whole} Galois orbits can vary independently for knots with exactly equal ordinary polynomials. The proof gives a uniform version of the three-strand interpolation argument at moving cyclotomic points.
+
+\Needspace{90pt}\subsection{1. Statements}\label{split-norm-statements}
+
+For a prime \(r\) put \[
+ N_r(K)=\prod_{\operatorname{ord}(\zeta)=r} J_3(K;\zeta).
+\] This is a nonzero integer. The values are conjugate algebraic integers and divisibility by \(\Phi_r\) would contradict \(J_3(K;1)=1\) since \(\Phi_r(1)=r\). The number \(\log|N_r|/(r-1)\) is the average of the logarithm of the absolute value over these points.
+
+There is an absolute \(r_0\) with the following properties. Use any finite list of distinct prime pairs \((r,p)\) with \(r>r_0\) and \(p\equiv1\bmod r\). Both coordinates may repeat separately.
+
+\textbf{Norm theorem.} At each pair prescribe independently two nonnegative integers \(b^+_{r,p},b^-_{r,p}\). There are two knots \(K_+,K_-\), closures of three-braids of exponent sum two, with \[
+  V_{K_+}=V_{K_-} \quad\text{in }\mathbb Z[q^{\pm1}],\qquad
+  \nu_p(N_r(K_\pm))=b^\pm_{r,p}
+\] simultaneously. Here \(\nu_p\) is the ordinary integer valuation. In particular each knot can have primes in its third-color norms absent from the other knot's corresponding norms.
+
+\textbf{Interpolation theorem.} For a single such three-braid knot we may instead prescribe \(J_3\) arbitrarily in each entire ring \[
+        (\mathbb Z/p^e)[q,q^{-1}]/(\Phi_r(q)^h),\qquad e,h\ge1,
+\] simultaneously, with the exponents chosen separately. In both theorems we may also require the knots to agree with the unknot on any finite list of ordinary Jones evaluations in finite commutative rings at units, and on every finite-type invariant below a specified degree.
+
+The common ordinary polynomial in the norm theorem is allowed to vary with the prescription. There are only finitely many closed three-braid knot types at any fixed ordinary polynomial by \href{https://arxiv.org/pdf/math/0606435v2\#page=18}{Stoimenow, Corollary 4.7}. The rational interpolation results in \hyperref[note-joint-trace]{the three-site calculation (\S\ref*{note-joint-trace})} and \hyperref[note-joint-jetring]{the power argument (\S\ref*{note-joint-jetring})} use fixed rational arguments with prime exceptions depending on them. Here every primitive point at a level must work in the same characteristic, with no exceptional split primes above the threshold. We prove the uniform image statement directly.
+
+\Needspace{90pt}\subsection{2. The change of channels}\label{split-norm-the-change-of-channels}
+
+Use the framed conventions of \hyperref[note-joint-trace]{the three-site calculation (\S\ref*{note-joint-trace})}. Put \(q=A^{-4}\), \(x=\sigma_1^2\), \(y=\sigma_2^2\), and \(\pi=\sigma_1\sigma_2\). Use the free word group \(F\) on \(x,y\). At dimension three the unique multiplicity-three block is the spin-one summand in the triple tensor product. Equivalently take invariants of four spins one. After bending two strands this is the endomorphism space of the product of two spins one. Use the three channel projectors \(P_i\) for \(i=0,1,2\) as a basis. The \(x\) eigenvalues are \[
+                A^{-16},\ A^{-8},\ A^8 .
+\] For \(y\) use the same diagonalization in the basis rotated by a quarter turn \(C\). The following details ensure that reduction is legitimate uniformly in \(r,p\).
+
+Put \(d=q+1+q^{-1}\), \(f=d^2-d-1\) and \((d_0,d_1,d_2)=(1,d,f)\). The half turn fixes each projector. Indeed it fixes the identity, turnback and positive crossing of the two colored strands, which span at the generic parameter by their channel eigenvalues. Thus \(C^2=I\). Its trace is one, since it is constant and at \(A=1\) the three classical contraction tensors on four copies of the three-dimensional orthogonal representation are a basis, two interchanged and one fixed. Independence there follows by assigning equal orthogonal basis vectors within each of two pairs, different between pairs. The projectors specialize regularly by the fusion calculation at one.
+
+Rotating the turnback divided by \(d\) gives the identity divided by \(d\), so \(C_{i0}=1/d\). The trace pairing is diagonal with entries \(d_i\) since the projectors are orthogonal idempotents with these traces. Rotation preserves this pairing by simultaneous rotation of the two diagrams in the gluing, using half-turn invariance. Hence \(C_{0j}=d_j/d\). Since \(C-I\) has rank one, \[
+       C_{ij}=\delta_{ij}+\frac{C_{i0}C_{0j}}{C_{00}-1}
+                      \qquad(i,j>0).
+\] The two remaining diagonal entries are \((2-d)/(1-d)\) and \(-1/(d(1-d))\). At a primitive \(r\)-th root in characteristic \(p\) with \(r>13\), all entries are defined and nonzero. Indeed zeros of \(d,d-1,d-2,f\) at nonzero arguments have orders at most six.
+
+One can use these rational formulas directly. The individual crossings on the first pair are diagonal with ribbon eigenvalues \(q^2,-q,q^{-1}\), and on the second pair one conjugates by \(C\). The inverse argument changes each crossing to its inverse and leaves the channel basis formulas for \(C\) and the trace form unchanged. Thus the trace of a word at \(q^{-1}\) equals the trace of its \textbf{matrix inverse} at \(q\), by taking the adjoint for this bilinear form to reverse the order. For the smaller summands one can use the projected matching modules in \hyperref[note-power-three]{the three-strand test (\S\ref*{note-power-three})}, subsection 3. The dimensions other than three are one, two and one. For the ordinary finite-ring actions use subsection 2 there, with block sizes at most two and its treatment at singular parameters. The closure weights in the spin-one formula are regular here, with weight one on the distinguished block before writhe correction. All these formulas can first be read generically and then specialized, using a fourth root for \(A\) in the cyclic group of order \(r\) and lifting it at higher precision.
+
+\Needspace{90pt}\subsection{3. A uniform residual image}\label{split-norm-a-uniform-residual-image}
+
+Fix one primitive \(r\)-th root in \(\mathbb F_p\). Normalize the two generator matrices to determinant one by scalars in the group of \(r\)-th roots, possible since \(r>3\). Call the image \(\Gamma\subset\mathrm{SL}_3(\mathbb F_p)\), with generators \(X,Y\). The scalars disappear on the commutator subgroup.
+
+The adjoint action on \(\mathfrak{sl}_3\) is absolutely irreducible. In either eigenbasis the off-diagonal weights are the six distinct values \(q^{\pm2},q^{\pm4},q^{\pm6}\). A matrix diagonal in both bases is scalar since \(C\) has no zero entry. Thus a nonzero invariant subspace contains an off-diagonal matrix unit in one basis by interpolation on one generator. Its matrix in the other basis has every entry nonzero since \(C^{-1}=C\). Interpolating in turn gives all off-diagonal units in each basis. The trace orthogonal complement is then diagonal in both bases and traceless, hence zero.
+
+We claim that \(p\) divides \(|\Gamma|\). Suppose otherwise. The inclusion of this finite group lifts to a representation over \(\mathbb Z_p\). For clarity, given a lift modulo \(p^k\), lift the individual matrices arbitrarily modulo \(p^{k+1}\). Write their multiplication errors as \[
+  M_g M_h M_{gh}^{-1}= I+p^k E(g,h) .
+\] Associativity gives \(E(g,h)+E(gh,l)=g\cdot E(h,l)+E(g,hl)\) in the residue field, with conjugation action. Average over \(l\) and put \(B(g)\) equal to the average of \(E(g,l)\). Left multiplication of \(M_g\) by \(I-p^k B(g)\) corrects the error. Iteration proves the lift.
+
+The adjoint representation of the lift remains irreducible over \(\mathbb C\) after embedding the field generated by the finitely many entries. Such a characteristic-zero field embeds by first choosing images of a transcendence basis. Indeed averaging over the group on the endomorphisms of \(\mathfrak{sl}_3\) is an idempotent over \(\mathbb Z_p\) whose residual rank is one by absolute irreducibility. Its rank is unchanged since its image and kernel are complementary free summands. Over \(\mathbb C\) this says the commuting endomorphisms are only scalars. Average a Hermitian metric to make the group unitary, so this forces irreducibility.
+
+There is a nonscalar lifted matrix at operator distance at most \(6\pi/r\) from a unit scalar. Indeed \(X\) has order \(r\), with eigenvalues proportional to \(1,q^{-2},q^{-6}\). The eigenvalues of its lift are the unique lifts of these roots since \(p\nmid r\) and the roots are distinct. Some power therefore has ratios \(1,e^{2\pi i/r},e^{6\pi i/r}\) over \(\mathbb C\). Choose a nonscalar matrix \(g\) of least distance \(\delta\) from the unit scalars in the finite image. For large \(r\) we have \(0<\delta<1/2\). For every conjugate \(h\), \[
+   \|ghg^{-1}h^{-1}-I\|=\|gh-hg\|\le2\delta^2,
+\] by subtracting scalars from \(g,h\) before forming the difference. The commutator is scalar by minimality, hence identity by its determinant and the distance bound. Thus all conjugates of \(g\) commute. Simultaneously diagonalizing them gives a nonzero proper invariant space spanned by their traceless parts, a contradiction.
+
+Take a nonidentity element of order \(p\). It is unipotent. Its logarithm \(Z\) uses only degrees one and two, is traceless, and is nonzero. Choose eight conjugates \(Z_i\) spanning \(\mathfrak{sl}_3\) by irreducibility. The product of \(I+t_i Z_i+t_i^2 Z_i^2/2\) lies in the group for all \(t_i\in\mathbb F_p\), by integer powering. Its differential at zero spans the tangent space, so choose eight entry coordinates with invertible derivative. Substitution into these coordinates is injective on polynomials, by taking the first nonzero homogeneous term at the image of zero. Monomials of individual exponents at most \(\lfloor(p-1)/16\rfloor\) in the eight outputs pull back to polynomials of degree below \(p\) in each input and so remain independent as functions. This gives at least \((1+\lfloor(p-1)/16\rfloor)^8\) group elements. As \(|\mathrm{SL}_3(\mathbb F_p)|<p^8\), the index is bounded absolutely. For sufficiently large \(p\) each elementary transvection, of order \(p\), acts trivially on the cosets. These generate the group, so \(\Gamma=\mathrm{SL}_3(\mathbb F_p)\).
+
+\Needspace{90pt}\subsection{4. All conjugates and all local orders}\label{split-norm-all-conjugates-and-all-local-orders}
+
+At a fixed \(p\), work at every requested level \(r\) and one representative of every pair of reciprocal primitive roots. These residual images are jointly the full product. To see this, apply the \hyperref[note-joint-jetring]{separation argument (\S\ref*{note-joint-jetring})}, subsection 2. For any two different representatives, the first generator has an eigenvalue in its adjoint action absent from the other. For different levels compare orders. At the same level multiplication by a unit modulo \(r\) preserving the set \(\{\pm1,\pm2,\pm3\}\) must be by \(\pm1\), as one sees by testing the images of one and two for \(r>13\). In the argument with a common quotient, use an elementary transvection for any such missing eigenvalue. It survives a proper normal kernel, and lifting it through a central kernel on the other side would force that same eigenvalue there.
+
+Here are the details of the lift to the interpolation rings. For each \(r\) take the lifts \(\xi\) of the primitive roots to \(\mathbb Z/p^e\) by the simple-root equation \(\xi^r=1\). These split \(\Phi_r\), with differences units. By the Chinese remainder theorem its \(h\)-th power gives the product of copies of \[
+          R=(\mathbb Z/p^e)[z]/(z^h)
+\] with \(q=\xi(1+z)\) on one member of each pair. Use \(q^{-1}=\xi^{-1}(1+z)^{-1}\) on its partner, another valid coordinate since the linear term is a unit. Normalize determinants on the representative factors by lifting the residue scalars, using invertibility of three. The inverse partners will be read by the trace-of-inverse formula.
+
+At fixed \(p\) we may take common \(e,h\) by increasing them first. The matrix image on the representatives is the full product of \(\mathrm{SL}_3(R)\). Use \hyperref[note-joint-jetring]{the two-direction lift (\S\ref*{note-joint-jetring})}, subsection 3. In the first layer of \((p,z)\), the pure \(p\) directions are obtained by \(p\)-th powers of lifts of individual transvections. For the \(z\) directions raise the first generator to the power \(p-1\) and subtract the \(p\) directions. Its residual value is now identity and its \(z\) coefficient is a traceless diagonal with nonzero differences since the original eigenvalue ratios are \(q^{\pm2},q^{\pm4},q^{\pm6}\). Conjugate and subtract using the full residual product to get all traceless matrices in each factor separately. Higher layers follow by the matrix commutator calculation there.
+
+Across different primes the products remain independent and we can simultaneously keep every specified smaller action at identity, as in \hyperref[note-joint-trace]{the arbitrary precision argument (\S\ref*{note-joint-trace})}, subsection 7. Indeed, after removal of solvable kernels any nontrivial quotient of the new perfect product retains a nonabelian \(p\)-subgroup. This is impossible in a subquotient of the other-characteristic earlier factors or of the smaller matrix actions, by \hyperref[note-joint-context]{the small-action lemma (\S\ref*{note-joint-context})}. We may use words in any \(\gamma_D F\) for \(D\ge2\) by perfectness. In particular we fix all smaller blocks of color three at both arguments as well as both ordinary blocks at every listed test. For ordinary tests specified only in \(q\), formally adjoin an invertible fourth root of \(q^{-1}\), a monic extension that retains the given ring.
+
+On closing \(\pi u\) this leaves a fixed offset and a unit trace coefficient in each representative, and a fixed offset and a unit inverse-trace coefficient in its partner. The matrix of \(\pi u\) ranges over all matrices of determinant \(\eta=\det M_1(\pi)\), a unit. The companion matrix of \(T^3-sT^2+\eta t T-\eta\) has trace \(s\) and inverse trace \(t\). This proves the interpolation assertion. Agreement on finite-type invariants follows since \(u-1\) belongs to the \(D\)-th power of the augmentation ideal by the commutator identity. The generators \(x-1,y-1\) are differences at a single crossing. Products of \(D\) such differences give alternating sums at \(D\) crossings on closing, with fixed permutation throughout.
+
+\Needspace{90pt}\subsection{5. Requiring exact ordinary equality}\label{split-norm-requiring-exact-ordinary-equality}
+
+For braids or matrices use \[
+ U_\pm(P,Q)=P^2 Q^{\pm1}P^{-1}Q^{\mp1}.
+\] This is a two-dimensional trace identity of the kind in \href{https://www.math.purdue.edu/~eremenko/Pdf/horowitz.pdf\#page=9}{Horowitz, Example 5.2(a), p.~643 and §8}. Take the two letters there to be \(P^{-1},Q^{-1}\) and rotate cyclically. In sizes at most two both signs have equal trace. Indeed \(P^2,P^{-1}\) are linear combinations of \(I,P\) by Cayley--Hamilton and \(\operatorname{tr}(PQPQ^{-1})=\operatorname{tr}(PQ^{-1}PQ)\) by cyclicity.
+
+Take \(P=\pi u\), \(Q=v\) for two independently chosen words from subsection 4. Both output braids have the same three-cycle and exponent sum two. Their ordinary polynomials agree exactly by the trace identity, evaluated first at the generic parameter in the ordinary blocks. At the listed smaller measurements both words \(u,v\) act as identity, so both outputs evaluate as \(\pi\). Agreement at any fixed finite-type cutoff follows as above. Replacing \(u,v\) by identity in the group algebra modulo the ideal generated by their degree-\(D\) errors is valid also with interspersed copies of \(\pi\) and its inverse, since any \(D\) marked differences still occur at \(D\) distinct crossings.
+
+In each chosen representative we can prescribe arbitrary matrices \(P,Q\) of determinants \(\eta,1\). The corresponding third-color evaluations of the two closures have unit linear coefficients on \(\operatorname{tr}U_\pm\) and fixed offsets. At the reciprocal representative they have the same description with \(\operatorname{tr}(U_\pm^{-1})\) and possibly different multipliers and offsets.
+
+Use a diagonal \(P\) and the following \(Q\) over the residual field or its lifts. Write \(a c=\eta\) with \(a\) a unit, and \(w=-s-t\). \[
+  P=\operatorname{diag}(a,1,c),\qquad
+  Q=\begin{pmatrix}
+        1&1&0\\-s&1&1\\w&-t&1
+     \end{pmatrix}.
+\] The four traces are affine in \(s,t\). Put \[
+ \begin{aligned}
+ A_1&=a^2+1/a+c, & A_2&=a+c^2+1/c,\\
+ C_1&=a^2+1/c+c^2/a, & C_2&=a^2/c+1/a+c^2 .
+ \end{aligned}
+\] The rows of linear coefficients of the two traces are \[
+    R_+=(A_1-C_1,A_2-C_1),\qquad
+    R_-=(A_1-C_2,A_2-C_2).
+\] Indeed with \(a_i=a,1,c\) in order the trace for the positive sign is the sum of \(a_i^2 a_j^{-1}Q_{ij}(Q^{-1})_{ji}\) over \(i,j\). The signed permutation products of \(\det Q\) have weights \(1,s,t,w\) on the identity, \((12),(23),(123)\). The negative sign transposes the matrix of weights, exchanging the two three-cycles. By cyclic permutation the inverse traces give rows \(R_+^*,R_-^*\) obtained by replacing \(a,c\) by their reciprocals.
+
+The highest terms in \(a\) after putting \(c=\eta/a\) are respectively \[
+ \begin{aligned}
+ R_+ &: (-a/\eta,-a^2),& R_- &: (-a^3/\eta,-a^3/\eta),\\
+ R_+^* &: (-a^3/\eta^2,-a^3/\eta^2),&
+ R_-^* &: (-a^2/\eta^2,-a).
+ \end{aligned}
+\] Consequently each determinant of \(R_+\) with one of the other three rows is a nonzero Laurent polynomial in \(a\) of bounded breadth uniformly for every unit \(\eta\). Choose \(a\) modulo \(p\) avoiding their roots. The line making the first closure value zero misses the zeros of the other three values except at most three points. Choose any remaining point. Lift \(a\) and the parameters to precision \(p^{b+1}\), with \(b\ge1\). A unit coefficient on the first row allows adjustment of one parameter to make the first closure value \(p^b\) modulo \(p^{b+1}\). The other three values stay units.
+
+For each requested \((r,p)\), use this prescription on one reciprocal pair if \(b^+_{r,p}>0\). If \(b^-_{r,p}>0\) use another reciprocal pair and exchange the signs by inverting \(Q\). In the other pairs keep the matrices of \(u,v\) at identity. Increase to the largest needed precision and use subsection 4 for the joint realization. The product of evaluations at the lifted roots computes the norm modulo that same prime power. This gives exactly the two desired valuations, proving the norm theorem.
+
+\textbf{Scope.} A finite list of arbitrarily large split prime divisors, their multiplicities and their presence or absence in the two norms cannot enforce an implication between those profiles on equal ordinary polynomials. This result gives no estimate on a single knot at an infinite sequence of levels. In particular it leaves open a bound on the logarithmic Mahler measure on one fixed ordinary fiber as considered in \hyperref[note-whole-circle]{the whole-circle argument (\S\ref*{note-whole-circle})}.
+
+\Needspace{90pt}\subsection{6. Finite products of norms}\label{split-norm-finite-products-of-norms}
+
+\textbf{Corollary.} No nonzero finite rational linear combination of \(\log|N_r|\) at prime levels \(r>r_0\) is determined by the ordinary polynomial, even on closed three-braid knots.
+
+Indeed take \(m\) the product of the selected levels and choose a prime \(p\) dividing \(\Phi_m(m)\). The absolute value of this cyclotomic evaluation exceeds one by the product over the primitive roots, and \(p\nmid m\) by the constant coefficient. Thus \(m\) has multiplicative order exactly \(m\) modulo \(p\), by separability of \(T^m-1\). In particular \(p\) splits at every selected level. If the combination were determined by \(V\), clearing denominators and exponentiating would give equal products of absolute norms for knots with equal \(V\). At this one \(p\) the norm theorem allows the differences of the valuation vectors to be any coordinate vector. Each coefficient would therefore be zero.
+
+\Needspace{90pt}\subsection{7. An infinite criterion with no bound uniform in the level}\label{split-norm-an-infinite-criterion-with-no-bound-uniform-in-the-level}
+
+There is a different role for these norms in the propagation question. Fix \textbf{any} function \(g\) from prime levels to positive integers tending to infinity, however slowly. For one ordinary polynomial \(P\) attained by a knot, call a prime level \(r\) bounded for \(P\) if \[
+   \sup_{K:\,V_K=P}\nu_p N_r(K)<\infty
+   \qquad\text{for each prime }p\ne r
+            \text{ with }\operatorname{ord}_r(p)\le g(r).                 \tag{1}
+\] Here the bound can depend arbitrarily on both primes, and the supremum is over all knots with this one \(P\). The order is the multiplicative order of \(p\) modulo \(r\).
+
+\Needspace{58pt}\textbf{Proposition.} The implication \(V_K=1\Rightarrow J_3(K)=1\) for all knots is equivalent to the existence of one such \(P\) for which the number of bounded prime levels in \([R,2R]\) is unbounded as \(R\) varies. The implication gives this with \(P=1\), since every level is then bounded and the number of primes per dyadic interval is unbounded. Indeed a uniform bound would make the sum of reciprocal primes converge, yet the corresponding finite Euler products of \((1-1/p)^{-1}\) dominate arbitrarily long harmonic sums.
+
+For the converse suppose \(V_K=1\) and \(\lambda=J_3(K)\ne1\). Remove a Laurent unit to obtain an integral polynomial \(f\) of degree \(d\) with nonzero constant coefficient. Its logarithmic Mahler measure \[
+          m=\log|\operatorname{lc}f|+\sum_{f(\alpha)=0}\log\max(1,|\alpha|)
+\] is positive by \hyperref[note-whole-circle]{the whole-circle argument (\S\ref*{note-whole-circle})}, subsection 6. In brief, zero would force all roots onto the unit circle, using the integral constant term also. Each root then contributes positively to the second logarithmic derivative at one, which vanishes by \hyperref[note-dubrovnik-ideal]{the difference divisor (\S\ref*{note-dubrovnik-ideal})}. The constant case up to a Laurent unit is excluded by the value and first derivative at one.
+
+For every \(\epsilon>0\) and all sufficiently large \(R\) we have \[
+                 \log|N_r(K)|\ge (m-\epsilon)r                            \tag{2}
+\] for all but at most \(d\) primes \(r\) in \([R,2R]\). Indeed \(|\lambda(1)|=1\), so adding the missing point one to the product gives \[
+      \log|N_r(K)|=r\log|\operatorname{lc}f|
+                  +\sum_{f(\alpha)=0}\log|\alpha^r-1|.
+\] The roots off the circle give their terms in \(rm\) up to bounded error. Put \(c=\epsilon/(2d)\). For each root on the circle there is at most one prime in this interval with \(|\alpha^r-1|<e^{-cr}\). If two such primes \(r,s\) occurred, write \(ur+vs=1\) with \(|u|,|v|\le2R\). Telescoping on the circle would give \(|\alpha-1|\le4R e^{-cR}\), impossible for large \(R\) since \(\alpha\ne1\). Counting with multiplicities proves (2).
+
+For a prime level satisfying (2) with \(\epsilon=m/2\) take a prime divisor \(p\) of \(N_r(K)\). It differs from \(r\) since \(\Phi_r\) reduces to \((q-1)^{r-1}\) in characteristic \(r\) and \(f(1)=\pm1\). The product formula for the resultant gives a common root of \(f,\Phi_r\) over \(\overline{\mathbb F}_p\). Its order is \(r\) and its field degree is at most \(d\), so \(\operatorname{ord}_r(p)\le d\le g(r)\) for large \(r\).
+
+For any \(P=V_L\), all \(L\mathbin{\#}K^{\#j}\) still have ordinary polynomial \(P\). The reduced invariant multiplies under connected sum, so their valuations at this same \((r,p)\) tend to infinity. Consequently every \(P\) has at most \(d\) bounded levels in each sufficiently large dyadic interval. This proves the proposition.
+
+The finite norm theorem uses split primes only and changes the common ordinary value. The infinite criterion keeps that value fixed and permits higher residue degrees. It does not establish (1) on any fiber.
+
+\Needspace{90pt}\subsection{8. Sparse levels and split primes}\label{split-norm-sparse-levels-and-split-primes}
+
+\textbf{Sparse prime levels.} With a standard estimate on algebraic numbers, condition (1) need hold at only infinitely many prime levels. One can even allow a different nonempty ordinary fiber for each tested pair of primes. In this version failure of propagation makes every sufficiently large prime level fail.
+
+Indeed, for the fixed nonconstant candidate \(\lambda\) above we have \[
+                  \log |N_r(K)|=rm+O_K(\log r)
+\] at every large prime \(r\). Among roots on the circle, roots of unity different from one have powers in a finite set avoiding one at these primes. For an algebraic nontorsion root \(\alpha=e^{i\theta}\) take \(a\) nearest to \(r\theta/(2\pi)\), choosing \(-\pi<\theta\le\pi\). Apply \href{https://arxiv.org/pdf/math/0509485v1\#page=7}{A. Baker's estimate as stated by M. Baker, Ih and Rumely, Proposition 2.3} to \(\theta\) and \(a/r\). It gives \[
+ |\alpha^r-1|\ge(2/\pi)|r\theta-2\pi a|
+                  \ge (2/\pi)r^{1-C_\alpha}
+\] for large \(r\). This proves the estimate. A single prime divisor of each such norm obstructs the bound in \textbf{every} ordinary fiber, by the same connected sums.
+
+\textbf{Split primes with moving order.} If composite levels are allowed, the following version uses only prime fields. For each sufficiently large prime \(p\) and every element \(x\in\mathbb F_p^*\) of order greater than a fixed threshold \(R_0\), ask for one nonempty ordinary fiber in which no \(J_3\) vanishes at \(x\) modulo \(p\). The fiber may depend on \(p,x\). This requirement is again equivalent to propagation.
+
+Take the ordinary value one in the forward direction. For the converse a nontrivial \(\lambda\) has a nonconstant integral factor \(h\) with no root of unity as a zero and \(h(0)\ne0\). Indeed a primitive polynomial consisting only of cyclotomic factors would have zero logarithmic measure, and primitivity here follows from the value at one. Infinitely many primes divide a nonzero integer value of \(h\). Otherwise let \(M\) be the product of all such primes. Then \(h(M h(0)u)/h(0)\) is an integer congruent to one modulo \(M\) and unbounded as \(u\) runs through the integers. This contradicts the putative list. Exclude primes dividing \(h(0)\) or the nonzero resultants of \(h\) against \(q^j-1\) for \(1\le j\le R_0\). At each remaining prime divisor a root \(x\) in the prime field has order above the threshold. Taking just one connected sum with \(K\) now violates the proposed nonvanishing on every fiber.
+
+The last test uses all sufficiently large characteristics. It cannot simply be restricted to an arbitrary infinite set of primes by this argument. If one allows extension degrees at most \(g(p)\) with \(g(p)\to\infty\), any infinite set suffices. For every large prime, \(h\) keeps its degree and has a nonzero root in some extension of degree at most \(\deg h\). The same finite resultant exclusions apply. These tests give different choices of arithmetic input for a global bound. The freedom in subsections 1--6 concerns prescribed finite observations with a varying ordinary answer.

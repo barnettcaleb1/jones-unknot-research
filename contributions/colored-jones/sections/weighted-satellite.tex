@@ -1,0 +1,44 @@
+\papersection{The Alexander polynomial}{The annular branch at the trivial character}{weighted-satellite}
+\emph{There is a second grading for the annular satellite operation. Its first action recovers Seifert's satellite formula on the Alexander polynomial. At nonzero winding this action is invertible. The same calculation recovers the Alexander polynomial of the pattern using only the highest derivatives of the satellite operator.}
+
+\Needspace{90pt}\subsection{1. An intrinsic filtration}\label{weighted-satellite-an-intrinsic-filtration}
+
+Use the \hyperref[note-winding-one]{annular normalization (\S\ref*{note-winding-one})} and let \(\eta=y-1\). Give \(h\) weight one and \(\eta\) weight two. For \(f\in \mathbb Q[y][[h]]\) denote the least weight present by \(\nu(f)\), with \(\nu(0)=\infty\). Let \(K_p\) be the connected sum of \(p\) trefoils, including the unknot at \(p=0\). Then \[
+     \nu(f)=\min_{p\ge0}\operatorname{ord}_h E_{K_p}(f)
+           =\min_K\operatorname{ord}_h E_K(f).                    \tag{1}
+\] In particular every zero-framed satellite operator \(S_P\) preserves the filtration in the sense \(\nu(S_P f)\ge\nu(f)\), by \(E_K S_P=E_{P(K)}\).
+
+\Needspace{58pt}\textbf{Proof.} Set \(c_j=(2j+1)!/2^j\). The classical characters satisfy \[
+     \frac{U_{n-1}(1+\eta)}{n}
+        =\sum_{j=0}^{n-1}\frac{\eta^j}{c_j}\prod_{s=1}^j(n^2-s^2).
+\] Indeed the generating function \(\sum_{n\ge1} U_{n-1}(1+\eta)t^{n-1}=((1-t)^2-2\eta t)^{-1}\) gives coefficient \(2^j\binom{n+j}{2j+1}\) before division by \(n\). The zero-framed evaluation of the left side is \(([n]/n)J_n(K;e^h)\). Its \(h^k\) coefficient is an even polynomial in \(n\) of degree at most \(k\) by the \hyperref[note-color-interpolation]{Habiro expansion (\S\ref*{note-color-interpolation})}, since each term of index \(j\) starts in order \(2j\), and the claim also holds for the elementary factor \([n]/n\). Equivalently this follows directly from the coefficientwise convergence in the Melvin--Morton--Rozansky theorem and the displayed expansion once polynomiality is known. Comparing in the triangular basis above gives \[
+   E_K(\eta^j)=h^{2j}M_j(K)+O(h^{2j+1}),\qquad
+   M_j(K)=c_j[z^{2j}]F_K(z),\qquad
+   F_K(z)=\frac{\sinh(z/2)}{(z/2)\Delta_K(e^z)}.                    \tag{2}
+\] For the last equality take the coefficientwise limit at \(h=z/n\) by \href{https://arxiv.org/pdf/math/0508100\#page=3}{Bar-Natan and Garoufalidis, as stated by Garoufalidis and Lê, Theorem 1.2}. This extracts the highest color powers and uses the symmetric normalization \(\Delta_K(1)=1\).
+
+Thus no \(E_K\) decreases the minimum order. For \(K_p\), \(\Delta_{K_p}(t)=(t+t^{-1}-1)^p\) by the trefoil Seifert matrix and block sum. Hence \(M_j(K_p)\) is a polynomial of degree exactly \(j\) in \(p\), with top coefficient \(c_j(-1)^j/j!\). If \(\nu(f)=r<\infty\), the leading form \(\sum_j f_j h^{r-2j}\eta^j\) therefore gives a nonzero polynomial \(\sum_j f_j M_j(K_p)\) for the coefficient at \(h^r\) after evaluation. At least one \(p\) from \(0\) to \(\lfloor r/2\rfloor\) suffices. This proves (1).
+
+\Needspace{90pt}\subsection{2. Computing the action}\label{weighted-satellite-computing-the-action}
+
+For a pattern of winding \(w\) put \[
+     C_P(z)=\frac{\sinh(z/2)/(z/2)}
+                   {\big(\sinh(wz/2)/(wz/2)\big)\Delta_{P(U)}(e^z)},
+\] where the second hyperbolic factor is one at \(w=0\). The operator on terms of equal weight is \[
+   \operatorname{gr} S_P(\eta^j)
+     =\sum_{i=0}^j \frac{c_j}{c_i}\,w^{2i}[z^{2j-2i}]C_P(z)\,
+                        h^{2j-2i}\eta^i .                             \tag{3}
+\] Indeed Seifert's satellite formula, recorded in \href{https://arxiv.org/pdf/2609.36040\#page=2}{Azarpendar and McCulloch, Theorem 1.1}, gives \(F_{P(K)}(z)=C_P(z)F_K(wz)\). Symmetry and value at one fix the units. Formula (2) now gives identical coefficients at order \(2j\) for both sides after every evaluation, and (1) separates those coefficients.
+
+For \(w\ne0\), the diagonal \(w^{2j}\) is invertible. Hence \(\nu(S_P f)=\nu(f)\), and \(S_P\) is an isomorphism on the weight completion by successive lifting. This claim does not require the inverse to preserve the smaller \(h\)-adic space. For \(|w|=1\) and \(\Delta_{P(U)}=1\) the graded action is the identity, so \(S_P-1\) raises weight by at least one. For \(w=0\) only the constant output in \(\eta\) survives in (3).
+
+\Needspace{90pt}\subsection{3. Recovering the Alexander data from highest derivatives}\label{weighted-satellite-recovering-the-alexander-data-from-highest-derivatives}
+
+Let \(Q_j\) be the \hyperref[note-cumulants]{annular centered skeins (\S\ref*{note-cumulants})}. The maximum derivative \(2s\) in the coefficient of \(h^{2s}\) has coefficient \([h^{2s}]Q_{2s}/(2s)!\). For every \(s\ge0\), \[
+    [h^{2s}\eta^s]Q_{2s}=2^s(2s)!\, w^{2s}[z^{2s}]C_P(z).             \tag{4}
+\] Thus for \(w\ne0\) these highest derivatives alone determine \(\Delta_{P(U)}\).
+
+To prove this, in the binomial formula for \(Q_j\) shift \(y\) to \(\eta\) and the classical image \(T_w(y)\) to \(T_w(y)-1=w^2 \eta+O(\eta^2)\). Now \(\nu(Q_j)\ge2j\) by (1), and terms of weight \(2j\) come from (3) and only the linear part \(w^2\eta\) of the shift. For \(j=2s\) the coefficient in question is \(w^{2s}[z^{2s}]C_P\) times \[
+   \sum_{\ell=s}^{2s}(-1)^{2s-\ell}\binom{2s}\ell\,
+                   \frac{c_\ell}{c_{\ell-s}}.
+\] The ratio agrees at these indices with \(2^{-s}\prod_{i=0}^{2s-1}(2\ell+1-i)\), which vanishes at all the omitted indices \(0\le\ell<s\). The sum is the \(2s\)-th difference of this degree \(2s\) polynomial with leading coefficient \(2^s\), giving (4). In particular, \([h^{2s}]Q_{2s}\) is divisible by \(\eta^s\), and for the winding-one patterns fixing the Alexander polynomial it is divisible by \(\eta^{s+1}\) whenever \(s>0\).

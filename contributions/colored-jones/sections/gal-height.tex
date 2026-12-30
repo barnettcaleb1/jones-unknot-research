@@ -1,0 +1,75 @@
+\papersection{Superlinear growth}{Superlinear growth of the mean}{gal-height}
+The theorem on \hyperref[note-gal-gap]{growth at every level (\S\ref*{note-gal-gap})} forces many Fourier coefficients to be nonzero. The \hyperref[note-gal-factorial]{factorial divisor (\S\ref*{note-gal-factorial})} forces most of these coefficients to have large mean square. We combine these facts. Throughout, \(m\) is the order of the primitive parameter \(t\), \(q=t^2\) has order \(n=m/\gcd(2,m)\), and \(\mathcal T_m\) is the primitive Galois average defined in that theorem.
+
+\Needspace{90pt}\subsection{1. The growth bound}\label{gal-height-the-growth-bound}
+
+\Needspace{58pt}\textbf{Theorem.} Suppose \(\Delta_K=1\) and the Habiro expansion is infinite. There is a number \(0<\delta<1/2\), depending on the knot, such that for all large \(m\) \[
+ \mathcal T_m\gg_K m \prod_{p^a\Vert n}
+        \max\left\{ \frac{\delta p}{2},
+                    p^{\,2\delta a-2/(p-1)} \right\}.             \tag{1}
+\] Here the product runs over the exact prime powers dividing \(n\). In particular,
+
+\begin{itemize}
+\tightlist
+\item
+  at primes, \(T_p\gg_K p^2\),
+\item
+  for squarefree \(m\), \(\mathcal T_m\ge m^{2-o(1)}\), with a quadratic bound up to a constant if the number of prime factors is bounded,
+\item
+  at every order, \(\mathcal T_m\ge m^{1+2\delta-o(1)}\).
+\end{itemize}
+
+For the last two estimates use \(\#\{p:p\mid n\}=o(\log n)\) and \(\sum_{p\mid n}(\log p)/(p-1)=o(\log n)\), each by splitting off a fixed finite set of small primes and then making the remaining contribution arbitrarily small relative to \(\log n\).
+
+A consequence for \textbf{arbitrary knots} is that if \(T_p=o(p^2/\log p)\) on an unbounded prime subsequence, then either the expansion terminates, or \(\Delta_K\) is a nonconstant squarefree product of cyclotomic factors up to a unit. This uses both stronger estimates in \hyperref[note-gal-cyclic]{the Alexander lower bound (\S\ref*{note-gal-cyclic})}. In the Alexander-trivial case a rational \(TV_p\) of size \(o(p^2)\) along such a subsequence forces all colors to be one. Indeed rationality identifies each value with its mean. Termination follows by (1), and the rationality argument of \hyperref[note-gal-gap]{the growth alternative (\S\ref*{note-gal-gap})} then applies.
+
+\Needspace{90pt}\subsection{2. The distant Fourier coefficients}\label{gal-height-the-distant-fourier-coefficients}
+
+Write \(\|b\|_m\) for the least absolute value of any representative modulo \(m\). By the support bound of \hyperref[note-gal-gap]{the growth alternative (\S\ref*{note-gal-gap})}, at least \(\alpha m\) of the coefficients \(\beta_b\) are nonzero, with fixed \(\alpha>0\). At least \(\alpha m/2\) of them have \(\|b\|_m\ge\alpha m/8\) for large \(m\). A term of Habiro index \(j\) cannot contribute to such a coefficient unless \[
+                          2j+1\ge\|b\|_m .
+\] Take a sufficiently small fixed \(\delta>0\), for example \(\alpha/(64C)\) with the divisor constant \(C\) of \hyperref[note-gal-factorial]{the preceding theorem (\S\ref*{note-gal-factorial})}. Every such contributing term has \(\lfloor j/C\rfloor\ge\lfloor\delta n\rfloor\). Consequently each of the indicated nonzero \(\beta_b\) is divisible in \(\mathbb Z[q]\) by \[
+                       U_n=\prod_{j=1}^{\lfloor\delta n\rfloor}(1-q^j).
+\] Here \(\mathbb Z[q]\) denotes the cyclotomic integer ring at the specified root. The free color variable was \(X\), and the coefficients of its folded polynomial depend on \(t\) only through \(q\). Thus the mean square over primitive \(t\) is also the mean square over primitive \(q\).
+
+For a cyclotomic integer \(\beta\) let \(\mathcal M(\beta)\) be this mean square, the Cassels height. It is unchanged on enlarging the field. The identity \(\mathcal T_m=\frac12\sum_b\mathcal M(\beta_b)\) reduces (1) to a bound for each nonzero multiple of \(U_n\).
+
+\Needspace{90pt}\subsection{3. Prime powers in the divisor}\label{gal-height-prime-powers-in-the-divisor}
+
+For each \(p^a\Vert n\), put \(\xi=q^{n/p^a}\) and \(L=\lfloor\delta p^a\rfloor\). The factors in \(U_n\) whose indices are multiples of \(n/p^a\) give exactly \[
+                       D_p=\prod_{j=1}^L(1-\xi^j).
+\] These index sets are disjoint for different primes since \(j=n\) is absent from \(U_n\). Every \(D_p\) is nonzero. We will use two consequences.
+
+First, writing \(\zeta=\xi^{p^{a-1}}\), the subproduct on the indices divisible by \(p^{a-1}\) gives divisibility by \[
+                          (1-\zeta)^{h_p},\qquad h_p=\lfloor\delta p\rfloor .
+\] Second, the geometric mean of the squared absolute values of \(D_p\) over all conjugates is at least \(p^{2\delta a-2/(p-1)}\). Indeed, if \(p^v\Vert j\), the geometric mean of \(|1-\xi^j|\) is \(p^{1/\varphi(p^{a-v})}\) by evaluating the corresponding cyclotomic polynomial at one. The geometric mean for \(|D_p|\) is therefore \(p^{E/\varphi(p^a)}\), where \[
+ \begin{aligned}
+ E&=\sum_{j=1}^L p^{v_p(j)}
+    =L+\sum_{u=1}^{a-1}\varphi(p^u)\lfloor\delta p^{a-u}\rfloor\\
+  &\ge\delta \big(p^a+(a-1)\varphi(p^a)\big)-p^{a-1}.
+ \end{aligned}                                                     \tag{2}
+\] This proves the second bound. It already gives uniform superlinear growth by itself, since a nonzero integral quotient has absolute norm at least one. At primes this argument loses most of the exponent. We now improve it.
+
+\Needspace{90pt}\subsection{4. A count over a residue field}\label{gal-height-a-count-over-a-residue-field}
+
+Let \(p\nmid N\), put \(R=\mathbb Z[\zeta_N]\) and take \(A\ne0\) in \(R\). Suppose every nonzero member of \(A R\) has mean square at least \(B\). Let \(\zeta\) be a primitive \(p\)-th root. For \(0\le h\le p-1\) we claim \[
+  0\ne\gamma\in A(1-\zeta)^h R[\zeta]
+       \quad\Longrightarrow\quad \mathcal M(\gamma)\ge (h+1)B/2 . \tag{3}
+\] Write \(\gamma=\sum_{i=0}^{p-1}\zeta^i B_i\), \(B_{p-1}=0\), with \(B_i\in A R\). This is possible because \(\Phi_p\) is monic and remains the minimal polynomial over the other field by multiplicativity of \(\varphi\). Independent averaging over the primitive \(p\)-th roots gives \[
+             \mathcal M(\gamma)
+                   =\frac1{2(p-1)}\sum_{i,j}\mathcal M(B_i-B_j).
+                                                                    \tag{4}
+\] This is the relative version of the variance identity used in \hyperref[note-gal-cyclic]{the cyclic argument (\S\ref*{note-gal-cyclic})}.
+
+Reduce \(B_i/A\) in \(R/pR\), viewed as a vector space over \(\mathbb F_p\). The polynomial with these coefficients is divisible by \((Z-1)^h\) since the relation \(\Phi_p(Z)\) reduces to \((Z-1)^{p-1}\). Its first \(h\) power moments vanish by applying the Euler operator to orders \(0,\ldots,h-1\) at one. Subtracting any common coefficient preserves this divisibility.
+
+If the reductions are nonconstant, then for each \(j\) at least \(h+1\) of them differ from the \(j\)-th. Otherwise the Vandermonde matrix on the at most \(h\) remaining indices forces the vector of differences to vanish. Only scalar inverses in \(\mathbb F_p\) are used. There are at least \(p(h+1)\) ordered pairs in (4) giving nonzero differences. This yields (3). If the reductions are constant, they are zero since \(B_{p-1}=0\). At least \(2(p-1)\) ordered pairs differ before reduction because \(\gamma\ne0\) and the constant representation gives zero. Each such difference is a nonzero element of \(p A R\), so (4) gives at least \(p^2 B\).
+
+The same bound (3) holds over \(R[\xi]\) for a primitive \(p^a\)-th root \(\xi\) with \(\xi^{p^{a-1}}=\zeta\). In fact the first \(p^{a-1}\) powers of \(\xi\), starting at zero, are an integral basis of this extension over \(R[\zeta]\). They span by the displayed power relation and are independent by the degree. They are orthogonal under averaging over the \(p^{a-1}\) lifts of each chosen \(\zeta\). Every coefficient in this basis retains \(A(1-\zeta)^h\), and at least one is nonzero.
+
+\Needspace{90pt}\subsection{5. Combining the estimates}\label{gal-height-combining-the-estimates}
+
+For each prime power choose the larger factor in (1). Start with the field containing just the prime powers where the second factor was selected. Any nonzero integral multiple of the product of their \(D_p\) has mean square at least the product of their second factors by (2), norm multiplicativity and arithmetic-geometric mean. This includes the empty product with bound one. Now adjoin the remaining prime powers one at a time, each time multiplying the divisor already imposed by \((1-\zeta)^{h_p}\). By (3) the lower bound gains a factor at least \(\delta p/2\). The resulting divisor divides \(U_n\), proving (1).
+
+For the prime bound alone it suffices to use the shorter argument in subsection 10 of \hyperref[note-gal-factorial]{the factorial calculation (\S\ref*{note-gal-factorial})}. Each distant coefficient at order \(p\) has a factor \((1-t^2)^{\lfloor\delta p\rfloor}\) by the orders at one. Apply (3) with \(N=1\). Thus this case is independent of the uniform all-root trace estimate.
+
+This is a lower bound for a mean over embeddings. It need not hold at any specified embedding. The hypotheses do not follow from \(V_K=1\).

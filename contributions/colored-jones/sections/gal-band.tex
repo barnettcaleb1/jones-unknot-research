@@ -1,0 +1,66 @@
+\papersection{An interval of nonzero coefficients}{A growing interval of nonzero coefficients}{gal-band}
+The previous result varied the stage at one prime. We can reverse the quantifiers. At \textbf{every} sufficiently late stage we can prescribe an entire interval of prime levels at which the correction cannot vanish. The argument holds for arbitrary sequences of clasp signs. It comes from a statement about Laurent polynomials before specialization.
+
+\Needspace{90pt}\subsection{1. The interval}\label{gal-band-the-interval}
+
+Take two knots with different reduced colored sequences and use matching untwisted Whitehead doubles. Write \(x_{s,i}(v)\) for the difference of their \(i\)-th Habiro coefficients at stage \(s\), with \(q=v^2\). Use \(\nu=\operatorname{ord}_{v=1}\) with \(\nu(0)=\infty\). As in \hyperref[note-whitehead-transfer]{the iteration proof (\S\ref*{note-whitehead-transfer})}, set \[
+   \mu=\min_{j\ge1}\{2j+\nu(x_{0,j})\},\qquad
+   k=\max\{j:2j+\nu(x_{0,j})=\mu\}.
+\] These are finite with \(k\ge1\). Let \(c\) denote the first nonzero Taylor coefficient of \(x_{0,k}\) at \(v=1\), a nonzero integer. For depth \(l\ge0\) put \[
+ \begin{aligned}
+   L_l&=2^l(k-1),\qquad U_l=2^lk,\\
+   C_l(i)&=\sum_{r=0}^{l-1}\lceil i/2^r\rceil .
+ \end{aligned}
+\]
+
+\Needspace{58pt}\textbf{Theorem.} At stage \(s=l+2\), for every \(L_l<i\le U_l\), \[
+                    \nu(x_{s,i})=\mu+C_l(i).                        \tag{1}
+\] Moreover the leading coefficient is nonzero modulo every odd prime \(p>i\) with \(p\nmid c\). In particular (1) also gives the \textbf{exact} valuation at a primitive \(p\)-th root \(v\) with the normalization \(\nu_{v-1}(v-1)=1\). The valuation there makes sense independently of the Taylor order because the leading coefficient is a unit. For all \(i>U_l\) the Taylor order is strictly greater than \(\mu+C_l(U_l)\).
+
+When \(k=1\) the interval starts at one. In general its length is \(2^{s-2}\) and its position records the degree of the first discrepancy polynomial in the squared color. The two initial steps are essential to the following proof.
+
+\Needspace{90pt}\subsection{2. Two steps to the starting coefficient}\label{gal-band-two-steps-to-the-starting-coefficient}
+
+Use the full untruncated \hyperref[note-gal-stages]{update (\S\ref*{note-gal-stages})}, (2)--(3), with \(\pi=v-1\) and with all positive indices allowed. For a fixed row \(i\), columns \(j>2i\) vanish by the change of basis. In the middle range \(j\le i\le2j\) the constant of \(L_{s,ij}\) is \[
+                   \pm2^ii!\binom{j}{i-j}4^{2j-i}.                 \tag{2}
+\] Thus it is nonzero modulo every odd prime larger than \(i\).
+
+In row \(a\) at the first step the term from column \(j\) has order at least \[
+                a+2(j-a)_++\mu-2j\ \ge\ \mu-a .
+\] The last inequality is strict for \(j<a\). The first bound improves by at least one for \(j>k\) by definition of \(k\). Thus \(x_{1,a}\) has order at least \(\mu-a\), strictly greater if \(a>k\). In row \(k\) only \(j=k\) gives equality and the multiplier after extracting \((v-1)^k\) has constant (2).
+
+At the second step the contribution in row \(i\) through \(a\) has order at least \[
+                   i+2(a-i)_++\mu-a=\mu+|a-i|.
+\] Only \(a=i\) can give equality, and it cannot do so if \(i>k\). At \(i=k\) both diagonal multipliers are nonzero. Thus \(x_{2,k}\) has order \(\mu\), its leading coefficient is \(c\) times the two diagonal constants, and every higher index has strictly larger order. This proves all the starting assertions at \(l=0\).
+
+\Needspace{90pt}\subsection{3. Unique minimizing indices}\label{gal-band-unique-minimizing-indices}
+
+For \(L_{l+1}<i\le U_{l+1}\) put \(a=\lceil i/2\rceil\). Then \(L_l<a\le U_l\) and \[
+                      C_{l+1}(i)=i+C_l(a).
+\] Every column smaller than \(a\) is zero in row \(i\). By induction every column larger than \(a\) has input order strictly larger than that at \(a\). Indeed \(C_l\) is strictly increasing for \(l>0\), and at \(l=0\) the interval has only one index. For indices above the interval use the strict bound there. Consequently only column \(a\) contributes to the leading term in row \(i\). Its multiplier uses (2), so the assertion about primes propagates too, since \(k\le a\le i\).
+
+If \(i>U_{l+1}\) then every contributing column is above \(U_l\). The output order exceeds \(i+\mu+C_l(U_l)\) and hence exceeds \(\mu+C_{l+1}(U_{l+1})\). This completes the induction. Finally a Laurent polynomial with leading term \(b(v-1)^r\) for \(p\nmid b\) has valuation exactly \(r\) at the chosen root. Factor out \((v-1)^r\) integrally and reduce the remaining polynomial modulo \(v-1\) at that root.
+
+\Needspace{90pt}\subsection{4. An interval of prime levels}\label{gal-band-an-interval-of-prime-levels}
+
+For every prime \(p\) large enough to avoid \(2c\), if \[
+                2^{s-2}(k-1)<p-1\le 2^{s-2}k,                      \tag{3}
+\] the two corrections in (1) of \hyperref[note-gal-stages]{the reconstruction theorem (\S\ref*{note-gal-stages})} at stage \(s\) differ by an element of valuation exactly \(\mu+C_{s-2}(p-1)\). Here \(v\) has order \(p\) and \(v^2\) is the specified Jones parameter. This measures a difference between two evaluations on each of the two surgeries. It does not require any estimate of the individual complex absolute values.
+
+By the prime number theorem, the number of primes in (3) is asymptotic to \(2^{s-2}/(s\log 2)\) for fixed \(k\) as \(s\to\infty\). Indeed the endpoints have fixed distinct multiples of \(2^{s-2}\) up to an additive one, and the zero multiple contributes nothing. The finite exclusions do not affect the asymptotic.
+
+\textbf{Corollary.} Against the unknot, if the original colored sequence is nontrivial, then at every sufficiently late stage and for every choice of signs the normalized finite zero-surgery invariants admit no direct integral Habiro lift at all odd primes with matched arguments. The same holds for fractions defined at all those arguments.
+
+For otherwise that lift at the given stage would have to be the constant-term lift, by the fixed-argument proof in \hyperref[note-gal-no-lift]{the obstruction theorem (\S\ref*{note-gal-no-lift})}. The interval supplies a prime at which its value is wrong. In this argument the stage is fixed before applying uniqueness, and the prime witnessing disagreement may depend on the stage.
+
+\Needspace{90pt}\subsection{5. What this asks of an ordinary counterexample}\label{gal-band-what-this-asks-of-an-ordinary-counterexample}
+
+Suppose \(V_K=1\) and some higher color differs from the unknot. Then \(k\ge2\) by the first discrepancy polynomial, which vanishes at dimensions one and two. At every sufficiently late stage the surgeries on its doubles must have the discrepancy just proved, uniformly over the choices of clasps. In contrast, a counterexample with the entire sequence trivial has zero correction at every stage and every prime. The two behaviors are therefore separated by a question about a single growing interval of root orders per stage. We have no implication from \(V_K=1\) alone to vanishing in such intervals.
+
+\Needspace{90pt}\subsection{6. Sharpness of the ADO genus bound}\label{gal-band-sharpness-of-the-ado-genus-bound}
+
+Compare with the unknot and assume that at least one color of \(K\) is nontrivial. This assumption holds, for instance, whenever \(\Delta_K\ne1\), by the reciprocal Alexander specialization. For every sufficiently large stage \(s\) and every allowed prime in (3), the shifted ADO numerator of \(K_s\) has span exactly \(2(p-1)\), although its Alexander polynomial is one. Indeed (1) of \hyperref[note-gal-cgp]{the surgery calculation (\S\ref*{note-gal-cgp})} and its genus-one truncation identify the coefficient of \(y^{p-1}\) with \(E_s\). It is nonzero by (1) here and has positive valuation. Symmetry gives the other endpoint. The genus bound therefore forces the standard genus-one surface to be minimal. At a fixed prime \(p\ge5\) with nonzero initial block the same sharpness holds with at most \(p-2\) exceptional positive stages by \hyperref[note-gal-stages]{the reconstruction theorem (\S\ref*{note-gal-stages})}. In this last assertion positivity of the valuation also follows from the factor \(\{p-1\}!\) in the last row.
+
+There is a consequence for the link of the two zero-framed parallels of \(K_{s-1}\), oriented as the boundary of an annulus. Plumb a Hopf band to this annulus along a rectangle spanning it, choosing the sign of the clasp. The boundary follows the two parallels oppositely and joins them in that clasp, giving \(K_s\). Both annuli minimize genus among connected Seifert surfaces for their boundaries. Hence \href{https://arxiv.org/pdf/2610.08638v1\#page=2}{López Neumann and van der Veen, Theorem 1} gives a nonzero top ADO coefficient for the annular link as well. The shift to the variable used here changes nonzero top coefficients only by a unit. This application uses their link theorem directly, without identifying any two versions of the small quantum group.
+
+For a general pair of distinct initial sequences the conclusion is that the two endpoint coefficients differ. At least one is nonzero. We do not deduce sharpness for both.

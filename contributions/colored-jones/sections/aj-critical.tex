@@ -1,0 +1,57 @@
+\papersection{Formal transfer}{Forcing a factor in every recurrence}{aj-critical}
+\emph{We show how a differential expansion of a simple pole forces a classical equation. The point is to work on the series itself, so that an operator constructed by elimination does not have to be minimal.}
+
+\Needspace{90pt}\subsection{1. A formal lemma}\label{aj-critical-a-formal-lemma}
+
+Take variables \(x\), \(b=(b_1,\ldots,b_d)\) and \(\delta(x,b)\) regular in formal power series. Suppose \(\delta(x,0)\) has a simple zero at \(x=0\). Work with \[
+ C(x,h)=\left.e^{D_h}\frac{1}{\delta(x,b)}\right|_{b=0},
+ \qquad D_h=\sum_{l\ge1}h^l p_l(x,\partial_b),\qquad
+                   \deg_{\partial_b}p_l\le l+1.
+\] All coefficients of \(p_l\) are regular in \(x\) and independent of \(b\). Set \(G(x,p)=\sum_{l\ge1}(p_l)_{l+1}(x,p)\), using just the homogeneous parts of the indicated degrees. Thus \(G=O(p^2)\). Solve in powers of \(u\) for \(b,p=O(u)\) and define the critical value \[
+ \begin{aligned}
+        b&=G_p(x,p),\qquad p=-u\,\delta_b(x,b),\\
+   W(x,u)&=u\,\delta(x,b)+b\cdot p-G(x,p).
+ \end{aligned}                                                     \tag{1}
+\] The equations have a unique solution by recursive substitution, and \(W=u\delta(x,0)+O(u^2)\). At stationarity, \[
+             W_u=\delta(x,b),\qquad W_x=u\,\delta_x(x,b)-G_x(x,p).
+\]
+
+\textbf{Lemma.} If a finite sum \(\sum_r c_r(x,h)C(x+rh,h)=0\) in \(\mathbb C((x))[[h]]\) with \(c_r\) regular, then \[
+      \sum_r c_r(x,0)e^{-rW_x(x,u)}=0\qquad\bmod W_u(x,u).          \tag{2}
+\] In particular this holds on the unique formal graph \(x=x(u)\) through the origin solving \(W_u=0\), since \(W_{ux}(0,0)\ne0\). The lemma requires no condition on \(W_{uu}\).
+
+\Needspace{90pt}\subsection{2. The density}\label{aj-critical-the-density}
+
+Define \(\mathcal B(x,z)=\sum_{j\ge0} [h^j]C(x,h)\,z^j/j!\). We prove that \[
+             F(x,u)=\mathcal B(x,W)W_u\in\mathbb C[[x,u]]^\times . \tag{3}
+\] Composition initially takes place over \(\mathbb C((x))\), where \(W\) has invertible linear coefficient.
+
+Use formal Laplace notation \[
+     \int_0^\infty e^{-u\delta/h}u^j\,du/h
+                   =j!h^j/\delta^{j+1}.
+\] We can first put \(u=hv\) and integrate polynomial coefficients in \(v\) against \(e^{-v\delta}dv\) by this rule. This commutes with differentiating in \(b\) as can be checked on each monomial. In particular applying \(\exp D_h\) before integration produces the desired \(C\) at \(b=0\).
+
+For scalar time \(\tau\) write \[
+   e^{\tau D_h}e^{-u\delta/h}=e^{-W_\tau/h}A_\tau,\qquad
+   W_0=u\delta,\qquad A_0=1.                                      \tag{4}
+\] This notation always means the identity after \(u=hv\), with polynomial coefficients at every \(h\) order after removing \(e^{-v\delta}\). We need regularity of \(A_\tau\) in \(x,b,u,h\) and of \(W_\tau\) in \(x,b,u\) before that substitution.
+
+Indeed conjugating \(hD_h\) replaces \(h\partial_b\) by \(h\partial_b-\partial_b W_\tau\) in the original order. Modulo \(h\) the result is multiplication by \(G(x,-\partial_b W_\tau)\). Write the remainder as \(hB_\tau\). Solve \[
+    \partial_\tau W_\tau=-G(x,-\partial_b W_\tau),\qquad
+    \partial_\tau A_\tau=B_\tau A_\tau .
+\] The first solution has \(W_\tau=u\delta+O(u^2)\), recursively since \(G\) is at least quadratic. Each conjugated monomial of degree \(m\le l+1\) in derivatives has the factor \(h^{l+1-m}\) and \(m\) factors of order at least one in \((u,h)\). Differentiating in \(b\) does not lower this order. Thus \(B_\tau\) raises total order by at least one, and the second solution is regular too. At each order dependence on \(\tau\) is polynomial. After \(u=hv\), uniqueness of the flow in \(\tau\) gives (4).
+
+For final mark \(b'\) the stationary expression \(u\delta(x,b)+(b-b')\cdot p-\tau G(x,p)\) has \(b=b'+\tau G_p\), \(p=-u\delta_b\). Its derivatives in \(b'\) and \(\tau\) are \(-p\) and \(-G\) by stationarity. It solves the first flow with the prescribed initial value, so the value at \(\tau=1\), \(b'=0\) is precisely (1).
+
+Write the final amplitude at mark zero as \(\sum h^j A_j^*(x,u)\). Use the variable \(z=W(x,u)\) in the integral. The formal substitution is justified by interpolating \(z=u\delta(x,0)+s(W-u\delta(x,0))\). For any formal density \(B(z)\), the \(s\) derivative of \(e^{-z/h}B(z)z_u\) is the \(u\) derivative of \(e^{-z/h}B(z)z_s\). The factorial rule integrates the latter to zero because \(z_s=O(u^2)\). This holds polynomially in \(s\) at each order after \(u=hv\), proving the substitution for arbitrary densities using the inverse of \(W\) over the field.
+
+In the \(z\) variable, multiplication of a Laplace integral by \(h\) is integration of its density once from zero, directly on monomials. Thus pulling the resulting Borel density back gives \[
+          F=\sum_{j\ge0}\mathsf I^j A_j^*,\qquad
+          \mathsf I B=W_u(x,u)\int_0^u B(x,v)\,dv .
+\] The right side is regular, converges in \(u\) and equals 1 at \(u=0\) by the initial amplitude and its order-raising evolution. This proves (3).
+
+\Needspace{90pt}\subsection{3. Acting on the density}\label{aj-critical-acting-on-the-density}
+
+On a pulled-back density \(B\), multiplication by \(h\) acts by \(\mathsf I\) and \(h\partial_x\) acts by \[
+      \mathsf D B=W_u(x,u)\int_0^u\partial_x B(x,v)\,dv-W_x(x,u)B(x,u).
+\] Indeed differentiate the integral of the density at fixed \(z\). Its upper limit in \(u\) changes by \(-W_x/W_u\), giving the last term. Both operators preserve regularity and raise \(u\)-order by at least one. They also raise maximal-ideal order since \(W_u(0,0)=0\) and \(W_x=O(u)\). Modulo \((W_u)\) they act by zero and by multiplication by \(-W_x\), respectively. This is true on every regular input. We may therefore apply the finite sum of operators \(c_r(x,\mathsf I)\exp(r\mathsf D)\) to \(F\), then pass to the quotient and cancel the unit \(F\). The resulting equation is (2). No convergence of an analytic Borel sum is used.

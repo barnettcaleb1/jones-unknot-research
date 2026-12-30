@@ -1,0 +1,52 @@
+\papersection{No universal differential identity}{No universal differential identity between colors}{joint-differential}
+A formula to propagate the unknot value could try to relate the whole polynomials, their derivatives and their values at other powers of the variable. We give a restriction on this strategy. Set \(\partial=q\,d/dq\). The issue is a polynomial relation valid \textbf{uniformly on knots}. For a fixed knot the individual functions already belong to \(\mathbb Q(q)\).
+
+\Needspace{58pt}\textbf{Theorem.} Use independent formal variables indexed by triples \((n,k,j)\) with \(n\ge2\), \(k\) a nonzero integer and \(j\ge0\). Substitute \[
+                   X_{n,k,j}(L)=\partial^j\big(J_n(L;q^k)\big).
+\] There is no nonzero polynomial over \(\mathbb Q(q)\) in finitely many of these variables which vanishes identically in \(q\) after substitution for every knot \(L\).
+
+This still holds if the knots must be prime, of genus and unknotting number one, smoothly doubly slice, with \(\Delta_L=1\) and \(V_L\ne1\). In addition one may fix in advance \textbf{any} finite-type cutoff and any finite list of colored evaluations in finite commutative rings, requiring all these measurements to agree with the unknot. The test arguments must be units. The polynomial to be ruled out can depend on all the restrictions.
+
+Equivalently the functions on this set of knots with values in \(\mathbb Q(q)\) given by \(J_n(L;q^k)\), for distinct pairs \((n,k)\), are differentially algebraically independent in the sense of injective substitution into the product of the rational function fields. The assertion includes both signs of \(k\).
+
+This question concerns identities in a free variable. For related questions about algebraic independence of finite-type coefficients, see \href{https://arxiv.org/abs/math/9806064v3}{Lieberum} and the discussion of correlations in \href{https://doi.org/10.1007/s002200100543}{Dasbach, Lê and Lin}. The test here even allows the low finite-type coefficients to be fixed.
+
+\Needspace{90pt}\subsection{1. An interpolation statement with two Whitehead doublings}\label{joint-differential-an-interpolation-statement-with-two-whitehead-doublings}
+
+Fix a largest dimension \(m\ge2\) and finitely many distinct positive powers \(k\in E\). Fix also the finite-type and finite-ring constraints above. Let \(B_0\) be a common multiple of the odd integers from \(3\) to \(4m-3\). Choose a rational number \(a=b^{B_0}\) for \(b>1\) rational sufficiently close to one, put \(q_0=a^{-4}\), and write \[
+             Q=q_0(1+z)^{-4},\qquad
+             R=(\mathbb Z/p^e)[z]/(z^{h+1}).
+\] For all sufficiently large primes \(p\) we claim \textbf{all} the entries \[
+             J_n(L;Q^k),\quad J_n(L;Q^{-k}),
+                    \qquad 2\le n\le m,\quad k\in E
+\] can be prescribed arbitrarily and simultaneously in \(R\), for every \(h\ge0\) and \(e\ge1\). The knot may depend on all these choices. We prove the claim with \[
+                L=W(W(C)),\qquad C=K_u\#(-K_u).
+\] Both Whitehead patterns are untwisted. Choose their clasp signs once. Before the construction include a further positive power in \(E\) and assign zero to the ordinary value at that argument. This will certify \(V_L\ne1\) even if all the initial targets happen to be one.
+
+The topology and finite-type conditions follow from \hyperref[note-joint-hierarchy]{the genus-one argument (\S\ref*{note-joint-hierarchy})}, applying the satellite assertions twice. To enforce the given finite-ring constraints, pull them through each pattern in turn by the sufficient conditions in subsection 2 there. At each step the congruences on the odd inputs suffice for any companion, by the unreduced calculation with \(S_i\) and cancellation by \(F_i\). At \(C\) require those evaluations and their reciprocals on \(K_u\). This is a fixed finite list independent of the new \(p,e,h\).
+
+By \hyperref[note-joint-jetring]{simultaneous variation on three strands (\S\ref*{note-joint-jetring})}, we can prescribe the pairs of values on \(K_u\) and \(-K_u\) for all odd dimensions \(3,\ldots,4m-3\) at all the positive powers \(Q^k\), while meeting the fixed constraints at the empty word and using the required lower central depth. To give \(C\) any desired value, choose that value on the first knot and one on the second. At the corresponding negative power the value on \(C\) is forced to be the same by mirror symmetry.
+
+\Needspace{90pt}\subsection{2. Why one more doubling matters}\label{joint-differential-why-one-more-doubling-matters}
+
+For each positive \(k\) work with \(v^2=Q^k\), using \(v=a^{-2k}(1+z)^{-2k}\). The other argument uses exactly \(v^{-1}\). In \hyperref[note-whitehead-transfer]{the Whitehead formulas (\S\ref*{note-whitehead-transfer})}, \(N_i(u_{2s+1})\) is invariant under inversion. Solving the first triangular system in \hyperref[note-joint-hierarchy]{the genus-one argument (\S\ref*{note-joint-hierarchy})} shows that \(T_i(C)\) at the two arguments coincide. For \(1\le i\le2m-2\) they can be chosen arbitrarily, since the new odd input at each step has dimension \(2i+1\). Every needed diagonal is invertible after excluding finitely many primes by its nonzero rational constant term. \(T_0(C)=1\) is fixed.
+
+For a \textbf{single} doubling the ordinary value at the two arguments depends on just \(T_1(C)\). This would impose a relation. For the second doubling, suppose the target dimension is \(l+1\) with \(1\le l<m\). The last intermediate color used by the outer transform has dimension \(2l+1\). All earlier terms use dimensions at most \(2l-1\). Thus the two new inputs are exactly \[
+                         T_{2l-1}(C),\quad T_{2l}(C).
+\] No preceding row sees them. With \(\sigma=+1\) or \(-1\) the first surgery-color sign, put \[
+          M_i(v)=(-1)^i\omega_{\sigma,i}(v)\{i\}!,\qquad
+          \rho_i(v)=\frac{M_i(v^{-1})}{M_i(v)}
+                         =(-1)^i v^{-\sigma i(i+3)}.
+\] In the positive row the coefficient of a new input \(i\) is \[
+       c_{l+1,l}(v)\,M_i(v)\,S_i(u_{2l+1}),
+\] where \(c\) is for the outer pattern. All three factors are units after finitely many prime exclusions. For the negative row multiply this column entry by \[
+                 \frac{c_{l+1,l}(v^{-1})}{c_{l+1,l}(v)}\rho_i(v)
+\] because \(S_i(u_{2l+1})\) is invariant under inversion. The ratio of the two \(\rho\) terms is \(-v^{-\sigma(4l+2)}\), different from one at the positive rational constant argument. Thus their difference is a unit over \(R\) after finitely many further exclusions. The two equations have invertible determinant, so arbitrary target values are possible without changing previous rows. This proves the claim by induction. One first solves for the desired \(T_i\), then for the odd inputs, and only then chooses the word. There is no need to lift a single knot compatibly across different precisions.
+
+\Needspace{90pt}\subsection{3. From interpolation to independence}\label{joint-differential-from-interpolation-to-independence}
+
+Suppose there is a nonzero relation. Clear all rational denominators to obtain a nonzero polynomial with coefficients in \(\mathbb Z[q^{\pm1}]\). Choose \(m,E,h\) large enough to include all the indices. There are infinitely many choices for \(a\) in subsection 1. Avoid the zeros of one nonzero coefficient at \(q_0\). Choose \(p\) as above with \(p>h\), larger than the degree in each formal variable, and keeping this coefficient nonzero. Use \(e=1\).
+
+At \(q=Q\) the operator \(\partial\) on a composite function of \(z\) is \(-(1+z)(d/dz)/4\). The list of its iterates through \(h\) at zero is a triangular change of the coefficient list with diagonal \((-1/4)^j j!\). This calculation uses representatives through order \(h\) and evaluation at zero. It does not require differentiation to descend to the truncated ring. Thus the lists of derivatives in the supposed relation at \(q=q_0\) fill their entire affine space over \(\mathbb F_p\). The reduced polynomial would vanish on that space, impossible by univariate interpolation in each coordinate. This proves the theorem.
+
+For example, a universal formula for color three using ordinary values at powers of \(q\), arithmetic and differentiation cannot be obtained even by allowing an algebraic equation for the answer, provided the cleared equation is nonzero. A recurrence with coefficients depending on the individual knot is outside the assertion. So too is a condition imposed only when \(V_L\) equals one as a Laurent polynomial. That is the exceptional case needed for propagation.

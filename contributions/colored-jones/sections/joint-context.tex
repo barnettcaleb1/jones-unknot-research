@@ -1,0 +1,47 @@
+\papersection{Identities on three strands}{A scalar test for the size of a knot measurement}{joint-context}
+\emph{How much state has to pass through an open part of a knot diagram? There is a way to ask the question using only scalar values on knots. It also works over rings with zero divisors.}
+
+\Needspace{90pt}\subsection{1. Alternating the order of insertion}\label{joint-context-alternating-the-order-of-insertion}
+
+Take \(F=\langle x,y\rangle\) free on two letters, realized by \(x=\sigma_1^2\) and \(y=\sigma_2^2\) on three strands. Write \(\pi=\sigma_1\sigma_2\). Each \(u\) gives a knot \(K_u\) by closing \(\pi u\), since the permutation is a three-cycle. The empty word gives the unknot.
+
+Let \(f\) be any scalar measurement on words with values in a commutative ring \(R\). It can be a knot invariant evaluated on \(K_u\), but that is optional. Look at the equation \[
+ \sum_{\sigma\in S_{2m}} {\rm sgn}(\sigma)
+ f(l u_{\sigma(1)}\cdots u_{\sigma(2m)} r)=0
+ \qquad (*)_m
+\] for all choices of \(l,r,u_1,\ldots,u_{2m}\in F\). Define the \textbf{identity degree} in this presentation as the least positive \(m\) for which the equation always holds, or infinity if none exists. The equations are nested by expanding the alternating sum on its first factor, twice. All the terms in the equation for an invariant concern ordinary one-component knots. The number is a property of how we are allowed to insert words. It is not an invariant of the knot represented by any single word.
+
+For example degree one means arbitrary adjacent pieces can be interchanged. For degree two take four pieces and compare the sums over their even and odd orders. Below we prove that the reduced Jones polynomial in color \(d\) has degree exactly \(d\). Color denotes dimension, so the ordinary color is two.
+
+\textbf{A warning about the definition.} Small degree allows arbitrarily many separate small blocks. Even an arbitrary function on a finite abelian quotient passes the degree-one test. There is no bound here on the total number of scalar data stored.
+
+\Needspace{90pt}\subsection{2. The algebra behind the test}\label{joint-context-the-algebra-behind-the-test}
+
+Extend \(f\) linearly to the group algebra \(R[F]\). Put \[
+ I_f=\{z:f(lzr)=0\ \text{for all }l,r\in F\},
+ \qquad B_f=R[F]/I_f .
+\] Thus a formal sum vanishes exactly when no continuation on either side can read it. This is the syntactic algebra construction from the theory of recognizable series, used here for a group. Compare \href{https://www.cambridge.org/core/books/abs/noncommutative-rational-series-with-applications/minimization/ACD53CC08C3CB9451564D3488D24FE22}{Berstel and Reutenauer, Noncommutative Rational Series with Applications, §2.1}. Multiplying by any two words preserves the defining condition, so the quotient is an algebra. Multilinearity shows that \((*)_m\) is exactly the standard polynomial identity \(s_{2m}=0\) in \(B_f\), where \(s_j\) is the signed sum of the products in all orders.
+
+If \(f\) factors through a finite group and \(R\) is finite, \(B_f\) is finite since it is a quotient of that finite group algebra. Equality of two words in \(B_f\) means equality of \textbf{all} their contextual measurements. Conversely, a matrix measurement over a characteristic-zero field, formed by a linear functional on a block representation with every block of size at most \(m\), satisfies \((*)_m\). Indeed the matrix algebra in each block satisfies the standard identity by Amitsur and Levitzki (Minimal identities for algebras, 1950). Here is the exterior algebra proof, after \href{https://doi.org/10.1007/BF02756797}{Rosset}. Set \(X=\sum z_i X_i\) for \(2m\) anticommuting variables of square zero. Then \(X^2\) lives over the commutative even algebra. The trace of every positive power of \(X^2\) is zero by moving one odd factor cyclically round the other odd number of factors. Newton's identities and Cayley--Hamilton give \(X^{2m}=0\), padding smaller matrices with zeros. Take the coefficient of \(z_1\cdots z_{2m}\).
+
+If the scalar values lie in an integral subring, the equation survives every specialization of that subring. This is important when the chosen block basis involves division by quantities that vanish on specialization.
+
+\Needspace{90pt}\subsection{3. The group theory of a small identity}\label{joint-context-the-group-theory-of-a-small-identity}
+
+Suppose \(B\) is any finite unital ring satisfying \(s_{2m}=0\). By the radical and structure theorems for Artinian rings and the finite division ring theorem, \(B\) modulo its nilpotent Jacobson radical is a product of matrix algebras over finite fields. Every matrix size is at most \(m\). Otherwise substitute, in a single larger factor, the \(2m\) matrix units \[
+ E_{11},E_{12},E_{22},E_{23},\ldots,E_{mm},E_{m,m+1}.
+\] The only nonzero order follows this path from \(1\) to \(m+1\), taking each loop before leaving its vertex. The signed sum is \(E_{1,m+1}\) even in characteristic two, a contradiction. The kernel on units is solvable by filtering \(1+\operatorname{rad} B\) by powers of the radical.
+
+Fix \(d>m\) with \(d\ge3\). In a product of the resulting general linear groups, any subgroup of prime-power order for a prime \(p>d\) has nilpotence class at most \(d-2\). In characteristic \(p\) it lies, up to conjugation, in the upper unitriangular group by the order formula and Sylow's theorem. The class is at most the size minus one. In other characteristics it is abelian. Indeed decompose over the algebraic closure by Maschke. If its image on a simple piece were nonabelian, the last nonidentity lower central term would be central and in the derived group. A nonidentity scalar there would have nontrivial \(p\)-power order and determinant one in dimension less than \(p\), which is impossible. This bound on class passes to subgroups, and to \(p\)-subgroups of quotients by lifting a Sylow subgroup.
+
+In contrast, \textbf{every nontrivial quotient of \(\mathrm{SL}_d(\mathbb F_p)\) retains a \(p\)-subgroup of class at least \(d-1\)}. Successively commuting the elementary transvections on the first superdiagonal produces \(1+E_{1d}\). Killing that transvection kills the whole group by conjugation, powers and row reduction. The same elementary matrix relations show that the group is perfect.
+
+\Needspace{90pt}\subsection{4. Independent specification}\label{joint-context-independent-specification}
+
+Let \(P\) be a finite product of such special linear groups at primes \(p>d\). Let \(B'\) be a subgroup of the units of a finite product of rings as in §3. All special linear groups here have the same dimension \(d\). Any subgroup of \(P\times B'\) projecting onto both factors is the full product.
+
+Indeed, by Goursat's lemma a proper such subgroup gives a common nontrivial quotient. It is perfect as a quotient of \(P\). Killing the image in it of the solvable kernel on the \(B'\) side leaves a nontrivial quotient, since a solvable perfect group is trivial. Some special linear factor has nontrivial image there. Its surviving \(p\)-subgroup contradicts §3.
+
+Consequently, whenever a word action surjects onto \(P\), any finite list of finite-quotient scalar measurements of identity degree below \(d\) can be held at their empty-word values \textbf{in every context} while prescribing an arbitrary element of \(P\). Use the joint unit image in the rings \(B_f\) as \(B'\). Any prescribed lower central depth is possible too. For \(\gamma_1 F=F\) and \(\gamma_{i+1}F=[F,\gamma_i F]\) the joint image of \(\gamma_i F\) is \(P\times\gamma_i B'\) by perfectness.
+
+This is a restriction on exact readout even with arbitrary nonlinear postprocessing of the small measurements. It will only become relevant to Jones detection once the independent large factor can itself be read by closing a knot. The \hyperref[note-joint-trace]{next section (\S\ref*{note-joint-trace})} proves this for every \(d\ge3\) and treats dimension two directly.

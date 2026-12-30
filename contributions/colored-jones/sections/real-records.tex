@@ -1,0 +1,49 @@
+\papersection{When evaluation sees the degree}{When evaluation sees the quadratic degree}{real-records}
+The top exponent of a Laurent polynomial is a statement at infinity. How much of it can one see at a fixed complex argument? Here we use the recurrence in addition to the size of the coefficients. Even if individual entries drop, a whole interval of consecutive entries cannot drop together, except at a small set of arguments.
+
+\Needspace{90pt}\subsection{1. A bounded interval}\label{real-records-a-bounded-interval}
+
+Let \(F_n(q)\) be nonzero Laurent polynomials for all sufficiently large \(n\), satisfying a nonzero recurrence over \(\mathbb C(q,q^n)\) of order \(d\ge1\). Let \(D(n)\) be the maximum exponent. First assume it is a quadratic polynomial in \(n\) for large \(n\), allowing lower degrees.
+
+\Needspace{58pt}\textbf{Theorem.} There is a countable exceptional set in \(|q|>1\), contained in a bounded disk, such that at each other point there is a \(B>0\) with \[
+       \max_{m<n\le m+d}|q|^{Bn-D(n)}|F_n(q)|\ge 1
+                          \qquad(m\text{ sufficiently large}).      \tag{1}
+\] The bad set is locally finite outside a finite set in \(|q|>1\). With an exponential bound on the sum of absolute coefficients, if \(D(n)=a n^2+O(n)\) then \[
+                \log_{|q|}\max_{m<n\le m+d}|F_n(q)|
+                            =a m^2+O_q(m).                         \tag{2}
+\] This is a fixed argument outside the unit disk. In particular it is different from scaling the argument with \(n\) toward one.
+
+Put \(w=q^{-1}\), \(g_n(w)=w^{D(n)}F_n(1/w)\). These are polynomials with \(g_n(0)\ne0\). The differences \(D(n+i)-D(n)\) are affine with integral coefficients since they take integer values on all large integers. Thus after clearing denominators we have \[
+                  \sum_{i=0}^d A_i(w,w^n)g_{n+i}(w)=0              \tag{3}
+\] with polynomials \(A_i(w,X)\). Remove a common power of \(X\) and let \(j\) be the least index with \(A_j(w,0)\) nonzero as a polynomial.
+
+\Needspace{90pt}\subsection{2. A contracting system holomorphic at zero}\label{real-records-a-contracting-system-holomorphic-at-zero}
+
+Work on a connected open region containing zero, with compact closure in the unit disk avoiding all nonzero roots of \(A_j(w,0)\). Write \(A_j(w,0)=w^\nu a(w)\) with \(a\) bounded away from zero there. For large \(M\) set \[
+                     b_m=w^{-B(m-M)}g_m,\qquad m\ge M-j,
+\] where \(B\) is a positive integer. For \(m\ge M\), (3) gives \(b_m=\sum_{i\ne j} c_{mi}b_{m+i-j}\) with \[
+             c_{mi}=-w^{B(i-j)}
+                  \frac{A_i(w,w^{m-j})}{A_j(w,w^{m-j})}.            \tag{4}
+\] We can arrange that every \(c_{mi}\) extends holomorphically over zero with value zero and \(\sum_{i\ne j}|c_{mi}|\le1/2\) uniformly. Indeed the denominator divided by \(w^\nu\) is \(a(w)+O(|w|^{m-j-\nu})\). For \(i>j\) we gain at least \(B-\nu\) powers, so choose \(B\) large using the outer radius less than one. For \(i<j\) the numerator polynomial is divisible by \(X\), giving at least \(m-j-\nu-Bj\) powers. Now choose \(M\) sufficiently large.
+
+Keep the finitely many actual boundary values with \(M-j\le m<M\). They are holomorphic and bounded, since their exponents in the rescaling are positive. With these values the equations admit a unique bounded tail \(b^*\) by contraction on bounded sequences. Iteration starting at zero converges uniformly in the region, so every coordinate is holomorphic. In particular \(b_M^*(0)=0\). The function \[
+                            g_M-b_M^*
+\] is nonzero at zero. Away from its isolated zeros the actual tail must therefore be unbounded. This argument never evaluates the actual rescaled tail at zero beyond its first entry.
+
+At a fixed nonzero \(w\) where the tail is unbounded, each sufficiently late strict record of \(|b_m|\) forces a larger record within \(d\) places by (4). More explicitly take the first index attaining the previous maximum through \(m\). For large \(m\) this index lies in the range of (4) and the maximum exceeds one. Some neighbor has at least twice its value in modulus, necessarily beyond \(m\) and at most \(m+d\). This proves (1). The disk with the specified nonzero roots removed admits a countable cover by regions as used above, since one can thicken paths from zero. On each region the failure set is contained in a discrete zero set. Near zero one region has no failures at all. Inverting \(w\) gives the assertions on the exceptional set. The upper bound in (2) follows immediately from the coefficient hypothesis, and the lower bound follows from (1).
+
+The need to allow exceptions in this argument is real. The normalized sequence \(1-2w+w^{n^2}\) satisfies a recurrence of the indicated kind and drops by a quadratic exponent at \(w=1/2\). This is a formal example, with no assertion about knots.
+
+\Needspace{90pt}\subsection{3. Individual indices in density}\label{real-records-individual-indices-in-density}
+
+Outside a possibly larger countable set the indices where \[
+             |q|^{-D(n)}|F_n(q)|<\exp(-n\psi(n))                    \tag{5}
+\] have upper Banach density zero for every \(\psi(n)\to+\infty\). That is, their fraction tends uniformly to zero in all intervals of growing length.
+
+Apply (1) to every positive arithmetic progression. The order on a progression is at most \(d\). Indeed any \(d+1\) shifts at multiples of its step are dependent over \(\mathbb C(q,q^n)\) by (3) or the original recurrence. Substituting \(n=ak+b\) preserves a nonzero coefficient as a rational function in \(q,q^k\). The new degree polynomial is \(D(ak+b)\). Remove the union of the countably many exceptional sets. For any fixed step the bad indices then have no sufficiently late arithmetic progression of length \(d\) at that step, by taking all residues. The assertion for \(d=1\) already follows. Otherwise if the upper density in intervals were positive, \href{https://doi.org/10.4064/aa-27-1-199-245}{Szemerédi's theorem} would force such progressions with a bounded step arbitrarily late. Indeed choose a fixed length guaranteeing a progression at half the positive density and partition long dense intervals into pieces of that length, discarding the remainder and any fixed initial segment. This proves the claim.
+
+\Needspace{90pt}\subsection{4. Inputs for knots}\label{real-records-inputs-for-knots}
+
+For the reduced colored Jones polynomials use \href{https://arxiv.org/pdf/math/0309214v3\#page=4}{Garoufalidis and Lê on holonomicity} and descend to coefficients in \(q,q^n\). Indeed division by the quantum dimension preserves finite shift span because its shift ratios are rational in \(v,v^n\) with \(v^2=q\). Restrict scalars from that field to \(\mathbb Q(q,q^n)\), an extension of degree at most four, to obtain the recurrence. The degree functions are eventually quadratic quasi-polynomials by \href{https://arxiv.org/pdf/1005.4580v4\#page=3}{Garoufalidis, Theorem 1.1}. Apply the argument on each progression of the period. Use \href{https://people.mpim-bonn.mpg.de/stavros/publications/printed/asymptotics_of_the_colored_jones_function_of_a_knot.pdf\#page=21}{Garoufalidis and Lê, Theorem 6.2} for the exponential coefficient bound. A polynomial factor in the dimension can be absorbed in the exponential. The same facts apply to the product with the mirrored sequence, itself the reduced invariant of a connected sum.
+
+In particular, outside a single countable set of complex arguments of modulus greater than one, for \textbf{every knot} the logarithmic modulus in base \(|q|\) recovers its top degree up to \(o(n^2)\) in uniform density. Indeed use \(\psi(n)=\sqrt n\) in (5), the exponential upper bound and countability of diagrams. An analogous statement holds at the bottom using the mirror. For a bound on every sufficiently late interval we use (2), with a fixed interval length on each progression.

@@ -1,0 +1,37 @@
+\papersection{Continuing a cancellation}{Continuing a cancellation around a complex curve}{double-orbit}
+The \hyperref[note-double-sign]{orientation rule (\S\ref*{note-double-sign})} turns an analytic obstruction into a question about the orbit of a signed vector. Here are three sufficient tests. We make no generic injectivity assumption.
+
+\Needspace{90pt}\subsection{1. The orbit}\label{double-orbit-the-orbit}
+
+Use the \hyperref[note-double-phase]{square formula (\S\ref*{note-double-phase})} on an interval with finite fibers. Shrink to an ordinary point on the normalization of a boundary curve. Collect all complex sheets of the irreducible exterior curves containing the real lifts. Include their noncompact continuations. Use a nonconstant boundary trace coordinate \(x\), unramified there.
+
+Take the signed torsion coefficients \(t_i\) in \(dx\). These are algebraic functions with the same convention on all sheets. Indeed use the traceless part of the holonomy of one fixed noncentral peripheral element for the invariant axis and pair with that vector to specify the degree-two generator. The cochain matrices, tangent vector specified by \(dx=1\) and degree-two normalization give the coefficients by linear algebra, invariant under conjugation. One can work over an algebraic closure of each function field. Descent follows since the irreducible representation of given character is unique up to conjugation. Going back to a unit axis on the compact arc multiplies all coefficients by the same nonzero function.
+
+Put \(b_i=\sqrt{t_i}\) with either choice at the base point. Take a finite Galois extension of the complex boundary function field containing the sheets and all square roots. Its group acts by signed permutations on the indexed \(b_i\), retaining sheet labels even at equal values.
+
+\textbf{Conditional test.} If the interval is invisible, take all real lifts of any one action and sign, with nonempty support \(S\). Then \[
+                    \sum_{i\in S}v_i b_i=0,\qquad v_i\in\{1,-1\}.    \tag{1}
+\] Within this group the absolute square roots differ from the chosen roots by signs and one common factor. The relative phases are signs. The identity holds on an interval, hence as algebraic germs. Every signed translate of the vector gives another relation. If their span contains even one coordinate vector this would force a nonzero torsion coefficient to vanish.
+
+\Needspace{90pt}\subsection{2. Two transitive cases}\label{double-orbit-two-transitive-cases}
+
+Assume the group acts transitively on an invariant set of sheets containing the entire support of (1).
+
+\begin{itemize}
+\tightlist
+\item
+  For degree a power of two, \textbf{odd support is impossible}. A Sylow two-subgroup acts transitively. Choose one containing a Sylow two-subgroup of a point stabilizer and compare the orders. Reduce the translates modulo two, where the signs disappear. The translates of a vector of odd weight span the full permutation space. Otherwise their orthogonal complement is a nonzero invariant space and contains a nonzero fixed vector by counting orbits on its nonzero elements. The only such vector is the all-ones vector, impossible by odd weight. Thus a square minor of the integral translates has odd determinant, giving full rank also in characteristic zero. The binary span statement is formalized in the verification record.
+\item
+  For a doubly transitive action \textbf{odd proper support is impossible}. Let \(P\) be orthogonal projection onto the real span of the signed translates. It commutes with every signed permutation in the action. Its diagonal is constant, and its off-diagonal entries have constant absolute value. This value cannot vanish, since a scalar projection onto a nonzero proper subspace is impossible. At a coordinate outside \(S\), the corresponding entry of \(Pv=v\) would be an odd sum of numbers of the same nonzero absolute value, equal to zero.
+\end{itemize}
+
+\Needspace{90pt}\subsection{3. A ramification test}\label{double-orbit-a-ramification-test}
+
+Suppose a transitive cover has, over some place of the normalized boundary curve, one point with ramification index \(e=2^r\), \(r\ge1\), where the torsion coefficient has odd order \(a\) in a local parameter. Suppose every other point over that place has ramification index with strictly smaller two-part. Then \textbf{no relation (1)} supported on this cover exists, even with even support.
+
+Take a boundary parameter \(z\) and choose one upstairs with \(z=u^e\) by taking an analytic root of a local unit. The leading coefficients of the \(e\) square roots at exponent \(a/(2e)\) are, up to a common nonzero constant and individual signs, \[
+                       1,\xi^a,\ldots,\xi^{(e-1)a},
+                 \qquad \xi=\exp(2\pi i/(2e)).
+\] No other cycle can contribute that exponent since its powers have denominators dividing twice its index. The displayed numbers are linearly independent over the rationals. Indeed \(\xi^a\) has minimal polynomial \(X^e+1\) by Eisenstein after translation by one. Thus every relation vanishes on the distinguished cycle. Apply this to all translates and use transitivity.
+
+Odd order is an extra geometric condition. A change of base differential or rescaling by a base function changes the order by a multiple of \(e\). These tests do not establish the monodromy or divisor hypotheses for an arbitrary exterior.

@@ -1,0 +1,46 @@
+\papersection{Dot constraints}{Two dot constraints on the cable splitting sequence}{cable-dots}
+The first result applies to any link of two components over the rationals. It uses the signed traversal calculation, independently of exchange. We then combine the two arguments.
+
+\Needspace{90pt}\subsection{1. Every splitting differential is killed by either dot separately}\label{cable-dots-every-splitting-differential-is-killed-by-either-dot-separately}
+
+Let \(X_i\) be multiplication by the dot at a chosen edge of component \(i\) (bidegree \((0,-2)\)). On \textbf{every} page of the Batson--Seed sequence, with distinct weights and \(E_1=Kh\), we obtain \[
+                X_i d_r=d_r X_i=0,\qquad i=1,2.
+\] Ordinary equivariance would just give equality of the composites. Consequently \(d_r\) factors as \[
+ E_r/(X_1 E_r+X_2 E_r)\longrightarrow
+          \ker X_1\cap\ker X_2\ \subset E_r .
+\] The argument gives \(2r X_i d_r=0\) integrally for the differential formed using the unit weight difference and the corresponding integral filtered pages.
+
+The motivation is \href{https://arxiv.org/pdf/2602.17435v2\#page=56}{Sano, formulas (3.28)--(3.29) and Proposition 4.9}. We prove the separate component formula directly. No identification of later pages in Sano's different filtrations is needed.
+
+Use the usual cube sign, with the same sign on a reverse edge as on its forward edge. To switch the ordinary cube to normalized-height signs conjugate at vertex \(\nu\) by \((-1)^{\sum_i\nu_i n_{<i}}\) with \(n_{<i}\) the number of preceding negative crossings. The change affects forward and reverse edges equally. Give an oriented edge checkerboard sign \(+\) if black lies on its left and \(-\) otherwise. At each oriented visit let \(v\) be the reverse saddle, with the forward cube sign and with the incoming checkerboard edge sign. Write \(x\) for the signed dot. Neck cutting and sliding give \[
+ [d,v]_{\rm gr}=x_{\rm in}-x_{\rm out},\qquad
+ (x_{\rm in}+x_{\rm out})v=0.
+\] In particular the opposite edge signs at the visit account for the usual sum of ordinary dots. The letters anticommute and square to zero, and every fixed edge dot commutes with all saddles. Start at the marked edge and set \[
+ A_i=\sum_{\rm visits\ on\ i}v,\qquad C_i=\sum_{j<k\ {\rm on}\ i}v_jv_k.
+\] Here \(A_1=-A_2=A\) as each crossing is visited with opposite signs. For two distinct weights rescale the parameter by their difference. The differential \(D=d+uA\) is the homogeneous splitting deformation by \href{https://arxiv.org/pdf/2602.17435v2\#page=82}{Sano, Proposition 4.9}, with \(|u|=(2,2)\). Crossingless component cases give \(A=0\). Telescoping on the two sides of each visit gives \[
+ [D,C_i]=[d,C_i]=2x_i A_i,
+\] as the coefficient of \(v_j\) is \(2x_i-x_{{\rm in},j}-x_{{\rm out},j}\). Thus each \(\nabla_i=2x_i\partial_u+s_i C_i\) commutes with \(D\), with \((s_1,s_2)=(1,-1)\). These diagram-specific chain operators need no movie invariance.
+
+Represent an \(r\)-cycle by \(v(u)\) with \(D v(u)=u^r w(u)\). Then \(w(0)\) represents its \(d_r\) image. Differentiating gives \[
+         D\nabla_i v=u^{r-1}\big(2r x_i w+u\nabla_i w\big).
+\] Thus \(2r x_i w(0)\) is an earlier boundary, from depth at most \(r-1\) (at \(r=1\) an ordinary boundary). Explicitly the left side is a filtered boundary whose first possible coefficient occurs at \(u^{r-1}\). The displayed relation therefore kills that coefficient on page \(r\), even when \(\nabla_i v(0)\) has already become an earlier boundary. This uses the usual single filtration spectral sequence. When homogenized, identify copies differing by \(u\) by using all translates of the filtration. Equivalently this is the leading-term calculation on a representative \(v_0+\cdots+v_{r-1}\), with \(v_j\) lying \(j\) half-quantum steps below \(v_0\). It is not a claim that multiplication by \(u\) stays injective on the pages of a one-sided \(u\)-adic sequence. Dots commute with \(D\), proving the other composite too.
+
+\Needspace{90pt}\subsection{2. A single free summand and the first death}\label{cable-dots-a-single-free-summand-and-the-first-death}
+
+For the zero-framed two-parallel \(L\), let \(\sigma\) be the ordinary exchange, normalized as in \hyperref[note-cable-exchange]{the exchange argument (\S\ref*{note-cable-exchange})}, with its single negative line \(e\) at \((0,0)\). See \href{https://arxiv.org/pdf/1505.04386v1\#page=22}{Grigsby--Licata--Wehrli, Propositions 9 and 10}. Then \[
+        \operatorname{rank}(X_1X_2)\le1,
+ \qquad X_1X_2\text{ is supported on }(0,2)\to(0,-2).
+\] Indeed \(\sigma X_1\sigma^{-1}=\eta X_2\) for some \(\eta=\pm1\). For this up-to-sign statement one can replace a dot by half a local tube, by neck cutting, and slide the tube along the exchange annulus in the motion cobordism. Ordinary movie functoriality up to sign suffices. See \href{https://arxiv.org/pdf/math/0410495\#page=31}{Bar-Natan, Theorem 4}. The reverse relation follows by \(\sigma^2=1\). Thus \(B=X_1-\eta X_2\) switches the two eigenspaces. Its square \(-2\eta X_1X_2\) must pass through \(e\), since \(B\) lowers \(q\) by two and the negative space occurs in only one degree. Equivalently there is at most one free summand over \(\mathbb Q[X_1,X_2]/(X_1^2,X_2^2)\). A nonzero product on a vector generates a free copy, since every nonzero ideal contains the socle, and the algebra is Frobenius.
+
+If this rank is one, \textbf{the first nonzero splitting differential must be even}. In fact \(e\) both lies in \(\operatorname{im} B\) and has \(Be\ne0\). By subsection 1 a differential kills \(e\) and cannot hit it. As long as the preceding differentials were zero the dot maps are unchanged. An odd \(d_r\) exchanges the \(\sigma\) eigenspaces by \hyperref[note-cable-exchange]{the weighted exchange argument (\S\ref*{note-cable-exchange})}, so it cannot be first. In particular \(d_1=0\) in this case. A later even differential could remove one of the two outer vectors of the chain through \(e\), so this reasoning alone does not rule out every later odd arrow.
+
+\Needspace{90pt}\subsection{3. A first-page obstruction to nonpropagation}\label{cable-dots-a-first-page-obstruction-to-nonpropagation}
+
+Use \(P=H/(X_1H+X_2H)\) and \(S=\ker X_1\cap\ker X_2\) for \(H=Kh(L)\). Assume \(X_1X_2\ne0\) and \[
+ P^{h,q}\ne0\quad\Longrightarrow\quad
+ S^{h+1-4k,q-4k}=0\quad\text{for all integers }k\ge1.
+\] Then the splitting sequence collapses at \(E_1\). The first arrow would have to be even by subsection 2. Then its possible head and socle bidegrees are disjoint by subsection 1. For \(J_2(K)=1\), in the additional presence of the condition of no loss within split degrees in \hyperref[note-cable-balance]{the signed comparison (\S\ref*{note-cable-balance})}, it follows that \(J_3(K)=1\). This uses dot data on ordinary cable homology to rule out all cancellations by differentials. Whether the survivor hypothesis is forced remains open.
+
+For example, the obstruction is stricter than looking only for arrows of admissible bidegree. A free dot generator at \((0,2)\) and an isolated vector at \((-3,-4)\) permit an apparent \(d_2\) from \((0,0)\) by degree, but every such source in the free copy lies in the dot image. This illustrates the algebra only, without asserting a cable realizes those groups.
+
+A limitation is fundamental. Arbitrarily placed summands annihilated by both dots pass the head-to-socle condition on an arrow automatically. Even a two-term formal model with differential \(u^{2k}\) between dot-trivial lines, with the same parity of \(q/2\), has the two commuting connections above (both zero) and passes the exchange sign test. Thus neither dot annihilation nor the sign test gives positivity on all even pages.

@@ -1,0 +1,62 @@
+\papersection{Growth by summands}{Growth in both parities with the number of summands}{sum-growth}
+The proof of \hyperref[note-sum-surgery]{§285} gives quantitative bounds. Fix \(C=K_1\#\cdots\# K_m\) with all \(K_i\) nontrivial and a finite nonzero slope of absolute value \(p/q\) in lowest terms with \(q>0\). For a negative slope replace all factors by their mirrors and work at \(p/q\). Reversing orientation may interchange the reduced parities, so the following bounds on the two dimensions are unordered.
+
+\textbf{Proposed bounds.} In some order the two dimensions are at least \[
+         \frac q8(3^m-1-4m),\qquad
+         \frac q8(3^m-1-2m^2).
+\] Both bounds are positive from \(m=3\) onward. If each \(a_2(K_i)=0\), put \(Z_m=(5^m-1-4m)/8\). The bounds improve to \[
+                     q(2m+Z_m),\qquad q Z_m .                   \tag{1}
+\] The stronger hypothesis concerns the individual factors. A vanishing sum of Conway coefficients would allow signs to cancel.
+
+\Needspace{90pt}\subsection{1. Counting at one threshold}\label{sum-growth-counting-at-one-threshold}
+
+For the growing sum let \(a,b\) be the target counts at threshold one, and \(X,Y\) the accumulated equal and opposite parity corrections at that threshold alone. Start with all four zero. For a factor with counts \(u,v\) the tensor rule of \hyperref[note-sum-weight]{§283} gives \[
+ \begin{aligned}
+        a'&=a+u+(a+b)(u+v),& b'&=b+v+(a+b)(u+v),\\
+        X'&=X+au+bv,&Y'&=Y+av+bu .
+ \end{aligned}
+\] Each update is monotone on nonnegative inputs. Higher thresholds only add nonnegative corrections to \(e,o\). Since every knot factor has at least one positive bar, choose just one on each and run the recurrence on these choices. It follows that \[
+          e(C)\ge\sum_i e(K_i)+X,\qquad o(C)\ge\sum_i o(K_i)+Y .
+\] Give a chosen bar sign \(+1\) for even target and \(-1\) for odd. If their sum is \(d\) then \[
+\begin{aligned}
+       1+2(a+b)&=3^m,& a-b&=d,\\
+       8X&=3^m-1-4m+2d^2,&8Y&=3^m-1-2d^2 .
+\end{aligned}
+\] Indeed the first two identities follow at once from the updates. For the last two, \(X+Y\) increases by \((3^m-1)/2\) on the next step and \(X-Y\) increases by \(d\) times the new sign. These are the differences of the displayed formulas starting at zero. Using \(|d|\le m\) gives the first bounds by (2) of §285, since dimension dominates width. For \(m\ge3\) one has \(3^m>1+2m^2\ge1+4m\) by induction.
+
+\Needspace{90pt}\subsection{2. Choosing both targets}\label{sum-growth-choosing-both-targets}
+
+When \(a_2\) vanishes on each nontrivial factor, \hyperref[note-rank-hidden]{§236} gives \(e(K_i)\ge2\). Hence each factor has both targets by (1) of §285. Use \(u=v=1\) in the recurrence. Now \(1+2(a+b)=5^m\) and \(X=Y=Z_m\), since both corrections increase by \((5^m-1)/2\) at the next step. This proves (1).
+
+In particular (1) applies to \textbf{every} factorization into nontrivial knots of a hypothetical counterexample to Jones detection. By the connected sum identity the polynomial of each factor is a Laurent unit. Its value one and zero derivative at one force the constant polynomial one and hence \(a_2=0\). There is no contradiction from taking more copies. These are dimensions of homology groups of surgeries, and large dimensions in both parities allow cancellation. On the comparison side \hyperref[note-sum-cutoffs]{§284} explains why a tensor power cannot by itself violate the numerical inequalities.
+
+\Needspace{90pt}\subsection{3. Recovering knot Floer rank from the growth rate}\label{sum-growth-recovering-knot-floer-rank-from-the-growth-rate}
+
+Fix a single nontrivial knot \(K\), write \(C_m\) for the sum of \(m\) copies, and fix a nonzero rational slope \(x\). Let \(\rho=\dim_k\widehat{\mathrm{HFK}}(K)\). We propose the following limits: \[
+\begin{aligned}
+ \lim_{m\to\infty} r_i(S^3_x(C_m))^{1/m} &=\rho
+                                        &&(i=0,1),\\
+ \lim_{m\to\infty} \big(\dim_k\widehat{\mathrm{HF}}(S^3_x(C_m))\big)^{1/m}
+                                        &=\rho .
+\end{aligned}                                                     \tag{2}
+\] Here \(r_i\) refers to the two reduced plus dimensions. For the unknot they are zero and only the hat equality remains true. It suffices to prove the positive case by mirroring.
+
+Use §283 with both weights one. Let \(l_r=\alpha_r+\beta_r\) and \(s_r=\alpha_r-\beta_r\) on a single copy. Modulo \(s\) after \(U=V=s\), one free line and two generators per positive bar give \(\rho=1+2l_1\). In particular \(\rho>1\). Under the tensor rule \(1+2l_r\) multiplies and \(s_r\) adds. Hence \[
+\begin{aligned}
+     2T(C_m)&=\sum_{r:l_r>0}\big((1+2l_r)^m-1\big),\\
+     4e(C_m)&=T(C_m)+m^2\sum_r s_r^2+
+                        m\left(4e(K)-T(K)-\sum_r s_r^2\right),\\
+     2(e(C_m)+o(C_m))&=T(C_m)+m\Upsilon_K(1).
+\end{aligned}
+\] The second line is the additive correction in §283.3. The last line uses \hyperref[note-rank-mirror]{§232} and additivity of the free degree. If \(h\) is the shortest positive bar length for \(K\), exactly \(h\) bases in the first sum are \(\rho\). Thus \(e(C_m)/\rho^m\) and \(o(C_m)/\rho^m\) both tend to \(h/8\).
+
+It remains to control the difference between width and dimension. For the polynomial complex of \(K\), \hyperref[note-rank-mirror]{§232.2} gives a deformation retraction onto a line over \(R[1/U]\). Take a bound \(b\ge1\) on the powers of \(U\) in the denominators of the projection, inclusion, their composite \(P\) on the complex, and a homotopy from the identity to \(P\). The corresponding homotopy on the tensor power has one homotopy factor, copies of \(P\) before it and identities after it, summed over positions. Multiplying by \(U^{2bm}\) clears denominators and makes the terminal map factor over \(R\) through a free line, by clearing \(U^{bm}\) on each side. The resulting polynomial homotopy identity holds since free modules inject into the localization. Thus \(U^{2bm}\) kills all homology torsion. Increase \(b\) if needed for the same argument with \(V\). Consequently \((U+V)^{4bm}\) kills the torsion, so \[
+                  \dim E_{C_m}\le 4bm\,e(C_m).
+\] Indeed each successive layer for multiplication by \(U+V\) is a quotient of the first.
+
+Write \(x=p/q>0\) in lowest terms. By \hyperref[note-odd-cone]{§272}, the excess in even parity is at most \(q\sum_j\ell_j=q\dim R/J_{C_m}\). The Euler identity of §232 now gives \[
+\begin{aligned}
+       q\,e(C_m)&\le r_1=q\dim E_{C_m},\\
+       q\,o(C_m)&\le r_0\le q\left(\dim E_{C_m}+m a_2(K)\right).
+\end{aligned}
+\] This squeezes both rates. Finally \hyperref[note-sum-whitehead]{§288.1} together with the inequality \(d(B)\ge w(B)\) of §288.2 bounds the hat rank below by \(p+2q(e(C_m)+o(C_m))\) and above by \(p+2(r_0+r_1)\). This proves (2). In particular subexponential hat rank growth at one fixed slope would suffice for unknot recognition. What Jones one says about that growth is unknown.

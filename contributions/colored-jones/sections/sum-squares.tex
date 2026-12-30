@@ -1,0 +1,60 @@
+\papersection{Squared variables}{A stronger rank bound by descent to the squared variables}{sum-squares}
+We improve the bound of \hyperref[note-sum-whitehead]{§288} by using the numbers of bars at the first threshold. Keep its field, clasp convention and notation \(L,C=L\#L^r\). In particular \(d(M)=\dim M/(UV)M\).
+
+\textbf{Proposed theorem.} For either untwisted Whitehead double of any nontrivial companion with \(a_2(K)=0\), \[
+           \dim\widetilde{\mathrm{Kh}}(D_\pm(K))
+           \ \ge\ \dim\widehat{\mathrm{HF}}(\Sigma(D_\pm(K)))
+           \ \ge\ 81 .
+\] We will show \(d(B_C)\ge20\) and use §288(1). The first bound there and its proof up to 65 do not require the descent argument.
+
+\Needspace{90pt}\subsection{1. The first threshold}\label{sum-squares-the-first-threshold}
+
+Use the following abbreviations for the companion \(L\): \[
+\begin{gathered}
+ a=e(L),\quad b=o(L),\quad c=o(mL),\qquad A=\alpha_1,\quad B=\beta_1,\\
+ P=\sum_i\alpha_i\beta_i,\qquad
+ F=\sum_i\big(\alpha_i(\alpha_i-1)+\beta_i(\beta_i-1)\big).
+\end{gathered}
+\] By \hyperref[note-rank-hidden]{§236}, \(a\ge2\) and \(\max(b,c)\ge2\). By (1) of \hyperref[note-sum-surgery]{§285} the tail sums are \(a+c,a+b\). Thus \(A,B\ge1\), \(F\ge0\), and \(F\ge2\) if \(A+B\ge3\). The longer support contains the shorter and has values at least one there. This gives \(P\ge a+\min(b,c)\). Put \(W=w(C)\), a number, and \(D=d(B_C)\). By §288.3, \[
+     o(C)=2b+2P,\qquad W=4a+3b+c+2P+F,\qquad D\ge W.          \tag{1}
+\] If \(a\ge3\) then \(W\ge20\). Henceforth assume \(a=2\).
+
+\Needspace{90pt}\subsection{2. Cyclic presentations}\label{sum-squares-cyclic-presentations}
+
+Cancel unit arrows in the bigraded polynomial knot complex of \(L\). Each such pair can be split off by homogeneous row and column operations, clearing the opposite differential on the pair by \(d^2=0\). In this paragraph \(d\) denotes the differential. All remaining entries lie in \((U,V)\). The ranks of its maps into even and odd are \(A,B\) respectively. Indeed, upon inverting \(U,V\) the complex splits onto an even line. Substitution \(U=V=s\) keeps the ranks after inverting \(s\), and all remaining bars have positive length by minimality. Thus the two free modules in parity zero and one have ranks \(A+B+1\) and \(A+B\).
+
+Use \(d_1=M_0N_1\), \(d_0=M_1N_0\) as in \hyperref[note-rank-square]{§235}. The saturated images \(S_0,S_1\) have ranks \(A,B\). The even cycle module \(Z_0\) has rank \(A+1\) and is free by the same graded argument as §235.2, since its quotient in the even chain module embeds in a free module. The map \(Z_0\to J_L\) has kernel \(S_0\).
+
+If \(A=1\), the symmetric monomial ideal \(J_L\) therefore needs at most two generators. It is either \(R\) or \((U^t,V^t)\), since it contains pure powers of both variables. Also \(E_L\) is a shift of \(R/I\) for the ideal \(I\) of entries of the row \(N_1\). It is symmetric by basepoint exchange, has finite colength and has order two since \(a=2\).
+
+If \(A=B=1\), this row has only two entries, so \(I=(U^2,V^2)\) and \(\dim E_L=4\). Now \(b=1\) would force \(\dim O_L=1\) by §236.1 and \(\dim R/J_L=3\) by the Euler identity at \(a_2=0\). This contradicts the square colength just proved. Likewise \(c\ne1\) by applying the same argument to the mirror, which interchanges \(A,B\). If \(b=0\) then \(\dim R/J_L=4\), so \(J_L=(U^2,V^2)\) and \(c=2\) by \hyperref[note-odd-sign]{§273.1}.
+
+\Needspace{90pt}\subsection{3. When the complex descends}\label{sum-squares-when-the-complex-descends}
+
+Suppose \(A=1,b=0,c=2\), still with \(a=2\). Then \(O_L=0\), and §273.1 gives \(\operatorname{ord}J_L=2\). Thus \(J_L=(U^2,V^2)\) by subsection 2, even without the hypothesis \(B=1\). Now \(\dim E_L=4\) by the Euler identity. The ideal \(I\) above is again \((U^2,V^2)\). Indeed if its smallest pure powers have degree two, including \(UV\) would reduce its colength to three. For pure powers of degree \(t>2\) the order forces \(UV\in I\), giving colength \(2t-1\ge5\).
+
+We claim that homogeneous bases put both differentials over \[
+               S=k[x,y]\subset R,\qquad x=U^2,\quad y=V^2 .
+\] Since \(O_L=0\), \(N_0\) is onto and the even module splits as \(Z_0\oplus S_1[1]\) with \(N_0\) projection, using the common grading shift of §235 to account for the degree \((-1,-1)\) of \(N_0\). The rank two basis for \(Z_0\) may be chosen to lift \(x,y\) in \(J_L\). Indeed these are its minimal generators and homogeneous lifts generate by graded reduction modulo \((U,V)\). The inclusion \(M_0\) in this summand is the one relation \((y,x)^t\). In the odd chain module choose two generators mapping to \(x,y\) in the row \(N_1\) and clear any additional entries by homogeneous basis changes. An extra zero column would give a basis vector in \(\ker N_1=\operatorname{im}M_1\). Surjectivity of \(N_0\) would then put that vector in the image of \(d_0\), contrary to minimality. Hence the two columns suffice and \(M_1\) is again the relation \((y,x)^t\). This proves the claim. The same conclusion holds for \(B=1,c=0,b=2\) by applying the claim to the mirror and dualizing. Duality can be used on the chosen model since the dual of a minimal model is still minimal.
+
+Orientation reversal exchanges \(U,V\), preserving \(S\). The tensor model for \(C\) therefore descends too. Its finite torsion has the form \(R\otimes_S N\) for a finite bigraded \(S\)-module \(N\). To see this, take the kernel on homology of inverting \(xy\) before extension. Homology and that kernel commute with the free base change, localization at \(xy\) inverts both variables, and the extended kernel is exactly \(B_C\). Finiteness follows since \(R\) is free over \(S\) with basis \(1,U,V,UV\).
+
+The four summands in that basis give \[
+\begin{aligned}
+ D&=\dim N/xN+\dim N/yN+\dim N/(xy)N,\\
+ W&=2\dim N/(x+y)N .
+\end{aligned}
+\] Indeed multiplication by \(UV\) fills the fourth summand, sends the second and third into the third and second by \(x\) and \(y\), and sends the fourth into the first by \(xy\). Setting \(U=V\) gives a free extension of rank two over \(k[x]\) after \(x=y\). By §288.2 each term of \(D\) is at least \(W/2\). The argument there uses only the independent gradings of \(x,y\), which here lower the respective degrees by four. Thus \(2D\ge3W\). In either case (1) gives \(W\ge14\), which suffices.
+
+\Needspace{90pt}\subsection{4. All remaining cases}\label{sum-squares-all-remaining-cases}
+
+Write \(r=d(E_C)-e(C)\). Then \(D\ge W+r\). As in §288.4 the odd exact sequence gives \(\operatorname{ord}J_C\ge 2(c-b)\). Thus if \(c-b\ge2\), at least ten monomials survive in \(R/J_C\), and if \(c-b\ge3\), at least twenty-one survive. Denote the respective lower bound by \(j_0\). Since \(a_2(C)=0\), §288(2) and the Euler identity give \[
+    r(r+1)\ge\dim E_C-e(C)
+      \ge j_0+2o(C)-W=j_0+4b+4P-W.                          \tag{2}
+\] We may assume \(W\le19\).
+
+If \(b>0\) and \(c>0\), (1) gives \(W\ge19\) with equality possible only at \(b=1,c=2,F=0\). This contradicts subsection 2 since \(F=0\) forces \(A=B=1\). If \(b>0\) and \(c=0\), we have \(b\ge2\) and \(W\ge12+3b+F\). Hence \(b=2,F=0\), a case of subsection 3.
+
+It remains that \(b=0,c\ge2\). If \(c\ge3\) then \(A+B\ge3\) by subsection 2, so \(F\ge2\) and \(W\ge17\). Inequality (2) gives \(r(r+1)\ge21+8-19=10\), hence \(r\ge3\). If \(c=2\) we may suppose \(A\ge2\) by subsection 3. Now \(\sum_i\alpha_i=4\) and \(\sum_i\beta_i=2\). Either \(\beta_1=2\) or \(\beta_1=\beta_2=1\). In the latter case \(\alpha_1=2\) forces \(\alpha_2\ge1\). Thus \(P\ge3\) in both cases. Since \(F\ge2\), we have \(W\ge18\). Inequality (2) gives \(r(r+1)\ge10+12-19=3\), hence \(r\ge2\). This completes the proof of \(D\ge20\).
+
+This lower bound applies in particular to doubles of a hypothetical nontrivial Jones-one knot. It does not make the double itself Jones one or supply a bound in the opposite direction.

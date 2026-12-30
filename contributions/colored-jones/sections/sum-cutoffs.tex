@@ -1,0 +1,45 @@
+\papersection{Numerical tests}{Which numerical tests persist under connected sum?}{sum-cutoffs}
+At a fixed weight the cutoff inequalities and the three lower support bounds pass from the factors to every finite connected sum. There is an exact criterion for strict improvement. The input consists of numerical data on the individual factors and the tensor rules for \hyperref[note-sum-bars]{Bar-Natan homology (\S\ref*{note-sum-bars})} and \hyperref[note-sum-weight]{knot Floer homology (\S\ref*{note-sum-weight})}. We do not require a comparison map compatible with connected sum.
+
+\Needspace{90pt}\subsection{1. Sorting the exponents}\label{sum-cutoffs-sorting-the-exponents}
+
+Fix \(p,q,n>0\) integral with \(p+q=2n\). Set \(t=q/n\) and \(d=\min(p,q)\). For each target parity \(\alpha=e,o\) let \(f^\alpha_r\) count weighted knot Floer bars of length at least \(r\) as in \hyperref[note-sum-weight]{§283}. Let \(g^\alpha_r\) count reduced binary Bar-Natan bars of the mirror after multiplying their lengths by \(d\). Thus \(g^\alpha_r\) is the original count at threshold \(\lceil r/d\rceil\). All tails are nonnegative, nonincreasing and eventually zero.
+
+For two such tails write \[
+      D_l(f,g)=\sum_{r=1}^l(g_r-f_r),\qquad
+      f\preceq g\quad\Longleftrightarrow\quad D_l(f,g)\ge0
+                                     \quad\text{for every }l\ge1.
+\] Our first hypothesis is \(f^\alpha\preceq g^\alpha\) for each parity. Equivalently the increasingly sorted lengths on the first side have smaller or equal initial sums, padding with \textbf{leading} zeros to a common size \(R\). Indeed, for lengths \(x_i\) with initial sums \(S_j\), \[
+ T_l=\sum_i\min(x_i,l)=\min_{0\le j\le R}\{S_j+(R-j)l\},
+ \qquad S_j=\max_{l\ge0}\{T_l-(R-j)l\}.
+\] The second equality takes \(l=x_j\) for \(j>0\) and zero for \(j=0\). The first expression for \(T_l\) sums the first \(l\) tail entries. This order permits individual bars to cross, as in \((1,3)\) compared with \((2,2)\).
+
+Under the proposed comparison, \hyperref[note-weight-minors]{§241.2} gives the hypothesis. If \(b\) is the sum of the first \(j\) undilated Bar-Natan exponents at the common rank there, the corresponding knot minor ideal contains \(U^b,V^b\). Its specialized order is therefore at most \(db\). One needs the separate monomials even when \(p=q\).
+
+\Needspace{90pt}\subsection{2. Every cutoff survives}\label{sum-cutoffs-every-cutoff-survives}
+
+Suppose \(f\preceq g\) and \(u\preceq v\). For this paragraph clip each tail to zero past \(l\). Pointwise products satisfy \[
+ D_l(fu,gv)=
+ \sum_{i=1}^l D_i(f,g)(v_i-v_{i+1})
+ +\sum_{i=1}^l D_i(u,v)(f_i-f_{i+1}).
+\] Indeed expand \(gv-fu=(g-f)v+f(v-u)\) and sum by parts. Both sums are nonnegative. Strict inequality holds exactly when a positive deficit in the first comparison occurs at a drop of the clipped \(v\), or one in the second occurs at a drop of the clipped \(f\). At \(l=\infty\) use the original tails. The drops then occur at actual positive lengths.
+
+Use bars over letters to denote data for a second knot. For \(x=f\) or \(g\) the tensor rule gives the new tail of parity \(\alpha\) as \[
+        x^\alpha+\bar x^\alpha+
+                  \sum_{\beta,\gamma\in\{e,o\}}x^\beta\bar x^\gamma .
+\] Each pair gives both parities at the shorter length. Dilation commutes with this operation. Hence each new deficit is a sum of the two original deficits of that parity and the four product deficits above. At any cutoff strictness is equivalent to strictness of at least one summand. This proves preservation at every cutoff by induction.
+
+\Needspace{90pt}\subsection{3. The separated supports}\label{sum-cutoffs-the-separated-supports}
+
+Let \(B_e,B_o\) be the undilated Bar-Natan lengths and \(c\) the \hyperref[note-plane-moment]{numerical height expression (\S\ref*{note-plane-moment})}. Assume also that the three margins \[
+       dc-nh_E,\qquad d(B_o-c)-nh_O,\qquad d(B_e-c)-nh_{O'}
+\] are nonnegative on each factor. These are the lower support consequences of \hyperref[note-plane-separate]{§279} at \(t\), with \(O'\) referring to the dual knot complex.
+
+Each margin is superadditive. Its excess over the sum of the original margins equals \[
+          \sum_{(\beta,\gamma)}
+             D_\infty(f^\beta\bar f^\gamma,g^\beta\bar g^\gamma),
+\] using equal parities for the first margin and opposite parities for the other two. Indeed §282 gives the equal-parity correction for \(c\) and all four products for each \(B_\alpha\). Repeating each threshold \(d\) times multiplies these corrections by \(d\). Section 283 gives the weighted corrections, with both parities exchanged upon dualizing both factors. Hence a support bound is sharp exactly when it is sharp on both factors and each corresponding product has zero deficit by the drop criterion in subsection 2.
+
+In particular the first margin on \(K\# K\) grows beyond twice its original value whenever either pair of tails differs. For each parity \[
+        \sum_r(g_r^2-f_r^2)\ \ge\ \sum_r(g_r-f_r)^2
+\] since summation by parts gives \(\sum_r f_r(g_r-f_r)\ge0\). Hence equal total lengths can still produce a strict gain. No iterated sum can violate these numerical tests once the factors pass. The argument does not propagate the full ideal memberships or the intermediate binary monomials of §241.

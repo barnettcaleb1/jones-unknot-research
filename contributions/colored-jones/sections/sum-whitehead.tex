@@ -1,0 +1,71 @@
+\papersection{Whitehead doubles}{A rank bound for untwisted Whitehead doubles}{sum-whitehead}
+Let \(D_\pm(K)\) denote the untwisted Whitehead doubles with the indicated clasp signs. Use coefficients \(k=\mathbb F_2\) and write \(\Sigma\) for the double branched cover. In the \hyperref[note-sum-weight]{weighted tensor rule (\S\ref*{note-sum-weight})} take \(p=q=n=1\). Write \(\alpha_i,\beta_i\) for the numbers of even and odd target bars of length at least \(i\), and \(m_i=\alpha_i+\beta_i\). Thus \(T=\sum_{i\ge1}m_i\). Keep \(w(K)=e(K)+o(K)\) from \hyperref[note-rank-mirror]{the mirror formula (\S\ref*{note-rank-mirror})} and \hyperref[note-rank-hidden]{the two parities (\S\ref*{note-rank-hidden})}.
+
+\textbf{Proposed bound.} Take \(L=K\) for the positive clasp and \(L=mK\) for the negative clasp. Then \[
+ \dim\widetilde{\mathrm{Kh}}(D_\pm(K))
+ \ \ge\ \dim\widehat{\mathrm{HF}}(\Sigma(D_\pm(K)))
+ \ \ge\ 1+4\left(2w(L)+\sum_{i\ge1}m_i^2\right).
+\] Here the \(m_i\) are the same for either choice of \(L\). For nontrivial \(K\) with \(a_2(K)=0\) we obtain the uniform improvement \[
+ \boxed{\qquad
+    \dim\widehat{\mathrm{HF}}(\Sigma(D_\pm(K)))\ge65 .
+ \qquad}
+\]
+
+\href{https://arxiv.org/pdf/0805.4423v1\#page=2}{Hedden and Watson, Theorem 1 and Corollary 2} already give Khovanov unknot detection for these satellites via the branched cover. We seek quantitative bounds depending on the companion. The argument uses ordinary knot Floer theory and the classical branched cover spectral sequence. It requires neither Wang's rank comparison nor the proposed two-weight lift.
+
+\Needspace{90pt}\subsection{1. Counting generators after positive surgery}\label{sum-whitehead-counting-generators-after-positive-surgery}
+
+For a knot \(C\) let \(B_C=E_C\oplus O_C\) be the finite torsion of its polynomial homology. Put \(W=UV\) and \[
+            d(M)=\dim_k M/WM,\qquad w(M)=\dim_k M/(U+V)M
+\] for a finite bigraded module over \(R=k[U,V]\). We first claim that for relatively prime positive \(p,q\), \[
+       \dim\widehat{\mathrm{HF}}(S^3_{p/q}(C))\ge p+2q\,d(B_C).
+                                                               \tag{1}
+\]
+
+Use \(W\) for the variable usually denoted \(U\) in the surgery formula. In one spin-c structure, let \(D\) be the positive surgery map on the direct sum of the plus homologies of the slices. Let \(\mathcal T\) be the direct sum of their infinite towers. By \href{https://msp.org/agt/2017/17-4/agt-v17-n4-p01-s.pdf\#page=9}{Gainullin, triangle (1)} and \href{https://msp.org/agt/2017/17-4/agt-v17-n4-p01-s.pdf\#page=13}{Corollary 14}, \(D|_{\mathcal T}\) is onto and plus homology of the surgery identifies \(W\)-equivariantly with \(\ker D\). Projection from \(\ker D\) onto the domain modulo \(\mathcal T\) is surjective. Indeed, subtract from any representative a tower element with the same image under \(D\). Projection itself commutes with \(W\). This uses only the quotient in \href{https://msp.org/agt/2017/17-4/agt-v17-n4-p01-s.pdf\#page=15}{Gainullin, Proposition 15}, whose vector space splitting need not respect \(W\).
+
+The target of this projection is finite and killed by some power of \(W\). Thus the projection kills the infinite tower of the surgery group, on which \(W\) is onto. By \hyperref[note-odd-cone]{§272.1} the quotient for slice \(j\) is the Alexander degree \(j\) part of \(B_C\) as a \(k[W]\)-module. Indeed the connecting map identifies it with the finite kernel in the homology of the shifted slice \(W C_j\). Multiplication by \(W\) identifies \(C_j\) with that subcomplex on chains. The connecting map reverses parity, but both maps commute with \(W\). Each \(j\) occurs \(q\) times since the indices are \(\lfloor(i+ph)/q\rfloor\) with \(0\le i<p\) and \(h\in\mathbb Z\). Forgetting grading shifts, we obtain a surjection \[
+       F=\mathrm{HF}^+_{\rm red}(S^3_{p/q}(C))
+                    \longrightarrow B_C^{\oplus q}
+\] of \(k[W]\)-modules, hence \(\dim F/WF\ge q\,d(B_C)\).
+
+By \href{https://arxiv.org/pdf/math/0105202v4\#page=8}{Ozsváth and Szabó, proof of Proposition 2.1}, hat rank is the sum of the kernel and cokernel dimensions of \(W\) on plus homology. The \(p\) towers contribute \(p\) to the kernel and zero to the cokernel. On the finite quotient the two dimensions coincide. These counts add by the kernel and cokernel sequence since \(W\) is onto on the towers. This proves (1).
+
+\Needspace{90pt}\subsection{2. A bound for the product of the variables}\label{sum-whitehead-a-bound-for-the-product-of-the-variables}
+
+For every finite bigraded \(M\) with the gradings of \hyperref[note-rank-square]{§235} put \(r=d(M)-w(M)\). Then \[
+          r\ge0,\qquad \dim M-w(M)\le r(r+1).                    \tag{2}
+\] In fact \(\dim M/UM\ge w(M)\) and likewise for \(V\). By \hyperref[note-rank-fitting]{§233.2}, \(w(M)\) is the least total degree among monomials of the zeroth Fitting ideal. Setting \(U=0\) takes the least degree among the surviving pure \(V\) powers, by the same presentation and one-variable Smith reduction. Now \(WM\subset UM\cap VM\), proving \(r\ge0\).
+
+The subspace \(UM/WM\) has dimension at most \(r\). Lifting a homogeneous basis gives at most \(r\) generators of \(UM\) over \(k[V]\), by nilpotence of \(V\). Since \(V\) preserves the first grading, \(UM\) occupies at most \(r\) first gradings. The variable \(U\) strictly lowers that grading, so \(U^{r+1}M=0\). Likewise \(V^{r+1}M=0\). Therefore \(WM=V(UM)\) is spanned by powers \(V^1,\ldots,V^r\) on at most \(r\) generators. This gives \(\dim M\le d(M)+r^2\). The modules \(R/(U^{r+1},V^{r+1})\) attain equality.
+
+\Needspace{90pt}\subsection{3. The two copies of the companion}\label{sum-whitehead-the-two-copies-of-the-companion}
+
+For positive clasp \href{https://arxiv.org/pdf/math/0508065v1\#page=9}{Manolescu and Owens, Proposition 6.1} identifies the cover with \(1/2\) surgery on \(C=L\# L^r\), where \(L^r\) reverses the string orientation. Negative clasp gives the orientation reverse of this construction for \(L=mK\). Orientation reversal preserves hat rank by \href{https://arxiv.org/pdf/math/0105202v4\#page=9}{Ozsváth and Szabó, Proposition 2.5}. The Khovanov bound is \href{https://arxiv.org/pdf/math/0309170v1\#page=2}{their branched cover theorem, Theorem 1.1 and Corollary 1.2}. The input there uses the mirror, with equal total rank by duality, also seen by setting \(H=0\) in \hyperref[note-sum-bars]{§282.1}.
+
+Reversing string orientation exchanges the basepoints. This exchanges the variables and the two Maslov gradings, preserving their common parity and all diagonal counts. Taking the mirror instead transposes each diagonal bar, interchanging the two target parities. Thus \hyperref[note-sum-weight]{§283} gives, using the tails for \(L\), \[
+\begin{aligned}
+ e(C)&=2e(L)+\sum_i(\alpha_i^2+\beta_i^2),\\
+ o(C)&=2o(L)+2\sum_i\alpha_i\beta_i,\\
+ w(C)&=2w(L)+\sum_i m_i^2 .
+\end{aligned}
+\] Now \(d(B_C)\ge w(B_C)=w(C)\) proves the first bound by (1).
+
+For any nontrivial companion both parities occur in the reduced plus group of the cover, as in §§285--286. Indeed \(T>0\), since otherwise both mirror widths vanish by §232 and both torsion modules vanish, forcing the unit ideal by \hyperref[note-odd-dual]{§268} and hence the unknot. Thus \(e(C)>0\). If \(o(C)=0\) then \(o(L)=0\) and at least one tail vanishes identically. The two tail sums are \(e(L)+o(mL)\) and \(e(L)+o(L)\), since their sum is \(T\) and their difference is \(-\Upsilon_L(1)\) by §§232 and 283. Hence \(e(L)=0\) and \(o(mL)>0\). Thus \(o(mC)>0\) and §268 forces \(J_C\) proper. The positive slope \(1/2\) then gives both parities by \hyperref[note-odd-sign]{§273.1}. The same conclusion there is immediate if \(o(C)>0\). For the negative clasp use preservation of the two-parity condition under reversing the cover as in §273.2.
+
+\Needspace{90pt}\subsection{4. From fifty-seven to sixty-five}\label{sum-whitehead-from-fifty-seven-to-sixty-five}
+
+Assume \(L\) nontrivial with \(a_2(L)=0\). By \hyperref[note-rank-hidden]{§236}, \(T\ge6\), \(e(L)\ge2\) and \(\max(o(L),o(mL))\ge2\). Both tail sums are at least two. Also \(\sum_i\alpha_i\beta_i\ge2\), since on the support of the shorter tail the other is at least one. Thus \[
+             e(C)\ge4+T\ge10,\qquad o(C)\ge4.
+\] This already gives \(1+4\cdot14=57\).
+
+Suppose \(w(C)<16\). Since \(\sum_i m_i^2\ge T+4\) by the preceding product bound, \(w(L)=2\), forcing \(e(L)=2\) and \(o(L)=0\). Then \[
+      o(mC)-o(C)=2(o(mL)-o(L))\ge4 .
+\] The \hyperref[note-odd-dual]{odd exact sequence (\S\ref*{note-odd-dual})} implies \[
+        o(mC)\le o(C)+\operatorname{ord}J_C .
+\] Indeed its middle image is a quotient of \(O_C^\vee\), so its width is at most \(o(C)\). Width is subadditive across a short exact sequence by right exactness modulo \(U+V\), and duality preserves width since it transposes the finite multiplication map. The remaining quotient is a shift of \((R/J_C)^\vee\). Its width is \(w(R/J_C)=\operatorname{ord}J_C\), the least total degree in the monomial ideal, by setting \(U=V\).
+
+Consequently \(R/J_C\) contains all ten monomials of total degree below four as independent classes. Since \(a_2(C)=2a_2(L)=0\), the \hyperref[note-rank-mirror]{Euler identity (\S\ref*{note-rank-mirror})} gives \[
+      \dim E_C=\dim R/J_C+\dim O_C\ge14,\qquad
+      w(E_C)=w(C)-o(C)\le11 .
+\] By (2) the difference \(d(E_C)-w(E_C)\) is at least two. Therefore \(d(B_C)\ge w(C)+2\ge16\) in this case as well. Formula (1) gives \(65\). The \hyperref[note-sum-squares]{argument using squared variables (\S\ref*{note-sum-squares})} raises the last bound to 81. These bounds concern homological ranks. They do not exclude cancellation in the Jones polynomial.

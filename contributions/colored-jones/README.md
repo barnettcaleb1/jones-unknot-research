@@ -4,6 +4,12 @@
 
 Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wrote the arguments and formalizations with AI-assisted internal checks. No external specialist review or priority assessment has taken place. **The Jones unknot conjecture is open in this work.**
 
+## Research checkpoint
+
+[What would change our position on detection?](CHECKPOINT.md) · [Corrections and attribution](CORRECTIONS.md)
+
+[§300](sections/cup-covers.tex) compares two covers of a link exterior. A single failed test under the exact closing-arc identity would produce a nontrivial Jones-one knot. The construction in the last subsection explains why fixed Taylor precision at both signs of one is insufficient for that test. It does not satisfy the exact identity.
+
 ## New starting points
 
 - **What survives capping the disk?** [§298](sections/gap-kernel.tex) compares the kernel of five-strand Burau to the kernel of capping. [§299](sections/gap-band.tex) gives a proposed formula for the binary knot Floer rank of a marked ribbon presentation. Jones detection on that presentation is equivalent to four-strand Burau faithfulness. Neither the kernel inclusion nor Jones detection is established here. [Review the geometric inputs](REVIEW.md).
@@ -163,7 +169,7 @@ In [§80](sections/joint-variations.tex) the answer is yes for limits in the int
 
 Start with [§90](sections/gal-energy.tex). For any knot, double it once with zero twist, sum the double with its mirror and take zero surgery. Ohtsuki's series at zero is one exactly when all the colors of the original knot are trivial. [§91](sections/gal-field.tex) treats the arithmetic of an integral series near one. [§92](sections/gal-towers.tex) applies it to the field of the exterior invariant at prime powers.
 
-[§93](sections/gal-cgp.tex) proves the two genus-one formulas proposed by Beliakova and Hikami in their preprint conventions. The argument explains how an extra term can enter the finite zero-surgery sum. [§94](sections/gal-no-lift.tex) uses this term to rule out a direct integral interpolation for one manifold. [§95](sections/gal-stages.tex) recovers the colors from such terms alone at any $p-1$ distinct positive stages. [§96](sections/gal-band.tex) reverses the order of quantifiers to give many nonzero terms at each sufficiently late stage and a sharp genus bound there.
+[§93](sections/gal-cgp.tex) proposes a derivation of the genus-one formulas of Beliakova and Hikami in their preprint conventions. The argument explains how an extra term can enter the finite zero-surgery sum. [§94](sections/gal-no-lift.tex) proposes an obstruction to direct integral interpolation for one manifold. This interpretation and the correction identity used in §§94–95 await independent verification. [§95](sections/gal-stages.tex) recovers the colors from such terms alone at any $p-1$ distinct positive stages. [§96](sections/gal-band.tex) reverses the order of quantifiers to give many nonzero terms at each sufficiently late stage and a sharp genus bound there.
 
 ## How large can a recurrence get?
 
@@ -298,7 +304,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 991 declarations across 218 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,000 declarations across 220 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

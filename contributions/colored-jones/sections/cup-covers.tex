@@ -1,0 +1,88 @@
+\papersection{Covers of a plat}{What a Jones symmetry must preserve in a covering space}{cup-covers}
+Does a braid preserving the bracket vector of a system of closing arcs up to scale preserve the actual arcs? We show that the polynomial identity forces full integral first homology in one double cover. A rank loss anywhere in a different tower would give a counterexample to Jones detection. Even its first level can detect differences invisible to any fixed number of Taylor coefficients at both signs of one.
+
+\Needspace{90pt}\subsection{1. From a vector to a link}\label{cup-covers-from-a-vector-to-a-link}
+
+Let \(P\) pair consecutive points among \(2m\) ends, \(m\ge2\). Let \(w\) be its crossingless matching vector, \(d=-A^2-A^{-2}\), \(t=A^{-4}\) and \(\rho(\sigma_i)=A I+A^{-1}e_i\). Assume the Laurent identity \[
+                    \rho(\beta)w\in\mathbb Q(A)^\times w.             \tag{1}
+\] The scalar is a signed monomial since both action and inverse are integral Laurent matrices. Glue \(P\) to \(\beta P\) to form the plat \(L\). Its absolute bracket at \(A=1\) has magnitude \(2^m\) since the reference has \(m\) circles. For any diagram this magnitude is two to the component count, by changing crossings to obtain an unlink and removing curls. Thus the two matchings agree on endpoints. Each component has one bridge.
+
+\textbf{Claim.} Under (1), if \(L\) is a nonunlink then some knot on at most \(m\) bridges is nontrivial with Jones polynomial one.
+
+Insert any subset of the crossings \(\sigma_{2i}^{\pm1}\) for \(1\le i<m\) before the final caps. Each subset corresponds to a forest in a path on the original components, so each new crossing merges components. All full choices give knots. Their reference diagrams without \(\beta\) are unknots by removing curls from one end. By (1) every resulting knot polynomial is a signed monomial and therefore one by \(V(1)=1\) and \(V'(1)=0\).
+
+If all full choices were unknots we could delete the crossings successively, preserving unlink status. Each deletion is oriented smoothing of a self-crossing. Indeed the two strands pass coherently through the crossing since deleting it splits the component and the straight strands then close separately. If both signs give unlinks, the knot Floer skein sequence in each positive Alexander grading gives zero for the smoothing. Its maximal grading is \((\#L_0-\chi_{\max}(L_0))/2\), with closed surface components excluded. Vanishing in positive degrees forces disjoint disks. We use the same-component case in \href{https://www.its.caltech.edu/~yini/Published/3Braids.pdf\#page=2}{Ni, Theorems 2.1 and 2.2}. Induction would give an unlink before any insertion.
+
+This adapts our earlier closing-arc argument. We do not know that every possible counterexample arises this way.
+
+\Needspace{90pt}\subsection{2. What the specialization forces}\label{cup-covers-what-the-specialization-forces}
+
+Use the ordinary exterior \(X\) of \(L\). The exterior of \(P\) in its ball is a handlebody with free meridians \(x_1,\ldots,x_m\). Write \(r_j\) for the word in this free group \(F\) read on the rim of the \(j\)th moved pair disk of \(\beta P\). Base paths may be chosen arbitrarily. Then \[
+                  \pi_1 X= F/\langle\!\langle r_1,\ldots,r_m\rangle\!\rangle .
+\] The punctured sphere surjects on the group on either side. In the standard marking, killing the products of the successive meridians of each pair gives the free group on one meridian per pair. Transport this description on the moved side and apply van Kampen. The map is an isomorphism on abelianizations since these meridians belong to distinct components.
+
+All \(r_j\) are trivial exactly for the unlink. In one direction a surjection between free groups of equal finite rank is injective. Indeed a nonempty reduced word can be separated in a finite permutation group by completing its labelled path on distinct vertices to permutations for each letter. Precomposition by a surjective endomorphism permutes the finite set of maps to this group. Conversely, if the words vanish, the rims bound disks in the fixed exterior by \href{https://pi.math.cornell.edu/~hatcher/3M/3Mfds.pdf\#page=60}{Dehn's lemma}. Replace subdisks along innermost intersection circles on previously chosen disks to make all disks disjoint. In the restored ball each disk cuts off the ball at its paired face. The faces are disjoint and each cuts off its one arc. Push the moved arcs into thin collars of these faces on the other side. The resulting components lie in disjoint balls and are individually unknotted.
+
+Let \(E\) be the kernel of \(F\to C_2\) taking every meridian to the nonidentity element. We claim \[
+                       \text{(1)}\quad\Longrightarrow\quad
+                       r_j\in [E,E]\quad\text{for every }j.            \tag{2}
+\] Equivalently the marked bouquet of \(m\) generating loops induces an integral first homology isomorphism on the parity double covers, preserving the deck action. In particular the cover of \(X\) has first homology \(\mathbb Z^{2m-1}\). The rank counts edges minus vertices plus one in the graph.
+
+Here is a direct calculation in the exterior. For the related branched-cover representation see \href{https://arxiv.org/abs/1402.6059}{Egsgaard and Jørgensen}. Specialize \(A^{-2}=-\mathrm i\), so \(d=0\). On the \(m\)th exterior power of a space with basis \(b_1,\ldots,b_{2m}\) put \[
+ u_i=b_i+b_{i+1},\qquad v_i=b_i^*-b_{i+1}^*,\qquad
+ N_i=u_i\wedge\iota_{v_i}.
+\] Contraction gives \(N_i^2=0\) and \(N_iN_jN_i=v_i(u_j)v_j(u_i)N_i=-N_i\) for neighbors, with distant operators commuting. Thus \(e_i\mapsto\mathrm i N_i\) represents the Temperley--Lieb algebra. The normalized crossing acts by \(I+N_i\), the exterior power of the switch \((a,b)\mapsto(2a-b,a)\). Attach reflected caps to (1) before specializing. The reference gives the product of the odd \(e_i\). Its image is the exterior line of the subspace of equal paired coordinates, since the odd contractions are independent and kill all odd \(u_i\). Hence the switch product preserves that subspace. A nonzero decomposable exterior vector determines its plane by wedging.
+
+Assign to each generator the reflection \(s\mapsto a_j-s\) of the integers. The switch is the Wirtinger rule since conjugating one reflection by another changes \(b\) to \(2a-b\). Take the overstrand from the left in this convention. With opposite crossing convention invert \(A\) throughout. The paired condition at both ends extends every assignment to the link group. Therefore every rim acts identically.
+
+Read a rim in the two-vertex cover of the bouquet. Its oriented edge totals vanish by abelianization. Their differences between the two sheets are the coefficients of \(a_j\) in the translation of the product of reflections. A forward traversal contributes the sign of its initial sheet. A backward traversal negates the sign of its final sheet, giving the same rule. All these differences vanish. Over the integers the sums and differences determine the two counts, so the lifted edge chain is zero. This proves (2).
+
+\Needspace{90pt}\subsection{3. A tower that detects every lost relation}\label{cup-covers-a-tower-that-detects-every-lost-relation}
+
+Start with \(X_0=X\). At each step take the connected cover given by the kernel of reduction to first homology over \(\mathbb F_2\). Define \[
+ I_i=[X_i:X],\qquad b_i=\dim H_1(X_i;\mathbb F_2),\qquad
+ D_i=1+(m-1)I_i-b_i .
+\] The first step uses all \(m\) meridians independently. It has degree \(2^m\). The question is whether (1) forces \(D_1=0\).
+
+\Needspace{58pt}\textbf{Proposition.} If all rims are trivial then every \(D_i\) vanishes. If some rim is nontrivial with cyclically reduced length \(l\), then \[
+               D_j/I_j\ge 2/l \qquad (j\ge\lfloor\log_2 l\rfloor).        \tag{3}
+\] In particular (1) together with any positive loss suffices for the claim in subsection 1. A necessary consequence of Jones detection is maximal limiting homology growth, \((b_i-1)/I_i\to m-1\), for every such exact symmetry.
+
+\Needspace{58pt}\textbf{Proof.} Use the presentation complex, which gives the same groups and first homology in the corresponding covers. Its lifted bouquet \(G_i\) is connected with first Betti number \(1+(m-1)I_i\). The loss \(D_i\) is the dimension of the space of binary edge chains spanned by lifts of the relators. It vanishes for the free presentation. By \href{https://people.maths.ox.ac.uk/lackenby/gh020508.pdf\#page=20}{Lackenby, Proposition 5.1}, the subnormal index bound gives \[
+             b_{i+1}-1\le [X_{i+1}:X_i](b_i-1),
+\] so \(D_i/I_i\) is nondecreasing. The groups are finitely generated and each step is normal of 2-power index.
+
+Let \(g_i\) be the length of a shortest reduced circuit of \(G_i\), counting loops and double edges. If \(D_i=0\), each projected circuit from \(G_{i+1}\) has zero binary chain in \(G_i\). It traverses each used edge at least twice and its support contains a cycle, so \(g_{i+1}\ge2g_i\). A cyclically reduced nonempty relator lifts at every level, hence \(g_i\le l\). Starting at \(g_0=1\), there must be a first \(i\le\lfloor\log_2 l\rfloor\) with \(g_{i+1}<2g_i\).
+
+Project a shortest circuit at this step. The projected walk remains cyclically reduced. Any repeated vertex other than the end identification would split it into two nonempty reduced closed walks of length at least \(g_i\) each. Thus it is a simple cycle in \(G_i\). Its edge vector is nonzero and maps to zero in the binary homology of \(X_i\) by construction of the next cover.
+
+Every single generator has order exactly \(2^i\) in the deck group at level \(i\). Its \(2^i\)th power lifts by induction. Conversely the exponent sums of all words lifting at level \(i\) are divisible by \(2^i\), since at each step the kernel is generated by squares and commutators in the previous group. Thus \(g_i\le 2^i\), and the shortest circuit at level \(i+1\) cannot have just one label. The covers are regular over the base by characteristicity at each step. Deck translates of the projected cycle therefore cover at least two entire edge orbits, of size \(I_i\) each. Take a basis of their span from among the translates. Its union of supports is unchanged and each support has size at most \(l\). Hence \(lD_i\ge2I_i\). Monotonicity proves (3).
+
+\Needspace{90pt}\subsection{4. Why the two tests differ}\label{cup-covers-why-the-two-tests-differ}
+
+\Needspace{58pt}\textbf{Proposition.} For each \(k\ge2\) there is a pure braid plat with \(m=2k+1\) pairs satisfying the line condition through order \(k-1\) at both \(t=1\) and \(t=-1\), but with \(D_1>0\). At one the condition fails at order \(k\). These are controls, not counterexamples to detection.
+
+Use \(m\) active strands with \(m\) stationary returns alongside them in nested order. This is the ordinary closure of a pure braid. The nested cups can be changed to the standard marking by the same boundary homeomorphism on both sides. Indeed one can move the disjoint disks around the shadow arcs to the standard disks. The change of basis and inverse are Laurent, preserving all orders of projective agreement. Equivalently, bending the returns identifies the open vector with the Temperley--Lieb diagram on the active strands. The matching basis goes to the diagram basis. We can test scalarity there.
+
+On the consecutive triple \(J_j=\{2j-1,2j,2j+1\}\) take the square \(B_j\) of its positive full twist, for \(1\le j\le k\). Combine the \(B_j\) in any binary commutator tree respecting their order, with group commutator \([a,b]=aba^{-1}b^{-1}\). A balanced tree uses at most \(12k\,2^{\lceil\log_2 k\rceil}\) crossings in the active braid.
+
+\textbf{Jones calculation.} Normalize each crossing to \(T_i=I+A^{-2}e_i\). It satisfies \(T_i^2=(1-t)T_i+tI\). On a triple write \(Z=(T_1T_2)^3\). Then \(Z-I\) lies in the ideal generated by the two \(e_i\), and \(Z\) acts there by \(t^3\). Indeed on the left ideal with basis \(e_1,e_2e_1\), the product \(T_1T_2\) has trace \(-t\) and determinant \(t^2\), giving the cube by Cayley--Hamilton. Use symmetry of the full twist for \(e_2\). Hence \[
+                        Z^2-I=(1+t^3)(Z-I).
+\] At \(t=1\) the crossings are involutions, and at \(-1\) the displayed factor vanishes. Each leaf therefore agrees with identity to positive order at both points. Orders add as lower bounds under commutators, since \([a,b]-I=(ab-ba)a^{-1}b^{-1}\).
+
+At \(A=\mathrm i\) the circle is two. Use the usual action on tensor powers of a two-dimensional space, \(e_i=I-P_i\) with \(P_i\) the adjacent swap. This satisfies the diagram relations by vanishing of the third alternating power. The first coefficient of \(T_i^2-I\) in \(t-1\) specializes to \(I-P_i\). A full twist is the product of the three pair twists, as follows from the braid relation. Conjugating a first coefficient just permutes labels at this point. Each leaf therefore has first coefficient \(2\sum_{\{a,b\}\subset J_j}(I-P_{ab})\). In the degree \(k\) Lie bracket of these coefficients, restrict to tensors with just one second basis letter. Only the ordered product \(1,\ldots,k\) can carry position \(m\) to position one, since each move must go two places left. This product occurs once with positive sign. The entry is \((-2)^k\), excluding scalarity. All lower coefficients of the error vanish before specializing, so this test on the leading coefficient is valid.
+
+\textbf{Cover calculation.} For the ordinary closed braid the relations identify the free meridians with their images under the braid automorphism, by following the strands once around the closure. Work over the group ring \[
+ R=\mathbb F_2[z_1,\ldots,z_m]/(z_i^2-1)
+   =\mathbb F_2[s_1,\ldots,s_m]/(s_i^2),\qquad s_i=1+z_i .
+\] The path vector \(v(w)\) in the elementary abelian cover records each edge with its starting deck element, using the reversed edge convention for inverse letters. Thus \(v(x_i)=b_i\) in the edge basis and \(v(uv)=v(u)+z(u)v(v)\), where \(z(u)\) is the deck displacement. Pure braids act by matrices with columns the vectors of their generator images, since they fix the deck group. Subtracting identity gives the lifted relation vectors. A nonzero column forces \(D_1>0\).
+
+The twist on a triple conjugates each of its meridians by their product \(p\) in order, using the convention \(\sigma_i:(x,y)\mapsto(xyx^{-1},x)\). This follows by applying the two successive switches three times. The square conjugates by \(p^2\) with trivial deck displacement. Hence the \(i\)th column of the leaf matrix minus identity, for \(i\in J_j\), is \[
+ (1+z_i)(1+z(p))v(p)
+   \equiv s_i\Big(\sum_{a\in J_j}s_a\Big)\sum_{a\in J_j} b_a
+   \pmod{\text{terms of degree at least three}} .
+\] Outside the triple the column is zero. Apply the same commutator calculation in the degree filtration. At degree \(2k\) only the ordered product can reach the \((1,m)\) entry. It gives \[
+                 \prod_{j=1}^k s_{2j+1}(s_{2j-1}+s_{2j}+s_{2j+1}).
+\] The square-free monomial \(s_2\cdots s_m\) occurs exactly once, by choosing each even index. This proves the claimed loss.
+
+\textbf{Limit of the test.} A single common sign detects only the difference of the two parity counts. The elementary abelian cover keeps the separate parity of every meridian. The example prevents replacing (1) by any fixed precision at these two points uniformly in \(m\). It leaves a precision growing with \(m\) open. Even a proof of \(D_1=0\) from (1) would still need an argument for the subsequent levels. Conversely a knot with \(V=1\) is given by a single matrix coefficient, and that hypothesis does not supply (1) in this argument.

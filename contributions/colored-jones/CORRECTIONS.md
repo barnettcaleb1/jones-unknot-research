@@ -1,0 +1,19 @@
+# Correction record for the December review
+
+An AI audit with Claude Fable 5.2 Extra covered the draft at [8b454830](https://github.com/barnettcaleb1/jones-unknot-research/tree/8b454830/contributions/colored-jones) through §203. It sampled headline arguments. It did not check this whole draft, and its assessment of the earlier trajectory does not cover later results. Codex rechecked the items below against the [pre-correction paper](https://github.com/barnettcaleb1/jones-unknot-research/tree/941a8b8ed25afcb357d14ee66c35eef6619be1be/contributions/colored-jones). Both are AI checks. No specialist report has been obtained.
+
+| Location | Change and reason | Consequence |
+|---|---|---|
+| [§17, equation (5)](sections/global-constraint.tex) | Removed a factor of $1/4$ for even color. At $q=-e^h$ the quadratic coefficient is $(n^2-4)\Delta_K''(-1)/2$. The first derivative vanishes, so the second derivative is twice this coefficient. | The even formula changes. The odd formula is unchanged. |
+| [§46](sections/satellite-probes.tex) and [§47](sections/satellite-twists.tex) | In the stated order $8_9$ minus $4_1\#4_1$ the difference is $-M$ in the notation of [the difference ideal](sections/dubrovnik-ideal.tex). The leading term is $+160h^4$. The resulting factors are $+4$ and $+20$. | The signs change. The separation arguments use nonvanishing. |
+| [§140](sections/jet-conjugation.tex) and [§141.5](sections/jet-closure.tex) | The old additive-only assertion fails for reduced positive permutation lifts. Pair the permutations across each adjacent generator. The quadratic relation forces the output of the alternating sum into a simultaneous eigenspace that vanishes by specialization after removing its common power of $t-1$. | These particular lifts already double the order. The perturbations still fail exact equality. The argument is included in full and awaits review. |
+| [§8](sections/aj-genus.tex) and [abstract](opening.tex) | Marked the genus result as proposed, narrowed the AJ statement to the factor actually treated and specified the preprint conventions of the genus-one calculation. | Further classical factors and independent checking remain necessary. |
+| [§94](sections/gal-no-lift.tex) and [§95](sections/gal-stages.tex) | Downgraded our interpretation of direct evaluation and its use. It depends on an independently unverified correction formula and normalization. | No objection to the validity of the Habiro–Lê construction is asserted. The separate specialized calculation needs a source and normalization check. |
+
+## Attribution
+
+There are two distinct statements behind the [November E6 comparison](https://github.com/barnettcaleb1/jones-unknot-research/blob/941a8b8ed25afcb357d14ee66c35eef6619be1be/docs/RESEARCH_MAP.md). [Dasbach and Lowrance, Theorem 1.3](https://arxiv.org/pdf/1604.03501v2#page=4) give the extreme-coefficient obstruction. [Lowrance and Spyropoulos, Theorem 1.1](https://arxiv.org/pdf/1707.05443#page=2) exclude a Jones polynomial equal to a monomial shift of the unlink value. The second result is the relevant detection citation. The first is the relevant coefficient citation. This distinction does not verify the E6 computation. The November archive remains unchanged.
+
+The [checkpoint](CHECKPOINT.md) describes the first-double implication and cites the topology separately. Section 300 reuses a project argument for joining closing arcs. Its exterior-cover calculation has a different input from the branched-cover representation of [Egsgaard and Jørgensen](https://arxiv.org/abs/1402.6059). The growth inequality is [Lackenby, Proposition 5.1](https://people.maths.ox.ac.uk/lackenby/gh020508.pdf#page=20). We make no claim of priority for the combined argument.
+
+This pass addresses the working paper. Historical catalog extraction, the grading of individual November status labels and the full bibliography have not been audited here.

@@ -1,0 +1,61 @@
+\papersection{A formal tower}{A formal tower with all Euler polynomials one}{signed-tower}
+This tests a specified part of the algebra of §§197--222. There is no knot, dotted cube, rotation movie or immersed curve asserted here. In particular the construction does not realize the geometric inputs used to derive that algebra. The simultaneous restrictions on graded modules, differentials, comparison maps, permutations and rank inequalities allow complete cancellation in every color. Even the delay in §211 is sharp at the level of these data.
+
+\Needspace{90pt}\subsection{1. Alphabet}\label{signed-tower-alphabet}
+
+Fix integers \(1\le j<s\). In \((\ell,a)\) give the three letters \(A,B,Z\) degrees \[
+ (1-2j,j),\qquad (1-2s,2s),\qquad (1,0)
+\] respectively. They are odd for the parity of \(h=\ell+2a\). Put \(L=\operatorname{span}\{A,B,Z\}\), \(W=\Lambda L\), and \(V=k\oplus W\), the first summand a separate free line at zero. Exterior algebras are alternating also in characteristic two. One-copy reduced differential over \(k[H]\) is \(H^j\) times left exterior multiplication by \(A\) on \(W\), zero on the free line. Its four nonzero bars all have length \(j\). Its Euler polynomial at the origin is one, since on the nontrivial summand the letter \(Z\) contributes \(1-t^0=0\). These ranks refer to dimensions over \(k\). The Euler counts are integer counts, even for \(k=\mathbb F_2\).
+
+\Needspace{90pt}\subsection{2. The double}\label{signed-tower-the-double}
+
+In row degree \(\ell\) use \(V^{\otimes2}\). Work in characteristic two first. Equip this space with the following new grading \(a\).
+
+\begin{itemize}
+\tightlist
+\item
+  Keep the two free factors together at grade zero. On the two orders of one free and one \(W\) use the sum of the two orders and the second order as basis, with the \(W\) grades shifted by 0 and 1 respectively.
+\item
+  Identify \(W\otimes W=\Lambda(L_1\oplus L_2)\) in the usual graded sense. Use \(D_+=D_1+D_2\) and \(D_2\) for \(D=A,B,Z\), assigning grades \(a(D)\) and \(a(D)+1\) respectively, extended additively.
+\end{itemize}
+
+The two exterior operators \(P,Q\) obtained by summing the single-factor left multiplications by \(A,B\) are therefore homogeneous of shifts \((1-2j,j)\) and \((1-2s,2s)\), with anticommutator zero, and square zero. In fact on each nonfree piece these are multiplications by distinct basis vectors. The exchange \(T\) fixes the sums and adds the first basis vector (the sum) to the second, one such substitution per exterior generator. Consequently \(T-I\) strictly lowers \(a\) and commutes with both operators. This gives precisely the two-parameter homogeneous models \[
+ E(u,H)=H^jP,\qquad C(u,w)=u^jw^j P+w^s Q,\qquad
+ U(u,w)=I+\sum_{r\ge1}u^r (T-I)_{-r},
+\] where the subscript denotes the part changing \(a\) by \(-r\). Both differentials have \((h,a)\) degree \((1,0)\), and \(U=I+uR\) has degree zero. Each summand of \(T-I\) commutes with \(P,Q\) separately by homogeneity. Equivalently \(U\) sends \(D_2\) to \(D_2+uD_+\) in the two-\(W\) piece and adds \(u\) times the sum to the second order on the one-\(W\) piece. At \(u=1\) it gives swap. Over the binary field it is even an involution. If desired the same operation on the seam commutes with \(E\). Both common splitting differentials are identically zero at circle parameter zero. The Bockstein relation of §209 is consistent with zero Bockstein on the free integral generators.
+
+The generic comparison is explicit. On the nonfree pieces let \(b\) be contraction with the dual basis vector to the generator for \(P\), zero on the free-free line. Thus \(P b+bP\) projects onto the nonfree pieces and \(bQ+Qb=0\). Consequently \[
+ f=I+w^{s-j} b Q,\qquad f C(1,w)= E(1,w) f.
+\] Indeed \([P,bQ]=Q\), \((bQ)^2=0\) and \(bQ^2=0\). This gives an \(\ell\)-degree zero isomorphism reducing to the identity, including over the integers using the exterior signs. The coefficient on the special fiber is \(Q\), with 40 bars of length \(s\) in \(w\) and a single free line at zero. Generic positive lengths are all \(j\), the one-copy minimum. At \(w=0\) there is no loss, \(81=9^2\). The entire list meets the delay with equality for \(s=j+1\). Every \(s>j\) is allowed here, so even odd values of \(s\) do not contradict the algebra alone. Choose \(j=1,s=2\) to avoid even the conjectural odd length exclusion.
+
+On the generic pages the induced actions are the diagonal swap and the tensor differential, without a basis change at the first nonzero page \(j\). The secondary operation of §214 recovers the nonzero one-copy differential on its four pairs. Yet the Euler polynomial of the double is precisely one by \(Z\) in the one-\(W\) pieces and \(Z_+\) in the two-\(W\) piece. In particular a nonzero recovered differential alongside both obstructions does not force either Euler polynomial to have multiple terms. This is a statement about the pair of deformations and the induced algebra only.
+
+\Needspace{90pt}\subsection{3. All block sizes at once}\label{signed-tower-all-block-sizes-at-once}
+
+Here is a simultaneous extension of the graded data, seam differential and affine and cyclic symmetries to every color and field. It avoids any enumeration or assumption on a field's size. Write \(P_r\) for the polynomials in \(z\) of degree less than \(r\), with monomial basis of row zero and \(a\) degree the exponent. For \(n\) strands use \[
+ V_n=\bigoplus_{m=0}^{n}\left(\Lambda^m P_n\right)\{-\tbinom m2\}
+       \otimes\Lambda(P_m\otimes L),
+\] where braces shift \(a\), the first exterior power is ordinary (row parity zero), and signs in the second are the odd exterior signs. The \(m=0\) summand is \(k\). The dimensions are \(\sum_m\binom nm 8^m=9^n\). Each summand for \(m>0\) has \(1\otimes Z\) in the second exterior algebra, guaranteeing Euler polynomial one for \(V_n\). Use zero splitting differential at circle parameter zero. On each occupied summand the full seam differential is \(H^j\) times multiplication in the second algebra by \(1\otimes A\). It has just one localized line overall, in the empty summand.
+
+Give \(b\) strands each of \(r\) distinct weights \(x_i\) with \(n=br\). First identify \[
+ P_n \simeq \bigoplus_i P_b,\qquad p\longmapsto
+             \bigl(p(x_i+z)\bmod z^b\bigr)_i .
+\] This is the Chinese remainder isomorphism and works over all characteristics. Each jet means the list of monomial coefficients, with no factorial denominators. Its \(m\)th exterior power splits into occupancies \(m_i\) with \(0\le m_i\le b\), \(\sum_i m_i=m\). On that piece divide by the nonzero scalar \[
+         \prod_{i<j}(x_j-x_i)^{m_i m_j}.
+\] On the second exterior algebra use the same jet decomposition of \(P_m\) with orders \(m_i\) in place of \(b\), ignoring zero orders. Tensoring with \(L\) and exterior multiplication then identifies \(V_n\) in row degree with \(V_b^{\otimes r}\). The constant \(A\) goes to the sum of the constant \(A\)'s, proving compatibility with the seam differential. Distinct multiplicities instead of \(b\) work as well. No filtered tensor identification is intended.
+
+Let \(g(z)=cz+d\) permute the given weights. On \(P_n,P_m\) act by \(p(z)\mapsto p(cz+d)\), on \(L\) by \(c^{a(D)}\) per letter \(D\), and include \(c^{-\binom m2}\) for the displayed shift. This is a filtered action on \(V_n\), acting by \(c^a\) on the associated graded and by the identity there for translations. It corresponds to the slot permutation \(g^{-1}\) with all slot grades multiplied by \(c^{a_i}\). Indeed a jet of order \(t\) gets the factor \(c^t\) as its weight changes to its preimage. The reordering sign on the first exterior power is the product of \((-1)^{m_i m_j}\) over inversions. Comparing the two Vandermonde divisors introduces precisely the same sign, canceling it, and contributes \(c^{\sum_{i<j}m_i m_j}\). This changes the overall shift to \(c^{-\sum_i\binom{m_i}2}\) as required. Reordering the second exterior algebra contributes exactly the Koszul sign on the block tensor. This proves the claimed representation with the inverse permutation convention, including cyclic return at a primitive \(r\)th root in characteristic zero and arbitrary translation and dilation over finite fields. These are the permutation and grading data used for the word counts and diagonal recovery in §§197--208. The affine substitutions are pullbacks, hence give a right action. A dilation at nonzero seam parameter multiplies the exterior operator for \(A\) by \(c^j\). For the full differential take the semilinear action \(H\mapsto c^{-1}H\), which cancels that factor.
+
+At \(b=1\) with weights \(0,1\) in characteristic two this gives exactly §2. For \(m=1\), evaluation of \(1,z\) gives the sum and the second slot. For \(m=2\) the first determinant and the divisor are both one, and on the second algebra \(1,z\) again give the sum and the second slot. The translation \(z\mapsto z+1\) is precisely \(T\). The substitution \(z\mapsto z+u\) gives the polynomial extension of §2, including the same strictly lowering coefficient. The graded modules and the zero splitting model admit free integral versions. We make no assertion of realizing the formal maps by dotted cobordisms or of a system satisfying every extra constraint from the full project. Any further obstruction needs more than the displayed formal data.
+
+\Needspace{90pt}\subsection{4. Signs and the two sharp bounds}\label{signed-tower-signs-and-the-two-sharp-bounds}
+
+For the signed version take \textbf{even} \(j\). Then the two differential entries of the cap are already even in \(u\). The integral comparison \(F(u)\) is the substitution \(p(z)\mapsto p(z+u)\) on the polynomial factors. It commutes with both exterior operators and \(F(-u)F(u)=I\). In particular on each exterior generator it sends \(D_2\) to \(D_2+uD_+\) in the notation of §2. We do not use the binary formula involving \(T-I\) to lift this map. Ordinary integral exchange sends \(D_2\) to \(D_+-D_2\).
+
+At \(u=1\) the composite of \(F(1)\) followed by the generator sign \((-1)^a\) substitutes \(1-z\) for \(z\). Indeed \(A,B,Z\) have even \(a\), and the shift on the first exterior power cancels its determinant sign when \(m=2\). Under the two evaluations this is graded exchange, including the signs from reordering the occupied factors. The same argument fails for odd \(j\) in characteristic different from two. A comparison reducing to the identity could not then identify the leading coefficient \(u^jw^j P\) with its negative.
+
+The cost of comparison from §221 also has a sharp test here. At \(u=1\) in characteristic two the coefficient of \(w^s\) in the chain equation forces \([P,f_{s-j}]=Q\) for every comparison \(f\) starting at the identity. Since \(P\) raises \(a\) by \(j\) and \(Q\) by \(2s\), some term of \(f_{s-j}\) raises \(a\) by \(2s-j\). It lowers \(\ell\) by \(2(s-j)\) and so raises \(\delta\) by \(j\). This forces pole order at least \(j\). The reverse equation has the same consequence. The contraction in §2 and its inverse attain both bounds, even though both survivor degrees are zero.
+
+Finally in §222 the one-copy row count is \[
+       P(-x)=1+(1-x^{1-2j})(1-x^{1-2s})(1-x).
+\] Thus \(m=0\) in that section's notation, \(\lambda=j\) and \(d=9\). The augmented support has diameter \(2(j+s)-1\), exactly the asserted lower bound. For instance \(j=2,s=3\) also attains the delay and \(j=2,s=4\) uses even special length in the \(w\) variable. None of these spaces is claimed to come from a knot. The test shows why the geometric origin of the maps matters even when the Euler identities in every color are imposed at once.

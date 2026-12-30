@@ -1,0 +1,84 @@
+\papersection{Two bar directions}{Two bar directions and a Jones obstruction}{signed-jones}
+The ordinary Jones polynomial controls a quadratic coefficient in color three. We turn that coefficient into a restriction on the \textbf{rank} of ordinary reduced Khovanov homology when two bar decompositions of the double have uniform lengths.
+
+\Needspace{90pt}\subsection{1. Hypotheses and conclusion}\label{signed-jones-hypotheses-and-conclusion}
+
+Use the reduced normalization of §179 for a knot \(K\). Work over one field throughout. Form Laurent polynomials with integer coefficients from the graded dimensions even in positive characteristic. Put \[
+ F(x,t)=\sum_{\ell,a}(-1)^\ell x^\ell t^a\dim N_2^{\ell,a},
+ \qquad P(x)=\sum_\ell x^\ell\dim N_1^{\ell,*},\qquad d=P(1).
+\] Here \(N_1\) is ordinary reduced Khovanov homology and \(N_2\) is the through homology of the double. Assume no loss upon splitting, meaning \(\dim N_2=d^2\), so \(F(x,1)=P(-x)^2\). Assume also that every special bar has the same positive exponent \(s\) in \(w\) and every bar of the seam at \textbf{zero weight} has the same positive exponent \(\lambda\) in \(H\). In each case assume the remaining homology after inverting the parameter is one free line. The two lines follow by the cap calculation of §§190 and 200 and the ordered roots of §§184 and 220. For the latter, invert \(H\) and use the orthogonal idempotents \(X/H,1-X/H\). The two prescribed alternating roots select exactly one orientation coloring as in §184.3. The uniform lengths and the absence of loss are extra assumptions. In particular the seam lengths refer to the ordinary deformation of the double, independently of the one-copy lengths after separation. Put \(m=\partial_x P(-x)|_{x=1}\), \(r=2s-1\) and \(q=2\lambda-1\).
+
+\textbf{Proposed theorem.} Use \(F(1,1)=P(-1)=1\) and \(\partial_t F(1,1)=0\), since \(F(1,t)\) is the normalized \(J_3\) in these conventions. Set \(c=[y^2]F(1,1+y)\). Then \[
+ (x^r-1)(x^q-1)\mid P(-x)-x^m,\qquad
+ 4s\lambda\mid c,\qquad
+ d\equiv(-1)^m+4\frac{c}{4s\lambda}\pmod 8 .
+\] For a Jones-unit knot \(c=0\) by Habiro's expansion as in \href{https://people.mpim-bonn.mpg.de/stavros/publications/descendants.colored.jones.pdf\#page=4}{Garoufalidis and Kashaev, §2.2, equation (2)}. Indeed \(J_2=V=1\) annihilates the first nonconstant cyclotomic coefficient because its multiplier is nonzero. In color three the next product has four zeros at one, and all subsequent products vanish identically. Thus in that case \[
+     (x-1)(x^r-1)(x^q-1)\mid P(-x)-x^m,
+     \qquad d\equiv(-1)^m\pmod8 .
+\] This excludes ranks three and five under the displayed assumptions. If \(K\) is nontrivial, \(d>1\) by \href{https://arxiv.org/pdf/1005.4346v1\#page=2}{Kronheimer and Mrowka, Corollary 1.3 and the proof of Theorem 1.1} and base change on the integral reduced complex. Hence the minimum allowed ranks are seven for odd \(m\) and nine for even \(m\). Moreover \[
+ \operatorname{diam}\big(\operatorname{supp}P\cup\{m\}\big)\ge 1+r+q=2(s+\lambda)-1 .
+\] Indeed \(P(-x)-x^m\) cannot vanish identically when \(d>1\), and spans add in the Laurent domain. We adjoin \(m\) since a signed first moment need not be between the extreme rows. The formal example of §223 attains both the diameter and the even-\(m\) rank bounds.
+
+\Needspace{90pt}\subsection{2. Factoring the row polynomial}\label{signed-jones-factoring-the-row-polynomial}
+
+On the special fiber multiplication by \(w^s\) contributes \((-2s,-2s)\) in \((h,a)\), whereas the seam coefficient \(H^\lambda\) contributes \((0,-\lambda)\). Subtracting from the differential degree \((1,0)\) gives the generator displacements. Regrade by \(\ell=h-2a\). Each pair of generators of displacement \((-R,D)\) cancels on \(x^R=t^D\). For the two decompositions \((R,D)=(r,2s),(q,\lambda)\) respectively. On substituting \((x,t)=(z^D,z^R)\) only a monomial remains with coefficient one since \(F(1,1)=1\). Its exponent is \(2mD\) by differentiation. In particular the special survivor at \((h,a)=(k,k)\) and the ordinary seam survivor at \((0,s_{2,\mathbf{k}}/2)\) satisfy \[
+              k=-4sm,\qquad s_{2,\mathbf{k}}=-4\lambda m
+\] by evaluating their monomials on the respective substitutions. Each binomial \(x^R-t^D\) is prime in the integer Laurent ring by the unimodular change of lattice basis using \(\gcd(R,D)=1\). The two slopes are distinct since \(r/(2s)<1\le q/\lambda\). Therefore \[
+ F(x,t)-x^{2m}=(x^r-t^{2s})(x^q-t^\lambda)G(x,t)
+\] for an integer Laurent polynomial \(G\). At \(x=1\) this gives \(c=2s\lambda G(1,1)\).
+
+At \(t=1\) first reduce \(x^{-m} P(-x)\) separately modulo \(x^R-1\), for \(R=r,q\). Each remainder has square one in the quotient. Its integer coefficient squares sum to one, by averaging the squared modulus at all \(R\)th roots of unity. Hence it is a signed monomial. Its value at one is one, and \(R\) odd forces the exponent zero modulo \(R\). Thus \(P(-x)+x^m\) is nonzero at every root of either factor and all vanishing multiplicities must lie in \(P(-x)-x^m\). Monicity after clearing monomials gives \(P(-x)-x^m=(x^r-1)(x^q-1)D(x)\) over the integers with \(G(x,1)=(P(-x)+x^m)D(x)\). At \(x=1\) this yields \(c=4s\lambda D(1)\). At \(x=-1\) one gets \(d-(-1)^m=4D(-1)\equiv4D(1)\bmod8\), proving the assertions. If \(c=0\), \(D(1)=0\) gives the extra factor.
+
+\Needspace{90pt}\subsection{3. The arithmetic alone}\label{signed-jones-the-arithmetic-alone}
+
+There is a shorter route to the congruence which avoids taking a square root at roots of unity. Write \(G_0=G(1,1)\) and \(b=[z^2](P(-(1+z))-(1+z)^m)\). The two restrictions of the factorization give \[
+              c=2s\lambda G_0,\qquad rqG_0=2b .
+\] In the second equation the factor two is the constant term of \(P(-(1+z))+(1+z)^m\). Since \(rq\) is odd, \(G_0=2D_0\) with \(b\equiv D_0\bmod 2\). Evaluating the integral Taylor formula modulo eight at \(z=-2\) yields \[
+               d\equiv (-1)^m+4b\equiv (-1)^m+4D_0\pmod 8 .
+\] The substitution applies also to negative exponents by working modulo \(z^3\) before evaluation. These arithmetic steps, including the signed second coefficient of a square, are checked in SwapJet.
+
+If only \textbf{one} list is uniform, use its own \((R,D)\). We still obtain its corresponding survivor equation and \[
+ (x-1)(x^R-1)\mid P(-x)-x^m,\qquad
+ 2bD+R\sum_{\ell,a}(-1)^\ell\ell a\dim N_2^{\ell,a}=0\quad(V=1).
+\] The first assertion uses the same root argument and the double zero at one. For the second take the quadratic coefficient along \((x,t)=(z^D,z^R)\) at \(z=1\). The pure \(x\) term contributes \(2bD^2\), the pure \(t\) term vanishes, and the mixed term contributes the indicated sum times \(DR\). In particular \(R\) divides \(b\). The congruence modulo eight above uses both directions.
+
+\Needspace{90pt}\subsection{4. Why the two directions matter}\label{signed-jones-why-the-two-directions-matter}
+
+Here is a failure of the last congruence for the polynomial and bar data alone when only the cap is uniform. Use a one-copy space with free line at zero and two arrows of length one, with sources \((\ell,a)=(2,0),(-1,0)\) and displacement \((-1,1)\). Its Euler polynomial is one and \[
+ P(-x)=1+x^2(1-x^{-1})(1-x^{-3}),\qquad d=5,\qquad m=0 .
+\] Put \[
+ F=1+(1-x^{-3}t^4)(x^4+x^2)
+       \big[(1-x^{-3}t^2)-x^{-1}(1+t)(1-x^{-1}t)\big].
+\] Treat each of the six products of two binomials with its monomial prefactor as a rectangle of generators. Every monomial has sign \((-1)^\ell\), giving total dimension \(25\). The first displacement always gives cap length two. The second gives seam length two or one. Leave the origin line free. Substitution gives \(F(1,t)=1\) and expansion gives \(F(x,1)=P(-x)^2\). This violates the congruence even though the splitting rank equality and both Euler identities hold. This example supplies neither a geometric complex nor the exchange and comparison maps.
+
+\Needspace{90pt}\subsection{5. Lengths in residue classes, with arbitrary splitting loss}\label{signed-jones-lengths-in-residue-classes-with-arbitrary-splitting-loss}
+
+Exact equality of all lengths can be a poor test if the list is large. Here is a version for \textbf{two congruence classes}, one in each list. This subsection drops both uniformity assumptions and allows the splitting differential to be nonzero. Retain the two free lines and the Jones moment inputs with \(c=0\), in particular when \(V_K=1\). Put \[
+ n=\dim N_2,\qquad p=(n-d^2)/2,\qquad
+ \mu=\partial_x F(1,1).
+\] Let \(s_i\) be the special exponents in \(w\) and \(\lambda_i\) the ordinary seam exponents in \(H\), again over the same field. For positive reference lengths \(s,\lambda\) put \[
+ (A,B)=(2s,2s-1),\quad (X,Y)=(\lambda,2\lambda-1),\quad
+ D=AY-BX=2s(\lambda-1)+\lambda .
+\] Write \(\nu\) for the exponent of two. Choose \(j\ge1\), put \(h=j+\nu(D)\), and assume \[
+ s_i\equiv s\pmod{2^{h+\nu(s)}},\qquad
+ \lambda_i\equiv\lambda\pmod{2^{h+\nu(\lambda)}} .
+\] Then \[
+ n\equiv(-1)^\mu\pmod8,\qquad p\equiv 0\ \text{or}\ 3\pmod4 .
+\] In particular \textbf{neither one nor two lost pairs is possible}. For example, cap exponents two modulo four and odd seam exponents suffice. This first test concerns the rank of the double.
+
+For \(j\ge2\) there is a correction to the one-copy result. List all the splitting pairs removed on all pages, by their source rows \(L_i\). Put \(R(x)=\sum_i(-1)^{L_i}x^{L_i}\), \(r_0=R(1)\) and \(r_1=R'(1)\). Then \[
+ d\equiv (-1)^m+2r_1+r_0+r_0^2-4mr_0\pmod8 .
+\] For instance \(s_i\equiv2\bmod8\) and \(\lambda_i\equiv1\bmod4\) suffice. Without splitting loss this recovers the rank obstruction from the congruences on lengths alone.
+
+\Needspace{58pt}\textbf{Proof.} In the following sums use each generator of the double once, with \(\epsilon=(-1)^\ell\). The signed mass is one, \(\sum\epsilon a=0\) and \(\sum\epsilon a^2=0\) by the two Jones derivatives. Write \[
+ T=\sum\epsilon(\ell-\mu)^2,\qquad M=\sum\epsilon\ell a .
+\] These sums can have either sign. For the cap, the integer \(y=A(\ell-\mu)+Ba\) has signed mean zero. Its change along a pair of length \(s_i\) is \(2(s-s_i)\), a multiple of \(L=2^{h+\nu(A)}\). Thus the free generator also has value divisible by \(L\). In each pair the difference of the squares is divisible by \(2L\), since the sum of the two values is even. The square on the free generator is divisible by \(2L\) as well. Consequently \[
+             2L\mid\sum\epsilon y^2=A(AT+2BM).
+\] The seam change for the second linear form \(X(\ell-\mu)+Ya\) is \(\lambda-\lambda_i\). It gives the same conclusion with \((A,B)\) replaced by \((X,Y)\). Removing the powers of two in the outside coefficients now gives \[
+  2^{h+1}\mid AT+2BM,\qquad
+  2^{h+1}\mid XT+2YM .
+\] Elimination gives \(2^{h+1}\mid DT\), hence \(2^{j+1}\mid T\). By the Taylor argument in subsection 3 applied to the rows of the double, \(n\equiv(-1)^\mu+2T\bmod8\). In fact the quadratic defect of that list is \(T/2\). Since \(d\) is odd and \(n=d^2+2p\), this proves both claims at \(j=1\).
+
+Each lost pair contributes \((-1)^{L_i}x^{L_i}(1-x)\), so \(F(x,1)=P(-x)^2+(1-x)R(x)\) and \(\mu=2m-r_0\). Taking the second derivative in the coordinate \(x=e^z\) at \(z=0\) and subtracting \(\mu^2\) yields \[
+ T=4b+(2m)^2-2r_1-r_0-(2m-r_0)^2 .
+\] Now use \(8\mid T\) and \(d\equiv(-1)^m+4b\bmod8\) for the second claim. The signed pair calculation, elimination and rank consequences are checked in SwapResidue and SwapLoss given the moment and divisibility inputs. The corrected one-copy formula in Lean takes \(8\mid T\) as input. The proof does not force the lengths of a general Jones-unit knot into the required residue classes.

@@ -2,7 +2,7 @@
 
 [Proof boundaries](../REVIEW.md) · [Build instructions](../README.md#reproduce-the-checks) · [Axiom transcript](audit.txt)
 
-1028 selected declarations in 227 modules. Each name links to its statement. Read the surrounding section variables and hypotheses before applying a result to a knot. The middle column lists direct imports from this companion only.
+1032 selected declarations in 228 modules. Each name links to its statement. Read the surrounding section variables and hypotheses before applying a result to a knot. The middle column lists direct imports from this companion only.
 
 For a machine-readable copy with line numbers, imports and axiom dependencies run `python3 index.py --json` here. Regenerate this page with `python3 index.py --write` after updating the transcript. The index check reads source and saved reports. Use `check.py` to recompile the proofs.
 
@@ -53,6 +53,7 @@ For a machine-readable copy with line numbers, imports and axiom dependencies ru
 | [CubicPhase](CubicPhase.lean)<br>A two-dimensional minor on the punctured tangent space | — | [`Jones.CubicPhase.minor`](CubicPhase.lean#L21) · [`Jones.CubicPhase.dyadic_cost`](CubicPhase.lean#L33) |
 | [Cut](Cut.lean)<br>The disjoint minors in the crossing argument are given as inputs | — | [`Jones.Cut.columns`](Cut.lean#L14) · [`Jones.Cut.mixed`](Cut.lean#L30) · [`Jones.Cut.stable`](Cut.lean#L48) · [`Jones.Cut.optimal`](Cut.lean#L63) |
 | [CutRigidity](CutRigidity.lean)<br>Rigidity at two components | — | [`Jones.CutRigidity.opposite`](CutRigidity.lean#L18) · [`Jones.CutRigidity.even_sum`](CutRigidity.lean#L31) · [`Jones.CutRigidity.frozen`](CutRigidity.lean#L43) |
+| [CutTransport](CutTransport.lean)<br>Two edges from contraction data | — | [`Jones.CutTransport.opposed`](CutTransport.lean#L21) · [`Jones.CutTransport.triangle`](CutTransport.lean#L27) · [`Jones.CutTransport.disjoint`](CutTransport.lean#L35) · [`Jones.CutTransport.two_edges`](CutTransport.lean#L48) |
 | [CyclicTorsion](CyclicTorsion.lean)<br>Recovering signed residue counts from consecutive differences | — | [`Jones.CyclicTorsion.difference`](CyclicTorsion.lean#L17) · [`Jones.CyclicTorsion.unique`](CyclicTorsion.lean#L27) · [`Jones.CyclicTorsion.slack`](CyclicTorsion.lean#L42) |
 | [DensityJet](DensityJet.lean)<br>Uniqueness of a formal family of supported eigenfunctionals | — | [`Jones.DensityJet.through_powers`](DensityJet.lean#L15) · [`Jones.DensityJet.coeff_zero`](DensityJet.lean#L29) · [`Jones.DensityJet.all_coeffs_zero`](DensityJet.lean#L54) |
 | [DiagonalCapacity](DiagonalCapacity.lean)<br>Capacity of a diagonal in an adjacent pairing | — | [`Jones.DiagonalCapacity.capacity`](DiagonalCapacity.lean#L24) · [`Jones.DiagonalCapacity.joint_capacity`](DiagonalCapacity.lean#L54) · [`Jones.DiagonalCapacity.outside_bound`](DiagonalCapacity.lean#L70) · [`Jones.DiagonalCapacity.same_parity`](DiagonalCapacity.lean#L77) · [`Jones.DiagonalCapacity.opposite_parity`](DiagonalCapacity.lean#L86) · [`Jones.DiagonalCapacity.repeated_row`](DiagonalCapacity.lean#L96) |

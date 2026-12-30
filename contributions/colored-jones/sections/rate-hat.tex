@@ -1,0 +1,94 @@
+\papersection{Surgery coefficient}{The leading coefficient of the hat surgery rank}{rate-hat}
+The hat rank in \hyperref[note-sum-growth]{§286.3} has a limit after division by the full exponential factor. We compute it from two operators on knot Floer homology. The operators come from opposite axes of the complex modulo \(UV\). Their \textbf{joint} kernel matters, even though the two axes separately have the same bar lengths.
+
+\Needspace{90pt}\subsection{1. Statement}\label{rate-hat-statement}
+
+Let \(K\) be nontrivial, \(K_m\) the connected sum of \(m\) copies, and \(p/q\) a fixed nonzero rational number in lowest terms with \(q>0\). Put \[
+ H=\widehat{\mathrm{HFK}}(K;k),\qquad \rho=\dim_k H,\qquad k=\mathbb F_2.
+\] Use the polynomial complex \(C\) over \(R=k[U,V]\) of \hyperref[note-rank-mirror]{§232}, cancelling unit entries as in \hyperref[note-sum-squares]{§289.2}. The remaining generators modulo \((U,V)\) give \(H\). Set \(V=0\) and let \(h\) be the shortest positive bar length over \(k[U]\). In the reduced matrix of the differential write \[
+        \partial\bmod UV=U^h D+V^h E+
+                        \sum_{j>h}(U^jD_j+V^jE_j).
+\] All coefficients are operators on \(H\). Let \(Z=DE+ED\) and let \(N\) be the smallest power of two with \(Z^N=0\), taking \(N=1\) if \(Z=0\).
+
+\textbf{Proposed formula.} There exists \(1<\theta<\rho\) such that \[
+ \boxed{\qquad
+ \dim_k\widehat{\mathrm{HF}}(S^3_{p/q}(K_m))
+     = q\left(h-1+\frac{1}{2N}\right)\rho^m+O(\theta^m).
+ \qquad}                                                        \tag{1}
+\] In particular, when the shortest axis bar has length one, the leading coefficient is \(q/2\). Here \(h\) refers to the axis \(V=0\), whereas the widths in §286 use the diagonal \(U=V\). We make no assumption that all algebraically possible values of \(h,N\) occur for knots.
+
+The axis homology has one free line by localization as in §232.2. Each positive bar contributes two generators modulo \(U\), so there are \((\rho-1)/2\) bars, a positive number by \hyperref[note-sum-surgery]{§285.1}. The least order of a nonzero entry equals the first Smith exponent. The two axes agree by \href{https://arxiv.org/pdf/2008.01836v1\#page=19}{Hom, (3.6), Exercise 3.7 and Remark 3.8}. In particular \(D,E\) are both nonzero. A homotopy equivalence between minimal models becomes an isomorphism modulo \((U,V)\) since the differentials there vanish. Reading the two leading pure coefficients of the chain map equation shows that this single isomorphism conjugates both operators. Swapping axes interchanges them.
+
+The pure terms in \(\partial^2=0\) give \(D^2=E^2=0\). The bidegrees in the two Maslov gradings are \[
+             \deg D=(2h-1,-1),\qquad \deg E=(-1,2h-1).
+\] If \(h>1\), \(Z\) raises both gradings by \(2h-2\), so is nilpotent. If \(h=1\), the coefficient of \(UV\) in the \textbf{full} square gives \(Z=0\) since the constant differential is zero. This last relation uses the lift to \(R\).
+
+\Needspace{90pt}\subsection{2. Two intercepts in the surgery formula}\label{rate-hat-two-intercepts-in-the-surgery-formula}
+
+For any knot \(J\) let \(B_J\) be the finite torsion of its polynomial homology and set \[
+                     d_J=\dim_k B_J/(UV)B_J.
+\] We claim the exact identity \[
+ \dim_k\widehat{\mathrm{HF}}(S^3_{p/q}(J))
+       =\max\{p+2q d_J,\ -p+2q d_{mJ}\},                        \tag{2}
+\] where \(mJ\) denotes the mirror. This is a way to read the two integers in \href{https://ems.press/content/serial-article-files/32846\#page=16}{Hanselman, Proposition 15} from polynomial homology. His rank formula for \(p\ne0\) is \(|p-\mu q|+\eta q\), with \(\mu\) the slope of the nonvertical segment and \(\eta\) the total number of vertical segments.
+
+For large positive odd integers \(l\), use \href{https://arxiv.org/pdf/math/0209056v4\#page=26}{Ozsváth and Szabó, Theorem 4.4} in the polynomial convention of \href{https://arxiv.org/pdf/2008.01836v1\#page=22}{Hom, Theorem 4.1}. In spin-c structure \(i\), \(|i|\le (l-1)/2\), minus homology of \(l\) surgery equals homology of the Alexander slice \(C(J)_i\) over \(k[W]\), \(W=UV\). By §232.2 this is an extension of a free line by \((B_J)_i\), since each Alexander slice of the monomial image ideal is a single ray. Reduction modulo the surgery variable on minus chains gives hat chains. Its long exact sequence counts the cokernel and kernel on homology, hence the rank is \(1+2\dim_k (B_J/WB_J)_i\). Choose \(l\) large enough to include every occupied degree of this finite quotient. The total is \(l+2d_J\). For \(-l\) the total is \(l+2d_{mJ}\) by reversing orientation and \href{https://arxiv.org/pdf/math/0105202v4\#page=9}{Ozsváth and Szabó, Proposition 2.5}. Thus \(\eta-\mu=2d_J\) and \(\eta+\mu=2d_{mJ}\), proving (2).
+
+\Needspace{90pt}\subsection{3. A calculation on the two axes}\label{rate-hat-a-calculation-on-the-two-axes}
+
+Return to \(K\). Write \(P=C/(V)\) and \(Q=C/(U)\). Let \(I_U,I_V\) be the images of their homologies in \(H\) under reduction at the origin. Put \(i_K=\dim(I_U\cap I_V)\). Let \(\lambda\) be the total torsion length on one axis and \(a\) the top Alexander grading of the free quotient of \(H(P)\), where \(U\) lowers Alexander grading by one. Then \[
+                 2d_K=2\lambda-1+2a-\rho+2i_K.                  \tag{3}
+\]
+
+Indeed, on every Alexander slice the dimension of homology of \(C/(UV)\) is one plus twice the dimension of \(B_K/(UV)B_K\) there, by the same kernel and cokernel argument. On the other hand we have an exact sequence of complexes \[
+       0\longrightarrow C/(UV)\longrightarrow P\oplus Q
+           \longrightarrow C/(U,V)\longrightarrow0 .
+\] This follows on each free generator by matching the two constant terms. Each axis image has dimension \((\rho+1)/2\), one free class and one target per bar. Thus the total rank of the right map on homology is \(\rho+1-i_K\). Sum the dimensions of homology of the first term minus one per degree over a sufficiently large symmetric interval of Alexander degrees. The free lines of the middle term cover the rays ending at \(a\) and starting at \(-a\), giving \(1+2a\) after subtracting the interval size. Torsion contributes \(2\lambda\). The long exact sequence adds \(\rho\) and subtracts twice the rank of the right map. This gives (3). In particular the transition between the axes, as measured by the intersection, is part of an exact formula for the rank.
+
+One can read both intercepts in (2) on the same complex. Let \(T_U,T_V\) be the subspaces of \(I_U,I_V\) obtained from torsion alone and put \(j_K=\dim(T_U\cap T_V)\). By \href{https://arxiv.org/pdf/2008.01836v1\#page=19}{Hom, (3.5)} the mirror complex is the dual. Its two images are the annihilators of \(T_U,T_V\) in \(H^*\), since dualizing a bar makes its old source dual the new target. Its free endpoint is \(-a\) and its intersection dimension is \(\rho-\dim(T_U+T_V)=1+j_K\). Thus Hanselman's parameters are \[
+             \eta=2\lambda-\rho+i_K+j_K,\qquad
+             \mu=-2a+1+j_K-i_K .
+\] Each torsion image has codimension one in the corresponding full image, so \(0\le i_K-j_K\le2\).
+
+For \(K_m\) the complex is the tensor power over \(R\) by \hyperref[note-sum-weight]{§283.1}, using \href{https://arxiv.org/pdf/math/0209056v4\#page=43}{Ozsváth and Szabó, Theorem 7.1} and \href{https://arxiv.org/pdf/1705.01117v2\#page=26}{Zemke, Theorem 1.1 and Proposition 5.1}. It remains minimal. Thus \(\rho_m=\rho^m\), \(a_m=ma\). If \(l_r\) counts the axis bars of \(K\) of length at least \(r\), the minimum length rule of §283.2 gives \[
+           2\lambda_m=\sum_{r:l_r>0}\big((1+2l_r)^m-1\big).
+\] Exactly \(h\) of the bases are \(\rho\). All other bases are smaller. To evaluate (3) it remains to count the intersection.
+
+\Needspace{90pt}\subsection{4. Two square-zero operators on tensor powers}\label{rate-hat-two-square-zero-operators-on-tensor-powers}
+
+Write \(D^{(m)}\) for the sum of the \(m\) operators applying \(D\) in one position of \(H^{\otimes m}\), and similarly for \(E\). These are the two leading axis coefficients on \(K_m\). An axis cycle has its constant term in the corresponding kernel by looking at order \(h\). In the kernel of \(D^{(m)}\), the axis image has codimension \[
+                  \frac{(\rho-2\operatorname{rank}D)^m-1}{2}.
+\] Indeed the homology of \(D^{(m)}\) has dimension \((\rho-2\operatorname{rank}D)^m\) by splitting the square-zero operator into pairs and zero blocks. A pair tensored with any complex contracts using its own contraction. The kernel dimension is half the sum of the chain and homology dimensions, while the axis image has dimension \((\rho^m+1)/2\). The same holds for \(E\). Passing from the two kernels to the two images therefore costs at most the sum of these codimensions in their intersection, exponentially smaller than \(\rho^m\).
+
+We prove that the common kernel has dimension \(\rho^m/(4N)\) up to an exponentially smaller error. Use the finite algebra \[
+    \mathcal A=k\langle x,y\rangle/(x^2,y^2,z^N),\qquad z=xy+yx,
+\] acting by \(x=D,y=E\). The element \(z\) is central. Tensor products carry the action given by \(\Delta x=x\otimes1+1\otimes x\) and likewise for \(y\). These rules preserve the relations since \(\Delta z=z\otimes1+1\otimes z\) and \(N\) is a power of two in characteristic two. They are coassociative and symmetric, as seen on the generators.
+
+The algebra has basis the empty word, both alternating words at each length from \(1\) to \(2N-1\), and the single word \[
+                    s=(xy)^N=(yx)^N=xy\,z^{N-1}.
+\] Indeed modulo the squares the only new relation through length \(2N\) identifies the two longest words. Every longer word vanishes by using that relation to create a repeated letter. Thus \(\dim\mathcal A=4N\). The common kernel of left multiplication by \(x,y\) is \(ks\), since any shorter alternating word can be extended on the left with a nonzero coefficient surviving in the product. The pairing \(\langle a,b\rangle=[s](ab)\) taking the top coefficient is perfect. In complementary positive lengths each word has a unique alternating continuation, and lengths zero and \(2N\) pair with one another.
+
+\textbf{A free summand.} Let \(N=2^j\) and \(b=2+j\). We claim \(s\) acts nontrivially on \(H^{\otimes b}\). Write \(s=xy\prod_{i=0}^{j-1}z^{2^i}\). Each displayed factor acts as a sum over positions, so the expansion contains \[
+         D\otimes E\otimes Z\otimes Z^2\otimes\cdots
+                      \otimes Z^{N/2},
+\] omitting all \(Z\) factors when \(N=1\). It is nonzero by minimality of \(N\) and the nonzero axis coefficients. Every indicated shift in the separate bidegrees of the \(b\) positions is nonzero and the shifts are distinct. For \(h=1\) there are just the two opposite shifts. For \(h>1\) the powers of \(Z\) shift both gradings equally and positively, whereas \(D,E\) do not. Any term giving these shifts must use every position, hence assign exactly one factor to each. Only the displayed assignment does so with the specified shifts. This proves the claim without cancellation.
+
+Choose \(v\) with \(sv\ne0\) and a linear functional \(f\) with \(f(sv)=1\). Define \(r:H^{\otimes b}\to\mathcal A\) by \[
+                   \langle a,r(w)\rangle=f(aw).
+\] Associativity and perfection give \(r(cw)=c\,r(w)\). The constant coefficient of \(r(v)\) is one by taking \(a=s\), so \(r(v)\) is a unit since the positive length ideal is nilpotent. The map \(w\mapsto r(w)r(v)^{-1}\) retracts \(a\mapsto av\). Thus one copy of the regular module splits off.
+
+\textbf{Proportion of free summands.} For any finite module \(M\), the diagonal module \(\mathcal A\otimes M\) is free. From the module acted on only in the first position take the map \[
+             a\otimes u\longmapsto\Delta(a)(1\otimes u).
+\] It is linear over \(\mathcal A\) and triangular with identity diagonal by length in the first position. Split each successive block of \(b\) tensor factors into the regular summand and a complement. Any term containing a regular summand is free by this map and symmetry. The remaining term has dimension at most \[
+             \rho^m\left(1-\frac{4N}{\rho^b}\right)^{\lfloor m/b\rfloor}.
+\] On the free terms the common kernel has fraction \(1/(4N)\). This proves the asserted estimate and hence \(i_{K_m}=\rho^m/(4N)+O(\theta^m)\) for some \(1<\theta<\rho\).
+
+\Needspace{90pt}\subsection{5. The limit and its scope}\label{rate-hat-the-limit-and-its-scope}
+
+Substitution in (3) gives \(2d_{K_m}=(h-1+1/(2N))\rho^m+O(\theta^m)\), enlarging \(\theta\) below \(\rho\) to absorb all smaller bases and the linear term. By subsection 3 the difference between the two \(d\) values is bounded in absolute value by \(2m|a|+1\). Both intercepts in (2) therefore have the same leading coefficient, proving (1).
+
+For instance, \hyperref[note-sum-whitehead]{§288} applied to \(K_m\) now gives \[
+ \liminf_{m\to\infty}
+ \frac{\dim_k\widetilde{\mathrm{Kh}}(D_\pm(K_m))}{\rho^{2m}}
+          \ \ge\ 2h-2+\frac1N .
+\] The cover uses \(m\) copies and their orientation reverses, which have the same polynomial complex by Hom's (3.6). The limit estimate uses no determinant condition. Even at determinant one the ordinary Jones polynomial records a signed Euler sum. We have no corresponding upper bound on these homology ranks from that sum.

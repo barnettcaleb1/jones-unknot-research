@@ -1,0 +1,50 @@
+\papersection{Twist rank}{When twisting preserves the total knot Floer rank}{rate-twist}
+Let \(P\) be an oriented knot in a solid torus \(V\) with winding number one. Use the preferred framing for the insertion \(P_0(J)\) on a knot \(J\) in \(S^3\), and write \(P_n(J)\) for the result after \(n\) full twists on a meridional disk. Write \(\rho_F\) for the \textbf{ungraded} dimension of hat knot Floer homology over \(F\). Our two fields are the rationals and the field of two elements.
+
+\Needspace{90pt}\subsection{1. The capped pattern}\label{rate-twist-the-capped-pattern}
+
+Fill the outside of \(V\) along its meridian, so that a meridional disk closes to a sphere. Write \(\widehat P\) for the resulting knot in \(S^1\times S^2\). Remove its open tubular neighborhood to form \(M\), with sutures \(\gamma\) given by two oppositely oriented meridians. Put \[
+       d=\dim_{\mathbb Q}\mathrm{SFH}(M,\gamma;\mathbb Q),\qquad
+       d_2=\dim_{\mathbb F_2}\mathrm{SFH}(M,\gamma;\mathbb F_2).
+\] By \href{https://arxiv.org/pdf/1702.03974\#page=7}{Miller and Piccirillo, Proposition 3.5 and Corollary 3.6}, the pattern is dualizable exactly when \(\widehat P\) is isotopic to the core, equivalently when a meridian of \(\widehat P\) is nullhomotopic in \(M\).
+
+\textbf{Claim.} The following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(P\) is dualizable.
+\item
+  For every companion \(J\) and each of our two fields, \(\rho_F(P_n(J))\) is independent of \(n\).
+\item
+  For some companion and either field these ranks are bounded along an infinite set of integers.
+\end{enumerate}
+
+For any \(P\) as above and a fixed \(J\), the rational rank is eventually \(d|n|+c_\pm\) on the two rays. The coefficient \(d\) is independent of the companion and is even. The binary rank lies between \(d|n|-O(1)\) and \(d_2|n|+O(1)\).
+
+\textbf{Precedent.} \href{https://arxiv.org/html/2507.15144v1\#S1}{Soheil Azarpendar, Theorem 1.1} gives eventual linearity of total knot Floer dimension by immersed curves for general nonzero winding. We use a sutured surgery argument at winding one to recognize the bounded case, get constancy even at the central framings and apply it to the pattern of \hyperref[note-bigelow-pattern]{§154}. We make no priority claim.
+
+\Needspace{90pt}\subsection{2. Why the same sutured manifold works for every companion}\label{rate-twist-why-the-same-sutured-manifold-works-for-every-companion}
+
+Let \(c\) be a meridian of \(J\) just outside its tube. The disk it bounds meets the core once. Surgery with slope \(-1/n\) on \(c\) realizes the required twist on \(P_0(J)\), up to reversing the indexing. Zero surgery on \(c\) caps that disk to a sphere. In the resulting \(S^1\times S^2\), the image of \(J\) meets this sphere once, and hence is a core. Indeed the punctured sphere kills its meridian and the criterion of Miller and Piccirillo applies to \(J\) in the exterior of \(c\). It follows that the exterior of the image of the entire tube is a solid torus. Its meridian glues to the meridian of the tube, since the filled ambient manifold has infinite first homology. This identifies the pair with the capped pattern irrespective of the longitude used to parametrize the tube. The identifications preserve the meridional sutures on the pattern knot.
+
+For clarity, \(H_1(M;\mathbb Z)=\mathbb Z\) and \(H_1(M,\partial M;\mathbb Z)=0\). In the exterior of \(c\cup P_0(J)\) the meridians generate freely. Filling the zero longitude of \(c\) kills the meridian of the pattern knot because the linking number is one. The longitude of the pattern knot maps to the remaining generator up to sign, proving the relative assertion.
+
+Let \(C\) be the core of the zero filling inside \(M\). Its meridian is the zero slope of \(c\), and a framing of \(C\) is given by the old meridian of \(c\). Consequently the slopes for indices \(i\) and \(i+k\) are an integer framing and that framing plus \(k\) meridians, choosing signs or interchanging the two slopes. The sutured fillings have meridional sutures on the respective knot exteriors in \(S^3\). Their homologies compute the ranks in the claim by \href{https://arxiv.org/pdf/math/0601443\#page=19}{Juhász, Example 2.4 and Proposition 9.2}.
+
+\Needspace{90pt}\subsection{3. Distance between two fillings}\label{rate-twist-distance-between-two-fillings}
+
+Put \(f(i)=\rho_{\mathbb Q}(P_i(J))\). For \(k>0\) apply \href{https://arxiv.org/pdf/2112.09110\#page=6}{Joshua Wang, Proposition 2.11 and Remark 2.5} to \(C\) in the balanced manifold \((M,\gamma)\). The third term in the exact triangle has coefficients in the group ring of the cyclic group of order \(k\), twisted by the relative class of \(C\). That class is zero by subsection 2. Thus the third term is a direct sum of \(k\) copies of the original sutured group. In particular \[
+        |f(i+k)-f(i)|\le kd\le f(i+k)+f(i).                       \tag{1}
+\] The three dimensions sum to an even number since they are sums in pairs of the three map ranks. Each knot rank is odd by the Alexander Euler characteristic at one, so \(d\) is even by the adjacent case.
+
+For either sign, \(f(\pm n)-nd\) is nonincreasing for \(n\ge0\) by the left inequality for adjacent indices. It is bounded below by \(-f(0)\) by the right inequality for distance \(n\). This integer sequence stabilizes. The eventual constant lies in \([-f(0),f(0)]\) and has the parity of \(f(0)\).
+
+The binary lower bound follows by universal coefficients. For the upper bound use the single-component case of \href{https://arxiv.org/pdf/0807.1432\#page=23}{Grigsby and Wehrli, Proposition 4.1} for the three slopes at distance one in pairs. Each can be taken as the starting filling by passing to its dual core and cycling the triad. Its rank is at most the sum of the ranks of the other two. Thus the binary rank changes by at most \(d_2\) per step. We have used the arbitrary-distance triangle only over the rationals.
+
+\Needspace{90pt}\subsection{4. Vanishing of the third term}\label{rate-twist-vanishing-of-the-third-term}
+
+Every sphere in the interior of \(M\) separates \(S^1\times S^2\). A nonseparating sphere would have nonzero intersection with the homology generator \(\widehat P\). A separating sphere there bounds a ball, which cannot contain \(\widehat P\) by the same homology condition. Thus \(M\) is irreducible. If the boundary compresses, compressing the torus and filling the resulting sphere by its ball shows that \(M\) is a solid torus. The meridian of \(\widehat P\) is nullhomologous in \(M\), so in this case it bounds a disk and the pattern is dualizable.
+
+Consequently in the nondualizable case the boundary is incompressible. The complementary annuli to the sutures are incompressible and minimize Thurston norm, since their norm is zero. Thus the sutured manifold is taut and \(d>0\) by \href{https://arxiv.org/pdf/2112.09110\#page=5}{Wang, Corollary 2.9} with the trivial coefficient system. In the dualizable case \(M\) is a solid torus with compressible suture annuli. It is irreducible and fails tautness. Both groups vanish by \href{https://arxiv.org/pdf/math/0601443\#page=24}{Juhász, Definition 9.17 and Proposition 9.18}, using the same disjoint-curve vanishing argument over either field. The adjacent inequalities now give equality at every step. This proves all implications, without claiming a grading-preserving identification.

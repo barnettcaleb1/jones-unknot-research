@@ -1,0 +1,48 @@
+\papersection{The fixed multiplier}{A fixed Jones polynomial and a constant knot Floer rank}{rate-fiber}
+The example of \hyperref[note-bigelow-pattern]{§154} has two different simplifications. The first is an identity in the annular skein. The second is a genuine isotopy after the meridional disk is capped by a second disk. Together they allow a reformulation of Jones detection in terms of \textbf{total} knot Floer rank.
+
+\Needspace{90pt}\subsection{1. Why capping matters}\label{rate-fiber-why-capping-matters}
+
+Keep the pattern \(P\), the words \(x,y,\beta,W\) and the multiplier \(F\) of §154. We claim that \(P\) is dualizable. Capping replaces the disk cross section by a sphere. In the five-point portion of the diagram the braid \[
+                \sigma_4\sigma_3\sigma_2\sigma_1^2
+                        \sigma_2\sigma_3\sigma_4
+\] becomes trivial. Indeed it moves the fifth point over the other four and returns underneath, tracing a loop around all four. The motion of the other four can be straightened since those strands have no mutual crossings. On the sphere the loop contracts across the complementary disk. Thus its conjugate \(y\) is trivial, the commutator \(\beta\) is trivial, and \(W\) becomes \(\sigma_2\), relative to the two ends of this portion.
+
+The turn at positions \(4,5\) now passes down through the crossing and past the turn at \(1,2\). Their supports are disjoint, since the crossing uses only positions \(2,3\). A sphere between the reordered turns meets just the remaining strand. The outside three-strand collar stays in place. Puncturing this sphere gives a meridian disk in the exterior of the capped pattern, proving the claim by \hyperref[note-rate-twist]{§293.1}. This operation uses the complementary disk essentially. In the original solid torus the wrapping is three by §154.3.
+
+It follows that for \textbf{every} companion \(J\) and integer \(n\), \[
+ \begin{aligned}
+ V_{P_n(J)}&=F V_J,\\
+ \rho_{\mathbb k}(P_n(J))&=\rho_{\mathbb k}(P_0(J)).
+ \end{aligned}
+\] Here the second line means equality of ungraded hat knot Floer ranks for each of the two fields \(\mathbb k\) in §293. Below write \(\rho\) for the binary rank. In particular the exponential rate for hat surgery on connected powers in \hyperref[note-sum-growth]{§286.3} is independent of the twist.
+
+\Needspace{90pt}\subsection{2. What can still grow}\label{rate-fiber-what-can-still-grow}
+
+Take \(J=U\). We have prime ribbon knots of a single determinant-one Jones polynomial and a single knot Floer rank \(R\). Their Seifert genera satisfy \[
+                             g(P_n(U))=|n|+O(1).
+\] Indeed the twisting circle links the pattern once and cannot be a meridian since the wrapping is three. Apply \href{https://arxiv.org/pdf/1608.02443\#page=12}{Baker and Taylor, Theorems 5.1 and 5.3} in \(S^3\), which is irreducible with vanishing second homology. Both knots are nullhomologous. The Thurston norm of the disk class punctured by the pattern is at most two from the three intersections. It is positive by genus divergence and the eventual formula for twice the genus. It is even by taking consecutive differences in that formula, since the winding is one. Its value is therefore two. Apply the argument also to the mirror for the other ray.
+
+The gradings really do change. By genus detection and symmetry as in \hyperref[note-sum-surgery]{§285.1}, the Alexander support of hat knot Floer homology contains both \(-g\) and \(g\). There are at most \(R\) occupied degrees, so some consecutive occupied degrees differ by at least \(2g/(R-1)\). Thus even these two fixed invariants together allow unbounded gaps in Alexander support.
+
+The rank conclusion of subsection 1 persists under independently framed iteration. In fact, given a finite ordered list of winding-one dualizable patterns, its composite is dualizable. Capping the initial tube makes the first pattern a core. Its exterior is a solid torus glued meridian to meridian, so the next pattern also becomes a core, regardless of the framing of that tube. Repeat to the end.
+
+To see independence of all framings, induct on the length of the list. For a fixed first insertion the outer framings do not affect rank by induction. Insert the whole composite using a variable first framing. This may change the induced integer framings of the subsequent insertions, which we have just shown to be immaterial. The rank is constant by §293 applied to the composite. In particular at depth \(s\) with the pattern \(P\), the polynomial is \(F^sV_J\) and the rank depends only on \(s,J\).
+
+\Needspace{90pt}\subsection{3. What would settle detection}\label{rate-fiber-what-would-settle-detection}
+
+For each crossing budget \(c\) let \(B(c)\) be the largest binary knot Floer rank among prime ribbon knots \(L\) of crossing number at most \(c\) satisfying \[
+                 L=P_n(J)\ \text{for some }n,J,\qquad V_L=F.
+\] Use zero for an empty set. The budget is for \(L\) itself. No size bound on a satellite presentation is imposed.
+
+\textbf{Dichotomy.} If ordinary Jones detects the unknot then \(B(c)\) is eventually the single constant \(R\). Otherwise there is \(\lambda>1\) such that \(B(c)\ge\lambda^c\) for all sufficiently large \(c\), already at zero framing.
+
+In the first case, cancel \(F\ne0\) in the multiplier identity. Then \(V_J=1\) forces \(J=U\), and subsection 1 applies. The family is nonempty for large \(c\) by §154.
+
+In the second case take a nontrivial \(H\) with \(V_H=1\), let \(H_m\) be its \(m\)-fold connected sum and let \(J_m=H_m\#(-H_m)\), with minus denoting the reverse mirror. This is ribbon. For instance, double a knotted arc by reflection in a plane containing its ends and join corresponding points by normal segments. Arranging a generic projection with transverse double points and distinct heights gives only ribbon intersections, since of the two segments at a double point one is strictly inside the other. The product and mirror formulas give \(V_{J_m}=1\). By the knot Floer tensor rule of \hyperref[note-sum-weight]{§283.1} at the origin and mirror duality, \[
+                      \rho(J_m)=\rho(H)^{2m},\qquad \rho(H)>1.
+\] The ribbon concordance of §154.2 gives a ribbon knot \(L_m=P_0(J_m)\) and an injection on hat knot Floer homology by \href{https://arxiv.org/pdf/1902.04050v1\#page=2}{Zemke, Theorem 1.1}. Thus \(\rho(L_m)\ge\rho(H)^{2m}\). It is prime by \hyperref[note-bigelow-prime]{§155}, since \(J_m\) is nontrivial, and has polynomial \(F\).
+
+Choose connected-sum diagrams pairing copies of a fixed diagram and its mirror. Their total writhe is zero. The blackboard tube supplies the required framing, three parallel strands cost nine crossings per companion crossing, and the fixed pattern costs a constant. Hence \(c(L_m)\le C_0+C_1m\) with \(C_1>0\). Taking \(m=\lfloor(c-C_0)/C_1\rfloor\) gives the assertion for any \(1<\lambda<\rho(H)^{2/C_1}\) and sufficiently large \(c\).
+
+This uses a restricted portion of the set with polynomial \(F\). A subexponential bound on the larger set of all prime ribbon knots of polynomial \(F\) would suffice for detection, but we have no converse for that larger set. In the restricted problem the upper bound must be uniform in the companion. Constancy in the framing alone gives no such bound.

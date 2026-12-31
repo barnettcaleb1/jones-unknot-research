@@ -144,6 +144,26 @@ At arbitrary width, §331.6 counts the plane cancellations crossing each quantum
 
 [§362](sections/additive-curve.tex) supplies a projective model over the two parameters, with all gradings separated by the action on the central fiber. Forgetting one point uses regular lifts of principal parts even at total separation.
 
-**Next decision.** Can one control the jump in coherent cohomology at the central fiber when the character agrees with that of the unknot? These arguments have not been reviewed externally.
+## The first possible quantum degree
+
+[§363](sections/partition-edge.tex) computes a diagram bound by optimizing cycle rank against internal negative edges. At equality the full binary homology is given by a complex with one generator per optimal partition.
+
+## A connection between smoothings
+
+[§364](sections/heat-connection.tex) constructs a characteristic-zero heat connection. It restricts the full differential by a matrix equation. A matched pair of discriminant arrows still passes the resulting test.
+
+## The two singular fibers
+
+[§365](sections/heat-residue.tex) identifies the nodal weights at determinant one with the negatives of heat residues. It also bounds cancellation in terms of the constant heat action at the cusp.
+
+## The integral Taylor action
+
+[§366](sections/integral-heat.tex) uses the knot identity at one and the determinant of the normalized complex to transport the heat equation to characteristic two. The additive fiber carries a divided power action.
+
+## Binary interpolation
+
+[§367](sections/binary-spectrum.tex) compares the shifted Gaussian on the last page with binomial functions of nodal levels. Individual ranks and the common kernels of whole families obey weighted bounds.
+
+**Next decision.** What additional constraints come from changing the marking on the elliptic curve? These arguments have not been reviewed externally.
 
 [Past decisions and their stopping conditions](CHECKPOINT-HISTORY.md) · [Review guide](REVIEW.md) · [Corrections](CORRECTIONS.md)

@@ -6,6 +6,16 @@ Base ledger commit `61201f734fa8dd89c45187aa70a977e12719ef8a`. This is a later c
 
 Read the [research checkpoint](CHECKPOINT.md) and [correction record](CORRECTIONS.md) before selecting a claim. For the shorter equivalence in the introduction, (D) follows from ordinary detection using the first formula for untwisted Whitehead doubles in [§3](sections/whitehead-transfer.tex) and the nontriviality of that satellite for a nontrivial companion. See [Hedden and Watson, Corollary 2 and proof](https://arxiv.org/pdf/0805.4423#page=5). A and D suffice without iteration. D alone leaves the relation between two and three unproved.
 
+**[§367, Reading the binary digits of the lattice grading](sections/binary-spectrum.tex).** Check the integral torus frame, the filtered shifts of the coefficient operations, the order bound on monoid symbols and the common scalar on the completed disk. [Lean](lean/BinarySpectrum.lean) checks scalar identities, the local mismatch minimum and the population recurrence. Internal checks only.
+
+**[§366, Integral Taylor transport from the Jones determinant](sections/integral-heat.tex).** Verify the order of composition in (1), the cohomological shift in the determinant, the use of Hasse symbols over the residue field and the separation of the two normality arguments. [Lean](lean/IntegralHeat.lean) checks base formulas, alternating traces, divisibility and the scalar contradiction. Internal checks only.
+
+**[§365, The heat residue and the lattice grading](sections/heat-residue.tex).** Check the normalization on the Hodge frame, the equality on chart tori, the use of properness for the relative difference and the pencil argument on free terms. [Lean](lean/HeatResidue.lean) checks the scalar calculations and monomial shifts. Internal checks only.
+
+**[§364, the heat equation](sections/heat-connection.tex).** Check the shift of the polar vector at the root in (1), the descent in subsection 3 and which part of the base field preserves each order in (5). [Lean](lean/HeatConnection.lean) checks scalar cancellations, exponent paths and the initial commutator. Internal checks only.
+
+**[§363, an extremal complex on partitions](sections/partition-edge.tex).** Check the supports filtration and excision in subsection 1, the restriction to duplicated labels in subsection 3 and the comparison with the original cube. [Lean](lean/PartitionEdge.lean) checks the grading and optimization arithmetic, and cancellation on length-two intervals. Internal checks only.
+
 **[§362, cohomology at the additive curve](sections/additive-curve.tex).** Check the secant lifts in subsection 2, the ordering of normalization and base change, and the use of the signs of §354. [Lean](lean/AdditiveCurve.lean) checks pole orders, the module of simple parts and grading identities. Internal checks only.
 
 **[§361, invariance of the superlevel filtration](sections/nodal-filtration.tex).** Check fiber pairs at equal cutoffs, the attainment on each base simplex, and the noncompact homotopies in subsection 4. [Lean](lean/NodalFiltration.lean) checks local changes of quadratic and linear terms, slope estimates and shifts. Internal checks only.

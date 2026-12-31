@@ -6,6 +6,12 @@ Working paper 01, 31 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## Research checkpoint
 
+[§370, Tree exchanges over the smoothing disk](sections/tree-series.tex). A theta quotient yields the whole smoothing series. Alternating products around cycles bound the finite lengths. A signed square-zero identity holds before binary specialization.
+
+[§369, BOS cohomology and plumbing trees](sections/plumbing-trees.tex). When the graph remaining after root deletion is a tree, the proposed comparison identifies the ungraded transverse smoothing module with completed minus Floer homology. It gives equality of the BOS and hat Floer ranks on these diagrams.
+
+[§368, A tree complex on every cubic](sections/translated-trees.tex). A single exchange formula on a varying cubic connects reduced Khovanov homology, BOS cohomology and the determinant. The proposed identification of BOS with the nodal lattice uses no comparison with Heegaard Floer theory.
+
 [§367, Reading the binary digits of the lattice grading](sections/binary-spectrum.tex). The binary Taylor coefficients read the digits of minus three times the lattice level. Multiplicities constrain individual ranks and joint kernels on the final page. Survival of a positive operation remains a hypothesis.
 
 [§366, Integral Taylor transport from the Jones determinant](sections/integral-heat.tex). A first pole of Taylor transport would act as a nonzero scalar on the generic reduction. The alternating determinant would detect it. Its integral formula from the Jones polynomial therefore gives transport at two to every order.
@@ -450,7 +456,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,520 declarations across 298 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,547 declarations across 301 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

@@ -1,0 +1,101 @@
+\papersection{A tree complex on every cubic}{A tree complex on every cubic}{translated-trees}
+There is a direct comparison between the additive and multiplicative spanning-tree differentials. Move the edge equations apart and twist by an auxiliary degree-zero line. All terms of the geometric cube except the trees become acyclic. The only differential left is a tree exchange. On a smooth elliptic curve it evaluates a section with one prescribed simple pole. At the cusp it adds two reciprocals. At the node it gives the two fractions of Baldwin--Ozsváth--Szabó (BOS) cohomology.
+
+\textbf{Proposed theorem.} For a knot and in characteristic two, the tree complexes in subsection 4 compute the following normalized cohomologies, after extending scalars. Use the choice of heights specified below.
+
+\begin{itemize}
+\tightlist
+\item
+  Additive curve: reduced Khovanov homology with ordinary degree \(i-l\), where \(l\) is half quantum degree.
+\item
+  Nodal curve: the lattice homology of \hyperref[note-nodal-smoothing]{§359 (\S\ref*{note-nodal-smoothing})} at \(q=0\), including all character summands. Thus the latter computes BOS cohomology up to the grading convention below.
+\item
+  Smooth curve: a space of total dimension \(|V_K(-1)|\) concentrated in one ordinary degree.
+\end{itemize}
+
+The identifications are degree by degree. For each curve they give constant ranks over the entire set of shifts satisfying the two nonvanishing conditions below. Over a smoothing disk they identify the cohomology modules including torsion, with the exchange maps between lines interpreted relatively. Thus the change of curve, already used to compare ranks, can be made directly on the tree terms.
+
+The additive differential and its use for knots predate this comparison. See \href{https://arxiv.org/pdf/1109.0508\#page=10}{Roberts, (1)--(2) and Theorem 2.14}, \href{https://arxiv.org/pdf/1109.1805v1\#page=3}{Jaeger, Theorem 3.1 and Corollary 3.2}, and the crossing variables of \hyperref[note-tree-transport]{the tree transport argument (\S\ref*{note-tree-transport})}. For the multiplicative complex we use \href{https://arxiv.org/pdf/1109.0064\#page=5}{Kriz and Kriz, §2, especially (2.6) and (2.11)}. Our calculation does not use a spectral sequence from BOS to Heegaard Floer homology. In particular the collapse proved below is for a different spectral sequence.
+
+\Needspace{90pt}\subsection{1. Translates on the compactification}\label{translated-trees-translates-on-the-compactification}
+
+Use the full family \(X_r\) of \hyperref[note-additive-curve]{§362 (\S\ref*{note-additive-curve})}, the smooth group \(G_E\) of the cubic \(E\), and root label \(0\). Orient edges and take \(y_e\) equal to the tail coordinate minus the head coordinate. Let \(J\) be the reduced incidence matrix with those columns and \(S=\operatorname{diag}(\varepsilon_e)\) with \(\varepsilon_e=1\) for \(F\), \(-1\) for \(G\). Thus \(Q=JSJ^t\). Distinguish the group \(G_E\) from the edge set \(G\). Use additive notation for the group until specializing. For a section \(p\) of the group put \(P(p)=\mathcal O_E([p]-[o])\), rigidified at \(o\). Here rigidifying a line means tensoring with the inverse of its restriction to the zero section, pulled back from the base. We write \(\simeq_\circ\) for isomorphism after this operation.
+
+For edge shifts \(p_e\) and nonroot vertex twists \(\rho_i\) form \[
+   L(p,\rho)=\bigotimes_e y_e^*\mathcal O_E(\varepsilon_e[p_e])
+                       \ \otimes\ \bigotimes_{i\ne0} y_i^*P(\rho_i).
+\] Write \(T_c\) for translation of the vertex labels by \(c\), with \(c_0=o\). Then \[
+   T_c^*L(p,\rho)\simeq_\circ
+         L(0,0)\otimes\bigotimes_{i\ne0}y_i^*P((\rho+JSp-Qc)_i).
+                                                                    \tag{1}
+\] Here are details for singular curves and families. First take all auxiliary smooth points universally, on a product of copies of \(G_E\) over the full parameter plane. Translations act on the ambient cubics by §362. They preserve the reduced difference closure by density and lift to its normalization, since the source after smooth base change is normal and the map to the closure is dominant. Group identities follow on the dense open and hence everywhere.
+
+The universal base is smooth and integral and the configuration family over it is flat and normal in total. Its geometric fibers are integral. Indeed induct on the number of labels by the flat forgetting maps of §362. Over the dense open of old labels with all differences smooth, the fiber of forgetting is the original integral cubic, by the translation charts. The inverse image of that open is dense by flatness and there are no nilpotents by reducedness in §362.
+
+Consequently a rigidified isomorphism of lines over the generic fiber extends uniquely. Its rational section of the Hom line has no horizontal divisor. Any vertical prime lies over a height-one base point by flatness, since a regular sequence of length two on the base remains regular upstairs at a point over it. Over that height-one point there is only one vertical prime and the uniformizer has order one there by integrality of the fiber. Over the corresponding base discrete valuation ring divide the rational section by the required uniformizer power. It and its inverse are regular by normality. Restriction to the zero section shows that the inverse power is a unit, so its exponent was zero. This proves extension, and the resulting identity pulls back to arbitrary specializations.
+
+On the generic smooth curve we use \[
+ \begin{aligned}
+ P(p+q)&\simeq_\circ P(p)\otimes P(q),&
+ t_c^*P(p)&\simeq_\circ P(p),\\
+ y_{ij}^*P(p)&\simeq_\circ y_i^*P(p)\otimes y_j^*P(-p).
+ \end{aligned}
+\] The first two follow from the chord relation \([p]+[q]\sim[p+q]+[o]\) using the line with common third point. For the last, over the product of two factors divide the left side by the first factor on the right. Its restriction to each first-coordinate fiber is trivial by translation. It therefore descends from the second coordinate. Indeed constant dimensions on the smooth reduced base give a line of sections by base change and its evaluation is an isomorphism fiberwise. Restrict to first coordinate \(o\) to identify the descended line. Applying the extension argument and translating the shifted divisors proves (1).
+
+Choose \(Qc=\rho+JSp\). This is possible on geometric fibers since multiplication by the odd determinant is onto on the smooth group. For the smooth elliptic group this follows from its nonzero differential and properness, and for the additive and multiplicative groups it is immediate. Use the adjugate of \(Q\). Over a complete disk with algebraically closed residue field lift the solution by the invertible derivative. Thus the derived cohomology is unchanged, up to a single line from the base, trivializable over a field or disk. We do not assert preservation of the original filtrations by this translation.
+
+\Needspace{90pt}\subsection{2. Leaving only the trees}\label{translated-trees-leaving-only-the-trees}
+
+Assume that the signed sum of the \(p_e\) around every simple circuit is nonzero in \(G_E\), using signs from traversal, including loops and two-edge circuits. Assume also that for every bond the sum of the \(\rho_i\) on the side away from the root is nonzero. A bond is the edge cut of a bipartition with both sides connected. These are finitely many open conditions on the shifts and hold for independent generic choices. On a disk impose them on the closed fiber.
+
+Use the two-term filtration of \hyperref[note-elliptic-cube]{§353 (2) (\S\ref*{note-elliptic-cube})}, now at the points \(p_e\), with the vertex twists present throughout. At a cube vertex first impose a spanning forest of the selected equations \(y_e=p_e\). Each removes one label by the smooth difference chart §362 (4), so these are independent regular equations. A remaining selected edge would impose a contradictory circuit condition, giving zero. For a loop the incidence locus is empty by the same test. For a forest the remaining space has one label per component. The twist on a component not containing the root is given by the sum of its \(\rho_i\), by subsection 1. The normal factors at selected positive edges are lines from the base. If the forest is disconnected there must be a nonzero component twist. Otherwise contract the forest and take a leaf away from the root of a spanning tree of the quotient. Its preimage and complement give a bond with vanishing sum.
+
+A nonzero twist at a nonroot label makes this term acyclic. Forget that label. On each curve fiber its coordinate pulls back \([o]\) to a marked point with nonzero simple-pole boundary by §362 (5). Thus the degree-one line has one section and no first cohomology, and translation gives the same for \([p]\) at any smooth group point. For \(p\ne o\) the section evaluates nontrivially at the original marking. Imposing vanishing there kills both cohomologies. Apply proper flat base change and the projection formula for the other, retained factors. This proof includes separated configurations. Over a disk the same vanishing follows by perfectness and reduction.
+
+A tree \(T\) leaves just a section over the base, contributing one line. Set \(m=|T\cap G|\). Its filtration height before the crossing shift and its normalized cohomological degree are respectively \[
+                h(T)=f-r+2m,\qquad j=m-C.                            \tag{2}
+\] The first formula counts omitted \(F\) and selected \(G\) edges. The second counts the shifts on selected negative divisor terms. A differential increases \(j\) by one, hence the only possible height increase is two. Thus there is exactly one possible differential after taking vertex cohomology. It exchanges one edge \(e\in T\cap F\) for an edge \(g\in G-T\). In each degree just one filtration index remains at the limit, so the tree homology is the actual cohomology, with no extension problem even over a disk.
+
+\Needspace{90pt}\subsection{3. The exchange rule}\label{translated-trees-the-exchange-rule}
+
+Keep the common edges fixed. Their selected equations leave one copy of \(E\). Write \(C_1\) for the nonroot component of the common forest and orient \(g\) from it toward the other component, reversing \(p_g\) if needed. Use the coordinate \(z\) translating the labels of \(C_1\) together from the source tree solution, which is at \(o\). The target tree occurs at \[
+                 z=\alpha=p_g-y_g(T).
+\] This is the oriented circuit sum, traversing \(g\) in its specified direction and returning on the tree. The remaining degree-zero line \(M\) on \(E\) has class \(P(\beta)\) with \(\beta=\sum_{i\in C_1}\rho_i\). In particular \(M\) is acyclic, and \(\alpha\ne o\).
+
+\textbf{Exchange.} Lift the prescribed principal part at \(o\) to the unique global section of \(M([o])\) with that principal part and evaluate it at \(\alpha\). Use the invariant parameter for the normal to each edge. Its derivative on the translating coordinate is \(1\) or \(-1\), the same in our field.
+
+To verify this calculation, restrict the cube to the interval of the two changing bits. It is a filtered subquotient since the differential moves only forward in bits. Thus the exchange coefficient is computed on that square, retaining the other associated graded factors. The regular common intersection and the normal lines reduce it to the two divisors \([o],[\alpha]\) on \(E\) as above. The intermediate term with both imposed is zero since they are disjoint. The one with neither imposed is the acyclic \(M\). In the sequence \[
+ 0\longrightarrow M\longrightarrow M([o])
+                    \longrightarrow M([o])|_o\longrightarrow0
+\] the rightmost line is the source. Representing a source letter by local lifts, their differences give the first boundary with values in \(M\). Killing that boundary corrects the lifts to the unique global section. The next restriction to \([\alpha]\) is its value in the target line, using the canonical section of \([o]\) away from \(o\). This is exactly the height-two boundary. All common normal factors are carried along. This argument also computes the map in families, since cohomology of \(M\) still vanishes.
+
+For a smooth cubic this is a coordinate-free elliptic exchange rule. It gives the rank assertion by subsection 1 and the nondegenerate line calculation of §353. No single choice of scalar frames is required on an elliptic parameter space.
+
+\Needspace{90pt}\subsection{4. The two singular exchange matrices}\label{translated-trees-the-two-singular-exchange-matrices}
+
+Trivialize each vertex twist on the smooth group by its frame on the normalization. This fixes a basis at every tree using the same frames for all exchanges. On the common forest the vertex coordinates of \(C_1\) differ from the translating coordinate by constants in the group. Thus translation preserves the following gluing rules at the singular point and identifies the chosen frames up to constant factors.
+
+\textbf{Cusp.} On the additive line with coordinate \(z\), a section in the frame for \(P(p)\) with expansion \(u_0+u_1/z+\cdots\) at infinity satisfies \(u_1=p u_0\). Indeed the frame is \(z/(z-p)\) in rational divisor notation. Multiplying through must produce zero linear term in \(1/z\), and the sign disappears. A translation leaves that condition unchanged. Tensor products add these coefficients. Consequently on the common forest the simple-pole section is \(1/z+1/\beta\), and the coefficient is \[
+                           1/\alpha+1/\beta.                         \tag{3}
+\] This gives the additive result by §362. The cycle and cut forms can equivalently be obtained by using one system of generic additive edge weights for both. Indeed the annihilator of the cycle space consists of gradients. The additional requirement of zero divergence kills these gradients since the ordinary reduced Laplacian is \(Q\) modulo two and has odd determinant. The two independent lists have total size \(n\). Thus these are also the independent cycle and cut parameters in the binary twisted tree description. The computation here requires only the specified nonvanishing, without algebraic independence.
+
+\textbf{Node.} Write the group multiplicatively, with origin \(1\), so \(\alpha\) is the circuit product and \(\beta\) the vertex product on \(C_1\). In the frame \((z-1)/(z-p)\) for \(P(p)\) the gluing condition is \(u(0)=p\,u(\infty)\), by equality of values after multiplying by the frame. Scaling the coordinate preserves it. For the product the section is \(1/(z-1)+c\) with \(c-1=\beta c\). The exchange coefficient in characteristic two is therefore \[
+                       \frac1{1+\alpha}+\frac1{1+\beta}.             \tag{4}
+\]
+
+This is \href{https://arxiv.org/pdf/1109.0064\#page=8}{Kriz and Kriz (2.11)}, orienting the circuit as for their (2.6). Indeed products for oriented face boundaries give their face variables. All but one can be chosen independently since the oriented bounded faces give an integral basis of cycles on the sphere. Equivalently, realize prescribed products by solving on a dual tree starting at the leaves. Use the independent nonroot vertex twists as vertex variables and fill the root by the inverse product. Thus the standard field of independent face and vertex variables embeds in our generic field. Taking dimensions commutes with field extension.
+
+For precision use the unshifted BOS complex \(C_0\) of \href{https://nyjm.albany.edu/j/2016/22-17v.pdf\#page=3}{Elmanto and Kriz, §2} with edge heights zero on \(F\) and one on \(G\). Take the diagram or its mirror to give that convention. Its degree is \(h(T)/2\), while the normalized geometric degree is \(h(T)/2-(n-v_-)/2\) by (2). This specifies the grading without importing a writhe convention. Keeping these heights gives the stated degreewise result. For total rank changing all heights does not matter. In the reversed exchange the edge formerly removed must now point out of \(C_1\), whereas it pointed into \(C_1\) along the old circuit. Thus the new circuit product is the inverse. Inverting all vertex variables too restores (4) since \(1/(1+z^{-1})=1+1/(1+z)\) in this field. This transposes the differential.
+
+\Needspace{90pt}\subsection{5. A direct one-parameter comparison}\label{translated-trees-a-direct-one-parameter-comparison}
+
+On \(y^2+\tau xy=x^3\) over \(k[[\tau]]\), use \(c=x/y\) on the smooth group, with multiplication in the coordinate \(z=1+\tau c\). Indeed \(x=(1+\tau c)/c^2\), \(y=(1+\tau c)/c^3\) and the group rule follows on the split generic node from §367 after scaling. Thus addition of smooth parameters reads \(c+d+\tau cd\). Choose edge and vertex parameters in this coordinate with the required nonvanishing modulo \(\tau\). For the multiplicative circuit and cut products \(\alpha,\beta\) take \[
+                     \frac{\tau}{1+\alpha}+\frac{\tau}{1+\beta}.     \tag{5}
+\] Both denominators have order one. This is regular and reduces to (3). To check the integral bases, the multiplicative twist frame is exactly \(c/(c-c_p)\) on the smooth chart, where \(1+\tau c_p=p\). It extends as the additive frame there. The invariant parameter for a positive principal part is \((z-1)/\tau\) at the identity and its translate at any other point. Hence one exchange contributes the extra factor \(\tau\). The maps in these frames are regular by subsection 3 and agree generically, proving (5) over the disk.
+
+It follows that the complex (5) computes even the torsion orders of the geometric comparison on this axis. In particular there is a spectral sequence from reduced binary Khovanov homology to BOS with the indicated single grading. Use the discrete valuation comparison as in §359, or split the finite free complex over the disk by elementary divisors. On the special fiber each nonunit elementary pair gives two classes, which cancel at its order, while the remaining rank is the generic rank. This gives \[
+       |V_K(-1)|\ \le\ \dim H_{\rm BOS}\ \le\
+                           \dim\widetilde{Kh}(K;k).
+\] The first inequality is also immediate from the signed tree count. The intermediate rank can be one without the estimate forcing reduced Khovanov rank one.
+
+The geometric identifications, comparison of frames and spectral sequence are paper proofs. The companion Lean checks address the grading arithmetic, exchange size, signed displacement and gluing coefficients. This is a proposed comparison under internal review. We make no priority claim.

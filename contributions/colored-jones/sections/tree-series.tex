@@ -1,0 +1,80 @@
+\papersection{Tree exchanges over the smoothing disk}{Tree exchanges over the smoothing disk}{tree-series}
+The nodal differential of \hyperref[note-translated-trees]{§368 (\S\ref*{note-translated-trees})} has a power series lift. The coefficient at each positive order is a divisor sum. Among other things this gives a formula over a finite tree basis for the module in \hyperref[note-plumbing-trees]{§369 (\S\ref*{note-plumbing-trees})}. We also show how cycles in a bipartite graph bound the number and lengths of summands lost on smoothing.
+
+\Needspace{90pt}\subsection{1. The exchange series}\label{tree-series-the-exchange-series}
+
+Use the shifts of §368, choosing constant torus parameters on the split disk of \hyperref[note-nodal-smoothing]{§359 (\S\ref*{note-nodal-smoothing})}. Each tree imposes equations in units, solved by multiplication and inversion from the root. Let \(\alpha\) be the oriented product of circuit shifts and \(\beta\) the product of vertex twists on the nonroot component. Require all the nonvanishings of §368 on the closed fiber. Choose an ordering of \(G\) and directions for all \(F\) edges. For removal of \(e\) and addition of \(g\) let \[
+  s=(-1)^{\#\{i\in G\cap T:i<g\}}\,\epsilon,
+  \qquad
+  \epsilon=\begin{cases}
+     1 & e\text{ points from the nonroot side to the root side},\\
+    -1 &\text{otherwise}.
+  \end{cases}
+\] Continue to traverse the circuit with the added edge pointing toward the root component, inverting any shift used backwards. In characteristic two take \(s=1\).
+
+\textbf{Proposed formula.} Over the binary or characteristic-zero fields of §362 define the matrix between consecutive degrees on the trees by zero off exchanges and on each exchange by \[
+ \begin{aligned}
+ D_q(T,T')/s
+     &= \frac{\theta'(1)\theta(\alpha/\beta)}
+                    {\theta(\alpha)\theta(1/\beta)}\\
+     &= \frac1{\alpha-1}+\frac1{1-\beta}
+      +\sum_{m,n\ge1}q^{mn}
+                    \left(\alpha^{-m}\beta^n-\alpha^m\beta^{-n}\right),\\
+ \theta(Z)&=(1-Z)\prod_{j\ge1}(1-q^jZ)(1-q^jZ^{-1}).
+ \end{aligned}                                                       \tag{1}
+\] The derivative is in \(Z\). Use the smoothing coordinate \(q\) of §359, before any ramified base change. This finite free complex computes the smoothed cohomology including its finite elementary lengths. In characteristic two its special fiber is the BOS complex in our grading, and the first comparison operation is induced on BOS cohomology by the matrix with exchange coefficients \(\alpha/\beta+\beta/\alpha\). For order \(j>0\) sum over \(m\mid j\), putting \(n=j/m\). Beyond the first order one must also use the correction terms of a lifted cycle on the earlier pages.
+
+Here we prove the identities for the multiplicative Kronecker function needed in this context. The two descriptions of the section also check possible factors of units in (1).
+
+\Needspace{90pt}\subsection{2. Transition factors}\label{tree-series-transition-factors}
+
+Work modulo an arbitrary positive power of \(q\). On the one-label chart \(XY=q\) of §359 use \[
+ \theta(X;p)=(1-X/p)(1-pY)\prod_{j\ge1}(1-q^jX/p)(1-q^jpY).
+\] The first two factors cut out the two disjoint chart lifts of the marked point \(p\). The infinite product is a unit. When \(Y\) is invertible, \(X'=1/Y\), \(Y'=qY\) give the transition \[
+                       \theta(X';p)=-(pY)^{-1}\theta(X;p)
+\] by reindexing. Hence the Cartier frame \(e_p=\theta(X;1)/\theta(X;p)\) for \(P(p)\) satisfies \(e'_p=p e_p\). This describes a generator of the line even when its representation as a rational function has a pole. On the smooth locus this uses a single frame for all the tree positions.
+
+Indeed at each finite thickness the smooth chart is a torus and differences are ratios by the two-label projections of §359. We use no identification of the generic smooth elliptic curve with an algebraic torus. Translating a vertex by a unit \(a\) acts by \((X,Y)\mapsto(aX,Y/a)\) and commutes with the overlap change. Thus the product of the vertex frames on the common forest has factor \(\beta\). Common normal factors carry the invariant tangent \(X\partial_X\), and the other vertices give constant lines. In these frames the section \[
+               \frac{\theta'(1)\theta(X;\beta)}
+                    {\theta(X;1)\theta(1/\beta)}
+\] has the required inverse transition factor and principal part \(1/(X-1)\) at \(X=1\). The denominator at \(1/\beta\) is a unit. These data uniquely specify it by the acyclicity in §368. Evaluation at \(X=\alpha\) proves the first formula, subject to the sign below.
+
+For the sign, use a positive edge with divisor \(D_e\) as the filtered sheaf \(\mathcal O\subset\mathcal O(D_e)\) and a negative edge \(j\) as \([\mathcal O\to\mathcal O_{D_j}]\) in degrees zero and one. All simultaneously imposed divisors are transverse or have empty intersection by §368. Thus taking ordinary tensors of the indicated factors computes the derived tensors on each graded piece, by exactness of restriction through regular sequences. In the exchange square one can first take the positive extension, whose quotient is the ordinary principal part in degree zero. The section lifting it on the common curve is then restricted by the \(g\) map of the negative complex. Its tensor sign counts preceding imposed negative factors. The stored positive normal at \(e\) gives principal part coefficient \(\epsilon\) since the translating parameter or its inverse is used there. This gives \(s\) with no additional sign. The argument of §368 works unchanged in characteristic zero with this convention. At the additive point the frame condition is then \(u_1=-\beta u_0\), giving \(s(1/\alpha-1/\beta)\) there, in additive notation.
+
+These comparisons work at every finite thickness with compatible choices of shifts and frames. One may choose the shifts as sections over the complete ring since the compatible sections of each marked affine chart give ring maps into the inverse limit. Alternatively the cohomology dimensions of the truncations already recover all elementary lengths by \hyperref[note-plumbing-trees]{§369 (2) (\S\ref*{note-plumbing-trees})}, including their degrees by starting from the last term and working backwards.
+
+\Needspace{90pt}\subsection{3. Divisor sums and integral signs}\label{tree-series-divisor-sums-and-integral-signs}
+
+On the same chart form \[
+ G(X,Y)=\frac1{X-1}+\frac1{1-\beta}+\frac{\beta Y}{1-Y}
+       +\sum_{m,n\ge1}q^{mn}\left(Y^m\beta^{n+1}-X^m\beta^{-n}\right).
+\] To see \(G(1/Y,qY)=\beta^{-1}G(X,Y)\), the new first term is \(Y/(1-Y)\). The new third term supplies the missing \(n=1\) part of the reindexed positive series. In the negative terms use \(q^{mn}Y^{-m}=q^{m(n-1)}X^m\). The \(n=1\) contribution combines with the constant by \[
+       \frac1{1-\beta}-\frac X{\beta(1-X)}
+          =\beta^{-1}\left(\frac1{1-\beta}+\frac1{X-1}\right).
+\] Here \(X\) is nilpotent on the overlap. The principal part on the torus is unchanged. Uniqueness gives the same section. Substitution of \(Y=q/\alpha\) and \(X=\alpha\) absorbs the third term into the positive series and proves (1).
+
+There is an integral statement independent of the geometric assumptions over general rings. The signed matrix squares to zero over \[
+     \mathbb Z[p_e^{\pm1},\rho_i^{\pm1},
+             (1-\alpha)^{-1},(1-\beta)^{-1}][[q]]
+\] where the shifts are indeterminates and the finitely many denominators come from the circuits and bonds. Indeed this ring embeds coefficientwise in the characteristic-zero series field with independent shifts. There the geometric argument gives the identity. Consequently one may specialize the matrix over any commutative ring in which the denominators become invertible, keeping \(q\) formal or substituting a topologically nilpotent value in a complete ring. The square-zero identity alone does not supply invariance under changing diagrams over these general rings.
+
+\Needspace{90pt}\subsection{4. A restriction from cycles}\label{tree-series-a-restriction-from-cycles}
+
+For one pair of consecutive degrees take the bipartite graph of exchanges with nonzero nodal coefficient. Use constant admissible shifts in a field throughout. The graph is unchanged on smoothing since \(\alpha=\beta\) gives an identically zero entry and all other entries are units. Put \[
+  P_x(z)=(1-xz)(1-x^{-1}z),\qquad
+  F_e(z)=\frac{P_{\alpha/\beta}(z)}
+                 {P_\alpha(z)P_\beta(z)}
+\] for an exchange edge \(e\). For an even cycle \(Z\) take the alternating product \(F_Z\) of \(F_e\) and \(F_e^{-1}\) along it and let \(s_Z\) be the order of \(F_Z-1\) at zero, possibly infinite. Reversal of the alternating convention does not affect it.
+
+After dropping the common unit \(\theta'(1)/\theta'(1)|_{q=0}\) the ratio of an entry to its value at the node is \(\prod_{j\ge1}F_e(q^j)\) by (1). Thus the alternating product around \(Z\) differs from one to exactly order \(s_Z\), since only \(j=1\) contributes at the first nonzero order. Infinite order is equivalent to exact balance of the quadratic factors, counting \(x\) and \(x^{-1}\) together, by unique factorization. For \(|Z|=2d\) the uncanceled numerator and denominator are reciprocal of degree \(6d\). If distinct they differ by degree \(3d\) at the latest.
+
+Choose a spanning forest of the bipartite graph. By rescaling rows and columns along it by units, set all forest entries equal to their nodal values. The remaining entries then differ from their nodal values to orders \(s_{Z_e}\) for the fundamental cycles, by telescoping. This rescaling is for the chosen matrix only. Let \(l_i\) be its positive finite Smith valuations. At every integer \(a>0\), \[
+           \sum_i (a-l_i)_+\ \le\
+              \max_M\sum_{e\in M}(a-s_{Z_e})_+,                     \tag{2}
+\] where \(M\) ranges over matchings of the nonforest edges and infinite order contributes zero.
+
+Indeed the matrix modulo \(q^a\) has image length \(a\operatorname{rank}D_0+\sum_i(a-l_i)_+\) by Smith form. Its image lies in the sum of the constant image and that of the difference matrix. The latter length is the maximum over \(j\) of \(aj\) minus the valuation of the ideal of size-\(j\) minors of the difference matrix, including the empty minor. This follows by ordering the Smith valuations. Every determinant term uses a matching and cancellation can only raise valuation. This proves (2). Thus in particular if every cycle balances, this matrix has no rank loss at the node. An imbalance alone need not force rank loss.
+
+The field for these tests can be small. In characteristic two choose a finite field whose multiplicative group has order larger than the crossing number \(n\). Take every nonroot vertex parameter and every bounded face product equal to the same generator, prescribing the remaining products by the total relations. This is realizable by §368. Each circuit product is a power with exponent up to sign between \(1\) and \(n-r\) by its bounded disk of faces, and every tested component has size between \(1\) and \(r\). The hypotheses hold, so these highly dependent choices give the exact generic BOS dimensions and the same smoothing lengths. One can use a field of size at most \(2(n+1)\). If any admissible assignment exists in \(\mathbb F_4^\times\), then every supported edge has the same \(F_e\) since the nonidentity elements are inverses. All cycles then balance and the nodal rank is the determinant. This is a sufficient condition only, and the number of trees can still be large.
+
+\textbf{Verification.} TreeSeries.lean checks the scalar gluing and overlap algebra, power shifts, leading term and reciprocal-polynomial arithmetic. Geometry, tensor signs, inverse limits, graph rescaling and the Smith bound are proved on paper. This comparison does not yet force balance from a trivial Jones polynomial.

@@ -6,6 +6,10 @@ Working paper 01, 31 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## Research checkpoint
 
+[§379, A constraint on each short residue and a support bound](sections/residue-width.tex). Two different comparisons force multiplicities in the ratio 1, 2, 1 in a short occupied nonzero residue modulo three. Together with the characteristic-zero order-four comparison this gives a proposed obstruction through half-quantum span seven. The support of a general Jones-unit knot is still uncontrolled.
+
+[§378, The first elliptic differential is an odd Bockstein commutator](sections/odd-derivative.tex). The first supersingular arrow is the odd Bockstein commutator with the third Cheng map. Three related composites act through all odd Bocksteins.
+
 [§377, Two eliminations of the polynomial cube](sections/tree-koszul.tex). Two contractions of one complex give a formula for all smoothing extensions and identify the third Cheng differential in rational tree coordinates.
 
 [§376, The symmetry left by the scalar classification](sections/tree-symmetry.tex). The same twisted Steenrod action has one primitive retaining the oriented state and a second primitive recovering every smoothing, separated by level.
@@ -470,7 +474,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,611 declarations across 308 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,630 declarations across 310 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

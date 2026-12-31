@@ -1,0 +1,79 @@
+\papersection{A constraint on each short residue and a support bound}{A constraint on each short residue and a support bound}{residue-width}
+\textbf{Proposed theorem.} If a knot has normalized Jones polynomial one and its reduced binary Khovanov homology has half-quantum span at most seven, the knot is trivial. Span here is the difference of the greatest and least occupied values of \(a\) in the normalization with \(a=q/2\) and the unknot at \((i,a)=(0,0)\). Independently of the total span, each nonzero residue of small span has the structure in (1).
+
+The argument is conditional on the geometric and chain identifications cited below. In particular we use the order-four characteristic-zero comparison. The plane Floer comparison is unnecessary.
+
+\Needspace{90pt}\subsection{1. Two comparisons on the same three positions}\label{residue-width-two-comparisons-on-the-same-three-positions}
+
+Let \(V=1\). Use the columns of reduced binary Khovanov homology in index \(a\), and the row \(\delta=a-i\) where \(i\) is cohomological degree. By \hyperref[note-elliptic-lift]{§354 (\S\ref*{note-elliptic-lift})} and \hyperref[note-elliptic-tate]{§356 (\S\ref*{note-elliptic-tate})} we have the following comparisons.
+
+\begin{itemize}
+\tightlist
+\item
+  The height comparison has first differential \(B\) with shifts \((\Delta a,\Delta\delta)=(3,0)\) and subsequent shifts \((3j,j-1)\) for \(j>1\).
+\item
+  The supersingular comparison has first differential \(E=[\beta_o,B]\) with shifts \((3,-1)\) by §356 (2), independently \hyperref[note-odd-derivative]{§378 (1) (\S\ref*{note-odd-derivative})}, and subsequent shifts \((3j,-1)\) for \(j>1\). Here \(\beta_o\) is the odd Bockstein of degree \(-1\) in row and zero in column.
+\end{itemize}
+
+Each has a single survivor since \(|V(-1)|=1\). Both have no survivors in the nonzero residues of \(a\) modulo three. For height use the final grading \(2a-3i=0\). For the supersingular comparison use Euler characteristic in row in each residue. This is zero in the two nonzero residues by the signed Jones equality, and every arrow changes row parity.
+
+\textbf{Short residue lemma.} If a nonzero residue is occupied and lies in at most three consecutive slots of that residue, it consists of all three, say \(X,Y,Z\) in order. In that residue both first differentials are already exact. Moreover \[
+ Y=BX\oplus E X,\qquad
+             B\beta_o B:X\overset{\sim}{\longrightarrow} Z .        \tag{1}
+\] In particular \(\dim(X,Y,Z)=(x,2x,x)\), and the rows on \(Y\) are those on \(X\) together with their translates by \(-1\), with the latter alone on \(Z\). The restriction of \(\beta_o\) to \(Y\) is acyclic. By §378 (2) the shifted isomorphism on the ends persists through the \textbf{entire odd Bockstein sequence}. Thus over the integers localized at two, even the odd torsion-pair multiplicities by order and the free ranks at the ends agree with the shift \((7,6)\).
+
+Proof. Permit empty slots at first. Both three-term complexes are exact at the middle, since no later arrow touches it. They have the same two ranks \(p,q\), because \(p+q=\dim Y\) and \[
+                 r=\dim X-p=\dim Z-q
+\] counts the pairs remaining for the long arrow in each comparison. Let \(U=BX\), \(U'=E X\) in \(Y\), and let \(F:U\to Y/U\) be induced by \(\beta_o\) on this subspace. Its degree in \(\delta\) is \(-1\). The projection of \(U'\) is exactly \(\operatorname{im} F\), since \(E=[\beta_o,B]\). Moreover \(U\cap U'=\ker F\). Indeed \(E\) on \(U=\ker(B:Y\to Z)\) is \(B\beta_o\), so its kernel there is \(\ker F\), and \(\ker(E:Y\to Z)=U'\). Write \(s=\operatorname{rank}F\). For \(\mu(V)\) the sum of row indices with multiplicity, we obtain \[
+                           \mu(U')-\mu(U)=-s.
+\] On comparing the kernels out of \(X\) this gives \[
+                \mu(\ker E|_X)-\mu(\ker B|_X)=s-p.
+\] On comparing cokernels at \(Z\) it gives their moment difference \(q-s\) in the same order. The two long arrows, which are isomorphisms between the respective kernels and cokernels, shift rows by \(-1\) for \(E\)'s comparison and \(+1\) for \(B\)'s. Consequently \[
+                        q-s=s-p-2r .
+\] But \(s\le\min(p,q)\). Necessarily \(r=0\) and \(p=q=s\). This proves (1) and acyclicity of the middle for \(\beta_o\), since its map from \(U\) projects isomorphically onto \(Y/U\). The final assertion follows by induction from §378 (2) and the splitting of the finite free integral complex localized at two into singletons and pairs. A pair with differential a unit times \(2^l\) for \(l>0\) accounts for a cancellation on page \(l\), and the surviving dimensions are the free ranks. The argument also excludes any nonempty support in just one or two of the three positions.
+
+\Needspace{90pt}\subsection{2. Fitting the residues around zero}\label{residue-width-fitting-the-residues-around-zero}
+
+Suppose the knot is nontrivial. Then \(b\), the first Bar-Natan differential, is nonzero by \href{https://arxiv.org/html/2612.46750v1\#S2}{Cheng, Theorem 1.2 and §2}, as applied in \hyperref[note-odd-index]{§333 (\S\ref*{note-odd-index})}. Since it raises \(a\) by one, some nonzero residue modulo three is occupied. The index zero is occupied by the Jones equality. We use the operations \(N,W\) of \hyperref[note-opposite-shears]{§334 (\S\ref*{note-opposite-shears})} which preserve row and move two columns left and right respectively, with \(N^2=0\) and \([W,N]=a\bmod 2\).
+
+Assume span at most seven. Each occupied nonzero residue consists of three slots separated by three, by subsection 1. If only one is occupied, mirror to make it residue one. Mirroring negates the grading indices and preserves all the hypotheses. Let \(a,a+3,a+6\) be its indices. At \(a+6\) both \(W\) and \(N\) vanish, by the span on the right and the missing residue two on the left. Thus \([W,N]=a\bmod 2\) forces \(a\) even. The span and the presence of zero imply \(a=-2\). The only potential outside slot apart from indices \(0,3\) would be \(-3\). At \(-3\) both \(W,N\) also vanish, impossible in odd index.
+
+If both residues are occupied their first indices have to be successive, the first in residue one, since two distinct starts can be at distance at most one. Containing index zero leaves starts \(-5,-4\) or \(-2,-1\). Mirror as needed to use the second choice. In either case just treated, label the columns \[
+\begin{array}{c|rrrrrrrr}
+ a&-2&-1&0&1&2&3&4&5\\ \hline
+  &X&X'&P&Y&Y'&Q&Z&Z'.
+\end{array}
+\] In the first case all primed spaces vanish. Use each letter also for its polynomial recording multiplicities by row \(\delta=a-i\), with indeterminate \(t\). By subsection 1, \[
+           Y=(1+t^{-1})X,\quad Z=t^{-1}X
+\] and likewise with primes. By §334 the odd-index complex \[
+                      0\to Z'\xrightarrow N Q\xrightarrow N Y\xrightarrow N X'\to0
+\] is exact, since \(N^2=0\) and \([W,N]=1\) there. Consequently \[
+            Q=Y+Z'-X',\qquad \dim Q=2\dim X=:q>0.                  \tag{2}
+\]
+
+In residue zero each of \(B:P\to Q\) and \(E:P\to Q\) has only one unmatched dimension. Thus \(\dim P=q\pm1\). If \(P\) is larger, the height survivor is in row zero and the elliptic survivor in some row \(j\), so \[
+                   P=Q+1=tQ+t^j .
+\] Consequently \(Q=t^{-q}+\cdots+t^{-1}\). If \(Q\) is larger, the height survivor is in row one and the elliptic survivor in some row \(j\), so \[
+                   Q=P+t=t^{-1}P+t^j .
+\] Consequently \(Q=t+\cdots+t^q\). Indeed the row sums give \(j=-q\) and \(j=q\) respectively, then division by \(1-t\) gives the intervals. Both have even size.
+
+Write \(\beta=\beta_o\). In either case \(\beta\) is acyclic on \(Q\), pairing its consecutive rows in adjacent pairs from the ends. In fact \(B\) identifies every overlapping row between \(P,Q\), since it has full possible rank. The map \(E\) from row \(d\) to row \(d-1\) does likewise where possible. In the case \(P\) is larger, \(E\) on row zero forces \(\beta_P\) to have nonzero arrow from zero to \(-1\). Since \(\beta_P^2=0\), the next \(E\) forces \(\beta_Q\) to be nonzero from \(-1\) to \(-2\). Continue, alternating \(P\) and \(Q\). When \(Q\) is larger start at the bottom. The \(E\) arrow from row two to one forces \(\beta_Q\) to be nonzero there, then the next forces \(\beta_P\) from three to two, and so on.
+
+By \hyperref[note-odd-comparison]{§348.7 (\S\ref*{note-odd-comparison})}, \(N\) commutes with \(\beta\). The exact \(N\) sequence above, together with acyclicity of \(Y\) and \(Q\) for \(\beta\), yields \[
+                       H(X',\beta)\simeq H(Z',\beta)
+\] with row shift \(-2\), by the two connecting maps. But \(B\beta B\) gives this same isomorphism with shift \(-1\) by subsection 1. Finite support forces both homologies zero. Thus \(Z'\) embeds in \(Q\) as an acyclic graded subcomplex, so consists of some collection of \emph{whole} adjacent pairs. There is no freedom to change a line inside a one-dimensional row.
+
+Let \(T\) be the set of the top rows of the pairs of \(Q\), and \(S\subseteq T\) the selected pairs constituting \(Z'\). Equation (2) gives \[
+ X=\frac{Q+(t-1)Z'}{1+t^{-1}}
+    =\sum_{d\in T\setminus S}t^d+\sum_{d\in S}t^{d+1}.
+\] In particular the lowest pair must be selected. To see this, \(Y'\) is \(\beta\)-acyclic, so its rational reduced odd homology vanishes by universal coefficients or by the Bockstein sequence. In the order-four comparison of §354.2 over characteristic zero the only possible partner of \(X\) is \(Y'\), and the unique survivor is in residue zero modulo four by the signed Jones identity. Thus \(X\) also has no rational odd homology. Its binary dimensions must therefore be a sum of adjacent pairs of rows, one pair for each elementary integral \(2\)-primary torsion contribution. If the lowest pair in \(T\) were unselected, its top row in \(X\) would be isolated, since the next possible top is two later. This is impossible.
+
+Now let \(m\) be the bottom row of \(Q\). The lowest pair selected means \(Z'_m\ne0\) and \(Z_m=0\), since the first row of \(X\) is \(m+2\). There is no row below \(m\) in any column, by the displayed formulas for \(P,Q,Y,Z\) and the primed columns. By \hyperref[note-free-corner]{§349.3 (\S\ref*{note-free-corner})} the Bar-Natan arrows have shifts \((1,j)\) in \((i,a)\), \(j\ge1\), with one survivor in height zero. The class at \(Z'_m\) in index five has no incoming first Bar-Natan differential and no later incoming arrow, since those strictly raise row. It cannot leave the final column. It cannot be the survivor either, since \(i=0\) there would require \(m=5\), whereas \(m=-q\) or \(m=1\). This is the contradiction.
+
+If only one residue is present besides zero, \(S\) is empty and the argument already stops at the lowest pair. Alternatively all exponents of \(X\) then have the same parity, immediately impossible by the Jones equality at \(a=-2\). That special case needs no characteristic-zero input.
+
+\Needspace{90pt}\subsection{3. Scope and checks}\label{residue-width-scope-and-checks}
+
+The short residue argument compares the first moments of the images \textbf{of two different maps}, using the position of their intersection. It does not assume the two pairings of generators agree. With four positions, later arrows can touch the two middle groups, so exactness there is no longer automatic. The support bound gives no general upper bound on the width of a Jones-unit knot.
+
+The companion Lean file \textbf{ResidueWidth} verifies the rank and moment arithmetic, the possible start positions, the implication from conflicting shifted isomorphisms to vanishing at the level of dimensions, and the final grading exclusions. The constructions of the comparisons, the passage from the maps to the moment identities, the adjacent-pair argument and the topology are on paper. All checks are internal.

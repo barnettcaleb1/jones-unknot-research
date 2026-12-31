@@ -164,6 +164,18 @@ At arbitrary width, §331.6 counts the plane cancellations crossing each quantum
 
 [§367](sections/binary-spectrum.tex) compares the shifted Gaussian on the last page with binomial functions of nodal levels. Individual ranks and the common kernels of whole families obey weighted bounds.
 
-**Next decision.** What additional constraints come from changing the marking on the elliptic curve? These arguments have not been reviewed externally.
+## A direct comparison on trees
+
+[§368](sections/translated-trees.tex) identifies the nodal lattice groups with BOS cohomology in characteristic two after the specified grading choice. The disk calculation compares ranks and torsion orders.
+
+## A comparison with Floer homology
+
+[§369](sections/plumbing-trees.tex) identifies the smoothing variable with the Floer variable at the level of ungraded modules for tree plumbings. The argument does not assert a general collapse theorem.
+
+## A smoothing formula on trees
+
+[§370](sections/tree-series.tex) gives exchange coefficients as divisor sums. It detects the orders at which entries can change after all possible rescalings on a forest.
+
+**Next decision.** Can one control cancellations by transporting more than the total quantum grading through the two degenerations? These arguments have not been reviewed externally.
 
 [Past decisions and their stopping conditions](CHECKPOINT-HISTORY.md) · [Review guide](REVIEW.md) · [Corrections](CORRECTIONS.md)

@@ -1,0 +1,63 @@
+\papersection{BOS cohomology and plumbing trees}{BOS cohomology and plumbing trees}{plumbing-trees}
+We can compare two sides of a proposed spectral sequence without constructing the sequence. The geometric object on a nodal cubic admits two different calculations. The first uses spanning trees of a diagram. The second computes a lattice homology. When the surgery presentation is a plumbing tree the latter can be identified by a theorem of Zemke.
+
+\textbf{Proposed theorem.} Suppose a connected knot diagram has a choice of checkerboard coloring and root for which deleting that vertex and its incident edges from the black graph leaves a tree. Use a loopless presentation, counting actual edges, with one signed band for each edge of the remaining tree. Signs are unrestricted and any number of bands to the root are allowed. Include a single remaining vertex as a tree. Then in characteristic two \[
+ \dim H_{\rm BOS}(K)
+   = \sum_j\dim H^j_{\rm node}(K)
+   = \dim_{\mathbb F_2}\widehat{HF}(\Sigma_2(K);\mathbb F_2).           \tag{1}
+\] Use generic coefficients on the left and the split node in the middle. Moreover the cohomology of the transverse smoothing in \hyperref[note-nodal-smoothing]{§359 (\S\ref*{note-nodal-smoothing})}, taken in total, is isomorphic to completed \(HF^-\) of the cover oriented by the surgery matrix below, as an ungraded power series module with \(q=U\). Use the binary field, or extend completed coefficients after taking homology. This asserts existence of a module isomorphism, with no prescribed action of the deck transformation.
+
+\href{https://nyjm.albany.edu/j/2016/22-17v.pdf\#page=2}{Elmanto and Kriz, pp.~364--366} discuss possible collapse of a twisted spectral sequence with BOS cohomology on its third page. Equality (1) forces collapse for any such sequence with these endpoint dimensions on the indicated presentations. We use their statement to explain the question only. Our proof uses neither the existence of that sequence nor functoriality of its differentials. No general collapse assertion follows.
+
+\Needspace{90pt}\subsection{1. The subdivision}\label{plumbing-trees-the-subdivision}
+
+Take the rooted coordinates of \hyperref[note-nodal-lattice]{§358 (\S\ref*{note-nodal-lattice})}, so \(N=\mathbb Z^r\). Write \(D=2m-\kappa\), with \(m\) a representative modulo \(Q\mathbb Z^r\). For a cell \(\sigma\) use \[
+   f(v)=\tfrac12(v^tQv+D^tv),\qquad
+   \mu(\sigma)=\min_{v\ \text{corner of }\sigma} f(v).
+\] Both functions are integral on their indexing sets since \(\kappa\equiv\operatorname{diag}Q\) modulo two. The boundary to a facet \(\eta\) has coefficient \(U^{\mu(\eta)-\mu(\sigma)}\). Initially use finite support modulo each power of \(U\). We compare two cell structures, the unit cubes and their triangulation into chains of corners in coordinate order. The geometric calculation gives the latter.
+
+On a closed cubical face take either the cubical or the triangulated subcomplex above a cutoff, keeping cells all of whose vertices qualify. If nonempty this subcomplex is contractible. In fact write its corner function as a constant plus \[
+       \sum_i b_i x_i+\sum_{i<j}Q_{ij}x_ix_j,\qquad x_i\in\{0,1\}.
+\] All \(b_i\) are integers and the interaction graph is a forest. Choose a leaf, allowing an isolated vertex. Its increment takes at most two consecutive integer values, so there is a choice of that bit weakly improving every corner. Project to this face. On cubes the whole prism from any qualifying cell to the projected cell qualifies. On the triangulation the map on the poset of allowed corners is order preserving and pointwise comparable with the identity. The prism of a chain can be triangulated using original vertices first and projected ones last for an increasing projection, in reverse order for a decreasing one. Thus in each case we have a deformation retraction, and successive projections prove the assertion.
+
+The ordinary subdivision map preserves all cutoffs. For a reverse map of chains assign to each simplex the cubical subcomplex of its smallest containing cubical face above the minimum of the simplex. These carriers are nested under face inclusions and are nonempty and contractible. Choose an image vertex and then extend inductively, filling the image of each boundary inside the carrier, using reduced chains in dimension zero. The same induction constructs homotopies between two augmentation-preserving maps carried this way, by filling the difference corrected by the homotopy on the boundary. Thus the composites are homotopic to the identities. On simplices use the analogous triangulated carriers, and on cubes use each original cube. All maps and homotopies preserve every cutoff and have uniformly bounded displacement.
+
+Any matrix entry from \(\sigma\) to \(\eta\) in these constructions can now be multiplied by \(U^{\mu(\eta)-\mu(\sigma)}\). The exponents are nonnegative and telescope under composition. This gives the comparison for the weighted differential including every truncation and the completion. All constructions are local, so each output uses only finitely many inputs.
+
+\Needspace{90pt}\subsection{2. The support issue at infinity}\label{plumbing-trees-the-support-issue-at-infinity}
+
+Completed plumbing homology uses an unrestricted product. Finite support modulo \(U^a\) is a real restriction on that product. We prove the inclusion is a quasi-isomorphism on cubical chains for every nonsingular \(Q\), even when the function has unbounded level sets.
+
+For a signed coordinate vector \(e\) in direction \(i\) define \[
+       D_e(v)= f(v+e)-f(v),\qquad B_i=\sum_j|Q_{ij}|.
+\] This affine function has oscillation at most \(B_i\) on a unit cube. Mark a vertex when \(D_e(v)>B_i\). If a cell has one marked vertex, translation by \(e\) strictly improves all its vertices.
+
+On ordinary chains take the cubical prism homotopy to translation, keeping its value on a cell only when that cell has a marked vertex, and setting it to zero otherwise. Explicitly the prism is the unit sweep of a cell perpendicular to \(e\), and is zero if direction \(i\) already belongs to the cell. Without the cutoff this satisfies the translation homotopy formula, since side faces cancel, and on a cell parallel to \(e\) the two perpendicular facets sweep out that cell and its translate. The truncated prism \(H\) preserves the filtration since the corners of a nonzero sweep are original or improved. The map \[
+                      T_e=1+\partial H+H\partial
+\] is homotopic to the identity. On a cell with every vertex marked it equals translation, since the prism was kept also on every face. After weighting all matrices as in subsection 1, its value there is divisible by \(U\).
+
+Compose these maps once in all \(2r\) directions. Outside a bounded set the resulting map has every entry divisible by \(U\) on the given source cell. Indeed choose a corner \(v\) and an index maximizing \(|(Qv)_i|\), with sign making the corresponding \(D_e(v)\) large positive. The maximum grows to infinity by nonsingularity. In this round all intermediate corners have bounded displacement from \(v\), so every remaining cell is entirely marked when that direction is reached. For \(a\) rounds take a larger bounded set to ensure this at each round. Thus modulo \(U^a\) the iterated map has finite image support and is homotopic to the identity on both the sum and product. On their quotient the identity is null-homotopic.
+
+Pass to the inverse limit of the comparison cones. They are acyclic at every level and transition maps are surjective termwise. To fill compatibly, correct a trial filling at the next level by a boundary lifting the difference of fillings at the previous level. That difference is a cycle and hence a boundary there. This proves the comparison over the complete ring.
+
+\Needspace{90pt}\subsection{3. From cells to the surgery diagram}\label{plumbing-trees-from-cells-to-the-surgery-diagram}
+
+Change signs of the individual coordinate axes so that all tree intersections are \(+1\), transforming \(D\) at the same time. Choose signs recursively out from one vertex. This preserves unit cubes, which explains the order of our comparisons. For a cube with lower corner \(n\) and free set \(E\) put \(D_n=D+2Qn\). This labels the cubes over all the summands by exactly the pairs \([D_n,E]\) of a characteristic covector and subset. Indeed \(D\) represents each characteristic class modulo \(2Q\) once and \(Q\) is nonsingular. For \(I\subset E\), \[
+      2(f(n+\mathbf1_I)-f(n))=D_n^t\mathbf1_I+\mathbf1_I^tQ\mathbf1_I .
+\] Consequently \(\mu=f(n)+g([D_n,E])\) in \href{https://arxiv.org/pdf/1206.1654\#page=5}{Ozsváth, Stipsicz and Szabó, §3, (3.1)--(3.3)}. Forbidding or requiring the \(i\) step gives respectively \(f(n)+A_i\) and \(f(n)+B_i\) in that notation. The second lower corner changes the covector by \(2Qe_i\). These are precisely both exponents and labels of the completed lattice differential. The product convention agrees with \href{https://arxiv.org/pdf/2111.14962\#page=9}{Zemke, §2.3, (2.3)}.
+
+For the topology use the surgery diagram of Ozsváth and Szabó described in \href{https://arxiv.org/pdf/0805.1381\#page=7}{Greene, §3.1}. Each retained vertex has an unknot with the Goeritz diagonal framing, including the contribution of the deleted vertex, and each retained edge supplies its signed clasp. The matrix is \(Q\) up to global choice of sign. Indeed the choice between the two edge types changes both the Goeritz incidence and our smoothing sign, and a simultaneous reversal mirrors the surgery diagram. Take the orientation with matrix \(Q\). A leaf circle clasps just its neighbor once, and can be shrunk along its single band to a framed meridian. Removing leaves displays the iterated plumbing construction, with the preceding coordinate choices just orienting the circles.
+
+Now \href{https://arxiv.org/pdf/2111.14962\#page=2}{Zemke, Theorem 1.1} identifies completed lattice homology of a plumbing tree with completed minus Floer homology over \(\mathbb F_2[[U]]\). No sign condition on the diagonal is needed. This proves the module assertion. The comparison was made over the binary field, avoiding any interchange of tensor product with an infinite product. Completed extension on the finite geometric model follows from the finite free presentation and compatibility of the truncations.
+
+\Needspace{90pt}\subsection{4. What the node measures}\label{plumbing-trees-what-the-node-measures}
+
+For a completed chain complex with injective multiplication by \(U\) on terms and total homology \(H\) of free rank \(b\) and finite elementary lengths \(l_i\), the dimension of total homology modulo \(U^a\) on \textbf{chains} is \[
+                  ab+2\sum_i\min(a,l_i).                             \tag{2}
+\] Indeed the exact sequence for \(U^a\) gives the cokernel and shifted kernel on \(H\). The first differences of (2) recover the rank eventually and their successive drops recover twice the multiplicity of each finite length. Finite generation follows on the geometric side from §359. For \(a=1\) this gives the nodal rank. In the completed minus Floer complex the same reduction gives the hat complex. In the notation of \href{https://arxiv.org/pdf/math/0101206\#page=35}{Ozsváth and Szabó, §4, Lemma 4.4 and following text} the remaining level \(-1\) maps to level zero by shifting the index by one, with only disks of basepoint multiplicity zero retained. Completion does not change this quotient, and completion of homology agrees with homology of the completion by flatness over the polynomial ring for this finite free model.
+
+All the spin-c structures in question are torsion since the matrix is nonsingular. Orientation reversal preserves the hat rank by \href{https://arxiv.org/pdf/math/0105202\#page=9}{Ozsváth and Szabó, Proposition 2.5} and duality over a field. Finally \hyperref[note-translated-trees]{§368 (\S\ref*{note-translated-trees})} supplies the BOS equality in (1).
+
+The hypothesis concerns the actual bands. A tree of net linking numbers obtained by summing multiple signed clasps does not justify the surgery-link argument. More generally §358 gives an explicit obstruction to replacing the simplicial filtration by the cubical one. Nor does (1) identify coherent degree with absolute Maslov grading, or deduce unknot detection from Floer rank one.
+
+\textbf{Verification.} PlumbingTrees.lean checks the leaf projection, marking and minimum inequalities, weight arithmetic, change of characteristic label in the quadratic formula and the single-length recovery rules. The comparisons of chain complexes, topology, geometric inputs and use of Floer theorems are paper arguments. All checks to date are internal.

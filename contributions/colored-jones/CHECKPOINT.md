@@ -212,6 +212,14 @@ At arbitrary width, §331.6 counts the plane cancellations crossing each quantum
 
 [§379](sections/residue-width.tex) compares the kernels and cokernels of the elliptic and height differentials. Their first moments force exactness and an isomorphism of the outer groups through all odd Bocksteins in a short nonzero residue. A proposed corollary rules out a nontrivial Jones-unit knot of half-quantum span at most seven.
 
-**Next decision.** At larger span the middle columns can meet later arrows. Study those arrows in the shared polynomial family and the compatibility of the two reductions at its origin. These arguments have not been reviewed externally.
+## Lifting the plane
+
+[§380](sections/plane-lift.tex) gives a method of preserving the special fiber while lifting both the differential and its homology. Under a separate signed lifting hypothesis the odd Bockstein comparison acquires a representative commuting on chains.
+
+## The two charts of the comparison
+
+[§381](sections/signed-period.tex) gives a signed lift and a filtered basis on the height chart using only even powers of its variable. On homology a connection with square zero acts on the entire plane. The five-generator formal example explains why the chain statement must distinguish charts.
+
+**Next decision.** Use the homology module at the origin to recover what the two individual comparisons lose. Test which structures a filtered comparison with the prescribed special fiber cannot realize. These arguments have not been reviewed externally.
 
 [Past decisions and their stopping conditions](CHECKPOINT-HISTORY.md) · [Review guide](REVIEW.md) · [Corrections](CORRECTIONS.md)

@@ -1,0 +1,85 @@
+\papersection{All scalar deformations on the binary trees}{All scalar deformations on the binary trees}{binary-fay}
+Consider the completed polynomial lattice of \hyperref[note-tree-lattices]{§346 (\S\ref*{note-tree-lattices})}, with a scalar term on every allowed exchange from a tree \(S\) to a tree \(S'\). Can higher terms in a common function of the additive bond and circuit weights change this differential? We give a proposed classification including coefficients with nilpotents. It implies a linear conjugacy result on the lattice. The reconstruction in \hyperref[note-fay-curve]{§374 (\S\ref*{note-fay-curve})} makes a coefficient-by-coefficient classification unnecessary.
+
+\Needspace{90pt}\subsection{1. Classification}\label{binary-fay-classification}
+
+Let \(A\) be any commutative \(\mathbb F_2\)-algebra. Suppose \[
+ \begin{aligned}
+ K(b,x)&=1/b+1/x+\sum_{i,j\ge0}a_{ij}b^ix^j,\\
+ K(b,x)K(c,x+y)&+K(b,y)K(b+c,x+y)+K(c,y)K(b+c,x)=0 .
+ \end{aligned}                                                       \tag{1}
+\] The equation is a formal identity after clearing poles. Every nonzero binary linear form is regular in this ring in the sense of being a non-zero-divisor, by a linear change of variables. So is every series starting with a product of such forms.
+
+Write \(P(b,x)=1/b+1/x\), \(\kappa=a_{10}\) and \[
+       g_\kappa(u)=1/u+\sum_{j\ge1}
+                  \kappa^{2^{j-1}}u^{2^j-1},\qquad
+       P_\kappa(b,x)=g_\kappa(b)+g_\kappa(x).
+\] Then all solutions have the form \[
+            K(b,x)=\chi(b,x)P_\kappa(f(b),g(x)),                     \tag{2}
+\] where \(f,g\) are strict additive series and \(\chi\) is a formal bicharacter of the additive law. Strict means linear coefficient one. Such substitutions have additive inverses for composition. We regard substitution and multiplication by a bicharacter as changes of frame. The precise invariant of the resulting equivalence is \[
+                   [\kappa]\in A/(A^2+\{\epsilon:\epsilon^2=0\}),    \tag{3}
+\] an additive quotient, with \(A^2\) the image of Frobenius.
+
+Over the free extension \(A[r]/(r^2-\kappa)\) the kernel is equivalent to \(P\). Indeed for \(f_r(u)=\sum_{j\ge0} r^{2^j-1}u^{2^j}\) one has \(f_r=u+r f_r^2\), so \(1/f_r=g_\kappa+r\). Thus \(P_\kappa=P(f_r,f_r)\) in the sense of substituting in both slots. The two constants cancel. This also proves (1) for \(P_\kappa\) by injectivity, since \(P\) satisfies (1) by expansion. All expressions (2) solve the equation, since the three products of bicharacters in it agree. The square root can matter over the original base, for example \(\kappa=u\) in \(A=\mathbb F_2[u]\).
+
+\Needspace{90pt}\subsection{2. A cubic over the original ring}\label{binary-fay-a-cubic-over-the-original-ring}
+
+Normalize the zero graph to \(x=b\) by the second-slot substitution of §374. That proof works over \(A\) since the substitutions require cancellation only of series starting with products of binary linear forms. This preserves \(\kappa\). Vanishing on the diagonal now gives \(a_{00}=0\) and \(a_{01}=a_{10}=\kappa\). Put \[
+ \psi(y)=[b^0]K(b,y)=y^{-1}+\kappa y+\lambda y^2+\cdots,
+ \qquad X=[t]\psi(y+t),\qquad Y=[t^2]\psi(y+t).
+\] Products with zero sum still lie in the spans (4) of §374. In that proof first invert the nonempty partial sums and the individual parameters, all regular. The triangular elimination uses only unit pivots. All parameter denominators disappear before the final specialization. The exact-pole elements can be taken with unit leading coefficient by choosing a monomial of coefficient one in the product of the linear parameters including their dependent sum. Thus the bases and the unique cubic relation work over \(A\).
+
+The two-factor product \(K(b,y)^2\) lies in the span of \(1,X\), with coefficient one on \(X\) by the pole in \(y\). Its constant coefficient in \(b\) implies \(\psi^2=X+\kappa\) by comparison at \(y^0\). Hence \(X'=0\), with prime denoting ordinary derivative, while \(Y'\) is invertible in \(A((y))\) because \(Y\) starts with \(y^{-3}\). Differentiating the cubic kills its two terms linear in \(Y\) exactly as in §374. Write \(U=\psi^2\) and express \(Y^2\) as a monic cubic in \(U\). Comparison at \(y^{-4},y^{-2},y^0\) gives \[
+             Y^2=U^3+\kappa^2 U=X^2(X+\kappa).                       \tag{4}
+\] Indeed \(U=y^{-2}+\kappa^2 y^2+\lambda^2y^4+\cdots\) and \(Y=y^{-3}+\lambda+\cdots\). The constant terms of \(U^3\) and \(Y^2\) are both \(\lambda^2\). This is an identity over the given ring, including its nilpotents.
+
+\Needspace{90pt}\subsection{3. Read the additive coordinate off the line}\label{binary-fay-read-the-additive-coordinate-off-the-line}
+
+Put \(r=Y/X\) in \(A((y))\). Then \[
+         r^2=X+\kappa,\quad X=r^2+\kappa,\quad Y=r^3+\kappa r.
+\] Take independent \(a,b\), and \(c=a+b\). Use subscripts for evaluations of \(r\) at these parameters. The product \(K(a,y)K(b,y)K(c,y)\) is in the span of \(1,X,Y\) with coefficient one on \(Y\). Work with \(a,b,c\) inverted. Its vanishing on the three sections gives a monic polynomial \[
+                T^3+dT^2+\kappa T+e
+\] with roots \(r_a,r_b,r_c\). Here the substitutions are made after multiplying by \(y^3\) and the parameter denominators. The differences of the roots are units in the localized ring. For example \(ab(r_a+r_b)\) is \(a+b\) times a unit by formal division and its linear term. Thus ordinary monic division gives the product of the three linear factors, and \[
+            r_a r_b+r_b r_c+r_c r_a=\kappa .                          \tag{5}
+\] Conversely the triple product of the kernels \(r(a)+r(y)\) equals this same cubic evaluated at \(r(y)\).
+
+Now put \(w(y)=r/(r^2+\kappa)\), a strict parameter. Equation (5) implies \(w(a+b)=w(a)+w(b)\), by using \[
+            r_c=(r_a r_b+\kappa)/(r_a+r_b)
+\] and clearing denominators. Therefore \(r=g_\kappa(w)\). Indeed \(r=1/w+\kappa/r\) has a unique Laurent solution starting with \(1/w\), since the difference of two solutions is killed by a unit. Substitution of the series for \(g_\kappa\) verifies this equation by squaring.
+
+The quotient of \(K\) by \(r(a)+r(y)\) is a regular unit since both have the same simple zero and cleared poles. The equality of triple products gives multiplicativity in the first argument. Identity (2) of §374 gives it in the second argument as well. All eliminations use regular factors as above, including the leading transverse derivative at the simple zero. Undoing the first change of the second variable proves (2).
+
+A strict additive series in characteristic two has only powers of two as exponents. For any other positive degree the mixed binomial coefficient at the lowest nonzero binary digit is one in the field of two elements, as follows by expanding the product over the digits. Thus under the first-slot substitution \(\kappa\) changes by the square of the coefficient at degree two. Multiplication by a bicharacter changes it by the coefficient of \(bx\), which has square zero since \(\chi^2=1\). Both changes are attained, by \(b\mapsto b+s b^2\) and by \(1+\epsilon bx\) respectively. Formula (2) then proves both directions of (3).
+
+\Needspace{90pt}\subsection{4. The effect on knot trees}\label{binary-fay-the-effect-on-knot-trees}
+
+Let \(C,L\) be the complementary cut and flow spaces over \(\mathbb F_2\) and \(\lambda_b\) the linear form of an edge vector \(b\) as in §346. Take the completed tree modules over \(A[[z_j:j\in E]]\) with their specified rational embedding. Replace the entry for the exchange \(S'=S-e+g\) by \(K(\lambda_b,\lambda_x)\), with \(b\) the fundamental bond of \(e\) and \(x\) the circuit of \(g\) at \(S\). Call this matrix \(D_K\) and the original one \(D_P\).
+
+\textbf{Consequence.} The changed matrix preserves the completed modules and gives a differential linearly conjugate to \(D_P\) over the original base. The comparison can be taken to preserve the levels. It need not preserve the individual rational lines, both activity gradings, or the derivative operation of §372.
+
+First pass to the free extension in subsection 1. Write the solution as \(\chi P(f,g)\), absorbing the additional substitutions. Apply \(f\) in each cut coordinate and \(g\) in each flow coordinate to give a ring automorphism \(\sigma\). By additivity, every form in the indicated spaces transforms by the same one-variable rule. Every row divisor of §346 is therefore preserved up to a unit.
+
+For a tree \(S\) let \(p_S\) be projection from the whole binary edge space to \(L\) along the coordinate subspace on \(S\). For our exchange \[
+        p_{S'}+p_S=x\otimes b,\qquad
+                  v\longmapsto(b\cdot v)x .                          \tag{6}
+\] Indeed the sum is a flow supported on \(S+g\), hence a multiple of \(x\). Its coordinate at \(e\) is \(v_e+(p_Sv)_e=b\cdot v\), by orthogonality to \(b\) and agreement with \(v\) off \(S\). Also \(p_S+p_{S_0}\in L\otimes C\) for any fixed tree \(S_0\) since the two projections agree on \(L\).
+
+The rule \(x\otimes b\mapsto\chi(\lambda_b,\lambda_x)\) extends to a group homomorphism on this tensor product by biadditivity and squaring to one. Let \(d_S\) be its value on \(p_S+p_{S_0}\). Equation (6) says that the ratio \(d_{S'}/d_S\) is exactly the bicharacter at the exchange. Thus \(\Phi=\operatorname{diag}(d_S)\sigma\) obeys \(D_K\Phi=\Phi D_P\). This computation works also between any two trees in the same row, independently of their signing. The factors agree modulo the corresponding row form because one argument vanishes there. This preserves both the regular sum condition and the common residue condition, as does the inverse.
+
+To justify the row test over \(A\), clear the product of all distinct row forms. Over the original field the resulting numerators satisfy homogeneous linear conditions. Regular entries require divisibility by the form, regular sums zero modulo the form require divisibility of the numerator sum by its square, and common residues require divisibility of differences by the form. All other factors are relatively prime to that form over the field. Extend each homogeneous degree from the field to \(A\) and take the product of the degrees, using the finite homogeneous free frame of §346. These are exactly the same conditions on the completed module with denominators cleared, without a factorization assumption on \(A\).
+
+\Needspace{90pt}\subsection{5. Descent}\label{binary-fay-descent}
+
+Write \(B\) for the linear part of \(\Phi\) in such a frame, so \[
+                         D_K B=B\,\sigma(D_P).
+\] This proves regularity of \(D_K\) first over the extension, then over the original ring by projection onto the coefficient of one in the basis \(1,r\). Its original rational entries and the lattice are defined over \(A\), and the denominators are regular.
+
+The constant matrix \(B(0)\) is unitriangular in a height ordering within each level. Indeed a frame vector of height \(i\) at a level whose tree vectors have height \(i_d\) has coordinate entries of homogeneous degree \(i-i_d\). A strict substitution and multiplication by the \(d_S\) change it only in higher degrees, as is also seen by clearing the common product of row forms. Thus a nonidentity term surviving at zero can land only at strictly larger height. No equality \(B(0)=1\) is assumed.
+
+At parameter \(h=0\) the comparison in \hyperref[note-color-splitting]{§373, subsection 3 (\S\ref*{note-color-splitting})}, before removal of any pairs, gives \[
+        W(0)=1,\qquad D_P W=W D_P(0).
+\] It is the inclusion from the constant transfer, followed by the switching product and the projection to the dotted transfer with the same initial contractions. It preserves levels and is invertible over the completed ring. Hence \(T=B\sigma(W)W^{-1}\) satisfies \(D_K T=T D_P\). Project the entries to the coefficient of one. Both differentials descend, so the projected matrix is still an intertwiner and its constant term is still unitriangular. This proves the linear conjugacy.
+
+The result concerns a single formal identity for all independent arguments. It does not rule out varying the group law, keeping the full rational embedding as extra data, or adding higher maps depending on the configuration outside an exchange. The cohomology of these uniform changes of the additive rule alone supplies no new test of exactness in §371.
+
+\textbf{Verification.} BinaryFay.lean checks the cubic factorization, the factor and chord identities, the cleared parameter formula, uniqueness algebra for the inverse series and the composition of intertwiners. Scalar extension, the row conditions, formal substitutions and the comparison of the completed complexes are paper arguments.

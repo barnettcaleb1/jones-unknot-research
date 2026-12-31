@@ -1,0 +1,105 @@
+\papersection{Recovering a cubic from the exchange law}{Recovering a cubic from the exchange law}{fay-curve}
+Can one change the weights on the knot trees of \hyperref[note-translated-trees]{§368 (\S\ref*{note-translated-trees})} and get a different geometry? Here is a restriction in the reverse direction from \hyperref[note-tree-series]{§370 (\S\ref*{note-tree-series})}. A single local cancellation law already reconstructs an integral plane cubic, including its formal addition. In positive characteristic the possibility of choosing scalar weights has a further obstruction.
+
+Our input is a version of the Fay identity. For comparison see \href{https://arxiv.org/pdf/1806.04948\#page=2}{Matthes, Theorem 1.3 and Proposition 2.3} for the complex additive classification and the Kronecker identity. Here the field is arbitrary, the two formal groups may initially differ, and the residues are fixed. We recover the cubic from a filtered algebra of products. The proof uses no logarithm of a formal group and no division by factorials.
+
+\Needspace{90pt}\subsection{1. The assertion and the small diagram}\label{fay-curve-the-assertion-and-the-small-diagram}
+
+Take one-dimensional commutative formal group laws \(F,G\) over a field \(k\). Use \(+\) and \(-\) for the indicated group operations in arguments of functions, and ordinary field operations for values. Suppose \[
+ \begin{aligned}
+ K(a,x)&=1/a+1/x+R(a,x),\qquad R\in k[[a,x]],\\
+ K(a,x)K(b,y)&=K(a+b,x)K(b,y-x)\\
+              &\quad+K(a+b,y)K(a,x-y).
+ \end{aligned}                                                       \tag{1}
+\] The first slot uses \(F\), the second \(G\). Clear all poles to interpret identities. The following is a proposed reconstruction theorem.
+
+\begin{itemize}
+\tightlist
+\item
+  The zero of \(K\) canonically identifies the two laws by a strict isomorphism, meaning one with linear term the identity.
+\item
+  After this change there is a canonically embedded filtered algebra in \(k((y))\). It consists of the functions on an integral Weierstrass cubic regular off its smooth point at infinity, filtered by pole order there. The coordinate \(y\) parametrizes the completion at that point and the given formal law is its chord law.
+\item
+  Given this embedded algebra and the identification, the only freedom in \(K\) is multiplication by a formal bicharacter. This freedom vanishes over fields of positive characteristic.
+\item
+  In characteristic \(p>0\), if multiplication by \(p\) in \(F\) vanishes through degree \(p\), the reconstructed cubic must be singular. In particular there is no such scalar description of a smooth supersingular cubic.
+\end{itemize}
+
+Only the necessity and uniqueness assertions above are intended. We do not assume that a line-valued exchange admits a scalar expression of this form.
+
+In the binary additive tree problem the law is forced on a diagram with four edges. Take a plane triangle with one edge doubled. In vertex coordinates its reduced incidence columns can be written \[
+          j=(1,0),\quad k=(0,1),\quad l=(1,0),\quad m=(1,1).
+\] Take \(j,k\) in the removable set and \(l,m\) in the addable set. There are five spanning trees. Thus the signed tree count is odd, and the medial diagram is a knot by the determinant parity test. Write \(a,b\) for the two independent vertex twists, \(x,z\) for the discrepancies of \(l,m\) at the starting tree. Independent edge shifts allow these choices. The possible two-step exchanges from \(jk\) to \(lm\) have argument pairs \[
+ \begin{array}{c|cc}
+ \text{middle tree}&\text{first}&\text{second}\\\hline
+ kl &(a,x)&(b,x+z)\\
+ km &(a,z)&(a+b,x+z)\\
+ jm &(b,z)&(a+b,x).
+ \end{array}
+\] Indeed adding \(m\) first changes the dropped coordinate by \(z\), while retaining \(m\) and dropping the remaining old edge disconnects both nonroot vertices together. With \(y=x+z\), the square of the proposed differential at these two trees is precisely (1) moved to one side. This argument concerns a uniform scalar rule depending just on those arguments, in these frames. It gives no requirement that arbitrary diagram-dependent frames obey (1) for other laws.
+
+\Needspace{90pt}\subsection{2. Locate the zero}\label{fay-curve-locate-the-zero}
+
+The series \(axK(a,x)\) has linear part \(a+x\). It is a unit times \(x-Z(a)\) for a unique \(Z(a)=-a+O(a^2)\), by successive solution and division. Set \(x=Z(a+b)\) and \(y=Z(b)\) in (1). The remaining factor \(K(a+b,Z(b))\) is nonzero since its cleared numerator starts with \(a\). Hence \[
+                   Z(a+b)-Z(b)=Z(a).
+\] Substitutions here are in the fraction field of \(k[[a,b]]\) and each denominator has nonzero linear part. In the second slot substitute \(\sigma(x)\) for \(x\), where \(\sigma=-_G Z\). This is the asserted isomorphism, preserves the residues, and makes \(Z(a)=-_F a\). We retain the name \(K\).
+
+We record an additional identity. Setting \(x=-a\) gives \[
+ K(a+b,-a) K(b,y+a)=-K(a+b,y)K(a,-a-y).
+\] At \(b=0\) the left product has a finite nonzero limit \(D(a)\) independent of \(y\), by the simple zero of its first factor and the residue of the second. Thus \(-K(a,y)K(a,-a-y)=D(a)\). Similarly the limit at \(y=0\) on the right is independent of \(b\) and is \(D(a)\) by this last identity. Therefore \(K(a+b,-a)K(b,a)=D(a)\). Eliminating it gives \[
+                  K(a,y)K(b,y+a)=K(a+b,y)K(b,a).                    \tag{2}
+\]
+
+\Needspace{90pt}\subsection{3. A multiplication formula and the missing pole}\label{fay-curve-a-multiplication-formula-and-the-missing-pole}
+
+Let \(K_i(a,y)=[t^i]K(a,y+t)\) for \(i\ge0\), expanding in the ordinary coordinate \(t\) and translating by the group law. Define \[
+ \psi(y)=[a^0]K(a,y),\qquad \psi_i(y)=[t^i]\psi(y+t).
+\] The pole of \(K_i\) in \(y\) has exact order \(i+1\) with coefficient \((-1)^i\). Indeed expand the reciprocal of \(y+(F(y,t)-y)\) geometrically. To attain this pole at order \(t^i\) one must use the linear term in \(t\) exactly \(i\) times, and its coefficient at \(y=0\) is one. The same argument applies to \(\psi_i\). For \(i>0\) the \(K_i\) are regular in \(a\) and specialize to \(\psi_i\) at \(a=0\).
+
+For \(d\ge1\) let \(B_d\) be the \(k\)-span of the parameter coefficients in the product \[
+ \prod_{j=1}^d S(a_j,y),\qquad S(a,y)=aK(a,y),
+ \qquad a_d=-_F\sum_{j<d}a_j .                                      \tag{3}
+\] The first \(d-1\) parameters are independent. Each coefficient is in \(y^{-d}k[[y]]\). We have \(B_1=k\), \(B_d\subset B_{d+1}\) by setting a parameter to zero, and \(B_dB_e\subset B_{d+e}\) by imposing separate zero sums in the two blocks. All substitutions have zero constant term so that each coefficient uses finitely many others.
+
+\textbf{Claim.} \[
+             B_d=\langle 1,\psi_1,\ldots,\psi_{d-1}\rangle_k.        \tag{4}
+\] In particular, no element has a single pole of order one. First keep all the parameters independent and put \(w=\sum_F a_j\). Over the fraction field of their power series ring the product lies in the span of \(K_i(w,y)\) for \(0\le i<d\). For the induction, use (1) at arguments \(y+t,y\) and extract \(t^i\). With \(u_j(b)=[t^j]K(b,-_F t)\) and \(v_i(a)=[t^i]K(a,t)\) one gets \[
+ \begin{aligned}
+ K_i(a,y)K(b,y)
+ &= -K_{i+1}(a+b,y)+v_i(a)K_0(a+b,y)\\
+ &\quad+\sum_{j=0}^i u_{i-j}(b)K_j(a+b,y).
+ \end{aligned}                                                       \tag{5}
+\] The minus sign is the residue of \(K(b,-_F t)\). This proves the span assertion without a distinct-point limit.
+
+Write the product as \(\sum_{i<d} r_i K_i(w,y)\). All \(r_i\) lie in \(k[[a_1,\ldots,a_d]]\). Solve for them from the coefficients of \(y^{-d},\ldots,y^{-1}\) in that order, using the unit diagonal just computed. In the constant coefficient of \(y\) the only possible parameter pole is \(r_0/w\). Hence \(r_0\) is divisible by \(w\). Since \(w K_0(w,y)\) specializes to \(1\) and \(w\) can replace the last parameter, setting \(w=0\) proves containment in (4).
+
+Conversely the leading pole coefficient of (3) is \(\prod_j a_j\) for \(d\ge2\). It is nonzero since the dependent parameter has nonzero linear part. Taking a nonzero coefficient produces a function of exact pole order \(d\). Together with nesting and the constant this proves equality. The proof works even when the field is finite.
+
+\Needspace{90pt}\subsection{4. Reconstructing the curve}\label{fay-curve-reconstructing-the-curve}
+
+Set \(X=-\psi_1\), \(Y=-\psi_2\). The leading terms are \(y^{-2},-y^{-3}\). In \(B_d\) use \(1\) and the monomials \(X^j\) for \(j\ge1\) and \(X^jY\) for \(j\ge0\) with pole order at most \(d\). Their distinct orders exhaust (4), so they form a basis. Expressing \(Y^2-X^3\) in \(B_5\) gives \[
+            Y^2+c_1XY+c_3Y=X^3+c_2X^2+c_4X+c_6.                   \tag{6}
+\] This is the only relation, by monic division in \(Y\) and basis independence. Consequently \(B=\bigcup B_d\) is the affine coordinate ring of this cubic. It stays a domain over the algebraic closure by the same pole argument. The projective closure adds just \(O=[0:1:0]\), smooth by the derivative in the homogenizing variable. In the chart there, \(-X/Y=y+O(y^2)\) is a uniformizer. Thus the completion is parametrized by our original \(y\). The filtration really is by pole order, even on a singular cubic, since regular functions on the affine part mean elements of its coordinate ring.
+
+Write \(P(y)\) for the resulting formal point, in homogeneous coordinates regular at \(0\). For \(d=3\) the product (3) is a line section \(r+sX+tY\) with \(t\ne0\) over the generic parameter field. It vanishes at \[
+                       P(-a),\quad P(-b),\quad P(a+b).              \tag{7}
+\] Indeed multiply by \(y^3\) before the substitutions, so the evaluations take place in a power series ring. These are distinct smooth points for independent parameters. The collinearity determinant, in regular homogeneous coordinates, is identically zero. Setting \(b=0\) shows that \(P(-a)\) is the chord inverse of \(P(a)\) if they are generically distinct. If \(-_F a=a\) identically, use the two-factor product (3) instead. Its line is vertical and has a double zero at \(P(a)\) since both slots coincide. To see the multiplicity, translate \(y\) to \(a+t\) after clearing \(y^2\), and use the two vanishing factors. Thus chord inversion again agrees. Now (7) identifies addition with taking the chord and inverting its third intersection. This argument identifies the rational formula on generic formal arguments, and the given formal sum extends it across the coincident arguments. It requires no smoothness at other points of the cubic.
+
+\Needspace{90pt}\subsection{\texorpdfstring{5. Uniqueness and the obstruction at \(p\)}{5. Uniqueness and the obstruction at p}}\label{fay-curve-uniqueness-and-the-obstruction-at-p}
+
+For two identified kernels yielding the same embedded filtered algebra, the quotient \(H=K'/K\) is a formal unit by the common simple zero, and equals one on both coordinate axes. Their three-factor products are line sections through the same three points. The line is unique, and the top pole coefficients agree, so the products agree. Consequently \[
+                 H(a,y)H(b,y)H(-a-b,y)=1.
+\] Putting \(b=0\) and then using the general equation gives multiplicativity in the first variable. Dividing the identities (2) gives multiplicativity in the second. Conversely any such bicharacter multiplies the three terms of (1) by the same unit and cancels from (3).
+
+In characteristic \(p>0\) there is no nontrivial such \(H\). If \([p]_F=0\), then \(H^p=1\) suffices. Otherwise the first nonzero coefficient of \(H-1\) in \(a\) would be a nonzero series \(h(y)\) additive from \(F\) to the additive law, hence \(h([p]_F y)=0\). Composition of two nonzero series of positive order is nonzero.
+
+Suppose now \([p]_F a=0\bmod a^{p+1}\). Take \(d=p\) in (3) and set the first \(p-1\) arguments to \(a\). The last argument also equals \(a\) through order \(p\). Hence \[
+          \prod_j S(a_j,y)=1+a^p\psi(y)^p\bmod a^{p+1},
+          \qquad \psi(y)^p\in B_p.                                  \tag{8}
+\] Assume the cubic is smooth, extending to an algebraically closed field first. A rational function whose expansion here is a \(p\)th power is a \(p\)th power in the function field \(L\) itself. For completeness, let \(u=-X/Y\). The finite degrees of \(L/k(u)\) and \(L^p/k(u^p)\) are equal by Frobenius. Thus \([L:L^p]=p\). Formal differentiation in \(y\) on \(L\subset k((y))\) kills \(L^p\) but does not kill \(u\). Its kernel is a proper intermediate field, necessarily \(L^p\). This proves the assertion. The root of (8) in \(L\) is regular at every affine point by smoothness, with pole one at \(O\), contradicting (4). For a singular curve a root can fail to be regular at the singularity, as in the additive model.
+
+In characteristic two one can see the obstruction directly on (6). Equation (8) makes \(X\) a square plus a constant. Differentiating (6) gives \((c_1X+c_3)Y'=0\). The leading pole of \(Y\) is odd, so \(c_1=c_3=0\). Over the algebraic closure take \(X_0^2=c_4\) and solve for \(Y_0\). Both partial derivatives vanish at that point.
+
+The distinction matters for the knot construction. In the binary additive law every normalized scalar rule (1) gives a singular cubic. The construction on smooth cubics in §368 uses genuine line fibers. Choosing a basis for every tree separately does not produce a uniform scalar kernel as in (1). Thus the obstruction does not conflict with the existence of the geometric differential. Nor does the reconstruction by itself convert an Euler characteristic into an exactness result.
+
+\textbf{Verification.} FayCurve.lean checks the induction on products given the column formula (5), the elimination for (2), the two multiplicativity steps and the final binary singularity calculation. Series extraction, construction of the algebra, the geometric identification and the function-field argument remain on paper. The diagram in subsection 1 uses only the additive binary case of (1).

@@ -6,6 +6,14 @@ Working paper 01, 31 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## Research checkpoint
 
+[§377, Two eliminations of the polynomial cube](sections/tree-koszul.tex). Two contractions of one complex give a formula for all smoothing extensions and identify the third Cheng differential in rational tree coordinates.
+
+[§376, The symmetry left by the scalar classification](sections/tree-symmetry.tex). The same twisted Steenrod action has one primitive retaining the oriented state and a second primitive recovering every smoothing, separated by level.
+
+[§375, All scalar deformations on the binary trees](sections/binary-fay.tex). Even with nilpotent coefficients the normalized additive exchange law changes the completed tree complex only by a linear conjugacy. An obstruction to scalar equivalence can persist over the original ring.
+
+[§374, Recovering a cubic from the exchange law](sections/fay-curve.tex). One local scalar cancellation gives a filtered algebra of products with pole orders 0, 2, 3 and upward. Its cubic has the original formal law. A Frobenius obstruction rules out smooth supersingular scalar models.
+
 [§373, A normal form and the limit of the color test](sections/color-splitting.tex). The extra color labels split onto horizontal pairs. The remaining simultaneous polynomial model has a single common color term, even when the vertical image has homology.
 
 [§372, Recovering every color from tree derivatives](sections/color-transport.tex). A derivative on the tree lattice gives the reduced Bar-Natan operation. The terms of first order identify all color summands on its homology.
@@ -462,7 +470,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,582 declarations across 304 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,611 declarations across 308 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

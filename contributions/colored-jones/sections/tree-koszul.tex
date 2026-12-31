@@ -1,0 +1,97 @@
+\papersection{Two eliminations of the polynomial cube}{Two eliminations of the polynomial cube}{tree-koszul}
+We now identify the extensions left unspecified by \hyperref[note-tree-symmetry]{§376 (\S\ref*{note-tree-symmetry})}. One calculation produces the complex on trees and recovers the third differential of the polynomial cube built from \href{https://arxiv.org/html/2612.46750v1\#S3.SS3}{Cheng, Lemma 3.1 and Proposition 3.2}. A second calculation produces a Koszul resolution whose basis consists of all the smoothings. The two calculations preserve the level filtration, including over rings where the smoothing labels coalesce.
+
+\Needspace{90pt}\subsection{1. The comparison}\label{tree-koszul-the-comparison}
+
+Use the binary polynomial lattice \(\mathcal L\) with the operators \(D_z,Q,B\) of §§346, 372 and 376. Write \(X_j=z_j^2\), \(S=k[h,X_1,\ldots,X_n]\), with \(k=\mathbb F_2\), and let \(R=Q+\sum z_j\), \(L=B+\sum z_j^3\) as in §376 (4). Use \(d\) for the level. On a smoothing bit vector \(\sigma\) let \(E_i\) raise the \(i\)th bit, killing a vector with that bit already one. Write \(\tau=\sigma+\nu\) over \(k\), with \(\nu\) the negative bits. The weight on the tree module is \(3i-2a\) for height \(i\) and half quantum degree \(a\), giving \(z\) weight one. Give \(h\) weight two in the following comparison.
+
+\textbf{Proposed theorem.} There is a level-filtered homotopy equivalence over \(S\) with differentials of weight three, \[
+ \begin{aligned}
+   &(\mathcal L[h],\,D_z+L+hR)\\
+   &\qquad\simeq
+    \left(\bigoplus_\sigma S\otimes\Lambda(c_1,\ldots,c_n)[\sigma],
+      \quad\sum_j c_j(X_j+h\tau_j+E_j)\right).
+ \end{aligned}\tag{1}
+\] Here the \(c_j\) on the right act by exterior multiplication, and \(c^\gamma[\sigma]\) has weight \(2|\sigma|-n+|\gamma|\). We use the level of the activity interval of each smoothing, as in §376. The result applies to every layer of consecutive levels. More generally one may refine each level by its ordered activity leaves with the decision order of §344.
+
+A second assertion concerns the smaller geometric fiber obtained by setting all \(z_j\) themselves to zero. On \(M=\mathcal L/(z)\mathcal L\) the reduced operators will be written \(D,U,B\). The polynomial comparison complex in \hyperref[note-plane-defect]{§339, subsection 1 (\S\ref*{note-plane-defect})} has the following linear model before its constant pairs are removed: \[
+          (M[h,v], D+hU+v B),
+          \qquad |h|=(0,-1),\quad |v|=(-2,-3).                      \tag{2}
+\] In particular \(B\) in the rational tree formula of §376 induces Cheng's third differential on \(H(M,D)\), and the same \(B\) acts on the image complex of §371. Formula (2) asserts a model over the whole polynomial ring. The proof of (2) is by specialization \textbf{during the first elimination}. Equivalence (1) alone is linear over the squares and cannot be specialized in this way.
+
+\Needspace{90pt}\subsection{2. A simultaneous differential}\label{tree-koszul-a-simultaneous-differential}
+
+We give details to fix the two dot conventions. At \(\sigma\) put \(T=T_\sigma=\Gamma+\operatorname{diag}(\tau)\) as in §337, with \(\Gamma\) the interlacement matrix. Write \(c^{[m]}\) for coordinatewise powers. This time \(c\) denotes polynomial variables. Use \[
+ \begin{aligned}
+   q_y&=\sum y_j^2\partial_{y_j},&
+   j_y&=\sum y_j^4\partial_{y_j},\\
+   Q_c&=j_c+(c^{[2]})^tT c,&
+   R_c&=q_c+\tau^t c,\qquad \partial_c^+=\sum c_j E_j.
+ \end{aligned}
+\] On the direct sum of the polynomial rings \(k[c,z,h,u]\) take \[
+ \begin{aligned}
+ \mathcal T&=Q_c+hR_c\\
+       &\quad+u(\partial_c^++z^t c^{[2]}+h q_z)
+                     +u^2 (z^{[2]})^t c+u^3 j_z .
+ \end{aligned}\tag{3}
+\] No derivative acts on \(u,h\). This is square-zero. Indeed put \(w=uz\), inverting \(u\) just to check the formula. The vertical operator is the one of §376 (8) in variables \((c,w)\) with matrix \[
+                          \begin{pmatrix}T&I\\I&0\end{pmatrix}.
+\] It commutes in the binary sense with the edge maps \(c_j E_j\). The change of the diagonal multiplier across the edge cancels the derivative of \(c_j\), and the mixed terms are the same at both ends. All operators are linear over \(S\). At \(u=1\) use initial weight \(2|\sigma|-2n\) on a polynomial unit, the other weights as in (1), and weight one on each \(c_j\).
+
+\Needspace{90pt}\subsection{3. First elimination, onto trees}\label{tree-koszul-first-elimination-onto-trees}
+
+First contract \(Q_c+hR_c\) separately at each vertex. We use the free reduced circle calculation in \hyperref[note-opposite-shears]{§334, subsection 2 (\S\ref*{note-opposite-shears})}, with \(2a=2n+i-2|\nu|\) minus the polynomial weight in \(c,h\) before adjoining \(z,u\). Homogeneous splittings exist over \(k[h]\). Indeed the image is a graded submodule of a free module over this graded principal ideal domain and the homology is free. One can lift bases modulo \(h\) and induct from the bottom degree, using injectivity of multiplication by \(h\) for independence. The homotopy lowers the \(c,h\) weight by three. Extend it coefficientwise in \(z,u\). Each perturbation term of (3) raises the \(c,h\) weight by at most two, so the perturbation series terminate on polynomials.
+
+Give \(z\) degree \((1,1)\) and \(u\) degree \((-1,-3/2)\). The differential (3) then has degree \((0,-3/2)\). The transferred differential has only odd powers of \(u\) since the vertex homology has integral \(a\). Divide by \(u\) and set \(v=u^2\). The resulting differential has degree \((1,0)\). At \(h=v=0\) it is \[
+                            \partial+\ell_z ,
+\] the ordinary reduced saddle differential plus the dot of \hyperref[note-tree-lattices]{§346 (\S\ref*{note-tree-lattices})}. Indeed the first transfer coefficient is induced by the term of order one in (3). The squares \(c_j^2\) at \(h=0\) give the crossing dots in the polynomial model. The transfer preserves the smoothing order, since only a forward saddle changes a bit. All maps are linear over the squares in \(z\).
+
+Next contract the level-preserving part of \(\partial+\ell_z\) onto \(\mathcal L\) as in §346. This contraction can respect the activity refinement. First take the homogeneous contraction for the ordinary saddles in each leaf and perturb by \(\ell_z\). The homotopy lowers saddle height so this perturbation terminates. Then add the remaining same-level arrows, which move strictly forward among the leaves. All leaf generators of a level lie on one diagonal \(a-i=\delta_0-d\), so the differential between these generators vanishes within that level. The resulting flag on \(\mathcal L_d\) is the flag of final supports in §376. Indeed, clearing cycles by height over the fraction field preserves final supports, giving the indicated rational flag by the one line per leaf calculation. The flag from the contraction has free successive quotients. Thus it equals the intersection of that rational flag with the lattice.
+
+Transfer all remaining terms. Each insertion has a positive level increase or a positive power of \(h,v\). A coefficient at \(h^k v^l\) followed by a homotopy raises the underlying \(a-i\) by \(k+l\). That grading is bounded even with \(z\), and the levels are finite. This proves termination again. On \(\mathcal L\), comparing the source and target diagonals gives \[
+                           k+l+\Delta d=1 .
+\] Only single insertions remain. At \(k=l=0\) the induced map is \(D_z\). It remains to compute the two coefficients that preserve level.
+
+\textbf{Local computation.} Both coefficients are induced by chain maps on the fixed level, by squaring the first transferred differential. To read such a map on rational coordinates, clear a cycle through all heights below the common tree height on the level, as in §346. The output is also cleared because the operators never decrease the underlying smoothing height. Only the terms containing no forward saddle can contribute to the tree coordinate there. The derivatives used here extend to rational functions by the quotient rule, or one can localize the entire calculation over the squares.
+
+At such a tree write \(N=T^{-1}\). In (3), omitting the saddles, substitute \(c\mapsto c+Nw\) with \(w=uz\). The sums of ordinary primitive derivatives in \(c,w\) commute with this binary linear substitution. The change makes the block matrix diagonal with blocks \(T,N\). By §376 (5), \(N\tau=\mathbf1\) and \(\operatorname{diag}N=\mathbf1\). Thus the vertical operator separates as \[
+ Q_c+hR_c
+       +u h\left(q_z+\sum z_j\right)
+       +u^3\left(j_z+(z^{[2]})^tN z\right).
+\] The vertex contraction now commutes with the separated part. To see that the two desired coefficients are unchanged, compose the perturbed inclusion, the translation and the new projection. This intertwining map is the identity at \(u=0\). Compare order one in \(u\) first and order three at \(h=0\) second, where both lower orders of the differentials vanish. This gives exactly \(R,L\) of §376 (4) and (5). Equality on the rational coordinates determines equality on the free lattice. We obtain \[
+                              D_z+hR+vL .                            \tag{4}
+\] Setting \(u=1\) throughout the finite transfers gives the desired first elimination for (1), since division by \(u\) makes no change there.
+
+All the maps in the first transfer preserve the ideal generated by the \(z_j\). The second contraction at \(h=v=0\) is polynomial-linear in \(z\), and the perturbations still preserve that ideal. Consequently the specialization at \(z=0\) gives (2) by the very transfer of \hyperref[note-opposite-shears]{§334 (\S\ref*{note-opposite-shears})}. The resulting comparison is over \(k[h,v]\) after division, since the second transfer is made on that divided differential. Reducing the intertwining identity modulo \((h,v)^2\) shows that the two linear coefficients on ordinary homology agree with the original first Bar-Natan and third Cheng maps. Finally \(B\) preserves \(\operatorname{im}U\) because \(BU=UB\), by (2) squared.
+
+\Needspace{90pt}\subsection{4. Second elimination, onto smoothings}\label{tree-koszul-second-elimination-onto-smoothings}
+
+Now take \(u=1\) in (3) from the start. As a module over the squares use the squarefree \(z\) basis. Write \(e_j\) for adding a letter and \(\iota_j\) for removing one, zero when impossible. Multiplication by \(z_j\) acts as \(e_j+X_j\iota_j\) and \(\partial_{z_j}\) as \(\iota_j\).
+
+Begin with \(\sum_j c_j^2 e_j\). Its homology sits at top exterior \(z\) degree with \(c\) squarefree. In one variable, on a monomial of \(c_j\) exponent at least two with the \(z_j\) letter present, divide by \(c_j^2\) and remove \(z_j\). This is the homotopy, taken to be zero otherwise. Tensor these contractions in any fixed order. The homotopy lowers exterior \(z\) degree by one and every remaining perturbation preserves or lowers it. Thus transfer is finite. A term containing even one homotopy cannot return to the top. Reducing the degree-preserving terms modulo \(c_j^2\) leaves exactly \(\sum_j c_j(X_j+h\tau_j+E_j)\). The top \(z\) monomial adds \(n\) to the initial weight in subsection 2. This proves (1), with filtration since again no smoothing moves backward.
+
+\textbf{The extension at zero.} Put \[
+ \begin{split}
+    A_h&=S/(X_j^2+hX_j:1\le j\le n),\\
+    Y_j&=X_j+h\nu_j,\qquad Y^\sigma=\prod_{\sigma_j=1}Y_j .
+ \end{split}
+\] For a layer \(C\) between two final segments let \(A_h(C)\) be the corresponding monomial subquotient in the \(Y\) basis. A final segment of smoothings is closed under adding bits and so gives an ideal. The homology in (1) on \(C\) is \(A_h(C)\) with generator weights \(2|\sigma|\). In particular on one level \[
+         H(\mathcal L_d[h], L+hR)\ \simeq\
+                                   A_h(\{\sigma:d(\sigma)=d\}).       \tag{5}
+\] Indeed, on the free \(k[h]\)-module on \(C\) the matrices \(B_j=h\tau_j+E_j\) commute, omitting arrows outside \(C\). Every interval between two elements of \(C\) remains in \(C\). Successive polynomial division by \(X_j+B_j\) in the Koszul complex is legitimate. Each such monic matrix is injective on vector polynomials in \(X_j\) and its cokernel evaluates \(X_j\) at \(B_j\), with other variables still free. This leaves only top cohomology. Since \(Y_j^2=hY_j\), multiplication by \(X_j\) on \(Y^\sigma\) realizes precisely that matrix. This proves the formula. At \(h=1\) the characters are individually visible. At \(h=0\) each square \(X_j\) raises a bit whenever the resulting smoothing still belongs to the layer, and is zero otherwise.
+
+\Needspace{90pt}\subsection{5. What remains on the first thickening}\label{tree-koszul-what-remains-on-the-first-thickening}
+
+Set \(h=X=0\) in (1). A homotopy equivalence allows this base change. Write \(A_0(C)\) for the preceding monomial subquotient modulo \(h\). At level \(d\) the result identifies \[
+ H(\mathcal L_d/(z_j^2:j=1,\ldots,n), B)
+   \simeq \operatorname{Tor}^{k[X]}_\bullet(A_0(C),k),
+   \quad C=\{\sigma:d(\sigma)=d\},                                  \tag{6}
+\] with exterior degree \(n-r\) giving Tor index \(r\). Here \(L\) reduces to \(B\) since each \(z_j^3\) vanishes. The differential on the right-hand model of (1) is simply \(\sum c_j E_j\).
+
+There is one summand for every Boolean face. At a free coordinate the pair \((\sigma_j,\gamma_j)\) is \((0,0)\) or \((1,1)\). At a fixed coordinate it is \((0,1)\) or \((1,0)\). The face differential raises free bits, and on a layer one retains the arrows internal to the layer. With \(J\) the free set, at free height \(r\) the weight is \(|\sigma_{J^c}|-|J|+3r\). On the groups in (6) the map induced by \(D_z\) is the first level differential for these faces by filtered comparison. Each positive-dimensional face then dies. Indeed a reverse free bit contracts the face and lowers level by at most one. For an internal cycle, the part of the contraction lowering level by one induces a homotopy for that first differential by the filtration-degree zero equation. The point faces survive.
+
+This calculation gives a necessary inequality. Let \(P_d\) count \(H(M_d,B)\) by weight and \(F_d\) count (6) with its weights. Then \[
+              (1+t)^n P_d(t)-F_d(t)=(1+t^3)R_d(t)                  \tag{7}
+\] for some Laurent polynomial \(R_d\) with nonnegative integral coefficients. Filter the thickening in a free homogeneous frame by exterior \(z\) degree. The differential there commutes with \(z\) since \(z_j^4=0\). Its constant part gives \(P_d\) tensored with the squarefree monomials, and each subsequent cancellation has weight difference three. This proves (7).
+
+The distinction between (2) and (6) matters for detection. The crossing-bit extensions are determined on the thickening. Recovering the maps on the ordinary fiber still requires the action of the unsquared variables and the higher corrections to that action. Counting the surviving point faces alone would lose the third differential we set out to compare.

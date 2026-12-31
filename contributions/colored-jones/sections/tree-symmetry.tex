@@ -1,0 +1,94 @@
+\papersection{The symmetry left by the scalar classification}{The symmetry left by the scalar classification}{tree-symmetry}
+The rigidity of the differential in \hyperref[note-binary-fay]{§375 (\S\ref*{note-binary-fay})} leaves an action on the complex itself. The strict symmetries of the scalar exchange rule recover the eight-dimensional Steenrod algebra \(\mathcal A(1)\). They act before computing ordinary homology. In fact they act on the polynomial lattice, and one can read every smoothing from a single twist of that action.
+
+We use the classical algebra conventions of \href{https://arxiv.org/pdf/1211.0213v2\#page=4}{Bruner, §2} and the presentation in \hyperref[note-ascending-square]{§335 (\S\ref*{note-ascending-square})}. The tree lattice, the degree shifts and the column calculation are from \hyperref[note-tree-lattices]{§346 (\S\ref*{note-tree-lattices})}, \hyperref[note-boundary-complex]{§344 (\S\ref*{note-boundary-complex})} and \hyperref[note-tree-transport]{§337 (\S\ref*{note-tree-transport})}. The vertex calculation below uses the symmetric forms of \hyperref[note-thom-cube]{§336 (\S\ref*{note-thom-cube})}, after a change of matrix. Our claims concern the origin of this action in the exchange symmetry and its two different homology calculations on the same lattice.
+
+\Needspace{90pt}\subsection{1. Full strict stabilizer}\label{tree-symmetry-full-strict-stabilizer}
+
+Let \(A\) be a commutative binary algebra. Among transformations of §375, consider those fixing \(P=1/b+1/x\) as a function, with no extra overall scalar. They are exactly \[
+ \begin{aligned}
+   f=g,\qquad f(u)&=u+r u^2+s u^4,\qquad r^4=s^2=0,\\
+   F(u)&=f(u)/u,\qquad
+   \chi(b,x)=F(b)F(x)/F(b+x).
+ \end{aligned}                                                       \tag{1}
+\] Indeed evaluating the cleared identity on the diagonal forces \(f=g\). Additivity forces this unique quotient. The coefficient linear in \(x\) of \(\chi\) is \[
+         d(b)=r+F'(b)/F(b)=r+1/f(b)+1/b.
+\] It is additive, say \(\sum_{i\ge0}d_i b^{2^i}\), and \(d^2=0\) since \(\chi^2=1\). As \(f\) has no cubic term, \(d_0=r^2\). Thus \(r^4=0\) and \[
+    F(b)=(1+rb+bd(b))^{-1}
+       =1+rb+r^2b^2+r^3b^3+bd(b)(1+r^2 b^2).
+\] The only allowed exponents are \(2^i-1\). The coefficient at five forces \(d_2=r^2d_1\) and thus \(r^2d_2=0\). Those at \(2^i+1\) for \(i\ge3\) force \(d_i=0\), since \(2^i-2\) is then not a power of two. This leaves \(s=r^3+d_1\) with \(s^2=0\). Conversely \[
+ \chi(b,x)=(1+r^2 b x)
+     (1+(r^3+s)(b^2 x+b x^2))
+     (1+r^2s(b^4x+bx^4)).
+\] Each factor is a bicharacter by the square-zero multiplier. Multiplying by \(F(b+x)\) gives \(F(b)F(x)\), as required.
+
+Applying the operator with parameters \(r,s\) after the operator with \(r',s'\) substitutes \(f_{r',s'}\circ f_{r,s}\). Thus the coordinate algebra and coproduct in operator order are \[
+ \begin{aligned}
+ &k[r,s]/(r^4,s^2),\quad k=\mathbb F_2,\qquad |r|=1,\ |s|=3,\\
+ &\Delta r=r\otimes 1+1\otimes r,\qquad
+   \Delta s=s\otimes 1+r^2\otimes r+1\otimes s .
+ \end{aligned}                                                       \tag{2}
+\] In the linear dual write \(Q,W,B\) for coefficient extraction at \(r,r^2,s\). Then \(Q^2=B^2=0\), \(QW+WQ=B\) and \(W^2=QB\). These follow by applying the extractions on the two sides of the tensor sign to the monomial basis. For example the two orders in the commutator agree on \(r^3\) and only the order \(WQ\) sees \(s\). The top product \(QBW\) takes value one on \(r^3s\), by (2). Thus the map from \(\mathcal A(1)\) with first two squares \(Q,W\) is injective by the perfect top pairing of §349. Both dimensions are eight. This identifies the action including the order of the coproduct.
+
+\Needspace{90pt}\subsection{2. The operators in a tree coordinate}\label{tree-symmetry-the-operators-in-a-tree-coordinate}
+
+Use the binary knot diagram, with \(n\) edges, variables \(z_j\) and reduced incidence matrix \(J\). Put \(a=Jz\) for the vertex parameters in the next display. For a tree \(S\) solve \(J_S^t y(S)=z_S\), and set \[
+  Z_S=a^t y(S),\qquad d_S=\prod_i\chi(a_i,y_i(S)),
+      \qquad (\Phi v)_S=d_S v_S(f(z)).
+\] This gives an action since the quotient in (1) composes by substitution and the tree solutions are binary linear. In an exchange, let \(\beta,\alpha\) be the fundamental bond and circuit forms. The solution \(y\) changes by \(\alpha\) times the indicator of the separated nonroot component, so \[
+                d_{S'}/d_S=\chi(\beta,\alpha),
+                \qquad Z_{S'}+Z_S=\beta\alpha .
+\] Therefore \(\Phi\) commutes with the polynomial lattice differential \(D_z\) of §346. It acts integrally on each level by the row argument of §375. There is no need to complete since the parameters in the universal ring (2) are nilpotent.
+
+In rational tree coordinates let \(q=\sum z_j^2\partial_{z_j}\), \(j_3=\sum z_j^4\partial_{z_j}\) and let \(P_2\) take the coefficient of \(t^2\) after substituting \(z_j+t z_j^2\) for \(z_j\). Extraction gives \[
+               Q=q,\qquad W=P_2+Z_S,\qquad B=j_3+q(Z_S).             \tag{3}
+\] Parenthesized derivatives act by multiplication. These operators have respective degree increases \(1,2,3\) in both indices \((i,a)\), returning to \(a\) for half quantum degree. They descend through the ideal \((z)\) on the lattice to the finite space \(M\) of §372. There \(Q\) becomes \(U\). Hence \(B\) acts on the complex \((\operatorname{im} U,D)\) in the Jones criterion of §371, where it is \(UW\) on the image. Its action on \(H(M,U)\) is zero by the commutator formula.
+
+One can multiply the action by any common product of \(F(l)\) for binary linear forms \(l\), since the ratios \(f(l)/l\) compose by substitution. Such twists change none of the induced operations at \((z)=0\). In particular use the product of the \(F(z_j)\). The two new primitive operators are \[
+                  R=Q+\sum_j z_j,\qquad L=B+\sum_j z_j^3.            \tag{4}
+\] The products matter here. Using \(F(\sum_j z_j)\) would instead add the cube of a sum.
+
+Write \(T_S\) for the symmetric binary matrix of §337, \(N_S=T_S^{-1}\), \(z^{[j]}\) for componentwise powers and \(\mathbf 1\) for the all-ones column. Then \[
+              L=j_3+(z^{[2]})^tN_S z,\qquad
+              \operatorname{diag}N_S=\mathbf1 .                     \tag{5}
+\] Indeed list tree edges first and put \(C=J_S^{-1}J_{S^c}\). The columns of \(N_S\) are precisely the fundamental vectors by §337 and the cut and flow description in §346. Thus \[
+ N_S=\begin{pmatrix}I&C\\ C^t&I\end{pmatrix},\qquad
+ Z_S=\sum_{i\in S}z_i^2+z_S^t C z_{S^c}.
+\] This proves (5) by differentiation.
+
+\Needspace{90pt}\subsection{3. Every smoothing as a character}\label{tree-symmetry-every-smoothing-as-a-character}
+
+Let \(\mathcal L_d\) denote one level of the polynomial lattice. Give each tree vector weight zero, the variables \(z\) weight one and a new \(h\) weight two. Thus \(L+hR\) has degree three. For a smoothing \(\sigma\) write \(i_\sigma=|\sigma|-|\nu|\) with \(\nu\) the negative bits, and assign it the level of its activity interval. Put \(i_d=i_*+2d\), the common underlying height of the trees in that level.
+
+\textbf{Proposed resolution formula.} The module \[
+                     H(\mathcal L_d[h],L+hR)
+\] is free over \(k[h]\), with generator weights counted with multiplicities by \[
+                     n+2(i_\sigma-i_d)\qquad(d(\sigma)=d).           \tag{6}
+\] At \(h=1\) each \(\sigma\) above contributes a single simultaneous eigenline for multiplication by the \(z_j^2\), of character \(\sigma+\nu\) in binary notation. The horizontal \(D_z\) induces zero on these groups, including over \(k[h]\). Thus all \(2^n\) characters occur once across the levels. By contrast, the homology for \(R\) alone retains just the oriented state by §372. Both conclusions use the same twist (4).
+
+\textbf{A triangular filtration.} Order the trees at the given level by comparing smoothing bits at the last difference, with zero preceding one. Filter by support in final segments. At \(S\) write \(A\) for the set of active edges and \(l_j=(N_S z)_j\). The successive quotient, in coordinate \(S\), is \[
+           m_S k[z],\qquad
+           m_S=\prod_{j\in A} l_j^{1-2\sigma_S(j)} .                \tag{7}
+\] To prove this, on each sum row of §346 the tree indexed by the earliest edge is last among the kept neighbors, and on a pole row it is first. In a bond row the kept trees contain exactly their indexed edge of the bond. At a later exchanged edge the earlier-indexed neighbor therefore has smoothing bit one in part \(F\), zero in \(G\). In a circuit row the indexed edge is missing, so the comparison reverses. The row rules thus force a factor at each active sum row, and permit a denominator only at an active pole row. These are precisely the exponents in (7). All other primes require regularity. This gives inclusion in (7), and the sum of the Hilbert functions of the proposed quotients agrees with that of the lattice by the basis degrees of §346. Hence all inclusions are equalities. Both primitives preserve this filtration.
+
+\textbf{Each quotient.} Conjugation by \(m_S\) adds \(l_j\) to the linear multiplier and \(l_j^3\) to the cubic multiplier for every active \(j\), with either sign in (7). Thus with \(D_A\) the coordinate projection to \(A\), the operator becomes \[
+ \begin{aligned}
+    \Theta_C&=j_3+(z^{[2]})^t C z+h(q+(\operatorname{diag}C)^t z),\\
+             C&=N_S+N_S D_A N_S .
+ \end{aligned}                                                       \tag{8}
+\] The principal block of \(N_S\) on \(A\) is the identity, since an exchange between active edges would contradict activity of the later edge. Hence the kernel of \(C\) is exactly the coordinate space on \(A\). Inclusion follows by taking columns, and equality by the rank of the update. Also \(T_S\mathbf 1=\sigma_S+\nu\) by §336 (1), so \[
+ C(\sigma_S+\nu)=\mathbf1+N_S\mathbf1_A=\operatorname{diag}C.
+\] Consequently the solutions of \(Cx=\operatorname{diag}C\) are precisely the words \(\sigma+\nu\) for this interval.
+
+For any binary symmetric \(C\), (8) has homology free over \(k[h]\) with generator weights \(\operatorname{rank} C+2j\) of multiplicity \(\binom{\dim\ker C}j\). At \(h=1\) evaluation identifies the classes with functions on the binary solutions of \(Cx=\operatorname{diag}C\). Here are details as the matrix in (8) need not have the original checkerboard form. Binary linear substitutions act by congruence since they preserve the two primitive derivations and take the diagonal to the corresponding linear form. Split off lines of norm one, then alternating planes, leaving radical variables.
+
+A radical variable \(x\) leaves \(1,x^2\) by differentiation with multiplier \(x^4+h x^2\). A norm-one variable leaves \(x\), since even powers map to the corresponding odd powers times \(x^2+h\) and odd powers map to zero. On an alternating plane with variables \(x,y\) use coefficients in \(k[h,X,Y]\), with \(X=x^2,Y=y^2\). In the bases \(1,xy\) and \(x,y\), the even-to-odd and odd-to-even matrices respectively are \[
+          \binom{Y}{X}(1,\ X+Y+h),\qquad
+          \binom{X+Y+h}{1}(X,\ Y).
+\] The only homology is the even column \((X+Y+h,1)^t\) modulo \((X,Y)\), using coprimality of \(X,Y\). Tensoring gives the claimed basis, since these free homologies allow splittings over \(k[h]\). At \(h=1\) the norm-one coordinate must equal one, the pair is zero and radical coordinates are free. The displayed generators give precisely the function basis there.
+
+For \(a_-\) active edges of bit one, the weight shift from (7) is \(|A|-2a_-\). Therefore the weights on this piece are \(n+2(j-a_-)\) with the stated binomial multiplicities. These are exactly (6) within the interval, by independently choosing the final bits on the active crossings. All have parity \(n\) so the odd differential cannot induce any further cancellations. The finite filtration splits as graded \(k[h]\)-modules by freeness. At \(h=1\) multiplication by \(z_j^2\) acts idempotently on homology since its square plus itself is the commutator of the differential with \(z_j\). The joint spectra of the intervals are disjoint. This proves the character assertion without a preferred splitting. Finally \(D_z\) changes coefficient weight by \(-1\), proving its vanishing on this homology by parity.
+
+The argument up to here does not identify the extensions between the intervals as modules for the squares \(z_j^2\) at \(h=0\). In particular a generic character does not specify a preferred homogeneous class specializing at zero. This is where the action of the polynomial variables can carry extra information.
+
+\textbf{Verification.} TreeSymmetry.lean checks the stabilizing substitutions, the tensor factor calculation, the change in the diagonal, and the numerical shift of weights. Series arguments, the dual Hopf algebra identification, tree integral structure and homology comparisons remain on paper.

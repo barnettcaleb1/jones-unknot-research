@@ -1,0 +1,153 @@
+\papersection{A triangular complex from two colors of crossings}{A triangular complex from two colors of crossings}{activity-blocks}
+We give a chain interpretation of the pairing from \hyperref[note-cut-extension]{§340 (\S\ref*{note-cut-extension})}. This also corrects the impression left by the general cost formula there. The terms for jumps larger than one or below zero are superfluous. \textbf{Every pair exchanges exactly two crossings and every jump is zero or one.} Color the crossings by membership in \(F\). A jump of one occurs precisely at an exchange of crossings of the same color.
+
+For each integer \(a\) one obtains a binary complex with one generator for each such monochromatic pair ending at quantum index \(a\), and possibly the unpaired tree. Its graded dimensions before taking homology give the partial sums of the Jones coefficients. Its homology gives the degree \(a\) part of reduced Bar-Natan homology, including every multiple of a torsion generator in that degree. Under Jones one a proof of maximal cancellation at every single index would suffice. We obtain constraints, including a lower bound on overlap between \emph{different} orders in any counterexample. We do not prove maximal cancellation.
+
+This is a proposed construction over \(\mathbb F_2\) on a marked knot diagram. For the original activity complex see \href{https://arxiv.org/pdf/math/0607510}{Champanerkar and Kofman} and for the subsequent explicit construction with Rasmussen invariant see \href{https://arxiv.org/abs/2504.02625v2}{Banerjee, Chakraborty and Das, v2}. For the reduced deformation and torsion splitting see \href{https://arxiv.org/pdf/2208.13612\#page=18}{Lewark and Zibrowius, Theorem 3.16 and Definition 3.17}. The input here is the filtered coloring cube. We give the basis, its triangularity and the comparison with the pairing explicitly. The argument does not identify the resulting matrices with other tree differentials. Priority has not been established.
+
+\Needspace{90pt}\subsection{1. Coordinates and the two possible jumps}\label{activity-blocks-coordinates-and-the-two-possible-jumps}
+
+We use a fixed order \(\pi\), relabeling crossings \(1,\ldots,n\). A resolution \(R\) in black coordinates has smoothing bits \(\sigma=R\triangle F\). Write \(r_R=k_R-1\) for the number of circles less one and \(i_\sigma=|\sigma|-|\nu|\) for its height. The top and bottom quantum indices before changing basis are \[
+        a^\pm_\sigma=\frac{n+i_\sigma-2|\nu|\pm r_R}{2}.          \tag{1}
+\] At a tree \(S\) let \(A(S)\) denote its active set, and put \(\beta(S)=S\triangle A(S)\), with smoothing bits \(\beta^F(S)=\beta(S)\triangle F\). Use the labels \[
+    I_S=i_{\beta^F(S)},\qquad a_S=a^+_{\beta^F(S)}-
+            \sum_{l\in A(S)}[l\in S\triangle F]
+                 =I_S+\delta_*+s_S,\qquad s_S=|S\cap F|.         \tag{2}
+\] In this section \(a_S\) is the activity label, called \(A_S\) in §340. Indeed every active toggle from \(S\) adds a circle, by \hyperref[note-cut-extension]{§340 §1 (\S\ref*{note-cut-extension})}, and raises the top in (1) by one precisely when its initial smoothing bit is zero. Subtracting the stated cost, the label is the ordinary tree index with \((-1)^{[j\in S\triangle F]}\) added for each active \(j\). This gives (2). Taking the bottom index at the final smoothing would be wrong. The active crossings have signed contributions.
+
+For any resolution let \(B_R\) denote the pivot positions of the binary cut space \(C_R\) of its state graph. Take the first independent coordinate functions from left to right. By \hyperref[note-cut-extension]{§340 §§1--2 (\S\ref*{note-cut-extension})} there is a unique \(S\) with \(D=R\triangle S\subseteq A(S)\). In fact \[
+                    B_R=D.                                       \tag{3}
+\] The rows \(b_j(S)\) for \(j\in D\) give a basis of \(C_R\), each with first entry at \(j\) and no other entry in \(A(S)\) since active edges cannot exchange. On toggling one bit the cut spaces are nested, differing by one dimension. Indeed in the larger state graph requiring equal colors on the two circles being merged gives exactly the smaller cut space. The pivot sets are therefore nested too. One way to see this is that pivots are precisely the possible first positions of nonzero vectors in the space.
+
+Pair as in §340, directing each pair \(S\to T\) by increasing height \(I\). Their \(\beta\) words differ at a single bit \(j\), and \(j\) is their last differing tree bit. It is inactive at both trees. Their active sets, by (3) on the two \(\beta\) states, differ at exactly one bit \(l\). It must be different from \(j\), and it satisfies \(l<j\) since the larger cut space has a vector nonzero at \(j\) and the smaller vanishes there. Equivalently the new pivot, after clearing the old pivots, is no later than \(j\). Thus the trees exchange \(j,l\). By (1)--(2), \[
+ \begin{split}
+ a_T-a_S&=1+s_T-s_S,\\
+ a_T-a_S&=
+ \begin{cases}
+ 1 & [j\in F]=[l\in F],\\
+ 0 & [j\in F]\ne[l\in F].
+ \end{cases}
+ \end{split}                                                       \tag{4}
+\] Indeed the changed bit in the smoothing word increases, so the inactive edge \(j\) belongs to \(S\) precisely if \(j\in F\). If the colors differ, the exchange loses the edge in \(F\) in both cases. Otherwise the score is unchanged.
+
+\Needspace{90pt}\subsection{2. A polynomial basis ordered by a ternary word}\label{activity-blocks-a-polynomial-basis-ordered-by-a-ternary-word}
+
+Use the reduced Bar-Natan cube at parameter one, with the marked circle color fixed to zero. The indicator of a coloring is a basis vector. At a forward edge copy the coloring when the four arms have the same color, and put zero otherwise. Functions on the colors of \(R\) have decreasing filtration \[
+        \mathcal F^a_\sigma=\{\deg\le a^+_\sigma-a\}.              \tag{5}
+\] Here degree is the degree of the square-free polynomial on the \(r_R\) independent binary colors. To check the convention, the circle algebra is \(x^2=x\) at parameter one. On a merge the pullback identifies two variables, and on a split we extend by zero from equality, multiplying a lift by \(1+x_C+x_{C'}\). These maps are the multiplication and coproduct, including when one variable is the marked zero. The top in (1) stays fixed on a forward merge and increases by one on a forward split. Each color variable costs one index. Homogenizing by a parameter \(h\) of index \(-1\) recovers \(x^2=h x\) and the split of \(1\) is \(h+x_C+x_{C'}\). Thus the complex at quantum index \(a\) over the polynomial ring is exactly (5) with its ordinary forward differential. Compare \hyperref[note-thom-cube]{the point filtration of §336 (\S\ref*{note-thom-cube})}.
+
+Record by \(g_j=1\) the free crossings of a coloring, those with four like colors. Then \(1+g\) is precisely the cut of the coloring in \(G_R\). Every cut occurs once since we fixed the marked color and the graph is connected. Define a ternary word by \[
+              d_j=(1-g_j)(1-2\sigma_j)\quad\text{in }\mathbb Z .  \tag{6}
+\] Order the words lexicographically from the first edge using \(-1<0<1\). The differential in the indicator basis preserves this word. Indeed it changes only a free bit and preserves every arm color. A fixed occurring word gives an ordinary cube on the zero entries, since all other smoothing choices are fixed and all free ones can be toggled independently.
+
+At a fixed state the coordinates \(g_j\) for \(j\in B_R\) are independent affine variables, and all earlier coordinates are determined by the preceding pivots, including themselves if they are pivots. So the order in (6) is the lexicographic order of the pivot values, preferring \(g_j=1-\sigma_j\) at each pivot. For an occurring point \(g\) use the function of the argument \(g'\) given by \[
+        f_{R,g}(g')=\prod_{\substack{j\in B_R\\ g_j=\sigma_j}}
+                    (g'_j+1-\sigma_j) .                          \tag{7}
+\] Here the arithmetic inside the product is binary. Its value is one at \(g\), and it vanishes at every earlier point. Indeed the first disagreement with an earlier point is a pivot at which \(g\) has its nonpreferred value, and the corresponding factor vanishes. These functions form a triangular basis, adapted to the filtration since they are all square-free monomials in translated independent coordinates. Their indices are \[
+           a(R,g)=a^+_\sigma-
+                   \#\{j\in B_R:g_j=\sigma_j\}.                    \tag{8}
+\] It follows that all arrows in this basis preserve or increase the word. Within a single word they still give the ordinary cube, since the diagonal coefficient of the basis change and its inverse is one. The dependence of (6) on the smoothing is important. Preferring \(g_j=0\) at every pivot would give the constant function highest index at an isolated point. This need not give the activity index in (2).
+
+\Needspace{90pt}\subsection{3. Inside one word}\label{activity-blocks-inside-one-word}
+
+Group the states by their activity interval \(R=S\triangle D\), \(D\subseteq A(S)\). Order the trees by their smoothing bits \(S\triangle F\), comparing the \textbf{last} difference first, with zero preceding one. The map from smoothings to interval trees preserves weak order for this same comparison. In fact from the last edge downwards the tree bit is the prescribed membership in \(R\) unless already forced by the later tree choices. In the remaining graph a forced edge is a loop or a bridge, hence active. An unforced edge can be exchanged with an earlier edge and is inactive, so its membership has to agree with \(R\). This proves the order assertion and also shows the tree order equals the order of the \(\beta^F\) words.
+
+Fix the ternary word, hence \(g\). Within an interval the cut has the form \[
+             1+g=\sum_{j\in C} b_j(S),\qquad
+               C\subseteq D\subseteq A(S).                        \tag{9}
+\] The set \(C\) is determined by the cut on \(A(S)\), independently of \(D\). Conversely if this expression holds, all intermediate \(D\) give states of that word provided one does. Indeed they differ in free coordinates only. These states constitute a subcube on \(A(S)\setminus C\). They all have the same index \[
+                a_{\sigma(S)}^+
+                       +\sum_{j\in C}(1-2\sigma_j(S)).            \tag{10}
+\] Here \(\sigma(S)=S\triangle F\). Each toggle at \(j\) from \(S\) adds \(1-\sigma_j(S)\) to the top. The cost in (8) is one exactly when \(g_j=1-\sigma_j(S)\). Thus a free toggle has net cost zero in the index, while a nonfree toggle gives the indicated signed change.
+
+An interval with any free active crossing therefore gives a contractible block at every index where it is present, by reversing one free edge in this subcube. The other intervals are singletons for this word. Over all words there is exactly one such singleton per tree. It has \(C=D=A(S)\), resolution \(\beta(S)\), the point specified by (9), and grades \((I_S,a_S)\).
+
+\Needspace{90pt}\subsection{4. The first free crossing}\label{activity-blocks-the-first-free-crossing}
+
+For a singleton let \(j\) be its first free crossing if one exists. Toggle \(j\) at its resolution. The new point has the same ternary word. We claim that it too is a singleton.
+
+Write \(B,B'\) for the two pivot sets. The symmetric difference is one position \(l\le j\) by the pivot argument in §1. If \(l=j\) the interval tree is unchanged by (3). This would make \(j\) both active and free in the original singleton, impossible. Thus \(l<j\) and the new interval tree differs by \(j,l\). No pivot in \(B'\) is free since the original pivots were nonfree and \(l\) precedes the first free edge. Any active edge omitted from \(B'\) would be free by (9). It cannot be later than \(j\), since the later tree bits, activities and pivots are unchanged. It cannot be \(j\) either, since \(j\) is the last differing tree bit and both choices were possible. This proves the claim.
+
+This is precisely the pairing of §340. Here are details to verify the identification. In the recursion at the last ordinary edge, restricting the fundamental vectors of active earlier edges to the earlier coordinates gives their fundamental vectors in the chosen minor. Thus the earlier \(g\) bits on a singleton agree with those in that minor. If there is an earlier free crossing the first free rule uses the child pair by induction. Otherwise the child point is isolated. If the last crossing is free the two children have the same earlier word and are paired there. If it is not free the parent point is isolated and remains unmatched. At a last loop or bridge the extra active vector is supported on that edge alone, giving an extra nonfree bit, with the earlier calculation unchanged. This proves the identification by induction. In particular the sole isolated point for a knot gives \(S_*\), of height zero.
+
+The paired singletons are consecutive \textbf{within their word}, since \(j\) is the least free position and we compare from the last difference. No other interval of that word can lie between the two in the weakly ordered list of §3. Their mutual entry is one in the forward direction. Thus grouping them together gives a triangular decomposition of the whole complex in the order of words and then of intervals. It consists of contractible same-index cubes, these two-term blocks, and the isolated line. A two-term block has either equal indices or an increase by one as in (4). All arrows between distinct blocks go to later blocks.
+
+\Needspace{90pt}\subsection{5. A complex on the monochromatic pairs}\label{activity-blocks-a-complex-on-the-monochromatic-pairs}
+
+For each integer \(a\) retain (5). A same-index cube of positive dimension, if retained, cancels. A paired block has both generators, neither, or the target alone. By (4) the last case occurs precisely for a monochromatic pair with \(a_T=a\). The isolated line is present if \(a\le a_{S_*}\). Define the following complex \(P_\pi(a)\).
+
+\begin{itemize}
+\tightlist
+\item
+  Take one slot of height \(I_T\) for each monochromatic pair \(S\to T\) ending at \(a\).
+\item
+  Include one slot of height zero for \(a\le a_{S_*}\).
+\item
+  Use (7) and the forward color differential in (5). Eliminate all the complete contractible blocks in the order of §4, retaining the induced arrows between the indicated slots.
+\end{itemize}
+
+For precision, inside a complete block choose a basis of images and preimages reducing its own differential to disjoint unit entries. For one such entry \(x\to y\) replace the remaining matrix on rows \(v\) and columns \(u\) by \[
+          d'_{v,u}=d_{v,u}+d_{v,x}d_{y,u}.                        \tag{11}
+\] This is ordinary cancellation over the binary field. Replace \(y\) by \(d x\) and clear its row by adding \(x\) to other inputs as needed. Square zero leaves no other arrow to \(x\) or from the new \(y\). Besides the remaining arrows of this block, the correction in (11) goes only from earlier to later blocks. Thus these cancellations do not change the subsequent diagonal blocks. This proves, with the actual induced differential, \[
+             H^i(P_\pi(a))\simeq
+                  \widetilde{\rm BN}^{i,2a}(K;\mathbb F_2).        \tag{12}
+\] This statement uses the whole polynomial module evaluated \textbf{in one degree}. Evaluating just the homology at \(h=1\) would lose precisely the information at issue.
+
+The graded Euler sum on the underlying slots is \[
+     \sum_i(-1)^i\dim P_\pi(a)^i
+               =\sum_{b\ge a}[t^b]V_K(t).                        \tag{13}
+\] Indeed each homogeneous basis generator contributes to all levels at and below its index. Equivalently, in the activity formula each zero-jump pair cancels, and a positive pair contributes just its target at the cut between its two indices.
+
+Thus the conjecture asks whether, on plane knot diagrams, Euler values \([a\le0]\) at every cut force total homology dimensions \([a\le0]\) there. If this holds, the homology is everywhere even in height. Every finite pair would then have odd source. The \hyperref[note-shadow-width]{one-sided criterion of §338 (\S\ref*{note-shadow-width})} gives the unknot, even allowing the possibility that finite classes fill levels above a negative free index. The reverse implication follows from the reduced module of the unknot.
+
+\Needspace{90pt}\subsection{6. Bounds that permit the order to change}\label{activity-blocks-bounds-that-permit-the-order-to-change}
+
+Let \(c^\pi_{a,i}\) count just the monochromatic slots in height \(i\) of \(P_\pi(a)\). Let \(m_{a,i}\) count the dimensions of the torsion submodule of (12) there. We claim \[
+                   m_{a,i}\le c^\pi_{a,i}.                        \tag{14}
+\] At height zero the isolated line may have an activity index different from the actual free index.
+
+On the full parameter-one complex write \(B^i\) for the differential image in height \(i\). Torsion at \(a\) is \[
+        (B^i\cap\mathcal F^a C^i)\big/
+                              d(\mathcal F^a C^{i-1}).            \tag{15}
+\] Indeed multiplication by \(h\) includes into the next lower cutoff. A class becomes zero eventually exactly when it is a boundary in the full complex.
+
+Take leading components in the block order of §4. For each block take the possible components of vectors vanishing on all strictly earlier blocks. This preserves total dimension by successive projection and kernel. The leading space of \(B^i\) contains the direct sum of the diagonal block images. It equals this sum. The full complex has exactly one surviving line by the color cubes. The diagonal blocks also have exactly one. Hence the total differential ranks agree by rank-nullity and all the inclusions must be equalities. The leading numerator of (15) is contained in the sum of the block images intersected with the cutoff. The leading denominator contains the images of the individual blocks truncated at \(a\). Inside each block their dimension difference is zero except for the target-only blocks, where it is one in the target height. This proves (14).
+
+Put \[
+       u^\pi_{a,i}=c^\pi_{a,i}+[i=0][a\le a_{S_*}],\qquad
+       v_{a,i}=m_{a,i}+[i=0][a\le\rho],
+\] where \(\rho=s_{\mathbb F_2}/2\) is the free index. For each order there are nonnegative integers \(b^\pi_{a,i}\) of finite support in height, with \[
+          u^\pi_{a,i}-v_{a,i}=b^\pi_{a,i-1}+b^\pi_{a,i}.           \tag{16}
+\] Take ranks of the differentials of \(P_\pi(a)\) before taking homology. Thus all alternating prefix sums of the difference ending with the positive sign at the last height are nonnegative. Further, \[
+              v_{a,i}\ge u^\pi_{a,i}-u^\pi_{a,i-1}-u^\pi_{a,i+1}.
+\] Such a lower bound must be consistent with \textbf{every other} order in (14) and (16).
+
+For each \((a,i)\) choose any available bound \(C_{a,i}\) from (14), independently of all other choices. Write \(L_{a,0},L_{a,1}\) for the sums of the bounds at \(a\) in even and odd height, respectively, and \(T_{a,0},T_{a,1}\) for the same sums using \(m\). At Jones one \[
+        \sum_a (T_{a,0}-T_{a,1}) t^a
+                         =\frac{1-t^\rho}{1-t^{-1}}.              \tag{17}
+\] This follows by (12)--(13), subtracting the free string. Equivalently a finite pair of length \(l\) ending at \((i,a)\) contributes \((-1)^i(t^a-t^{a-l})\) to Jones and \((-1)^i(t^a+\cdots+t^{a-l+1})\) to the left. Since all nonzero coefficients on the right have one sign, and the torsion height parity is opposite to the source parity, any nontrivial Jones unit must have \[
+  3\ \le\ \min(\ell_+,\ell_-)
+    =\sum_a\min(T_{a,0},T_{a,1})
+    \le\sum_a\min(L_{a,0},L_{a,1}).                               \tag{18}
+\] Here we used \hyperref[note-plane-defect]{§339 (1) (\S\ref*{note-plane-defect})}. The zero-overlap case needs only §338. This tests actual overlap in a common quantum index even when the two separate totals are large.
+
+\Needspace{90pt}\subsection{7. Adaptive orders on the colors}\label{activity-blocks-adaptive-orders-on-the-colors}
+
+The complex and all the estimates (12)--(18) permit a stronger choice. Query the crossings one at a time, letting the next unqueried crossing depend only on the ternary answers (6) so far. Require a complete order on each path. This gives an order on words by their first different answer. A single word still gives a whole cube, since its answers are constant on that cube. Use the order on that path for its interval calculation. These orders need not come from a common initial space of the Laplacian image.
+
+Here is why the argument still works. At a fixed resolution a forced answer is an affine function of earlier answers. Each unforced answer splits the remaining affine space into two halves. Thus there are \(r_R\) unforced answers on each path, and the two possible preferences there are exactly those in (7). The product in (7) now uses the pivots of its own path. It is still one at the indicated point and zero at each earlier point by the first disagreement. Among all the leaves there are \(\binom{r_R}{l}\) with \(l\) nonpreferred answers. Indeed any binary sequence of choices at unforced positions determines one leaf, and conversely. Thus the degree counts again give a basis respecting (5), by independence and the dimension of the space of square-free polynomials in each degree range. The proofs within a word in §§3--4 use the same order on all its states, which is exactly what is available. Each nonisolated singleton has its partner in that word, and the sole isolated point supplies the extra line. This proves the adaptive statement. There is no need to identify all trees across different paths.
+
+\Needspace{90pt}\subsection{8. A limitation and a target}\label{activity-blocks-a-limitation-and-a-target}
+
+In a fixed order draw one edge between the exchanged crossings \(j,l\) for each pair. Parallel edges are allowed. Formula (4) means the possible torsion slots are exactly the monochromatic edges of this graph, with their two grades recorded. The first crossing \(e\) is active at every tree. No pair exchanges it, since both trees have it active and the exchanged earlier edge changes activity. Thus the monochromatic edges also carry the following restriction.
+
+Let \(\varepsilon_e=(-1)^{\nu_e}\) and \(F'=F\triangle\{e\}\). On switching \(e\) the parity of every \(I_S\) stays fixed. A tree's activity index changes by \(-3\varepsilon_e\) if \([e\in S\triangle F]=\nu_e\) and by zero otherwise. This follows from the ordinary tree index and the signed active correction in §1. The isolated tree is on the unchanged side since its smoothing word is \(\nu\). Therefore \[
+ \frac{V_{F'}(t)-V_F(t)}{(t^{-3\varepsilon_e}-1)(1-t)}
+     =\sum_{\substack{S\to T\ {\rm monochromatic}\\
+                         [e\in S\triangle F]=\nu_e}}
+                                   (-1)^{I_S} t^{a_S}.            \tag{19}
+\] In particular the entire sublist on the right cannot be empty unless switching the first crossing preserves Jones. A strategy that requires eliminating every monochromatic pair in a single order imposes this extra condition. No such condition was used in (18).
+
+The open step is to prove that on a diagram satisfying (13) with the unit values the surviving classes of the complexes (12) reduce to the free line, or to exhibit a diagram on which they do not. The signed count alone permits slots in opposite parities separated by more than one height. The differential in (11) and the agreement of (12) across adaptive choices retain information lost by that count.
+
+The Lean file \texttt{ActivityBlocks.lean} checks the signed index correction, the exchange arithmetic, the ternary preference and cost, a triangular basis step, and parts of the quotient, adjacent-rank and overlap bounds. The color interpretation, existence of the pivot pair, filtered cancellations and adaptive construction remain paper arguments. Internal checks only.

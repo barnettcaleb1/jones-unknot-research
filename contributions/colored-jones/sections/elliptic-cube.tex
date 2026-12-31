@@ -1,0 +1,126 @@
+\papersection{A comparison from an elliptic curve in characteristic two}{A comparison from an elliptic curve in characteristic two}{elliptic-cube}
+\textbf{Proposed theorem.} Let \(D\) be a based diagram of a knot \(K\) in \(S^3\). Use reduced binary Khovanov homology with height \(i\), half quantum degree \(a\), diagonal \(\delta=a-i\) and the unknot at \((0,0)\). There is a spectral sequence for this diagram with second page this homology, after extension of scalars, and limit of total dimension \(|V_K(-1)|\). Every arrow from page two on has \[
+              (\Delta i,\Delta a)=(3j+1,3j),\qquad j\ge 1 .           \tag{1}
+\] In particular the second and third differentials vanish. We do not assert invariance of the higher pages under changes of diagram.
+
+\textbf{Consequence for ordinary detection.} If, separately for each residue of \(a\) modulo three, at most two distinct values of \(\delta\) occur, then \(V_K=1\) implies that \(K\) is the unknot. The two values may depend on the residue and need not be consecutive. In particular this gives a second proof for two diagonals. This proof uses neither the diagonal operations of \hyperref[note-ascending-square]{§335 (\S\ref*{note-ascending-square})} nor an identification with a Floer differential.
+
+\textbf{Construction and sources.} Give one elliptic curve coordinate to each nonroot vertex of a plane checkerboard graph. The two smoothing terms of a crossing will come from resolving a line bundle associated with equality of its endpoint coordinates. The first differential becomes the ordinary saddle. A symmetry of the curve preserves a character on the entire filtered object. This gives the additional spacing in (1).
+
+Compare the target rank and the diagonal shift with \href{https://arxiv.org/pdf/1508.07650}{Daemi, Theorems 2 and 3 and §1.4}. We use a different complex and make no identification of the sequences. The graphical description of states uses the same cuts and flows as \hyperref[note-cut-extension]{§340 (\S\ref*{note-cut-extension})}. The algebro-geometric inputs include the vanishing theorem for a nondegenerate line bundle on an abelian variety. We spell out the change of coordinates at a redundant edge because an ordinary, underived intersection would lose a whole summand. These arguments have had internal checks only. We have no priority assessment.
+
+\Needspace{90pt}\subsection{1. The two pieces at an edge}\label{elliptic-cube-the-two-pieces-at-an-edge}
+
+Work over \(k=\overline{\mathbb F}_2\). Fix a checkerboard coloring and a root vertex of its connected black graph. Write \(r\) for the number of other vertices, \(n\) for the number of edges, \(v\) for the number of negative crossings. Use \(F\) for the edges whose black band is present at bit zero, \(G\) for the others, \(f=|F|\). Thus the bands present in a smoothing form a set \(S\) with \[
+ p=|S\cap F|,\qquad m=|S\cap G|,\qquad i=f-p+m-v.
+\] A forward edge removes a band in \(F\) or adds one in \(G\). Loop edges and parallel edges are allowed.
+
+Take the smooth cubic \(E:y^2+y=x^3\) with origin the point at infinity. Indeed in homogeneous coordinates the partials of the equation are the three coordinate squares in some order. For a primitive cube root \(\xi\), the automorphism \(\gamma(x,y)=(\xi x,y)\) fixes the origin, hence preserves the elliptic curve group law. It acts by \(\xi\) on the cotangent line \(\omega\) at the origin and by \(\xi^{-1}\) on \(H^1(E,\mathcal O)\). For the first assertion use the local parameter \(x/y\) at infinity. For the second use equivariant Serre duality and evaluation of regular differentials at the origin. The action here and below is by pullback.
+
+On \(X=E^r\) give the root coordinate zero. Orient each graph edge arbitrarily and let \(y_e:X\to E\) subtract its endpoint coordinates. Let \(o\) denote the origin and \(\mathcal O_o\) the length-one skyscraper sheaf. Form the line bundle \[
+    \mathcal L=\bigotimes_{e\in F} y_e^*\mathcal O_E(o)
+                 \otimes\bigotimes_{e\in G} y_e^*\mathcal O_E(-o).
+\] We filter a complex representing it. Before pullback each edge has two pieces, ordered by its bit, with the map to the second piece of cohomological degree one. \[
+\begin{array}{c|cc|c}
+    &0&1&\text{map}\\ \hline
+ G &\mathcal O_E&\mathcal O_o[-1]&\text{restriction}\\
+ F &\mathcal O_o\otimes\omega^{-1}&\mathcal O_E&\text{boundary}
+\end{array}                                                        \tag{2}
+\] The \(G\) row represents the kernel of restriction. The \(F\) row uses the extension \[
+  0\to\mathcal O_E\to\mathcal O_E(o)\to
+                \mathcal O_o\otimes\omega^{-1}\to0 .
+\] Here \(\mathcal O_E(o)|_o\) is the normal line of \(o\). The convention for shifts puts a sheaf shifted by \([-1]\) in degree one.
+
+For an explicit locally free implementation, in the \(G\) row use \([\mathcal O_E(-o)\to\mathcal O_E]\) in degrees \(-1,0\) for the skyscraper before shifting and map by the identity into its degree-zero term. In the \(F\) row use \([\mathcal O_E\to\mathcal O_E(o)]\) in degrees \(-1,0\) for the first piece and the identity from the degree-minus-one term to the second piece. Canceling the identity gives the required bundle in each case. All maps use the natural linearizations from the invariant divisor. Pull back the locally free complexes even for constant \(y_e\). Tensor them and keep terms of height at least a given bound. This is a finite decreasing filtration, split term by term on the graded sheaves.
+
+Apply derived global sections. We use \href{https://stacks.math.columbia.edu/tag/0FLJ}{Stacks Project, Lemma 20.29.1} for the bounded filtered complex. On the first page take hypercohomology of the separate pieces. Its differential is induced by the single-edge entries in (2), since these are all entries of height change one. All constructions are equivariant for the diagonal \(\gamma\). Products over the field use \href{https://stacks.math.columbia.edu/tag/0FLN}{Stacks Project, Lemma 36.23.1}, applied to the separated finite-type factors and their bounded coherent complexes.
+
+\Needspace{90pt}\subsection{2. The vertex and its canonical generators}\label{elliptic-cube-the-vertex-and-its-canonical-generators}
+
+Let \(B_S:\mathbb Z^S\to\mathbb Z^r\) have as columns the oriented reduced incidence vectors of the edges in \(S\). Write \[
+ r_S=\operatorname{rank} B_S,\quad \eta=|S|-r_S,\quad
+ U_S=\operatorname{coker} B_S,\quad Z_S=\ker B_S.
+\] These lattices are free. The columns of a spanning forest of \(S\) extend to an integral basis by taking a spanning tree in the full graph. Its reduced incidence determinant is a unit by removing leaves. Every other column of \(S\) is the signed sum along a forest path, with the empty sum for a loop. In exterior algebras we use their scalar extensions to the coefficient field.
+
+For \(y_S=(y_e)_{e\in S}\) put \[
+             C_S=L y_S^*(\mathcal O_{\{0\}\subset E^S}).
+\] This is the derived tensor product of the individual pulled-back skyscrapers. The vertex of (2) is \(C_S[-m]\otimes\omega^{-p}\). Before the shift and scalar twist we claim the cohomology algebra is \[
+ H^*(X,C_S)=
+       \bigwedge\big(U_S\otimes H^1(E,\mathcal O)\big)
+      \otimes\bigwedge\big(Z_S\otimes\omega\big),                    \tag{3}
+\] in degrees \(+1\) and \(-1\) respectively on the two generating spaces.
+
+Here the multiplication comes from the derived pullback of the algebra of the point. It can also be computed with the exterior Koszul algebra resolving the point by coordinate divisors. Use forest coordinates as above on \(X\). In \(E^S\), subtract from each nonforest coordinate its forest expression. These integer basis changes are automorphisms of powers of \(E\) commuting with \(\gamma\). The map is now \[
+             E^{r_S}\times E^{r-r_S}\longrightarrow E^{r_S}\times E^\eta,
+                    \quad (x,z)\longmapsto(x,0).
+\] The first coordinates simply cut out \(x=0\). Each remaining target coordinate gives the derived self-intersection of the origin of \(E\), with algebra \(k\oplus\omega[1]\) by pulling the divisor resolution back to the point. Each remaining source factor gives \(H^*(E,\mathcal O)\) with its degree-one line of square zero. Künneth gives the stated dimensions and product.
+
+The generators in (3) must agree across the different forest choices for adjacent maps. A source coordinate combination gives the pullback of \(H^1(E,\mathcal O)\) along its map \(X\to E\), followed by the unit into \(C_S\). This is additive in the combination since on \(E^2\) addition pulls the degree-one class to the sum, as seen by restriction to the two axes. In the displayed coordinates this gives precisely the quotient by the incidence columns.
+
+A relation \(z\in Z_S\) gives an integer map \(E^S\to E\) with composite on \(X\) identically zero. Pull back the degree-minus-one class of the derived self-intersection along this relation. Explicitly the restriction to the origin of \(E^S\) gives \[
+               L(0:X\to E)^*\mathcal O_o\ \longrightarrow\ C_S .
+\] The left side is the constant complex from the self-intersection. The restriction used here is the canonical map from derived pullback to ordinary inverse image followed by restriction to the point. It is functorial for compositions preserving the point, equivalently by adjunction from the augmentation at the point. For two relations use the map to \(E^2\) first and then addition. On degree-minus-one classes of the self-intersections the map for addition is its cotangent map at zero, hence the sum of the two coordinate classes. This follows directly on the divisor resolutions, where the map on the first Tor group is the map on the maximal ideals modulo their squares. Thus these classes too are additive. In forest coordinates the basic relations give exactly the \(\eta\) exterior letters of degree minus one. This proves (3) with the indicated natural generators. In particular restriction \(C_S\to C_{S+e}\) at a new edge is given by the quotient on \(U\) and inclusion on \(Z\).
+
+\Needspace{90pt}\subsection{3. The four maps}\label{elliptic-cube-the-four-maps}
+
+Suppress the one-dimensional scalar factors using a generator of \(\omega\) and the corresponding Serre-dual generator. These choices can be made over \(\mathbb F_2\) before base change. Replace the second exterior factor of (3) by its complementary exterior degrees on \(Z_S^*\) using \[
+       \bigwedge^b Z_S\simeq
+           \bigwedge^{\eta-b} Z_S^* \otimes\det Z_S .
+\] Trivialize the determinant by any integral lattice basis. Changes of that basis have determinant one in characteristic two. The vertex now has the form \(\bigwedge(U_S\oplus Z_S^*)\).
+
+First add a \(G\) edge. If its endpoints are in different components, the quotient on \(U\) kills the incidence vector of \(e\), and \(Z\) is unchanged. If the endpoints are in the same component, \(U\) is unchanged and \(Z\) gains a generator, a relation with coefficient one at \(e\). Inclusion on its exterior algebra becomes lift and wedge by the new coordinate functional \(z\mapsto z_e\) on \(Z_{S+e}\).
+
+For removal of an \(F\) edge use \(S\) for the set \textbf{after} removal. The boundary from \(S+e\) to \(S\) is obtained by tensoring the boundary of (2) with \(C_S\). These maps can be computed in the coordinates of (3) for \(S\).
+
+\begin{itemize}
+\tightlist
+\item
+  If adding \(e\) would raise rank, take the new edge coordinate as one of the free source coordinates. The boundary on that factor is the isomorphism \(H^0(\mathcal O_o\otimes\omega^{-1})\to H^1(E,\mathcal O)\) since \(\mathcal O_E(o)\) has one section and vanishing first cohomology by Riemann--Roch on the genus-one curve. This wedges by the restored incidence vector in \(U_S\).
+\item
+  If adding \(e\) would preserve rank, \(y_e\) is a linear combination of the constrained forest coordinates. In computing the boundary, first replace their regular Koszul resolution by the sheaf of \(x=0\). This is allowed because the extra factor and its map have locally free models. The new coordinate then evaluates at zero. The boundary on the added self-intersection kills its degree-zero factor and takes its degree-minus-one factor, tensored with \(\omega^{-1}\), isomorphically to the ground field. This is the identity entry of the \(F\) model in (2). The relation for this letter is the new coordinate minus its forest expression. Indeed after the forest equations are imposed, the restriction of this relation on the remaining target coordinate has derivative one. Equivalently subtract the forest expression in the target, a change restricting to the identity on the fiber over zero forest coordinates. Its effect after tensoring first with their regular quotient is the identity there. All older relation classes are pulled along unchanged. In complementary exterior degrees the boundary is the quotient killing \(z\mapsto z_e\).
+\end{itemize}
+
+Thus every dimension drop is the exterior quotient by a single letter and every rise is the reverse operation of lifting and wedging. The nonzero scalars in these descriptions are one, as the calculations of the maps and chosen bases descend to \(\mathbb F_2\).
+
+\Needspace{90pt}\subsection{4. Identification with the reduced cube}\label{elliptic-cube-identification-with-the-reduced-cube}
+
+We recall why these letters give the ordinary reduced saddle, including the portions of the circles away from the crossing. Use the marked dot quotient and let \(L_S\) have basis the remaining circle dots. Compare \href{https://arxiv.org/pdf/math/0201306\#page=7}{Khovanov, p.~7, Reduced cohomology} with the quantum grading reversed. Over the binary field the square-zero dot algebra is the exterior algebra of \(L_S\). A merge identifies two dots and thus quotients by their sum. A split lifts and multiplies by the sum of the two new dots, by the Frobenius formulas \(\Delta(1)=1\otimes X+X\otimes 1\) and \(\Delta(X)=X\otimes X\). These descriptions include the marked circle by putting its dot equal to zero.
+
+The dual \(L_S^*\) assigns scalars to circles with the marked value zero. Cut the sphere along all state circles. Their incidence graph on the complementary regions is a tree, since each added circle separates one region in two. Thus any assignment to the circles is the sum, on each circle, of the potentials on its two adjacent regions, unique up to a common constant. With the marked value zero one can and must set both adjacent potentials there to zero.
+
+The black regions are the components of the thickening of the graph on \(S\), and the white regions the components for the dual bands on the complement. Hence the black potentials are \(U_S^*\), potentials constant along \(S\) modulo constants. Using the root or using the marked black region to fix the constant gives the same quotient. The white potentials modulo constants are \(Z_S\). Indeed their dual differences are supported on \(S\) and give cycles by telescoping around each black vertex. This is injective modulo constants by connectivity of the full dual graph and surjective by the plane face count \(1+\eta\) for the subgraph on \(S\). This proves \[
+                          L_S=U_S\oplus Z_S^* .
+\] The sum of the two dots at a crossing evaluates on a circle assignment as the potential difference on the two regions of the color about to be joined, the common third region contributing twice. Thus on adding a band that joins black components this sum corresponds to the incidence letter. On deleting a band that joins white components it corresponds to the coordinate functional on cycles. The dual of a merge simply requires equality of the two potentials and retains the others, since the merged circles have the same assigned value and all unaffected arcs retain theirs. These are the natural inclusion of the constrained potentials and the unchanged space of the other color. This proves the entire quotient description and its reverse wedge description. Consequently subsection 3 gives exactly the reduced binary cube after scalar extension, including squares on which the two composites are zero.
+
+\Needspace{90pt}\subsection{5. Grading, symmetry and total rank}\label{elliptic-cube-grading-symmetry-and-total-rank}
+
+Use exterior degrees \(j,b\) in (3) \textbf{before} passing to complementary degrees. In the reduced cube the number of dot letters is \(l=j+\eta-b\), and the number of unmarked circles is \(r-r_S+\eta\). The total cohomological degree \(t\) and half quantum degree \(a\) are \[
+ \begin{split}
+ t&=m+j-b,\qquad
+ a=\frac{n+i-2v+r-r_S+\eta}{2}-l,\\
+ A&=(n+f+r-3v)/2,\qquad C=A-f+v,\\
+ a&= A-p-j+b,\qquad t=C-\delta .
+ \end{split}                                                       \tag{4}
+\] The grading formula is that of \hyperref[note-reverse-pair]{§329 (7) (\S\ref*{note-reverse-pair})}, with \(v\) here an integer count. In particular \(A\) is integral by evaluating at the empty band set and exterior unit. The character of \(\gamma\) on this term, including the \(p\) normal factors in (2), is \[
+                            \xi^{-j+b-p}=\xi^{a-A}.
+\] There is only one such character in a fixed \((i,t)\), since \(a=i+C-t\). This remains true on every subquotient. The page-\(s\) differential increases \(t\) by one and \(i\) by \(s\), so increases \(a\) by \(s-1\). It preserves the character. Thus \(s\equiv1\bmod 3\) whenever the differential is nonzero. This proves (1) after the first page.
+
+The total Euler characteristic is computed already on the first page. The normalized Jones sum gives \[
+       \chi(X,\mathcal L)=
+          \sum_{i,a}(-1)^{C+i-a}\dim E_1^{i,a}
+                    =(-1)^C V_K(-1).                               \tag{5}
+\] The alternating sum here is an integer even in characteristic two. The right side is nonzero since for a knot the Laurent polynomial has integral coefficients and its value at one is one, so its value at minus one is odd. By \href{https://www.math.ru.nl/~bmoonen/BookAV/CohomLB.pdf\#page=8}{van der Geer and Moonen, Chapter IX, (9.11) and (9.14)}, a line bundle of nonzero Euler characteristic on an abelian variety is nondegenerate and then has cohomology in just one degree. The hypothesis holds on the abelian variety \(E^r\) by (5). For \(r=0\) the rank calculation is immediate. Thus the dimension at the limit is the absolute value in (5), proving the comparison.
+
+\Needspace{90pt}\subsection{6. Detection with a separate support bound in each residue}\label{elliptic-cube-detection-with-a-separate-support-bound-in-each-residue}
+
+Suppose \(V_K=1\). Record the dimensions on the second page as slots. At each later page pair sources with targets according to the ranks of the maps, carrying the remaining dimensions forward. This is possible at each bidegree because the image is contained in the kernel. We obtain a partition into pairs of type (1) and one survivor. No choice of representatives simultaneous with another spectral sequence is needed.
+
+For a fixed \(a\), the signed count of slots with sign \((-1)^\delta\) is \(\mathbf 1_{a=0}\) by the Jones equality. Each elliptic pair stays in one residue of \(a\) and contributes opposite signs. Consequently the unique survivor has \(a\equiv0\bmod3\) and even \(\delta\).
+
+Suppose a nonzero residue occurs. In its \textbf{least} column take two slots with distinct diagonals \(x,y\), possible since the signed count is zero. Both must be sources. Thus \(x,y,x-1,y-1\) all occur within that residue. This gives at least three different diagonals. Dually the greatest column consists entirely of targets and contains both parities.
+
+Under the stated support bound this leaves only \(a\equiv0\bmod 3\). If there is more than one dimension, an elliptic pair forces the at most two occupied diagonals to be consecutive. Use also the reduced binary Bar-Natan sequence. Its arrows on reduced homology have shifts \((1,k)\) with \(k\ge1\) in \((i,a)\) and it has one survivor. This follows by filtering by quantum degree, with total rank from \href{https://arxiv.org/pdf/math/0411225\#page=5}{Turner, Theorem 3.1}. Indeed for a knot the total unreduced rank is two. At parameter one the two marked idempotents give exchanged summands by \(X\mapsto1+X\), and the marked quotient is one of them. A pair in this comparison must have \(k\) divisible by three, hence change diagonal by at least two. This is impossible. Thus the binary rank is one. The rational rank is then one by universal coefficients and the Euler sum. Apply \href{https://arxiv.org/pdf/1005.4346\#page=3}{Kronheimer and Mrowka, Corollary 1.3 and Proposition 1.4 and the intervening argument}.
+
+\textbf{Example and limitation.} In the rank-33 formal example of \hyperref[note-ascending-square]{§335, subsection 7 (\S\ref*{note-ascending-square})} the last regular summand starts on the bottom diagonal at \(a=2\). This slot cannot be a survivor, has no lower diagonal to land on, and would require a source at \(a\le-1\). There is none. The elliptic comparison therefore excludes this formal example even though its ordinary plane matching works. The argument does not exclude parallel rows with the same cancellation pattern shifted by three quantum indices. In particular it does not prove the necessary support bound for arbitrary knots.
+
+The companion \texttt{EllipticCube.lean} checks (4), the congruence and shift calculation, descent in nonzero residues, the support contradiction and the bottom-slot test from explicit hypotheses. It takes the comparisons and Euler consequences as inputs. The geometry and cube identification are paper arguments. We have not identified any of the new differentials with those in a previously constructed spectral sequence.

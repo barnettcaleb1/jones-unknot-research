@@ -1,0 +1,75 @@
+\papersection{Recovery under rotation}{What an ordinary Jones polynomial recovers under rotation}{cyclic-fold}
+The missing input in the preceding arguments is information about an open diagram from a single closure. Here is a case in which the ordinary polynomial gives that information. A rotation of prime-power order leaves a two-dimensional quotient of the space of matchings. In it, the closing value and a norm determine the whole column up to a twist. We give a geometric application in which one can also recognize the resulting gluing. This proof is independent of the fifth-root arguments.
+
+\textbf{Proposed detection theorem.} Let \(q=p^a>1\) be a prime power. Take the cyclic cover of the three-sphere branched over one component of a two-component two-bridge link. The other component lifts to a link \(K\) in the three-sphere. If \(K\) is a knot and \(V_K=1\) even just modulo \(p\), then it is the unknot. Apart from the two elementary gluings below, the span after reduction is \[
+ \operatorname{span}_t(V_K\bmod p)
+   =q\sum_{i=1}^m |k_i|-(q-1)\#\{i<m:k_i k_{i+1}>0\}.              \tag{1}
+\] Here \(k_i\) are the signed nonzero twist blocks of subsection 3. Span means largest exponent minus smallest. The two extreme coefficients after reduction are signs. This gives a lower bound for the ordinary span, since reduction can remove terms.
+
+The diagrams are classical. Compare \href{https://doi.org/10.1017/S0004972708001251}{Sang Youl Lee and Myoungsoo Seo, Figures 1--3} on periodic links with rational quotients. A close precedent is \href{https://koreascience.or.kr/article/JAKO200925836514701.pdf\#page=27}{Eunju Lee, Sang Youl Lee and Myoungsoo Seo, Theorem 5.7, p.~945}, an integral span calculation in degree three with all twist magnitudes at least two. Here the calculation is over the prime field, for arbitrary prime-power degree and including unit twist blocks. The proof specifies its signs independently. We make no priority claim.
+
+\Needspace{90pt}\subsection{1. The quotient by orbit sums}\label{cyclic-fold-the-quotient-by-orbit-sums}
+
+Write \(d=-A^2-A^{-2}\), \(t=A^{-4}\) and \(Z=d^{q-1}\). Use the reduced pairing of planar matchings on \(2q\) points with bar \(A\mapsto A^{-1}\) in the first entry. Rotate the points by two positions, calling this motion \(R\). Inside the \(R\)-invariant module over \(\mathbb F_p[A^{\pm1}]\) divide out by the span of the sums over all nonsingleton orbits of matchings. Each such orbit has size divisible by \(p\), even when its size is less than \(q\). Simply taking the image of the sum of all group elements could miss shorter orbits.
+
+The pairing descends because the pairing of an invariant with each member of an orbit is constant. Every commuting operator descends too. The coefficient at any fixed matching in the image of a nonsingleton orbit sum is zero by the same argument. A planar matching has an adjacent pair by taking an innermost arc. If the matching is fixed, the rotations of this pair exhaust it. Thus precisely two matchings survive, \[
+ w=(12)(34)\cdots(2q-1,2q),\qquad b=(23)(45)\cdots(2q,1).
+\] Their matrix of pairings is \(\left(\begin{smallmatrix}Z&1\\1&Z\end{smallmatrix}\right)\). Rotation \(J\) by one position interchanges them. Let \(Y\) act by the same half twist on every pair of \(w\), using \(A^{-1}I+Ae_i\) and multiplying each twist by \(A\). This convention gives eigenvalue \(-A^4\) on a cup. In column coordinates, \[
+ J=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ Y^k=\begin{pmatrix}\lambda^k&F_k\\0&1\end{pmatrix},
+ \qquad \lambda=(-A^4)^q,\qquad F_k=(\lambda^k-1)/Z.             \tag{2}
+\] Indeed the identity term on \(b\) contributes one to \(b\). Every reconnection leaves at least one pair of \(w\) and hence cannot contribute there. The closing row \((Z,1)\) has eigenvalue \(\lambda\), which determines the other entry. Taking powers gives (2). The quotient is Laurent since \(\lambda-1=(-A^4-1)^q=(A^2d)^q\) in characteristic \(p\).
+
+\Needspace{90pt}\subsection{2. Recovery from one row}\label{cyclic-fold-recovery-from-one-row}
+
+Take the bracket column \(x\) of a diagram of a trivial arc system with arbitrary boundary marking. Suppose its reduction modulo \(p\) is invariant under \(R\). Assume its pairing with \(w\) is a signed monomial in this reduction and normalize it to one. Its squared norm is \(Z\), since doubling the arcs gives the \(q\)-component unlink and the normalization has norm one. Write its image in the quotient as \((a,b_0)\). Then \[
+ Za+b_0=1,\qquad
+ Z\langle x,x\rangle-\overline{(Za+b_0)}(Za+b_0)
+      =(Z^2-1)\bar b_0 b_0.
+\] It follows that \(\bar b_0 b_0=1\). Thus \(b_0\) is a monomial with coefficient a sign, and \(Z\) divides \(1-b_0\).
+
+For \(q>2\) necessarily \(b_0=\lambda^j\) for an integer \(j\). Write \(b_0=cA^n\). The constant case gives one. For odd \(p\), taking two roots of \(A^4=-1\) whose quotient has order four gives \(4\mid n\) and fixes the sign. Each root has multiplicity \(p^{v_p(n)}\) in \(1-b_0\), so \(p^{v_p(n)}\ge q-1>q/p\). This gives \(4q\mid n\). For \(p=2\) the sole root is one and the necessary multiplicity is \(4(q-1)>2q\), again giving \(4q\mid n\). When \(q=2\) the same proof only forces \(4\mid n\).
+
+Consequently for \(q>2\) the actual closing-side motion \(Y^j\), renormalized by \(\lambda^{-j}\), takes the column to \((0,1)\) in this quotient. This statement requires only invariance of the reduced vector. Recognizing the actual tangle from this conclusion alone would be unjustified. The following gluing has enough additional structure to do so.
+
+\Needspace{90pt}\subsection{3. The marked gluing}\label{cyclic-fold-the-marked-gluing}
+
+Each component meets the bridge sphere twice. Use the two disjoint bridge disks in each ball to make the axis a diameter with poles \(0,\infty\) and the second arc the push-off of the right semicircle from \(\mathrm i\) to \(-\mathrm i\). Indeed the two boundary traces of the disks are disjoint arcs on a sphere and can be taken to the standard pair by a homeomorphism. Order the two poles consistently and choose opposite chart orientations in the balls. The comparison on the sphere preserves orientation and fixes the poles individually.
+
+After forgetting the two ordinary marks the comparison is isotopic to identity fixing the poles. Straighten a joining arc, fix it pointwise, cut to a disk and use the Alexander trick. Tracking the marks therefore gives a two-point motion in \(\mathbb C^*\). A homotopy of motions preserves the resulting marked isotopy class by isotopy extension, using disjoint small disks for local moves.
+
+These motions, modulo the simultaneous full turn, are generated by the half turn \(J\) and the half twist \(Y\) along the right semicircle. To check this use the coordinates \((y,x/y)\) on the ordered configuration of two points \(x,y\) in \(\mathbb C^*\). These identify it with \(\mathbb C^*\times(\mathbb C\setminus\{0,1\})\). The first factor gives simultaneous full turns, trivial in the marked sphere. Starting at \((x,y)=(\mathrm i,-\mathrm i)\), move \(x\) clockwise and \(y\) counterclockwise through half a turn with equal angular speeds. Keep \(x\) at slightly smaller radius than \(y\) in the interior of the motion. Reversing the radial choices gives the opposite twist. Follow each exchange by \(J\). The two ratio loops from \(-1\) turn once clockwise, one inside the unit circle enclosing only zero, the other outside enclosing both zero and one. These nested loops meeting at the basepoint generate the fundamental group of the twice punctured plane. This accounts for pure motions, and \(J\) accounts for exchange.
+
+The cover around the unknotted axis is again the three-sphere by the angular covering in each ball. The standard semicircle lifts to the \(q\) cups of \(w\). A lift of \(Y\) twists in the \(q\) disjoint lifted disks, choosing its direction as in (2). A lift of \(J\) rotates one position. Its square is the deck rotation, which commutes with both operators and extends over the cups. Other choices of lifts differ by this rotation. We can thus remove adjacent half turns and absorb exterior powers of \(Y\) into the cups, geometrically as well as in the bracket up to framing. No remaining half turn gives the \(q\)-component unlink. Just one gives a single planar circle. Otherwise the word, read from right to left, is \[
+                 JY^{k_m}J\cdots JY^{k_1}J,\qquad m\ge1,\quad k_i\ne0,
+\] where there is one \(J\) between successive blocks. The proof does not require uniqueness of this expression.
+
+\Needspace{90pt}\subsection{4. Why neither extreme cancels}\label{cyclic-fold-why-neither-extreme-cancels}
+
+The rightmost \(J\) starts the column at \((0,1)\). Each subsequent \(JY^k\) acts by \[
+                  (a,b_0)\longmapsto (b_0,\lambda^k a+F_k b_0).
+\] Use the highest exponent of \(A\) and the negative of the lowest as two degrees. Put \(h=2(q-1)\), the degree of \(Z\) at both ends. For one block write \(M=4q|k|>2h\). Call the end where \(\lambda^k\) has degree \(M\) favorable for that block. At the favorable and opposite ends \(F_k\) has respective degrees \(M-h,-h\).
+
+After the first block the column is \((1,F_k)\). Both entries are nonzero. The difference of degrees of the second and first entries is greater than \(h\) at the favorable end and exactly \(-h\) at the other. This persists. At the next favorable end, if the sign repeats, \(F_k b_0\) wins strictly and the second degree gains \(M-h\). If the sign changes, \(\lambda^k a\) wins by \(2h\) and the gain is \(M+h\). At the opposite end the old difference is at least \(-h\), so \(F_k b_0\) wins by at least \(M-2h>0\) and the gain is \(-h\). These comparisons prove the assertion by induction and preserve extreme coefficients up to sign.
+
+In the final closure \(Za+b_0\) the second term wins at the last favorable end and the first wins at the other, adding \(2h\) in all to the breadth of \(b_0\). The first block thus costs \(M\) including this last correction. Each later block costs its \(M\) minus \(2h\) exactly when the sign repeats. Divide by four for \(t\). Framing and writhe contribute only monomials. This proves (1), which is at least \(q+m-1\). For a knot the only remaining possibility for polynomial one is the single planar circle.
+
+\Needspace{90pt}\subsection{5. Recovery without a two-bridge assumption}\label{cyclic-fold-recovery-without-a-two-bridge-assumption}
+
+There is another way to recover an open quantity. Take any oriented knot \(D\) in a solid torus, and its full inverse image \(\widetilde D\) under the angular \(q\)-fold cover, with lifted orientations. Write \(X=A^2\), \(\delta(X)=-X-X^{-1}\). Use the absolute annular bracket \(P_D(X,y)\) with writhe correction, giving each trivial circle value \(\delta(X)\) and each essential circle value \(y\). The ordinary filling gives \(\delta(X)V_D(X^{-2})\). Then \[
+ \delta(X)V_{\widetilde D}(X^{-2})
+        =P_D(X^q,\delta(X))\quad\bmod p.                         \tag{3}
+\] This type of congruence has precedents, in particular \href{https://arxiv.org/pdf/1707.03279\#page=3}{Melissa Zhang, Corollary 4} for period two in annular Khovanov conventions. For (3), smooth a lifted annular diagram. Orbits of size greater than one disappear, and the fixed smoothings are exactly the lifts of smoothings downstairs. Each trivial circle has \(q\) lifts and each essential circle one. The writhe and the smoothing exponents multiply by \(q\). Use \(\delta(X)^q=\delta(X^q)\) in the prime field.
+
+\textbf{What can be inverted.} Suppose \(\widetilde D\) is a knot of Jones polynomial one modulo \(p\). Then \(D\) has odd winding and \[
+      P_D(X,y)-y\in (y^{2q}-\delta(X)^2)
+        \quad\text{in }\mathbb F_p[X^{\pm1},y].                   \tag{4}
+\] In particular, if a meridian disk meets \(D\) in fewer than \(2q+1\) points, its entire annular polynomial is \(y\) modulo \(p\). More generally, given odd winding and this bound, the ordinary polynomial of the lift determines the entire annular polynomial modulo \(p\).
+
+To prove this, all essential counts \(j\) have the winding parity by intersection modulo two. If they were even, reduce (3) modulo \(\delta(X)^2\). Only the constant term \(c_0(X^q)=c_0(X)^q\) in \(y\) remains. It cannot agree with \(\delta(X)\) to this precision. For odd \(p\) the latter has simple zeros. For \(p=2\) an even winding already implies a disconnected lift by monodromy.
+
+Every term \(X^e y^j\) in \(P_D\) has \(e+j\) odd. The writhe correction gives integral \(X\)-exponents. Changing one smoothing alters its crossing contribution to \(e\) by one and the total number of circles by one modulo two. Counting the trivial circles in \(e\) proves the common parity. Filling \(y=\delta(X)\) identifies it from the ordinary polynomial of a knot, which is integral in \(t\) and nonzero at one. Thus for odd winding all the \(X\)-exponents are even. Divide by the monic relation in (4), which vanishes under (3) and preserves these parities. In the remainder each term with fixed \(j\) has the form \[
+              c_j(X^q)\delta(X)^j,\qquad j=1,3,\ldots,2q-1
+\] after substitution. Its highest exponent is \(q\deg_X c_j+j\) when \(c_j\ne0\). These degrees are distinct modulo \(2q\). Hence a nonzero remainder cannot disappear, and one can read off and subtract its highest terms in turn. Cutting at the stated meridian disk gives a diagram in which each essential circle consumes at least one intersection point in every smoothing. This proves (4) and the recovery claim.
+
+The bound here uses an actual cyclic covering. For general knots the usual scalar pairing gives no such splitting into residue classes. Subsection 2 also explains a separate loss of information, since the two surviving coefficients do not record the discarded orbit sums.

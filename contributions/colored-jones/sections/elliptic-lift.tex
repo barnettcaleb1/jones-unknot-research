@@ -1,0 +1,89 @@
+\papersection{Elliptic comparison with odd Khovanov homology}{Elliptic comparison with odd Khovanov homology}{elliptic-lift}
+The two exterior factors in \hyperref[note-elliptic-cube]{§353 (\S\ref*{note-elliptic-cube})} do different jobs. One describes the remaining free coordinates of the product of curves. The other counts equations made redundant by the forest relations. Turning the latter factor into its dual introduces degree-dependent signs. Removing those signs allows two different elliptic curves to constrain the \textbf{same} odd homology.
+
+\textbf{Proposed results.} For a knot there are comparisons from reduced odd Khovanov homology over \(\mathbb C\) to rank \(|V(-1)|\) with the following possible shifts, one comparison on each line. \[
+\begin{array}{c|c}
+ E&(\Delta i,\Delta a),\quad j\ge1\\ \hline
+ y^2=x^3-x&(4j+1,4j)\\
+ y^2+y=x^3&(6j+1,6j)
+\end{array}                                                        \tag{1}
+\] For the binary comparison of §353 the first possible higher arrow has the form \[
+               d_4=\beta_o Z+Z\beta_o,\qquad |Z|=(3,3),             \tag{2}
+\] after field extension. Thus on any residue modulo three where the odd Bockstein vanishes, every elliptic pair has half quantum displacement at least six. We also show that a nontrivial Jones unit requires at least eight binary dimensions in each occupied nonzero residue, and has to occupy such a residue given the detection input in §333.
+
+The geometric construction is diagram dependent. A comparison here is a spectral sequence with specified starting homology and final rank. We make no assertion about diagram invariance of \(Z\) and use no identification with the earlier height operation \(B\). In particular (1) does not let us substitute rational \textbf{even} homology for odd homology.
+
+\Needspace{90pt}\subsection{1. The edge signs}\label{elliptic-lift-the-edge-signs}
+
+Keep the notation of §353. First work integrally on the exterior lattices, extending to the coefficient ring of the curve. The same argument applies over \(\mathbb C\) and over the unramified ring \(R=\mathbb Z_2[\xi]\) for a primitive cube root \(\xi\). Over \(R\) use the second equation in (1). Its reduction is smooth by §353, its characteristic-zero fiber is smooth and its section at infinity is the origin. The forest coordinates and integral changes of bases still work over this ring. At the origin section the Koszul calculation is relative to \(R\). Each extra zero equation gives the conormal line in degree minus one. The remaining elliptic factors have free structure-sheaf cohomology in degrees zero and one by the genus-one calculation and base change. Concretely, the plane cubic sequence with first term \(\mathcal O_{\mathbb P^2}(-3)\) also gives this calculation over \(R\). The products are therefore free, commute with reduction, and the same generators work by the functorial construction of §353 (3). Normalize the degree-one generator to be the boundary of the unit principal part in (2) of that section. This is a basis over \(R\) by its reduction.
+
+Write \(u\) for the cut exterior degree, \(j\) for the cycle exterior degree \textbf{before} dualizing, \(w=\eta-j\) for its complement and \(l=u+w\). We use right wedge for a split, up to a constant sign on each edge. Dualize a cycle element \(\psi\) by the functional \(\rho\mapsto\mathrm{vol}(\psi\wedge\rho)\) with an integral volume. Pull all shift factors in the tensor product to the front, with Koszul signs, and put the cut exterior algebra first. A new shift on a restriction then has only constant signs from the other shifts. The degree-one boundary on removal still carries its Koszul sign on the exterior factors.
+
+\begin{itemize}
+\tightlist
+\item
+  On independent addition there is just the quotient on cuts. On dependent addition put the new cycle generator last in the new volume. The dualized map is then right wedge by its coordinate. There are no degree-dependent signs in either case.
+\item
+  Independent removal is left wedge on the cut exterior algebra, so contributes the extra sign exponent \(l\) on passing to right wedge.
+\item
+  For dependent removal the degree-one boundary passes the cut exterior factor with exponent \(u\). On a cycle wedge with the new generator last it contracts that generator with exponent \(j-1\). In the volume pairing the last generator must pass \(w\) complementary arguments to compare the two duals. Thus the extra exponent for the quotient is \(u+\eta-1\).
+\end{itemize}
+
+Multiply each vertex summand by the sign of exponent \[
+                         p u+(p+\eta)w+\binom{w}{2}.                 \tag{3}
+\] Its changes modulo two are \(0,p+\eta+1,l+p-1,u\) in the order just considered. They remove every degree-dependent sign. A determinant sign in a lattice basis or an orientation of a new letter contributes at most another constant edge sign.
+
+\textbf{Comparison with the odd cube.} Use \href{https://arxiv.org/pdf/0710.4300}{Ozsváth, Rasmussen and Szabó, §§1--2 and 4}. The reduced exterior letters are the augmentation kernel on the circles. Their dual is the space of potentials on those circles modulo constants. Integral potentials on circles modulo constants are the sums of independent potentials on black and white components, modulo the two separate constants. This is an integral isomorphism by the incidence tree used in §353, propagating by subtraction. At either smoothing the difference of the two adjacent circle labels therefore evaluates as the corresponding difference on just one color. Orient the white differences by the dual edge orientations so that they are integral flows. On each edge only the kernel line and its primitive generator up to sign matter. The cut quotient and flow-dual quotient are thus the ordinary merge identifications. The maps in the opposite directions are the odd split maps up to sign, after the common passage to right wedge. To pass from left wedge one can multiply exterior degree \(l\) by the sign of \(\binom l2\) at every vertex.
+
+It remains important to compare the \textbf{edge assignment}. Use \hyperref[note-odd-comparison]{§348, subsection 6 (\S\ref*{note-odd-comparison})}. Both complexes have square zero, here because the map is the first page differential. On faces with nonzero composites the sign ratio has trivial product around the square since the composites have a unit entry. The only unconstrained faces have two parallel nonloops after contraction with opposite band directions. The argument there for a binary cochain of sign ratios uses the cube relation and the propagation along mixed cycles. It works unchanged for ratios in \(\{1,-1\}\) over the integers. The residual bit for each graphic block is removed by negating the cut part of that block on every vertex. This multiplies the split on removal in the block by \(-1\) and preserves the other maps. The remaining closed ratio is removed by vertex signs. All sign changes, including (3), reduce to the identity modulo two. This gives the specified binary identification for the Bockstein of the signed cube.
+
+\Needspace{90pt}\subsection{2. The complex curves}\label{elliptic-lift-the-complex-curves}
+
+The rank calculation of §353 (5) applies over \(\mathbb C\) without any change. The automorphism of the first curve in (1) given by \((x,y)\mapsto(-x,\sqrt{-1}\,y)\) acts on the cotangent at infinity by a primitive fourth root, using \(x/y\). On the second curve compose the cubic rotation with inversion \((x,y)\mapsto(x,-1-y)\). This acts on the cotangent by a primitive sixth root. Both fix the origin and preserve incidence differences as group homomorphisms. The character of a vertex class in each case is the indicated root to the power \(a-A\), with \(A\) as in §353 (4). As before, it persists on subquotients. All nonzero differentials have height change one more than a multiple of the order of the root. This proves (1).
+
+The two restrictions concern separate matchings. Requiring one matching with jumps divisible by twelve would need another argument.
+
+\Needspace{90pt}\subsection{3. The first possible binary arrow}\label{elliptic-lift-the-first-possible-binary-arrow}
+
+Use the lift of the second curve over \(R\). Its cubic rotation still has order three and commutes with inversion. Take a cochain model of the filtered global sections with both actions, for example by closing a finite affine cover under the finite group, using alternating Čech cochains with the permutation signs. The intersections are affine since the scheme is separated. The terms are flat over \(R\) and reduce to the corresponding Čech cochains since the complexes are locally free and the intersections affine. Project to the three characters of the rotation, using \(1/3\) in \(R\).
+
+We record why we may use a finite free model on the first page with higher entries. Within each character choose cycles lifting the free cohomology bases of each filtration quotient. Construct a differential \(\partial\) on these bases and a filtered comparison \(j\) to the original complex with differential \(D\), starting with those cycles. At positive height increase \(s\), suppose \(E=Dj-j\partial\) and \(\partial^2\) vanish at lower increases. The identity \[
+                    DE+E\partial=-j\partial^2
+\] first gives \((\partial^2)_s=0\) by passing to cohomology of the filtration quotients. Thus \(E_s\) is closed. Take its cohomology class for \(\partial_s\) and correct \(j_s\) by a primitive. This terminates since the filtration is finite. The comparison is a quasi-isomorphism on each graded piece also after reduction, by the free vertex calculation. Inversion transfers to a filtered cochain endomorphism \(I\) commuting with \(\partial\) and preserving the characters. Indeed the filtered Hom from the retained finite free module to the cone of \(j\) is acyclic by filtration increase, since each graded target cone is acyclic. Apply this to the composite of \(j\) with inversion. We do not require a strict involution on the retained model.
+
+In the following equations subscripts denote increases in height. The character condition and total degrees give \[
+  \partial=d+C_4+C_7+\cdots,\qquad I=P+I_3+I_6+\cdots,
+        \qquad P=(-1)^{a-A},
+\] with \(d\) the signed cube differential of subsection 1. Here \(P\) commutes with \(d\) and anticommutes with \(C_4\). The latter is a chain map with the odd sign since \(d C_4+C_4 d=0\). Its square is nullhomotopic by \(C_4^2+d C_7+C_7 d=0\). The height-four equation for inversion gives \[
+ d I_3-I_3 d=-2C_4 P,\qquad d H-Hd=2 C_4,\qquad H=-I_3P .
+\] Thus \(H\) reduces to a binary chain map. If \(d x=2y\) for a lifted cycle, then \[
+                     d(Hx)=2(C_4 x+Hy).
+\] Reduction of the half on the left represents the odd Bockstein applied after \(Z\), the map induced by the reduction of \(H\). The last term on the right gives \(Z\beta_o\) after division. The remaining term represents \(d_4\) in §353 because there are no height-two or height-three entries. This proves (2). In particular the conclusion still applies when odd integral homology has torsion. We did not identify reduction of integral homology with binary homology.
+
+\Needspace{90pt}\subsection{4. Two comparisons inside each residue}\label{elliptic-lift-two-comparisons-inside-each-residue}
+
+Suppose \(V_K=1\). Fix an occupied nonzero residue of \(a\) modulo three. Use columns \(k=(a-r)/3\) for the fixed representative \(r=1\) or \(2\). There are two perfect matchings of the dimensions in this residue with positive integer \(j\). \[
+ \begin{array}{c|cc}
+                   &\Delta k&\Delta\delta\\ \hline
+ \text{elliptic}   &j&-1\\
+ \text{height}     &j&j-1
+ \end{array}                                                       \tag{4}
+\] The second uses the polynomial height comparison in \hyperref[note-free-corner]{§349, subsection 3 (\S\ref*{note-free-corner})}, from \href{https://arxiv.org/html/2612.46750v1\#S3}{Cheng, §§3--4}. Its one survivor has \(a=3\delta\) and hence is outside this residue. The elliptic survivor is outside by §353. The matchings use the same dimensions without any simultaneous choice of basis.
+
+There are at least three columns. A single column cannot have any pair. With only two columns, every pair in each matching must run from the first to the last. The sum of diagonal labels must then strictly decrease for the first matching and weakly increase for the second. This is impossible. Thus the span in \(a\) within this residue is at least six. If \(\beta_o\) is zero there, the span is at least nine. Indeed a span of six would require middle slots with no elliptic partners by (2).
+
+\textbf{There are at least eight dimensions in this residue.} Each column has both diagonal parities with equal multiplicity by the Jones equality. If there were only six slots, they would lie two apiece in three columns. Each matching would use exactly one pair between every two columns. Let \(d,e\) be the consecutive positive column spacings. Using the height matching, the three multisets of diagonal labels would be \[
+ \{L,K\},\quad \{K+d-1,J\},\quad\{L+d+e-1,J+e-1\}.
+\] Using the elliptic matching they would have to be \[
+ \{A,B\},\quad\{B-1,C+1\},\quad\{A-1,C\}.
+\] If \(B=K\), then \(J=K-1\) and \(C=K+d-2\). The last-column sums differ by \(2e\). Otherwise \(B=L\). If \(K+d-1=L-1\), then \(C=J-1\) and the sums differ by \(2(d+e)\). In the remaining case \(J=L-1,C=K+d-2\). Equality of the last sums gives \(K=L+e\), making both elliptic entries strictly smaller than \(L+d+e-1\). This exhausts the possibilities.
+
+At least one such residue occurs for a nontrivial knot by the nonvanishing of the first reduced Bar-Natan operator as used in \hyperref[note-odd-index]{§333 (\S\ref*{note-odd-index})}, conditional on \href{https://arxiv.org/html/2612.46750v1\#S1}{Cheng, Theorem 1.2}. Indeed that operator changes the residue. If both occur the rank contribution is at least sixteen and the overall span increases by at least one beyond the common lower bound, since the first indices cannot coincide.
+
+\Needspace{90pt}\subsection{5. A limit of the two comparisons}\label{elliptic-lift-a-limit-of-the-two-comparisons}
+
+The bound eight for an occupied nonzero residue is sharp for these formal data. Take the regular module \(P\) of \hyperref[note-ascending-square]{§335, subsections 5--7 (\S\ref*{note-ascending-square})}, starting at \(a=0\), and its augmentation ideal \(J\). Their unsigned column polynomials are \[
+                (1+z)(1+z^2)(1+z^3),\qquad (1+z)(1+z^2)(1+z^3)-1.
+\] Use a copy of \(P\) on diagonal two and \(J\) on diagonal one. Translate two further copies of \(P\) by a positive multiple \(D\) of six in \(a\), placing them on diagonals one and zero. The Euler polynomial is one. Each nonzero residue has eight dimensions. Use the regular actions of §335 on each copy. They restrict to the ideal, including the reverse map there, which replaces \(B\) by \(b\) in the two exterior summands when the other exterior factor permits it. The \(b\) and \(B\) comparisons leave just the classes of \(b\) and \(B\) on the ideal. These have \(a=1,3\) respectively on diagonal one as required. In the elliptic comparison use the identity on the top copy to the translated middle one, and inclusion on the ideal to the translated bottom copy. The unique survivor has \(a=D,\delta=0\). The two maps have shift \((D+1,D)\). Both Bocksteins and the first elliptic arrow may be zero. Taking \(D\) divisible by twelve even allows the same dimensions and pairing for both tests (1). This gives a formal object of rank 31. Replacing the ideal with a regular module and adjoining an isolated origin gives rank 33. Neither example is given by a knot. Further constraints would be needed to prevent these translations.
+
+The companion \texttt{EllipticLift.lean} checks the sign changes, the operator identity from inversion, the half-cycle computation and the two- and three-column contradictions from their numerical inputs. The signed geometric comparison and passage to homology remain on paper. Internal review only.

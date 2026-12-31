@@ -1,0 +1,87 @@
+\papersection{Choosing weights to recover ordinary faces}{Choosing weights to recover ordinary faces}{face-weights}
+There is a choice in the twisted tree calculation which can affect local ranks even though the global ranks stay fixed. We exploit it to recover \textbf{ordinary} reduced homology on a chosen face of the crossing cube. Several faces can be recovered at once subject to an explicit compatibility test. The last example shows how a conflict between two such choices can be essential for the unknot.
+
+We work with binary coefficients. Use the reverse saddles of \hyperref[note-tree-transport]{§337 (3) (\S\ref*{note-tree-transport})}, the cut and flow descriptions of \hyperref[note-cut-extension]{§340 (1) and subsection 3 (\S\ref*{note-cut-extension})}, and the notation of \hyperref[note-boundary-complex]{§344 (1)--(5) (\S\ref*{note-boundary-complex})}. For the background on local weights and twisting see \href{https://arxiv.org/pdf/1109.0508}{Roberts, equations (1)--(2) and Theorem 2.14} and \href{https://arxiv.org/pdf/1109.1805v1}{Jaeger, Theorem 3.1}. The proof uses the displayed cube identities directly. Our proposed contribution is the choice of which faces to retain, the control of their ranks and the simultaneous test. No priority or independent review is claimed.
+
+\Needspace{90pt}\subsection{1. An outside cube with polynomial entries}\label{face-weights-an-outside-cube-with-polynomial-entries}
+
+Let \(C,L\subset k^E\) be the cut and flow spaces over \(k=\mathbb F_2\) for the connected black graph of a knot diagram. For an edge subset \(A\), use \(k^A\) also for its coordinate subspace extended by zeros. Then \[
+           k^E=C\oplus L,\qquad C_G=C\cap k^G,\qquad L_G=L\cap k^G.
+                                                                    \tag{1}
+\] Indeed the tree count is odd by the bracket at determinant, since the knot determinant is odd. For a full row rank incidence matrix \(B\), the determinant of \(BB^t\) is the tree count modulo two by Cauchy--Binet. This proves the direct sum for \(C=\operatorname{im}B^t\) and \(L=\ker B\).
+
+Give the edges scalar weights \(z\) over any extension field of \(k\), writing \(z(x)=\sum z_j x_j\) for evaluation on a vector. For this section impose \[
+    z(x)\ne0\quad\text{for every nonzero binary }x\in C_G
+                           \text{ or }x\in L_G .                    \tag{2}
+\] We do not test all mixed sums in \(C_G+L_G\). Independent weights always suffice. Call \(Q\subset G\) good if it is independent and spans the quotient by \(W=[F]\). Equivalently these are the \(Q\) in the sets \(X_D\) of §344. They form an order-convex set in the Boolean lattice. Write \(D=D(Q)\) and \(d=\dim D\). Then \(|Q|=h+d\).
+
+\textbf{Partial reduction.} There is a complex with one space \(H_Q(z)\) for each good \(Q\). Its dimensions, grading and differential are \[
+ \begin{split}
+   \dim H_Q(z)&=\#\{\text{bases on } F\text{ in }W/D\},\\
+   \delta(H_Q(z))&=\delta_0-d,\\
+   \partial_{Q',Q}(z)&=\text{induced saddle},\qquad Q'=Q+j,\ j\in G-Q .
+ \end{split}                                                        \tag{3}
+\] Only arrows between good sets are retained. The spaces admit bases in which all entries are polynomials in \(z\). Over every field and at every point satisfying (2), the homology by \(\delta\) is ordinary reduced Khovanov homology of the knot, extended to that field and folded to \(\delta\). Thus the ranks of the total matrices between successive levels are constant there, by starting at the first level and using rank-nullity. A block of such a matrix need not have constant rank.
+
+Here is the proof. Use the band set \(R=P\cup Q\), \(P\subset F\). The vertex exterior algebra is on the dual of \[
+              C_R=(C\cap k^{E-R})\oplus(L\cap k^R).
+\] The dot perturbation \(\ell_z\) is exterior multiplication by \(z|_{C_R}\). Globally the perturbed complex is conjugate to the ordinary one by the product of \(1+z_j H_j\) of §337, preserving \(\delta\). First take the differential at fixed \(Q\), \[
+                  d_F+\ell_z ,
+\] where \(d_F\) deletes inside bands. If \(Q\) is dependent a nonzero flow on \(Q\) belongs to every \(C_R\) there. If \(Q\) misses the exterior quotient, a nonzero cut vanishing on \(F\cup Q\) does the same. By (2) exterior multiplication is then contractible at every vertex. The whole column is acyclic by the finite filtration by inside height.
+
+For good \(Q\), first ignore the dot perturbation. This column amounts to fixing a forest of black bands and the other outside smoothings. The residual matroid on \(F\) is represented in \(W/D\). The ordinary column has homology on \(\delta_0-d\) with one generator per basis. One can use the argument of §344, resolving all the \(G\) bits first, since a good choice extends to a tree and the resulting connected plane graph admits the same activity argument. For an algebraic verification, the exterior generator space at \(P\) is \[
+ W/(D+[P])\ \oplus\ Z_D(P)^*,\qquad
+ Z_D(P)=\{p\in k^P:Bp\in D\}.
+\] Indeed quotient by \([Q]\) in the cut term and project a flow to its \(P\) coordinates, using independence of \(Q\) for uniqueness of the lift. Write \(s=w-d\), \(c=s-\operatorname{rank}_{W/D}(P)\), \(j\) for exterior degree. The inside deletion maps preserve \(a_I=c-j\) by the quotient and wedge rules. The homology satisfies \(a_I=s-|P|\). At a loop the deletion quotients out a cycle generator, leaving the present state with that generator. At a coloop it wedges a new cut generator, leaving the absent state without it. These give the asserted line by induction. For any other edge, deleting preserves \(s\) and contracting decreases both \(s\) and the present size by one. The two parts thus have homology on the same line, so the connecting map is zero by \(a_I\). This proves the line and the basis count by deletion and contraction from the empty set. In the grading of §344 one has \(\delta=\delta_0-d+a_I+|P|-s\), as also follows by comparing to a basis.
+
+Choose a contraction onto this homology at fixed \(Q\), homogeneous in the ordinary quantum index. Its homotopy increases \(|P|\) by one. Perturb by \(\ell_z\) using the finite sums of §344 (6), before dropping higher terms. They are polynomial since the perturbation fixes \(P\). The transferred differential drops \(\delta\) by one and is zero by concentration. This proves the assertion on \(H_Q(z)\), even before specializing \(z\).
+
+Finally contract at all \(Q\) and perturb by the remaining outside additions. A term with \(j\) such additions in the transferred differential raises \(|Q|\) by \(j\) and drops \(\delta\) by one. Between good sets this requires \(j=1\). Thus precisely the ordinary outside saddle induced on the perturbed columns survives. The matrices between those columns use no contraction of a bad column, so the denominators used in discarding bad columns never enter the answer. The same proof works inside any interval of outside sets, with the grading inherited from the big diagram.
+
+\Needspace{90pt}\subsection{2. A face on which the perturbation disappears}\label{face-weights-a-face-on-which-the-perturbation-disappears}
+
+Fix two good sets \(Q_0\subseteq Q_1\), and write \(J=Q_1-Q_0\), \(A=F\cup J\). The face varies precisely \(A\). Thus the black smoothing is fixed present on \(Q_0\) and absent on \(G-Q_1\). Let \[
+ U=(C\cap k^{E-Q_0})+(L\cap k^{F\cup Q_1}),\qquad
+ B_{\rm face}=U\cap k^{E-A}.                                      \tag{4}
+\] We will distinguish this subspace from the incidence matrix \(B\). The space \(U\) is the span of all \(C_R\) on the face. This follows by taking the smallest \(R\) for the cut part and the largest for the flow part. In particular \(B_{\rm face}\) consists of the sums of a cut and a flow of the indicated kinds which agree on \(A\). Restriction to \(A\) identifies their common values with the bicycle space (cut space intersected with flow space) of the minor after the fixed smoothings. Indeed contraction of \(Q_0\) means constancy there for potentials, deletion of \(G-Q_1\) means zero there for flows. Each projected cut or flow lifts uniquely since \(F\cup Q_0\) spans and \(Q_1\) is independent. By (1) the sum of two such lifts determines them.
+
+\textbf{Face specialization.} We can choose weights satisfying (2) for which (3) restricted to \([Q_0,Q_1]\) has the ordinary reduced homology of the fixed-smoothing face with its inherited \(\delta\) shifts. In fact we can make \(\ell_z\) identically zero on this face.
+
+To prove this, the cut part of \(U\) meets \(C_G\) trivially, since a cut in the intersection vanishes on \(F\cup Q_0\). The flow part meets \(L_G\) trivially by independence of \(Q_1\). By (1) this proves \[
+                         U\cap(C_G+L_G)=0.                          \tag{5}
+\] Use the quotient map \(k^E\to k^E/U\) as a vector-valued weight. Make it scalar by sending a basis of the quotient to independent indeterminates over \(k\). This preserves its kernel on binary vectors. It vanishes on every \(C_R\) in the face and satisfies (2). Apply (3) to the full diagram and to the interval with these same weights. The interval statement uses a subquotient complex. It does not identify its homology with a summand of the global homology.
+
+For two neighboring good sets the only differential in the interval is the individual block of (3). Hence we can attain its \textbf{ordinary} rank in a global matrix of unchanged total rank. If \(n_0,n_1\) are the two dimensions in (3) and \(b\) is the total ordinary reduced rank on the face, this rank is \[
+                             (n_0+n_1-b)/2 .                        \tag{6}
+\] If the minor has no bicycles this rank holds for all choices satisfying (2), by the next argument. In general (6) is a minimum over those choices. Indeed a polynomial matrix may be specialized along \(z\mapsto t z\) to zero, where its rank is (6). At nonzero \(t\) the ranks agree by conjugating the column complexes with the rescaling by \(t^{-a}\) in ordinary quantum index. This conjugates \(d_F+\ell_z\) to \(d_F+t\ell_z\) and preserves the outside saddles. The comparison with zero uses the polynomial individual block, even if (2) fails at zero.
+
+\Needspace{90pt}\subsection{3. Compatibility of several such choices}\label{face-weights-compatibility-of-several-such-choices}
+
+Let \(S\) be the sum of \(B_{\rm face}\) for any chosen collection of good intervals. The following conditions are equivalent, allowing extension of the field.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  There are weights satisfying (2) whose restrictions to every chosen face can be removed by the reverse saddles at active crossings of that face.
+\item
+  One has \[
+                       S\cap C_G=S\cap L_G=0 .                     \tag{7}
+  \]
+\end{enumerate}
+
+Here removal means conjugation by a product of \(1+y_i H_i\) using \(i\in A\), with the coefficients allowed to depend on the face. In the restricted cube these operations replace \(\ell_z\) by \(\ell_{z+y}\), with \(y\) zero off \(A\), by the commutator calculation in §337. The identities hold on the restricted cube since no omitted crossing enters a same-site product. Removal is therefore equivalent to \(z|_U\) factoring through the restriction of \(U\) to \(A\). This holds precisely if \(z\) vanishes on \(B_{\rm face}\), by extending a linear form from the restricted space. Thus (2) gives necessity. For sufficiency take the quotient by \(S\) instead of \(U\) as in (5). This proves the equivalence and gives ordinary homology simultaneously on all the specified intervals. The separate conjugations need not agree on overlaps. In particular we draw conclusions about ranks without identifying common bases on the overlaps.
+
+There is a direct rank obstruction. At consecutive levels of (3), assign each incidence a capacity equal to (6) if selected by a compatible list and the smaller of its endpoint dimensions otherwise. Also impose the vertex dimensions as capacities. A total matrix of rank \(r\) at these levels requires an integer flow of size \(r\) through the incidences subject to these capacities. To see this, factor each block through a space of its rank, then factor the total matrix through the direct sum of these spaces. In a nonzero minor of size \(r\), Cauchy--Binet selects \(r\) intermediate coordinates giving two nonzero minors. The first half allocates them to their sources and the second to their targets, proving the assertion. One may also combine rows and columns at a chosen cut of this network. For any set of source vertices \(B_0\) and target vertices \(B_1\) the total rank is at most the rank of the submatrix from \(B_0\) to \(B_1\) plus the dimensions of all omitted rows and columns.
+
+This is a necessary test for detection. A total homology of dimension one requires some level \(i\) supporting its generator. If the sizes at the levels are \(n_j\), the required ranks satisfy \[
+          r_{j-1}+r_j=n_j-[j=i],\qquad r_{-1}=r_{\rm last}=0.       \tag{8}
+\] We index by \(d\) starting at zero. Thus each proposed level must pass every compatible capacity test. Failure for all levels forces homology of dimension greater than one. Conversely, feasibility alone supplies no lower bound on actual ranks.
+
+\Needspace{90pt}\subsection{4. Why the compatibility condition matters}\label{face-weights-why-the-compatibility-condition-matters}
+
+Take three parallel edges \(f,g,h\), with \(F=\{f\}\). This is the unknot diagram obtained by cancelling two opposite crossings in a two-strand braid and removing a curl. The good sets are the empty set and the two singletons. Each contributes one generator. The outside condition is \(z_g+z_h\ne0\). For the face varying \(f,g\), the cut \(f+g+h\) and the flow \(f+g\) agree at the active sites, so \(B_{\rm face}\) is the line of \(h\). For the other face it is the line of \(g\). The sum contains the outside flow \(g+h\).
+
+In fact the two entries of the polynomial column in (3) are \(z_h,z_g\). At \(Q=\varnothing\) a representative is the empty-state unit plus \((z_f+z_g+z_h)\) times the unit at \(P=\{f\}\). The inside deletion from the latter wedges the sole cut generator. At \(Q=\{g\}\) the state \(P=\{f\}\) has one flow generator \(x\), and inside deletion quotients it out. The perturbed boundary of its unit is the unit at \(P=\varnothing\) plus \((z_f+z_g)x\). The outside saddle of the source representative is that same unit at \(P=\varnothing\) plus \((z_f+z_g+z_h)x\). Their difference gives \(z_h x\). Interchange \(g,h\) for the second entry. Each arrow can vanish separately, and their combined rank must be one. Using both ordinary ranks at once would give a false lower bound of three on unknot homology.
+
+The linear separation, removal and simultaneous quotient arguments are formalized in \texttt{FaceWeights.lean}. The cube, the minor interpretation, transfer, homology and rank-flow applications are paper arguments. The open problem is to use the constraints on possible local rank drops to force enough \textbf{global} rank from the integer Jones identity. Individual tests of (8) alone cannot do this. All checks are internal.

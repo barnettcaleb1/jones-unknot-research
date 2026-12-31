@@ -1,0 +1,196 @@
+\papersection{A fourth square and a map between diagonals}{A fourth square and a map between diagonals}{fourth-transfer}
+The second square on the resolution spaces of \hyperref[note-thom-cube]{§336 (\S\ref*{note-thom-cube})} led to an operation on each diagonal of reduced binary Khovanov homology. The next square fails a chain identity already in one variable. We correct the defect and obtain an operation \textbf{between} diagonals. One step uses integral cuts and flows even though the resulting map is binary.
+
+\textbf{Proposed theorem.} Let \(K\) denote reduced Khovanov homology over \(k=\mathbb F_2\) of a marked knot diagram in \(S^3\). Use height \(i\), half quantum grading \(a\), and \(\delta=a-i\). There is a map \[
+       M_0:K^{i,2a}\longrightarrow K^{i+2,2a+2},\qquad
+                 [M_0,b]=[M_0,B]=[M_0,N]=0.                      \tag{1}
+\] Here \(b\) is the first reduced Bar-Natan differential, \(B\) is the height-three map of the polynomial comparison, and \(N\) sums products of reverse saddles at interlaced crossings. Brackets denote sums of compositions. For \(W\) of \hyperref[note-ascending-square]{§335 (\S\ref*{note-ascending-square})}, \[
+              M_0=[N,[W,M_0]] .
+\] On the positive diagram of \(T(3,4)\) in subsection 6 the map from \((i,a)=(2,5)\) to \((4,6)\) is nonzero. Hence \([W,M_0]\) is nonzero as well.
+
+The shift in (1) is that of the first possible differential from the Khovanov page of \href{https://arxiv.org/pdf/1508.07650\#page=2}{Daemi's plane sequence} in the grading convention of \hyperref[note-signed-cuts]{§331 (\S\ref*{note-signed-cuts})}. An identification would constrain how opposite contributions to the Jones polynomial can cancel. The construction here does not use that sequence. We do not claim invariance under diagram moves, a square-zero result for \(M_0\), or identification with a Floer operation. The fourth square below is a coefficient of a corrected total square on polynomial modules. It differs in construction and grading from a Steenrod operation on a Khovanov spectrum.
+
+\Needspace{90pt}\subsection{1. Correcting the change of variables}\label{fourth-transfer-correcting-the-change-of-variables}
+
+Use \href{https://arxiv.org/html/2612.46750v1\#S3}{Cheng, §§3--4, version 1} as in \hyperref[note-opposite-shears]{§334 (\S\ref*{note-opposite-shears})} and §336. The variables \(c_i\) have weight one, \(h\) has weight two, and \(x_i=c_i^2\). We use \(i,j\) also for crossing indices. Write \(\Gamma\) for the interlacement matrix, \(d\) for the black checkerboard bits and \(\nu\) for the negative bits. Use \(P=\Gamma+\operatorname{diag}(d+\nu)\). At a smoothing \(\sigma\) put \[
+      T_\sigma=P+\operatorname{diag}(d+\sigma),\quad
+      \ell=P c,\qquad \tau=\nu+\sigma .
+\] The list of lines \(\chi\) contains \(1+2d_i\) copies of \(\ell_i\) and \(4-3d_i-\sigma_i\) copies of \(c_i\), using integer bits. Its length is \(R_0-|\sigma|\) for \(R_0=5n-|d|\) with \(n\) crossings. The vertical differential is \[
+ Q_h=\partial+\sum_\chi(\chi^3+h\chi),\quad
+ \partial c_i=c_i^4+h c_i^2,\qquad \partial h=0,
+\] where \(\partial\) is a derivation. The full differential is \(T=Q_h+uD\), with \(D\) multiplying by \(c_i\) on increasing bit \(i\). Write \(v=u^2\). The ordinary total square uses \(c_i\mapsto c_i+s c_i^2\) and the factor \(\prod_\chi(1+s\chi)\) by §336. Even at \(h=0\) the fourth coefficient of this substitution fails the derivation comparison on \(c_i\), leaving \(c_i^8\).
+
+Work modulo \(s^5\). Put \[
+ \begin{split}
+  f(c)&=c+s c^2+s^2 h c+s^4(c^5+h c^3),\qquad \rho(c)=f(c)/c,\\
+  h'&=h+s^2 h^2+s^4 h^3,\qquad r=1+s\sqrt h+s^2 h,\\
+  q_i(c)&=\sum_{j<l}P_{ij}P_{il}c_j c_l,\qquad
+  m=\sum_i(\ell_i^2+h)q_i(c).
+ \end{split}                                                       \tag{2}
+\] Only even powers of \(r\) enter the construction. Thus \(r^2=1+s^2h+s^4h^2\) is shorthand over the original ring. Let \(b_0=-2n+4|\nu|-2R_0\). For a common homogeneous polynomial \(L(x,h)\) of weight four, to be specified, put \[
+ \mathcal U_s z=
+    r^{b_0}\big(1+s^4(m+L+h^2(R_0+|\nu|))\big)
+    \prod_\chi \rho(\chi)\ z(f(c),h',u).                            \tag{3}
+\] Powers with negative exponent use the inverse of a truncated unit.
+
+Then \([T,\mathcal U_s]=0\). Indeed \(\partial f(c_i)=f(c_i)^4+h'f(c_i)^2\) by expansion. For one line, \[
+ \frac{\partial\rho(\chi)}{\rho(\chi)}
+      = f(\chi)^3+h'f(\chi)+\chi^3+h\chi .
+\] For the noncoordinate lines the needed input is \((P f(c))_i\). Its difference from \(f(\ell_i)\) is \[
+    s^4\big(\sum_jP_{ij}c_j\partial c_j+\ell_i\partial\ell_i\big)
+                 =s^4\partial q_i(c).
+\] Only the linear variation of the cubic plus linear term contributes at this order, with factor \(\ell_i^2+h\). Thus \(\partial m\) supplies exactly the missing term. The other corrections are killed by \(\partial\). The forward edge drops one factor of \(\rho(c_i)\) and this gives commutation with \(D\).
+
+\Needspace{90pt}\subsection{2. One correction for all smoothings}\label{fourth-transfer-one-correction-for-all-smoothings}
+
+Let \(g\) be a binary point of \(U_\sigma=\mathbf1+\ker T_\sigma\), and let \(k_\sigma(g)\) count the lines equal to one there. By \hyperref[note-thom-cube]{§336 (4) (\S\ref*{note-thom-cube})} this count is \(|\nu|-|\sigma|\) modulo four. At \(h=1\) we have \(\rho(1)=r\) and \(\rho(0)=(1+s^4)r^2\). The number of zero lines has parity \(R_0+|\nu|\), explaining the extra scalar in (3).
+
+For a homogeneous input of polynomial weight \(p=2n+|\sigma|-3|\nu|-2a\), substitution at this point supplies \(r^p\). Thus apart from the corrections \(m,L\) the total multiplier is \[
+      r^{p+b_0+2R_0-2|\sigma|-k_\sigma(g)}
+           =r^{-2a-(k_\sigma(g)+|\sigma|-|\nu|)} .
+\] Since \(r^4=1+s^4\) at \(h=1\), the unwanted fourth term disappears if \(L(g,1)\) equals \[
+ \kappa(g)=\frac{k_\sigma(g)+|\sigma|-|\nu|}{4}
+                  +m(g,1) \pmod 2.                                \tag{4}
+\] We prove that \textbf{one Boolean quadratic} works on all the occurring points.
+
+Write \(z=\mathbf1+g\), \(y=Pz=(d+\sigma)z\), \(w=z+y\), \(p'=P\mathbf1=d+\nu\), with products of vectors taken coordinatewise. Then \(y\) and \(w\) have disjoint support, \(Py=y\), and \(Pw=0\). In integers, the numerator in (4) changes from \(g=\mathbf1,\sigma=\nu\) by \[
+        2\sum_i(1-p'_i-2d_i p'_i)y_i+4\sum_i(d_i-1)z_i .
+\] Indeed the dependence on \(\sigma_i\) cancels where \(g_i=1\). Where \(z_i=1\), substitute \(\sigma_i=d_i+y_i-2d_i y_i\). At the reference point the numerator is \(4(n-\sum_i d_i\nu_i)\). The sum of the bits \((1-p'_i)y_i\) is even since \(P(\mathbf1+p')=0\). Its half modulo two is the sum of their pairwise products. This accounts for the quotient in (4).
+
+The only possibly cubic term in \(m(g,1)\) is \(y^\mathsf{T} q(z)\), where \(q\) is the column in (2). We have \(q(z)=q(y)+q(w)\) by disjoint support and \(Pw=0\). On the range of \(P\) the map \(Pq\) is linear since its polarization at \(y,y'\) is \(P(I+P)(yy')=0\). Hence \(y^\mathsf{T}q(y)=y^\mathsf{T}Pq(y)\) is quadratic.
+
+For the mixed term use the two checkerboard vertices. By §336 and \hyperref[note-tree-transport]{§337 (\S\ref*{note-tree-transport})}, their kernels are the cut and flow spaces, in some order. In particular the rows of \(P\) all lie in one of these spaces and \(w\) lies in the other. Lift the rows to an integral matrix \(L'\) of that type and lift \(w\) to \(w'\) of the opposite type with the same support. This is possible by cyclic orientations of edge-disjoint circuits for flows and by taking differences of zero-one potentials for cuts. Use a common orientation of the graph. Then \(L'w'=0\) in integers. With \(P\) now the integer bit matrix, each entry of \(Pw\) is even, so \(q_i(w)=(Pw)_i/2\) modulo two. Thus \[
+    y^\mathsf{T}q(w)=
+      y^\mathsf{T}\frac{P-L'}2 w+y^\mathsf{T} L'\frac{w-w'}2\pmod2 .
+\] The last term vanishes by \(y^\mathsf{T}L'=y^\mathsf{T}\) modulo two and disjoint support. This gives the required bilinear expression with the same row lifts throughout.
+
+Take the resulting polynomial in \(g\), replace \(g_i\) by \(x_i\) and homogenize with \(h\) to obtain \(L\). The remaining multiplier is \(r^{-2a}\). At \(h=1\) its coefficients in orders two and four are \(a\) and \(\binom{-a}{2}+a=\binom a2\) modulo two. By the injectivity of evaluation in each fixed weight from §336 the induced vertex operations, with \(h\) restored, are \[
+                      h a,\qquad h^2\binom a2 .                    \tag{5}
+\]
+
+\Needspace{90pt}\subsection{3. Transfer and choices}\label{fourth-transfer-transfer-and-choices}
+
+Denote the coefficients of \(s,s^2,s^4\) in (3) by \(R,\mathcal S,\mathcal A\). The first two are exactly those of §336. For the second this follows by counting the factors supplying \(s^2 h\), including \(b_0/2\) from the scalar. Their count modulo two, before substitution in the input, is \(n+|\sigma|\). On the input there is one such term per \(c_i\) factor and the derivative \(h^2\partial_h\).
+
+Take the normalized perturbed contraction of §334, with projection \(\pi\), inclusion \(\iota\) and homotopy \(K_*\). The transferred differential is \(u\mathfrak d\) with \(\mathfrak d\) over \(k[h,v]\), specializing at the origin to the reduced binary Khovanov differential. Here and below the contraction maps commute with multiplication by \(h,u\). Use \(E\) to denote total half quantum index, \textbf{including} the powers of \(h,v\) of indices \(-1,-3\). Functions of \(E\) act by the indicated integer reduced modulo two in each homogeneous group. Put \[
+       S=\pi\mathcal S\iota=h E+v\mathcal W,\qquad
+       A=\pi\mathcal A\iota=h^2\binom E2+v M .                    \tag{6}
+\] These divisions hold on every input. Indeed parity of full quantum grading allows only even powers of \(u\) in the outputs on the even part. Both operators commute with \(u\), and at \(v=0\) the assertion is exactly (5). They commute with \(\mathfrak d\) by transfer and cancellation of \(u\), as do functions of \(E\). Thus \(M\) commutes with \(\mathfrak d\). Since \(v\) has bidegree \((-2,-3)\), the bidegree of \(M\) is \((2,1)\).
+
+This is an additive operation with scalar commutators \[
+                    [M,h]=h^2\mathcal W,\qquad [M,v]=h^2 E .      \tag{7}
+\] Indeed the substitution gives \([A,h]=h^2 S+h^3\) and \([A,v]=0\). The differences of \(\binom E2\) under shifts \(-1,-3\) are \(E+1,E\) modulo two. This proves (7), so \(M\) descends at the origin. In particular it is scalar-linear modulo the square of the maximal ideal. Comparing the first-order terms of \([M,\mathfrak d]=0\) shows the induced operation \(M_0\) on \(K\) commutes with both first derivatives \(b,B\). For example the coefficient from differentiating \(M\) gives a homotopy with the differential at the origin.
+
+Here are the checks of independence used in the statement.
+
+\begin{itemize}
+\item
+  Two choices of \(L\) differ by a weight-four polynomial in \(h,x\) vanishing at the occurring points with \(h=1\). By §336 these points \(g\) are exactly the indicators of vertex subsets inducing even degrees in the graph of \(\Gamma\). Empty and singleton supports reduce the difference to mixed terms after subtracting multiples of \(x_i(x_i+h)\). Nonedges remove all terms except those of edges. The edge coefficients sum to zero on each induced cycle. These cycles span the cycle space by splitting at chords. Hence the coefficients form a cut, so the remaining difference is a sum of \(x_i(\Gamma x)_i\). Put \(\omega_i=c_i\partial_{c_i}+\tau_i\). On the polynomial cube \[
+             [T,c_i]=x_i(x_i+h),\qquad
+             [T,c_i\omega_i]=x_i(\Gamma x)_i.
+  \] The second follows by expanding, using \((c_i\omega_i)^2=0\) and \([D,c_i\omega_i]=0\). Thus the change of \(A\) is a commutator with \(u\mathfrak d\) whose homotopy contains only odd powers of \(u\) on even inputs. After dividing the homotopy by \(u\) we get a homotopy for the change of \(M\).
+\item
+  For the two checkerboards the ratio of (3) is multiplication by a common unit. Indeed the substitution is identical and the only \(\sigma\) dependence in the ratio of multipliers cancels. Its coefficients are killed by \(\partial\). Through weight four such coefficients are polynomials in the squares and \(h\). To check this take the highest ordinary \(c\)-degree part and apply \(\sum c_i^4\partial_{c_i}\). Outputs from different derivatives cannot cancel because their degree is at most seven and each carries a fourth power. Each exponent must be even. Remove this part, which is already killed by \(\partial\), and continue. Thus the odd coefficients vanish. The coefficient at two is zero by the common vertex action (5), tested on the empty set and singletons. The fourth coefficient is now of the type just treated.
+\item
+  For two normalized contractions with the same identification on vertical homology let \(P_{21}=\pi_2\iota_1\). By inserting \(\iota_j\pi_j=1+[T,K_j]\) the difference \(P_{21}A_1+A_2P_{21}\) is homotopic to zero for the differentials \(u\mathfrak d_j\) via \[
+               \pi_2(K_1\mathcal A+\mathcal A K_2)\iota_1 .
+  \] The comparison preserves total grading, so the left side is divisible by \(v\) with quotient \(P_{21}M_1+M_2 P_{21}\). The homotopy uses odd powers on even inputs. After division by \(u\) it still preserves the origin ideal, by \([\mathcal A,h]=h^2\mathcal S+h^3\) and commutation with \(u\). At the origin \(P_{21}\) is the identity. This proves the independence on homology.
+\end{itemize}
+
+\Needspace{90pt}\subsection{4. Comparing with reverse saddles}\label{fourth-transfer-comparing-with-reverse-saddles}
+
+Let \(F_i\) lower bit \(i\) whenever possible and act by zero otherwise. Write \(\partial_i\) for \(\partial_{c_i}\). Set \(x_i=c_i^2\), \(y_i=x_i+h\), \(\tau_i=\nu_i+\sigma_i\), \(\omega_i=c_i\partial_i+\tau_i\), \(H_i=c_iF_i\), \(Z_i=F_i\omega_i\), \(Z=\sum Z_i\), \(\mathcal N=\sum_{i<j}\Gamma_{ij}H_iH_j\), \(Y=\mathcal N+uZ+v\partial_h\) as in §334. By §334, \([T,Y]=0\). In this section \(\alpha=\Gamma c,\ \theta=\Gamma x\), and \(\sum_e\) means over pairs \(i<j\) with \(\Gamma_{ij}=1\). Write \(L(x,h)\) for the common quadratic homogenization and \(\partial_h L=\sum k_i x_i\). Write the full normalized operator as \(\mathcal U_s\) with vertex multiplier \(B_\sigma\) and change of variables \((f,h')\). Derivatives are taken before any specialization or transfer.
+
+We claim \[
+ \mathcal U_s Y \mathcal U_s^{-1}=Y+s^2 C_2+s^3 C_3+s^4 C_4\pmod {s^5},
+\] where \[
+\begin{aligned}
+ C_2&=\sum_e(x_i+x_j)H_iH_j
+      +u\sum_i(y_i Z_i+\alpha_i H_i)
+      +v\big(\sum_i c_i\partial_i+n+|\sigma|\big),\\
+ C_3&=u\sum_i\theta_i H_i,\\
+ C_4&=\sum_e x_i x_j H_iH_j
+      +u\sum_i(x_i^2 Z_i+x_i\alpha_i H_i+x_i\theta_i F_i)\\
+    &\quad+v\big(h^2\partial_h+\sum_i c_i y_i\partial_i+
+           \sum_i(\tau_i+k_i)x_i+h(n+|\sigma|)+\sum_e c_i c_j\big).
+\end{aligned}                                                    \tag{8}
+\]
+
+Here is a direct check. Conjugation sends \(H_i\) to \(\rho_i^2 H_i\), \(\rho_i=\rho(c_i)\), accounting for \(\mathcal N\). On a source bit \(\sigma_i=1\), conjugation sends \(Z_i\) to \[
+ F_i\left[\rho_i\tau_i+c_i(1+s^2 y_i+s^4 x_i^2)
+    (\partial_i+\partial_i\log B_\sigma)\right].
+\] Indeed \(B_{\sigma-e_i}/B_\sigma=\rho_i\) and \(\rho_i f_i/(\partial_i f_i)=c_i(1+s^2y_i+s^4 x_i^2)\). The logarithmic derivative means a quotient. With \(T_\sigma=\Gamma+\operatorname{diag}\tau\) the expansion is \[
+ \partial_i\log B_\sigma=s\tau_i+s^2(T_\sigma c)_i+
+ s^3((T_\sigma x)_i+h\tau_i)
+ +s^4\left((d_i+\sigma_i)c_i^3+h(Pc)_i+c_i((Px)_i+h p_i)\right).
+\] The last term follows by adding \(\partial_i m\) to \(\sum_\chi(\partial_i\chi)\chi^3\) and using \(p=P\mathbf1\). The resulting orders two through four are exactly the coefficients of \(u\) in (8), and order one vanishes.
+
+Conjugation sends \(\partial_h\) to \(V+V\log B_\sigma\) for \[
+ V=(1+s^4 h^2)\partial_h+\sum_i(s^2c_i+s^4c_i y_i)\partial_i .
+\] Indeed \(Vh'=1\) and \(Vf_i=0\). One has \(V\log\rho(\chi)=s^2+s^4(\chi^2+h)\), \(V\log r^{b_0}=(b_0/2)(s^2+s^4h)\), and the final correction contributes \(s^4(\sum_i q_i(c)+\sum k_i x_i)\). The sum of the \(q_i\) is \(\sum_e c_i c_j\) by symmetry and idempotence of \(P\). This proves (8).
+
+There are short homotopies for these coefficients. Put \[
+ \begin{aligned}
+ L_2&=\sum_e(F_i H_j+H_i F_j)+u\sum_i F_i\partial_i,\\
+ L_4&=\sum_e(F_i x_j H_j+h H_i F_j+u c_j F_i)
+       +u\sum_i\big(y_i F_i\partial_i+(1+\nu_i+k_i)H_i\big).
+ \end{aligned}
+\] Then \[
+ C_2=[T,L_2],\qquad C_3 R=[T,u ZR],\qquad
+ C_4=h^2Y+[T,L_4].                                                \tag{9}
+\] For \(C_3\) use \([Q_h,Z]=\sum\theta_iH_i\), \([D,Z]=R\) and \(R^2=0\). For the others use \[
+\begin{aligned}
+ {}[Q_h,F_i]&=y_i H_i,& [Q_h,H_i]&=0,&[Q_h,F_i\partial_i]&=y_i Z_i+\theta_i F_i,\\
+ {}[D,F_i]&=c_i,&[D,H_i]&=x_i,&[D,F_i\partial_i]&=c_i\partial_i+1+\sigma_i .
+\end{aligned}
+\] For \(L_4\) the first two edge terms give \((x_i x_j+h^2)H_iH_j\) at \(u^0\). Together with the third, the coefficient at \(u\) per edge is \[
+ c_i x_j H_j+c_j x_i H_i+h(x_i F_j+x_j F_i).
+\] The sum of \(y_i F_i\partial_i\) contributes \(y_i^2 Z_i+y_i\theta_i F_i\) at this order, cancelling the extra \(h\theta_i F_i\). The order \(u^2\) is \[
+ \sum_e c_i c_j+\sum_i\big(y_i(c_i\partial_i+1+\sigma_i)+(1+\nu_i+k_i)x_i\big).
+\] These are exactly the coefficients in (9). The computation of \(L_2\) uses the same table. Taking order four in \(\mathcal U_sY=(Y+s^2 C_2+s^3 C_3+s^4 C_4)\mathcal U_s\) now gives the full identity \[
+ [\mathcal A,Y]=h^2Y+[T,L_2\mathcal S+u ZR+L_4].                    \tag{10}
+\]
+
+\Needspace{90pt}\subsection{5. Division of the comparison}\label{fourth-transfer-division-of-the-comparison}
+
+In this subsection abbreviate \(\pi,\iota,\mathfrak d\) as \(p,i,d\). Set \(X=pYi\) and \[
+ \mathcal H=p\big(L_2\mathcal S+uZR+L_4+
+                    \mathcal A K_*Y+Y K_*\mathcal A\big)i .
+\] Equation (10) and \(ip=1+[T,K_*]\) give \[
+          [A,X]=h^2 X+[u d,\mathcal H].
+\] On the other hand \([X,v]=[X,h^2]=0\) and \([\binom E2,X]=X\) since \(X\) lowers total \(a\) by two. Consequently the left side is \(h^2 X+v[M,X]\). All terms of \(\mathcal H\) commute with \(u\), and on inputs in \(k[h,v]\) it has only odd powers of \(u\) by full quantum parity. Moreover \([\mathcal H,h]\) is divisible by \(h^2\). In fact \([\mathcal S,h]=h^2\) and \([\mathcal A,h]=h^2\mathcal S+h^3\). Commuting \(h\) past \(Y\) yields \(v\), which kills the two extra terms by \(K_*i=pK_*=0\). Commuting \(Y\) past a factor of \(h^2\) costs nothing. Thus \(\mathcal L=\mathcal H/u\) on even inputs preserves the ideal \((h,v)\) and \[
+ [M,X]=[d,\mathcal L],\qquad [M_0,N]=0\quad\text{on }K.             \tag{11}
+\] By §334, \([N,W]=\varepsilon\), the parity of \(a\). In particular \(M_0\) is null-homotopic for \(N\) on \(K\). This follows from the graded shift of \(M_0\) and the Jacobi identity \[
+            [N,[W,M_0]]=[\varepsilon,M_0]=M_0 .
+\] For example, \(M_0\) vanishes from an \(N\)-closed class whenever the target receives no \(N\)-image. A nonzero \(M_0\) forces a second nonzero map \(J=[W,M_0]\) of degree \((4,3)\). It commutes with \(b\) and \(B\) by Jacobi and §335. Using also \(W^2=bB\) one has \([W,J]=[W^2,M_0]=0\). Thus the two operations form a pair exchanged by the respective commutators with \(W\) and \(N\). This tests a proposed identification without assuming one. Subsection 6 supplies such a nonzero map.
+
+\Needspace{90pt}\subsection{6. Nonvanishing with a short check of the two boundaries}\label{fourth-transfer-nonvanishing-with-a-short-check-of-the-two-boundaries}
+
+The file \texttt{checks/fourth\_transfer.py} checks one map on the closure of \((\sigma_1\sigma_2)^4\) over \(k\). Index the positive crossings by \(0,\ldots,7\). Interlacement means difference \(\pm2\) or \(\pm3\) modulo eight. Use \(d_j=1\) at even indices. We describe the entire test, with \(h=0\) and \(Q=Q_0\) in the notation for the vertical differential. In particular \[
+ \mathcal A=
+      \operatorname{Sq}^4+\sum_j c_j^5\partial_j+
+      \sum_\chi\chi^4 + m(c,0)+L(x,0).                            \tag{12}
+\] Here \(\operatorname{Sq}^4\) is the uncorrected fourth coefficient specified in subsection 1. The code finds \(L\) by linear equations for (4) on the occurring binary points. No integral lift is needed for this small calculation.
+
+Take the source \((i,a)=(2,5)\) and target \((4,6)\). The polynomial degrees \(16+i-2a\) are both eight. The heights needed are one through five, so all vertex forms are nonalternating. At each vertex change variables to put the form into a diagonal of ones followed by zeros by symmetric elimination. The script verifies the congruence. In one variable \(c^j\) maps under \(Q\) to \((j+e)c^{j+3}\) with \(e\) the diagonal bit. The surviving exponents are \(1\) when \(e=1\), and \(0,2\) when \(e=0\). Contract by reversing the first nonsurviving exponent if it lies in the image and returning zero otherwise. This contracts the tensor product since the subsequent terms commute with this reversal and all earlier factors are survivors. Denote the contraction by \(k_0\) and the survivor projection by \(\pi_0\).
+
+Choose a horizontal cycle in vertical homology and let \(X_0\) be its survivor representative. Compute \[
+ \begin{split}
+     X_1&=k_0 D X_0,\qquad X_2=k_0 D X_1,\\
+     Y_0&=k_0\mathcal A X_0,\qquad
+     Y_1=k_0(\mathcal A X_1+D Y_0),\\
+     Z&=\pi_0(\mathcal A X_2+D Y_1).
+ \end{split}
+\] This is the \(u^2\) coefficient of the transfer. Indeed the inclusion and projection expand using \(k_0D\) and \(D k_0\) respectively, giving the three terms in the displayed formula. At \(h=0\) the scalar term of \(A\) in (6) vanishes. The displayed contraction at zero parameter is enough. It can be lifted to the vertical family by perturbing by \(hR\) in the vertex basis. The homotopy followed by this perturbation or in reverse order lowers ordinary polynomial degree by two before counting \(h\), so the series terminates. The transferred vertical differential vanishes by quantum parity. Thus the construction uses the contraction independence of subsection 3.
+
+In the diagonalized bases label a coordinate by the bit mask of the state and the integer \(\sum_j 16^j m_j\) of the exponents. All degrees used are at most twelve. Put \(C=537989393\) and \(D'=34672913\). Two covectors supported on the following sets certify survival modulo incoming boundaries. They have supports \[
+ \begin{split}
+  \alpha &= \{(160,D')\},\\
+  \beta &= \{(108,C),(172,C),(180,D'),(184,D'),\\
+         &\hspace{24mm}(216,D'),(232,D'),(232,C)\}.
+ \end{split}
+\] The script checks that each covector vanishes on the corresponding incoming columns. The source meets the support of \(\alpha\) once and \(Z\) meets that of \(\beta\) only at \((184,D')\). Both outgoing images vanish. In particular this proves nonvanishing independently of computing the two ranks in homology. As a check, the chain dimensions at source and target are \(40,128\) and the incoming and outgoing ranks are respectively \((7,32)\) and \((59,68)\). Each homology dimension is one.
+
+This proves that the additional structure can connect diagonals. To use it for Jones detection one still needs a relation forcing such maps, or their higher analogues, to control the whole cancellation. Commutation relations alone allow zero on an added summand. We have no implication from Jones equality to rank one here.
+
+The companion \texttt{FourthTransfer.lean} checks identities for the truncated substitution and line correction, the integer count per bit, the binomial shifts, and steps of the transfer and cycle calculation under explicit hypotheses. The full operation, its homotopies and its connection to the knot diagram are paper arguments. The finite witness uses exact binary calculations separate from Lean. Review so far is internal only.

@@ -1,0 +1,178 @@
+\papersection{Two finite modules and a gap in each parity}{Two finite modules and a gap in each parity}{plane-defect}
+The width calculation in \hyperref[note-shadow-width]{the preceding section (\S\ref*{note-shadow-width})} has two independent deficits. A comparison on a two-dimensional parameter space gives a lower bound on \textbf{each} deficit in any counterexample. The useful intermediate object is a pair of finite bigraded modules. A Jones coefficient measures the difference between two Hilbert functions after a correction by a monomial ideal. A Bar-Natan length measures the sum of the numbers of strings in one direction.
+
+\textbf{Proposed theorem.} Let \(K\) be a knot in the three-sphere with \(V_K=1\). For the reduced binary Bar-Natan deformation write \(\ell_\pm\) for the sums of the lengths of finite pairs starting at even and odd height respectively. If \(K\) is nontrivial then \[
+       \boxed{\qquad \min(\ell_+,\ell_-)\ge 3,\qquad
+              \ell\ \ge\ 6+|s_{\mathbb F_2}(K)/2| .\qquad}          \tag{1}
+\] Thus one side with total length at most two suffices for detection, with no length bound assumed on the other side. This proof does not require the proposed filtered square on signed plane Floer chains. Its two parameters belong to the polynomial construction of \hyperref[note-opposite-shears]{the two shears (\S\ref*{note-opposite-shears})}. We also give a general restriction on where a finite homology class must be visible, and transfer the result to the multiplicity of a determinant on the set of trees. The missing implication at the end concerns all the coefficients of one polynomial.
+
+\Needspace{90pt}\subsection{1. The origin of the parameter plane}\label{plane-defect-the-origin-of-the-parameter-plane}
+
+Use \(k=\mathbb F_2\), \(R=k[h,v]\), \(\mathfrak m=(h,v)\) and the two degrees \((i,a)\) of height and half quantum grading. The degrees are \[
+       |h|=(0,-1),\qquad |v|=(-2,-3),\qquad |d|=(1,0).
+\] In the Hilbert functions below the weight is \(w=-a\). Each scalar monomial is determined by its two degrees, and its weight is the \(h\) exponent plus three times the \(v\) exponent.
+
+Here are the inputs used in the proof.
+
+\begin{itemize}
+\tightlist
+\item
+  The transfer in \hyperref[note-opposite-shears]{the two shears, §§2--5 (\S\ref*{note-opposite-shears})} gives a finite free differential module over \(R\). Its specialization at \(v=0\) is the Bar-Natan complex, and at \(h=0\) it gives the height comparison of \hyperref[note-signed-cuts]{the signed cuts, §4 (\S\ref*{note-signed-cuts})} after the change \(v=u^2\) and division by \(u\). These calculations use \href{https://arxiv.org/html/2612.46750v1\#S3}{Cheng, §§3--4}. Both axes have a single surviving line of even height after inverting the axis parameter.
+\item
+  Cancel constant pairs homogeneously to obtain a minimal module \(C\). A pivot with a constant coefficient is a unit by the two gradings. The source and its differential give a contractible summand by a change of homogeneous basis and row clearing. At the origin the remaining space is \(\widetilde{\rm Kh}(K;k)\). The coefficients of \(h,v\) are the two first maps \(b,B\) there. The identity \(W^2=bB\) of \hyperref[note-ascending-square]{the diagonal action (\S\ref*{note-ascending-square})} uses the explicitly constructed raising operator of degree \((2,2)\). In particular this composite has to factor through an intermediate weight two steps away, in the same height parity.
+\item
+  On the full homology we use the two operators with scalar parts \(v\partial_h,h\partial_v\) and the invertible semilinear substitution \(h\mapsto h+sv\) from \hyperref[note-opposite-shears]{the two shears, (7)--(9) (\S\ref*{note-opposite-shears})}. For clarity, the latter transfer is invertible over \(R[s]\). With the substitution separated, the matrix is the identity at \(s=0\). Its coefficient of \(s^j\) for \(j>0\) has degree \((-2j,-2j)\). At the origin it strictly lowers basis index \(a\). Thus its determinant there is one. In the determinant over \(R[s]\) no positive power of \(s\) can occur, since its coefficient would need degree \((-2j,-2j)\), impossible for a scalar in \(R\). This also applies using a homogeneous retraction to the minimal module. Alternatively one may transfer the composition homotopy. All the operations preserve height parity.
+\item
+  We may dualize the free module and reverse both degrees to put the smaller length on the even source side. The axis pairs transpose, exchanging source parity, and the first maps and \(W\) transpose. The square relation persists since \(bB=Bb\). The scalar derivation plus transposed matrix gives the dual connection in characteristic two. A semilinear automorphism acts on functionals by applying the scalar substitution after precomposition by its inverse. The Euler polynomial stays one. The auxiliary plane matching used in §5 below reverses its arrows as well, retaining the same positive shifts. Thus no identification of the full dual construction with a specific diagram of the mirror is necessary.
+\end{itemize}
+
+Write \(M_+,M_-\) for homology in even and odd height respectively. At every point off the origin the ranks of the two parts of \(d\) are constant. Indeed the numbers of axis pairs by source parity agree by \hyperref[note-shadow-width]{the preceding section, §5 (\S\ref*{note-shadow-width})}. The generic ranks are at least these ranks and cannot have larger sum by \(d^2=0\) and the odd dimension at the origin. Each nonzero minor is a scalar monomial by homogeneity. So the nonzero maximal minors on the two axes ensure the ranks persist on the punctured plane. Splitting by invertible minors there shows that \(M_-\) and the torsion \(T_+\) in \(M_+\) have finite length. Put \(T_-=M_-\). The quotient \(M_+/T_+\) has rank one.
+
+After choosing the shift, that quotient is a monomial ideal \(J\) of finite colength, allowing \(J=R\). To see this invert both variables. A torsion-free rank-one graded module there is generated by one homogeneous element, since each nonzero homogeneous scalar is a unit and independent homogeneous vectors in distinct cosets of the scalar grading lattice would give larger rank. The localization is injective on the quotient. Translate its finite monomial generating list so the minimum exponent in each variable is zero. The resulting ideal contains powers of both variables and the translation fixes the grading shift.
+
+The two finite modules are stable under the operations. For example the annihilator of an element killed by \(\mathfrak m^j\) still contains this power after applying a connection, since its scalar derivation preserves that power. On \(J\) the connections act by the scalar derivations in the chosen coordinates. Indeed the difference is \(R\)-linear, thus multiplication by a rational function preserving \(J\). Its denominator would have to divide all the generators, so it is polynomial. Neither \((2,2)\) nor \((-2,-2)\) occurs as a scalar degree. Likewise the transported translation is the scalar substitution. Over \(R[s]\) its rational multiplier carries the substituted ideal isomorphically onto the original one. Both have gcd one, so this multiplier is a unit, necessarily one. In particular \[
+ h^b\in J\ \Longrightarrow\ v^b\in J,\qquad
+                v\in J\ \Longrightarrow\ h\in J .                \tag{2}
+\] The first assertion uses the coefficient of \(s^b\), the second the raising connection.
+
+\Needspace{90pt}\subsection{2. Two measurements of the same modules}\label{plane-defect-two-measurements-of-the-same-modules}
+
+For a finite weight-graded space let \(H\) denote the Hilbert polynomial with integer multiplicities, allowing negative exponents. For a finite module \(T\) set \[
+            r(T)=\dim_k T/vT,\qquad D(z)=(1-z)(1-z^3).
+\] Then \[
+ \begin{split}
+ \sum_{i,a}(-1)^i\dim\widetilde{\rm Kh}^{i,2a}(K;k)\,z^{-a}
+    &=1+D(z)\big(H_{T_+}(z)-H_{T_-}(z)-H_{R/J}(z)\big),\\
+                      \ell_+ &= r(T_+)+r(T_-).
+ \end{split}                    \tag{3}
+\] The first identity uses the chosen Euler convention with inverse variable. Both formulas hold in either choice of dualization, using the corresponding data throughout.
+
+For the first, the signed Hilbert series before and after taking \(d\) homology agree weight by weight since \(d\) preserves weight and exchanges parity. A free generator of weight \(j\) contributes \(z^j/D(z)\) up to its parity sign. Thus if the ideal shift is \(w_0\), the right side of the first identity before determining the shift is \[
+              z^{w_0}+D(z)(H_{T_+}-H_{T_-}-z^{w_0}H_{R/J}).
+\] The derivative at one vanishes by the skein calculation in the preceding section. Hence \(w_0=0\). In particular Jones one is equivalent here to \[
+                    H_{T_+}=H_{T_-}+H_{R/J}.                     \tag{4}
+\] The equality is of dimensions in each weight. It gives no identification of the two height gradings or of module actions.
+
+For the second, reduce the complex modulo \(v\). In odd height we get the exact sequence, with the connecting shift understood, \[
+     0\longrightarrow T_-/vT_-\longrightarrow H_-(C/vC)
+           \longrightarrow \ker(v:M_+\to M_+)\longrightarrow0 .
+\] The final kernel is the kernel on \(T_+\), of dimension \(r(T_+)\). The middle term receives exactly the torsion summands with source even and no free line. Indeed the free line has height zero by \href{https://arxiv.org/pdf/2208.13612\#page=18}{Lewark and Zibrowius, Theorem 3.16 and Definition/Proposition 3.17} or its dual. This proves (3).
+
+\textbf{A size constraint.} For either \(T=T_\pm\) write \(r=r(T)\). Then \[
+                     h^r T=v^r T=0,\qquad \dim_k T\le r^2 .        \tag{5}
+\] In fact \(3i-2a\) is preserved by \(v\), and changes by two under \(h\). Each nonempty value of this grading contributes to \(T/vT\), by nilpotence. A nonzero string for \(h\) therefore has length at most \(r\). Apply the invertible translation to \(h^rT=0\) and take the highest coefficient to get the other annihilation. The filtration by powers of \(v\) now has at most \(r\) nonzero quotients, each an image of \(T/vT\). In particular if \(r=1\) the module is just a single line killed by both variables.
+
+For later use the resolution reasoning here is elementary. A kernel of a homogeneous matrix between finite free modules over \(R\) is graded free. Indeed it reduces modulo \(h\) injectively into the reduced source because the target has no \(h\)-torsion. This gives a graded submodule of a finite free \(k[v]\) module. Lift a homogeneous basis modulo \(v\) there to obtain a basis over \(k[v]\), by boundedness below of weight and independence after removing the smallest common power of \(v\) from any relation. Lift again through \(h\) by the same argument. Consequently an acyclic finite free differential module of this kind splits contractibly, by taking homogeneous lifts of bases of the kernels. A homogeneous quasi-isomorphism between minimal finite free models therefore induces an isomorphism at the origin, using its acyclic cone. Comparing linear coefficients shows that this isomorphism respects \(b,B\).
+
+\Needspace{90pt}\subsection{3. A local test at any weight}\label{plane-defect-a-local-test-at-any-weight}
+
+Write \(K_\epsilon(w)\) for the origin fiber at height parity \(\epsilon\) and weight \(w\). Put \[
+ \begin{split}
+   G_\epsilon&=M_\epsilon/\mathfrak m M_\epsilon,\qquad
+   S_\epsilon=\{x\in M_\epsilon:hx=vx=0\},\\
+   c_\epsilon(w)&=\dim\operatorname{im}
+                   (S_\epsilon(w)\longrightarrow G_\epsilon(w)).
+ \end{split}
+\] Here \(S_\epsilon\) is the socle. A class counted in \(c_\epsilon\) is both killed by the two coordinates and needed among generators. It costs a dimension in an intermediate weight, subject to two precisely located losses: \[
+ \boxed{\quad c_\epsilon(w)
+      \le \dim S_\epsilon(w-4)+\dim G_{-\epsilon}(w+4)
+                          +\dim K_\epsilon(w+2) .\quad}            \tag{6}
+\]
+
+Take representatives by cycles \(x\). The map \(G_\epsilon(w)\to K_\epsilon(w)\) is defined by reduction. Its kernel has dimension at most \(\dim S_\epsilon(w-4)\). Indeed a cycle vanishing at the origin is \(h y+v z\). The relation \(h\,dy=v\,dz\) gives \(dy=v c,\ dz=h c\) with \(c\) a cycle of weight \(w-4\), since \(h,v\) have gcd one on a free module. Its class belongs to \(S_\epsilon\). Conversely for any such class choose \(y,z\) solving those equations and assign the class of \(hy+vz\) in \(G_\epsilon\). Choices of \(y,z\) change it by multiples of \(h,v\) in homology. Replacing \(c\) by \(c+dr\) permits replacing \(y,z\) by \(y+vr,z+hr\) without changing the cycle. Thus this assignment spans the indicated kernel.
+
+For \(x\) representing a socle class take \[
+                   dy=h x,\qquad dz=v x .
+\] Now \(v y+h z\) is a cycle of weight \(w+4\) and opposite parity. Its image in \(G_{-\epsilon}\) is well defined, since adding cycles to \(y,z\) changes the result by \(\mathfrak m\) times homology, and replacing \(x\) by \(x+dr\) allows the changes \(y+hr,z+vr\). If this image vanishes, modify \(y,z\) by cycles to arrange \[
+                       d u=v y+h z .
+\] Reduce the three equations to first order in the variables. With a bar for reduction at the origin, \[
+                  B\bar u=\bar y,\qquad b\bar y=\bar x .
+\] Thus \(\bar x=bB\bar u=W^2\bar u\) lies in the image of \(W\) from \(K_\epsilon(w+2)\). Start with a subspace of \(S_\epsilon(w)\) mapping injectively onto its image in \(G_\epsilon(w)\). Imposing the last obstruction loses at most the second term in (6), and reduction loses at most the first. The remaining independent classes have to pass through the displayed middle space. This proves (6).
+
+\Needspace{90pt}\subsection{4. If odd homology on the plane is present}\label{plane-defect-if-odd-homology-on-the-plane-is-present}
+
+Assume \(V=1\) and arrange \(\ell_+\le2\). If \(T_+=0\), (4) gives \(J=R\) and \(T_-=0\), so (3) and \hyperref[note-shadow-width]{the one-sided theorem (\S\ref*{note-shadow-width})} suffice. Suppose both finite modules are nonzero. Equations (3)--(5) give \[
+           T_+\simeq k,\qquad T_-\simeq k
+\] in a common weight \(w\), with potentially different heights, and \(J=R\). The extension of \(R\) by \(T_+\) splits by lifting its free generator. In both parities \(c_\epsilon(w)=1\) and \(S_\epsilon(w-4)=0\).
+
+Here is a direct bound on the middle space used in (6). Reduce first by \(v\) and then by \(h\). The first reduction expresses homology as an extension of the kernel of \(v\), shifted up three in weight and with parity exchanged, by the cokernel of \(v\). For the second reduction take the corresponding kernel and cokernel of \(h\), this time with shift one on the kernel. On an extension, dimensions of either kernel or cokernel at each weight are bounded above by their sums on its two pieces, by the kernel and cokernel exact sequence. Each residue field of weight \(w\) can therefore contribute only at \[
+                       w,\quad w+1,\quad w+3,\quad w+4 .
+\] The free line contributes only in even parity at zero. Consequently \(K_\epsilon(w+2)=0\) unless \(\epsilon=+\) and \(w=-2\).
+
+For \(w\ne-2\) apply (6) in even parity. The odd generators have weight \(w\) only, so all three terms on the right vanish. For \(w=-2\) apply it in odd parity. There is no even generator at \(w+4=2\). Again the right side is zero. Both are impossible. The choice of parity matters, since an odd socle class at weight \(-4\) might have a nonzero obstruction in the free generator at zero. We did not assume this obstruction vanishes.
+
+\Needspace{90pt}\subsection{5. If odd homology on the plane vanishes}\label{plane-defect-if-odd-homology-on-the-plane-vanishes}
+
+Now \(T_-=0,\ 1\le r(T_+)\le2\). By (4) and (5), \(J\) is proper and \(R/J\) has dimension at most four. Also \(H_{R/J}\) counts at most two residue classes modulo three. Indeed lift a homogeneous basis of \(T_+/vT_+\) and apply powers of \(v\), which preserve the residue. Thus \(h^2\) must be in \(J\), since otherwise \(1,h,h^2\) all survive. By (2) we have \(v^2\in J\). The possibilities are exactly \[
+             \mathfrak m,\qquad \mathfrak m^2,\qquad (h^2,v^2).
+                                                                    \tag{7}
+\] If either variable is in the ideal, (2) puts both there. In the remaining cases only \(hv\) is undecided.
+
+In these three cases \(T_+\) is isomorphic, with a possible shift in height, to \(R/J\). This is immediate for \(\mathfrak m\). For \(\mathfrak m^2\) the weight list is \(0,1,3\) and \(v\) must act nontrivially since \(r(T_+)\le2\). The only possible arrow is from zero to three. For \((h^2,v^2)\) the list is \(0,1,3,4\) and both possible \(v\) arrows are required. In either case \(h\) has to send weight zero to one nontrivially. In fact \([X,h]=v\), and the lowering connection \(X\) raises weight by two, so \(X\) kills weight zero. In the four-dimensional case \(hv\) is nonzero by commutation. This proves cyclicity and the stated ideal. All identifications can be made homogeneous, choosing the height of the line at weight zero.
+
+The extension of \(J\) by \(T_+\) splits as a graded module. Lift the indicated generators of \(J\) to homogeneous classes. Their consecutive relations have weights \(4\) for \(\mathfrak m\), \(5,7\) for \(\mathfrak m^2\), or \(8\) for \((h^2,v^2)\). All exceed the highest weight of \(T_+\) in the respective case. Hence these relations hold on the lifts. They generate all relations. Indeed in a fixed monomial degree the contributing generators form an interval in the ordering by decreasing \(h\) exponent, and consecutive differences span all relations on that interval. The relations are independent over \(R\) by successively taking the first coordinate. In particular \[
+                 M_+\simeq J\oplus R/J
+\] with the shift on the finite summand understood.
+
+For clarity one can now recover the actual origin module with its two primitive maps. Write \(P:C_+\to C_-\) and \(Q:C_-\to C_+\) for \(d\). Since \(T_-=0\), \[
+ 0\longrightarrow\ker Q\longrightarrow C_-\xrightarrow{Q}\ker P
+                         \longrightarrow M_+\longrightarrow0       \tag{8}
+\] is exact. The kernels are free by subsection 2 and \(P\) splits onto \(\ker Q\). Thus \(C\) is obtained by placing resolution degrees zero and two together in even parity and degree one in odd parity, using height shifts so that the differential raises height by one. Resolution (8) is minimal because \(C\) is. We may use the ordinary minimal resolutions of the two summands instead. Indeed maps lifting the identity are constructed by lifting on each free basis through the next surjection. Two such lifts differ by a homotopy, obtained in the same way by first lifting their difference in degree zero, then lifting the difference after subtracting the boundary of the chosen homotopy. Thus the composites in both directions give the identity at the origin by minimality, and the linear coefficients agree under this identification.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(J=\mathfrak m\), the resolution of \(k\) has generators in weights \(0,1,3,4\) with the two maps \((h,v)\) and \((v,h)^t\). Thus \(bB\) from weight four to zero is nonzero. The ideal summand adds weights \(1,3,4\). Weight two is missing, contradicting \(W^2=bB\).
+\item
+  For \(J=(h^2,v^2)\) neither resolution has any linear entry, so \(b=0\). This excludes a nontrivial knot by \href{https://arxiv.org/html/2612.46750v1\#S1}{Cheng, Theorem 1.2}.
+\item
+  For \(J=\mathfrak m^2\) the generators have weights \(2,4,6\), with relations \((v,h,0)\) and \((0,v,h)\) in weights \(5,7\). The origin now has the following rows, expressed in quantum \textbf{index} \(a\) and diagonal \(\delta=a-i\). Rows on a common diagonal are added. \[
+   \begin{array}{c|c}
+   \delta & a\\ \hline
+   -2&-7,-6,-5,-4,-2\\
+   d-1&-7,-6,-5,-4,-2\\
+   d&0
+   \end{array}                                                       \tag{9}
+  \] Here \(d\) is the diagonal of the finite generator, necessarily even. For the first row, the height of the element \(1\) in the ideal's ambient free line is zero. To see this, set \(v=0\) in the direct-sum resolutions. The torsion-free survivor comes from \(h^2\) in the ideal, since the remaining generators of the ideal give torsion and the finite summand vanishes after inverting \(h\). This survivor has height zero by the axis input. Now the generators \(h^2,hv,v^2\) have heights \(0,-2,-4\) and the relations have heights \(-3,-5\). In the finite resolution the three generators of relations on the cyclic line are shifted down one more in height relative to their monomials. This gives (9).
+\end{itemize}
+
+To rule out (9), use only the pairing with shift \((j,j-1)\) for \(j\ge2\) in \((i,a)\) from \hyperref[note-signed-cuts]{Daemi's plane sequence as recalled in the signed cut argument, §4 (\S\ref*{note-signed-cuts})}. Indeed \(V=1\) gives determinant one, so exactly one line survives. The survivor is on an even diagonal because the signed count by diagonal equals the Jones value at \(-1\), here one. The arrows strictly increase \(a\) and decrease \(\delta\) by one. If \(d\le-2\), the line at \(-7\) in row \(d-1\) has neither a possible incoming arrow nor a lower row to use. Its diagonal is odd. If \(d\ge0\), the line at \(-7\) in row \(-2\) and the line at zero in row \(d\) both have to survive. Both alternatives are impossible. This uses neither the absolute grading of the plane survivor nor the signed homotopy.
+
+This finishes the proof of the first inequality in (1). The second follows from \(\ell=\ell_++\ell_-\) and \(\ell_+-\ell_-=s_{\mathbb F_2}(K)/2\) by \hyperref[note-shadow-width]{the width argument, (12) (\S\ref*{note-shadow-width})}.
+
+\Needspace{90pt}\subsection{6. Multiplicity on the shadow}\label{plane-defect-multiplicity-on-the-shadow}
+
+There is a way to test this bound using determinants of a single matrix. Use \(U\) from \hyperref[note-shadow-width]{the Laplacian construction, §3 (\S\ref*{note-shadow-width})} over its rational function field \(L\), and let the columns of \(Y\) be a basis. Thus \(Y\) has \(2m+1\) rows indexed by trees, \(m\) columns, \(Y^tY=0\) and \(U^\perp=U\oplus L\mathbf1\). Use the score \(s_T=|T\cap F|\) for the given signs. On one variable per tree form \[
+   P(x)=\det\big(Y^t\operatorname{diag}(x_T)Y\big)
+       =\sum_{I\ {\rm basis}}(\det Y_I)^2\prod_{T\in I}x_T.        \tag{10}
+\] The expansion follows by taking minors of the product. In particular \(P\) is multi-affine and homogeneous of degree \(m\). It is invariant under adding the same scalar to every variable.
+
+For any field point \(x\) the multiplicity of \(P\) there is exactly the corank of the matrix in (10). Indeed if the corank is \(c\), the determinant expansion after perturbation begins in degree at least \(c\). Choose \(c\) rows of \(Y\) whose evaluations on the kernel are independent. This is possible by injectivity of \(Y\). Use a basis beginning with that kernel. The complementary block of the original symmetric form is nondegenerate. Perturb only those \(c\) variables. In degree \(c\) the term using all of them has coefficient the determinant of the complementary block times the square of the selected restriction determinant, nonzero in this basis. The multiplicity statement includes the invertible case.
+
+For a set \(D\) of trees, define \[
+      H_D(t)=\sum_{I\supseteq D,\ I\ {\rm basis}}
+              (\det Y_I)^2 t^{\,\sum_{T\in I}s_T} .
+\] This is the coefficient of \(\prod_{T\in D}u_T\) in \(P((t^{s_T}(1+u_T))_T)\). Replace each argument by \(1+t^{s_T}+t^{s_T}u_T\) using the translation invariance. The result shows \[
+     (1+t)^{m-|D|}\mid H_D(t)\qquad (|D|\le m).
+\] On the other hand the exponent spread is at most the width \(m-\ell\). Since \(t\) is coprime to \(1+t\), \[
+         |D|<\ell\quad\Longrightarrow\quad H_D(t)=0 .               \tag{11}
+\] This comparison uses formal multiplicity, without differentiating in the binary field. The multiplicity at \(x_T=t^{s_T}\) over \(L(t)\) is at least \(\ell\). Divide the matrix in (10) there by \(1+t\), which divides each entry by \(Y^tY=0\). Specialization at one can only decrease rank. Hence \[
+ \ell\le\operatorname{corank}\big(Y^t\operatorname{diag}(s_T\bmod2)Y\big)
+        = 2m-r_U(B_0)-r_U(B_1),                                    \tag{12}
+\] where \(B_j\) is the set of trees of score parity \(j\), and \(r_U\) denotes coordinate rank on \(U\). These ranks are for the second matroid.
+
+For the equality take \(A=B_1\). On the projection of \(U\) to coordinates \(A\) the radical of the dot product is exactly \(U\cap L^A\) extended by zeros. In fact a vector of the radical extended by zeros lies in \(U^\perp\) and has zero norm. A vector in \(U^\perp\) with nonzero coefficient on \(\mathbf1\) has nonzero norm, proving one inclusion. The other follows by isotropy. The form therefore has rank \(r_U(A)-(m-r_U(A^c))\) as asserted.
+
+At Jones one these two parity sets have sizes \(m,m+1\) by \hyperref[note-tree-transport]{the tree expansion at \(-1\) (\S\ref*{note-tree-transport})}. On the smaller set \(A\), the coordinate rank of \(U^\perp\) is \(|A|-m+r_U(A^c)=r_U(A^c)\) by orthogonality. It equals \(r_U(A)\) or \(r_U(A)+1\) by adjoining the ones vector. Thus the two deficits in (12) differ by at most one. Combining with (1), in any counterexample \textbf{both ranks are at most \(m-3\)}, and the multiplicity at the indicated point is at least \(6+|s_{\mathbb F_2}/2|\).
+
+\Needspace{90pt}\subsection{7. A test at every score}\label{plane-defect-a-test-at-every-score}
+
+For any fixed integer \(j\) put weight \(\det Y_I\) on the incidence vector of each basis of score \(j\). Equation (11) and injectivity of squaring imply that the sum of these weights against every multilinear polynomial of degree less than \(\ell\) vanishes. Indeed extract the coefficient of \(t^j\) and take the square root. This also tests mixed requirements of membership and nonmembership by using the coordinate functions and their complements.
+
+Each nonempty score layer has at least \(2^\ell\) bases. To see this, a nonzero weight function annihilating degrees below \(d>0\) has at least two supporting vectors by the constant test. Split along a coordinate on which two such vectors differ. Both restrictions are nonzero and each annihilates degrees below \(d-1\), by multiplying a test by the coordinate or its complement. Induction from the immediate bound one at order zero gives the claim.
+
+Consequently under Jones one \textbf{any nonempty layer with fewer than 64 bases suffices for detection}. It also suffices to isolate one basis within its score layer by testing at most five specified trees. More generally these thresholds increase with the absolute value of the free shift as in (1). For the two individual support numbers in \hyperref[note-shadow-width]{the preceding section, (15) (\S\ref*{note-shadow-width})} the improvements of two become six on each side separately.
+
+The remaining problem is to force \emph{some} failure of all the required cancellations from the activity identity \hyperref[note-tree-transport]{in (24) (\S\ref*{note-tree-transport})}. We have no proof of this. Merely increasing the number of trees in a presentation can make a test by cardinality ineffective. The actual moment identities are stronger because they use the coefficients and every layer.
+
+The Lean file \texttt{PlaneDefect.lean} checks the obstruction cycle and its adjustment, the low-order shear consequences, the string and Hilbert-series arguments in coefficient form, the final row contradiction and numerical bounds with their inputs. The plane construction, module decompositions, map identifications and determinant consequences remain paper arguments. All checks so far are internal.

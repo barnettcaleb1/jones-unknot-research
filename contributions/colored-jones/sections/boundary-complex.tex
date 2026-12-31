@@ -1,0 +1,109 @@
+\papersection{A boundary complex for Jones detection}{A boundary complex for Jones detection}{boundary-complex}
+There is a way to group the states of a single diagram so that \textbf{all the cancellations on each group can be done over the integers, before any comparison between groups}. The remaining complex is supported on inclusions of subspaces of dimension difference one. The signed sum of their graded sizes is the Jones polynomial. Thus we can ask separately whether a proposed cancellation is permitted by the inclusions, and whether the actual incidence maps implement it.
+
+The labels are the residual minors of the ported Tutte polynomial of \href{https://arxiv.org/pdf/math/0605707\#page=32}{Chaiken, Propositions 5.10 and 5.13}, expressed in a binary representation. The spanning-tree input comes from \href{https://arxiv.org/pdf/math/0607510\#page=3}{Champanerkar and Kofman, Lemma 1 and Theorems 2 and 3}. We use their twisted unknots with an order adapted to the two kinds of crossings. Our proposal concerns the resulting integral complexes on fixed labels, the collapse and its use for ranks. The labels and the spanning-tree expansion have precedents. No novelty or external verification is claimed.
+
+\Needspace{90pt}\subsection{1. The boundary seen by a set of smoothings}\label{boundary-complex-the-boundary-seen-by-a-set-of-smoothings}
+
+Use a connected diagram of a knot with \(n\) crossings. Write \(M\) for the black graphic matroid in the binary incidence representation, \(r\) for its rank, and \([A]\) for the span of the columns in \(A\). Write \(E=F\sqcup G\) as in \hyperref[note-tree-transport]{§337 (\S\ref*{note-tree-transport})}, so that the black bands \(R=P\sqcup Q\), with \(P\subseteq F\) and \(Q\subseteq G\), have smoothing bits \((F-P)\sqcup Q\). The ordinary differential removes an element of \(P\) or adds an element to \(Q\). Set \[
+ W=[F],\quad w=\dim W,\quad h=r-w,\quad
+ I=W\cap[G],\quad D(Q)=[Q]\cap W,\quad d=\dim D(Q).                \tag{1}
+\] We call \(D\) the boundary subspace. It is contained in \(I\). Working over two here only labels the states. The chain groups and maps below are integral.
+
+For example if \(F\) is a forest, use its edge coordinates on \(W\). A relation made by the outside edges identifies the combination of forest paths they can complete. The dimension alone forgets which combinations occur. In general the quotient representation on \(F\) in \(W/D\) realizes the minor \(M_D=(M/Q)|F\). Conversely the labeled minor determines \(D\) since its dependency space over the binary field is spanned by its circuit vectors, and the image of this space under the original column map on \(F\) is \(D\). Thus using all the subspaces in (1) is precisely retaining Chaiken's labeled minors in this setting.
+
+The differential either fixes \(D\) or increases it by inclusion by one dimension. Retain just the former arrows on a fixed \(D\) to obtain a complex \(C_D\). Indeed a path leaving \(D\) cannot return to it. We use the reduced even Khovanov cube in degrees \((i,a)\), with \(i=|F|-|P|+|Q|-v\), \(v=|\nu|\) the number of negative crossings and \(a\) half the normalized quantum degree. The unknot has degree \((0,0)\). The polynomial of the underlying free group at \(R\) in the \(a\) grading is \[
+ t^{(n+i-2v)/2}(t^{1/2}+t^{-1/2})^{k(R)},\qquad
+ k(R)=r+|R|-2r(R).
+\] Here \(k\) is the number of circles less one. The ordinary Jones contribution has the additional sign \((-1)^i\).
+
+Define integer shifts \[
+ i_*=|F|+h-w-v,\qquad a_*=(n+i_*-2v)/2,\qquad \delta_0=a_*-i_* .
+\] The integrality follows by comparison to any tree, whose height differs from \(i_*\) by an even number. For an outside set define \[
+ u_Q=h-\dim(([Q]+W)/W),\qquad b_Q=|Q|-r(Q).
+\] We will use two polynomials \[
+ T_D(x,y)=T_{M_D}(x,y),\qquad
+ L_D(x,y)=\sum_{Q:D(Q)=D}(x-1)^{u_Q}(y-1)^{b_Q}.                  \tag{2}
+\] The ordinary Tutte convention uses the exponents corank and nullity. Summing the outside polynomials with a variable recording \(r(G)-h-d\) gives the Las Vergnas polynomial of the perspective \(M|G\to M/F\). See also \href{https://arxiv.org/pdf/2204.12705\#page=2}{Pierson, Theorems 7 and 9, Corollary 10} for the activity and compatible-set versions.
+
+\Needspace{90pt}\subsection{2. Statement and graded sizes}\label{boundary-complex-statement-and-graded-sizes}
+
+\textbf{Boundary theorem.} Each \(H_D=H(C_D;\mathbb Z)\) is free, concentrated on \(a-i=\delta_0-d\). Its ranks, without Euler signs, are \[
+  P_D(x)=\sum_{i,a} \operatorname{rank}H_D^{i,a} x^a
+         = x^{a_*+d} T_D(x,x^{-1}) L_D(x^{-1},x).                  \tag{3}
+\] The groups \(H_D\) with the maps on homology induced by the individual blocks of the remaining cube arrows form a complex chain homotopy equivalent to the full reduced cube. This also holds after any change of coefficient ring. In particular \[
+            V_K(-x)=(-1)^{\delta_0}\sum_D(-1)^d P_D(x).            \tag{4}
+\] There are no additional maps obtained by passing through three or more boundary dimensions.
+
+First check the count. With \(u_P,b_P\) the corank and nullity in \(M_D\), the identity \(r(R)=r(Q)+r_{M_D}(P)\) gives \[
+ k(R)=u_P+b_P+u_Q+b_Q,\qquad
+ i=i_*+2d+u_P-b_P-u_Q+b_Q .
+\] Substitute in the signed state contribution at \(t=-x\), relative to its prefactor at \(k=0\), \(i=i_*+2d\). Adding one to \(k\) together with one to \(i\) gives the multiplier \(x-1\). Adding one to \(k\) and subtracting one from \(i\) gives \(x^{-1}-1\). This polynomial calculation can be made in formal square roots before collecting the integral powers. Thus the signed contribution is \[
+       (-1)^{\delta_0-d}x^{a_*+d}
+             (x-1)^{u_P+b_Q}(x^{-1}-1)^{b_P+u_Q}.
+\] Summing proves (4) with the right side of (3) even before using homology. On one diagonal all signs become the same at \(-x\), which proves the rank calculation once freeness and concentration are known.
+
+In particular \(P_D(1)\) counts exactly the spanning trees with boundary \(D\). They are obtained independently by taking \[
+ X_D=\{Q:D(Q)=D,\ u_Q=b_Q=0\},\qquad
+ Y_D=\{\text{bases of } M_D\}.                                    \tag{5}
+\] Each \(Q\) here is independent and spans the exterior quotient by \(W\). A tree in \(X_D\times Y_D\) uses \(w-d\) edges of \(F\). This product assertion is about the indexing sets. A product formula for the ranks does not by itself factor the maps.
+
+\Needspace{90pt}\subsection{3. The integral reduction inside one subspace}\label{boundary-complex-the-integral-reduction-inside-one-subspace}
+
+Order \(F\) before \(G\), with arbitrary orders within each part. As in \hyperref[note-cut-extension]{§340 (\S\ref*{note-cut-extension})} write \(A(S)\) for the active set of a tree \(S\). A crossing is active if it is earliest in its fundamental cut or cycle. Partition the cube into the intervals \(S\triangle J\), \(J\subseteq A(S)\).
+
+\textbf{Constancy on an interval.} Each active outside edge in the tree has a fundamental cut avoiding \(F\). Its dual coordinate in the tree basis vanishes on \(W\). Dropping any such edges leaves \([S\cap G]\cap W\) unchanged. Each active outside edge off the tree has its entire fundamental cycle in \(G\), and the expression in the tree basis uses none of the removed active edges. Indeed no two active edges can exchange. Thus inserting these edges leaves the same intersection. Changing inside bits never affects (1). This proves constancy.
+
+For clarity, positivity of \(L_D\) also follows by stopping the decision tree after processing \(G\). Process from last to first, resolving an edge both ways if it is neither a loop nor a coloop, otherwise leaving it free and continuing. In the latter case regard a loop as deleted and a coloop as contracted for the remaining decisions. In an outside interval take \(Q_0\) with all forced coloops present and forced loops absent. It is independent and projects onto a spanning set modulo \(W\), by extending any tree of the residual minor. The free outside edges are active in every such completion. By the cut and cycle argument above, removing forced coloops drops both ranks by the number removed, and inserting forced loops does not affect either span after those removals. Thus \(u_Q,b_Q\) count omitted forced coloops and inserted forced loops. Summing (2) on the interval gives a monomial in \(x,y\) with exponents the two numbers of free positions of the respective kinds.
+
+\textbf{Local homology.} Continue the decision tree to its leaves. Order the leaves by their first separating decision, with smoothing bit zero first. An arrow between leaves goes strictly forward. This holds on restriction to a fixed \(D\) as well. On one leaf all dead crossings have been resolved. By \href{https://arxiv.org/pdf/math/0607510\#page=3}{Champanerkar and Kofman, Lemma 1 and Theorem 2}, the remaining diagram is a twisted unknot. Its reduced integral cube has one free homology generator. The fixed bits give only grading shifts and the usual cube signs, which can be changed to the smaller cube signs by multiplying vertices by signs.
+
+Here are the shifts explicitly. At the one-circle state \(S\) of the leaf, the height and ordinary index are \(i_S\) and \((n+i_S-2v)/2\). For an active edge \(j\) set \(\sigma_j=[j\in S\triangle F]\). Toggling any subset of the active crossings gives exactly one extra circle per toggle. The surviving height is \(i_S+\sum_{j\in A(S)}(1-2\sigma_j)\). Indeed the oriented smoothing of the twisted unknot selects the extra-circle choice at each curl. This follows by removing the curls in order, since orientation smooths off the small circle and leaves the remaining oriented diagram. The generator has normalized height zero on that unknot. The quantum index is shifted from the ordinary tree index by the same sum. To see this, sum the signed weights within the interval. Each active factor multiplies the tree term by \(1-(1+t^{1-2\sigma_j})=-t^{1-2\sigma_j}\). Since the leaf has one free generator, this determines its degree.
+
+The difference \(a-i\) is consequently the ordinary tree difference. By (5), \(i_S=i_*+2d\), so the difference is \(\delta_0-d\). Each leaf within one boundary has exactly this diagonal. In the successive exact sequences adding leaves the connecting maps vanish, since they preserve \(a\) and increase \(i\) by one. The integral extensions split degree by degree since the quotients are free. This proves the assertions on \(C_D\) and (3). In particular the counts for the individual subspaces do not depend on either of the two orders used for this proof.
+
+\Needspace{90pt}\subsection{4. The surviving arrows}\label{boundary-complex-the-surviving-arrows}
+
+Write the cube differential as \(d_0+b\), according as the boundary dimension stays fixed or grows. Both parts square to zero and they anticommute, by splitting the square by dimension change. In particular each component of \(b\) gives a well-defined map between local homologies, with the usual sign for a map of degree one.
+
+Inside each \(C_D\) choose integral representatives for homology and a contraction of the complementary complex. Such a splitting exists by freeness of the homology and of subgroups of finite free abelian groups. First split cycles over boundaries and then chains over cycles. Do this separately in every quantum degree. Let \(e\) be projection onto the retained representatives, and \(H\) the contracting map, zero on those representatives. Then \[
+ d_0H+Hd_0=1-e,\quad H^2=eH=He=d_0 e=e d_0=0,\quad e^2=e.
+\] With \(l=(1+Hb)^{-1}\) and \(r'=(1+bH)^{-1}\), both finite geometric series by (1), the new differential on the image of \(e\) is \[
+                         e b l e=e b e .                           \tag{6}
+\] Indeed a term with \(j\) copies of \(Hb\) raises dimension by \(j+1\) and height by one, preserving \(a\). The output can be on the required line only for \(j=0\). Equivalently the defect \(d+a-i-\delta_0\) vanishes on the representatives, is preserved by \(b\) and increases by one under \(H\).
+
+For a direct verification, inclusion, projection and homotopy are \(l e,e r',l H\), respectively. The first two are chain maps by \[
+ (1+Hb)(d_0+b)=d_0(1+Hb)+eb,\qquad
+ (d_0+b)(1+bH)=(1+bH)d_0+be ,
+\] using \(b l=r'b\). The composite \(e r'l e\) is \(e\) since \(le=e-Hble\), \(er'=e-er'bH\) and \(H^2=0\). To check the homotopy use \(lH=Hr'\) and multiply the desired identity on the left by \(1+Hb\) and on the right by \(1+bH\). It becomes \[
+ (1+Hb)(d_0+b)H+H(d_0+b)(1+bH)=(1+Hb)(1+bH)-e ,
+\] which follows by expansion. Thus (6) computes the entire homology. It also works on any interval of the boundary poset by the same argument. All identities survive base change. This proof avoids extension issues on passing from a spectral sequence to integral homology.
+
+\Needspace{90pt}\subsection{5. The rank question}\label{boundary-complex-the-rank-question}
+
+At a fixed quantum index \(a\) put \(n_D=[x^a]P_D(x)\). Draw an edge from \(D\) to \(D'\) only where \(D\subset D'\) and the dimension rises by one. One can omit the edge if there is no outside toggle between those two pieces. Give each vertex \(n_D\) copies. A matching on this graph of copies bounds the possible cancellation. In fact, if the total differential in that index has rank \(k\) over a field, there is a matching of size \(k\). Take \(k\) independent columns. Their coordinate axes span a complement to the kernel. The image lies in the kernel, so projecting onto the other coordinates is injective on it. A nonzero minor on those remaining rows provides the matching by the determinant expansion.
+
+Consequently an excess of \(b\) copies in any subset of one parity over all their neighbors forces at least \(b\) generators of homology in this quantum degree. The sizes on both sides are available from the two counts in (2). In particular for \(V_K=1\) every odd \(a\) is balanced, and by \href{https://arxiv.org/html/2612.46750v1\#S1}{Cheng, Corollary 1.3, version 1} detection would follow from \[
+            2\operatorname{rank}_{\mathbb F_2}(e b e)_a
+                           =\sum_D n_D\qquad(a\text{ odd}).       \tag{7}
+\] Here all the maps are the induced cube maps. Conversely a verified failure of the equality at such an \(a\) for a Jones unit would certify a counterexample. Even perfect matchings would not by themselves give these ranks. For instance an all-ones square block of size two has a perfect matching and rank one. This is a formal warning, with no realization claim.
+
+\Needspace{90pt}\subsection{6. A separate two-step factorization on trees}\label{boundary-complex-a-separate-two-step-factorization-on-trees}
+
+There is also a useful constraint on ungraded rank which uses the binary differential of \hyperref[note-tree-transport]{§337 (6) (\S\ref*{note-tree-transport})}. Its total ranks by score suffice for this application. We have no identification of its individual blocks with the integral boundary maps above. The reverse saddle comparisons in §337 can move the boundary backwards.
+
+Use the vector spaces on (5) over the binary rational function field of §337. For a jump from \(D\) to \(D'\) form the two inclusion matrices \[
+ L:X_D\to X_{D'},\quad Q\longmapsto\sum_{Q'\supset Q}Q',
+ \qquad K:Y_D\to Y_{D'},\quad P\longmapsto\sum_{P'\subset P}P' .
+\] In each inclusion one edge changes. Every exchange removes an inside edge and adds an outside one, so the boundary grows in this fashion. Conversely each pair of allowed inclusions gives such an exchange, since both endpoints are trees. The two routes between them give the exact block \[
+       (1\otimes K)\,\Delta_c\,(L\otimes 1)
+            +(L\otimes 1)\,\Delta_b\,(1\otimes K).                  \tag{8}
+\] On \(Q'\cup P\) the diagonal \(\Delta_c\) is the reciprocal of the sum of the variables on its unique circuit. On \(Q\cup P'\) the diagonal \(\Delta_b\) is the reciprocal of the sum on the joining bond of this forest. Only intermediates occurring on a path need entries. This proves (8) because the two fundamental evaluations of each exchange depend only on those intermediate sets.
+
+Write \(x,y,x',y'\) for the four basis sizes and \(l,k\) for the two incidence ranks. The block rank is at most \[
+                 \min\{xy-(x-l)(y-k),\ x'y'-(x'-l)(y'-k)\}.       \tag{9}
+\] Indeed the block kills \(\ker L\otimes\ker K\) and has zero projection to \(\operatorname{coker}L\otimes\operatorname{coker}K\). More generally at any vertex take the common kernel of the outgoing inclusion maps on each factor. Project each common kernel modulo the sum of the incoming images on that factor. The product of the two projected dimensions bounds the homology there from below, in the sense of independent surviving classes at that score. The tensor of the kernels gives cycles supported on that vertex, and projection at the vertex kills every boundary. These witnesses on distinct vertices of the same dimension add.
+
+For instance in the theta graph with paths of lengths \(2,3,7\) and \(F\) the short path, the two sizes are \(21\cdot1\) and \(10\cdot2\). In (8), \(L\) is the vertex-edge incidence matrix of the complete bipartite graph with parts of sizes three and seven. A source omits one edge of each long path and either omission can be filled. Its rank is nine, since a vector on vertices in the left kernel must be constant. The matrix \(K\) is a column of two ones. Hence the rank is at most nineteen and homology has dimension at least three. This recovers the determinant-one control of §337 from incidence alone. The example tests the signed tree count, not all Jones coefficients.
+
+The outstanding problem is to force the ranks in (7) from (4). The counts and the allowed incidences are independent of any search over knots. The Lean companion \texttt{BoundaryComplex.lean} verifies the rank and grading arithmetic and the homotopy reduction (6) from splitting, nilpotence and grading inputs. The twisted-unknot argument, the boundary filtration, the interpretation of the ranks and (8)--(9) remain on paper. All checks are internal.

@@ -1,0 +1,92 @@
+\papersection{A lattice complex for the nodal fiber}{A lattice complex for the nodal fiber}{nodal-lattice}
+On the nodal cubic the coincidence condition for two distinct markings is a binomial condition. Keeping track of its order on the boundary yields a quadratic function on a lattice. Gluing at a node changes the linear part of this function. We show that the nodal homology of \hyperref[note-nodal-invariant]{§357 (\S\ref*{note-nodal-invariant})} can be computed by deleting terms from an ordinary simplicial boundary.
+
+\textbf{Proposed theorem.} Take the binary field, extending scalars to its algebraic closure. Let \(N=\mathbb Z^{r+1}/\mathbb Z\mathbf1\) be the lattice of vertex potentials modulo constants, and \(M=N^*\). Use a root to identify \(N\) with \(\mathbb Z^r\). Choose an orientation of each nonloop edge and denote the difference of the two endpoint coordinates by \(\lambda_e\in M\). The signs \(\varepsilon_e\) are those of §356 (3). Put \[
+ Q=\sum_e\varepsilon_e\lambda_e\otimes\lambda_e:N\longrightarrow M,
+ \qquad \kappa=\sum_e\varepsilon_e\lambda_e .
+\] Loops contribute zero. The form is nonsingular since its determinant is the signed tree sum by Cauchy--Binet, odd for a knot by the parity argument in §355. In the expansion a tree has incidence minor of absolute value one by leaf elimination, and all other maximal minors vanish by a cycle or disconnectedness.
+
+Triangulate \(N_{\mathbb R}\) by the hyperplanes \(n_i-n_j\in\mathbb Z\). In root coordinates each unit cube is subdivided into chains of corners in coordinate order. For \(m\in M\) put \[
+ f_m(n)=\langle m,n\rangle+\tfrac12(Q(n,n)-\langle\kappa,n\rangle),
+ \qquad \mu_m(\tau)=\min_{n\text{ a vertex of }\tau} f_m(n).         \tag{1}
+\] The weights on lattice points are integers since each \(d^2-d\) is even. Let \(C_m\) have the nonempty simplices as basis with \textbf{finite support} and ordinary dimension grading. Set \[
+ \partial_m \tau=\sum_{\rho\text{ facet of }\tau,\ \mu_m(\rho)=\mu_m(\tau)}\rho            \tag{2}
+\] for positive dimensions, zero on vertices. This squares to zero since both intermediate weights must agree with the endpoints whenever the latter agree.
+
+Choose one representative of each class of \(M/QN\). As vector spaces, \[
+             H^j_{\rm node}(K;k)\simeq
+            \bigoplus_{[m]\in M/QN} H_{r-C-j}(C_m;k).                 \tag{3}
+\] Changing representatives translates the triangulation, by \[
+                       f_m(n+d)-f_m(d)=f_{m+Qd}(n).
+\] Reversing an edge changes \(\kappa\) by twice a character and just reindexes the summands. At determinant one there is a single lattice complex. No choice of basis for the quotient by \(QN\) is part of the knot invariant asserted here.
+
+The use of a minimum on a cell is related to \href{https://arxiv.org/pdf/1206.1654\#page=5}{Ozsváth, Stipsicz and Szabó, §3} for plumbings. The cells here are simplices. Replacing them by cubes can change the answer, as we illustrate below. No conjectural Floer identification is used.
+
+\Needspace{90pt}\subsection{1. Cutting the polygon}\label{nodal-lattice-cutting-the-polygon}
+
+Fix the nodal cubic \(C_0\) with the two branches ordered and the root in its smooth locus. A point of the fiber \(Y=\mathcal X_r(C_0)\) of §355 is a polygon of marked rational components. The ordering gives a direction around the polygon. There are no further automorphisms over the fixed rooted cubic. Indeed contraction preserves the two branches on the root component and then all branches around the polygon. Each component has a label in addition to its two branches.
+
+The local branches of \(Y\) correspond to the nodes of the polygon. To see this take an étale chart with the branches of nodes distinguished. On the total light stack each node has an independent smoothing equation \(t_i=0\), as in §355. A local smoothing parameter of the one-pointed cubic pulls back to a unit times the product of these parameters. Its vanishing support is exactly the union, and each multiplicity is one by moving to the general point of that divisor. There is then just one node, the remaining labels are smooth points, and the forgetful map is smooth there. The total stack is regular, so these orders determine the local equation. In particular a transverse fiber has the ordinary reduced crossing equation, even where the global branches are identified.
+
+Resolve \(\mathcal O_Y\) by restricting to loci of \(d+1\) distinguished nodes in cochain degree \(d\), taking their finite pushforwards and using the sum of restrictions for adding a node. The distinguished set is unordered. This works with self-identifications since the definition keeps track of the chosen branches. Locally this is the resolution of the union of coordinate hyperplanes by their intersections. In completed coordinates each surviving monomial gives the augmented simplex on the nonempty set of variables absent from it, proving exactness. Tensor by \(\mathcal L\).
+
+Cut the polygon at those nodes. The labels occur in a cyclically ordered partition into \(d+1\) nonempty blocks. For each block one has a chain of rational lines with two distinguished ends and light markings, at least one per component. Conversely glue the chains in that order. The root mark specifies the identification of the contracted rooted component with \(C_0\), since two branches and the root fix its normalization. These constructions also work on families with distinguished nodes by separating the two branches there and gluing the two marked sections. The products of chain spaces are proper, with finite fibers over \(Y\) given by choices of nodes, so the maps to \(Y\) are finite.
+
+By \href{https://arxiv.org/pdf/0911.3607\#page=23}{Batyrev and Blume, §§2--3, in particular Theorem 3.19}, the chain space with label set \(I\) is the toric variety of the coordinate-order fan in \(\mathbb R^I/\mathbb R\mathbf 1\). Its dense torus records the positions of the marks in multiplicative coordinates up to common scaling. A ray records the markings going to one end relative to the others. Its divisor splits the chain into the two corresponding blocks. These conventions fix the direction of the ordered partitions by taking increasing vanishing orders as the order of successive blocks. The fan and its products have dual polytopes the permutohedra and their products.
+
+The indexing has an equivalent lattice description. A \(d\)-simplex \(\sigma\) up to translation has a chosen vertex moved to zero, and the other vertices are indicator functions of strictly nested nonempty proper subsets of the labels. These are the successive terminal unions of the ordered blocks. Changing the chosen vertex subtracts one of the indicators and rotates the order. Conversely the cyclic partition recovers the translation orbit. The product fan is the fan of cofaces of \(\sigma\) modulo its linear directions. Indeed choosing a larger simplex through the same vertex refines the chains of subsets inside each block. This also describes all incidences, counting the different choices of omitted node even if they give the same orbit. Use \(Y_\sigma\) for the product before its finite map.
+
+\Needspace{90pt}\subsection{2. A simultaneous resolution on the toric pieces}\label{nodal-lattice-a-simultaneous-resolution-on-the-toric-pieces}
+
+For \(\sigma\subseteq\tau\) use the affine toric chart \(U_{\sigma\tau}\) in \(Y_\sigma\) for the cone of \(\tau\) relative to \(\sigma\). Its dimension as a cone is \(\dim\tau-\dim\sigma\). Resolve the restricted line on \(Y_\sigma\) by the direct images of its restrictions to these charts, placing the summand for \(\tau\) in degree \(r-\dim\tau\). The maps restrict to charts for facets still containing \(\sigma\). The augmentation is simultaneous restriction to the maximal charts.
+
+Here is a direct verification. On \(Y_\sigma\) the line is the sum in divisor notation of the signed coincidences for pairs \textbf{within} blocks, up to constant factors. Pairs in different blocks never meet and give canonically trivial factors. Within a block the coincidence has equation \(1-t^{\lambda_e}=0\) on the torus. Its closure has generic multiplicity one and contains no boundary divisor, since the marks on a generic split chain remain distinct. Thus the divisor differs from a torus-invariant divisor by a principal divisor. The line admits a monomial calculation in a rational frame.
+
+Restrict to an affine chart of cone \(\alpha\) and take a single character in that frame. For another cone \(\beta\), sections on the intersection use exactly the rays common to \(\alpha,\beta\), since that intersection is the chart of the common face. The character is allowed precisely when none of its orders along those rays is negative. This is the usual monomial chart criterion, also immediate from the coordinates of a maximal chain of subsets, which give a lattice basis. Consequently the complex in this character is the cellular cochain complex of the dual polytope relative to the union of the facets for the bad rays of \(\alpha\). If present these facets all meet in the face for \(\alpha\), so their union is contractible by straight segments to one common point. The relative complex is then acyclic. With no bad rays the cohomology is one constant in degree zero, supplied by the augmentation. This proves the resolution on affine charts. All the direct images used are acyclic for global sections, since the source charts are affine and the chart inclusions are affine in the separated toric varieties.
+
+If a new node enlarges \(\sigma\) to \(\sigma'\), use restriction for the same \(\tau\) when \(\sigma'\subseteq\tau\), zero otherwise. The intersection of the chart with the new orbit closure is exactly \(U_{\sigma'\tau}\) in the former case and empty otherwise. These maps therefore give compatible resolutions of the restriction maps. We have a bounded double complex calculating \(R\Gamma(Y,\mathcal L)\) with indices \[
+                 (\dim\sigma,\ r-\dim\tau),\qquad
+                    \emptyset\ne\sigma\subseteq\tau
+\] up to common translation. We calculate horizontal cohomology first, after taking sections of the charts.
+
+\Needspace{90pt}\subsection{3. The role of the minimum}\label{nodal-lattice-the-role-of-the-minimum}
+
+First take \(\sigma\) to be a single vertex, translated to zero. Use torus coordinates \(t_i\) up to scaling. Trivialize constant factors, and write rational sections as \[
+              \frac{t^m}{\prod_e(1-t^{\lambda_e})^{\varepsilon_e}},
+                           \qquad m\in M,                           \tag{4}
+\] omitting loops. At a ray \(d\), represented by a nonconstant zero-one vector, the order as a section is \[
+   \langle m,d\rangle-\sum_e\varepsilon_e\min(0,\lambda_e(d))
+                  = f_m(d).
+\] Indeed \(\lambda_e(d)\) is zero or \(\pm1\), and when zero the ratio is generically different from one. The denominators account for the coincidence divisors on the torus. All sections on a chart are finite linear combinations of the allowed characters because after removing the denominator they are regular functions on the dense torus and extension across the toric boundary is tested termwise. Hence the section is allowed on \(U_{0\tau}\) exactly when zero minimizes \(f_m\) on \(\tau\).
+
+Now let \(\sigma\) be any face of \(\tau\) containing zero. Put \[
+          j_e(\sigma)=\min_{d\in\operatorname{Vert}(\sigma)}
+                                     \lambda_e(d).
+\] Each difference is monotone in sign along the chain of subsets starting at zero, taking values in either \(\{0,1\}\) or \(\{0,-1\}\). Call the edge internal if the difference vanishes on all these vertices. Exactly the other edges cross distinct blocks. Taking the leading monomial of each crossing factor in (4) changes the numerator exponent to \[
+                   m_\sigma=m+\sum_e\varepsilon_e j_e(\sigma)\lambda_e .
+                                                                         \tag{5}
+\] The remaining denominator is the product for internal edges. In fact, when the difference goes negative the leading factor of \(1-t^{\lambda_e}\) is \(t^{\lambda_e}\) in characteristic two, and when it goes positive the leading factor is one. This is the restriction in the canonical trivialization of the separated coincidence lines, including negative powers.
+
+The exponent in (5) annihilates the span of \(\sigma\) if and only if \(f_m=0\) on its vertices. In fact \(j_e(\sigma)\lambda_e(d)=-\min(0,\lambda_e(d))\) when \(j_e=-1\) and \(\lambda_e(d)=-1\), with both sides zero in the other cases on \(\sigma\). Thus characters for the product torus correspond bijectively to \(m\) satisfying these equalities: the torus has character lattice the annihilator, and the correction in (5) is fixed. At a further vertex \(d\) of \(\tau\) each crossing edge still has the same sign constraint. Its correction therefore accounts for its full contribution to the order at that ray. Internal edges use the ordinary denominator rule. Consequently the chart criterion on \(Y_\sigma\) is exactly \[
+                  \operatorname{Vert}(\sigma)\subseteq
+                       \operatorname*{argmin}_{\operatorname{Vert}(\tau)} f_m .
+                                                                         \tag{6}
+\] Restriction for enlarging \(\sigma\) is zero for positive order on the new ray, and otherwise carries the basis element to the one with the same \(m\), since the new leading monomials give precisely the additional corrections of (5).
+
+To check consistency when the vertex translated to zero changes to \(d\in\sigma\), subtract \(d\) from all vertices. Each \(j_e\) decreases by \(\lambda_e(d)\). Replacing \(m\) by \(m+Qd\) leaves (5) unchanged. Internal ratios on each factor use the same directed coordinate, because cutting at a different node rotates the cyclic order without reversing it. This matches exactly the translation formula after (3). Thus a lifted simplex with local origin \(n\) uses \(m+Qn\) if the global weight is \(f_m\). There is no extra transition scalar, as the separated factors contribute only the leading coefficient one.
+
+\Needspace{90pt}\subsection{4. Horizontal contraction}\label{nodal-lattice-horizontal-contraction}
+
+We can now index by a representative of \(M/QN\) and by actual lifted flags in the triangulation. Given the local character in (4) at any chosen base vertex of a flag, the difference from its representative is \(Qn\) for a \textbf{unique} \(n\), by nonsingularity. Place that vertex at \(n\). The preceding calculation proves independence of the base vertex. The same argument uses (5) on the smaller tori. We have direct sums throughout, since there are finitely many flags up to translation and the sections on each chart have finite character support.
+
+Fix a lifted \(\tau\) and \(m\). By (6) all allowed nonempty faces \(\sigma\) form the ordinary simplex on the minimizing vertices. Its cochains have one constant in degree zero and no higher cohomology. When restricting to a facet \(\rho\) of \(\tau\), this constant restricts to the constant precisely if some minimizing vertex remains. If none remains there is no common indexing face and the component is zero. This is exactly (2). Only one horizontal degree survives, so no further differential is possible. Total degree \(t\) corresponds to \(\dim\tau=r-t\). Applying the shift of (1) of §357 proves (3).
+
+\Needspace{90pt}\subsection{5. A limit on the comparison with plumbings}\label{nodal-lattice-a-limit-on-the-comparison-with-plumbings}
+
+Even a negative definite form can distinguish (2) from the corresponding boundary on cubes. Take the plane graph on three vertices with two bands between nonroot vertices and one band from each to the root, all of negative sign. Thus the two diagonal entries of \(Q\) are \(-3\) and the off-diagonal entry is \(2\). The determinant is five, odd, so this is a knot by the parity argument in §355. Choose \(m\) so that \(2m-\kappa=(1,1)\), possible by the parity of the diagonal. Then \[
+       -f_m(n)=(n_1-n_2)^2+\tfrac12\sum_{i=1}^2 n_i(n_i-1).
+\] The maximum of \(f_m\) on lattice points is zero, attained precisely at \((0,0)\) and \((1,1)\). At minimum weight zero the simplicial complex has an edge joining the two vertices. The cubical one has only the two isolated vertices. Hence even the top weight part of the answer can change. This example addresses a comparison of \textbf{weighted} complexes and makes no claim about a difference of ungraded total ranks.
+
+The formula gives a separate question for Jones detection. At determinant one, an excess over the smooth rank in §357 is equivalent to excess homology of (2) for a single characteristic translate. Any geometric rule relating Jones one to vanishing of this excess would have to go beyond nonsingularity of \(Q\), in view of §355. A second issue is whether passing from the elliptic cube to the lattice has already discarded essential information.
+
+\textbf{Verification.} The companion NodalLattice.lean checks the edge contributions to (1), base changes of the correction, degree calculations and the tests for a surviving face. The normalization resolution, its toric refinements and the identification of cohomology are paper arguments with internal checks only.

@@ -1,0 +1,147 @@
+\papersection{A square-zero Laplacian for all crossing choices}{A square-zero Laplacian for all crossing choices}{shadow-width}
+Here is a second matroid on the trees of \hyperref[note-tree-transport]{the connection construction (\S\ref*{note-tree-transport})}. In the first, a two-color rank test determines total binary Khovanov rank. In this one, the quantity to maximize has an ordinary convex interpretation. Take two bases, count how often each crossing occurs in each basis, and subtract the two count vectors. The total surplus is at most the size of a basis. The maximum surplus on a specified subset of crossings determines total reduced Bar-Natan torsion length for that choice of signs. In particular equality with the upper bound detects the unknot.
+
+The point is to have \textbf{one} polytope for the entire shadow. The missing Jones implication becomes a question about the directions in which that polytope attains the bound. We first prove the chain formula. No flatness assumption on the Jones polynomial is needed in the construction.
+
+\Needspace{90pt}\subsection{1. The matrix}\label{shadow-width-the-matrix}
+
+Keep the notation of \hyperref[note-tree-transport]{the tree construction, (1)--(6) (\S\ref*{note-tree-transport})}, in particular \(L=k(z_1,\ldots,z_n)\), \(k=\mathbb F_2\). The exchange graph has a vertex for each tree \(S\). Along an exchange removing \(j\) and inserting \(l\) use the symmetric conductance \[
+                c_{ST}=z_j z_l(r_j(S)+r_l(S)),\qquad
+                      T=S-j+l .                                  \tag{1}
+\] Let \(\mathscr L\) be its ordinary graph Laplacian over \(L\), so its off-diagonal entries are these conductances and its diagonal entries are their row sums. Write \(N=|\mathcal T|=2m+1\) and \(s_S=|S\cap F|\) where \(F\) is the set of switched crossings. The reference is the same as in the preceding section. Define \(H=\operatorname{diag}(h^{s_S})\) over \(L(h)\).
+
+\textbf{Proposed theorem.} The Laplacian satisfies \(\mathscr L^2=0\) and has rank \(m\). For every \(F\) the reduced binary Bar-Natan cube over \(L[h]\) is chain homotopy equivalent, retaining the difference grading, to \[
+               \boxed{\quad d(h)=h H\mathscr L H^{-1}
+                      =d_-+h d_0+h^2 d_-^t .\quad}                \tag{2}
+\] Here \(d_-\) keeps the entries dropping \(s\) by one, and \(d_0\) keeps entries preserving it, including the full diagonal. All entries are polynomials even though \(H^{-1}\) uses negative powers. The new information relative to the reciprocal differential is the same-level matrix, including its diagonal, and the precise transpose at order two.
+
+\Needspace{90pt}\subsection{2. Only three powers can occur}\label{shadow-width-only-three-powers-can-occur}
+
+Use the free vertex modules over \(k[h]\) from \hyperref[note-thom-cube]{the Thom cube, §§2--3 and 6 (\S\ref*{note-thom-cube})}. The parameter has \((i,a)\) degree \((0,-1)\). Choose homogeneous lifts of bases at \(h=0\) at the vertices, and extend to \(L[h]\). Keep \(D\) for the full forward differential and \(H_j\) for the full reverse saddle, zero off its domain. As before the \(H_j\) commute with each other and all \(x_l\), with \(H_j^2=0\) and \([D,H_j]=x_j\). At the full parameter we have \[
+       H_j x_j=h H_j,\qquad x_j|_{\text{tree}}=h\,1 .               \tag{3}
+\] In fact the first identity at \(h=1\) follows from support on \(g_j=1\) and the second from \(U_\sigma=\{\mathbf1\}\) on a tree. Both hold in the free modules by homogeneity and injectivity of evaluation on a fixed degree. Thus, now forming \(G\) from the full reverse saddles, \[
+     G=\prod_j(1+z_j H_j),\qquad
+       G D G=D+\sum_j z_j x_j+h\sum_j z_j^2 H_j .                  \tag{4}
+\] This uses the quadratic term \(H_jD H_j=x_j H_j\) in the single-factor conjugation. Each succeeding factor commutes with every correction already made.
+
+Use total degree \(\delta=a-i\), so (4) drops degree by one. As in the tree calculation first contract multiplication by \(\ell=\sum z_j (x_j\bmod h)\) at every non-tree. Write \(p_0,i_0\) for the elementary tree projection and inclusion, \(k_0\) for the contracting map, and \(B=GDG-\ell\). The transferred differential is \[
+              p_0 B(1+k_0 B)^{-1}i_0 .                             \tag{5}
+\] The series converges because \(B\bmod h\) is the forward differential at zero parameter and a sufficiently long product with \(k_0\) vanishes modulo \(h\) by height. For the contraction identities use (4) of the tree construction with \(B\) in place of the perturbation \(D\). Here \(B^2\) need not vanish separately. On multiplying the second identity there by \(1+k_0 B\) and \(1+B k_0\), the cross term is \(k_0(B^2+\ell B+B\ell)k_0=0\) since the total operator squares to zero. Thus (5) applies without assuming commutation with \(\ell\).
+
+In fact the inverses are polynomial. Both \(k_0B\) and \(Bk_0\) have degree zero, so every entry of any power has a fixed degree given by its column and row. Nonzero powers of \(h\) in such entries are bounded by the spread of the finitely many basis degrees. Nilpotence modulo \(h\) implies nilpotence modulo each fixed power. Taking that power larger than the spread proves nilpotence already over \(L[h]\).
+
+In the coefficient of \(h^r\) in (5), the change of \(\delta\) between tree generators is \(r-1\). Its change of height must be \(2-2r\) by the affine formula on trees. Every reverse step costs at least one \(h\), and only reverse steps lower height, so \[
+                          2-2r\ge -r .
+\] This leaves just \(r=0,1,2\). In particular truncation is forced independently of the nilpotence bound.
+
+At order zero the matrix is (6) of the tree construction. At order one the height must be preserved. A term without a reverse step can only be the first correction to \(\sum_j z_j x_j\) on the tree itself, giving \(\sum_j z_j\) by (3). A term with a reverse step must contain exactly one forward step with \(k_0\) between them. Thus the coefficient of \(h\) is \[
+                     \left(\sum_j z_j\right)1+\sum_j z_j^2 R_j^F , \tag{6}
+\] by the same two paths as in (8)--(11) of the tree construction. The order two term must consist of precisely two reverse steps with \(k_0\) between. It reverses each order-zero arrow with its weight multiplied by \(z_j^2 z_l^2\).
+
+Finally conjugate by the diagonal matrix with entries \(z_{S\triangle F}\). A forward pair gains \(z_jz_l\) and a backward pair its reciprocal. A within-level exchange lowering bit \(j\) and raising bit \(l\) gains \(z_l/z_j\). This changes every off-diagonal coefficient to (1) at its indicated order. For the diagonal in (6) use (1) of the tree construction and the binary inverse \(M\) there: \[
+ \sum_j(z_j+z_j^2 r_j)
+    =\sum_j z_j r_j\sum_{l\ne j} M_{lj}z_l
+    =\sum_{T\text{ adjacent to }S} c_{ST}.
+\] Each unordered exchange occurs in both orders on the middle side. This proves (2).
+
+For \(F=\varnothing\) equation (2) is just \(h\mathscr L\), so \(\mathscr L^2=0\). After inverting \(h\) the reduced deformed complex has rank-one homology by \hyperref[note-thom-cube]{the point cubes (\S\ref*{note-thom-cube})}, using the homogeneous rescaling to parameter one. Equivalently at nonzero \(h\) change vertex bases by powers of \(h\) according to \(a\) to obtain the matrix at one. Thus \(N-2\operatorname{rank}\mathscr L=1\). All these statements concern characteristic two.
+
+\Needspace{90pt}\subsection{3. The convex formula}\label{shadow-width-the-convex-formula}
+
+Define the subspace \(U=\operatorname{im}\mathscr L\) in \(L^{\mathcal T}\) with the ordinary dot product. It is totally isotropic by symmetry and square zero. Put \(\mathbf1=(1,\ldots,1)^t\) on the trees. Since the rows sum to zero and \(N\) is odd, \[
+            U^\perp=\ker\mathscr L=U\oplus L\mathbf1 .
+\] The matroid used below consists of tree coordinates restricted to \(U\). This is a different construction from the parity projection in the preceding section. Choose any matrix \(Y\) whose columns form a basis of \(U\). A basis \(I\) of the matroid consists of \(m\) trees on which the square row restriction \(Y_I\) is invertible. To it associate the integer vector \[
+       b(I)=\sum_{S\in I}\mathbf1_S\in\mathbb Z^n .
+\] These are ordinary counts. Let \(\mathcal P\) be their convex hull. Write \(w_F\) for the width of \(\mathcal P\) in the direction \(\mathbf1_F\), the maximum of \(\sum_{S\in I}s_S\) less its minimum.
+
+Let \(\ell(F)\) denote total reduced binary Bar-Natan torsion length at the parameter \(h\), counting a summand killed by \(h^a\) of exact form \(k[h]/(h^a)\) with multiplicity \(a\). This is the length after completion, unchanged by the coefficient extension in (2). For finiteness and the elementary pairs one can simply diagonalize the free complex over the discrete valuation ring. This gives \[
+                      \boxed{\ell(F)=m-w_F.}                       \tag{7}
+\]
+
+Indeed symmetry and rank give \(\mathscr L=Y B Y^t\) with \(B\) invertible. For instance choose a left inverse \(P\) of \(Y\) and set \(B=P\mathscr L P^t\). Both column and row spaces give the asserted identity. The \(m\) by \(m\) minor on rows \(I\) and columns \(J\) of (2) is \[
+        h^{m+\sum_{S\in I}s_S-\sum_{S\in J}s_S}
+                            \det Y_I\,\det B\,\det Y_J.             \tag{8}
+\] Thus the least valuation of a nonzero such minor is \(m-w_F\). For the length interpretation, the kernel of \(d(h)\) is a direct summand, since the quotient is free. The map from a complementary summand into the kernel has Smith entries \(h^{a_1},\ldots,h^{a_m}\) after absorbing units. Their total exponent is the least valuation since invertible row and column operations preserve the ideal of maximal minors. This is exactly the torsion length of the homology. Alternatively (8) also covers \(m=0\) with the empty determinant.
+
+Each elementary pair leaves two dimensions at \(h=0\) if \(a_j>0\) and none otherwise. Hence \(\ell(F)=0\) precisely when reduced binary Khovanov rank is one. By \hyperref[note-plane-switch]{the detection input in the plane comparison (\S\ref*{note-plane-switch})}, the criterion for the unknot is \[
+                           w_F=m .                                 \tag{9}
+\] This argument does not require all the positive exponents to equal one.
+
+\Needspace{90pt}\subsection{4. The omitted tree and the free class}\label{shadow-width-the-omitted-tree-and-the-free-class}
+
+There is a two-sided version of (7). Write \(M_F,L_F\) for the maximum and minimum basis scores in (7), and \(C_F=\sum_{S\in\mathcal T}s_S\). Put \[
+       \delta_*=\tfrac12(n-r-|F|-|\nu|),\qquad
+       p_F=\tfrac12 s_{\mathbb F_2}(K_F),
+\] where \(r\) is the number of edges of one tree. Then \(\delta_S=\delta_*+s_S\). We use \href{https://arxiv.org/pdf/2208.13612\#page=18}{Lewark and Zibrowius, Theorem 3.16 and Definition/Proposition 3.17}. In the reduced deformation over a field the free line starts in bigrading \((i,q)=(0,2p_F)\) and each finite pair has differential a positive power of \(h\) after removing units.
+
+Order the trees by nonincreasing score \(s_S\), breaking ties arbitrarily. Select a tree greedily if its coordinate is linearly independent of the previous ones on \(U\). The resulting basis attains \(M_F\), since its intersection with every prefix has largest possible size there. Indeed break the sum of scores into the counts on the upper sets \(s_S\ge j\) for \(j\ge1\). The same procedure on \(\ker\mathscr L\) picks the same basis plus one tree, say \(T\). To see this, the difference of the two prefix ranks starts at zero, becomes one when the all-ones vector restricted to the prefix lies outside the restricted \(U\), and can never decrease thereafter. The complement of the larger basis is a minimum-score basis on \(U\), since the complement of a coordinate basis for a space is a coordinate basis for its orthogonal complement. For this last fact, a vector of the orthogonal complement supported on the given basis is zero by surjectivity of the restriction, and dimensions agree. Thus \[
+                       s_T=C_F-M_F-L_F.                            \tag{10}
+\] It is also the largest \(j\) such that a representative \(y\in\mathbf1+U\) can be supported on the upper set \(s_S\ge j\). One can cancel the coordinates before \(T\), and one cannot cancel through \(T\).
+
+\textbf{The free shift is \(p_F=\delta_*+s_T\).} In (2) a representative \(y\) as above gives the homogeneous cycle \(h^{-s_T}H y\) in this degree. It generates the torsion-free quotient. Indeed every cycle has the form \(H v(h)\) with \(v(h)\) in the Laurent series extension of \(\ker\mathscr L\). Every coefficient of \(v(h)\) at a power less than \(-s_T\) is supported strictly above \(s_T\) by integrality of \(H v(h)\), hence lies in \(U\). After projection to the free quotient over \(L((h))\), these coefficients disappear. The integral image is therefore exactly \(h^{-s_T} L[[h]]\) in the coordinate given by \(\mathbf1\). Its kernel is precisely torsion. The transfers in (3)--(5) preserve \(\delta\), and reduction of the torsion-free quotient modulo \(h\) reads its generator's degree even after completion. This proves the formula.
+
+Combining with (7) yields \[
+ \begin{split}
+   \ell(F)+p_F&=m+\delta_*+C_F-2M_F,\\
+   \ell(F)-p_F&=m-\delta_*-C_F+2L_F .
+ \end{split}                                                       \tag{11}
+\] In particular both functions extend to concave piecewise linear functions on the cube, extending \(|\nu|\) affinely from the reference by toggling the indicated signs. We next identify the two quantities that would have to be strictly positive in any counterexample.
+
+\Needspace{90pt}\subsection{5. A one-sided condition that suffices for Jones detection}\label{shadow-width-a-one-sided-condition-that-suffices-for-jones-detection}
+
+This argument uses only the two algebraic comparisons. It does not require the signed plane homotopy. Let \(K\) be a knot and let \(\ell_+,\ell_-\) be the total lengths of finite reduced binary Bar-Natan pairs starting at even, respectively odd height in the decomposition of Lewark and Zibrowius cited above. The pairs start at the \emph{source} of the elementary differential. For a pair of length \(j\), the source \((i,a)\) and target \((i+1,a+j)\) give a signed first moment in \(a\) equal to \(-(-1)^i j\). The free class contributes \(p_F\). The vanishing of the Jones derivative at one therefore gives \[
+      \ell_++\ell_-=\ell(F),\qquad \ell_+-\ell_-=p_F .              \tag{12}
+\] For the derivative assertion one can use the ordinary skein relation at a crossing of a knot. With \(t^{-1}V_+-tV_-=(t^{1/2}-t^{-1/2})V_0\), both knots have value one and the two-component smoothing has value \(-2\) at one. Differentiating gives \(V'_+(1)=V'_-(1)\), and crossing changes reach the unknot.
+
+\textbf{Proposed detection theorem.} If \(V_K=1\) and either \(\ell_+=0\) or \(\ell_-=0\), the knot is the unknot. Equivalently, equality \(\ell(F)=|p_F|\) suffices under Jones one. There is no diagram width or page bound.
+
+To see this, use \(K_{i,a}=\widetilde{\rm Kh}^{i,2a}(K;k)\). The Bar-Natan pairs and the height pairs of \hyperref[note-signed-cuts]{the signed cut argument, §4 (\S\ref*{note-signed-cuts})} each partition these dimensions into arrows and one surviving line. One may allocate slots separately in each comparison. The second assertion uses \href{https://arxiv.org/html/2612.46750v1\#S3}{Cheng, Lemma 3.1 and Proposition 3.2} with the polynomial Koszul calculation there. The shifts and survivor conditions are \[
+ \begin{array}{c|c|c}
+            &(\Delta i,\Delta a),\ j\ge1&\text{survivor}\\ \hline
+    \text{Bar-Natan}&(1,j)&i=0\\
+    \text{height}&(2j+1,3j)&2a-3i=0 .
+ \end{array}
+\] In both cases the survivor has even height. The two comparisons have the same \textbf{number of arrows of each source parity}, even away from Jones one. Indeed set \(I=\sum (-1)^i i\dim K_{i,a}\) and \(A=\sum (-1)^i a\dim K_{i,a}=0\), summing over both indices. The first comparison gives \(-I\) as the signed arrow count. In the second each arrow contributes \(3(-1)^i\) to \(2A-3I\) and the survivor contributes zero. The signed counts agree, as do the total counts by dimension.
+
+If all arrows start at odd height, reverse both gradings and dualize the pairings. An old even target becomes an even source, the two shifts are preserved, and the survivor conditions and the hypothesis \(V=1\) still hold. Thus assume all arrows in both comparisons start at even height. If the first comparison contains a pair, (12) gives a survivor in positive quantum index after this choice. Let \(a_{\max}>0\) be the largest occupied index. By \(V=1\) the dimensions of the even and odd heights there agree, and both are positive. An even line there cannot move to a larger index. In both comparisons it must survive. Thus there is exactly one such line and its height satisfies both \(i=0\) and \(2a_{\max}=3i\). This is impossible. Without pairs the reduced rank is one, proving the assertion.
+
+\Needspace{90pt}\subsection{6. What contact with the width bound means}\label{shadow-width-what-contact-with-the-width-bound-means}
+
+Every count vector \(b(I)\) has coordinate sum \(mr\). For two bases \(I,J\) set \(x=b(I)-b(J)\). We have \[
+          \tfrac12\|x\|_1=\max_F\sum_{j\in F}x_j\le m.              \tag{13}
+\] The identity uses the set of all positive coordinates and the bound follows from (7) for the sign choice it specifies. Thus \(\mathcal P-\mathcal P\) lies in the radius \(2m\) ball of the ordinary sum-of-absolute-values norm. For any \(F\), \[
+ \begin{split}
+ K_F\text{ is trivial}\quad\Longleftrightarrow\quad
+ &\text{some }x=b(I)-b(J)\text{ has }\|x\|_1=2m,\\
+ &x_j\ge 0\ (j\in F),\qquad x_j\le0\ (j\notin F).
+ \end{split}                                                       \tag{14}
+\] This is exactly equality in (13) in direction \(F\). In particular all choices on zero coordinates of such a vector simultaneously give unknots. The argument does not assert the existence of any zero coordinates.
+
+The one-sided theorem gives a different use of this convex description. For a hypothetical counterexample both \(\ell(F)\pm p_F\) are at least two by (12). Thus the support numbers satisfy the strict bounds \[
+ \begin{split}
+   2M_F &\le m+\delta_*+C_F-2 ,\\
+   2L_F &\ge C_F+\delta_*-m+2 .
+ \end{split}                                                       \tag{15}
+\] For the trivial knot equality holds in both bounds \textbf{with the two improvements removed}. To establish detection it would suffice to realize even one of those unimproved endpoint values by an actual basis under the activity hypothesis \hyperref[note-tree-transport]{in (24) (\S\ref*{note-tree-transport})}. One does not need to find two bases simultaneously or to identify the omitted tree in advance. The linear forms bounding the two support numbers are valid for all signs by (11)--(12), independently of that hypothesis.
+
+The set of matroid bases in (7) is fixed for this shadow, and the two support numbers can each be found by ordinary greedy selection if a representation is available. This gives no polynomial complexity assertion in crossing number. Neither the sign of a first derivative nor equality in the signed tree count at \(-1\) supplies the basis needed in (15).
+
+\Needspace{90pt}\subsection{7. A differential relation between the matroids}\label{shadow-width-a-differential-relation-between-the-matroids}
+
+The second matrix can be obtained directly from the first by differentiation. Put \(g=\operatorname{diag}(z_S)\) and \[
+      \xi=\sum_j z_j^2\partial_j,\qquad
+         E=p\,1+\sum_j z_j R_j^0
+\] as in \hyperref[note-tree-transport]{the first matroid (\S\ref*{note-tree-transport})}, with \(p\) the common parity of tree height. Entrywise we have \[
+        \boxed{\quad \xi E=g^{-1}\mathscr L g .\quad}              \tag{16}
+\] Indeed \(\xi\lambda_j=\lambda_j^2\) and \(\xi r_j=1\) on every tree. Thus \(\xi R_j^0=1\) by its constant conjugation formula, so \(\xi E\) is exactly (6) on the reference. The diagonal conjugation after (6) proves (16). In particular differentiating \(E^2=E\) gives \([E,\xi E]=\xi E\). Conjugating by \(g\) and using self-adjointness for the reference form gives \([E^t,\mathscr L]=\mathscr L\), and transposition gives \([E,\mathscr L]=\mathscr L\).
+
+Here is a scalar version useful for comparing supports. Inside \(L\) viewed as a vector space over \(L^2\), use the square-free monomial basis \(z_S\) indexed by all edge subsets. Independence is the anisotropy argument of the previous section, and spanning follows by multiplying numerator and denominator by the denominator before sorting exponents by parity. Put \[
+     \Psi(x)=\sum_{S\in\mathcal T} z_S x_S^2,\qquad
+     \mathcal D\left(\sum_I z_I y_I^2\right)=\sum_I z_I(\xi y_I)^2 .
+\] The second sum uses all subsets. This is an additive operation on coefficients, distinct from differentiating the scalar itself. The family \[
+           f_T=z_T E_{TT},\qquad T\in\mathcal T
+\] represents the first matroid over \(L^2\) and \(\mathcal D f_T\) represents the second. In fact \(f_T=\Psi(Ee_T)\) by idempotence and self-adjointness, where \(e_T\) is the coordinate vector. Then \(\mathcal D f_T=\Psi((\xi E)e_T)\). The injective map \(\Psi\) transports linear dependence by the isomorphism \(L\to L^2\) given by squaring. The columns of \(E\) represent its coordinate matroid by self-adjointness up to diagonal scaling, and the columns of \(\xi E\) do the same for the second by symmetry of \(\mathscr L\) and (16).
+
+Thus both tests use the same rational functions, with a single coefficient operation between them. Passing just to the list of independent sets forgets this operation. We have not shown that one abstract matroid determines the other.
+
+The Lean companion \texttt{ShadowWidth.lean} verifies the single-coordinate perturbation, the order cutoff, symmetric factorization and minor calculations, width and surplus arithmetic and the signed first moment and terminal contradiction from the pairing data. Constructing the comparison, identifying the geometric invariants and selecting the tree basis remain paper arguments. Internal checks only.

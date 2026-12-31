@@ -1,0 +1,193 @@
+\papersection{A finite algebra on the spanning trees}{A finite algebra on the spanning trees}{tree-algebra}
+There is a multiplication on the tree space of \hyperref[note-cut-extension]{§340 (\S\ref*{note-cut-extension})}. Two features make it useful for the detection question.
+
+\begin{itemize}
+\tightlist
+\item
+  Over the reals it gives an orthogonal transform. Its rows are points specified by the cycle and cut orientations of the trees. The ordinary Jones value is the evaluation at one distinguished point.
+\item
+  In characteristic two the Laplacian of \hyperref[note-shadow-width]{§338 (\S\ref*{note-shadow-width})} becomes a derivation after multiplication by a fixed unit. For a connected graphic matroid with more than one tree and an odd number of trees, \textbf{all the other points form one field over the generic ground field}. After algebraic closure they are double points. The Jones state sum with edge variables, for every choice of crossings of a knot shadow, supplies a coordinate along each of their tangent directions.
+\end{itemize}
+
+In particular one can write a contracting homotopy on the whole complementary part by a single division in a field. Its behavior in the filtration is the issue. We give also an exact limitation of the approach at the end. All the results here are proposed, with internal checks only.
+
+For context, compare the orthogonality and Hessian formulas of \href{https://arxiv.org/pdf/math/0408001}{Varchenko, Theorem 3.1}, \href{https://arxiv.org/pdf/1610.04584}{Kummer and Vinzant on reciprocal linear spaces}, and the cycle and cut orientation of \href{https://arxiv.org/pdf/1701.01051\#page=3}{Backman, Baker and Yuen, Theorem 1.1.2}. The function in subsection 3 includes a linear term. We prove the statements we need directly, including the positive characteristic claims. No priority claim is made.
+
+\Needspace{90pt}\subsection{1. A basis over a polynomial ring}\label{tree-algebra-a-basis-over-a-polynomial-ring}
+
+Let \(G\) be a finite connected graph, with edge set \(E_0\), tree set \(\mathcal T\), \(N=|\mathcal T|\), rank function \(r\) and oriented cut and flow spaces \(B,C\). Use the fundamental vectors \(b_j(S)\) of \hyperref[note-cut-extension]{§340 (1)--(2) (\S\ref*{note-cut-extension})}. The same extension calculation works without planarity, replacing \(k_R-1\) by \(r(E_0)-r(R)+|R|-r(R)\) for each \(R\subseteq E_0\). In fact this is the sum of the two dimensions in that calculation. It is the minimum distance to a tree by extending a maximal forest of \(R\). Each toggle reducing it by one is either an addition between components or the removal of a cycle edge. The basis argument for the fundamental vectors therefore applies unchanged.
+
+For the moment the coefficients form a domain \(R_0\) with units \(z_j\) and tuples \(\alpha,\beta\). Assume the following quantities are units for every \(S,j\): \[
+ d_j(S)=
+ \begin{cases}
+ b_j(S)\cdot\alpha& j\in S,\\
+ b_j(S)\cdot\beta& j\notin S .
+ \end{cases}
+\] The usual choice is \(\alpha=\beta=z\), so \(d_j(S)=\lambda_j(S)\). Use a new indeterminate \(u\) and coordinatewise products. Form the algebra \[
+ \mathcal A_u=R_0[u,X,Y]/\big(\alpha-zX\in C,\quad
+            \beta-zY\in B,\quad X_jY_j=u\ \text{for all }j\big).       \tag{1}
+\] The space conditions mean linear equations, obtained by pairing with cuts and flows respectively. Put \(X_D=\prod_{j\in D}X_j\).
+
+\textbf{Tree basis.} The algebra (1) is free over \(R_0[u]\) with basis the \(X_S\) on trees. If \(\eta(D)=|D|-r(D)\), then \[
+   X_D=u^{\eta(D)}\sum_S p_D(S)X_S,\qquad
+    p_D(S)=
+      \begin{cases}
+        \displaystyle\prod_{j\in D\triangle S}z_j/d_j(S)
+               &|D\triangle S|=r(E_0)-r(D)+\eta(D),\\
+        0&\text{otherwise}.
+      \end{cases}                                                   \tag{2}
+\]
+
+Indeed pairing with a cut supported off \(D\) and multiplying by \(X_D\) gives the cut recurrence of §340, using \(\alpha\) on the left. The supporting edges increase rank and size together. A flow supported on \(D\) gives the other recurrence using \(\beta\) and a factor \(u\) on the right from \(X_jY_j\). Removing a cycle edge decreases \(\eta\) by one. These recurrences determine the values, since a suitable bond or circuit at a nontree has unit denominator. Substitution of (2) works by the same separate fundamental cut and cycle bases as in §340. Thus the tree span contains one and all square-free products. To multiply \(X_S\) by \(X_j\) when \(j\in S\), the fundamental cut expresses the extra \(X_j\) in terms of one and the \(X_l\) off \(S\). For \(Y_j\) when \(j\notin S\) use its fundamental cycle and \(Y_l X_S=u X_{S-l}\) for \(l\in S\). The other products are immediate. In particular each coordinate multiplication has a matrix affine in \(u\) in this basis.
+
+For independence fix a tree \(T\). The first affine system expresses \(X_i\) on \(T\) in terms of the \(X_j\) off \(T\). The second expresses \(Y_j\) off \(T\) in terms of \(Y_i\) on \(T\). At \(u=0\) set the free coordinates to zero. The dependent coordinates have values \(d_i(T)/z_i\), all units. Lift recursively to \(R_0[[u]]\) by setting \[
+           X_j=u/Y_j\quad(j\notin T),\qquad Y_i=u/X_i\quad(i\in T).
+\] Each order of the free coordinates uses only the preceding orders of the dependent coordinates. Evaluate the tree monomials on these lifts for all \(T\). The matrix is invertible since its constant term is diagonal with unit entries. This rules out every polynomial dependence. Freeness gives the basis at every specialization, even when the algebra acquires nilpotents.
+
+\Needspace{90pt}\subsection{2. The diagonal and the trace}\label{tree-algebra-the-diagonal-and-the-trace}
+
+Write \(P(X)=\sum_{S\in\mathcal T} X_S\). In the tensor square over \(R_0[u]\) use primes for the second tuple. The diagonal kernel satisfies \[
+   \mathcal K=P(XX')=\sum_S X_S\otimes X_S,\qquad
+          (f-f')\mathcal K=0\quad(f\in\mathcal A_u).                \tag{3}
+\] Indeed let \(D\) be the incidence matrix with one vertex row removed. We have \(z(Y-Y')=D^t v\) a cut, while \[
+       XX'z(Y-Y')=u z(X'-X)
+\] is a flow. Thus \(D\operatorname{diag}(XX')D^t v=0\). By determinant expansion on maximal minors the determinant is \(P(XX')\). Indeed a cycle gives column dependence and a tree minor is a signed unit by removing leaves. The adjugate gives (3) for \(Y_j\) since \(z_j\) is a unit. Multiply by \(X_jX'_j\) and cancel \(u\) using freeness to get it for \(X_j\). The resulting identity survives specialization.
+
+Equating coefficients gives \(M_f^t=M_f\) for the matrix of multiplication by every \(f\). For the ordinary dot product of coordinates set \(\ell(f)=\langle 1,f\rangle\). Thus \[
+  \langle f,g\rangle=\ell(fg),\qquad
+  \operatorname{Tr}(M_f)=\ell(fP(X^2)),\qquad
+  \ell_{X'}(\mathcal K f')=f.                                     \tag{4}
+\] The second equality sums the diagonal terms and the last expands \(f\) in the orthonormal basis.
+
+For \(u=1,\ \alpha=\beta=z\) write \(x=X\), so \(Y=x^{-1}\). Then \(\mathbf1\) is a point. Taking \(X'=\mathbf1\) in (3) gives \[
+                 P(x)f=P(x) f(\mathbf1).                          \tag{5}
+\] If \(N\) is invertible, \(P/N\) is the idempotent of the identity point and its ideal is a single copy of the base ring. In particular, for a knot over a field of characteristic two it is the all-ones tree column. Here we use the oddness of \(N\) from \hyperref[note-shadow-width]{§338 (\S\ref*{note-shadow-width})}.
+
+\Needspace{90pt}\subsection{3. One real point per oriented tree label}\label{tree-algebra-one-real-point-per-oriented-tree-label}
+
+Take real parameters satisfying the unit hypotheses. All multiplication matrices are commuting real symmetric matrices. They are simultaneously diagonalizable and form a space of dimension \(N\) by faithfulness of the regular action on one. Thus the algebra is exactly the full real diagonal algebra. It has \(N\) distinct real points.
+
+For \(\alpha=\beta=z\) and \(u>0\) we can specify exactly which regions contain them. For each tree \(T\) there is one point with \[
+         \operatorname{sign}(z_i X_i)=
+                   \operatorname{sign}(\lambda_i(T))\quad(i\in E_0). \tag{6}
+\] These are the orientations just cited, taking each circuit and cocircuit with positive pairing against \(z\). The signatures are acyclic since no nonzero nonnegative combination of their vectors can vanish.
+
+Indeed put \(y=zX\). The points are critical points on \(y\in z+C\) of \[
+              \Phi(y)=\sum_i (z_i y_i-u z_i^2\log |y_i|).
+\] Its gradient is \(z-zY\) and its Hessian is positive definite on the domain. Consider the vertex \(v\) in the affine space with \(v_i=0\) off \(T\). The fundamental cut equations give \(v_i=\lambda_i(T)\) on \(T\). The free coordinates off \(T\) have as direction vectors the fundamental cycles, so on the closed orthant of (6) \[
+                 z\cdot(y-v)=\sum_{j\notin T}|\lambda_j(T)y_j|.
+\] It follows that \(v\) is the unique linear minimum there. The open orthant is attained by small nonzero choices in the prescribed directions. Distinct trees give different orthants by uniqueness and the support of the minimum. The linear term grows at least linearly at infinity in the orthant since the other entries depend affinely on the free coordinates. The logarithms cannot cancel that growth, and \(\Phi\) tends to positive infinity at every finite boundary point. Thus it has a unique critical point in the region by strict convexity. This accounts for all points.
+
+For \(u=1\) we obtain an orthogonal matrix with rows \((x_S)_S/\sqrt{P(x^2)}\) by (3), one row per point. In cut coordinates \(z(1-x^{-1})=D^t v\), the Hessian of \[
+        -\sum_i z_i^2\log|z_i-(D^t v)_i|-z\cdot D^t v
+\] is \(D\operatorname{diag}(x^2)D^t\) with determinant the squared row norm before normalization. If \(H=\sum_R w_R(t)x_R\) is the state sum with the weights of \hyperref[note-cut-extension]{§340 (3) (\S\ref*{note-cut-extension})}, its tree coefficients are exactly \(J_S(t,z)\) by (2). Thus for complex \(t\ne0\) \[
+ \sum_S |J_S(t,z)|^2
+    =\frac{|V_K(t)|^2}{N}+
+      \sum_{x\ne\mathbf1}\frac{|H(t,x)|^2}{P(x^2)} .              \tag{7}
+\] Here the sum on the right uses the other real points. This separates the Jones term with no sign uncertainty. The left side depends on the diagram.
+
+\Needspace{90pt}\subsection{4. The complementary field and the differential}\label{tree-algebra-the-complementary-field-and-the-differential}
+
+Use \(u=1\) and \(\alpha=\beta=z\) from now on. Let \(L=k(z_i:i\in E_0)\), where \(k\) is a field of characteristic zero or two. Write \(\mathcal A\) for (1) over \(L\), with \[
+               a=z(1-x)\in C,\qquad b=z(1-x^{-1})\in B .
+\] Assume \(N=2m+1>1\) and the \textbf{graphic matroid is connected}, so any two edges are joined by a sequence of intersecting circuits. There are no bridges or loops. This is an extra condition on the graph. We claim \[
+        \mathcal A=L(P/N)\times E,\qquad
+        E=k(C\times B),\qquad [E:L]=2m,                           \tag{8}
+\] where the middle expression means the rational function field of an independent generic flow \(a\) and cut \(b\). The inclusion of \(L\) and the coordinate functions are given by \[
+                  z_i=\frac{a_i b_i}{a_i+b_i},\qquad x_i=-a_i/b_i .
+\]
+
+Indeed at any geometric point other than the identity, \(a\) and \(b\) have the same nonempty support \(I\). If it were proper the two supported spaces would have dimension sum \[
+       |I|-r(I)+r(E_0)-r(E_0-I)<|I|.
+\] For strictness a circuit crossing the partition gives an exchange that changes the size in \(I\) of a tree, so the two ranks cannot sum to the total rank. Yet these vectors determine all the independent \(z_i\) in \(I\) by the displayed formula since \(z_i(a_i+b_i)=a_i b_i\). Thus the whole complementary factor lies where all \(a_i,b_i,a_i+b_i\) are invertible, by the maximal ideal criterion. Before localizing to the generic \(z\), this open incidence space is the corresponding open in \(C\times B\) by the two inverse substitutions. Its generic algebra is nonzero by (2) and (5). It is a localization of a domain and finite over \(L\), hence the field in (8).
+
+The image \(x\) in \(E\) is generic on the hypersurface \(P(x)=0\) over \(k\). Indeed \(P\) is absolutely irreducible. In any factorization the variables separate by multiaffinity and the factors are homogeneous. The degree in one part would be constant on all trees, excluded by the same exchange. On the hypersurface every partial \(P_i\) is generically nonzero by degree and the absence of loops. The symmetric matrix \(D\operatorname{diag}(x)D^t\) has nullity one at the generic point because each \(P_i\) is the quadratic form of its adjugate on incidence column \(i\). Take a kernel vector \(v\) and set \(b=D^t v\). The adjugate is a nonzero scalar times \(vv^t\), so \(P_i=\kappa b_i^2\) for one \(\kappa\ne0\), and all \(b_i\) are nonzero. Now \(a=-xb\) is a flow and no \(x_i\) is generically one. This proves dominance. The same proportionality holds on the generic pair of (8).
+
+In characteristic two define \[
+  \partial x_i=z_i(1+x_i)^2,\qquad A=\sum_i a_i,\qquad
+                        \mathfrak d=\partial+M_A .                \tag{9}
+\] The derivation over \(L\) preserves the equations because \(\partial a_i=a_i^2\) and \(\partial b_i=b_i^2\), and the original spaces are defined over the binary field. We have \(\partial^2=0\) on generators and hence everywhere, and \(\partial A=A^2\) gives \(\mathfrak d^2=0\). In the tree basis the latter is precisely the Laplacian of §338. Indeed \[
+ \mathfrak d x_R
+ =\left(\sum_{i\in R} b_i+\sum_{i\notin R}a_i\right)x_R
+ =\sum_i z_i(x_R+x_{R\triangle\{i\}}).                             \tag{10}
+\] Apply (2) to the neighbors of a tree. Each exchange gives the sum of the two reciprocal terms of §338 (1), and the row sums vanish by symmetry and evaluation at \(\mathbf1\). Also \([\mathfrak d,M_f]=M_{\partial f}\).
+
+For the knot let \(O\) be the black subset of the isolated oriented smoothing in \hyperref[note-cut-extension]{§340 (\S\ref*{note-cut-extension})}. Its all-ones cut on the smoothing graph says precisely \(\mathbf1_O\in C\) and \(\mathbf1_{O^c}\in B\). Thus (10) vanishes there by cut and flow orthogonality. We have \[
+                \mathfrak d=M_{x_O}\partial M_{x_O}^{-1}.         \tag{11}
+\] With \(M=\ker(\partial|_E)\) we have \(E=M\oplus M/a_i\) for any \(i\) by \(\partial(1/a_i)=1\). Indeed the second coefficient of any element is its derivative. Thus \([M:L]=m\). The image \(U\) of the Laplacian is the line \(x_O M\) over this field, extended by zero on the identity factor. Its kernel is \(U\oplus LP\).
+
+\Needspace{90pt}\subsection{5. The double points and the trace}\label{tree-algebra-the-double-points-and-the-trace}
+
+In characteristic two, let \(\Gamma=\sum_{\{S,T\},S\ne T}x_Sx_T\) with each unordered pair once. On \(E\), \[
+ \begin{split}
+     \partial\Gamma
+      &=\sum_S x_S\partial x_S
+        =\sum_i x_i^2(a_i+b_i) P_i(x)^2\\
+      &=\kappa^2\sum_i a_i^2 b_i^2(a_i+b_i)\ne0.
+ \end{split}\tag{12}
+\] For the first equality use \(P=0\), for the second \(\partial x_i=x_i(a_i+b_i)\), and for the third the adjugate calculation. Nonvanishing can be tested on independent pairs \(a,b\), since the last sum is polynomial. On a simple cycle of length at least three take its indicator as flow and prescribe the cut values there to be \(p,q,p+q\) and zeros elsewhere on the cycle. Their sum is zero, so they extend by vertex potentials. The result is \(pq(p+q)\). If every circuit has length two, connectivity gives just one parallel bundle of size at least three. Interchange cut and flow in this test, using the all-ones cut and the three displayed values for the flow.
+
+Extend scalars to an algebraic closure. At a nonidentity point \(p\) take \(K_p=\mathcal K(p,x)\). By (3) it is zero on the other local factors and kills the maximal ideal in this one. Its value is \(P(p^2)=0\). Its derivative at \(p\) is \((\partial\Gamma)(p)\) by (12), nonzero since \(E\) was a field. Derivations preserve these factors because they kill idempotents. Thus \(\partial K_p\) is a unit locally, and differentiating \(K_p f=0\) for any \(f\) in the maximal ideal gives \[
+                     f=K_p\,\partial f/\partial K_p .
+\] Hence the maximal ideal is generated by \(K_p\ne0\) and has square zero. Each local algebra is a copy of the dual numbers. There are \(m\) such points and the field \(M\) is separable over \(L\), since their distinct embeddings of \(E\) restrict distinctly to \(M\supset E^2\).
+
+Two consequences will be useful. First, \(\ker\mathfrak d\) is spanned over \(L\) by the \(x_O x_S^2\) on all trees. Indeed in \(E\), \(L[E^2]=M\) since \(M\) is separable and \(M/L[M^2]\) purely inseparable. Including \(P=P^2\) recovers the identity factor. Squares of tree monomials span the \(L\)-algebra generated by squares since in this characteristic products of squares are squares and squares of sums are sums of squares. Apply (11).
+
+Second, the dot product has the following field expression via (4): \[
+          \ell(f)=f(\mathbf1)+
+             \operatorname{Tr}_{M/L}\left(\frac{\partial f}{\partial\Gamma}\right).
+                                                                     \tag{13}
+\] The quotient on \(E\) belongs to \(M\). Indeed \(\ell(K_p)=1\) by (4), and \(\ell(1_p)=0\) for the local idempotent. Its squared norm equals its squared value at \(\mathbf1\) by binary addition of squares. Apply the maximal ideal calculation to \(f-f(p)\) and sum over the embeddings. The identity idempotent has norm squared one.
+
+There is also an integral consequence. Work over the localization of \(\mathbb Z[z_i:i\in E_0]\) at the prime \((2)\). The orthogonal complement of \(P/N\) has unimodular dot product by the unit norm squared \(1/N\) of the identity idempotent. On that complement the identity \(P(x^2)=P(x)^2-2\Gamma\) and (4) give \[
+             \operatorname{Tr}(M_{fg})=-2\langle f,\Gamma g\rangle .
+\] Multiplication by \(\Gamma\) there has unit determinant by (12) in the residue field factor. Thus the full trace discriminant has valuation exactly \(2m\) at 2. This concerns this particular order only.
+
+\Needspace{90pt}\subsection{6. Multiplication by the actual Jones state sum splits the complex}\label{tree-algebra-multiplication-by-the-actual-jones-state-sum-splits-the-complex}
+
+Keep the connected-matroid knot hypotheses of subsection 4, and take the variable \(t\) transcendental. Use the ordinary signed state coefficients \(w_R(t)\) of \hyperref[note-cut-extension]{§340 (\S\ref*{note-cut-extension})}, and form \[
+           H_F(t)=\sum_{R\subset E(G)} w_R(t)x_R\in{\cal A}(t).
+\] Here \(\mathcal A(t)\) means scalar extension to \(L(t)\). Its coordinates are the rational contributions \(J_S(t,z)\) of §340 (3). Its identity component is the ordinary Jones polynomial, over the chosen field. We use \(H\) just in this section for this element, and write \(M_H\) for its multiplication matrix.
+
+\textbf{Transversality theorem.} In characteristic two, \[
+ \partial H\ne0\quad\text{in }E(t),\qquad
+               {\cal A}(t)=L(t)P\ \oplus\ U(t)\ \oplus\ H U(t),
+               \qquad U=\operatorname{im}\mathscr L.             \tag{14}
+\] Equivalently at \textbf{every} geometric double point the actual Jones polynomial with the \(x_R\) edge insertions is a local coordinate in the nonzero tangent direction. The argument works also for each fixed \(t\) over an extension of the constant field with \(t\ne0,1\). No selection of a favorable signing is involved.
+
+Here is a direct check of the derivative. Put \(\mu=t^{1/2}+t^{-1/2}\), \(q=\mu^2\) and \(c_e=t^{(-1)^{[e\in F]}/2}/\mu\), using a square-root extension. These two possible values of \(c_e\) have sum one and product \(q^{-1}\). Relative to the empty state the coefficient of \(x_R\) is \[
+             w_R/w_\varnothing=q^{|R|-r(R)}\prod_{e\in R} c_e.    \tag{15}
+\] Indeed the number of circles changes from the empty smoothing by \(|R|-2r(R)\). We test \(\partial H\) on independent \(a,b\) as justified in subsection 4, using \(\partial x_e=x_e(a_e+b_e)\).
+
+If the graph has a simple cycle \(D\) of length at least three, set \(a_e=u\) on it and zero elsewhere, and take \(b\) a generic cut. Every \(b_e\) is nonzero. In \(\partial H/w_\varnothing\) only subsets of \(D\) survive, and singletons and pairs are forests. The coefficient of \(u\) is \(\sum_{e\in D}c_e\). If zero, the coefficient of \(u^2\) is \[
+ \sum_{i\in D}\frac{c_i}{b_i}
+ +\sum_{\{i,j\}\subset D} c_i c_j(1/b_i+1/b_j)
+       =q^{-1}\sum_{i\in D}1/b_i\ne0 .
+\] On this simple cycle the cut coordinates have just the sum relation, so one can approach \(b_i=0\) keeping all other cycle entries nonzero. This proves the last assertion as a rational identity test. No substitution at a pole of the original tree coordinates is necessary.
+
+In the remaining parallel bundle take \(b_e=1\) and let \(\sum_e a_e=0\). The linear coefficient is \(\sum_e c_e a_e\), nonzero unless all \(c_e=c\). In that case degree three in \(a\) gives \[
+      q c^2(1+qc)\sum_{i<j<k}a_i a_j a_k\ne0.
+\] Indeed the pair contribution uses \(\sum_{i<j}a_i a_j(a_i+a_j)=\sum_{i<j<k}a_i a_j a_k\) when \(\sum a_i=0\) in characteristic two. The cubic is nonzero by the three-entry flow used above and \(qc\) is \(1+t\) or \(1+t^{-1}\). This proves the nonvanishing, hence invertibility in \(E(t)\). The point tests concern only coefficients after writing the claimed identity in the independent cut and flow variables.
+
+Write \(c=\partial H\) in \(M(t)\). For \(u\in U(t)\), \[
+                   \mathfrak d(Hu)=cu .
+\] This gives (14) by dimension. In particular \(M_H\) induces an isomorphism \(U(t)\to E(t)/U(t)\). On the two copies of \(U\) in this splitting the matrices are \[
+   M_H=\begin{pmatrix}0&M_{H^2}\\1&0\end{pmatrix},\qquad
+   \mathfrak d=\begin{pmatrix}0&M_c\\0&0\end{pmatrix}.             \tag{16}
+\] Here \(H^2,c\) act by multiplication in the degree-\(m\) field. On the remaining line they act by \(V_F(t)\) and zero, respectively. Thus a single pencil satisfies \[
+ \det(\mathscr L+u M_H)
+     =u^{m+1}\,(V_F(t)\bmod 2)\,
+               \operatorname{Norm}_{M(t)/L(t)}(c+uH^2).             \tag{17}
+\] The commutator \([\mathscr L,M_H]=M_{\partial H}\) has kernel precisely \(L(t)P\) and image its complementary summand. If the inverse of \(M_{\partial H}\) on that summand is extended by zero on \(P\), calling it \(G\), then \[
+          \mathscr L M_H G+M_H G\mathscr L=1-M_P .
+\] This is a contraction produced by the actual Jones element. It need not preserve the score filtration. At \(t=1\) in characteristic two the inserted state sum is \(P\), so that specialization loses the inverse completely.
+
+For a direct sum of graphic matroids the algebra factors as a tensor product and (9) uses the sum differential. No single field assertion for the complementary part is made in that case.
+
+\Needspace{90pt}\subsection{7. The exact information lost}\label{tree-algebra-the-exact-information-lost}
+
+Over either generic field in (8), the restriction to \(E\) of a multiaffine polynomial in \(x\), with coefficients independent of \(z\), determines it up to a scalar multiple of \(P\). Indeed the generic point calculation in subsection 4 shows that vanishing implies divisibility by \(P\). This forces a constant quotient in the edge variables since every variable occurs in \(P\). The converse follows from (5). Adding \(c(t)P\) leaves the entire complementary block unchanged and changes the identity value by \(Nc(t)\).
+
+Actual state weights constrain this ambiguity. For instance, in characteristic two if three different monomials occur on trees, the only common additive change taking all the tree coefficients to monomials is zero. Otherwise a fixed two-term polynomial would have to contain each of the three monomials. This calibration alone gives no estimate on the filtered complex. In particular (14) holds universally in this setting, whereas the width test of §338 depends strongly on the signing. A detection argument still needs to use equality at the identity to control a filtration.
+
+The Lean companion \texttt{TreeAlgebra.lean} checks steps of the diagonal argument, the local length and derivative computations, and the splitting and homotopy identities from an abstract derivation with a transverse element. Freeness, the spectral and field assertions, Jones transversality and the knot interpretation remain paper arguments. Internal checks only.

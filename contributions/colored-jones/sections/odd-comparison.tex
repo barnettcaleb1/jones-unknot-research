@@ -1,0 +1,271 @@
+\papersection{The fourth operation and the odd Bockstein}{The fourth operation and the odd Bockstein}{odd-comparison}
+The nonzero map between diagonals of \hyperref[note-fourth-transfer]{§347 (\S\ref*{note-fourth-transfer})} started as a corrected change of variables on a polynomial ring. We give a second description that uses only the odd and Bar-Natan complexes. The obstruction to extending a differential modulo four is essential here. Removing it on the entire polynomial cube would lose the commutator we seek.
+
+\textbf{Proposed theorem.} Use a marked classical knot diagram in the three-sphere. Set \(O=\mathbb Z/4\). Work on reduced binary Khovanov homology with height and half quantum gradings \((i,a)\). Write \(\beta_o\) for the Bockstein of the reduced odd integral complex and \(b\) for the first reduced binary Bar-Natan differential. Let \(B,W,N\) be as in \hyperref[note-ascending-square]{§335 (\S\ref*{note-ascending-square})} and \(M\) the map \(M_0\) of §347. Then \[
+  {}[\beta_o,N]=0,\qquad
+  {}[\beta_o,B]=[W,M],\qquad
+  M=[\beta_o,b].                                                  \tag{1}
+\] In particular \(M\) is preserved by based Reidemeister moves. Its degree is \((2,1)\). The two commutators with \(\beta_o\) on the right and left of the last two identities commute with \(\beta_o\), since it squares to zero. On the diagram in §347, subsection 6, both \([\beta_o,b]\) and \([\beta_o,B]\) are nonzero.
+
+The proof is algebraic. We use the binary identification from \href{https://arxiv.org/html/2612.46750v1\#S3}{Cheng, §§3--4} and the operations proved in the preceding sections, the exterior complex of \href{https://arxiv.org/pdf/0710.4300}{Ozsváth, Rasmussen and Szabó, §§1--2 and 4}, and a sign calculation of \href{https://msp.org/agt/2014/14-2/agt-v14-n2-p04-s.pdf\#page=8}{Manion, §3}. The comparison of \([\beta_o,b]\) with the first plane differential in \hyperref[note-signed-cuts]{the signed comparison (\S\ref*{note-signed-cuts})} and \hyperref[note-plane-switch]{the filtered square (\S\ref*{note-plane-switch})} still depends on its separate analytic inputs. Neither that comparison nor a rank implication from Jones one is used here.
+
+The last implication in (1) will be short. The difficulty is getting the \textbf{same} Bockstein in the other two identities. We first produce a candidate from the polynomial cube and then recognize it from the action of all crossing labels on all resolutions. Brackets over the binary field mean sums of the two products.
+
+\Needspace{90pt}\subsection{1. The cubic term}\label{odd-comparison-the-cubic-term}
+
+Specialize the parameter \(h\) of §347 to zero. Use \(P\) for the second operation, \(A\) for the fourth and \(\Pi\) for the checkerboard projection called \(P\) there. On the polynomial space of a vertex \(\sigma\) set \[
+ \begin{split}
+ x_j&=c_j^2,\quad \omega_j=c_j\partial_{c_j}+\sigma_j+\nu_j,\qquad
+ \theta_j=(\Gamma x)_j,\\
+ Q_j&=c_j(\theta_j+x_j\omega_j),\qquad Q=\sum_j Q_j,\qquad
+ R=\sum_j c_j\omega_j,\quad T=Q+uD .
+ \end{split}
+\] Here \(\Gamma\) is interlacement, \(\nu\) gives negative crossing bits and \(D=\sum_j c_j E_j\) with \(E_j\) the forward bit map. We write \(d=[T,-]\) on binary operators. All of \(R,P,A\) are closed for \(d\). On multiplication by one coordinate \(c\), writing \(x=c^2\), we have \[
+ \begin{aligned}
+ {}[R,c]&=x,& [Q,c]&=x^2,& [P,c]&=xR,& [P,x]&=x^2,\\
+ {}[A,c]&=x RP+c^5,& [A,x]&=x^2P,& [P,R]&=Q .
+ \end{aligned}                                                     \tag{2}
+\] Indeed the first three coefficients of §347 (3) are the ordinary Thom coefficients \(R,P,RP\). For a monomial include its factors in the Thom list. Doubling one remaining factor after doubling a pair counts each triple three times. In the reverse order the triple terms agree and doubling both copies of the chosen factor contributes its cube, giving \([P,R]\). The changes of \(c,x\) in §347 (2) now give (2).
+
+Put \(D_5=[R,A]+QP\). From (2), \([D_5,c]=x^3\) since \([Q,R]=0\). The operator \(D_5+d(\sum_j x_j\omega_j)\) commutes with every \(c\), hence is multiplication on each vertex. Here \([D,\omega_j]=0\), and \([Q,\omega_j]=Q_j\). The multiplier is common since the operator commutes with \(D\) and multiplication by each \(c_j\) is injective. Commutation with \(Q\) means closure for the derivation \(\partial c_j=c_j^4\). Its homology has representatives the squarefree monomials in \(x_j\), by the one-variable computation with survivors \(1,c_j^2\). Weight five is odd. Hence for a common quadratic multiplier \(\phi_2\), \[
+     D_5=dG_2,\qquad G_2=\sum_j x_j\omega_j+\phi_2,\qquad
+     {}[G_2,c]=xc .
+\] We retain the freedom to add any linear form in the \(x_j\) to \(G_2\).
+
+On exponents \(m_j\) set \(C_j=\binom{m_j+2-\sigma_j-\nu_j}{2}\) modulo two. There is a common cubic multiplier \(\phi_3\) such that \[
+ \begin{split}
+ G_3&=G_2R+\sum_{i<j}\omega_i Q_j+\sum_i c_i^3 C_i+\phi_3,\\
+ {}[P,A]&=dG_3+f,\\
+ f&=\sum_{i<j<k}(\Gamma_{ij}\Gamma_{ik}+\Gamma_{ji}\Gamma_{jk}
+                     +\Gamma_{ki}\Gamma_{kj})x_i x_j x_k .
+ \end{split}\tag{3}
+\] To see this, \([[P,A],c]=x^2Q+x^3R+xD_5\) by (2). The last two terms come from \(d(G_2R)=D_5R\). The pair sum in \(G_3\) contributes \(\sum_{i<j}Q_i Q_j\) to \(dG_3\) because \([Q,Q_j]=0\). Its commutator with \(c_i\) is \(x_i^2(Q+Q_i)\). The binomial term supplies \(x_i^2 Q_i\) since \[
+       {}[C_i,c_i]=c_i\omega_i,\quad [C_i,x_i^2]=0,\quad
+       {}[Q,x_i^2\omega_i]=x_i^2 Q_i .
+\] Forward steps preserve \(m_i-\sigma_i\) so again all the operators in \(G_3\) commute with \(D\). As before we get a common closed multiplication operator. Choose \(\phi_3\) to remove its exact part.
+
+Here are details of the remaining coefficient. Apply both sides to a monomial \(g\) with all \(\omega_i=0\) and extract the coefficient of \(g x_i x_j x_k\). The \([T,G_3]\) term contributes nothing. Indeed \(Rg=0\), \(Q_i Q_j g/g=c_i c_j\theta_i\theta_j\) for \(i\ne j\), the terms using \(C_i\) have an exponent at least three, and \(\partial\)-exact polynomials contribute nothing. The Thom multiset augmented by the monomial has elementary functions \(w_r\). Each coordinate occurs in an even number \(n_i\) of lines. Put \(e_i=\binom{n_i}2\bmod2\). Then \(w_1=0,\ w_2=\sum\Gamma_{ij}c_ic_j+\sum e_i x_i\) (unordered edges), and \(w_3=\mathrm{Sq}^1 w_2\). Indeed pair overlaps equal \(\Gamma_{ij}\) by \(\Pi^\top\Pi=\Pi\). Let \(a=A g/g=w_4+m(c,0)+\) a polynomial in the \(x_i\), with \(m\) as in §347. By expanding on \(g\), \[
+ {}[P,A]g/g=\mathrm{Sq}^2 a+w_2\mathrm{Sq}^2 w_2+w_3\mathrm{Sq}^1w_2
+       +(\mathrm{Sq}^4+\sum c_i^5\partial_i)w_2 ,
+\] where the squares here are ordinary polynomial squares as Steenrod operations. The last two terms have no requested coefficient. The second contributes \(\sum_{\rm cyc}\Gamma_{ij}e_k\) from \(w_2^3\). The first contributes \(\sum_{\rm cyc}[c_i c_j x_k](w_4+m)\). If \(t_{ijk}\) counts lines containing all three, then \[
+ {}[c_i c_j x_k]w_4=\Gamma_{ij}e_k+\Gamma_{ik}\Gamma_{jk}+t_{ijk}.
+\] Indeed after choosing distinct factors \(r,s\) for \(i,j\), respectively, the number of ways to select the two \(k\)'s mod two is \(e_k+\chi_{rk}+\chi_{sk}+\chi_{rk}\chi_{sk}\), where \(\chi_{rk}\) is the corresponding indicator. The two linear terms cancel in the sum, each giving \(t_{ijk}\). The product gives \(\Gamma_{ik}\Gamma_{jk}+t_{ijk}\). The coefficient in \(m\) is \(t_{ijk}\) because the noncoordinate lines have odd multiplicities. This proves (3).
+
+\Needspace{90pt}\subsection{2. The lift and its retained block}\label{odd-comparison-the-lift-and-its-retained-block}
+
+Work over \(\mathbb Z/4\), using parity bits \(\omega_i\in\{0,1\}\) evaluated on the input and the integral sums \(\theta_i\). On a monomial set \[
+ \tilde Q_i=(-1)^{|\sigma|+\sum_{j<i}\omega_j} c_i(-\theta_i+x_i\omega_i),\quad
+ \tilde D_i=(-1)^{\sum_{j<i}\sigma_j}c_i E_i,
+\] where \(E_i\) is forward. Distinct \(\tilde Q_i\) anticommute because \(\omega_i\) toggles. The \(\tilde D_i\) preserve every \(\omega_j\) and flip \(|\sigma|\) parity, giving the required mixed signs. Thus \[
+ \left(\sum\tilde Q_i+u\sum\tilde D_i\right)^2
+ =\sum_i x_i\theta_i(\theta_i-x_i)=2 f
+\] as the two-variable terms cancel by symmetry. For a normalized perturbed contraction \((p,i,K)\) of \(T\) onto \(u d(v)\) as in §335, with \(i=\iota\) the inclusion, \(v=u^2\), take \[
+ \widehat T=\sum\tilde Q_i+u\sum\tilde D_i+2(G_3+P K A+A K P).
+\] Terms following 2 can be lifted arbitrarily. Then \(\widehat T^2=2(PipA+AipP)\) by (3) and \([T,K]=1+ip\).
+
+Choose a homogeneous lifted splitting into the retained summand and its complement, with binary inclusion and projection \(i,p\). This is possible over power series by lifting a homogeneous basis change and using invertibility mod two. Equivalently lift compatible inclusions, projections with product identity, correcting their product by its inverse. We use vertexwise initial contractions and keep only forward supports in the lifts. Their powers of \(u\) record the number of steps. The inverse correction preserves these supports. Off-diagonal blocks of \(\widehat T\) are divisible by 2. The retained block has form \[
+ u(\widehat d_0+v\widehat d_1+\cdots)
+\] since an order-\(u^j\) term has height \(j\) and full quantum shift \(3j-3\), which must be even. The product of the two off-diagonal blocks is zero. Thus its square is \(2[pPi,pAi]=2u^4[W(v),M(v)]\) since \(pPi=vW(v)\), \(pAi=vM(v)\) by §347. In particular \[
+ \widehat d_0^2=0,\qquad
+ \widehat d_0\widehat d_1+\widehat d_1\widehat d_0=2[W_0,M_0].\tag{4}
+\] This constructs a mod-four lift of the reduced binary Khovanov differential. Let \(\beta\) be its Bockstein (degree \((1,0)\)). If \(\widehat d_0 z=2y\) for a lift of a cycle then \[
+      \widehat d_0\widehat d_1z=2([W_0,M_0]z-\widehat d_1y).
+\] Reduction of the half is well defined by freeness over the mod-four ring. Thus on binary homology \[
+                            {}[\beta,B]=[W,M].                        \tag{5}
+\] An arbitrary lift need not have the Bockstein we want. We next establish the additional structure that determines this one.
+
+\Needspace{90pt}\subsection{3. Simultaneous crossing operators}\label{odd-comparison-simultaneous-crossing-operators}
+
+Now truncate at \(u^2=0\). By \(pP\iota=pA\iota=0\) the binary primitives \[
+ G=KP+\iota pPK,\qquad H=KA+\iota pAK
+\] satisfy \(dG=P,\ dH=A\). Replace the lift on this truncation by \[
+      T'=\widetilde T+2L_*,\qquad
+      L_*=G_3+PH+AG,\qquad T'=Q'+uD' .
+\] Its square vanishes by (3). The difference from \(\widehat T\) is \(2(P\iota pAK+A\iota pPK)\), killing every lifted inclusion because \(K\iota=0\). We choose the same \(G_2\) in the two calculations, specifying the linear ambiguity in subsection 4.
+
+We explain carefully how to use vertical homology here. Each retained binary basis element at \(u=0\) has a lift to a \(Q'\)-cycle. The differential of any lift is twice a binary \(Q\)-cycle of odd full quantum grading. It is a cycle by \((Q')^2=0\) and freeness, and a boundary by the parity of vertical homology. Subtract twice a lifted primitive. Complement these cycles by arbitrary lifts of a basis of \(\operatorname{im} K_0 Q\) and their \(Q'\)-images, where \(K_0\) is the unperturbed contraction. Reduction gives bases by the normalized contraction. Hence these are bases over \(O\) in each homogeneous piece. In particular \(H(Q')\) is free and the resulting lifted maps \(p'_0,\iota'_0\) have \(p'_0Q'=Q'\iota'_0=0\).
+
+Use these constant terms for the lifts in subsection 2. The first-order block agrees for \(T'\) and \(\widehat T\) and is exactly \(p'_0D'\iota'_0\), since the other terms contain \(Q'\). Thus \(\widehat d_0\) is the map induced by \(D'\) on vertical homology. Its square-zero assertion uses (4), which needed higher orders. For a commuting endomorphism of \(T'\) the constant term acts on vertical homology and commutes there with \(\widehat d_0\) by the first-order identity. This lets us compute products of the induced operators without assuming projection of operators preserves products.
+
+Fix a coordinate \(c=c_j\), \(x=c^2\). In binary write \(X=[-,x]\) and put \[
+ L=XG+c,\qquad J=XH+cP,\qquad
+ r=cH+cPG+GJ+HL .
+\] Both \(L,J\) are closed since \(dc=x^2,\ XP=x^2,\ XA=x^2P\). Vertically they are exact, as their weights are odd and each vertex has homology in one weight parity. Over a field a map inducing zero on homology is null-homotopic, by splitting the complex. From (2) and \(XG_3=c^5\) we have \[
+      XL_*=c^5+x^2H+P XH+x^2PG+A XG=dr .
+\] Here \([C_j,x_j]=x_j\) gives the contribution from \(G_3\). The raw lift commutes with multiplication by \(x\), so \(x+2r\) commutes with \(T'\) over \(O\). The induced operator has exterior degree one, or full quantum shift \(-2\).
+
+Use \(\equiv\) for equality modulo boundaries in the binary operator complex at \(u=0\). We only multiply such equivalences by closed maps. Write \(X_i,L_i,J_i,r_i\) for the indexed versions. Expanding \(r=[c,H]+[cP,G]+G XH+H XG\) gives for \(i\ne j\) \[
+ \begin{aligned}
+ X_i r_j+X_j r_i={}&[L_i,J_j]+[L_j,J_i]+[c_i,c_jP]+[c_j,c_iP]\\
+                   &+[c_i x_j^2+c_j x_i^2,G].
+ \end{aligned}
+\] Indeed double differences cancel and the differences of \(c_jP\) give \(c_j x_i^2\). The first two terms are exact. Since \(c_i x_j^2+c_j x_i^2=d(c_i c_j)\), the last bracket is equivalent to \([c_i c_j,P]=c_i x_j R+c_j x_i R+x_i x_j\). The two brackets with \(c_i,c_j\) cancel the terms with \(R\). Thus the sum is equivalent to \(x_i x_j\). This is precisely anticommutation on vertical homology, as the anticommutator of the uncorrected multiplications is \(2x_i x_j\) and twice an exact binary map lifts to a homotopy.
+
+\Needspace{90pt}\subsection{4. Making the squares zero}\label{odd-comparison-making-the-squares-zero}
+
+Work at \(u=0\). Lift \(c_j\) with the input sign of \(\widetilde Q_j\). Its anticommutator with the raw vertical differential is \(x^2-2x\theta\), where \(\theta=\theta_j\). Indeed distinct indices cancel by their parity toggles, and the two possible values of the input bit at \(j\) sum to one over the integers. Subtracting the anticommutator with \(Q'\) from the lifted dot square therefore leaves twice the binary operator \[
+       E=x\theta+[L_*,c]+Xr .
+\] The following identities hold modulo boundaries. \[
+ \begin{aligned}
+ Xr&=cxR+cx^2G+[L,J]+G XJ+H XL,\\
+ P[H,c]+A[G,c]&\equiv G([A,c]+[H,x^2])+H([P,c]+[G,x^2]).
+ \end{aligned}
+\] For the second line add \(d(G[H,c]+H[G,c])\). Since \(XJ=[H,x^2]+cx^2\) and \(XL=[G,x^2]\), the commutators with \(x^2\) cancel. The terms with \(c^5\) cancel on each side of \(G\), and \([L,J]\) is exact. We obtain \[
+ E\equiv x\theta+[G_3,c]+cxR+[G,xRP]+[H,xR] .
+\] In the last two terms \((XG)RP+(XH)R\equiv c(RP+PR)=cQ\) by exactness of \(L,J\) and closure of \(R,P\). Also \([G,P]=d(G^2)\) and \([G,R]P\equiv QG\) by adding \(d([G,R]G)\). Thus \[
+ E\equiv x\theta+[G_3,c]+cxR+cQ+x(QG+[H,R]).
+\] Directly from \(G_3\), \[
+ {}[G_3,c]=xG_2+xcR+\sum_{i<j}\omega_i x^2+
+                      c\sum_{i>j}Q_i+x^2\omega_j .
+\] Terms with \(i<j\) pair with \(cQ_i\) to give \(d(c\omega_i)\), and \(cQ_j=x\theta+x^2\omega_j\). Consequently \[
+                 E\equiv xV,\qquad V=G_2+[H,R]+QG .              \tag{6}
+\]
+
+The point of retaining the same \(V\) for every label is that \(dV=0\) even modulo \(u^2\), by \(dH=A\) and the formula for \(dG_2\). At \(u=0\) we have \[
+ XV=[XH,R]+Q XG\equiv[cP,R]+Qc=xP+x^2\equiv0 .
+\] Here \(xP\) and \(x^2\) have primitives \(xG\) and \(c\). Thus \(V\) acts by multiplication on each vertical homology, since it commutes there with all the \(x\)'s and the vertex is cyclic over them. Its action is linear in the \(x\)'s by weight.
+
+Recall that the binary dual space of the degree-one exterior generators at \(\sigma\) is \[
+                U_\sigma=\ker(\Pi+\operatorname{diag}(d_{\rm black}+\sigma))
+\] in edge coordinates, where \(d_{\rm black}\) denotes the checkerboard bits. Here we use the circle presentations of \hyperref[note-thom-cube]{§336 (\S\ref*{note-thom-cube})}. A common linear form on a larger kernel and its restriction to the smaller kernel commute with a saddle. Conversely compatibility implies restriction, by surjectivity for a merge or injectivity for a split. The action of \(V\) is compatible since it commutes with \(T\) through first order.
+
+At any vertex a vector \(z\) of the kernel splits into disjoint parts \(\Pi z\) and \((1+\Pi)z\) by the defining equation. Each is in the kernel and belongs to one of the two complementary checkerboard kernels. One can move it to that checkerboard by toggling only coordinates outside its support. Its value is therefore fixed by the form at that checkerboard. The two checkerboard forms together define a single linear form on the entire edge space inducing \(V\) on every vertex. Add this form in \(x\) to \(G_2\) and make the corresponding change in \(G_3\). By (6) all lifted squares now act by zero simultaneously. This does not change (3) because the change of \(G_3\) is a closed multiple of \(R\). We use this choice throughout (4) and (5).
+
+\Needspace{90pt}\subsection{5. Recognizing an exterior cube}\label{odd-comparison-recognizing-an-exterior-cube}
+
+For this and the following subsections we reuse the letters \(R,F,G\) for edge sets. Let \(O=\mathbb Z/4\). Fix a classical based knot diagram and the checkerboard graph, with black bands \(R\subseteq E\). Along forward edges we add an element of \(G\) or remove one of \(F=E-G\), as in \hyperref[note-boundary-complex]{§344 (\S\ref*{note-boundary-complex})}. Write \(r\) for the rank of the graph. The number of circles less one is \[
+ k(R)=r-r(R)+|R|-r(R).
+\] Suppose a lift of the reduced binary cube has the following properties.
+
+\begin{itemize}
+\tightlist
+\item
+  It is free over \(O\) on each vertex, with the ordinary graded reduction, differential on forward edges only, and \(d^2=0\). The relative exterior degree on a vertex counts down the quantum grading in steps of two, starting from the top.
+\item
+  On every vertex there are exterior-degree-one operators \(x_j\) indexed by all crossings, squaring to zero and anticommuting pairwise. Modulo two they are the circle differences at the two opposite ends of crossing \(j\), acting by multiplication. Equivalently, the same binary generator system has the same linear relations, and the vertex is cyclic with the standard edge maps. In particular the binary degree-one labels span, with dual subspace in \(\mathbb F_2^E\) \[
+   U_R^{(2)}=\{\text{cuts supported off }R\}
+                 \oplus\{\text{flows supported on }R\}.
+  \] These are the two summands in the preceding subsection, since the checkerboard kernels are the binary cut and flow spaces. The labels span since the adjacency graph of the circles with crossing bands is connected.
+\item
+  The edge maps commute with all \(x_j\) using the same operators on all vertices. There is no requirement that an \(x_j\) reducing to zero at an individual vertex be literally zero there.
+\end{itemize}
+
+\textbf{Claim.} There is a chain isomorphism to the ordinary reduced odd Khovanov cube over \(O\) reducing to the prescribed binary identification. In particular its Bockstein equals \(\beta_o\). This is a statement about the given mod-four lift, with no diagram invariance assumption.
+
+Use \href{https://arxiv.org/pdf/0710.4300}{Ozsváth--Rasmussen--Szabó, \emph{Odd Khovanov homology}, §§1--2 and 4}, in particular the signed exterior cube of Lemmas 1.2, 2.2--2.4. As in that definition use the exterior algebra on the augmentation kernel of circle generators. One may quotient by the marked circle equivalently. To make the reduced odd model satisfy the hypotheses, conjugate its degree-\(j\) groups by \((-1)^{\binom j2}\). This converts left wedges on splits to right wedges and leaves merges unchanged. Left multiplication by the differences of opposite circle labels now commutes with the edge maps. At the toggled label the products are both zero. This conjugation reduces to the identity modulo two.
+
+Choose a top generator at each vertex. The degree-one module \(V_R\) is free of rank \(k(R)\) and \(O^E\to V_R\) given by the labels on that generator is surjective by reduction. All its linear relations act by zero on the whole vertex by anticommutativity and generation. Generation in every degree and bijectivity \(\Lambda V_R\cong C_R\) follow from the binary version by reduction and freeness. Set \(U_R=V_R^*\subset O^E\) using the dual of this surjection. Thus \(U_R\) is a summand lifting \(U_R^{(2)}\).
+
+Adjacent vertices with dimensions \(k,k+1\) have \(U_{\rm small}\subset U_{\rm large}\), regardless of edge direction. For a merge the image of the top generator is a unit times the top generator, so any linear relation at the larger vertex holds at the smaller one. The whole map is the exterior quotient up to sign. For a split the top image is a primitive vector \(l\) in the larger vertex. The smaller relations must map into \(Ol\) since the degree-one annihilator of wedging with a primitive vector is exactly this line. The induced map \(V_{\rm small}\to V_{\rm large}/Ol\) is surjective between free modules of equal rank, hence invertible. This proves nesting and identifies the split as lift and right wedge by a generator of the line annihilating \(U_{\rm small}\) in \(V_{\rm large}\), up to sign. In particular there is no independent freedom in higher exterior degrees.
+
+Write \(C=U_\varnothing\) and \(L=U_E\). They are complementary in \(O^E\) since the binary cut and flow spaces of a knot are complementary. This is the complementary projection just used. For every independent set \(B\subseteq E\) the plane \(U_B\) lies in \(C\). If \(B\) is a basis of \(R\) then also \(U_B\subset U_R\), by adding dependent edges. Dually if \(B'\) is a dual basis of \(E-R\) then \(U_{E-B'}\) lies in both \(L\) and \(U_R\). Their ranks sum to \(k(R)\) and their reductions span \(U_R^{(2)}\). Hence \[
+ U_R=(U_R\cap C)\oplus(U_R\cap L)=U_B\oplus U_{E-B'} .              \tag{7}
+\] In particular these summands are independent of the two bases. This is the reason a deformation cannot mix the cut and flow arrangements after a single global change of coordinates.
+
+For each nonloop \(j\) let \(a_j\in C^*\) be a primitive defining form for \(U_{\{j\}}\), and set \(a_j=0\) for a loop. For independent \(B\), nesting and the binary ranks give \[
+                    U_B=\bigcap_{j\in B}\ker a_j .
+\] For any \(R\) and any nonloop \(j\in R\) extend \(j\) to a basis \(B\) of \(R\) in (7). Thus every \(a_j\) in \(R\) vanishes on the common intersection \(C\cap U_R\). The span of these forms is \textbf{exactly} the free span of the forms of any basis of \(R\), with no extra twice-a-vector term. The same proof in \(L\) applies to the dual matroid.
+
+Here is an elementary proof over \(O\). Compare the \(a_j\) with the corresponding arrangement of the ordinary odd cube. Take a fixed tree and express the other columns in its basis in each representation. The entries vanish exactly outside the fundamental cycle support. Indeed the tree columns in that circuit span the dependent column already over \(O\) by the preceding paragraph. All entries in the support are units, thus signs. The two representations have the same binary matrix.
+
+On the bipartite support graph of these matrices put the sign ratios of their nonzero entries. Around every induced cycle the product of ratios is one. In fact the square submatrix on that cycle has precisely two nonzero determinant monomials. The submatrix is singular mod two, so the corresponding replacement of tree columns is dependent. Its full determinant vanishes \textbf{in \(O\)} by the exact span property, and hence this minor vanishes too. This holds in both representations, forcing the two monomials' sign ratios to agree. Chord splitting gives the claim on every cycle. The signs are therefore row and column signs, by integration along a spanning forest.
+
+The tree-basis identification followed by row signs reduces to the identity under the binary identification. Column signs do not change kernels. We obtain an automorphism between the two cut spaces carrying all cut summands in (7) to their standard counterparts. Applying the identical argument to the dual representation gives an automorphism on the flow side. The direct sum, dualized on each plane, identifies all quotient maps and kernel lines at once. The only remaining discrepancy between the two complexes is a sign on each edge. A global ambient automorphism need not fix individual dot labels.
+
+\Needspace{90pt}\subsection{6. Zero faces and signs}\label{odd-comparison-zero-faces-and-signs}
+
+Compare signs with one fixed odd assignment in the right-wedge coordinates. Let \(\alpha\) be their ratio as a binary one-cochain on the cube (\(1\) indicates a minus sign), and \(w=\partial\alpha\) the sum around each square. Then \(w\) sums to zero on each three-dimensional cube. If a two-edge composition is nonzero modulo two then \(w=0\) there, since that composition has a unit entry and the two path sums vanish in both complexes over \(O\).
+
+Index a square by \(S\) not containing the two toggled edges \(i,j\), using the four black sets \(S,S+i,S+j,S+i+j\). Call \(i,j\) parallel over \(S\) if they are parallel nonloops after contraction of \(S\), so \[
+       r(S+i)=r(S+j)=r(S+i+j)=r(S)+1 .
+\] The only possible nonzero defects are \[
+         w_{ij}(S),\qquad i,j\text{ parallel over }S
+                           \text{ and of different colors }F,G.       \tag{8}
+\] Indeed adding a black edge is a split precisely if dependent, while removing it is a split precisely if independent of the remaining set. Toggling \(j\) changes this status for \(i\) precisely in the parallel case. Outside it, if both arrows are merges or one can merge first, the composition is nonzero on the top generator. If both arrows are splits, the two chosen kernel factors are independent by the two successive quotient maps and the top generator again survives. In the parallel case of like colors both paths merge then split. In the parallel case of opposite colors both paths split then merge and the first wedge factor is killed. For example, the two endpoints have the same cut and flow summands, since the single added nonloop in either case leaves the same cut space and creates no flow. Thus it is precisely here that the square alone cannot impose the sign.
+
+\textbf{Claim on defects.} There is at most one bit of freedom per graphic block containing a mixed cycle. All the values (8) in that block coincide.
+
+First, whenever the same pair stays parallel and nonloop over both \(S\) and \(S+k\), its values there coincide. In the contraction of \(S\), \(k\) is either a loop or independent of the common line of \(i,j\). No other pair in this three-dimensional cube is parallel nonloop, also after contracting one of \(i,j\). Thus the cube relation gives equality.
+
+For any parallel pair over \(S\), choose a circuit \(C_0\subset S+i+j\) containing \(i,j\) (a cycle through their common contracted line). Equivalently express the dependency of \(i,j\) using a basis of \(S\). Shrinking \(S\) to \(C_0-\{i,j\}\) preserves parallelism without loops, so the value is the circuit value. Within a mixed circuit all opposite-color pairs have the same value. For two such pairs with a common edge contract all the other edges of the circuit. The three remaining edges form a triangle. In the cube relation precisely the two opposite-color faces after contracting the respective third edge can contribute, so they agree. All cross pairs of a mixed circuit are linked by sharing an edge.
+
+Two mixed cycles in a theta, given by three internally disjoint paths between the same distinct vertices, also have equal values. Denote their common path by \(A\) and the others by \(B,C\). * If \(A\) is mixed retain two edges of opposite colors in it and one edge each in \(B,C\). Contract the other theta edges. The two retained edges in \(A\) are parallel after contracting either of the other two retained edges. The other of that pair is then a loop, so contracting both gives the same value by the first observation. * If \(A\) is monochrome retain one edge of \(A\) and one edge of the other color in each of \(B,C\). Contract the rest in the theta. The three edges are parallel nonloops. The only two contributing faces of the three-cube are the two opposite-color pairs without contracting the third edge.
+
+Finally these theta comparisons suffice inside a graph block. Start with any mixed cycle and build the block by ears. For clarity, if an unadded edge joins old vertices, add that edge. Otherwise an outside component adjacent to the old graph has at least two distinct old neighbors by absence of a cut vertex. Join two by a path with interior outside. The old graph remains two-connected at each step, allowing a pair of parallel edges as the initial cycle. Loops and bridges support no mixed cycles.
+
+A new mixed cycle consists of the new ear and an old simple path \(Q\) between its ends. There is a detour in the old graph between two vertices of \(Q\), with interior off \(Q\), forming a mixed cycle with the intervening subpath. If \(Q\) is mixed, take an internal vertex at which its color changes. A path in the old graph avoiding that vertex joins the prefix and suffix. Consecutive meetings with \(Q\) on opposite sides give the required detour. If \(Q\) is monochrome, take an old edge of the other color. If it has both ends on \(Q\), it itself works. Otherwise the component off \(Q\) containing its outside end has two or more distinct neighbors on \(Q\). To ensure the detour uses that edge, take a simple old cycle containing that edge and one edge of \(Q\). Such a cycle exists in a two-connected block, for example by subdividing the chosen two edges and using two internally disjoint paths between their subdivision vertices. The excursion of the cycle off \(Q\) through the chosen edge works. These arguments include single-edge ears and paths. The detour, subpath, and remainder of the new cycle form a theta. The new cycle has the same value as the mixed old cycle just exhibited. This finishes the induction and proves the claim.
+
+For any block with defect one, change all \textbf{split} signs on \(F\) edges of that block. The change around a square is exactly one at (8) in the block and zero elsewhere. This follows from the split-status test above, since parallel pairs belong to one common circuit. The change is itself an isomorphism reducing to the identity. In (7) negate the cut summand belonging to that block, keeping every other cut and flow summand fixed. Use its dual exterior map on each vertex. Indeed binary-cycle blocks give a direct sum decomposition of the graphic representation also in the ordinary integral arrangement. One sees it directly in the tree basis, where every fundamental circuit stays inside one block. Thus the quotient maps intertwine. A split on \(F\) removes an edge and creates precisely a cut direction in its block. Its kernel generator is negated. A split on \(G\) creates a flow direction and its generator is unchanged.
+
+Now the residual one-cochain has zero coboundary on \textbf{all} squares. By contractibility of the cube it is a vertex sign correction, again reducing to the identity. This proves the exterior recognition claim. In particular there is no additional Bockstein ambiguity coming from assigning the zero-face signs independently.
+
+This applies to the lift in (4). The anticommutation and squares were proved for one simultaneous system of labels, whose binary reductions are the \(x_j\) of the polynomial cube. Thus the isomorphism reduces to the given binary one. Naturality of the connecting map for multiplication by two now gives \(\beta=\beta_o\) in (5).
+
+\Needspace{90pt}\subsection{7. An odd integral lift of the lowering operation}\label{odd-comparison-an-odd-integral-lift-of-the-lowering-operation}
+
+Use the exterior model of \href{https://arxiv.org/pdf/0710.4300}{Ozsváth--Rasmussen--Szabó, §§1--2 and §4}. On a smoothing the reduced group is the exterior algebra on the kernel of the augmentation taking each circle generator to one. A merger is induced by identification, a split wedges on the left by the signed difference of its two children after lifting the argument. The restrictions to the augmentation kernels are well defined. Equivalently, use the quotient by the marked circle generator, via the isomorphism taking an unmarked generator to its difference with the marked one. This also identifies mod two with the usual reduced cube. Denote the odd differential by \(d\). In this note \([D,H]=DH-HD\) denotes the \textbf{ordinary} commutator over the integers, including when \(H\) lowers height by one.
+
+At every crossing choose a pair of opposite ends as specified below. Let \(l_i\) be the first circle generator minus the second on the smoothing under consideration. Take a common vertex sign \(\eta\) changing across every forward merge and unchanged across every forward split. Write \(X_i=\eta(l_i\wedge -)\). There are signed reverse saddles \(H_i\) supported on lowering bit \(i\), reducing to the usual reverse saddles mod two, such that \[
+       {}[d,H_i]=X_i,\qquad [H_i,X_j]=0,\qquad X_i H_i=H_i X_i=0 .
+       \tag{9}
+\]
+
+Use the convention for zero squares of \href{https://msp.org/agt/2014/14-2/agt-v14-n2-p04-s.pdf\#page=12}{Manion, §2 and Lemma 3.2}. The vertex sign \(\eta\) exists since the number of forward merges to a vertex is determined by the height change and the change in circle count. Rotate the surgery arc counterclockwise a quarter turn for the reverse saddle as in his sign calculation. If the signed forward edge has sign \(\epsilon\) relative to the naive map, use sign \(\epsilon\eta_1\) on the reverse, where \(\eta_1\) is at bit one. On a forward split, \(d_i H_i\) at bit one is \(\eta_1\) times left wedge by the split difference there. On a forward merge, \(-H_i d_i\) at bit zero is \(-\eta_1=\eta_0\) times the reverse split difference. The other composition at the crossing vanishes in each case.
+
+For the mixed square let \(a_f,a_b\) be the anticommutation bits of the naive forward and backward configurations. The product of the four signs relative to the naive mixed square is \((-1)^{1+a_f}\) from the forward assignment, times \(-1\) exactly when the other crossing is a merge on the side with bit one. By Lemma 3.2 this product is \((-1)^{a_b}\). Thus the two mixed paths agree, as required for the ordinary commutator. We use the same forward assignment throughout.
+
+At a given crossing the positive arcs in the two local split differences share a unique endpoint, and the negative arcs share its opposite. These endpoints give one ordered pair representing both differences, also when the two arcs in a smoothing belong to the same circle. Negating \(H_i\) and its difference together allows us to prescribe the order on one smoothing. For a reverse split, moving a left wedge past the split wedge incurs a sign cancelled by the change of \(\eta\) across the corresponding forward merge. For a reverse merge both signs stay unchanged. At its own site the difference vanishes on the merged side and is the split factor up to sign on the split side. This proves the rest of (9). All operations restrict to the augmentation kernels.
+
+Choose a checkerboard graph with black edge set \(E\) and orient the edges arbitrarily. At crossing \(j\) draw its edge locally west to east by an orientation-preserving chart. The black band is present for \(j\in R\), the absent case for \(j\notin R\). Order the chosen ends north before south. If the band is present \(l_j\) is the north circle minus the south circle. If it is absent \(l_j\) is \(s_j\) times the west circle minus the east circle, where \(s_j=+1\) for NW to SE pair and \(s_j=-1\) for NE to SW. Set \(S=\operatorname{diag}(s_j)\). Changing the orientation of an edge reverses its corresponding difference. Only the reduction of these signs modulo two enters the determinant test below.
+
+Let \(U\) be the ordinary flow space of the oriented black graph and \(U^\perp\) the cut space, with the dot product on edge coordinates. For every state the column \(l=(l_j)\) with entries in the circle module has the form \[
+              l=f+Sg,\quad f\in U,\ \operatorname{supp}f\subset R,\quad
+                    g\in U^\perp,\ \operatorname{supp}g\subset E-R .
+              \tag{10}
+\] The notation means tensoring the edge spaces with the circle module. To see this over the integers, take a regular neighborhood of the black discs and present bands in the sphere. The incidence tree of its connected components and those of the complementary regions has the smoothing circles for edges. It is a tree since each new disjoint circle divides one region. Assign potentials on these components whose black-plus-white sum along each edge equals its circle generator. They exist by propagation from any root. For a present band the black potentials on the two sides agree, so the difference is that of the white potentials. These differences, set to zero on absent edges, are a flow, by telescoping around each black vertex. For an absent band the white potentials at the two ends agree, so the remaining differences are those of the black potentials at west and east. These give a cut vanishing on all present edges. This proves (10).
+
+At \(R=E\) the evaluations of \(l\) against arbitrary circle labels span all flows over \(\mathbb F_2\). Indeed the differences are the gradients on the dual graph, of rank its number of vertices minus one, hence of rank the flow dimension by Euler's formula. At \(R=\varnothing\) they span all cuts. Loops and bridges are allowed.
+
+Write \(\Gamma\) for the binary interlacement matrix. Let \(\nu\) be the negative crossing vector and \(\sigma(R)\) the smoothing bits. For every state, modulo two, \[
+                    \Gamma l=\operatorname{diag}(\sigma(R)+\nu)\,l .        \tag{11}
+\] Indeed on traversing the original knot from just after one visit of \(i\) to just before its second visit, the label change at a visit of \(j\) is \(l_j\) at either visit. Only interlaced \(j\) contribute. At \(i\) the two endpoint labels agree for the oriented smoothing, and their sum is \(l_i\) otherwise. Thus \[
+                  P=\Gamma+\operatorname{diag}(\sigma(\varnothing)+\nu)
+\] kills the cut space and is identity on the flow space since \(\sigma(E)\) is the complement of \(\sigma(\varnothing)\). These spaces therefore intersect trivially and \(P\) is their binary orthogonal projection onto flows.
+
+Choose an integral fundamental cycle basis \(C\) with flow vectors as columns. It is also a basis modulo two, so \(C^\top S C\) has odd determinant by the preceding paragraph. Put \[
+  \Pi=C(C^\top S C)^{-1}C^\top S,\qquad L=S\Pi,\qquad
+  D=\det(C^\top S C) .
+\] Empty matrices give the zero projection and determinant one. Thus \(\Pi\) projects onto flows along \textbf{signed cuts} \(S U^\perp\), \(L\) is symmetric, \(DL\) is integral, and \(DL\bmod2=P\). From (10), \[
+                   (Ll)_i =
+                     \begin{cases}s_i l_i&i\in R,\\0&i\notin R.\end{cases}    \tag{12}
+\] In particular the full row sum of the \(X_j\) with coefficients \(L_{ij}\) is a statewise multiple of \(X_i\). This uses a single sign \(\eta\) for every mark.
+
+Define the integral endomorphism \[
+                    \widetilde N=\sum_{i<j}D L_{ij} H_i H_j .
+\] No commutation law among the \(H_i\) is needed. From (9) and symmetry, \[
+ {}[d,\widetilde N]
+   =\sum_i \left(\sum_{j\ne i} D L_{ij} X_j\right) H_i
+   =\sum_i \left(\sum_j D L_{ij} X_j\right) H_i=0 .
+\] The diagonal terms vanish by (9) and (12) kills the last expression at each target vertex. Reduction modulo two retains exactly the unordered interlaced pairs. In particular we get the binary operation of §334 at chain level. If \(dx=2y\) in the odd cube then \(d\widetilde N x=2\widetilde N y\), proving \([\beta_o,N]=0\) on reduced homology. The same naturality works at every odd-theory Bockstein page. No division by two has occurred.
+
+The same proof handles all coefficients of the lowering family of \hyperref[note-ascending-square]{§335 (\S\ref*{note-ascending-square})}. Set \(L'=DL\) and for an even set \(J\) let \(\operatorname{haf}(L'_J)\) sum products of \(L'_{ij}\) over unordered perfect matchings of \(J\), with the empty product one. Take \(H_J\) in increasing order. Then \[
+       \sum_{|J|=2r}\operatorname{haf}(L'_J)H_J
+\] commutes with \(d\). Indeed for fixed \(I\) of size \(2r-1\) the terms containing \(H_I\) from the commutator have sum \[
+   \sum_{j\in I}\operatorname{haf}(L'_{I-\{j\}})
+        \left(\sum_{i\notin I} L'_{ij}X_i\right)H_I
+\] by expansion at the removed index. Insert the missing \(i\in I\) using (9), then apply (12). The reduction is the indicated binary coefficient since the binary reverse maps commute and square to zero. No integral group law is required.
+
+\Needspace{90pt}\subsection{8. Conclusion and invariance}\label{odd-comparison-conclusion-and-invariance}
+
+Return to the notation of subsection 1. We can now apply \hyperref[note-fourth-transfer]{§347 (11) (\S\ref*{note-fourth-transfer})} and the lowering relation \([N,B]=b\) of \hyperref[note-opposite-shears]{§334 (\S\ref*{note-opposite-shears})}. By the Jacobi identity, \[
+      M=[N,[W,M]]=[N,[\beta_o,B]]=[\beta_o,b] .
+\] This finishes (1). The same calculation gives \[
+         \operatorname{rank} M\le 2\operatorname{rank}\beta_o,\qquad
+         \operatorname{rank}[W,M]\le 2\operatorname{rank}\beta_o .
+\] Both operators induce zero on the homology of \(\beta_o\). In particular the nonzero polynomial witness in §347 requires an odd-theory Bockstein.
+
+For invariance it matters that the \textbf{same} binary comparison map is used for both operations. Use \href{https://arxiv.org/pdf/2312.09114\#page=12}{Dunfield, Lipshitz and Schütz, §2.1 and the based movie comparison on p.~12}. For a Reidemeister movie away from the marked point the odd map reduced modulo two and the Bar-Natan map reduced modulo \((2,h)\) agree with the ordinary binary map. The marked module actions allow passing to reduced quotients. The odd quotient identifies with the augmentation-kernel version as above. On the Bar-Natan side the quotient at marked \(X=0\) gives the same binary first operation as the marked \(X\) subcomplex. Indeed multiplication by \(X\) identifies that subcomplex with the quotient at \(X=h\), with grading adjusted. The binary substitution \(X\mapsto X+h\) on every circle identifies the two quotients and is the identity at \(h=0\). It respects the product and coproduct by \(X^2=hX\), \(\Delta(1)=X\otimes 1+1\otimes X+h\) and \(\Delta(X)=X\otimes X\). Naturality of the two connecting maps proves the assertion. This does not require independence of the integral odd movie map from the movie.
+
+The comparison does not establish \(M^2=0\) by itself. In particular being a commutator of two differentials does not suffice. Nor does (1) yet force a Jones-unit knot to have rank one.
+
+The companion \texttt{OddComparison.lean} verifies the transfer of the curvature under the stated operator relations, primitive and crossing identities, division on cycles and the final algebra of (1). It assumes the geometric and homological inputs. The construction of the operators, the cubic computation, the full exterior verification, the graph and sign arguments and the naturality comparison remain paper proofs. Review so far is internal only.

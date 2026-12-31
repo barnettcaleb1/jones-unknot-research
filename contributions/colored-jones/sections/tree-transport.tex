@@ -1,0 +1,241 @@
+\papersection{A connection on the trees of a knot shadow}{A connection on the trees of a knot shadow}{tree-transport}
+Fix the underlying plane curve of a knot. We give one system of linear maps on its spanning trees. The proposal is that changing crossing data has two concrete effects on this system.
+
+\begin{itemize}
+\tightlist
+\item
+  Each new Khovanov differential, with both gradings collapsed to their difference, is the part of a fixed connection that drops a specified filtration by one.
+\item
+  The full \textbf{integer} quantum degrees can be read on homology by transporting the variables around a rescaling. No choice of degrees for individual trees in a mixed diagram is necessary.
+\end{itemize}
+
+In particular there is a compatibility condition between the rank test for the unknot and cancellation of each Jones coefficient. Both tests can be written using the very same tree exchanges. A weighted curvature recovers homology. In particular the ungraded rank for every signing is determined by one linear matroid on the trees of the shadow. The unresolved implication is (24). The results here concern finite complexes over fields of characteristic two.
+
+\Needspace{90pt}\subsection{1. Sources and variables}\label{tree-transport-sources-and-variables}
+
+The use of trees and the two reciprocal weights is classical in this argument. See \href{https://arxiv.org/pdf/1109.0508\#page=10}{Roberts, equations (1)--(2) and Theorem 2.14} for the differential in totally twisted Khovanov homology, \href{https://arxiv.org/pdf/1109.1805v1\#page=3}{Jaeger, Theorem 3.1 and Corollary 3.2} for moving weights and agreement with reduced homology for knots, and \href{https://arxiv.org/abs/1109.4982}{Manion} for a sign refinement in the odd theory. We rederive the binary calculation using independent variables at crossings. The points to check beyond this calculation are the finite transport matrices, their simultaneous use for all sign choices, and the recovered weight decomposition. We make no priority claim.
+
+Use \hyperref[note-reverse-pair]{the vertex model of the reverse saddle test, subsection 4 (\S\ref*{note-reverse-pair})} from \href{https://arxiv.org/html/2612.46750v1\#S3}{Cheng, §3}. We need the chain description and no detection assertion of that preprint. Recall \(k=\mathbb F_2\), \(A\) the interlacement matrix, \(n\) the number of crossings, \(\nu\) the negative bits, \(\sigma\) a vertex, \(i=|\sigma|-|\nu|\), \(a=q/2\) and \(\delta=a-i\). For the checkerboard graph take the black band at \(j\) to be present when \(\sigma_j\) differs from the black smoothing \(d_j\). Put \[
+  F=\{j:d_j=1\},\quad S=\{j:\sigma_j\ne d_j\},\quad
+  T_S=P+\operatorname{diag}(\mathbf1_S),\qquad
+  P=A+\operatorname{diag}(\nu+d).
+\] Switching a crossing exchanges both the local labels and the sign. Thus \(P\) depends on the shadow and coloring only. The matrix is invertible at exactly the spanning trees \(S\) of the black graph. Indeed the nullity counts state circles minus one, and the boundary of a plane neighborhood of the spanning subgraph has one component precisely for a tree. For a subgraph on \(v\) vertices with \(e\) edges and \(c\) components this count is \(2c-v+e\), the number of components plus the cycle rank.
+
+Let \(L=k(z_1,\ldots,z_n)\). On a tree \(S\) write \[
+   M=T_S^{-1},\qquad \lambda_j(S)=\sum_l M_{lj}z_l,
+       \qquad r_j(S)=1/\lambda_j(S).                              \tag{1}
+\] Use the column convention for maps, with the input tree on the right. Every diagonal entry of \(M\) is one, because toggling \(j\) makes the matrix singular. The kernel of that neighbor is spanned by \(M e_j\) by direct multiplication. For \(j\ne l\) the doubly toggled set \(S'=S\triangle\{j,l\}\) is a tree exactly if \(M_{jl}=1\). Indeed the two-column determinant lemma gives determinant ratio \(\det\left(\begin{smallmatrix}0&M_{jl}\\M_{lj}&0\end{smallmatrix}\right)\). In this case the inverse changes by \[
+        M'=M+(M e_j)(M e_l)^t+(M e_l)(M e_j)^t .
+\] This can also be checked by multiplying out. In particular \(\lambda_j,\lambda_l\) are exchanged. The edge weight \[
+                         w_{jl}(S)=r_j(S)+r_l(S)                 \tag{2}
+\] is the same at both ends and is nonzero since the columns are independent. Exactly one of \(j,l\) lies in \(S\).
+
+\Needspace{90pt}\subsection{2. Collapse and keep the comparison maps}\label{tree-transport-collapse-and-keep-the-comparison-maps}
+
+At a vertex use \(\bigwedge\operatorname{coker}T_S\) over \(L\), with \(x_j\) exterior multiplication by the image of \(e_j\). Write \(D\) for the sum of forward saddles, \(H_j\) for the reverse saddle at \(j\) extended by zero. Each edge in either direction uses quotient on a drop of nullity and exterior multiplication by \(x_j\) after lifting on an increase. Thus \[
+ \begin{gathered}
+ H_j^2=0,\qquad [H_j,H_l]=[x_j,H_l]=0,\qquad
+ [D,H_j]=x_j,\qquad x_jH_j=0,\\
+ G(z)=\prod_j(1+z_j H_j),\qquad
+ D_z=G(z)D G(z)=D+\ell_z,\qquad \ell_z=\sum_j z_j x_j .
+ \end{gathered}                                                    \tag{3}
+\] Indeed the different bit saddles commute by the vertex construction, and the same bit composition is a dot on the larger space and zero on the smaller, where this dot vanishes. The last zero in the first line uses the exterior square relation. In particular \(G(z)G(z')=G(z+z')\). The reverse saddle drops both \(i\) and \(a\) by one. Thus \(G\) preserves \(\delta\) and \(D_z\) drops it by one with the parameters treated as scalars.
+
+Away from the trees \(\ell_z\) is exterior multiplication by a nonzero vector by algebraic independence. Choose a linear form taking that vector to one, and let \(h_z\) be interior multiplication by the form. Use zero on trees. Denote by \(p_0,i_0\) projection and inclusion for the trees. Then \[
+ \ell_z h_z+h_z\ell_z=1+i_0 p_0,\qquad
+ h_z^2=p_0 h_z=h_z i_0=0 .
+\] Take the forms homogeneous of degree \(-1\) in \(z\), for example by dividing a fixed nonzero coordinate form by its evaluation. At the neighbor of a tree along \(j\), identify the exterior letter \(x_j\) with the generator via the functional \(M e_j\). Then \(\ell_z=\lambda_j x_j\) and \(h_z(x_j)=r_j\).
+
+Use the following finite sums, suppressing the argument of \(h\): \[
+ i_z=(1+hD)^{-1}i_0,\quad p_z=p_0(1+Dh)^{-1},\quad
+ s_z=(1+hD)^{-1}h,\quad d_z=p_0 D i_z .
+\] Each factor involving \(D\) in the geometric series raises height. Here are the identities needed later: \[
+ \begin{split}
+ p_z i_z&=1,\qquad i_z p_z=1+D_zs_z+s_z D_z,\\
+ D_z i_z&=i_z d_z,\qquad p_z D_z=d_z p_z .
+ \end{split}                                                       \tag{4}
+\] For the first use \(h^2=p_0h=hi_0=0\). For the second multiply by \(1+hD\) on the left and \(1+Dh\) on the right. The terms linear in \(D\) cancel and the remaining cross term is \(h(D\ell_z+\ell_z D)h=0\). Thus \(i_z p_z\) commutes with \(D_z\), giving the chain identities since \(p_0 i_z=1\) and \(p_0D_z i_z=d_z\). This also proves \(d_z^2=0\).
+
+Trees have \[
+ i_S=|S|+|F|-2|S\cap F|-|\nu|,\quad
+ a_S=(n+i_S-2|\nu|)/2,\quad
+ \delta_S=(n-i_S-2|\nu|)/2 .                                       \tag{5}
+\] Both \(p_z,i_z\) preserve \(\delta\). Thus a differential between trees must increase height by two. Only \(p_0 D h D i_0\) contributes. Its two paths on a tree exchange run through the two neighbors above, first splitting and then merging. In particular \[
+ d_z S=\sum_{\substack{j\in S\cap F,\ l\notin S\cup F\\
+                         S'=S\triangle\{j,l\}\ {\rm tree}}}
+                              w_{jl}(S) S'.                        \tag{6}
+\] The two bits have to be zero at the input. Equivalently (6) replaces a band in \(F\) by one outside \(F\). For \(F=\varnothing\) all trees are at one height and \(d_z=0\).
+
+\Needspace{90pt}\subsection{3. A finite change of one coordinate}\label{tree-transport-a-finite-change-of-one-coordinate}
+
+Let \(z'=z+u e_j\) with \(u\) an indeterminate. The chain map from the tree complex at \(z\) to the one at \(z'\) is \[
+    C_j(z',z)=p_{z'}(1+uH_j)i_z .                                  \tag{7}
+\] It induces an isomorphism by (3)--(4). More precisely its only entries on an input \(S\) are as follows. All unprimed and primed weights in these formulas are computed at the \textbf{input tree}, using their respective parameters. \[
+ \begin{array}{ll}
+ S\longrightarrow S,\quad\sigma_j=0
+   &1+u r_j=\lambda'_j/\lambda_j,\\
+ S\longrightarrow S,\quad\sigma_j=1
+   &1+u r'_j=\lambda_j/\lambda'_j,\\
+ S\longrightarrow S\triangle\{j,l\},\quad\sigma_j=1,\ \sigma_l=0
+   &u(r'_j+r_l) \qquad\text{if the output is a tree}.
+ \end{array}                                                       \tag{8}
+\] Here and below \(\sigma\) is obtained from \(S\) using \(F\).
+
+Indeed a term preserving \(\delta\) must preserve tree height. The identity part has no room for a forward saddle. The \(H_j\) part needs exactly one. If \(H_j\) comes first its splitting is followed by \(h_{z'}\) and a merge, giving \(r'_j\). In the opposite order the forward split at \(l\) contributes \(r_l\). For a return at \(l=j\) exactly one order is possible. The ratio formulas follow from \(M_{jj}=1\).
+
+For fixed \(j\) let \(U_j\) be the constant matrix with a one at every allowed nondiagonal position of (8), zero elsewhere. Then \(U_j^2=0\) since the bit \(j\) ends at zero. In fact \[
+                 C_j=(1+U_j)\operatorname{diag}(C_j)(1+U_j).       \tag{9}
+\] At the other endpoint of an exchange the diagonal entry is \(1+u r_l(S)\) by (1), which proves the formula. This gives strict composition along a single coordinate.
+
+For a path of several coordinate changes the composite is chain homotopic to \[
+                   p_{z'}G(z'+z)i_z                               \tag{10}
+\] with \(z'\) now the final point. Indeed at an intermediate \(y\) one can replace \(i_y p_y\) by the identity using (4). In particular all orders induce the same map in homology. If all changes are inside \(F\), or all outside \(F\), this independence holds on chains already. The homotopy from a replacement uses \(s_y\) and raises \(\delta\) by one, so its output tree must have one more member of \(F\) and one fewer of the complement. Only a reverse step in \(F\) can add the former, and only a reverse step in the complement can remove the latter. All homotopies at issue have reverse steps in just one of these groups. The same reasoning covers permutation of the steps and combination of consecutive changes.
+
+\Needspace{90pt}\subsection{4. The alternating reference and the mixed curvature}\label{tree-transport-the-alternating-reference-and-the-mixed-curvature}
+
+Write \(\partial_j\) for differentiation in \(z_j\). On the tree space define \[
+  \nabla_j=\partial_j+R_j,\qquad
+  R_j=(1+U_j)\operatorname{diag}(r_j)(1+U_j).                      \tag{11}
+\] In particular the nondiagonal terms of \(R_j\) use precisely (2) on the directed support in (8). This is the first-order comparison in (7), so \(\nabla_j\) commutes with \(d_z\). Also \(\nabla_j^2=0\), since \(\partial_j^2=0\) in characteristic two and \(\partial_j r_j=r_j^2\). On homology this connection is flat, by (10). The finite comparison contains more information in characteristic two.
+
+\textbf{One reference for all crossing choices.} Use a superscript \(0\) for the diagram with \(F=\varnothing\). The \(\nabla_j^0\) commute strictly, by (10) or the single-group argument above. On the reference trees filter by \(|S\cap F|\) for any new \(F\), using the span with value at most the filtration index. Then \[
+       d_z^F=\text{part of }\sum_{j\in F}\nabla_j^0
+                         \text{ dropping the index by one}.        \tag{12}
+\] The splitting in this phrase is the given tree basis. The differential is linear over \(L\) since differentiation preserves the index. In fact the reference arrows at \(j\) exchange a present \(j\) for an absent \(l\). Exactly the terms of (6) drop the index. On a fixed index, for \(j\notin F\) the matrix \(R_j^F\) keeps the within-index part of \(R_j^0\), and for \(j\in F\) it transposes that part, by (2) and (8). The resulting derivatives are exactly those on the signed complex. Thus the same labelled reference matrices supply the differential and the comparison directions, including their finite versions via (8).
+
+\textbf{Curvature formula.} Define \(Q_{jl}\) on trees by the reverse of the \(j,l\) arrows in (6), allowing either order of the indices, with unchanged coefficients. It is zero if the indices are in the same group. Then \[
+ \begin{split}
+    [\nabla_j,\nabla_l]&=d_z Q_{jl}+Q_{jl} d_z,\\
+    \left[\sum_{j\in F}\nabla_j,\sum_{l\notin F}\nabla_l\right]
+                     &=d_z d_z^t+d_z^t d_z .
+ \end{split}                                                       \tag{13}
+\] The transpose is in the indicated tree basis. There is no positivity assumption on this pairing.
+
+To prove this, on the large complex use \(\mathcal D_j=\partial_j+H_j\). These commute with each other and with \(D_z\) by (3). Moreover \(\nabla_j=p_z\mathcal D_j i_z\) since the derivative of \(i_z\) has strictly positive height shift and only the linear coefficient of (7) remains from \(H_j\). Insert (4) between the two factors of a commutator. The ambient commutator vanishes, leaving the commutator with \(d_z\) of \[
+       p_z(\mathcal D_j s_z\mathcal D_l+
+                         \mathcal D_l s_z\mathcal D_j)i_z .
+\] This map raises \(\delta\) by one. To lower tree height by two it must use both reverse arrows and no forward arrow. Thus only \(p_0(H_j h_z H_l+H_l h_z H_j)i_0\) survives. These are exactly the two paths contributing to \(Q_{jl}\), now from the endpoint with both bits one. Equation (2) gives the same sum there. Summing once over all pairs across the partition gives the second identity.
+
+\Needspace{90pt}\subsection{5. Recovering both gradings from the exchange matrices}\label{tree-transport-recovering-both-gradings-from-the-exchange-matrices}
+
+For an indeterminate \(t\), change the coordinates one by one from \(z\) to \(tz\) using (8), in any order, and multiply the resulting matrix on the left by \(\operatorname{diag}(t^{a_S})\). Denote this matrix by \(J_z(t)\). It is a chain map at \(z\). On homology it acts with eigenvalues \(t^a\), where the multiplicity at \((\delta,t^a)\) is the dimension of reduced Khovanov homology in \((i,q)=(a-\delta,2a)\).
+
+To prove this let \(L_t\) multiply a homogeneous vector of the original cube by \(t^a\). Then \[
+ L_t D_{tz}=D_z L_t,\qquad L_t G(tz)=G(z)L_t,\qquad
+         \operatorname{diag}(t^{a_S})p_{tz}=p_z L_t .
+\] Indeed \(\ell\) and \(H_j\) drop \(a\) by one. Interior multiplication raises \(a\) by one and \(h_{tz}=t^{-1}h_z\), so \(L_t h_{tz}=h_z L_t\). By (10) the induced map is that of \[
+                    p_z G(z) L_t G(z)i_z.                          \tag{14}
+\] The two maps on the sides of \(L_t\) identify homology with the original homology by (3)--(4). This proves the assertion for all integer weights, since \(t\) is transcendental. Multiplicities here are dimensions, not traces in \(k\).
+
+In particular write \[
+                  R^F=\sum_j z_j R_j^F,\qquad
+                  \Pi^F=\operatorname{diag}(a_S\bmod 2)+R^F .
+\] Then \(\Pi^F\) is the derivative of \(J_z(t)\) at one. It induces parity of \(a\) on homology, so \(R^F\) induces parity of \(i-i_S\) there by (5). To be precise, \(R^F\) preserves cycles and boundaries since the subtracted diagonal is scalar on each \(\delta\). Only \(\Pi^F\) is asserted here to commute with the differential. In the reference \(F=\varnothing\) the differential is zero, so \(R^0\) itself is an idempotent on the entire tree space.
+
+The next argument gives an alternative to computing this transport when only the dimension and height parity are wanted. It produces a single subspace which works for all \(2^n\) choices of signs on the shadow without forming their respective complexes.
+
+\Needspace{90pt}\subsection{6. An anisotropic form and one projector}\label{tree-transport-an-anisotropic-form-and-one-projector}
+
+For a subset \(I\) put \(z_I=\prod_{j\in I} z_j\) and let \(\mathcal T\) be the set of trees. Give \(L^{\mathcal T}\) the diagonal symmetric form \[
+          g_F(S,S)=z_{S\triangle F}.
+\] It is anisotropic. In the sum \(\sum_S z_{S\triangle F} f_S^2\), clear a common squared denominator. The monomials from distinct trees have distinct exponent vectors modulo two, so a zero sum forces all \(f_S=0\). In particular \emph{every} subspace is nondegenerate. This uses the independent variables and need not survive their specialization.
+
+Let \(d=d_z^F\) in this and the next subsection, superseding the notation for the smoothing bits, and use \(\dagger\) for adjoint with respect to \(g_F\). At an arrow in (6), both bits go from zero to one. Hence \[
+ d^\dagger=\sum_{j\in F,\ l\notin F} z_j z_l Q_{jl},\qquad
+ \left[\sum_{j\in F} z_j\nabla_j,\sum_{l\notin F} z_l\nabla_l\right]
+                           =dd^\dagger+d^\dagger d.                 \tag{15}
+\] No derivative hits the opposite set of variables here. The second identity follows from (13).
+
+The common kernel of \(d,d^\dagger\) represents homology isomorphically. Indeed split \(\ker d\) orthogonally along \(\operatorname{im}d\). Moreover \(\operatorname{im}d\) is orthogonal to \(\operatorname{im}d^\dagger\) by \(d^2=0\), so they intersect trivially. It follows that \[
+      \ker d\cap\ker d^\dagger=\ker(d+d^\dagger)
+                         =\ker(dd^\dagger+d^\dagger d).             \tag{16}
+\] For the last equality use that the final operator is the square of the self-adjoint middle operator. A vector in its kernel has image under \(d+d^\dagger\) of norm zero. Thus \textbf{the kernel of one curvature matrix represents all the homology}.
+
+There is a further simplification. Define \[
+  Z_{SS}=z_{S\cap F},\quad Z_{SS'}=0\ (S\ne S'),\qquad
+                 \boxed{Z R^0 Z^{-1}=R^F+d+d^\dagger .}            \tag{17}
+\] Indeed a reference arrow removing \(j\) and inserting \(l\) has entry \(z_j w_{jl}\). If both indices are outside \(F\) this is unchanged, and if both are inside it becomes \(z_l w_{jl}\). These are the respective mixed entries in (11). From inside to outside the factor left is one, and from outside to inside it is \(z_j z_l\). These are exactly the two remaining terms in (17). Diagonal entries are unchanged. The reference matrix is self-adjoint for \(g_\varnothing\) since exchanging \(j\) for \(l\) changes the corresponding metric coefficient by \(z_l/z_j\). Also \(g_F(Zx,Zy)=z_F g_\varnothing(x,y)\).
+
+\Needspace{90pt}\subsection{7. One linear matroid on trees}\label{tree-transport-one-linear-matroid-on-trees}
+
+Write \(p=i_S\bmod 2\), which is independent of \(S\) and \(F\) by (5), since \(|S|\) is constant and changing one crossing changes both \(|F|\) and \(|\nu|\) by one in absolute value. Use the single self-adjoint idempotent \[
+             E=R^0+p\,1,\qquad W=\operatorname{im}E
+                              \ \subseteq L^{\mathcal T}.            \tag{18}
+\] The \(W\) in this subsection denotes a subspace, unrelated to the raising operation. For fixed \(F\) put \(\mathcal T_s=\{S:|S\cap F|=s\}\), \(C_s=L^{\mathcal T_s}\) inside the coordinate space, and let \(\delta_s\) denote (5) on this level.
+
+\textbf{Proposed theorem.} With orthogonal complement taken in \(g_\varnothing\), the reduced binary Khovanov groups over \(L\) satisfy \[
+ \begin{split}
+ \bigoplus_{i\ {\rm odd}} \widetilde{\rm Kh}^{i,2(i+\delta_s)}
+                       &\simeq W\cap C_s,\\
+ \bigoplus_{i\ {\rm even}} \widetilde{\rm Kh}^{i,2(i+\delta_s)}
+                       &\simeq W^\perp\cap C_s .
+ \end{split}                                                       \tag{19}
+\] The isomorphisms take the vector on the right, multiply by \(Z\), take its homology class and apply (3)--(4).
+
+Here is the proof. Equation (17) separates the part preserving level from the part reversing level parity. Thus for a vector \(x\) on a single level, \(Zx\) represents a harmonic vector in (16) precisely when \(Ex\) is supported on that same level. In that case \(x=Ex+(1+E)x\) splits into the two intersections in (19), since \(\ker E=W^\perp\). Conversely each of these summands does satisfy the condition. All harmonic vectors split by levels because \(d\) decreases the level by one and \(d^\dagger\) increases it by one. Finally on the two summands \(R^F+p\,1\) acts respectively by one and zero, by (17). Its action on homology is exactly height parity by (14). This proves (19).
+
+Let \(N=|\mathcal T|\). On the reference diagram all trees are on a single level and the dimension is \(N\). The alternating sum over heights is \(V(1)=1\), so \(N=2m+1\) and \(\dim W=m\). Define a linear matroid on \(\mathcal T\) by evaluating the tree coordinates on \(W\). A subset \(B\) spans if the coordinate functionals at \(B\) span \(W^*\), or equivalently no nonzero vector of \(W\) vanishes throughout \(B\).
+
+\textbf{Detection criterion.} Let \(B_0,B_1\) partition the trees according to the parity of \(|S\cap F|\). Write \(r(B)\) for rank in the matroid. Then \[
+   \dim\widetilde{\rm Kh}(K_F;k)
+       =1+2\big((m-r(B_0))+(m-r(B_1))\big).                         \tag{20}
+\] In particular the knot with signs \(F\) is the unknot if and only if \textbf{both color classes span}.
+
+Indeed for \(x\in W\) supported on a single parity set, equation (17) applied to \(x\) forces \((d+d^\dagger)Zx=0\) by projection to the opposite parity. Thus its components on separate levels already lie in the odd-height spaces (19). The converse follows by summing such components. The dimension of \(W\) supported on \(B_j\) is \(m-r(B_{1-j})\). This gives the total odd dimension, and the even dimension exceeds it by one by the Euler sum at one. Finally the rank-one criterion is the Khovanov unknot detection input in \hyperref[note-plane-switch]{the plane comparison (\S\ref*{note-plane-switch})}, applied after base change. Neither (19) nor (20) needs the analytic comparison proposed there.
+
+One may also use a single off-diagonal block. Relative to \(B_0,B_1\), the two opposite blocks of \(E\) have equal rank by adjunction. By (16)--(17) the kernel dimension of the sum of the two blocks is the dimension in (20). Thus the unknot condition is that one block has rank \(m\). This includes \(N=1\), where \(m=0\).
+
+\Needspace{90pt}\subsection{8. A single determinant identity and the unresolved implication}\label{tree-transport-a-single-determinant-identity-and-the-unresolved-implication}
+
+There is a way to retain integer coefficients while working throughout in characteristic two. Write \(c_a=\sum_i(-1)^i\dim\widetilde{\rm Kh}^{i,2a}\) for the Jones coefficients. With \(y\) an independent variable take the following ratio on the tree \textbf{chains}: \[
+ \frac{\det(1+y J_z(t)|_{\delta\ {\rm even}})}
+      {\det(1+y J_z(t)|_{\delta\ {\rm odd}})}
+                  =\prod_a(1+y t^a)^{(-1)^a c_a}.                  \tag{21}
+\] Filter each diagonal by boundaries inside cycles. The quotient by cycles is equivariantly the boundaries one diagonal down. Their determinants cancel, and (14) proves the formula on the remaining factors. Multiplicities and pole orders in \(L(t)(y)\) are integers even for repeated factors in characteristic two. The linear factors at different \(a\) have distinct roots. Thus Jones one means that the ratio in (21) equals \(1+y\).
+
+For clarity, even the true multiplicities on each diagonal can be read from determinants on chains without guessing which factors cancel. Put \[
+            K_z=dd^\dagger+d^\dagger d,\qquad
+                 M_z(t,u)=(1+uK_z)J_z(t).
+\] This is a chain map, and the extra factor induces the identity on homology. Both on boundaries and on chains modulo cycles \(K_z\) is invertible. In fact it is self-adjoint with nondegenerate kernel by (16), so the complementary image has no kernel, and the harmonic space splits cycles over boundaries. The same conclusion on the quotient follows by the chain isomorphism to boundaries one diagonal down. At \(t=1\), \(J_z(1)=1\) and \(1+u K_z\) has no eigenvalue one in these two spaces over \(L(u)\). Thus on them \(M_z(t,u)\) has no eigenvalue \(t^a\) for any integer \(a\), by specialization at one. Consequently the multiplicity of \(X-t^a\) in the characteristic polynomial on diagonal \(\delta\) is precisely the dimension at \((a-\delta,2a)\). No generic simplicity of the other eigenvalues is necessary.
+
+\Needspace{90pt}\subsection{9. A basis from every ordering of the edges}\label{tree-transport-a-basis-from-every-ordering-of-the-edges}
+
+Give the crossings any order \(1,\ldots,n\). Call \(j\) active at \(S\) if it is least in the support of \(M e_j\) in (1). This is the usual first edge of the fundamental cut or cycle, since the other entries of that column record exactly the possible exchanges. Define \[
+   A_F(S)=a_S+\sum_{j\ {\rm active\ at}\ S}(-1)^{\sigma_j(S)},
+       \qquad
+   O=\{S:p+\#\{\text{active edges at }S\}=1\bmod2\}.                \tag{22}
+\] The set \(O\) depends on the order and the shadow only.
+
+\textbf{Proposed basis property.} Every \(O\) is a basis in the matroid of (18). In fact use the substitution \[
+ z_j=u_j b^{Mj},\qquad \omega_j=3^j,\qquad
+ M>2\sum_j\omega_j,\qquad
+        D_{SS}^{\rm ord}=b^{\sum_j\omega_j \sigma_j(S)}
+\] over \(k(u_1,\ldots,u_n,t)((b))\), where \(M\) here is a positive integer replacing the earlier matrix notation. Take independent \(u_j\). The substitution is injective, and every nonzero rational function of \(z\) has valuation a multiple of \(M\). Conjugate all matrices by \(D^{\rm ord}\) on the left and its inverse on the right.
+
+In a radial coordinate step the diagonal ratios of (8) reduce at \(b=0\) to \(t^{(-1)^{\sigma_j}}\) if \(j\) is active and to one otherwise. The previous scaling of any other coordinates by \(t\) does not change the least index. Both linear forms of an exchange involve \(j,l\). Before conjugation its coefficient has valuation at least \(M\max(0,j-l)\), since \(u\) in (8) now denotes \((t+1)z_j\). Conjugation adds \(\omega_l-\omega_j\), making this value strictly positive. Thus the transformed \(J_z(t)\) is integral for the valuation and reduces to the diagonal \(t^{A_F(S)}\). Likewise the conjugated \(R^F\) reduces to the parity of the number of active edges, using (11). At \(F=\varnothing\) the conjugated \(E\) reduces to the diagonal indicator of \(O\). The rank is unchanged upon this reduction for an integral idempotent, since its characteristic polynomial \(X^{N-m}(X+1)^m\) is unchanged. The principal submatrix on \(O\) therefore has size \(m\) and nonzero determinant. Diagonal conjugation does not change that determinant. This proves the basis property.
+
+Reducing (21), with denominator still having constant term one in \(y\), now reproduces the activity expansion \[
+                       V_{K_F}(t)
+              =\sum_S(-1)^{[S\in O]}t^{A_F(S)}.                   \tag{23}
+\] Indeed \(A_F(S)-\delta_S\equiv p+\#\{\text{active edges}\}\) modulo two. See \href{https://arxiv.org/pdf/math/0607510\#page=4}{Champanerkar and Kofman, Proposition 2 and Theorems 3--6} for the tree expansion and the activity-graded complex, and \href{https://arxiv.org/abs/2504.02625v2}{Banerjee, Chakraborty and Das, version 2} for an explicit differential construction. The point here is the relation of this expansion to the fixed subspace in (18).
+
+\textbf{A cancellation rule with integer weights.} The ordered construction gives more than the Euler formula. Use the conjugated differential with its exact rational coefficients. While it is nonzero, choose any entry of minimum valuation and eliminate this pair by chain cancellation. Every pair removed has equal \(A_F\) and the final number remaining at each \((\delta,A_F)\) gives the full dimension at those gradings.
+
+Here are the details. At every step a surviving entry from \(S\) to \(T\) is a rational function of \(z\) times \(D^{\rm ord}_{TT}/D^{\rm ord}_{SS}\). This holds through elimination, since the ratios telescope in the Schur complement. Equal valuations imply equal differences of the exponents of the two diagonal factors. Indeed their differences in turn have absolute value less than \(M\). Uniqueness of balanced ternary then gives the same vector \(\sigma(T)-\sigma(S)\) over the integers. For uniqueness, the highest nonzero difference digit has absolute contribution greater than the sum of all possible smaller contributions. A nonzero vector of this kind determines the target given the source and conversely. At any nonzero digit the bits of every source and target differ in the same direction. Therefore minimum entries have disjoint endpoints.
+
+For a minimum pivot \(c\) at \(T\leftarrow S\), replace \(T\) by the current differential of \(S\) divided by \(c\), and clear that row on the other sources using multiples of \(S\). The basis change and inverse are integral and reduce to the identity by disjointness. The square-zero equation isolates this two-term subcomplex as a direct summand. Pass the chain map representing radial transport to the remaining summand by inclusion and projection. Its diagonal reduction persists, as does its homology action. At each stage divide the differential by the minimum power of \(b\) and reduce its commutation with that chain map. The pivot has nonzero reduction after rescaling, so its two powers of \(t\) agree. This argument does not require initial integrality of the differential. At the end the characteristic polynomial on each diagonal is that of (14) on homology. Reducing it in \(b\) gives the same polynomial and computes it as the product of \(X-t^{A_F(S)}\) on surviving trees. Distinct integer exponents remain distinct. This proves the rule.
+
+\Needspace{90pt}\subsection{10. What would prove Jones detection here}\label{tree-transport-what-would-prove-jones-detection-here}
+
+The following implication for a plane knot shadow and every crossing choice is necessary and sufficient: \[
+       \sum_{S\notin O} t^{A_F(S)}
+                    =1+\sum_{S\in O}t^{A_F(S)}
+       \quad\Longrightarrow\quad
+                         r(B_0)=r(B_1)=m .                        \tag{24}
+\] It suffices to assume the left side for one edge order, by (23). The basis \(O\) colors the trees according to activity parity, whereas \(B_0,B_1\) color by intersection with the switched set. At \(t=-1\) the sign of each tree contribution to (23) is \((-1)^{\delta_S}\), so the two sizes on the right have to be \(m,m+1\) in some order. In particular, (24) asks for a specific basis and a spanning set with just one extra element in a fixed representable matroid.
+
+A support test would be insufficient. Consider a plane theta graph whose paths \(A,B,C\) have lengths \(2,3,7\) and take \(F\) to be the edges of \(A\). The \(41\) trees give a knot. Indeed at bracket variable one the bracket modulo two counts one-circle states, and a link of more than one component has even bracket there by crossing changes to an unlink. There are \(21\) sources omitting \(B_i,C_j\) and \(20\) targets omitting \(A_h\) and one of \(B_i,C_j\), with no other levels. Hence the determinant is one. There is a matching covering all the targets in (6). In each column \(j\) assign two rows of sources to the targets missing \(A_h,C_j\), leaving the row indices \(1,2,3,1,2,3,1\) in order. The first six leftover sources cover all targets missing \(A_h,B_i\).
+
+Nevertheless every column sum of (6) vanishes. At a fixed source each of \(r_{A_h}\), \(r_{B_i}\) and \(r_{C_j}\) appears twice. Thus the rank is at most \(19\) and the reduced homology dimension at least three. This example concerns the size constraint and exchange support only. A proof of (24) would have to use more than those data.
+
+The Lean file \texttt{TreeTransport.lean} verifies the local change of differential, triangular composition, homotopy and curvature transfer, the radial comparison, the anisotropic kernel argument and the splitting of a projection at a coordinate subspace, given their inputs. The actual tree model, coefficients, matroid formula and ordered elimination are paper arguments. There is no proof of (24) or external review.

@@ -1,0 +1,143 @@
+\papersection{A Thom space for each resolution}{A Thom space for each resolution}{thom-cube}
+The diagonal Steenrod algebra of \hyperref[note-ascending-square]{the preceding section (\S\ref*{note-ascending-square})} has a source in ordinary topology. One needs a different space at each resolution. The spaces are determined by a single orthogonal projection over the binary field. Their mod-two cohomology forms a resolution of a single line by modules over the \textbf{whole} Steenrod algebra. On these modules the polynomial differential of \href{https://arxiv.org/html/2612.46750v1\#S3}{Zhechi Cheng, §§3--4} is the Milnor primitive \(Q_1\). The first and second squares recover \(b\) and \(W\) at different orders of transfer.
+
+There is also a finite model. On the Bar-Natan page at parameter one each vertex space consists of functions on an affine binary subspace. The differential is a direct sum of ordinary cubes, all contractible except one point. The filtration by polynomial degree mixes their functions. At Jones one the problem becomes whether an exact signed equality for the dimensions in that filtration forces strictness of its differential.
+
+\textbf{Scope.} These are spaces for a diagram. We make no assertion that reduced Khovanov homology with the diagonal operations is the cohomology of a spectrum, or that higher Steenrod squares act on it. Even the second square acts by zero after the first vertical homology. The nonzero operation has to be transferred. This section does not use the analytic construction of the filtered square.
+
+\Needspace{90pt}\subsection{1. One binary projection}\label{thom-cube-one-binary-projection}
+
+Use \(k=\mathbb F_2\), a marked knot diagram with \(n\) crossings, the interlacement matrix \(A\), negative bits \(\nu\), vertex \(\sigma\), \(\tau=\sigma+\nu\) and \(T_\sigma=A+\operatorname{diag}(\tau)\) as in \hyperref[note-reverse-pair]{the reverse saddle test (\S\ref*{note-reverse-pair})}. Put \(i=|\sigma|-|\nu|\), \(a=q/2\). Let \(d\) be the vertex following the black regions of a checkerboard coloring and put \[
+           P=T_d,\qquad D_\sigma=\operatorname{diag}(d+\sigma).
+\] The opposite vertex has matrix \(I+P\). As in \href{https://arxiv.org/html/2612.46750v1\#S4.SS2}{Cheng, proof of Lemma 4.2}, the two kernels intersect trivially and their dimensions sum to \(n\). Thus \[
+ P^2=P=P^{\mathsf T},\qquad T_\sigma=P+D_\sigma,\qquad
+                     T_\sigma\mathbf1=\tau .                     \tag{1}
+\] For the last equality each row of \(A\) has even weight by the planar Gauss condition, as recalled in Cheng's §3.1. Here \(\mathbf1\) is the all-ones column.
+
+Write \(G=k^n\) as a group. Over \(BG=(\mathbb {RP}^{\infty})^n\) let \(L_\chi\) be the real line for the sign character with first Stiefel-Whitney class \(\chi\in G^*\). Write \(c_j\) for the coordinate characters and \(\ell_j=(Pc)_j\). Represent the bits by integers zero or one in the following formula: \[
+ E_\sigma=\bigoplus_j\left(
+       (1+2d_j)L_{\ell_j}\ \oplus\
+              (4-3d_j-\sigma_j)L_{c_j}\right).                    \tag{2}
+\] All multiplicities are nonnegative. At a forward edge in direction \(j\) the target bundle drops one coordinate line. Use the inclusion of its Thom space into the source Thom space. These inclusions can be taken simultaneously by specifying the last copy of each coordinate line.
+
+In Thom bases the reduced mod-two cohomology of each space is \(k[c_1,\ldots,c_n]\) times the Thom class. Pullback in the indicated edge is multiplication by \(c_j\), the mod-two Euler class of the omitted line. Use \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Hatcher, \emph{Algebraic Topology}, §§3.2 and 4.L}, the mod-two Thom isomorphism and the product rule for Thom classes in \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/milnor-stasheff2.pdf\#page=100}{Milnor and Stasheff, \emph{Characteristic Classes}, §§8--10}. For one real line the zero-section formula follows also from the sphere bundle sequence for the tautological line, whose sphere bundle is contractible, and pullback. For operations we use the Thom formula, recalled for instance by \href{https://arxiv.org/pdf/1903.01649v3\#page=44}{Baraglia and Konno, p.~44}. Explicitly the total square of the Thom class multiplies it by \(\prod_\chi(1+\chi)\) with multiplicity. On coefficients the total square substitutes \(c_j+c_j^2\) for \(c_j\). These formulas can also be applied over finite projective spaces and then in any fixed degree.
+
+With forward bit maps \(E_j^{\rm bit}\) put \(D=\sum c_j E_j^{\rm bit}\). All squares commute with \(D\) by naturality. Ignoring shifts, the horizontal complex is the tensor product over \(k\) of the \(n\) complexes \(k[c_j]\xrightarrow{c_j}k[c_j]\). It resolves one trivial Steenrod module at the all-one vertex, since each factor has just the constant class in the target. The grading shifts in (2) make the arrows homogeneous of topological degree zero. In what follows remove the Thom shifts and give \(c_j\) polynomial weight one.
+
+\Needspace{90pt}\subsection{2. The two primitives}\label{thom-cube-the-two-primitives}
+
+Denote the first and second squares in these bases by \(R,\mathcal P\) and put \(Q=[\mathcal P,R]\), where brackets are sums of compositions. Thus \(R=Q_0\) and \(Q=Q_1\) in Milnor notation. Both are primitive. For the second assertion expand the Cartan formulas and use \(R^2=0\). On a degree-one character \(\chi\) they give \(\chi^2\) and \(\chi^4\). On the Thom class of a single line they multiply by \(\chi\) and \(\chi^3\), by the same formulas.
+
+Set \(x_j=c_j^2\), \(\theta_j=(Ax)_j\), \(p_j=\partial_{c_j}\), and \(\omega_j=c_jp_j+\tau_j\). For the labels in (2) one has \[
+ \sum_\chi\chi=\sum_j\tau_j c_j,\qquad
+ \sum_\chi\chi^3=\sum_j x_j (T_\sigma c)_j .
+\] Indeed the linear formula is (1), and \[
+        \sum_j \ell_j^3=(P x)^{\mathsf T}P c=x^{\mathsf T}P c.
+\] The remaining coordinate characters supply \(D_\sigma\). Consequently \[
+       R=\sum_j c_j\omega_j,\qquad
+       Q=\sum_j c_j(\theta_j+x_j\omega_j).                       \tag{3}
+\] This identifies all terms, including the interlacement terms. By \href{https://arxiv.org/html/2612.46750v1\#S3.SS2}{Cheng, Lemma 3.1 and Proposition 3.2} the vertical homology for \(Q\) with the induced \(D\) is the reduced binary Khovanov cube. Replacing \(Q\) by \(Q_h=Q+hR\), with weight two for \(h\), gives the polynomial version from \hyperref[note-opposite-shears]{the two-shears note, §2 (\S\ref*{note-opposite-shears})}. The other primitive alone is particularly simple. In a single variable \(R\) takes exponent \(m\) to \(m+1\) with coefficient \(m+\tau_j\). Its homology is a single constant for \(\tau_j=0\) and is zero otherwise. Künneth leaves just the oriented vertex \(\sigma=\nu\), with its constant class.
+
+\Needspace{90pt}\subsection{3. Evaluation on the characteristic vectors}\label{thom-cube-evaluation-on-the-characteristic-vectors}
+
+The identities for the second square will use the \textbf{integer} number of lines with nontrivial sign. Write \[
+ \begin{split}
+ H_\sigma&=\ker T_\sigma,\qquad r_\sigma=\operatorname{rank}T_\sigma,\\
+ U_\sigma&=\{g\in G:T_\sigma g=\tau\}=\mathbf1+H_\sigma,\\
+ k_\sigma(g)&=\#\{\chi\text{ in (2), with multiplicity}:\chi(g)=1\}.
+ \end{split}
+\] This \(H_\sigma\) denotes a vector space, distinct from a reverse saddle. We have \[
+                 k_\sigma(g)\equiv|\nu|-|\sigma|\pmod4
+                            \quad(g\in U_\sigma).                \tag{4}
+\] In fact for \(v\in H_\sigma\), \(\ell_j(v)=(d_j+\sigma_j)c_j(v)\) in \(k\). For the four pairs \((d_j,\sigma_j)=(0,0),(0,1),(1,0),(1,1)\) the contribution to \(k_\sigma(v)\) is respectively \(4,4,4,0\) times \(c_j(v)\). The parity of the number of characters active at both \(v\) and \(\mathbf1\) is \(\mathbf1^{\mathsf T}T_\sigma v=0\), by (1) and (2). Thus adding \(v\) to \(\mathbf1\) leaves the count unchanged modulo four. At \(\mathbf1\) use \(\ell_j(\mathbf1)=d_j+\nu_j\) in \(k\). The contribution at \(j\) is congruent to \(\nu_j-\sigma_j\) modulo four for either value of \(d_j\).
+
+\textbf{Evaluation claim.} At \(h=1\), ordinary polynomial evaluation at the points of \(U_\sigma\) identifies the vertex homology with the space of all functions on these points. In particular evaluation after setting \(h=1\) is injective on each fixed weight in the homogeneous vertex homology over \(k[h]\).
+
+To see this, write \(c^{[m]}\) for entrywise powers. The expression for \(Q_h\) on polynomials is \[
+  \sum_j(c_j^4+h c_j^2)p_j+
+                  c^{\mathsf T}(T_\sigma c^{[2]}+h\tau),         \tag{5}
+\] where the last term denotes multiplication. At \(h=1\) the entire expression vanishes on evaluation at any \(g\in U_\sigma\). This shows that boundaries are killed.
+
+For surjectivity, split the symmetric form by binary congruence into one-dimensional blocks \([1]\), hyperbolic planes and the radical. First split vectors of norm one and then pairs with mutual pairing one in the alternating remainder. Under the change of variables (5) keeps its form, since the powers are Frobenius powers and \(\tau\) is the diagonal of the form. A \([1]\) block with variable \(y\) has cycle \(y\), a hyperbolic pair \(y,z\) has cycle \[
+                         y^2+yz+z^2+h ,
+\] and use one for the radical. For the pair the derivative part on this expression is \(y^4z+yz^4+h(y^2z+yz^2)\), equal to the multiplication part. Take their product \(\xi\), of weight \(r_\sigma\). On \(U_\sigma\) the coordinates of the first type are one and both coordinates of each hyperbolic pair are zero. Thus \(\xi\) evaluates everywhere to one. Multiplication by squares of the radical coordinates commutes with \(Q_h\) and supplies all functions upon evaluation.
+
+More explicitly the products of \(\xi\) with squarefree monomials in those squares are a basis over \(k[h]\). Modulo \(h\) they give a basis by splitting the blocks. The displayed nondegenerate block generators are nonboundaries since they are nonzero polynomials of weight less than three. On a radical variable the differential is \(y^4\partial_y\), with homology on \(1,y^2\). The indicated classes account for all \(2^{n-r_\sigma}\) dimensions by Cheng's vertex computation. Graded lifting gives the asserted basis by vertex freeness and the lower bound on weights. At \(h=1\) base change holds by the same free contraction as in \hyperref[note-opposite-shears]{the two shears, §5 (\S\ref*{note-opposite-shears})}. In any fixed weight each basis element occurs with at most one possible power of \(h\), proving the final assertion of the claim.
+
+\Needspace{90pt}\subsection{4. Where the grading correction comes from}\label{thom-cube-where-the-grading-correction-comes-from}
+
+Let \(\pi\) multiply a monomial of \(c\)-degree \(m\) at \(\sigma\) by \(m+n+|\sigma|\bmod2\), ignoring the power of \(h\). On the full polynomial cube, including the height variable \(u\) of \hyperref[note-opposite-shears]{the two-shears note (\S\ref*{note-opposite-shears})}, define \[
+       \mathcal S=\mathcal P+h\pi+h^2\partial_h,\qquad
+                         T=Q+hR+uD .
+\] The derivative is taken before passing to homology. Then \[
+         [\mathcal S,T]=0,\qquad
+           \mathcal S|_{H(Q_h)}=h\varepsilon,\qquad
+                    \varepsilon=a\bmod2.                         \tag{6}
+\] For commutation, \([\mathcal P,Q]=0\) by the Steenrod relations, \([\mathcal P,R]=Q\), \([\pi,Q_h]=Q_h\), and \([h^2\partial_h,Q_h]=h^2R\). These contributions cancel, and all terms commute with \(D\).
+
+For the second assertion let \(f\) be a homogeneous vertex cycle of weight \(p\). In a term with \(h\)-power \(j\) the remaining degree is \(m=p-2j\). On setting \(h=1\) and evaluating at \(g\in U_\sigma\), \(\mathcal P\) multiplies the value of that term by \(\binom{m+k_\sigma(g)}2\) modulo two. Indeed if any of the monomial factors vanishes the total square still vanishes. Otherwise there are exactly \(m+k_\sigma(g)\) factors of \(1+z\) in the total square with a variable \(z\) recording its order. Including the two other contributions gives the multiplier \[
+    \binom{m+k_\sigma(g)}2 + m+n+|\sigma|+j
+       \equiv\binom{p+|\nu|-|\sigma|}2 + p+n+|\sigma|\pmod2 .
+\] Here (4) and \(\binom{m+2}2-\binom m2\equiv1\) give the equality even for generalized binomial coefficients. On vertex homology \(p\equiv|\sigma|+|\nu|\pmod2\) by the basis above and the quantum parity of the reduced cube. Thus the last upper entry of the binomial is even, and the multiplier is congruent to \[
+               a=\tfrac12(2n+|\sigma|-3|\nu|-p).
+\] Since \(\mathcal S f\) and \(hf\) have equal weight, the evaluation claim proves (6). In particular \(\mathcal P\) acts by zero on \(H(Q)\). This proof of the grading correction uses only (1)--(3) and the vertex description.
+
+\Needspace{90pt}\subsection{5. The explicit homotopy}\label{thom-cube-the-explicit-homotopy}
+
+We now compare with \(U\) of \hyperref[note-opposite-shears]{the two shears, equation (6) (\S\ref*{note-opposite-shears})}. The coefficient left implicit in (2) of \hyperref[note-ascending-square]{the square argument (\S\ref*{note-ascending-square})} has a simple formula: \[
+       \boxed{\displaystyle \mu_j=\deg_A(j)/2\bmod2 .}            \tag{7}
+\] Take the ordinary number of neighbors before dividing by two. In particular this part of the operator is independent of crossing signs.
+
+On a monomial define \(G_j\) to lower the exponent \(m_j\) by one with coefficient \[
+           g_j(m_j)=\binom{m_j}2+(1+\sigma_j)m_j \pmod 2,
+\] acting by zero at exponent zero. Put \(G_*=\sum G_j\). Then \[
+                 U=\mathcal S+[T,G_*],\qquad [D,G_*]=0.           \tag{8}
+\] In fact \(g_{\sigma=1}(m+1)=g_{\sigma=0}(m)\) along the forward edge. With \(k_j=m_j+2-\sigma_j-\nu_j\) and \(C_j=\binom{k_j}2\bmod2\), the single-coordinate identities give \[
+               [R,G_*]=\sum_j C_j+\pi .
+\] For detail set \(l=m_j+\tau_j\) using the bit representative. The lowering coefficient is \(\binom l2+(1+\nu_j)m_j\) modulo two. The first term contributes \(\binom l2+l\) under commutation with \(R_j=c_j\omega_j\), and \([R_j,p_j]=\tau_j\). Use \(\binom l2+C_j=(1+\sigma_j)(1+\nu_j)\) to obtain \(C_j+m_j+1+\sigma_j\).
+
+The other commutator is \[
+ [Q,G_*]=\sum_j\left(
+    \theta_j\omega_j+x_j C_j+(1+\nu_j)(x_j+\theta_j)\right).
+\] Indeed for the lowering with coefficient \(\binom l2\) the same-variable linear jump contributes \(\theta_j\omega_j\), and the cubic jump contributes \(x_j\binom l2\) since \[
+      (l+1)\binom l2+l\binom{l+3}2\equiv\binom l2\pmod2 .
+\] Jumps involving a square in another term give \(A_{ij}c_i c_j\) in each of the two orders and cancel. The derivative term uses \([Q,p_j]=\theta_j+\tau_j x_j\).
+
+To expand the second square on a monomial put \[
+          s_j=\sum_l(1+2d_l)P_{lj}+4-3d_j
+\] as an integer. In \(\mathcal P\) the coefficient of multiplication by \(c_i c_j\) for \(i\ne j\) is \(\omega_i\omega_j+A_{ij}\) on that monomial. The product of the two counts allows choosing the same factor twice, which is corrected by the off-diagonal entry of \(T_\sigma\). The coefficient of \(x_j\) is \(\binom{m_j+s_j-\sigma_j}2\). Its difference from \(C_j\) is independent of \(m_j,\sigma_j\) since \(s_j\equiv\nu_j\pmod2\). Adding \([Q,G_*]\), the constant coefficient left at \(x_j\) outside the \(\theta_l\omega_l\) terms is therefore \[
+ \binom{s_j}2+\big(A(\mathbf1+\nu)\big)_j.
+\] Here one uses \(\binom{2-\nu_j}2=1+\nu_j\). If \(e=d+\nu\) in \(k^n\), then \[
+    \binom{s_j}2\equiv\deg_A(j)/2+e_j d_j+(P d)_j \pmod2.
+\] This follows by writing \(s_j\equiv\deg_A(j)+e_j+d_j+2(Pd)_j\) modulo four. Hence the extra terms sum to \((Ae)_j=0\), since \(e=P\mathbf1\), \(Pe=e\) and \(P=A+\operatorname{diag}(e)\). This proves (7) for the representative \(\mathcal S+[T,G_*]\).
+
+The representative has exactly the prescribed polynomial form of \(U\), including its coefficient of \(h\) and derivative. It induces \(h\varepsilon\) on the vertices by (6). Uniqueness of the correcting linear form, by the complementary checkerboard kernels as in the preceding section, proves (8) for the actual \(U\).
+
+\textbf{Transfer.} At \(h=0\) let \(p_*,i_*\) denote the perturbed projection and inclusion of \hyperref[note-opposite-shears]{the two shears, §5 (\S\ref*{note-opposite-shears})}, and let the transferred differential be \(u d(v)\), \(v=u^2\). Then \[
+   p_*F i_* +p_*\mathcal P i_*=[u d(v),p_*G_*i_*],
+                       \qquad F=U|_{h=0}.
+\] On the left each operator vanishes at \(u=0\) and uses only even powers. The homotopy on the right uses only odd powers by the same weight parity. Taking the coefficient of \(u^2\) proves that the transferred second square gives precisely \(W\) on reduced binary Khovanov homology. Likewise the coefficient of \(u\) in the transfer of \(R\) gives \(b\), as in the tensor calculation of the preceding section. Thus the diagonal action has a description directly in terms of the first two ordinary squares on the spaces (2), with separate transfer orders. Changing the checkerboard coloring does not affect either induced operation by (7)--(8).
+
+\Needspace{90pt}\subsection{6. A filtered problem about polynomial functions}\label{thom-cube-a-filtered-problem-about-polynomial-functions}
+
+At \(h=1\) use the evaluation model of §3. A vertex carries all functions \(U_\sigma\to k\). On an edge at \(j\), copy the values on points with \(g_j=1\) and set every other target value to zero. Indeed the condition \(T_\sigma g=\tau\) is unchanged on toggling bit \(j\) exactly when \(g_j=1\), and the edge multiplies by \(c_j\). This works for both directions.
+
+For a point \(g\) let \(S\) be its support. The point occurs precisely when every vertex in the graph induced by \(S\) has even degree there. Indeed \((Ag)_j\) must vanish for \(j\in S\) and \(\sigma_j=\nu_j+(Ag)_j\) for \(j\notin S\). The remaining bits on \(S\) are arbitrary. The complex at \(g\) is therefore a full cube with identity arrows. For \(S\ne\varnothing\) reversing any one coordinate of \(S\) contracts it. For \(S=\varnothing\) it is a single line at the oriented vertex. The reverse pair operator \(N\) in this decomposition sums the two-coordinate lowerings for the edges of the graph on \(S\).
+
+The following integer determines the decreasing filtration at each vertex: \[
+            a_\sigma=\tfrac12(n+|\sigma|-3|\nu|+\dim H_\sigma).
+\] At level \(j\) keep precisely those functions represented by polynomials on \(U_\sigma\) of degree at most \(a_\sigma-j\). A negative degree permits only zero. These are binary Reed-Muller spaces, where degree means the minimum degree of any representative on the affine space. Indeed the lifted basis in §3 has top index \(a_\sigma\) and multiplication by each square drops it by one. At parameter one these squares are affine coordinates. Squarefree monomials in affine coordinates are a basis and affine changes preserve the degree filtration.
+
+Along a forward edge the two affine spaces are nested with codimension one. To see this, \(T_\sigma\) changes by a rank-one diagonal matrix and its rank changes by one by the circle count. Its kernel either gains or loses one dimension, the smaller kernel being the intersection of the larger with the coordinate hyperplane. Translate by \(\mathbf1\) to obtain the assertion. On a restriction the top index stays constant, and on extension by zero the index increases by one and one can multiply a lifted polynomial by \(c_j\). Thus the differential is filtered. Equivalently this filtration is the specialization at one of the homogeneous free model over \(k[h]\). It follows that the associated graded is the reduced binary Khovanov complex.
+
+\textbf{Strictness criterion.} Write \(C\) for this finite filtered complex and \(\mathcal F^j\) for its level \(j\). Take only the data (1) arising from actual planar diagrams of knots. Jones detection is equivalent to the following implication. \[
+ \begin{split}
+  &\sum_\sigma(-1)^i z^{a_\sigma}(1+z^{-1})^{\dim H_\sigma}=1\\
+  &\qquad\Longrightarrow\
+       DC\cap\mathcal F^j C=D(\mathcal F^j C)\quad\text{for all }j .
+ \end{split}\tag{9}
+\] The hypothesis is exactly the reduced Jones equality by taking the coefficient dimensions in the filtration, in the convention of the reverse saddle test. For a map of finite filtered spaces, its associated graded has rank at most its rank, with equality precisely for a strict map. Indeed the image of the graded map embeds in the associated graded of the image with its induced filtration. Surjectivity in every degree gives filtered preimages by successively correcting the error in higher filtration, and the converse is immediate. Here \(H(C,D)\) has rank one. By rank-nullity the associated graded has homology of rank one precisely when the differential is strict. Rank one is equivalent to the unknot by the detection input in \hyperref[note-plane-switch]{the filtered square (\S\ref*{note-plane-switch})}. This proves (9) as a reformulation. It gives no implication yet from the signed equality to strictness.
+
+\textbf{What the reformulation retains.} A filtered preimage must be a low-degree function simultaneously on all points of each affine space. The unfiltered individual cube contractions can depend arbitrarily on the point. That freedom does not in general preserve polynomial degree. Conversely the formal rank-33 example of the preceding section has no specified family of affine spaces coming from (1). Showing that it admits the abstract operations does not give a geometric realization.
+
+The Lean companion \texttt{ThomCube.lean} checks the projection argument, the cubic identity in characteristic two, the fourfold restriction count, local binomial identities and passage of a prescribed homotopy through the chain projection. The bundle construction, the actual operator comparison, the affine description and (9) are paper arguments. The review so far is internal.

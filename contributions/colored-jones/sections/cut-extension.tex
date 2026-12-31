@@ -1,0 +1,167 @@
+\papersection{A cut equation for all smoothings and a pairing for each order}{A cut equation for all smoothings and a pairing for each order}{cut-extension}
+Two constructions on a diagram use different fields. The Jones polynomial counts states with signs over the integers. The Laplacian of \hyperref[note-shadow-width]{§338 (\S\ref*{note-shadow-width})} detects the unknot over a binary function field. We give an extension formula common to the two. Its values are indexed by all smoothings, its inputs by spanning trees. It solves a system of first order equations on the cube. Over characteristic zero it decomposes the Jones sum. In characteristic two the very same formula includes the Laplacian complex isometrically into an ordinary sum of cubes.
+
+A consequence for \hyperref[note-plane-defect]{the multiplicity test of §339 (\S\ref*{note-plane-defect})} is useful. From any order of the crossings we can pair the trees, leaving one out. \textbf{Every selection of one endpoint from each pair is a basis} for the second matroid of §338. We give the rule and its proof below. It uses the face of the subspace at a succession of coordinate specializations. One cannot in general just specialize the individual entries of the matrix and then take its image.
+
+For the background on trees and activities see \href{https://arxiv.org/pdf/math/0607510}{Champanerkar and Kofman, Proposition 2 and Theorems 3--6} and the construction of \href{https://arxiv.org/abs/2504.02625v2}{Banerjee, Chakraborty and Das, version 2}. The claims here concern the rational weights, the isometry and the second matroid. We give the proofs without identifying our maps with their tree differentials. No priority claim is intended.
+
+\Needspace{90pt}\subsection{1. Values on the cube from values on trees}\label{cut-extension-values-on-the-cube-from-values-on-trees}
+
+Use a connected plane diagram and its connected black graph \(G\) with edge set \(E\). A subset \(R\) denotes the smoothing with exactly those black bands, so its \(k_R\) circles bound a regular neighborhood of the spanning subgraph. They give a connected state graph \(G_R\), with an edge for each crossing joining the circles there, possibly a loop. Connectivity follows by restoring the crossings in a connected projection. The states with \(k_R=1\) are exactly the spanning trees. Work over independent variables \(z_j\) in a rational function field, first in characteristic zero.
+
+Orient the edges of \(G\) arbitrarily. Take cut vectors to be differences of vertex potentials in these orientations, and flows to be vectors with zero boundary. Define \[
+ C_R=\{\text{cuts supported off }R\}\oplus
+                    \{\text{flows supported on }R\}.
+\] If \(G\) has \(v\) vertices and the spanning subgraph has \(c\) components, the dimensions are \(c-1\) and \(|R|-v+c\). Indeed for the first part one chooses a potential on the components modulo constants, and for the second one can freely specify the values off a spanning forest and then solve towards its roots. Thus \(\dim C_R=k_R-1\). For \(j\notin R\) some vector in \(C_R\) is nonzero at \(j\) exactly when its endpoints lie in distinct components. For \(j\in R\) this occurs exactly when \(j\) is not a bridge of that subgraph. These are precisely the toggles merging circles. Write \(R^j=R\triangle\{j\}\).
+
+For a tree \(S\) write \(b_j(S)\) for its fundamental cut if \(j\in S\), and its fundamental cycle flow otherwise, with entry one at \(j\). Put \[
+       \lambda_j(S)=b_j(S)\cdot z .
+\] The other nonzero entries are at the edges exchangeable with \(j\), with coefficients \(1\) or \(-1\). In characteristic two this is exactly the form in \hyperref[note-tree-transport]{§337 (1) (\S\ref*{note-tree-transport})} for knots. All denominators below stay nonzero as polynomials in that characteristic.
+
+\textbf{Extension theorem.} For arbitrary values on trees, there is exactly one function on states satisfying \[
+       (c\cdot z) f_R=\sum_j c_j z_j f_{R^j}
+                      \qquad(c\in C_R).                            \tag{1}
+\] In the equations use constant vectors or their linear span. If \(D=R\triangle S\), define \[
+ p_R(S)=
+ \begin{cases}
+  \displaystyle\prod_{j\in D}\frac{z_j}{\lambda_j(S)}
+       &|D|=k_R-1,\\
+ 0    &\text{otherwise}.
+ \end{cases}
+ \qquad f_R=\sum_S p_R(S) f_S .                                   \tag{2}
+\] The formula works in both characteristics. In particular \(\sum_S p_R(S)=1\).
+
+For uniqueness take any fixed nonzero constant \(c\) when \(k_R>1\). The left coefficient is nonzero, and all terms on the right with nonzero coefficient have one fewer circle. The one-circle boundary values in (2) are immediate.
+
+Here is the existence argument. A sequence of \(|D|\) toggles reaching one circle needs \(|D|\ge k_R-1\). Equality means every toggle is a merge, in \textbf{every} ordering of these toggles. Equivalently \(D\) is a spanning tree of \(G_R\), since merging contracts the two vertices and identifies incident ends of the remaining edges. Equivalently again, \(D\) contains no pair exchangeable in \(S\). Indeed an exchangeable pair could be toggled first starting at \(S\) and return to a tree in two steps, contrary to equality. Conversely if there is no such pair, each \(b_j(S)\) for \(j\in D\) belongs to \(C_R\). For a removed edge every other edge of its cut is still absent, and for an added edge every other edge of its cycle is still present. These vectors restrict to the coordinate basis on \(D\), proving \(k_R-1\ge |D|\).
+
+Now in the equality case these same \(b_j\) form a basis of \(C_R\). Each \(c\) is \(\sum_{j\in D}c_j b_j(S)\). The only contributing terms on the right of (1) use \(j\in D\), with \[
+               z_j p_{R^j}(S)=\lambda_j(S)p_R(S).
+\] This proves (1) for each column. In the strict inequality case no merging neighbor can contribute since its distance from \(S\) is at least \(|D|-1>k_R-2\). Applying uniqueness to the constant function gives the row sum.
+
+\Needspace{90pt}\subsection{2. An integral character and its order limit}\label{cut-extension-an-integral-character-and-its-order-limit}
+
+For a knot put \(\sigma_j(S)=[j\in S\triangle F]\) and keep \(i_S,a_S,\delta_S\) of \hyperref[note-tree-transport]{§337 (5) (\S\ref*{note-tree-transport})}. Let \(\mathcal I(S)\) consist of all sets \(D\) containing no exchangeable pair at \(S\). There is a rational splitting of the \textbf{integer} Jones polynomial \[
+ \begin{split}
+  V_K(t)&=\sum_S J_S(t,z),\\
+  J_S(t,z)&=(-1)^{i_S}t^{a_S}
+       \sum_{D\in\mathcal I(S)}
+         \prod_{j\in D}
+          \frac{-(1+t^{(-1)^{\sigma_j(S)}})z_j}{\lambda_j(S)} .
+ \end{split}                                                       \tag{3}
+\] In fact the ordinary reduced state term at \(R\) is \((-1)^{i_R}t^{(n+i_R-2|\nu|)/2}(t^{1/2}+t^{-1/2})^{k_R-1}\), using the number \(n\) of crossings, negative bits \(\nu\) and \(i_R=|R\triangle F|-|\nu|\). Distribute it using (2). Each contributing toggle from \(S\) increases the circle count by one and changes \(i\) by \((-1)^{\sigma_j(S)}\). This gives (3). The independence condition uses both colors of the fundamental exchange graph. The formula does not assert positivity of its rational summands.
+
+Give the edges the order \(1,\ldots,n\). Take leading residues successively at \(z_n=0,z_{n-1}=0,\ldots,z_1=0\). The residue of \(z_j/\lambda_j(S)\) is one if \(j\) is active, zero otherwise. Indeed factor the variable of the earliest edge in the support, using its exponent as the leading monomial in this hierarchy. The coefficient on \(j\) itself is one. Active edges contain no exchangeable pair. Consequently each row of (2) reduces to one coordinate, the tree \(S\) with \(R\triangle S\) contained in its active set. For uniqueness one can take the row sum in characteristic zero, since all the summands reduce to zero or one. Thus (3) reduces to the activity contribution of \hyperref[note-tree-transport]{§337 (22)--(23) (\S\ref*{note-tree-transport})}, with its sign. This argument also recovers the partition of subsets into activity intervals.
+
+\Needspace{90pt}\subsection{3. A symmetric comparison in characteristic two}\label{cut-extension-a-symmetric-comparison-in-characteristic-two}
+
+From here work in characteristic two. In this field \(C_R\) is the cut space of \(G_R\). To see the inclusion for the first summand color each circle by the potential on its black component. For the second, use potentials on the white components, the components of the dual spanning subgraph on the complementary edges. Plane dual cuts are binary flows on the black graph. More explicitly, around a black vertex the successive white potential differences telescope. These dual cuts give all flows on \(R\) by the dimension \(|R|-v+c\) of that cycle space, since the white components are the faces of the spanning subgraph. The dimensions on the two sides are \(k_R-1\).
+
+For each smoothing give each circle one of two colors, fixing the color on the marked arc. Use the ordinary dot product on this basis of colored smoothings. A coloring of the original arcs occurring in this way admits both smoothings at a monochromatic crossing, and just one elsewhere. Thus it gives an ordinary cube of choices with free directions the monochromatic crossings. On this cube set \[
+            d=\sum_{j\ {\rm free}} z_j(1+\operatorname{flip}_j).   \tag{4}
+\] It is symmetric and squares to zero. If \(j\) is free, the projector onto the bit one at \(j\) alone has commutator with \(d\) equal to \(z_j\operatorname{flip}_j\). Composing that projector with \(z_j^{-1}\operatorname{flip}_j\) therefore gives a contraction. Only isolated colors survive.
+
+An isolated coloring is an orientation up to simultaneous reversal. Color an oriented arc by whether black lies on its left. Opposite arms at a crossing have opposite colors, and like adjacent colors are joined by the oriented smoothing. Conversely the two adjacent pairs of opposite colors at every crossing force an orientation by this rule. The fixed color at the mark selects one of the two global choices. In particular a connected projection of a \(c\)-component link has \(2^{c-1}\) such points. A fixed isolated smoothing word determines its coloring since adjacent circles in its connected state graph must have opposite colors.
+
+Write \(j(f)\) for the vector constant on the colorings of each resolution, with value \(f_R\). At that resolution the value of \(d j(f)\) is the sum of \(z_e(f_R+f_{R^e})\) over the edges outside the cut of the coloring. All cuts occur since a global color change leaves a cut unchanged. Therefore \[
+    d j(f)\text{ is constant on each resolution}
+          \quad\Longleftrightarrow\quad f\text{ satisfies (1)} .
+\] Define \(I\) from tree columns to the colored space by \(I x=j(p x)\) using (2). It follows from \(d^2=0\) that its image is a subcomplex. It is isometric, since \(2^{k_R-1}\) is even off the trees and on a tree the unique row is the corresponding coordinate.
+
+In these coordinates one has precisely \[
+       d I= I\mathscr L,\qquad I^t d=\mathscr L I^t,\qquad
+                I^t I=1 .                                         \tag{5}
+\] For the first equality evaluate on a tree \(S\). Every edge there is free. On its neighbor \(S^j\) the contributing trees are \(S\) and the trees reached by exchanging \(j\) with a partner \(l\). The denominators for that neighbor are all the sum over its two-circle cut, namely \(\lambda_j(S)\). Thus an exchange gets the two terms \(z_jz_l(1/\lambda_j(S)+1/\lambda_l(S))\), as in \hyperref[note-shadow-width]{§338 (1) (\S\ref*{note-shadow-width})}. The row sum vanishes by extension of constants. This proves the equality, including the diagonal. Symmetry gives the second. The derivation works for links even when some conductances vanish.
+
+\textbf{Homology.} We include a proof that (5) induces an isomorphism. View colored vectors on a resolution as functions of its free circle colors represented by square-free polynomials, with the marked variable zero. The differential raises this polynomial degree by at most one. Its diagonal at a crossing is multiplication by \(z_e(1+x_C+x_{C'})\) on the incident circles. A merge substitutes the common color, so it cannot raise degree. A split pulls back a function using either output and multiplies by the indicator that both colors agree. Thus in the part \(d_1\) raising degree by exactly one we have only the diagonal and terms increasing circle count. The part preserving circle count is exterior multiplication by \[
+                  \sum_e z_e(x_C+x_{C'}).
+\] It is nonzero as a linear form on every non-tree by connectivity and independence. Exterior multiplication by a nonzero letter is exact by contracting that letter in a basis beginning with it.
+
+In particular \(d_1^2=0\) by highest degree, and every \(d_1\) cycle of positive polynomial degree is a boundary. Clear its part of smallest circle count at each resolution by the exterior contraction, subtract the full \(d_1\) boundary and repeat at higher circle count. No degree-positive component occurs on a tree. For a \(d\) cycle of positive top degree the top is a \(d_1\) cycle. Subtract the corresponding \(d\) boundary to reduce the top degree. The remaining cycle is constant at each resolution and belongs to the image of \(I\) by (1). This proves surjectivity. The retraction in (5) proves injectivity.
+
+For \(U=\operatorname{im}\mathscr L\) the isolated point classes in \(U^\perp/U\) consequently have explicit representatives \[
+                        g_R=p_R^t .                                 \tag{6}
+\] These are orthonormal even before passing to the quotient. Indeed \(II^t\) sends any cycle to itself plus a boundary, and boundaries are orthogonal to cycles. The formula also gives \[
+       \mathscr L p_R^t=\sum_j z_j(p_R^t+p_{R^j}^t).
+\] Apply \(I^t\) to (4) on the all-zero coloring at \(R\). Thus the same extension giving the rational character in (3) intertwines a single uncolored cube matrix with the binary tree Laplacian. The uncolored cube by itself is contractible for \(n>0\). The cut equations are essential.
+
+\Needspace{90pt}\subsection{4. Deletion, contraction and the missing image vectors}\label{cut-extension-deletion-contraction-and-the-missing-image-vectors}
+
+Keep all variables except \(q=z_e\) generic. First suppose \(e\) is neither a loop nor a bridge. Both smoothing diagrams have connected shadows by the connectedness of the two black minors. Label the two sides by black membership \(0,1\). Denote their images by \(U_0,U_1\).
+
+On either side each isolated coloring gives colors on the four arms cut at \(e\). If these are not all equal the coloring yields a parent isolated point. Otherwise it gives an isolated point on either side, and the parent coloring has exactly one free direction \(e\). Call this common list \(P\). One can match the common points by equality of smoothing words off \(e\). Indeed the exterior projection with \(e\) cut out is connected. Each component uses an even number of ends, so if there are two, each uses two. Adjacent pairs would disconnect one smoothing, while opposite pairs would give disjoint connected plane graphs joining alternating points in a disc. Both are impossible. Thus on the exterior the marked color and the isolated smoothing word uniquely propagate the colors, by equality on the prescribed pairs at each crossing and inequality across them. Agreement of the words therefore imposes both pairings at \(e\) on the same four colors, forcing them all equal.
+
+To take the initial space at \(q=0\) intersect with regular vectors and reduce. Dimension is preserved. Indeed normalize basis columns by a maximal minor of least valuation. All entries are then regular by the minor ratios, and the identity submatrix shows that every regular vector has regular coefficients. Every coordinate basis of the initial space lifts to a coordinate basis over the original field.
+
+For a subset \(D\) of parent isolated points put \(U^D=U+\operatorname{span}\{g_R:R\in D\}\) and let \(D_b\) be the restrictions on side \(b\). Then \[
+     \operatorname{in}_{q} U^D
+       =(U_0^{D_0}\oplus U_1^{D_1})
+           +\operatorname{span}\{g_{R,0}+g_{R,1}: R\in P\}.          \tag{7}
+\] Each child vector is supported on its side. The ordinary matrix specialization of \(\mathscr L\) gives the direct sum, since the denominators in a swap involving \(e\) also involve the other exchanged edge. All other fundamental supports with \(e\) removed are the supports in the minor. Likewise (2) specializes to the row on its own side. A term on the opposite side carries \(q/\lambda_e\) with another variable in the denominator, since \(e\) has a partner. For the extra image vectors project the differential of one end of the one-dimensional cube at a common coloring by \(I^t\). Divide by \(q\) in the parent image, then specialize. This gives exactly the displayed sum of two child point projections. We have containment and the dimensions agree by (5)--(6), since the children together have \(2|P|\) more isolated points than the parent.
+
+A loop or bridge has only one tree branch. Deleting a loop or contracting a bridge preserves all other exchange supports and the Laplacian is unchanged. Here \(\lambda_e=z_e\) and the optional extra factor in (2) is one.
+
+\Needspace{90pt}\subsection{5. The pairs visible in a fixed order}\label{cut-extension-the-pairs-visible-in-a-fixed-order}
+
+Split by the last edge. Recursively pair in the two minors and keep their pairs. A loop or bridge uses the unique tree branch. In the edgeless case leave the single tree unmatched. Among the unmatched trees of the two branches pair those with identical earlier words \[
+       \beta_j(S)=[j\in S]\mathbin{\rm xor}[j\text{ active at }S].
+\] These earlier bits are just those of the minor, since prescribing the last bit preserves the exchanges at earlier edges with earlier partners.
+
+\textbf{Claim.} In the successive valuation of §2 the initial image is spanned by the disjoint sums \(e_S+e_T\) on the pairs \(\{S,T\}\). The unmatched trees are in bijection with isolated points by the word \(\beta\). In particular each pair differs in its word at just one bit. Every choice of one endpoint per pair is an actual basis of tree coordinates on \(U\).
+
+For the proof, an isolated smoothing has no loop in its state graph since its circles are properly two-colored. The tree selected by its row in §2 must have every active edge toggled. Any remaining active toggle would add a circle by §1, giving a loop. Thus its word is \(\beta(S)\). The words are distinct by the partition in §2.
+
+Induct from the single tree. At an ordinary last edge apply (7) with \(D\) empty, then take residues in the earlier variables. By (6) and §2 the common columns reduce to the sums of the corresponding unmatched coordinate vectors. These are independent modulo the two child images by induction, so the displayed list of generators still gives the whole initial space. The last edge is inactive on both branches. At a fixed tree bit the same induction uses the unchanged Laplacian. In all cases the reduced isolated point projections are orthogonal to the reduced image, hence lie on unmatched coordinates. Their number is exactly the number left over by (5). This proves the claim, the assertion on bases following by lifting.
+
+\Needspace{90pt}\subsection{6. Which cancellations cost width?}\label{cut-extension-which-cancellations-cost-width}
+
+Return to a knot. Write the number of trees as \(2m+1\), the unpaired tree as \(S_*\), and \(s_S=|S\cap F|\). Let \(A_S=A_F(S)\) in \hyperref[note-tree-transport]{§337 (22) (\S\ref*{note-tree-transport})}. The height label on an activity interval is \[
+      I_S=A_S-\delta_*-s_S=|\beta(S)\triangle F|-|\nu|.
+\] Here a word is identified with its support. Thus \(I_{S_*}=0\) by the oriented smoothing, and each pair has a direction \(S\to T\) increasing \(I\) by one. Its integer jump \(r_{ST}\) satisfies \[
+        r_{ST}=A_T-A_S=1+s_T-s_S.
+\] These pairs need not be differential entries. Their directions use the words, even when the trees are far apart.
+
+Use the two coordinate bases selecting the lower score and the higher score of each pair. Write \(p,q\) for their scores, \(C_F\) for the score sum on all trees, and put \[
+       D_\pi=m-\sum_{S\to T}|s_T-s_S|
+             =\sum_{S\to T}(1-|r_{ST}-1|).
+\] Then \(q-p=m-D_\pi\) and \(p+q=C_F-s_{S_*}\). By \hyperref[note-shadow-width]{§338 (11)--(12) (\S\ref*{note-shadow-width})}, using the true minimum at most \(p\) and the true maximum at least \(q\), \[
+       2\ell_+\le D_\pi+A_{S_*},\qquad
+       2\ell_-\le D_\pi-A_{S_*}.
+\] Consequently if \(V=1\) and the knot is nontrivial then for \textbf{every} order \(\pi\), by \hyperref[note-plane-defect]{§339 (1) (\S\ref*{note-plane-defect})}, \[
+      \boxed{\quad D_\pi\ge6+|A_{S_*}|.\quad}                     \tag{8}
+\]
+
+The Jones equality itself is the following signed flow equation at each cut \(k\in\mathbb Z\). Write \([a,b)_k\) for \(1_{a\le k}-1_{b\le k}\) with either order of the endpoints. By (3) in the order limit, \[
+      \sum_{S\to T}(-1)^{I_S}[A_S,A_T)_k
+                            =[0,A_{S_*})_k.                        \tag{9}
+\] Indeed first differences recover every coefficient and the functions vanish sufficiently far to the left. The only positive terms on the left of the bound (8) are the jumps \(r=1\), each worth one. A jump of zero cancels its Jones pair exactly and contributes nothing to (8). A jump of two also contributes nothing to (8), although it crosses two cuts. Larger jumps cost \(r-2\) and negative jumps cost \(-r\).
+
+More locally, let \(P_e(k),P_o(k)\) count \textbf{positive} jumps beginning at \(k\) of even and odd source height. Let \(N_i\) be total absolute length of negative jumps of parity \(i\), and \(C_i\) the sum of \(r-1\) over positive jumps of parity \(i\). Summing (9) over cuts and using \(1-|r-1|=r-2(r-1)_+\) gives \[
+ \begin{aligned}
+ \sum_k P_e(k)&\ge \ell_++N_e+C_o,\\
+ \sum_k P_o(k)&\ge \ell_-+N_o+C_e .
+ \end{aligned}                                                     \tag{10}
+\] In fact the first moment equality used here holds for all knots. Equations (9) and (10) retain different information. For example three copies of a jump of one in each parity on the same cut and a survivor at zero satisfy (9) and the numerical requirements of (10) with both lengths three. These abstract jumps are not claimed to come from any diagram.
+
+\Needspace{90pt}\subsection{7. Choosing the branches separately}\label{cut-extension-choosing-the-branches-separately}
+
+There is an adaptive way to get bases even when no single hierarchy of variables realizes the choices. Start at \(U\) with \(D\) empty. At each ordinary edge choose a preferred side, say zero, and pass \(D_0\cup P\) to that child and \(D_1\) to the other. Each child can choose its next ordinary edge independently. At a node with no ordinary edges there is a single tree, zero image and one isolated point by (5). Select that leaf if its point has been passed to it. The selected leaves form a basis for \(U^D\) at each node. Indeed in (7) put all the common columns on the preferred side with their other components still attached. The two chosen row minors give a block triangular minor with the two child determinants on its diagonal. This lifts to a basis. Splitting the common list between different preferred sides could give two nonzero off-diagonal blocks. The same proof would then fail.
+
+An order pairing gives a lower bound on the rank on any subset \(B\) by the number of pairs it meets. The adaptive construction gives another bound by the number of selected leaves in \(B\). Write \(c(B)\) for any such bound and \(b=\max_S s_S\). The maximum \(M_F\) and minimum \(L_F\) of basis scores satisfy \[
+   M_F\ge\sum_{j=1}^b c(\{s\ge j\}),\qquad
+   L_F\le mb-\sum_{j=1}^b c(\{s<j\}).
+\] Indeed greedy selection beginning at the high end attains the actual rank on each upper set, and likewise from the low end on lower sets. Thus even incompatible certificates chosen independently for every threshold can be combined.
+
+\Needspace{90pt}\subsection{8. Comparison with score-pure vectors}\label{cut-extension-comparison-with-score-pure-vectors}
+
+There is an intrinsic lower bound on the number of jumps of one required in each level. Inside \(U\) take \(P_s\) to consist of vectors supported in score \(s\) alone and put \(k_s=\dim P_s\). From §5 its initial space lies in the span of the paired sums with both endpoints of score \(s\). Hence there must be at least \(k_s\) such pairs in every order.
+
+For clarity, \(\sum_s k_s\) can exceed the torsion length. Take a basis of \(U\) simultaneously adapted to the two filtrations by upper and lower sets of scores. For each interval \([p,q]\) use lifts of a basis of the space supported there modulo the sum of the spaces supported on \([p+1,q]\) and \([p,q-1]\). Induction on the interval length proves that the lifts belonging to any subinterval, taken together, give a basis on the whole interval. The intersection in the induction is precisely the space on the overlap. Each column of \(\mathscr L\) lies on at most three consecutive levels, so only lengths \(0,1,2\) occur, counting length as \(q-p\). Let \(n_i\) count the intervals of length \(i\). The first nonzero level projections at each common start are independent by adaptedness. The same holds for the last projections. Thus the least basis score is the sum of starts and the greatest is the sum of ends. Using \hyperref[note-shadow-width]{§338 (7) (\S\ref*{note-shadow-width})} gives \[
+             \sum_s k_s=n_0=\ell+n_2 .
+\]
+
+This sharpens \hyperref[note-plane-defect]{§339 (11) (\S\ref*{note-plane-defect})}. For a fixed histogram of basis cardinalities at \textbf{all} scores, the sum of the corresponding maximal minors \(\det Y_I\) over bases containing a marking \(D\) is zero whenever restriction to \(D\) is noninjective on even one \(P_s\). Indeed choose \(0\ne x=Yv\in P_s\) vanishing at \(D\). In the determinant there set the argument at tree \(T\) to \(\xi_{s_T}(1+u_T)\) with independent \(\xi_s\), taking \(u_T=0\) off \(D\). The matrix has left null vector \(v^t\) by \(x^tY=0\). Read the coefficient of the specified histogram times all the marked variables and use injectivity of squaring. This works even if the choices at all other levels are fixed, by inclusion and exclusion. In particular every nonempty histogram has at least \(2^{\ell+n_2}\) bases by the same binary splitting proof as in §339.
+
+The outstanding question is how to use the actual cut extensions (2) to force a violation of the required multiplicities or of (8) under (9). The ordering procedure yields bases without claiming that every basis arises this way. The two characteristic computations share the extension, but only one uses a square-zero operator.
+
+The Lean file \texttt{CutExtension.lean} verifies algebraic steps of the signed cut recurrence, the projection and point pairing given the comparison inputs, and the score and interval arithmetic. The graph interpretation, homology comparison, specialization and matching remain paper arguments. Internal checks only.

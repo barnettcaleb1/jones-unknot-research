@@ -1,0 +1,161 @@
+\papersection{Recovering a tangle from crossing changes of the same knot}{Recovering a tangle from crossing changes of the same knot}{crossing-rows}
+Cutting a knot at a bridge sphere leaves a vector. Its Jones polynomial gives one row of that vector. We identify a basis of additional rows measured by making \textbf{one crossing change} on the same knot, always at the same pair of labels. All the preparatory motions preserve the knot. The obstruction that remains can be stated using just positive real zeros of ordinary Jones polynomials.
+
+\Needspace{90pt}\subsection{1. The tests and what they detect}\label{crossing-rows-the-tests-and-what-they-detect}
+
+Use \(m\ge3\) bridges, with the notation of the \hyperref[note-half-turn]{half-turn argument (\S\ref*{note-half-turn})}. The input \(Y\) is a rational \(m\)-tangle with endpoint pairing \(w=(12)(34)\cdots(2m-1,2m)\). The closing system is \(b=(23)(45)\cdots(2m,1)\). Every knot presented with \(m\) bridges admits this labeling. First standardize the closing system, then follow the one alternating cycle of the two pairings. We can permute the closing cups and reverse individual cups by motions extending over them.
+
+Write \(K=b\cup Y\), and let \(v\) denote the bracket column of \(Y\) in the framing giving reduced pairing \(\ell(v)=V_K\), where \(\ell(x)=\langle b,x\rangle\). This means multiplying the diagram column by the writhe correction for this closure. Use \(t=A^{-4}\), \(d=-A^2-A^{-2}\) and positive crossing \(A I+A^{-1}e_i\). The number of noncrossing matchings is \(D=\binom{2m}{m}/(m+1)\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(H_j\) is the inverse square of the full twist on the consecutive triple starting at \(j\), \(1\le j\le 2m-2\). A word \(W\) uses these letters in arbitrary order, with the empty word allowed. Operators act on columns from the left.
+\item
+  For \(\epsilon=\pm1\) close \(\sigma_1^{-2\epsilon} W Y\) against \(b\) and denote the resulting knot by \(K_\epsilon(W)\). The site \(12\) can be replaced throughout by any one specified pair of \(w\).
+\end{itemize}
+
+Every \(H_j\) extends over both standard systems. The enclosing circle bounds on each side a disk meeting one strand just once, since the triple contains a complete pair and a further tip. Rotate a collar of that disk around the transverse strand. Hence deleting the final two crossings leaves a presentation of \(K\). Switching just one of them realizes the deletion by cancellation. We allow the resulting knot to equal \(K\).
+
+\textbf{Proposed recovery theorem.} There is a list \(\mathcal W_m\) of \(D-1\) words of length at most \(D-2\), depending only on \(m\) and the site, such that \[
+                    V_K,\qquad V_{K_+(W)}\quad(W\in\mathcal W_m)       \tag{1}
+\] determine the entire normalized column \(v\) by linear algebra. These are unframed knot polynomials. In particular, for a Jones-unit input, all the additional polynomials are one precisely when \(v=w\).
+
+\textbf{Proposed real-root criterion.} Suppose \(V_K=1\). Exactly one of the following happens.
+
+\begin{itemize}
+\tightlist
+\item
+  \(v=w\). All the indicated changes, for every word and either sign, give Jones polynomial one.
+\item
+  There are \(W\in\mathcal W_m\), a single triple \(j\) and a sign \(\epsilon\) such that \(K_\epsilon(W H_j^n)\) has a positive real Jones root \(t_n>1\) tending to one as \(n\) tends to infinity. This holds for every sufficiently large integer \(n\). The knots along this sequence have the same determinant and the same quadratic coefficient at one. For sufficiently large \(n\) their Gordian distance from \(K\) is exactly one.
+\end{itemize}
+
+This rules out intermediate behavior in the specified tests. In the second alternative there is also an interval immediately to the right of one on which the values for the two crossing signs diverge pointwise to opposite infinities. For the general behavior of coefficient blocks and root moduli under twisting see \href{https://arxiv.org/pdf/math/0404236\#page=9}{Champanerkar and Kofman, Theorems 2.5 and 3.1}. Here the question is whether a growing term must occur, with a real zero on a specified side and the knot before the crossing change held fixed.
+
+The second alternative occurs even on an unknot in a poorly chosen marking. Subsection 7 gives the example. The issue for detection is the \textbf{existence of a good marking}.
+
+\Needspace{90pt}\subsection{2. A crossing measurement with no unknown phases}\label{crossing-rows-a-crossing-measurement-with-no-unknown-phases}
+
+Use the projectors \[
+ Q=I-e_1/d,\qquad
+ P_j=I-\frac{d(e_j+e_{j+1})-e_je_{j+1}-e_{j+1}e_j}{d^2-1}.
+\] The second kills both turnbacks and is the identity modulo their images by the Temperley--Lieb relations. The positive full twist on a triple acts by \(A^6\) on that quotient and by \(A^{-6}\) on the two cup spaces, as in \hyperref[note-half-turn]{the half-turn calculation, subsection 8 (\S\ref*{note-half-turn})}. Orient \(K\). At the marked circle the directions alternate since both matchings join adjacent ends. Each positive triple full twist therefore contributes writhe \(-2\), with one coherent pair and two opposite pairs meeting twice each. Its inverse square has writhe four. The factor \(A^{-12}\) gives the normalized operator \[
+ H_j=I+(t^6-1)P_j,\qquad  H_j w=w,\qquad \ell H_j=\ell.             \tag{2}
+\] The last equality follows also by reflecting, since \(P_j\) kills \(b\). All the letters are pure, so no new orientations have to be chosen between them.
+
+The strands of the final pair run oppositely. Thus the writhe contribution of \(\sigma_1^{-2\epsilon}\) is \(2\epsilon\). Its eigenvalue on \(e_1/d\) before normalization is \((-A^{-3})^{-2\epsilon}\). The correction \(A^{-6\epsilon}\) changes this to one and the complementary eigenvalue to \(t^{2\epsilon}\). Consequently, with \(L=\ell Q\), \[
+             V_{K_\epsilon(W)}=V_K+(t^{2\epsilon}-1)LWv .           \tag{3}
+\] This derivation also works for an input with the indicated endpoint pairing and knotted strands. Rationality will enter through the norm and the geometric conclusion.
+
+\Needspace{90pt}\subsection{3. Why the rows span}\label{crossing-rows-why-the-rows-span}
+
+Here we give the spin argument from our earlier working calculation on binary colorings, including the irreducibility step. Only the projections are specialized. The twists in (2) would all specialize to the identity.
+
+At \(A=\mathrm i\), \(d=2\), identify the matching space with the invariant part of \(V^{\otimes 2m}\), \(V=\mathbb C^2\) with its usual unitary \(\mathrm{SU}(2)\) action. For this identification start with the opposite-color tensors of \hyperref[note-half-turn]{the half-turn argument, subsection 9 (\S\ref*{note-half-turn})}. Change the sign on the second color at alternate positions. Each pair now contributes an antisymmetric tensor up to sign, since a noncrossing pair has opposite parities. These tensors are independent by the triangular coloring test there. Their Gram matrix is twice the reduced pairing. The number of paths from zero back to zero in \(2m\) unit steps staying nonnegative is \(D\), by reflecting the initial segment through the first negative visit on bad paths. This gives equality of dimensions by the decomposition below. The turnback is twice the neighboring singlet projection, as follows by contraction of the two colors. Thus \(P_j\) projects onto the symmetric cube on its three positions.
+
+Write \(V_a=\operatorname{Sym}^a V\) and \[
+       V^{\otimes n}=\bigoplus_a V_a\otimes M_{n,a},\qquad
+       M_{n,a}=M_{n-1,a-1}\oplus M_{n-1,a+1}.
+\] Here absent labels are dropped. The recursion is the Clebsch--Gordan rule with one factor \(V\), by multiplication of binary forms and insertion of the antisymmetric pair. The irreducible \(V_a\) has the weights \(a,a-2,\ldots,-a\) each once, and the adjacent weight operators connect them. Use orthonormal copies throughout. The projection algebra acts on the multiplicities. Call the orthogonal complement of the common kernel on each multiplicity its active space.
+
+\textbf{Spin lemma.} At \(n\ge5\) all active spaces are nonzero irreducible modules for the algebra of the consecutive triple projections. They are pairwise inequivalent. For even \(n\ge4\) the common kernel on the invariant tensors is the span of the two alternating matchings.
+
+For the kernel in the full tensor power use \([ij]\) for a singlet. At even \(n\) the two patterns are \[
+       [12][34]\cdots[n-1,n],\qquad
+       X_1[23][45]\cdots[n-2,n-1]Y_n
+\] with arbitrary end spins. At odd \(n\) take the two alternating patterns leaving a single free end. At three positions these are disjoint two-dimensional spaces killed by symmetrization, giving its entire kernel. To pass to the next position, first append a free spin to the two old spaces. One pattern already has a singlet within the last triple. In the other, the first site in the last triple is paired to its left neighbor. Contracting against this neighbor supplies either first spin. Symmetrization therefore forces the final two positions to be antisymmetric, by injectivity of multiplication by a nonzero linear form on binary quadratics. This works coefficient by coefficient in the unused spins. The two old spaces had zero intersection and still do after tensoring with \(V\). This proves the description by induction. Taking invariants on the two free ends at even \(n\) gives the shifted matching.
+
+For irreducibility start at \(n=4\). The active labels are two and four. At four both operators are identity on a line. At two they project onto the distinct nonorthogonal lines of \[
+                  3e_4-e_1-e_2-e_3,\qquad 3e_1-e_2-e_3-e_4
+\] in the highest weight space, where \(e_i\) has one down spin at \(i\). The normalized inner product is \(-1/3\). Thus the plane is irreducible. This calculation on any four successive positions gives \[
+                       P_{i+1}P_iP_{i+1}\ \ge\ P_{i+1}/9.           \tag{4}
+\]
+
+Restrict a new multiplicity to the old projections. There is at least one old active space, and at most two, mutually inequivalent and each occurring once. When both occur we show that the last projection connects them. In an orthogonal decomposition into irreducibles for all the projections, this places all the old active summands in one piece. Every other piece is in the old kernel. If the final projection has nonzero range there, this gives a nonzero vector in that range killed by its predecessor, impossible by (4). The old active summands also distinguish the new active modules. At five sites their sets of labels are \(\{2\},\{2,4\},\{4\}\) for final labels \(1,3,5\). Thereafter every old label occurs actively and the sets of available neighbors distinguish the final labels.
+
+To see the connection for final label \(a\), choose a path reaching \(a\) at step \(n-2\) with its first three steps up. Write \(l\) for the label at \(n-3\) and require \(l+a\ge3\). At \(n=5\) the case of two old active spaces has \(a=3,l=2\). At \(n\ge6\), \(1\le a\le n-2\) and \(|a-3|\le n-5\) with the required parity. Take the extra ups first and then the downs, so for \(a=1\) the last step is down from two. Append the two paths returning to \(a\) via \(a\pm1\). Both are in old active spaces because their first three spins are symmetric.
+
+With this prefix to \(l\) fixed the new projection has rank one on the paths of three steps to \(a\). Indeed \(V_l\otimes V_3\) contains \(V_a\) once for \(|l-a|=1,\ l+a\ge3\), by multiplying the weight characters. The image line has all path coefficients nonzero. The adjacent singlet projections kill it. On two steps returning to \(k>0\) the singlet projection has rank one, with both diagonal entries nonzero. They are \(k/(2(k+1))\) and \((k+2)/(2(k+1))\), since in the inserted unit singlet the first spin has reduced density \(I/2\). Averaging over the incoming \(V_k\) gives the two dimension fractions of \(V_k\otimes V\). Thus if either coefficient vanishes the other does. The three-step paths with the given endpoints are connected by these exchanges, by moving each up step as far left as possible. This proves the nonvanishing and supplies the connecting matrix element.
+
+\textbf{Application to the rows.} At \(A=\mathrm i\) the row \(L\) is represented by \(b-e_1b/2\). Here \(e_1b\) is a third distinct matching since \(m\ge3\), so \(L\) has nonzero active part. We have \(Lw=0\), \(Lb=3\cdot2^{m-1}/4\) and \(\ell(w)=1\). Thus the two initial rows separate the common kernel. Projector words of positive length applied on the right of \(L\) give rows vanishing on that kernel. At least one is nonzero by orthogonality, and the spin lemma makes their span the entire active dual. For the row spaces through each length, one equality of consecutive spaces implies stabilization by right multiplication, since \(\ell P_j=0\). Starting with dimension two, full rank is therefore reached by length \(D-2\).
+
+A nonzero minor at this point is nonzero over \(\mathbb Q(A)\). Now use \(P_j=(H_j-I)/(t^6-1)\) over this field to obtain the same span using actual words of the same length bound. Choose a basis containing \(\ell\) and \(L\) and call the remaining words \(\mathcal W_m\). This proves (1) by (3). The list is an existence statement about a fixed vector space. No list of knots has been tested. The same specialization and the two known kernel vectors show that the common kernel over \(\mathbb Q(A)\) is exactly \(\operatorname{span}\{w,b\}\).
+
+\Needspace{90pt}\subsection{4. Where the ordinary value one enters}\label{crossing-rows-where-the-ordinary-value-one-enters}
+
+Suppose \(V_K=1\) and \(v\) belongs to this plane. Put \(Z=d^{m-1}\), so \(\ell(b)=Z\) and both tangles have squared norm \(Z\). This last assertion for \(v\) uses that a boundary braid acts by isometries and the writhe factor has norm one. Write \(v=a w+c b\) with \(a,c\) integral Laurent polynomials, since the two vectors belong to the matching basis. Now \[
+     a+Zc=1,\qquad
+     v=a(w-b/Z)+b/Z,\qquad (Z-1/Z)(a\bar a-1)=0 .
+\] The last identity follows by orthogonality. Thus \(a\) is a signed monomial. Moreover \(1-a\) is divisible by \(d^{m-1}\). At a simple zero of \(d\) this requires at least a double zero. A nonconstant monomial minus one has only simple zeros, and a nonzero constant has none. Therefore \(a=1\), \(c=0\). This is the step that fails for a general prescribed polynomial. With just value one at a root we cannot make this deduction either.
+
+\Needspace{90pt}\subsection{5. Amplifying one displacement while preserving the knot}\label{crossing-rows-amplifying-one-displacement-while-preserving-the-knot}
+
+Assume \(v\ne w\). By subsection 4 some \(P_jv\) is nonzero. Since \(\ell P_j=0\), the basis gives \(W\in\mathcal W_m\) with \(C=LW P_jv\ne0\). The idempotent formula gives the exact identity \[
+ V_{K_\epsilon(W H_j^n)}=
+  1+(t^{2\epsilon}-1)\big[LWv+(t^{6n}-1)C\big].                    \tag{5}
+\] Both \(LWv\) and \(C\) belong to \(\mathbb Q(t)\) by (3) and the difference of (5) at zero and one. They are regular at one by the projector formulas. At \(A=1\) the column is proportional to \(w\) by crossing changes, so \(P_jv\) vanishes there. Thus the varying term has order at least three at one. At \(t=-1\) the possible pole of \(Q\) is at most simple and \(P_j\) is regular there. The pair factor cancels that possible pole, and the factor \(t^{6n}-1\) still vanishes. This proves constancy of the indicated coefficient and determinant as \(n\) varies for each fixed sign.
+
+Choose the sign so that \(B(t)=(t^{2\epsilon}-1)C(t)\) is negative on a small open interval immediately to the right of one. There is such an interval since \(C\) is a nonzero real rational function. For any fixed \(t\) there, (5) is \(E(t)+B(t)(t^6)^n\) and tends to minus infinity. The other sign gives plus infinity. Since each knot polynomial is one at one, the intermediate value theorem gives a zero between one and \(t\) for every sufficiently large \(n\). Taking the least such zero proves convergence to one. Each of these neighbors differs from \(K\) by its polynomial and returns to it by one crossing change.
+
+The possible absence of a growing term in (5) for \textbf{all} words and triples is a linear issue. Its equivalence to membership in the common kernel applies to arbitrary inputs as well. Equation (5) then has \(V_K\) in place of the initial one. Identifying the column within the kernel uses the additional hypotheses in subsection 4.
+
+\Needspace{90pt}\subsection{6. A rank gap using just one triple}\label{crossing-rows-a-rank-gap-using-just-one-triple}
+
+There is a way to ask for substantially less than recovery of the whole column. Keep a single triple \(j\). Let \(S\) range over words of length at most \(D-3\) and let \(W\) range over \(\mathcal W_m\). Form the rectangular matrix \[
+    M_j(W,S)=V_{K_+(W S H_j)}-V_{K_+(W S)}.                         \tag{6}
+\] All the knots used in it are obtained by single crossing changes on the same \(K\). The rank over \(\mathbb Q(t)\) satisfies \[
+ \operatorname{rank} M_j=
+ \begin{cases}
+ 0 & P_jv=0,\\
+ D-2 & P_jv\ne0 .
+ \end{cases}                                                       \tag{7}
+\] In particular even \textbf{one missing dimension} suffices to force invariance under the specified triple twist.
+
+Indeed, after division by \((t^2-1)(t^6-1)\) the entries are \(LW S P_jv\). Work over \(\mathbb Q(A)\), which does not change rank. The span of \(w,b\) has nondegenerate Gram matrix. Its orthogonal complement has dimension \(D-2\) and contains \(P_jv\). It is preserved by the letters, and the rows \(LW\) are injective together on it since \(\ell\) vanishes there. If \(P_jv\) is nonzero, divide out its common order at \(A=\mathrm i\). Its first nonzero vector there belongs to the specialized orthogonal complement, by the two linear orthogonality equations regular at that point. By the spin lemma, applying projector words to this nonzero vector spans that whole complement. Length \(D-3\) suffices by dimension growth starting at one. Lift a nonzero minor before replacing projector words by linear combinations of twist words, just as in subsection 3. This proves (7) even when the original vector specializes to zero in the test.
+
+For the same fixed triple, \(M_j=0\) if and only if the test families \(K_\epsilon(W H_j^n)\), for the listed \(W\) and both signs, have no real zeros in some common interval \((1,1+\eta)\). Indeed if \(P_jv=0\) these are finitely many polynomials independent of \(n\), each one at one. Otherwise the growing term in subsection 5 occurs for that very \(j\). This proof of (7) and the fixed-triple equivalence uses no assumption that \(V_K=1\).
+
+\Needspace{90pt}\subsection{7. A necessary control on the unknot}\label{crossing-rows-a-necessary-control-on-the-unknot}
+
+Take three bridges, choose the site \(56\) and put \(Y=\sigma_2^{-2}w\). Its closure is an unknot since \(23\) is a pair of \(b\). We have \(v=t^2w+(1-t^2)p/d\) with \(p=(14)(23)(56)\). Use the empty \(W\) and the triple \(345\). Here \(Q=I-e_5/d\), \(Qv=0\) and \(e_5 b=p\). Thus \[
+        C=-\frac{1-t^2}{d^2}\langle p,P_3p\rangle
+          =\frac{(t^2-1)(d^2-2)}{d^2}.
+\] Indeed the three points run through to the other three. Closing the identity gives \(d^2\), each single turnback gives \(d\), and either product of two different neighboring turnbacks gives one. Substitution in \(P_3\) gives \(d^2-2\). With the sign giving \(\sigma_5^2\) the result is \[
+       1+(2-t-t^{-1})(t+t^{-1})(t^{6n}-1).                          \tag{8}
+\] The last product is negative for \(t>1\) and \(n>0\). These knots of unknotting number one have determinant one and zero quadratic Jones coefficient at one. In contrast, changing the original marking by \(\sigma_2^2\) restores \(w\), and then every crossing test gives the unknot. Consequently no uniform root-free neighborhood across \textbf{all} markings follows even from geometric triviality.
+
+\Needspace{90pt}\subsection{8. The remaining geometric question}\label{crossing-rows-the-remaining-geometric-question}
+
+\textbf{Equivalence for the full conjecture.} The following two assertions together are equivalent to Jones unknot detection.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Rational tangles with the same projective bracket are isotopic relative to the marked boundary for every \(m\ge3\).
+\item
+  For every \(K\) with \(V_K=1\) in bridge position as above, some change of marking extending over \(b\) and retaining the endpoint matching \(w\) gives \textbf{one} consecutive triple \(j\) with \(\operatorname{rank} M_j<D-2\).
+\end{enumerate}
+
+By subsection 6 the second assertion can equally ask for a common interval without real zeros just above one for that triple. For necessity, a collision of different marked tangles may be standardized to a collision with \(w\) by a common boundary motion. \hyperref[note-cup-covers]{The closing-arc argument, subsections 1 and 2 (\S\ref*{note-cup-covers})} gives a nontrivial knot with Jones polynomial one. For the second assertion apply uniqueness of the bridge position of the unknot by \href{https://arxiv.org/pdf/1006.1026v1\#page=2}{Otal's theorem as recorded by Ozawa after Theorem 1.2}. An interchange of the balls in the reference splitting can be corrected by reflection in the bridge sphere and a rotation by one place. Reflection in the equatorial plane in both balls also preserves both reference systems, so one can arrange the common marking to preserve orientation. The resulting change extends over \(b\) and takes the actual \(Y\) to \(w\). All the tests then give unknots.
+
+Conversely choose a counterexample of minimum bridge number. At most two bridges are excluded by determinant one and the two-bridge classification as in \hyperref[note-half-turn]{the half-turn argument (\S\ref*{note-half-turn})}. By (7) the specified triple has \(P_jv=0\). Therefore its full twist fixes the line of the tangle and the first assertion makes it preserve the actual marked tangle. It already preserves \(b\). Apply the cut-disk and descent arguments of subsection 9 there with the two systems interchanged and the triple rotated to the first three places. In detail, the circle on the input side bounds a disk meeting one strand once by the tube argument there. The disk on the closing side was given in subsection 2 above. Their union splits off a knot with at most two bridges, leaving a knot with at most \(m-1\) bridges. Both factors have unit Laurent polynomials by multiplication, hence Jones polynomial one by normalization at one. Both are unknots by minimality, a contradiction.
+
+Thus in the absence of collisions a least-bridge counterexample requires maximal rank for \textbf{every} triple in \textbf{every} such marking. In particular it requires real zeros approaching one among neighbors for each triple, while its own polynomial has no roots. The marking freedom is infinite. Once the marking is fixed, trying more twists can be replaced by testing \(P_jv\) directly. The rank statement suggests seeking an upper bound on the dimension of the functions of \(W\) in (6) from the topology of the original knot. We have no such bound below \(D-2\) from \(V_K=1\). An argument using only the two twist eigenvalues would apply to the control in subsection 7 as well.
+
+\textbf{Provenance and checks.} The three-spin calculation in subsection 3 adapts the internal argument for binary colorings. Its use here is to separate rows of ordinary knot closures related by a crossing change. The geometric setup is that of the half-turn and closing-arc arguments. The spin lemma, specialization and framing are paper arguments. The Lean companion verifies linear recovery from separation, selection of a varying row, accumulation of zeros from the sign and continuity inputs, and the power identity. The check of (8) at \(n=1\) by independent internal multiplication of the braid on the five planar matchings gives the coefficients \[
+               (1,-2,3,-2,1,0,-1,2,-2,2,-1)
+\] starting in degree \(-2\), as predicted. The checks were AI-assisted. There is no specialist review or claim of priority.
+
+\Needspace{90pt}\subsection{9. Why a natural finite choice cannot give the missing cut}\label{crossing-rows-why-a-natural-finite-choice-cannot-give-the-missing-cut}
+
+A restriction on subsection 8 comes from the symmetries of the \emph{standard} unknot. For a successful triple after changing the marking by \(g\), transport the image of its projector back to the original marked space. This gives \(g^{-1}\operatorname{im}P_j\). At \(v=w\) this subspace lies in \(E=\operatorname{span}(b,w)^\perp\). In fact \(g\) preserves the line of \(b\), \(P_j g w=0\) and the action is unitary for the reflected pairing.
+
+\textbf{Claim.} No rule on all such bridge presentations can select a nonempty finite collection of these successful subspaces equivariantly under changes of marking extending over \(b\) and retaining the matching \(w\). No assumption of continuity or polynomial dependence is required.
+
+Each selected space is nonzero and proper in \(E\). At the spin point there is an invariant tensor with the chosen triple symmetric, by pairing its spin with another triple and using singlets on the remaining even number of sites. There is also a matching killed by \(P_j\) outside the ground plane. Keep one adjacent cup of the triple. At least two different matchings contain it and just one of the two ground matchings does. These facts give the rank bounds over the rational function field as well, by a nonzero minor and the exact cup relation.
+
+Every \(H_i\) is an actual symmetry of both standard systems. It would permute the selected spaces at this input. For any one of them, say \(T\), some positive power of each \(H_i\) would preserve \(T\). Subtract the identity and divide by \(t^{6n}-1\) for that power \(n\). Thus every \(P_i\) preserves \(T\). But every nonzero vector in \(E\) generates \(E\) by projector words, by the leading-vector argument of subsection 6. This is impossible.
+
+The obstruction applies to an intrinsic finite choice, for instance a proposed finite set of cuts extracted naturally from a crossing-change cobordism. It leaves open a proof of existence via the entire collection, a rule using a chosen diagram to break symmetries, or an argument conditional on geometric nontriviality. At Euler characteristic level alone an exact triangle only adds the two classes with signs. The rank of its map disappears from that equality and cannot by itself give the needed factorization of (6). The Lean lemma for this subsection checks the implication from return under powers to projector invariance.

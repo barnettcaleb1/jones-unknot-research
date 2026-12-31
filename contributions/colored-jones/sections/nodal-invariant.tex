@@ -1,0 +1,83 @@
+\papersection{The nodal homology of a knot diagram}{The nodal homology of a knot diagram}{nodal-invariant}
+The total dimension in the comparison on a smooth elliptic curve is the determinant. The calculation at a node in \hyperref[note-elliptic-cusp]{§355 (\S\ref*{note-elliptic-cusp})} raises the possibility of a second knot invariant. We give a proof of invariance using only exact sequences on universal curves. This is a proposed homology theory for knots. We have no priority claim and make no inference here that it agrees with another knot homology.
+
+\textbf{Proposed theorem.} For a knot diagram \(D\) in the sphere use the light configuration space of \hyperref[note-elliptic-cusp]{§355, subsection 1 (\S\ref*{note-elliptic-cusp})}, with black graph vertices as labels, and write \(p\) for its map to the stack of stable one-pointed genus-one curves. Form \[
+ \mathscr H_D=(R p_* \mathcal L)\otimes\omega^{A}[C],\qquad
+ A=\frac{n+r+f-3v}{2},\qquad C=A-f+v.                               \tag{1}
+\] Here \(v\) is the count of negative crossings and \(f\) counts bands present at bit zero. The line \(\mathcal L\) is the product of the positive and negative coincidence lines of §353, including the convention for loops. Take the isomorphism class of this derived object, with the height filtration forgotten. Over either field of §355 it is an invariant of the knot. For a fixed split nodal cubic with origin define \(H_{\rm node}^j(K;k)\) to be the cohomology of the derived fiber of (1) in degree \(j\). Then \[
+ \begin{split}
+       E_2&=\widetilde{Kh}_{\rm odd}^{i,2a}(K;k)
+                   \quad\Longrightarrow\quad H_{\rm node}^{i-a}(K;k),\\
+ |V_K(-1)|&\le\dim_k H_{\rm node}(K;k)
+                                  \le\dim_k \widetilde{Kh}_{\rm odd}(K;k).
+ \end{split}                                                       \tag{2}
+\] The Euler characteristic is \(V_K(-1)\) with its sign. The ranks are unbounded among determinant-one knots. The unknot gives just one dimension in degree zero. In characteristic two we use the common reduction of even and odd Khovanov homology.
+
+The first statement in (2) specifies a spectral sequence on a diagram. We prove invariance of its limit as graded vector spaces. There is no assertion about its intermediate pages, preferred isomorphisms for moves, or functoriality for knot cobordisms.
+
+\Needspace{90pt}\subsection{1. The local identities}\label{nodal-invariant-the-local-identities}
+
+Write \(D_{PQ}\) for a coincidence of distinct \textbf{labels}, allowing the marked points to meet in the family. Write \(\mathcal O(D_{PP})=\omega^{-1}\), the restriction of the point divisor line to the origin. This notation for a loop denotes a line only. Tensor products will be written using sums of these symbols. All lines are pulled back silently along forgetful maps. Indeed forgetting other labels preserves the coincidence of a retained pair in both directions, and the Cartier pullback has multiplicity one by its generic value. For identifying labels the same rule follows by pulling back the difference map of §355, with a loop for a difference identically zero. The maps to the one-pointed base for different choices of root are canonically isomorphic as shown there. We may change the root before each elimination.
+
+Let \(\pi\) forget one label \(w\). This is the universal curve with the retained markings in its smooth locus. All its fibers have trivial dualizing line. On a polygon use logarithmic differentials with opposite residues on adjacent branches, nonvanishing as sections of the dualizing line. Relatively the dualizing line is \(\pi^*\omega\). Indeed evaluation from the Hodge line is an isomorphism on every fiber and \(R^1\pi_*\mathcal O=\omega^{-1}\) by §355. We use duality for these Gorenstein curves (\href{https://stacks.math.columbia.edu/tag/0E6N}{Stacks Project, §109.19}). For the line identities below one may simply pair direct images into \(R^1\pi_*\mathcal O\) by multiplication and check perfection by fiberwise Serre duality. Constant ranks in the stated degrees give base change by elimination in the perfect complexes as in §355.
+
+For a retained label \(P\), \[
+ R\pi_*\mathcal O(D_{wP})=\mathcal O,\qquad
+ R\pi_*\mathcal O(-D_{wP})=\omega^{-1}[-1].                         \tag{3}
+\] The negative line has no sections since every global function on the curve is constant. Duality and degree give (3), with generator the canonical section in the positive case.
+
+For \(P,Q\) distinct labels, with \(j\) the inclusion of their coincidence, we have \[
+ R\pi_*\mathcal O(D_{wP}-D_{wQ})=j_*\omega^{-1}[-1].                \tag{4}
+\] Use restriction from the positive line to the section \(w=Q\). After pushforward this is the canonical inclusion \(\mathcal O\to\mathcal O(D_{PQ})\) with cokernel \(j_*\omega^{-1}\) by the conormal calculation of §355.
+
+For three retained labels, now permitting repetitions, put \[
+ \mathcal N=\mathcal O(D_{wP}+D_{wQ}-D_{wR}),\qquad
+ \mathcal T=\mathcal O(D_{PQ}-D_{PR}-D_{QR}).
+\] The trivalent identities are \[
+        R\pi_*\mathcal N=\mathcal T\otimes\omega^{-1},\qquad
+        R\pi_*\mathcal N^{-1}=\mathcal T^{-1}[-1].                  \tag{5}
+\] The inverse has degree minus one and no section on a smooth fiber. On a polygon any section vanishes on each negative-degree component. The only possible positive component has degree one, and zero values propagate from the negative components across the degree-zero chains to both its ends. A section of degree one on its normalization with both values zero vanishes. This also covers identification of the two ends on an irreducible polygon, where the total degree is negative. Thus the first direct image in (5) is a line in degree zero, and duality gives the second once we compute it.
+
+If \(P=R\) as labels, cancel those factors and use (3) and the loop convention. Otherwise push the exact sequence restricting \(\mathcal N\) to \(w=Q\). The kernel before pushforward is \(\mathcal O(D_{wP}-D_{wR})\). Using (4) gives \[
+  0\to\pi_*\mathcal N\to\omega^{-1}\otimes\mathcal O(D_{PQ}-D_{QR})
+                   \to j_{PR*}\omega^{-1}\to0 .
+\] The kernel of the displayed surjection of a line onto a line on a Cartier divisor is its twist by the negative of that divisor. This proves (5), including when \(Q\) is a repeated label. The computation avoids extending an addition map to points on different components of a polygon.
+
+\Needspace{90pt}\subsection{2. The three moves}\label{nodal-invariant-the-three-moves}
+
+Transport a checkerboard coloring across each move by agreement outside its disk. We use the Reidemeister theorem in sphere diagrams, compare \href{https://arxiv.org/pdf/1510.03001\#page=13}{Kamada and Kamada, Theorem 4.2} in the orientable product case. Isotopies of a knot in the three-sphere can be made disjoint from two fixed points away from the end diagrams by general position, giving a movie in the thickened sphere.
+
+Call the sign of a Tait edge \(s=1\) for \(F\) and \(s=-1\) for \(G\). Locally this means that when the two black sectors are joined the smoothing has bit zero or one, respectively. Exchanging black and white negates this sign. We specify all changes so that the calculation does not depend on a choice of drawing convention.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{I.} Adding a curl gives a loop or a leaf. A loop multiplies the raw object by \(\omega^{-s}\). Here including the band gives the two-circle smoothing locally. This is the oriented smoothing, so \(v\) increases by \([s=-1]\). Hence \(A\) increases by \(s\) and \(C\) is unchanged. For a leaf, absence of the band gives the two-circle smoothing, so \(v\) increases by \([s=1]\). Both \(A,C\) increase by \([s=-1]\), precisely canceling (3).
+\item
+  \textbf{II.} Inserting the bigon gives opposite signs, since the same strand passes over at both crossings with the bigon on opposite sides in crossing coordinates. With a white bigon the new black edges are parallel. Their lines cancel and \(A,C\) do not change. With a black bigon one old label splits into \(P,Q\) and a new degree-two vertex \(w\) joins them. The outer labels are distinct. Otherwise a path in the exterior black region would join the two ends of the central strip in the canceled picture. Closing the path through that strip would give a separating simple closed curve disjoint from the projection, with one of the two strands on each side. This contradicts connectedness of a knot projection. Thus (4) applies. On its diagonal the remaining lines are exactly the old lines. Both \(A,C\) increase by one because \(r\) increases by two, \(n\) by two, \(f,v\) each by one. The two normalizations cancel the twist and shift in (4).
+\item
+  \textbf{III.} On the star side let the three spokes from \(w\) to \(P,Q,R\) have signs \(s,s,-s\). Indeed, traveling around the triangular region, the sign records which of the incoming and outgoing sides passes over the other, with one common convention at all three corners. Equal signs would give a cyclic over-under order, impossible in this move. On the triangle side the crossing of each pair of strands changes the color of its sector facing the central triangle. Each spoke corresponds to the opposite triangle edge. Thus the signs on \(PQ,PR,QR\) are \(s,-s,-s\). Going from triangle to star increases \(r\) by one, \(f\) by \(s\), and leaves \(n,v\) unchanged. This increases \(A,C\) by \((1+s)/2,(1-s)/2\), respectively, precisely canceling (5).
+\end{itemize}
+
+All three comparisons use the projection formula for the lines carried by the rest of the diagram. This proves invariance under moves with transported colors.
+
+\Needspace{90pt}\subsection{3. Exchanging the colors}\label{nodal-invariant-exchanging-the-colors}
+
+For completeness we can realize an exchange by a loop of diagrams. View one short crossing-free arc as a longitude between two chosen poles of the sphere, with the rest in the slit sphere. Move this longitude all the way around the sphere, overpassing every strand in its interior. At the end restore the initial drawing. The moving arc can be kept above the rest in the thickened sphere and tapered to the two endpoints in small disks free of other strands. The following describes explicitly the projection changes.
+
+Outside those disks, perturb the angular coordinate on the rest of the diagram to have simple extrema, transverse crossings away from the extrema and distinct event angles. An extremum encountered by the longitude gives a second move, and passage over a crossing gives a third move. At a pole choose polar coordinates so that the fixed incident arc leaves with angle \(\theta_0+r'\) at small positive radius \(r'\), choosing the two limiting angles distinct. Use the opposite sign of \(r'\) if the slit convention requires it. When the longitude passes this limiting angle, a single intersection enters or leaves through the endpoint. Rounding the joining corner gives a first move. More explicitly, on a sufficiently small disk the arcs have at most one intersection besides their common endpoint. When present they enclose an empty curl with the moving branch over, removable by a first move. Off the event the rounding is a planar isotopy.
+
+A point off the diagram outside the polar disks, chosen away from the event longitudes, is crossed once by the moving arc. Its color changes exactly then, since transported colors agree across an event outside its small disk and switch on passing across one strand. Thus the two colors have been exchanged on returning to the same knot diagram. This proves the remaining independence in (1).
+
+\Needspace{90pt}\subsection{4. Homology and a local relation}\label{nodal-invariant-homology-and-a-local-relation}
+
+Formation of the normalized object commutes with derived restriction by §355. The shift in (1) turns \(C-\delta\) into \(-\delta\) and the twist turns the Hodge exponents into \(a\). This gives (2) by §355. Euler characteristic gives the lower bound and the spectral sequence gives the upper one. There are no labels except the root for the crossingless unknot. For the triangles of §355, subsection 5, the nodal rank is at least \(2(m^2-m)-1\) by the constructed sections and the Euler sum. Since the comparison on a smooth curve has rank one there, the new information persists even after forgetting the cube filtration.
+
+Here is one relation with local changes, keeping raw shifts. For a nonloop edge let \(A'\) be the cohomology at a fixed fiber for its deletion, \(C'\) that for its contraction. Keep the remaining labels and all coincidence lines. Use the raw graph formula even if a smoothing disconnects the diagram. Denote restriction by \(r':A'\to C'\) and the positive boundary by \(b':C'\to A'[1]\), choosing a frame of \(\omega\). The two edge sequences give total dimensions for negative and positive insertion, respectively, \[
+          \dim A'+\dim C'-2\operatorname{rank} r',\qquad
+          \dim A'+\dim C'-2\operatorname{rank} b' .
+\] Moreover \(r'b'r'=b'r'b'=0\). Indeed \(b'r'\) is multiplication by the pullback, under the difference coordinate of the edge, of the boundary of the unit principal part on the rooted cubic. This follows by tensoring the connecting morphism with the remaining line. Its restriction to the coincidence is zero since the coordinate is constant there. The first vanishing follows by restriction, the second by the projection formula for the boundary. Thus on the direct sum the sum of the two off-diagonal maps has cube zero.
+
+This does not assert an invariant of disconnected projections. The restriction calculation is for specified graphs. The comparison with smooth fibers is a reason to study the new homology, without assuming it detects the unknot. In particular a Jones unit could have algebraically canceling groups in distinct cohomological degrees.
+
+\textbf{Verification.} The companion NodalInvariant.lean checks cancellation of the twists and shifts in each move, the numerical lower bound, and the cubing identity given the two mixed vanishings. The geometric arguments and isotopies have only internal checks.

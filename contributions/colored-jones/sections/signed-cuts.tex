@@ -1,0 +1,210 @@
+\papersection{A missing cycle and a restriction on two diagonals}{A missing cycle and a restriction on two diagonals}{signed-cuts}
+The coefficient test in \hyperref[note-mixed-faces]{the preceding section (\S\ref*{note-mixed-faces})} suggested that the tight cycles might span whenever the coefficient cancels. This fails even for a plane knot diagram. More decisively, the normalization at Jones one requires a missing direction under the same forest hypotheses. We can identify it on the complex. A separate use of \textbf{all} the coefficients yields a restriction independent of the chosen diagram.
+
+\textbf{Proposed theorem.} Suppose \(V_K=1\) and reduced Khovanov homology over the field of two elements is supported on at most two consecutive diagonals \(\delta=q/2-i\), with \(i\) normalized cohomological height. Then \(\sigma(K)=0\). Up to mirror, there is one class at \((i,q)=(0,0)\). All other classes occur in pairs of dimensions one at \[
+                       (j,2j),\quad (j+1,2j),\qquad j>0 .            \tag{1}
+\] No \(j\) occurs twice in the list of pairs. In particular a diagram as in subsection 1, with a forest and signed minimum two, is impossible under these hypotheses. Neither an assumption on the number of crossings nor an assumption about torsion in integral Khovanov homology is needed.
+
+Subsections 1 to 3 describe how the question arose. The proof of the theorem in subsections 4 and 5 can be read independently of the graph computations. It uses the cube of \href{https://arxiv.org/html/2612.46750v1\#S3}{Cheng}, the commutator from \hyperref[note-reverse-pair]{the reverse saddle argument (\S\ref*{note-reverse-pair})} and the absolute grading in a comparison using \href{https://arxiv.org/pdf/1508.07650}{Daemi}. These dependencies merit independent checking. The vanishing of the signature in general remains open here.
+
+\Needspace{90pt}\subsection{1. What the first cancellation counts}\label{signed-cuts-what-the-first-cancellation-counts}
+
+Use the graph \(G\) and partition \(P,F\) of \hyperref[note-mixed-faces]{the mixed cycle argument (\S\ref*{note-mixed-faces})}. Assume throughout subsections 1 to 3 that the connected reduced knot diagram has \(n>0\) crossings, \(F\) is a forest of size \(m\) and the minimum signed length of a mixed cycle is two. Write \(R\) for the rank of \(G\), \(r=n-R\), \(Q=G/F\) and \(\bar Q\) for its simplification. Let \(a\) be the binary cycle rank of \(\bar Q\), \(W\) the span there of the tight cycles and \(d=\dim W\). The next coefficient relative to the leading one is \(S-a\), where \[
+          S=\sum_{T\subseteq P,\ s(T)>0,\ \rho(T)=s(T)+1}
+                      (-1)^{|T|-s(T)}.
+\] Here \(\rho(T)\) is the rank in \(Q\) and \(s(T)\) counts edges of \(F\) put on cycles in \(F\cup T\). The reduced homology at the first possible height in that quantum degree has dimension \(a-d\).
+
+\textbf{Cut description.} In the dual graph \(D=G^*\) retain the weights \(+1\) on \(P\) and \(-1\) on \(F\). A bond, meaning a minimal nonempty edge cut, is dual to a simple cycle. Every bond weighs at least two. The same holds for every nonempty cut by disjoint decomposition into bonds, obtained by removing a contained bond and iterating on the cut left by symmetric difference. Every cut of weight two is thus a bond. Either side is connected on the positive edges alone. Indeed if the side had two or more positive components then summing the cuts of those components would give at least four. The edges between components contribute nonpositively to this sum, so the original cut would also weigh at least four.
+
+For a partition \(\pi\) of the vertices of \(D\) into \(k\) nonempty parts let \(w(\pi)\) be the total weight across parts. For \(k\ge2\) it is at least \(k\) by summing the cuts of the individual parts. Call the partition tight if equality holds, so each part has cut weight two. Then \[
+               S=\sum_\pi (-1)^k,                                   \tag{2}
+\] over tight partitions with \(k\ge2\) and at least one negative edge across parts.
+
+To prove this take the components on \(P\setminus T\) in \(D\). By rank duality \(k=1+|T|-\rho(T)\). A negative edge crosses parts exactly when its primal edge lies on a cycle in \(F\cup T\), by the same formula on adding that dual edge. Let \(l\) count edges of \(T\) internal to parts. Then \[
+          |T|=w(\pi)+s(T)+l,\qquad \rho(T)-s(T)=1+w(\pi)-k+l.
+\] For \(s(T)>0\) equality to one on the right forces tightness and \(l=0\). Conversely each partition in (2) recovers \(T\) uniquely as the positive edges between parts, since each part is connected on positive edges. This proves (2).
+
+\textbf{The rest of the polynomial.} A related exact identity helps distinguish the two questions. Let \(z\) be an indeterminate, \(p=2-z-z^{-1}\). Sum over all partitions, now including \(k=1\). With \(Z\) as in (4) of \hyperref[note-mixed-faces]{the preceding section (\S\ref*{note-mixed-faces})}, \[
+ \Psi(z)=\sum_{\pi} z^{w(\pi)}\prod_{j=1}^{k-1}(p-j)
+           =(1-z)^r z^{-m} Z(-z).                                 \tag{3}
+\] Indeed first take the number of spin colors \(p\) independent of \(z\). Divide the sum over colorings by \(p\) and give each edge with unlike ends a factor \(z\) or \(z^{-1}\) according to its sign. Grouping by color classes gives the left side. Alternatively, factor out \(z^{n-2m}\) and expand in indicators of equal ends, as in the Fortuin and Kasteleyn expansion \href{https://arxiv.org/pdf/math/0503607\#page=4}{reviewed by Sokal, (2.10)}. The term for \(B\subseteq E\) is \[
+      z^{n-2m}p^{r-r_D(B)}
+            (z^{-1}-1)^{|B\cap P|}(z-1)^{|B\cap F|}.
+\] Here \(r_D\) is graphic rank in \(D\). Polynomiality gives the identity for formal \(p\). Substitute \(p=-(1-z)^2/z\) and use \(r-r_D(B)=|E\setminus B|-r_G(E\setminus B)\). The term with \(E\setminus B=T\cup S'\) gives exactly the summand on the right of (3).
+
+For \(V_K=1\) the lowest exponent and sign give \(r=3(\nu-m)\) and \(\nu-m\) even, where \(\nu\) counts negative oriented crossings. With that normalization the full condition reads \(\Psi(z)=(1-z)^r\). The coefficient of \(z\) in the partition sum can only see tight partitions. There is no general termwise positivity argument here. For instance for \(z>0\) the two-part terms have factor \(p-1<0\).
+
+\Needspace{90pt}\subsection{2. A knot diagram where the coefficient cancels}\label{signed-cuts-a-knot-diagram-where-the-coefficient-cancels}
+
+Construct \(D\) with a triangle on \(U,V,B\), a second triangle on \(U,V,A\) on the other side of \(UV\), and a third triangle on \(U,A,X\) outside the first two. Replace sides by thin parallel bundles. Use the following signed multiplicities, all with the indicated sign within a bundle. \[
+\begin{array}{c|rrrrrrr}
+ &UV&UB&BV&AV&UA&AX&UX\\ \hline
+ &-3&3&3&2&1&1&2
+\end{array}
+\] Use the medial diagram with checkerboard signs specified on \(G=D^*\). The graph and its dual have no loops or bridges. The positive edges of \(D\) connect it, so \(F\) is a forest in \(G\). The diagram has one component. Modulo two the surviving edges form a triangle with the path \(U,A,X\) attached. There are three spanning trees, an odd count. To recall the criterion, at the determinant specialization only one-circle states contribute. Their number modulo two is the parity of the spanning tree count. This parity is also the reduced bracket at \(A=1\) modulo two, since all powers of \(A\) become one modulo \(1-\zeta_8\) at a primitive eighth root. A link with more than one component has even value there. The signed tree sum gives determinant \(39\). In fact the signed Laplacian minor deleting \(U\) has determinant \[
+       \det\begin{pmatrix}
+       2&-3&-2&0\\-3&6&0&0\\-2&0&4&-1\\0&0&-1&3
+       \end{pmatrix}=-39 .
+\] In the one-circle sum exchanging a tree edge with an edge of opposite sign changes the phase by \(A^{\pm4}=-1\). This gives the signed sum up to an overall unit, explaining the determinant calculation.
+
+A nontrivial cut leaving \(U,V\) together costs at least three. When it separates them, the path through \(B\) pays exactly for the negative bundle. The remaining cost is two precisely when \(X\) stays with \(U\), with either choice for \(A\). Thus there are four tight cuts, all mixed. In particular the signed minimum is two. No partition with three or more parts is tight, since each part would have to separate \(U\) from \(V\). Hence \(S=4\).
+
+The positive subgraph of \(D\) is dual to \(Q\). It has no two-edge cut since that cut would have total signed weight at most two and equality would require no negative edge across it. Thus \(Q\) has no parallel edges and \(a=r=4\). Identify its cycle space with the cut space of the positive dual. Choosing the side missing \(U\) gives coordinates \(V,B,A,X\). The four vectors for the tight cycles are \(V,V+B,V+A,V+B+A\) in basis notation. Thus \(d=3\). This proves \(S=a>d\) on a knot diagram by construction. Neither its normalization nor its determinant passes the full unit test.
+
+\Needspace{90pt}\subsection{3. The parity class is a differential}\label{signed-cuts-the-parity-class-is-a-differential}
+
+\textbf{Proposed proposition.} Under the hypotheses of subsection 1 the bottom class \(v\) is sent by the first reduced Bar-Natan differential \(b\) to the parity of lengths of lifted cycles. If \(V_K=1\) then \[
+                b v\ne0,\qquad d<a=S,\qquad N Bv=bv ,              \tag{4}
+\] where \(N,B\) are the reverse pair operation and the third differential from \hyperref[note-reverse-pair]{the commutator calculation (\S\ref*{note-reverse-pair})}. The first inequality and the cycle description do not use Cheng's detection theorem.
+
+Choose binary colors \(\epsilon\) on the vertices of \(G\), changing across every edge of \(F\). For \(e=uw\) in \(P\) put \[
+                   \ell(e)=1+\epsilon(u)+\epsilon(w).
+\] Parallel edges of \(Q\) have the same pair of actual ends in \(G\). Otherwise one can join their ends along the two trees to give a mixed cycle with only two positive edges and at least one negative edge. Thus \(\ell\) descends to \(\bar Q\). Changing a tree's colors changes it by a coboundary. The sum around a cycle counts modulo two its edges and the lengths of the forest paths joining them. In particular \([\ell]\) annihilates \(W\). Its vanishing would allow further tree flips to make every edge of \(G\) change color, exactly bipartiteness.
+
+If \(G\) is bipartite, orient the black checkerboard disks alternately. These orientations extend across the half-twisted bands. The boundary orientation agrees up to reversal with the knot's, so the smoothing following disk boundaries at every crossing is Seifert's smoothing. This is the state with no bands. Its ones are exactly the \(m\) reversed edges, hence \(\nu=m\). But \(r>0\), and at Jones one \(r=3(\nu-m)\). This proves \([\ell]\ne0\) under the unit hypothesis.
+
+\textbf{Identification on the cube.} Work over the binary field with a parameter \(h\) of quantum degree \(-2\), modulo \(h^2\). Use \[
+ X^2=hX,\qquad \Delta 1=1\otimes X+X\otimes1+h(1\otimes1),
+ \qquad \Delta X=X\otimes X.
+\] Take the marked ideal generated by \(X\), with marked label in degree zero. This agrees with the marked quotient convention of \href{https://arxiv.org/html/2612.46750v1\#S2.SS1}{Cheng, subsection 2.1} by changing labels everywhere by \(\iota(X)=X+h\) and then sending the marked \(1\) to \(X\). Indeed \(\iota\) preserves the product and split, interchanges the marked quotients at zero and \(h\), and the latter quotient identifies with the ideal by multiplication by \(X\). The connecting operation \(b\) takes the coefficient of \(h\) in the differential of a lifted cycle. It has degree \((1,2)\).
+
+Project to positive subsets \(T\) of size at most one. This gives a quotient complex. At \(h=0\) this restriction detects the class in question in degree \((m+1,3m-R+2)\) before normalization. Indeed by \hyperref[note-mixed-faces]{the connecting map proof (\S\ref*{note-mixed-faces})} this group embeds into \(H^1(\bar Q;\mathbb F_2)\), and retaining just the singletons embeds that group into \(H^1(Q;\mathbb F_2)\) by repeating each edge value on its parallel class. A repeated cochain which is a coboundary already comes from a coboundary on the simple graph.
+
+Here is a projection over the parameter ring onto a two-column complex, reducing to the comparison used there. Put the mark on a vertex segment, and take \(\epsilon=0\) at that vertex. Only use the states where all negative edges are deleted, mapping the other states to zero. For \(T\) empty, apply \(\iota\) at the vertices with color one and multiply labels within each tree. For \(T=\{e\}\), first make the colors of its two ends equal by flipping one entire incident tree if necessary, choosing a tree missing the mark. The state already merges the two vertices of \(e\). Use their common color on this merged vertex and multiply within each component of \(F\cup\{e\}\). The target factors are indexed by those components. Use the same \((m,2m)\) shifts as in the comparison.
+
+Incoming negative arrows are killed. Such an arrow splits a circle at vertices of opposite colors, and \[
+                       \mu(1\otimes\iota)\Delta=0
+\] by the two split formulas, including on a marked factor. This uses that \(F\cup T\) is a forest. The induced horizontal map to the \(e\) column merges the incident tree factors, applying \(\iota\) first on the chosen factor if the ends originally differed. This follows from multiplicativity of \(\iota\), so the projection is a chain map. At \(h=0\) it is precisely multiplication along the deleted bridges.
+
+The bottom class becomes the tensor of \(X\) labels. Lift it by the same tensor in the two-column complex. Its image at \(e\) has all other labels unchanged and merged label \[
+        X\left(X+(\epsilon(u)+\epsilon(w))h\right)=h\ell(e)X .
+\] Naturality of the connecting map for the parameter, on complexes of free modules, proves \(bv=[\ell]\). Finally \(Nv=0\) by the bottom quantum bound. Apply \(BN+NB=b\) to obtain (4). Thus the required Euler cancellation leaves a specific nonzero class and requires a class of opposite height parity in that same quantum degree.
+
+\Needspace{90pt}\subsection{4. Three operations on two diagonals}\label{signed-cuts-three-operations-on-two-diagonals}
+
+We now dispense with the graph assumptions. Write \(a=q/2\) for the quantum index in this argument only. Work throughout with reduced binary Khovanov homology with unknot at \((i,a)=(0,0)\). For a finite spectral sequence one can pair dimensions on each page by the ranks of the differentials, keeping the remaining dimensions for the next page. Distinct spectral sequences can reuse the same dimensions.
+
+\textbf{Plane comparison.} For \(V_K=1\) the plane sequence pairs all dimensions but one by arrows \[
+                (\Delta i,\Delta a)=(j,j-1),\qquad j\ge2 .           \tag{5}
+\] The survivor has \(\delta=-\sigma(K)/2\) in the signature convention of \href{https://arxiv.org/pdf/1508.07650\#page=53}{Daemi, Lemma 3.1 and (72)}. We give the grading check since just the parity of this survivor would leave a gap.
+
+Apply \href{https://arxiv.org/pdf/1508.07650\#page=75}{Daemi, Theorems 2, 3 and 4.9} to \(L\), the mirror of \(K\). The second page is reduced odd Khovanov homology of \(K\) over a characteristic-two Novikov field, with the same dimensions as in the binary even theory. Subtract one from his odd quantum grading to normalize the unknot. Then \(\delta\) is the negative of his grading \(\delta_D\), which increases by one under the differential. This gives (5). Since the determinant is one, the unresolved cover has just one plane generator in plane degree zero by his subsection 1.4.
+
+For clarity follow the chain equivalences from the unresolved vertex \((2,\ldots,2)\) into the resolution cube as in \href{https://arxiv.org/pdf/1508.07650\#page=49}{Theorem 2.9 and Corollary 2.10}. For an image term ending at a complete resolution \(y\) the total decrease is \(s=2n-|y|\). Each of the \(n\) comparison steps resolves a new coordinate and can decrease others. In each component of the comparison the parameter dimension is the decrease minus one, including the double-cube term, by \href{https://arxiv.org/pdf/1508.07650\#page=61}{the construction of the maps, (65) and (66)}. The total parameter dimension is \(s-n\). The composite surface has Euler characteristic \(-s\) and Seifert-framed self-intersection \(2n_+(L)\). Indeed at the oriented resolution the negative crossings use oriented saddles and the positive crossings add the standard projective plane of square two to the reverse oriented saddle, as on \href{https://arxiv.org/pdf/1508.07650\#page=55}{pp.~55--56}. The oriented surface has square zero in these framings. Other complete resolutions give the same square by extending both to their coordinatewise minimum by the planar saddles of \href{https://arxiv.org/pdf/1508.07650\#page=65}{pp.~64--65}, of square zero.
+
+Summing (61) telescopes the signatures, with final unlink signature zero. Writing \(p\) for plane degree, the image therefore has \[
+ \begin{split}
+ p&=-s+n_+(L)+\sigma(L)+2(s-n)=-|y|+n_+(L)+\sigma(L),\\
+ \delta_D&=(-p-|y|+n_+(L))/2=-\sigma(L)/2 .
+ \end{split}
+\] The equivalence here is used on total homology. Its image has the asserted grading before passing to the associated graded. Thus \(\delta=-\sigma(K)/2\). The symmetrized Seifert matrix is even and unimodular since \(|V_K(-1)|=1\). Using characteristic vector zero in \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/vdb.pdf}{van der Blij's congruence}, the signature is divisible by eight. The survivor diagonal is therefore divisible by four. Only this divisibility will be used to exclude a nonzero diagonal.
+
+\textbf{Bar-Natan comparison.} The reduced deformation pairs all but one dimension by arrows \((1,j)\) in \((i,a)\) for \(j\ge1\). The survivor has \(i=0\). The first arrow is \(b\). For the unreduced filtered calculation see \href{https://arxiv.org/pdf/math/0411225}{Turner, Sections 2 and 3}. To see the reduction directly set \(h=1\) in the full polynomial deformation of subsection 3, before any truncation. The two marked ideals of the complementary idempotents \(X,1+X\) split the complex. The label switch interchanges them. Turner's Theorem 3.1 gives two generators in height zero for a knot, hence one in each summand. The filtration by quantum index gives the stated arrows, with the term linear in \(h\) giving the first one.
+
+\textbf{Third differential.} On the height sequence of \hyperref[note-reverse-pair]{the reverse saddle calculation (\S\ref*{note-reverse-pair})}, based on \href{https://arxiv.org/html/2612.46750v1\#S3}{Cheng, Lemma 3.1 and Proposition 3.2}, the possible arrows from reduced binary homology are \[
+               (\Delta i,\Delta a)=(2j+1,3j),\qquad j\ge1.         \tag{6}
+\] The first one is \(B\). Every survivor has \(2a-3i=0\). Indeed at parameter zero the total degree is \(p+2i\), with \(p\) the polynomial weight in that calculation. Then \(2a-3i=2n-2\nu-(p+2i)\). For the total homology filter instead by \(p-i\), retaining values above each threshold. The differential \(D\) preserves it and \(Q\) raises it by three. In each total degree this filtration is finite since height is bounded. The first calculation is the cochain Koszul complex on the polynomial variables \(c_j\), with differential \(\sum c_j E_j\). Tensoring the injective one-variable multiplication complexes over the ground field gives one class at all bits one and \(p=0\). Thus \(i=n-\nu\) there and the total homology has claimed degree. Filtering back by height gives (6), since the quantum shift at page \(s\) is \(3s-3\) and all quantum gradings are even.
+
+The crucial relation between the last two operations is \[
+                         bB=Bb.                                    \tag{7}
+\] It follows from \(b=BN+NB\) and \(B^2=0\). Mere existence of two matchings would give no such relation. We use the commutator calculation only, independently of the last detection step of Cheng's theorem.
+
+\Needspace{90pt}\subsection{5. Proof and remaining case}\label{signed-cuts-proof-and-remaining-case}
+
+Mirror if necessary so the upper diagonal \(c\) is even. This is possible since mirroring reverses both gradings. Allow an empty second diagonal if only one occurs. Write \(U_j,L_j\) for upper and lower dimensions at quantum index \(j\), respectively. The Euler polynomial gives \[
+               U_j-L_j=\mathbf 1_{j=0}
+\] at every integer \(j\). The arrows in (5) go from upper to lower. Consequently the unpaired dimension is upper and \(4\mid c\). Every lower dimension through index \(j\) needs an upper dimension at a strictly smaller index. Hence \[
+        \sum_{s\le j}L_s\le\sum_{s<j}U_s,\qquad
+        L_j\le\mathbf 1_{j>0}.                                    \tag{8}
+\] In particular the upper space at zero is a line, all occupied spaces are simple, and the only other indices are positive and shared. The Bar-Natan survivor has \(i=0\) and so lies on a nonnegative diagonal. Thus \(c\ge0\).
+
+Suppose \(c\ge4\) and choose \(v\) in the upper line at zero, nonzero. There is no incoming Bar-Natan arrow. All outgoing arrows after the first would have to raise diagonal, and \(i=-c\) prevents survival. Thus \(bv\ne0\) at upper index one. The class \(bv\) cannot receive any arrow in (6), and every outgoing arrow after \(B\) would raise diagonal. Its \(2a-3i=3c-1\) excludes survival there too. Therefore \[
+                     b(Bv)=B(bv)\ne0.
+\] The upper lines at indices three and four are now used by the first Bar-Natan differential, as are those at zero and one.
+
+The lower line at one has height \(2-c\ne0\). It has no incoming Bar-Natan arrow. The only options are a first arrow to lower two and a second arrow to upper three. Upper three has already died on the first page of this comparison. So lower two exists, and (8) with the Euler identity forces upper two. That upper line has no available partner. Upper one and three have already been used, lower zero is absent, and larger jumps leave the two diagonals. Its height \(2-c\) again forbids survival. This contradiction proves \(c=0\), hence the signature and (1).
+
+For the forest diagram of subsection 1 the bottom generator has normalized index zero and height \(m-\nu=-r/3<0\). By (4) there is a further generator on that same positive even diagonal. To apply the theorem without any ambiguity about the mirror, observe that \textbf{every even diagonal in the original two-diagonal support would have to be zero}. This excludes the forest diagram, with either choice of mirror.
+
+\textbf{A limit of this argument.} The residual shape really can pass these comparisons in linear algebra. Take the upper line at zero and identical sets of four positions \[
+                           l,\ l+1,\ l+3,\ l+4
+\] on both rows \(0,-1\), with \(l\ge2\). On each row let \(b\) take the two steps of size one within this set, \(B\) the two steps of size three, and \(N\) send \(l+3\) to \(l+1\). Use the identity on each indicated line and zero elsewhere. Then \(BN+NB=b\). Both first differentials leave only the origin. For (5) pair each lower line with the immediately preceding upper line in the ordered list starting at zero. The last upper line survives on the required diagonal. This verifies the page ranks at issue here. It asserts neither a knot nor the compatibility of all the geometric constructions. Disjoint translates of the two four-position sets give the same test at arbitrarily large dimension.
+
+A more specific question survives. Suppose there are any shared positions in (1). Among upper positions \(j>0\) the first one cannot receive a Bar-Natan arrow, since the upper zero survives by height. It must have a first arrow to \(j+1\). Therefore (5) requires a page-two arrow from upper \(j\) to lower \(j+1\). Indeed, each lower position is forced to use the preceding upper one by (8) and equality of the positive lists. An actual comparison constraining this page-two arrow \textbf{on the image of the reverse saddle operations} could distinguish the abstract example. A proof that the required page-two arrow is impossible would settle this support case. Nothing here excludes that arrow or treats arbitrary diagonal width.
+
+\Needspace{90pt}\subsection{6. A necessary condition without a width bound}\label{signed-cuts-a-necessary-condition-without-a-width-bound}
+
+Start with the plane sequence (5) for an arbitrary knot with \(V_K=1\). Record each cancellation from index \(u\) to \(v\) by the interval of integer cuts \(u\le j<v\), one per unit of rank. Label the interval by the parity of the source diagonal. Let \(P_j^+,P_j^-\) count the intervals over cut \(j\) with even and odd source, respectively. Let \(s\) be the quantum index of the surviving dimension. The counts use page ranks only. There is no choice of matched vectors in this definition.
+
+The entire Jones equality, given determinant one, has the following expression. \[
+                P_j^+ - P_j^- =
+                \mathbf 1_{j\ge0}-\mathbf 1_{j\ge s}
+                    \quad\text{for every } j .                     \tag{9}
+\] Indeed evaluate \(V_K(-z)\) by summing \((-1)^\delta z^a\) on the dimensions. Both ends of any completed interval disappear on taking the sum of coefficients up to \(j\). The survivor has even diagonal and contributes exactly when \(s\le j\). Subtracting consecutive equations recovers every coefficient. In particular \(s\) here is an index in the plane sequence, unrelated to the Rasmussen invariant.
+
+Let \(p_j=\min(P_j^+,P_j^-)\) and let \(D_j\) be the rank of the plane page-two differential from quantum index \(j\), equivalently the number of intervals consisting just of this cut. Let \(R_j\) be the rank of \(b\) starting at \(j\). Define \[
+                 C_j=D_j+p_{j-1}+p_j+p_{j+1}.
+\] \textbf{Proposed bound.} For any number of diagonals, \[
+                 R_j\le\min(2C_j,\,1+C_j),\qquad
+                 \operatorname{rank} b\le 2\sum_j D_j+6\sum_j p_j. \tag{10}
+\] Thus a nontrivial knot of Jones polynomial one must have a nonzero plane page-two differential or two intervals of opposite source parity covering a common cut, by \href{https://arxiv.org/html/2612.46750v1\#S1}{Cheng, Theorem 1.2}. In fact the alternatives are local to each nonzero component of \(b\), with one cut of tolerance on either side for the overlap. No comparison of the two differentials by an actual chain map is assumed.
+
+\Needspace{58pt}\textbf{Proof.} We may suppose \(s\ge0\). Otherwise negate both indices and diagonal numbers and reverse all arrows in the two lists, treating \(b\) just by its ranks. The survivor still has even diagonal. A cut \(j\) becomes \(-j-1\), with the two parities exchanged on plane intervals since the target is one diagonal below the source. All quantities in (10) transform by the same reflection.
+
+Write \(E_j,O_j\) for dimensions of even and odd diagonal parity at \(j\). Thus \(E_j-O_j=\mathbf 1_{j=0}\). By (9) we have \(P_j^-=p_j\) and \(P_j^+=p_j+\mathbf 1_{0\le j<s}\). Among the even intervals through \(j\), let \(x\) count those starting there and \(y\) those ending at index \(j+1\). An interval counted twice is a page-two arrow. Thus \[
+  x+y\le P_j^++D_j,\qquad E_j\le x+p_{j-1}+\mathbf 1_{s=j},
+       \qquad O_{j+1}\le y+p_{j+1}.
+\] The last two bounds count the remaining endpoints of opposite-source intervals and the possible survivor. Hence \[
+                   E_j+O_{j+1}\le C_j+\mathbf 1_{0\le j\le s}.
+\] The source and target dimensions for \(b\) give \[
+        R_j+\mathbf 1_{j=0}\le2E_j,\qquad
+        R_j\le2O_{j+1}+\mathbf 1_{j=-1}.
+\] Adding and using integrality proves \(R_j\le C_j+1\). If \(C_j=0\) and \(j=-1\), both \(E_j\) and \(O_{j+1}\) vanish. At any other cut with \(C_j=0\) at least one vanishes and the two rank bounds again give zero. This proves the first bound and summing gives the second.
+
+The abstract example of subsection 5 has \(p_j=0\) everywhere and \(R_l=2\), \(D_l=1\). It attains the local bound and permits both rows of \(b\) to reuse one plane interval. Thus even an estimate using the \emph{whole} Euler polynomial and these positions needs extra input to force vanishing. A useful target is the actual plane page-two map at such a position. Counting overlaps more closely alone cannot dispose of this example.
+
+\Needspace{90pt}\subsection{7. An integral lifting test which the example fails}\label{signed-cuts-an-integral-lifting-test-which-the-example-fails}
+
+Here is an algebraic reason to seek a filtered homotopy, including its filtration bound. \textbf{We have no proof of the geometric input stated below.} There is a weaker condition that cannot do the same job. In the example of subsection 5 define \(\beta\) to send an upper line to the lower line at the same index if that index is odd and to vanish otherwise. This has the degrees of the odd Khovanov Bockstein. Then \(\beta b+b\beta\) is exactly the required plane page-two differential. Each step of size one in a four-position set has exactly one odd end. Even this Bockstein pattern is formally possible by using multiplication by two between the two integral generators at every odd index. No lifting to an actual diagram is asserted.
+
+\textbf{Proposed geometric input to test.} In the shape (1), use the plane complex with signs for the mirror over a domain of characteristic zero with residue field of characteristic two given by reduction modulo two. After removing the pairs that cancel through the first page modulo two, ask for the following data. The conditions below are part of the input, including the behavior of the maps under cancellation.
+
+\begin{itemize}
+\tightlist
+\item
+  Use one free generator per remaining binary dimension. Write \(e_i\) for upper and \(f_i\) for lower generators ordered by the common increasing indices \(x_i\) for \(i\ge1\). Add the upper \(e_0\) at \(x_0=0\). The differential goes from the upper to the lower generators by a matrix \(D\) with \(D_{ij}=0\) for \(i<j\), diagonal in twice the coefficient ring and \(D_{i,i-1}\) nonzero modulo two. The last condition encodes the forced consecutive plane pairs. On reducing, the first possible entry from \(e_{i-1}\) is at \(f_i\) and the first possible source of \(f_i\) among the remaining generators is \(e_{i-1}\). Earlier pivots cannot change that entry since the matrix is strictly triangular modulo two.
+\item
+  A filtered chain map acts by triangular matrices \(A\) above and \(C\) below, with diagonal \((-1)^{x_i}\) on both. At a step of index one its entries reduce to those of \(b\). Require a filtration-preserving homotopy of its square to the identity. On the upper generators this gives \[
+                   D A=C D,\qquad A^2-I=H D,\qquad
+                   H_{ij}=0\quad(i\le j).                           \tag{11}
+  \] Indeed \(H\) goes from the lower row back to the upper. At a fixed index the lower generator has height one greater, so a homotopy preserving the filtration by minimum height must increase the index strictly.
+\end{itemize}
+
+A possible source of such a map is conjugation of the abelian connections in \href{https://arxiv.org/pdf/1508.07650\#page=60}{Daemi's construction} followed by continuation back to the original perturbation. A comparison of the two perturbations alone would not establish (11). One needs the specified signs, the calculation of the first component and a homotopy of the composite with the stated bound. We do not attribute these assertions to Daemi.
+
+\textbf{Cancellation preserves the required bound.} It suffices to construct the chain map \(S\) and its homotopy \(J\) before cancelling the unit entries of the plane edge differential. Assume a split finite free complex with differential \(\partial\) of diagonal degree \(-1\) increasing height by at least one. Assume \(S\) has diagonal degree zero, preserves the filtration and starts with \(P=(-1)^a\). Its one-step component modulo two should induce \(b\) on the edge homology. Suppose \(S^2-I=\partial J+J\partial\) with \(J\) of diagonal degree one preserving the filtration. Work over a local domain as above so a nonzero residue is a unit.
+
+Cancel a pivot from height \(i\) to \(i+1\). There is a deformation retraction with projection \(\pi\), inclusion \(\iota\) and homotopy \(K\) satisfying \[
+     \pi\iota=I,\qquad I-\iota\pi=\partial K+K\partial,\qquad
+     \pi K=0,\qquad K\iota=0 .
+\] Indeed let \(K\) take the target to the source divided by the pivot, vanishing elsewhere. Then \(K\partial K=K\). Project onto the image of \(I-\partial K-K\partial\), using the projected remaining vectors as basis. Their coordinates on the remaining vectors are unchanged. The projector kills the source and its differential. Thus both chain maps preserve the filtration, \(K\) lowers it by at most one, and all maps have the indicated diagonal degrees.
+
+The transferred map is \(\pi S\iota\). Its square has homotopy \[
+                  \pi J\iota-\pi S K S\iota ,
+\] by the retraction identity. The possible height loss in \(\pi S K\) disappears because its component of shift \(-1\) is \(\pi_0 P K_{-1}=P\pi_0 K_{-1}=0\). Here subscripts are height shifts and \(\pi_0\) preserves both gradings. Thus the new homotopy preserves the filtration. The leading term of the transferred map is again \(P\). Modulo two, \(P=I\) and the terms involving \(\pi_1\) or \(\iota_1\) in shift one cancel by \(\pi\iota=I\). The remaining term is \(\pi_0 S_1\iota_0\), the transfer on the edge complex. Iterating removes every pivot of nonzero residue at height increase one and gives exactly the homology dimensions of the edge complex modulo two. This proves the stated simplification. The existence of \(S,J\) on the initial plane complex remains the geometric issue.
+
+\textbf{Matrix obstruction.} Suppose the first four positive positions are \[
+                      l,\quad l+1,\quad l+3,\quad l+4 .
+\] If \(A_{21},C_{21},C_{43}\) are all nonzero modulo two then (11) is impossible. Later positions do not affect this conclusion.
+
+For the proof denote residues of \(D_{10},D_{21},D_{32},D_{43}\) by \(a,b',y,z\), respectively. Write \(u,v,w\) for the residues of \(A_{10},A_{21},A_{32}\), and \(p,r\) for those of \(C_{21},C_{43}\). Set \(D_{11}=2t\) and \(D_{22}=2s\), reusing \(t,s\) for their residues after division. The entries \((2,0)\) and \((4,2)\) of the chain equation, reduced modulo two, give \[
+                         b'u=p a,\qquad zw=r y .
+\] The diagonal signs agree modulo two, so any entry skipping one position cancels from these two equations. In particular \(u,w\) are both nonzero.
+
+The \((1,0)\) entry of \(HD\) vanishes by strictness. Thus \((1+(-1)^l) A_{10}=0\) in characteristic zero, forcing \(l\) odd. At \((1,0)\) and \((2,1)\) in the chain equation, divide by two \textbf{before} reducing. The signs on upper positions zero, one and two are \(+,-,+\). We obtain \[
+                         t u=-a,\qquad s v=b'+p t .
+\] Thus \(s v u=b'u-p a=0\), forcing \(s=0\) in the residue field. But positions two and three have equal positive sign. At \((3,2)\) equation (11) gives \(2 A_{32}=H_{32}D_{22}\) by triangularity and strictness. Division by two and reduction now give \(w=0\), a contradiction. The strict filtration bound is used twice.
+
+\textbf{Conditional consequence.} If the proposed input holds for a knot in the theorem and \(H(\widetilde{Kh},b)\) has dimension one, the knot is trivial. Indeed suppose there are positive positions and let \(l\) be the first. The origin survives both the Bar-Natan and height sequences. It is the only position of height zero and also the only one with \(2a-3i=0\). Thus \(b\) pairs all positive lines within their own diagonals. Both rows start with a pair at \(l,l+1\). On the upper row \(B\) must be nonzero on the line at \(l+1\) since there is no available earlier source and later arrows out of that row are impossible. By (7) the upper lines at \(l+3,l+4\) are therefore paired by \(b\). There is no position \(l+2\), since its upper line would have no available neighbor. Hence the lower lines at \(l+3,l+4\) are also paired. This forces exactly the three nonzero entries of the matrix obstruction. Only the origin remains, so the knot is trivial by \href{https://arxiv.org/html/2612.46750v1\#S1}{Cheng, Theorem 1.2}. This is conditional even for the four-position example. The other case, in which further Bar-Natan differentials are needed, is open here.
+
+\Needspace{58pt}\textbf{Proof boundaries.} The companion file \texttt{SignedCuts.lean} checks the partition inequalities, the two local label computations, the prefix inequality, the interval counts and local rank bound, commutation and the last matching contradiction given the spectral and grading inputs. The lemma \texttt{incompatible} checks the contradiction after reduction of the four matrix entries. The plane graph identities, identification on the complex, external inputs and their application to knots are on paper. All checks are internal. The new calculation was prompted by the failed spanning implication, and no novelty claim is made.

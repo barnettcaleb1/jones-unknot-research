@@ -433,6 +433,97 @@ For \Sec{paired-lift}, \texttt{PairedLift} checks the change of order of the lea
 
 For \Sec{fibonacci-cut}, \texttt{FibonacciCut.near\_root} and \texttt{corner\_bound} check the two quadratic comparisons. The theorem \texttt{coordinate\_lower} uses the latter with \texttt{foot\_bound} to obtain the lower bound in (1) with the old coefficient scaled to one. The theorem \texttt{bidisk\_contradiction} uses the upper comparison and the two lower bounds to rule out (4). The geometric estimates giving the input inequalities, the period maps in Ng's preprint, the lifting of motions and the group consequences are outside Lean.
 
+For \Sec{fibonacci-fiber}, \texttt{FibonacciFiber.marked\_shift} proves the scalar estimate after a marked shift, given the nonintersection and star inequalities. The theorem \texttt{upper\_star} bounds the sum of three ratios, and \texttt{three\_directions} and \texttt{two\_directions} put changes of star in the stated windows given the respective bounds. The companion \texttt{checks/fibonacci.py} checks the numerical inequalities and trace lists with rational endpoints. The geometric tests, changes of marking, phase identification and knot conclusions are outside Lean.
+
+For \Sec{fifth-correction}, \texttt{FibonacciLift.lift\_conjugacy} proves the conjugacy step for any prime. It uses \texttt{fixed} on a permutation of the kernel, given the cardinality condition, equality in the quotient and equality of the two powers centralizing the kernel. The construction of that quotient, the integral matrix arguments, the interpretation of the insertion and the knot assertions are outside Lean.
+
+For \Sec{cyclic-fold}, \texttt{CyclicFold.word\_span} proves the closing degree formula by induction on any signed word from the degree laws and the two degrees of each entry. The topology, orbit quotient, Laurent degree inputs and annular recovery are paper proofs. For \Sec{partial-bar}, \texttt{PartialBar.norm\_step} and \texttt{factors} verify preservation of the paired form, and \texttt{defect\_step} and \texttt{defect\_bar} check the changes of derivative defect. The finite word, division and specializations are separately reproducible by exact integer arithmetic. The identity argument for matrices in subsection 5 is on paper. These checks have no implication of geometric realization.
+
+In \Sec{partial-bar}, subsections 6--9, \texttt{CartanLine.cutoff} proves the upper bound for the sum of the two scalar displacements from the overlap and minimality inequalities. The theorem \texttt{line\_reduce} handles products of any length given the triple relation on the integer indices. The geometric comparison, discreteness and trace argument remain on paper. The field calculations and the separating rows are checked separately with exact arithmetic.
+
+In \Sec{power-recovery}, \texttt{PowerRecovery.recover} uses \texttt{height\_bound} and \texttt{of\_minimal} to transfer the relation to new weights. For the application take the new weights to be the indicator of one through number. The formal inputs are the curve alternative on minimal relations, numerical upper bounds on the losses, and preservation of constant relations on the original weights. The Wronskian estimates, independence by polynomial degree, and application to knots remain on paper.
+
+In \Sec{cusp-return}, \texttt{CuspReturn.image} derives the graph equation from the two descent inputs and the description of the parabolic orbit. It uses \texttt{interval}, \texttt{strict}, \texttt{terminal} and \texttt{zero\_return}. The monodromy and geometric reductions to the inequalities are paper arguments. A separate exact certificate checks positivity on the parameter cube and computes the failure of the graph equation for the column of \Sec{partial-bar}.
+
+For the geometric interpretation in \Sec{cusp-return}, \texttt{TwoCups.fold} and \texttt{TwoCups.translations} prove the conjugation identities and the commuting translations from the stated group relations. The normal form, the extension across the arcs, and the choice of motions in the descent remain paper arguments.
+
+The offset criterion of \Sec{cusp-return}, subsection 9, is a paper consequence of the smaller-coset descent. It decides eligibility for an individual direction. Existence for an input with ordinary Jones polynomial one remains open.
+
+In \Sec{jet-escape}, \texttt{EscapeCone.escape} uses \texttt{far} and \texttt{distance} to exclude the normalized null direction given the strict bound and the indicated column. \texttt{JetPowers.mix} treats the two slopes. \texttt{JetPowers.simultaneous} uses \texttt{step} to clear rational polynomial exponents together. The exact matrix certificate checks the particular motion and derivative, the commuting increments at the negative sign and the distinct ordered weight differences. These checks do not formalize the isolation of the leading coefficients or the topological argument.
+
+In \Sec{fixed-column}, \texttt{CubicFilter.raise\_order} checks the final commutator using \texttt{triple\_exact} in a quotient ring. Its inputs express the vanishing of higher products and invariance of the quadratic term. \texttt{off\_diagonal} and \texttt{protection} check scalar multipliers. \texttt{CubicTangent.action}, \texttt{traceless} and \texttt{residual} verify the integral matrix formula on the given rows and a trace congruence. The generator calculations, low-order expansions, topological arguments and induction are on paper. The companion script checks the fixed words with exact arithmetic.
+
+In \Sec{mirror-return}, \texttt{MirrorReturn.factor} checks the change of variables in the second use of the strict estimate. The lemma \texttt{residual} uses \texttt{two\_pass} for the nonzero lattice separation. It takes the geometric inequalities as hypotheses. The lemma \texttt{align} checks the unit identity. A separate integer certificate checks the bounded lattice inequality and the moments of the fixed target. The geometric action, the initial estimates and the order calculation for mixed signs remain paper arguments.
+
+In \Sec{crossing-rows}, \texttt{CrossingRows.read\_column} proves recovery from the row separation input. The theorem \texttt{varying\_row} uses \texttt{powers} and \texttt{select\_row} to obtain a nonzero exponential coefficient. The theorem \texttt{roots} uses \texttt{negative\_tail} and the intermediate value theorem. The spin decomposition, spanning argument, rank gap, diagram identifications, control example and topological descent remain on paper.
+
+In subsection 9 of \Sec{crossing-rows}, \texttt{fixed\_subspace} uses \texttt{powers} to pass from return of a subspace to invariance under each projector. The application to finite choices uses the paper proof of irreducibility.
+
+\result{Part LXXIII}{Symmetry and tangle fillings.}
+In \Sec{rotor-filling}, \texttt{RotorFilling.unique\_meeting} deduces the incidence bound from the displayed additive coordinates. The theorem \texttt{boundary} uses \texttt{compare}, \texttt{extend}, \texttt{prescribe} and \texttt{determined} to compare the two maps of the punctured sphere given the group data and residual separation. The finite nilpotent calculation uses the normalizer condition from Mathlib. Establishing the geometric inputs, the residual property of the free group, the path presentation, the symmetry argument and the implication for knots are paper proofs.
+
+In \Sec{rotor-linking}, \texttt{RotorTrees.obstruction} combines \texttt{support} and \texttt{signed\_vanish}. The former uses \texttt{recover} for the relative group element and the latter uses \texttt{improve} through \texttt{vanish}. Thus Lean checks the simultaneous choice of signs, maximum argument, finite support given the compactness and group inputs, and contradiction with the quarter-turn residue. The proof that the lifts provide those hypotheses, including the residue calculation, and the separate argument about the lobes are on paper.
+
+In \Sec{reverse-pair}, \texttt{ReversePair.lean} checks the third differential calculation on representatives. The theorem \texttt{detects} uses \texttt{commutator}, \texttt{transport} and \texttt{output}. The proof assumes the three identities on the polynomial module, the existence and interpretation of lifts, descent and a nonzero connecting class. The external result of Cheng, all knot inputs and the equivalence with the diagram equation are outside the formalization. For the distance lower bound, \texttt{CubeDistance.large\_entry} uses the parity lemma \texttt{far} and its deletion test \texttt{pair}. Lean checks the disjointness forced by odd incidence and the resulting bound on support. The input includes the path rules and nonzero pairing provided by the diagram calculation.
+
+For \Sec{mixed-faces}, \texttt{MixedFaces.collapse} sums over the deleted bridges in a fixed packet and \texttt{comparison} uses this identity to give the divisibility from the rank estimates. The lemmas \texttt{mixed\_block} and \texttt{span\_bound} check the two arithmetic bounds. The plane graph argument, the passage from the state sum to those packets and the chain comparison including the connecting map are paper proofs.
+
+In \Sec{signed-cuts}, \texttt{SignedCuts.lean} verifies the arithmetic of tight partitions and the local split and merge identities. The prefix bound uses the two counts in (8). The theorems \texttt{flux} and \texttt{cut\_cost} check the arithmetic for (9) and the local part of (10) given the endpoint counts. The theorem \texttt{two\_rows} uses \texttt{commute} and \texttt{obstruction} to deduce a contradiction from the indicated matching conditions on the first positions and injectivity at the image of the first arrow. It does not construct these arrows. The theorem \texttt{incompatible} rules out the reduced system from (11) with nonzero stated entries. This section leaves existence of such a filtered involution as an input. The plane duality, label projection, absolute grading of the comparison and deductions for knot diagrams are on paper.
+
+In \Sec{plane-switch}, \texttt{PlaneSwitch.normalize} checks the homotopy for the normalized switch. The lemmas \texttt{divide\_step}, \texttt{parity}, \texttt{single} and \texttt{select} check local algebra given the entries of the two square identities and chain equation. The theorem \texttt{upper\_test} invokes \texttt{stop\_square} to contradict the required arrows from the start condition, commutation and the parity rule. These are separate checks. The geometric construction, reduction to the indicated entries, arguments giving the arrow hypotheses and detection implication are paper arguments. In particular the formalization does not verify relative regularity.
+
+In \Sec{odd-index}, \texttt{OddIndex.blocked} uses \texttt{odd\_hit} to test the image constraint on a class with a specified functional. The theorem \texttt{forward} checks the iteration in (7). The proof of \texttt{attach} invokes \texttt{attained} for nonnegativity in the construction following (8). The last two checks \texttt{away} and \texttt{cut} concern the separation of one arrow from its potential witnesses and subtraction of the common ranks. The theorem \texttt{signed\_bits} checks the local signed equations of the example. These formal pieces do not establish the cube identities, the extraction of the rank bounds from the conjugacy, or the application to knots.
+
+In \Sec{opposite-shears}, \texttt{OppositeShears.bracket} uses \texttt{product} to keep the homotopy correction under transfer. The lemmas \texttt{divide} and \texttt{grading} give the algebra for extracting the other operator and its bracket. The contraction and its square-zero normalization, the two local implications about extension and parity, and division by the squared parameter in (5) are also checked. The application to the polynomial cube and its homology is on paper.
+
+In \Sec{ascending-square}, \texttt{AscendingSquare.transfer} proves the homotopy calculation for a transferred square. The specialization step \texttt{square} is used in \texttt{adem}. The remaining checks give the fourth power, the intermediate position and the tensor calculation \texttt{cartan}. The lifted vertex and saddle calculations and the applications to graded modules are on paper.
+
+In \Sec{thom-cube}, \texttt{ThomCube.cubic} checks the cubic power sum and \texttt{fourfold} the local divisibility. The file verifies the binomial differences and the transfer of a homotopy using explicit inputs. The Thom construction, comparison on the actual cube and strictness reformulation are on paper.
+
+In \Sec{tree-transport}, \texttt{TreeTransport.curve} checks the projected curvature calculation, \texttt{scale} the radial conjugation and \texttt{laplace} the kernel argument for an adjoint pair. The module also checks the splitting at a coordinate subspace. The tree construction and rank formula remain on paper.
+
+In \Sec{shadow-width}, \texttt{ShadowWidth.cutoff} checks the order bound and \texttt{minor} and \texttt{scaled\_minor} the matrix factorization on minors. The file also checks the first moment calculation and the last contradiction from the pair data. The proposed identification of the Laplacian, the matroid model and the spectral sequence inputs remain on paper.
+
+In \Sec{plane-defect}, \texttt{PlaneDefect.koszul} and \texttt{adjust} check the lift identities and \texttt{terminal} the contradiction for the two five-dimensional rows, conditional on their positions and on the plane matching. There are separate checks of Hilbert recurrence, annihilation and bounds. The module construction, square identification and multiplicity argument remain on paper.
+
+In \Sec{cut-extension}, \texttt{CutExtension.extend} checks the signed column calculation from the fundamental cut expansion, \texttt{points} checks the induced Gram matrix given the chain comparison, and \texttt{disjoint\_bases} checks the score inequality. The diagram model, comparison on homology and basis selection remain paper arguments.
+
+In \Sec{activity-blocks}, \texttt{ActivityBlocks.price}, \texttt{leading} and \texttt{jump} check the local cost and signed index. The module also checks steps of the exchange and adjacent-rank calculations and the final overlap comparison. The filtered ordering, diagonal complexes, cancellation and application remain on paper.
+
+In \Sec{tree-algebra}, \texttt{TreeAlgebra.localSpan}, \texttt{split} and \texttt{homotopy} check steps in the double point and field arguments, including the homotopy from nonzero derivative. The presentation, identification with the graph and proof of that nonvanishing remain on paper.
+
+In \Sec{jones-tangent}, \texttt{JonesTangent.measured} and \texttt{kernel} check the weighted identity and anisotropic kernel equivalence. \texttt{both} gives the splitting using idempotence. The field and projection inputs, expansion and knot interpretation remain paper arguments.
+
+In \Sec{boundary-complex}, \texttt{BoundaryComplex.adjacent} verifies the reduction to the adjacent arrows, including chain maps, retraction and homotopy, from splitting and degree hypotheses. The activity leaves and the grading interpretation remain paper arguments.
+
+In \Sec{face-weights}, \texttt{FaceWeights} checks linear separation, the extension of active weights and the simultaneous quotient test. The translation to the cube, the local reduction and the rank application remain paper arguments.
+
+In \Sec{tree-lattices}, \texttt{TreeLattices} checks the two local presentations, their duality and the grading arithmetic. The construction of the modules from the cube and the global rank constraints remain on paper.
+
+In \Sec{fourth-transfer}, \texttt{FourthTransfer} checks substitution, line, grading and transfer identities. The operator construction and homotopies are on paper. The separate binary calculation in \texttt{checks/fourth\_transfer.py} includes two tests certifying non-boundaries.
+
+In \Sec{odd-comparison}, \texttt{OddComparison} checks the retained curvature, the primitive and crossing calculations under their stated identities, division on cycles and the last commutator step. The full lift and its identification with the odd cube are on paper.
+
+In \Sec{free-corner}, \texttt{FreeCorner} checks the local middle and top-product arguments and the two-diagonal contradiction under the stated comparison conditions. The spectral and topological inputs and the extension on three diagonals are paper proofs.
+
+In \Sec{plane-rigidity}, \texttt{PlaneRigidity} proves integration from the path period condition and the sum formula assuming the usable face expansion. The geometric expansion and the deformation argument remain paper proofs.
+
+In \Sec{fourth-square}, \texttt{FourthSquare} checks operator manipulations in the transfer, the truncated corrections and the square implication from the stated inputs. The weight-eight coefficient identity and all lifts of geometric operators are on paper.
+
+In \Sec{arc-potential}, \texttt{ArcPotential} checks the traversal sum under its closed walk hypothesis and algebraic steps in the signed parameter change and transfer. The integral specialization, comparison and Bocksteins are on paper.
+
+In \Sec{elliptic-cube}, \texttt{EllipticCube} checks the grading formulas and the argument with support in residue classes from the specified inputs. The geometric realization, its comparisons and external detection results are separate paper inputs.
+
+In \Sec{elliptic-lift}, \texttt{EllipticLift} checks the exterior sign changes, a divided commutator and two numerical contradictions from their input equations. The signed comparison and the geometric action of inversion remain on paper.
+
+In \Sec{elliptic-cusp}, \texttt{EllipticCusp} checks scalar identities, weights and a transfer calculation. Existence of the global model and the geometric lower bound at a node are paper arguments.
+
+In \Sec{elliptic-tate}, \texttt{EllipticTate} checks grading bounds, the factorization step, a trace identity and a commutator. The geometric comparison and the identifications on homology remain paper arguments.
+
+In \Sec{nodal-invariant}, \texttt{NodalInvariant} checks shifts and twists of the elementary moves and algebraic consequences of the restriction identities. The local geometry and move identifications remain on paper.
+
+In \Sec{nodal-lattice}, \texttt{NodalLattice} checks scalar parts of translation and the minimum rule. The geometric resolutions and lattice identification remain on paper.
+
 \subsection{A test of the shared diagram library}
 The separate library's file \texttt{Jones.Polynomial} starts with a signed two-strand word $w$. Put $n=\sum w_i$, $e^2=\delta e$ and $\delta=-A^2-A^{-2}$. Use the two crossing elements $A+A^{-1}e$ and $A^{-1}+Ae$. Multiply their product's trace, with $\operatorname{tr}(1)=\delta$ and $\operatorname{tr}(e)=1$, by $(-A^{-3})^n$. This is the usual writhe normalization of the braid closure in \href{https://doi.org/10.1016/0040-9383(87)90009-7}{Kauffman's bracket convention}. The equality test for one is insensitive to mirroring.
 

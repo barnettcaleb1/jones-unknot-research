@@ -1,0 +1,190 @@
+\papersection{Recognizing tangle states}{An exact integral test for recognizing tangle states}{partial-bar}
+On six ends the \hyperref[note-fibonacci-fiber]{fifth-root restriction (\S\ref*{note-fibonacci-fiber})} suggests trying to separate an exceptional presentation from the unknot by using all points of the unit circle together. Here we give an explicit integral solution of the closing and norm equations on the entire Laurent ring, with exactly the exceptional specialization. This rules out deriving a contradiction from these equations alone. The solution is a formal column. The later \hyperref[note-cusp-return]{cubic-root incidence test (\S\ref*{note-cusp-return})} excludes every braid realization.
+
+\Needspace{90pt}\subsection{1. The test}\label{partial-bar-the-test}
+
+Use the notation of \hyperref[note-three-tangles]{the three-tangle argument, subsection 7 (\S\ref*{note-three-tangles})}. In cyclic order let \(w=(12)(34)(56)\), \(b=(23)(45)(61)\), and let \(p_i\) keep pair \(i\) of \(w\) and change the matching on the remaining four ends. Set \[
+ u=-A^{-4},\quad L=u+u^{-1},\quad d=-A^2-A^{-2},\quad z=2-L=d^2.
+\] The coordinates of \(x=Uw+\sum_i P_i p_i+C b\) are \(B_i=dP_i+C\) and \(C\). With bar denoting inversion of the variable, we require \[
+ zU+\sum_i B_i-2C=1,\qquad \sum_i B_i\bar B_i-L C\bar C=3-L.        \tag{1}
+\] These give pairing one with \(w\) and self-pairing \(d^2\) by direct substitution into the matching pairing. Require \(U,P_i,C\) to be integral Laurent polynomials in \(A\), with \(U,B_i,C\) in \(\mathbb Z[u^{\pm1}]\) as in §312.7. Put \(\xi=\exp(\pi\mathrm i/5)\), \(\eta=\xi^2\), \(\varphi=\xi+\xi^{-1}\). The other two requirements are \[
+ \begin{aligned}
+ x|_{A=1}&=-p_2-b,\\
+ (B_1,B_2,B_3,C)|_{A=\xi^{-1}}
+    &=(\varphi^2,\xi\varphi^2,\varphi^2,3+\eta).
+ \end{aligned}                                                     \tag{2}
+\] These are the crossingless specialization and the exceptional normalized column of the marked presentation in §317.6. At the second point \(d\ne0\), so these coordinates specify the full column.
+
+\textbf{A restriction on any geometric solution.} In the precise marking (2), the three polynomials \(B_i\bar B_i\) cannot sum to zero modulo three. Indeed (1) would give \(C\bar C=1\) in \(\mathbb F_3[u^{\pm1}]\), so \(C=\pm u^k\) there. At \(u=\xi^{-1}\) the second requirement gives \(C=\xi^2\) modulo three. A root of \(\Phi_{10}\) in characteristic three has order ten. Thus evaluating the same signed power at \(u=-1=(\xi^{-1})^5\) gives \(+1\), whereas (2) gives \(C(-1)=-1\). The argument applies to formal columns in these coordinates too. In particular equal squared norms are impossible. Invariance under rotation by two positions modulo three would force that equality modulo three, explaining why the \hyperref[note-cyclic-fold]{two-coordinate recovery (\S\ref*{note-cyclic-fold})} does not apply to this marked column.
+
+\Needspace{90pt}\subsection{2. A construction using two partial conjugations}\label{partial-bar-a-construction-using-two-partial-conjugations}
+
+Start with \(B_1=B_2=B_3=C=1\). On the active pair \((B_i,C)^t\) use \[
+ T_k=I+s\begin{pmatrix}-L&Lu^{-k}\\-u^k&1\end{pmatrix},
+ \qquad s=u^{-2}(1+u).
+\] Write \(D,F\) for the blocks of \hyperref[note-paired-lift]{the approximation argument, equation (3) (\S\ref*{note-paired-lift})}. The matrix here is \(D^{-k} F^{-1}D^k\). Its inverse replaces \(s\) by \(u^3s=\bar s\). Indeed the increment matrix after removing \(s\) is self-adjoint for \(\operatorname{diag}(1,-L)\), its square is \(1-L\) times itself, and \(s+\bar s+(1-L)s\bar s=0\). Thus these steps preserve (1)'s second equation.
+
+The additional operation \(J_i\) replaces just \(B_i\) by \(\bar B_i\). It preserves the same scalar equation. This operation is additive but fails Laurent linearity. Use the three rows below in order and read each product from right to left. \[
+\begin{array}{c|l}
+ i & \text{operations on the active pair}\\ \hline
+3&T_3^{-1}T_1\\
+2&T_2^{-2}T_0^2 J_2 T_4^{-1}T_0\\
+1&T_1^{-1}T_3 J_1 T_2^{-1}T_6
+\end{array}
+\] These products can be organized by left and right multiplication. For a pair \((B,C)\) form the matrix with rows \((B,L\bar C)\) and \((C,\bar B)\). Its determinant is the norm of the pair. A product \(T_i^{-n}T_j^n\) has determinant one and preserves the form. It has rows \((a,L\bar b')\), \((b',\bar a)\) for some \(a,b'\). Conjugating its column action by the partial bar gives right multiplication of the pair matrix by the matrix of \((\bar a,b')\). The first partial bar on the input of each row can be omitted since the new \(B_i\) is still one. This two-sided action explains the extra freedom in the construction. Verification needs only the displayed products.
+
+\Needspace{90pt}\subsection{3. Integral division and the two specializations}\label{partial-bar-integral-division-and-the-two-specializations}
+
+All four entries are one at both signs throughout these products. At \(u=1\) a step \(T_k\) or its inverse acts on the two derivatives by \[
+ (b',c')\longmapsto(-3b'+4c'-4k,-2b'+3c'-2k).
+\] At \(u=-1\) the derivative increments for \(T_k^n\) are \(n(4,2)\) for odd \(k\) and zero for even \(k\). They cancel in each row. The derivatives at one are \[
+\begin{array}{c|rrrr}
+ & B_1'&B_2'&B_3'&C'\\ \hline
+3&0&0&-8&-4\\
+\text{before }J_2 &0&-16&-8&-12\\
+2&0&16&-8&-12\\
+\text{before }J_1&16&16&-8&-4\\
+1&-8&16&-8&0 .
+\end{array}
+\] In particular the necessary equation \(\sum B_i'=2C'\) at one fails after \(J_2\) and is restored by \(J_1\). A pass preserves the difference. Thus implementing these partial conjugations independently by genuine arc substitutions at the indicated intermediate columns cannot work. This does not exclude a different realization of the final result.
+
+At \(u=\xi\) each completed row puts its active \(B_i\) at \(-\varphi^2\). In order the values of \(C\) are \[
+       -\eta\varphi(2+\eta^2),\qquad \eta^3(2+\xi),\qquad -\eta(3+\eta).
+\] These equalities can be checked by multiplying modulo \(\xi^4-\xi^3+\xi^2-\xi+1\). The first row produces \(B_3=u^{-5}+u^{-4}-u^{-1}\) and \(C=u^{-2}+u^{-1}-u\). In the basis \(1,\xi,\xi^2,\xi^3\) the inputs to the two partial bars have active pairs \[
+\begin{aligned}
+ &((-14,12,-1,22),(-3,-10,-8,-7)),\\
+ &((-20,-5,-17,7),(1,-13,-6,-13)).
+\end{aligned}
+\] Multiply \((B_1,B_2,B_3,C)\) by \((u^{-5},u^{-4},u^{-5},u^{-7})\) entrywise. Their exponents obey the closing twist condition of §312.7, and at \(\xi\) these entries now equal the second row of (2). Finally apply bar to all four, since \(A=\xi^{-1}\) gives \(u=\xi^{-1}\). This last choice fixes the chirality. The derivative equation at one survives both changes.
+
+Recover the matching coefficients by \[
+  P_i=(B_i-C)/d,\qquad U=(1-\sum B_i+2C)/z.
+\] They are integral since \(d=-A^2(1-u)\), \(z=-(1-u)^2/u\) and the numerator of \(U\) has a double zero at one. At \(u=-1\) the four signs are \((-1,1,-1,-1)\), giving the first row of (2). This proves all the asserted identities. One may also undo the marking \(M\) of §317.6. Its inverse is an integral Laurent isometry carrying \(w\) to \(p_2\). The resulting column has pairing one with \(p_2\) and the same norm. Its coefficients on \(w,b\) have exponents two modulo four, the others zero modulo four. Indeed before changing marking these classes were interchanged, and each crossing has its identity and reconnection exponents differing by two, with a loop factor on an already matched pair. The total exponent sum of \(M^{-1}\) is two modulo four.
+
+\Needspace{90pt}\subsection{4. A way to distinguish a proposed new condition}\label{partial-bar-a-way-to-distinguish-a-proposed-new-condition}
+
+A condition on columns using only (1), (2) and integrality will accept the example. It even passes the input test for the simultaneous approximation in §315. Undo the final bar and phases. Apply the allowed shifts with exponents \((8,-16,8,0)\). The values at both signs are now one and the derivatives at one vanish. At minus one the derivative vector is \((-8,16,-8,0)\), which can be cleared by the indicated passes of §315.2. The two small cyclotomic evaluations there use only the norm and divisibilities. Thus the algebraic induction supplies a matching by actual closing motions to every prescribed paired order. To transfer the approximations back, undo the shifts by actual cup motions and mirror the approximating words. The reference matching is fixed under mirror and the ideal of \((u^2-1)^N\) is bar invariant. This does not supply one finite word realizing the column.
+
+The precise test is whether this column is in the six-end braid orbit of a trivial matching, up to framing. A realization would give a knot by the first specialization and the component count at \(A=1\). Its Jones polynomial would be one by the unit closure and the value and first derivative at one. A separate proof of nontriviality would still be needed. Conversely any necessary condition for that orbit which excludes the column would give information absent from (1), (2) and the paired approximation. Excluding this one column would leave other possible solutions of the equations.
+
+\Needspace{90pt}\subsection{5. A simultaneous obstruction for all columns of the motion}\label{partial-bar-a-simultaneous-obstruction-for-all-columns-of-the-motion}
+
+Passing from one column to its entire acting matrix might appear to give further identities. The following limitation concerns the particular five-dimensional representation. Put \(P=u^2-1=A^{-8}-1\) and let \(J_0\) be the planar half-turn, so \(J_0w=b\), \(J_0b=w\), and \(J_0p_i=p_i\). For the formal column of this section use \[
+       R_x y=y-(w-x)\frac{\langle w-x,y\rangle}{z-1}.
+\] The calculation in \hyperref[note-half-turn]{the half-turn argument, subsection 2 (\S\ref*{note-half-turn})} uses only the Gram matrix and (1). It gives an integral unitary involution exchanging \(w\) and \(x\). In particular the divided row is integral and polynomial in the conjugated matching coefficients after using the closing equation. For every \(n\) there is a closing motion \(h_n\), normalized to fix \(w\), with \[
+           h_n^{-1}J_0h_n\equiv R_x \pmod {P^n}.                   \tag{3}
+\] Indeed subsection 4 gives \(h_n^{-1}b\equiv x\) to arbitrary precision in matching coordinates, and conjugation gives the reflection in \(w-h_n^{-1}b\). Here \(h_n^{-1}J_0h_n\) is an actual sphere motion with an unknot closure against \(w\) on input \(w\).
+
+\textbf{Consequence.} Any fixed polynomial identity in the entries of these actual conjugates, their bars and finitely many derivatives, valid on every such conjugate, also holds on \(R_x\). One may include the same matrix evaluated at any fixed nonzero integral powers of \(A\) simultaneously, and take coefficients in the integral Laurent ring or its reduction modulo any fixed positive integer. Indeed bar and those substitutions preserve divisibility by \(P^n\), and an order \(j\) derivative loses at most \(j\) powers. Thus the error is divisible by every power of \(P\). It vanishes even over the residue ring, since \(A^8-1\) is monic with invertible constant coefficient and multiplication by its \(n\)th power increases the breadth of a nonzero Laurent polynomial by \(8n\). This applies to identities with fixed coefficients and a fixed finite expression. A test of whether a word exists, or an inequality at an embedding, is a different matter.
+
+\textbf{The fifth-root comparison.} There is also a concrete distinction between congruence and realization at the very place used in (2). In \(\mathbb Z[\xi]\) specialize at \(A=\xi^{-1}\). Then \(P=\xi^{-2}-1\) and its fourth power is associated to five. Indeed the four factors of \(\Phi_5(1)=5\) are associates by taking geometric sums in both directions. Thus the single matrix \(R_x\) is congruent to such a conjugate modulo \(5^r\) for every \(r\). Yet conditional on the distinctness result of \hyperref[note-fibonacci-fiber]{§317 (\S\ref*{note-fibonacci-fiber})}, it is not even projectively one of these conjugates at this root. Applying a putative conjugate to \(w\) would put the exceptional column in the closing orbit of \(b\). This last exclusion uses the geometric input of §317. The congruences and the polynomial identity argument do not.
+
+In particular replacing the unknown arcs by a matrix subject to additional universal identities of this kind still accepts the example. The exclusion at one root concerns the specified conjugates. This fifth-root comparison alone leaves general motions open. See the \hyperref[note-cusp-return]{cubic-root test (\S\ref*{note-cusp-return})} for the exclusion of all motions.
+
+\Needspace{90pt}\subsection{6. What must happen at a second root}\label{partial-bar-what-must-happen-at-a-second-root}
+
+The column \(x\) constructed above is the column of an actual braid at each of two roots separately. The known braids differ. We now give a test on a \textbf{single} braid proposed to work at both. It applies also to products of arbitrary length.
+
+Write \(y=A^{-4}MPp_2\) as in \hyperref[note-fibonacci-fiber]{the torus presentation, subsection 6 (\S\ref*{note-fibonacci-fiber})}, and take \(K_5\) as in \hyperref[note-fibonacci-cut]{the stabilizer argument (\S\ref*{note-fibonacci-cut})}. The equality of \(x,y\) at \(A=\xi^{-1}\) uses \(u\) of order ten. At the other place take \(u=\eta\) of order five, so the Jones variable \(t=-\eta\) has order ten.
+
+\textbf{Proposed restriction.} At \(u=\eta\), no element carrying \([y]\) to \([x]\) in \(K_5\) can be written with the centers of its triple twists on one real geodesic, in the sense defined below. In particular at least three distinct centers are needed, even allowing arbitrary conjugations and any number of pair twists to the fifth power. The arithmetic exclusion allows all integral centers of the specified norm.
+
+\textbf{Why the comparison is required.} Here the stabilizer conclusion of §316 is an input, conditional on the results of Ng specified there. Let \(g_0w\) represent \([y]\). A motion \(g\) giving \([x]\) over the Laurent field gives that equality at both roots, since the two-column minors still vanish and the norms are nonzero. At the first root \(g_0^{-1}g\) stabilizes \([w]\). Thus \(g=k g_0 h\) with \(k\in K_5\), \(h\in H_w\) by the stabilizer result and normality. At the second root one needs \(k[y]=[x]\). The calculation excluding certain products below is independent of that stabilizer result.
+
+\textbf{An exact control.} At the second root \(x\) can be taken to \(b\) by a closing motion. In the tracked notation of §§312 and 315 write \(Q_i(k)=D_i^k Q_i D_i^{-k}\). Apply the following pairs \((i,k)\) in chronological order. \[
+\begin{aligned}
+ &(1,4),(2,4),(1,2),(2,0),(1,1),(2,1),(2,0),\\
+ &(1,1),(2,4),(2,3),(2,2),(2,1),(1,2),(3,2).
+\end{aligned}
+\] Successive substitution gives \((B_1,B_2,B_3,C)=(\eta^3,\eta^4,\eta^2,\eta^2)\). The shifts \((-3,-4,3,-2)\) give four ones and the closing row is still one. Any final position permutation has no effect on these entries. This verifies realizability at the second root alone. In particular the restriction concerns the change from the specified torus presentation.
+
+\textbf{The geometry of the change.} Work in the basis \(w,\widehat p_1,\widehat p_2,\widehat p_3,b\) with \(\widehat p_i=A^{-2}p_i\). Set \(p=\varphi\), \(L=p-1\), \(z=3-p\), \(\mathcal O=\mathbb Z[\eta]\), and use prime for the second real embedding, \(p'=1-p\). Conjugate the first argument of the Hermitian form. The diagonal is \(z\), distinct vectors within each of \(\{w,b\},\{\widehat p_i\}\) pair to one, and \(\langle w,\widehat p_i\rangle=\langle b,\widehat p_i\rangle=\eta-1\). The differences within the two sets give three eigenvalues \(z-1\). The remaining block has determinant \((z-1)(z-2)\) and positive trace. The signature is \((4,1)\) and the other embedding is positive definite.
+
+In this basis the divided generators \(A^{-1}\sigma_i\) are integral unitary, as in §318.5. Their eigenvalues \(1,u\) make fifth powers of pair twists trivial here. The fifth power of the full twist on the first three points acts by \(t^{15}=-1\) on the two two-dimensional blocks there and fixes \[
+ e=\widehat p_2+\frac{(1+t)(w+b)+\widehat p_3+\widehat p_1}{z-1}.
+\] Indeed the other four basis vectors are orthogonal to \(e\). Both first generators fix it since their reconnection images are in that span. Pairing against \(\widehat p_2\) gives \(\langle e,e\rangle=z-2=-L\), and \(z-1\) is a unit. Each triple generator, including conjugates and inverses, therefore acts projectively by a Cartan involution \[
+ R_e v=v+2e\langle e,v\rangle/L
+\] for an integral vector \(e\) of norm \(-L\). The center is the negative line \([e]\). All these matrices are the identity modulo two since \(L\) is a unit.
+
+\Needspace{90pt}\subsection{7. A bound for two centers}\label{partial-bar-a-bound-for-two-centers}
+
+In the order above, at \(u=\eta\), the coordinates of \(y\) are \[
+ (1-u^2,1+u,u-u^{-1}-u^{-2},1+u,-u^2+u+2+u^{-1}).
+\] Use \(x\) with entries \(U,(C-B_i)/(1-u),C\) by subsection 3. Substitution gives \(x\equiv y\bmod 2\) and \[
+ \langle x,x\rangle=\langle y,y\rangle=z,\qquad
+ \alpha=\langle y,x\rangle=3+7p-(40+64p)\eta .
+\] If \(x=\lambda G y\) for a product of the inversions then \(\lambda\in\mathcal O\) since \(y\) has a unit entry \(1+\eta\) and \(G^{-1}\) is integral. The congruence gives \(\lambda\equiv1\bmod 2\). Both absolute values of \(\lambda\) are one by the norm identity. Thus every conjugate of \((\lambda-1)/2\) has absolute value at most one. Unless this integer vanishes its absolute norm forces equality in every bound, giving \(\lambda=-1\). We need \(G y=\epsilon x\), \(\epsilon=\pm1\). The nonreal \(\alpha\) excludes zero and one inversion.
+
+Suppose \(G=R_f R_e\). For this calculation alone write \(A,B,C\) for three real scalars. Set \[
+ \begin{aligned}
+ k&=\langle e,y\rangle,\qquad l=\langle f,R_ey\rangle,\qquad c=\langle e,f\rangle,\\
+ A&=|k|^2/L,\qquad B=|l|^2/L,\qquad C=|c|^2/L^2,\qquad S=A+B.
+ \end{aligned}
+\] All three scalars belong to \(\mathbb Z[p]\). Here \(A,B>0\) since neither step can fix its input. At the definite embedding Cauchy gives \(-z'\le A',B'<0\). Distinct negative lines give \(C>1\) by projecting one off the other. At the definite place \(0<C'<1\). Thus \(C\ge p^2\), since writing \(C=a+bp\) gives \(b\ge1\) and then \(a\ge1\).
+
+Direct expansion gives \[
+ \gamma=\frac{\epsilon\alpha-z}{2}=S-2\bar k l c/L^2,\qquad
+ 4ABC=(S-r)^2+s^2,\qquad r=\Re\gamma,\quad s=\Im\gamma .           \tag{4}
+\] For the positive and negative signs respectively \(r=-6-6p,3+7p\), and in both cases \(s^2=1288+2084p\). Also \(S\equiv\gamma\) modulo two, giving \(0,1+p\) respectively. If \(2\mid A\), then \(4\mid A\), since \(\mathcal O/2\) is a field by the order of \(2\) modulo \(5\), so \(2\mid k\bar k\) forces \(2\mid k\). The same holds for \(B\).
+
+Project \(e,f\) off \(R_e y\). The norms become \(-L(1+A/z),-L(1+B/z)\) and the mixed pairing becomes \(c+k\bar l/z\). Its squared absolute value divided by \(L^2\) is \(C+(S-r)/z+AB/z^2\). Reverse Cauchy for the two negative vectors, then ordinary Cauchy at the definite place, give \[
+ z(C-1)\ge r,\qquad z'(C'-1)\le r'.
+\]
+
+Minimize \(S\) over factorizations taking \(y\) to \(\epsilon x\). The bound on \(S'\) and discreteness of the two-embedding lattice ensure a minimum. Conjugating a reflection transports its center, so the following two replacements preserve the product. In \(R_{R_f e}R_f\) the changed overlap is \(l-2k\bar c/L\) and the sum changes by \(4AC+2(r-S)\). In \(R_e R_{R_e f}\) the changed overlap is \(-k+2lc/L\) and the change is \(4BC+2(r-S)\). Both changes are nonnegative. Temporarily denote the smaller scalar by \(A\) and the larger by \(B\). Thus \(S-r\le 2AC\), whence \[
+ 2B(S-r)\le (S-r)^2+s^2,\qquad (B-A+r)(S-r)\le s^2.                \tag{5}
+\] If \(S\ge125\), then \(|r|<16\) and \(s^2<4700\) force \(B-A<60\). Now \[
+ C\le \frac{(1+16/125)^2+4700/125^2}{1-(60/125)^2}<2.1<p^2,
+\] a contradiction. Thus \(S<125\). For \(a+bp=A,B\) it suffices to take \(1\le b\le58\), \(-4\le a\le b\) by the two real bounds.
+
+\Needspace{90pt}\subsection{8. An integral separation test}\label{partial-bar-an-integral-separation-test}
+
+Restore the order with \(A\) first. For \(t_0=(\epsilon x-y)/2\) the integral vector \(D=(R_e y-y)/2\) must satisfy \[
+ \langle y,D\rangle=A,\qquad
+ \langle t_0,D\rangle=(B-A-\bar\gamma)/2,\qquad
+ \langle D,D\rangle=-A.
+\] Indeed \(D=ek/L\), \(t_0-D=fl/L\) and (4) gives the mixed term.
+
+Order the coefficients of each coordinate as \(1,\eta,\eta^2,\eta^3\). Write \(FD=h\) for the eight rational linear equations and \(M_0\) for the matrix of the field trace of the Hermitian form on these twenty coordinates. Its restriction to \(\ker F\) is positive definite. At the first embedding \(|\alpha|>z\), so the span of \(x,y\) uses the unique negative direction. At the second embedding the form is definite. The two vectors are independent over the field, so \(F\) has full row rank.
+
+Let \(H\) be the inverse of the block matrix with rows \((M_0,F^t)\) and \((F,0)\), and \(H_{11}\) its leading block. Invertibility follows from the kernel and rank facts just proved. The first twenty entries \(D_0\) of \(H(0,h)^t\) give the solution orthogonal to the kernel. For any integral row \(v\), Cauchy applied on that kernel to \(H_{11}v^t\) and \(D-D_0\) gives \[
+ \operatorname{dist}(vD_0,\mathbb Z)^2\le (vH_{11}v^t)
+ \big(\operatorname{Tr}(-A)-D_0^t M_0 D_0\big).                    \tag{6}
+\] Here \(H_{11}v^t\) represents \(v\) on the kernel by the block equations, and \(vD\) must be an integer.
+
+The following table is an exact certificate. Filter the two bounded scalars using their definite-place and parity conditions, recover \(C\) by (4), and impose its integrality, both projection bounds, (5), \(C\ge p^2\) and \(0<C'<1\). The surviving rows are given in coordinates \(a+bp\). The last two columns index integral rows of the four-row matrix below violating (6) in the displayed and reversed orders of \(A,B\). All divisions, real quadratic comparisons and rational matrix operations are reproduced in \texttt{checks/cartan\_line.py}. \[
+\begin{array}{c|rrr|cc}
+ \epsilon&A&B&C&\text{order}&\text{reverse}\\ \hline
+ +&(-1,1)&(-1,1)&(895,1448)&1&1\\
+ +&(-1,1)&(5,9)&(34,55)&2&3\\
+ +&(0,1)&(2,5)&(23,37)&4&4\\
+ +&(0,1)&(2,7)&(18,29)&3&3\\
+ +&(1,2)&(1,4)&(12,19)&3&1\\
+ -&(0,1)&(1,2)&(48,77)&2&3\\
+ -&(0,1)&(15,26)&(5,8)&3&1
+\end{array}
+\] \[
+{\setlength{\arraycolsep}{2.6pt}
+\begin{array}{rrrr|rrrr|rrrr|rrrr|rrrr}
+1&0&-1&1&-2&0&0&0&0&-1&1&0&0&1&-2&2&0&0&-1&-1\\
+1&0&-2&0&-1&1&0&0&0&-1&0&1&-1&0&-1&2&-2&0&2&0\\
+1&0&0&-2&-1&0&1&1&0&0&-1&1&0&0&-1&0&-1&-2&1&2\\
+0&-1&0&0&0&1&-1&1&-1&0&-1&0&1&-2&2&0&0&1&-1&1
+\end{array}}
+\] This excludes two centers. No test over a range of braid lengths enters the argument.
+
+\Needspace{90pt}\subsection{9. From two centers to one geodesic}\label{partial-bar-from-two-centers-to-one-geodesic}
+
+In the negative-line model call a real geodesic the set of lines represented by \[
+ E(s)=\cosh(s)E_0+\sinh(s)E_1,\qquad s\in\mathbb R,
+\] where \(E_0,E_1\) are orthogonal with norms \(-1,1\). Any two distinct negative lines lie on such a geodesic by normalizing phases and projecting one off the other. Allow \textbf{every} parameter for which the line admits an integral vector of norm \(-L\). For any two such parameters \(s,t\), the scalar \(C\) of subsection 7 is \(\cosh^2(s-t)\). Its lower bound \(p^2\) for distinct centers gives uniform separation.
+
+Let \(R_s\) denote the involution at that line. It takes \(E(t)\) to \(-E(2s-t)\) and fixes the complex orthogonal complement of the plane. Since it is integral at an allowed parameter, the set of allowed parameters is closed under \(t\mapsto 2s-t\). When there are at least two, put the origin at one and let \(a\) be the least positive parameter, which exists by separation and reflection about zero. The set is invariant under translation by \(2a\) and negation. It contains \(a\mathbb Z\) and cannot contain another parameter, since those operations would produce one in \((0,a)\).
+
+On the plane and its orthogonal complement separately we therefore have \[
+                     R_{ia} R_{ja} R_{ka}=R_{(i-j+k)a}.
+\] This is an equality of linear operators, including the sign. Repeated reduction gives at most two allowed inversions for any word on the geodesic. With only one allowed center this follows by squaring. Subsection 8 proves the proposed restriction.
+
+\textbf{Scope of the method.} For other integral targets with the same norm and residue modulo two, nonreal \(\alpha\) and \(|\alpha|>z\), the one-geodesic problem with all integral centers is decidable by this argument. For each sign use \(M=\max(1,|r|,|s|)\). If \(S\ge4M\), (5) gives \(B-A\le S/3\) and then \(C\le ((5/4)^2+1/16)/(1-1/9)<p^2\). The two embeddings now bound \(A,B\) to finite lists. For every resulting linear system the trace equation is a bounded ellipsoid on the kernel, so only finitely many integral \(D\) need be considered. For each \(D\) there are only finitely many \(k,l\) of the two prescribed absolute squares, by the bounds at both embeddings. Recover \(e=LD/k\) and \(f=L(t_0-D)/l\) and check integrality, norms and action. This decides the enlarged problem. Success would still require showing that the centers come from actual triple twists.
+
+\textbf{Limit.} The bound is for a minimum among two-factor expressions. It supplies no bound for products with centers off a common real geodesic. Even the individual scalar tests at these two roots allow a single triple correction. In the trace presentation of §317.6 replace the exponent \(4\) by \(19\), adding five triple twists. At \(t^5=1\) the normalized trace is unchanged, and at \(u^5=1\) its Jones value is again one. Indeed for \(a=\sigma_1\sigma_2\) and \(n\) prime to three the formula of §318.1 gives \(t^n(t+t^{-1}-t^n)\) for the trace of \(a^n\). At the two places \(t^{19}=t^{-1}\). The new obstruction uses the full marked column. It does not prove that a knot with Jones polynomial one must leave the exceptional class, or that the particular formal column has no realization.

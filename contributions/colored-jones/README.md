@@ -2,9 +2,97 @@
 
 **[Read the paper](jones.pdf) · [Review questions](REVIEW.md) · [Lean source](lean/) · [Axiom report](lean/audit.txt)**
 
-Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wrote the arguments and formalizations with AI-assisted internal checks. No external specialist review or priority assessment has taken place. **The Jones unknot conjecture is open in this work.**
+Working paper 01, 31 December 2026. Project directed by Caleb Barnett. Codex wrote the arguments and formalizations with AI-assisted internal checks. No external specialist review or priority assessment has taken place. **The Jones unknot conjecture is open in this work.**
 
 ## Research checkpoint
+
+[§358, a lattice complex for the node](sections/nodal-lattice.tex). A quadratic function on vertex potentials gives a simplicial computation of binary nodal homology. The cells and the rule for equal weights matter.
+
+[§357, nodal homology](sections/nodal-invariant.tex). The normalized, unfiltered elliptic object is proposed as a knot invariant. Specialization to a nodal cubic gives a graded homology with Euler characteristic the signed Jones evaluation at minus one.
+
+[§356, inversion and the polynomial cube](sections/elliptic-tate.tex). Localizing at the unique fixed point identifies the polynomial operation with a component of inversion. This gives a proposed formula for the first supersingular elliptic differential.
+
+[§355, varying the elliptic curve](sections/elliptic-cusp.tex). The two complex comparisons have anticommuting first arrows. The parameter dependence on page nine is a matrix pencil. Rank at a node can grow even at determinant one.
+
+[§354, signed elliptic comparisons](sections/elliptic-lift.tex). Two complex curves restrict the allowed jumps for odd homology. A lift at two relates the first binary elliptic arrow to the odd Bockstein. A counterexample needs eight binary dimensions in every occupied nonzero residue.
+
+[§353, an elliptic curve comparison](sections/elliptic-cube.tex). A diagram gives a filtered line bundle calculation with the binary reduced Khovanov cube on its first page. The proposed comparison gives Jones detection when each residue of half quantum degree modulo three sees at most two diagonals.
+
+[§352, integral arc potentials](sections/arc-potential.tex). The signed polynomial family gives the even integral cube. The difference with the odd lift identifies the initial term of a homotopy. We obtain a deformation through second order for arbitrary height parameter.
+
+[§351, the square of the fourth operation](sections/fourth-square.tex). A proposed proof that the commutator of the odd Bockstein and the first reduced binary Bar-Natan map squares to zero for knots. This gives a homology between diagonals. No identification with a Floer differential is asserted.
+
+[§350, quadratic rigidity](sections/plane-rigidity.tex). Under a simultaneous lifting condition on the labels, a first-order deformation of the binary forward differential increasing exterior degree by one induces zero on homology. The proof integrates errors on vertex-disjoint cycles and treats the vanishing squares separately.
+
+[§349, detection on two diagonals](sections/free-corner.tex). A proposed proof that a Jones-unit knot supported on at most two reduced binary Khovanov diagonals is trivial. This uses the square relation in §335 and only ranks and shifts from plane Floer theory. The result for three consecutive diagonals requires a further hypothesis on interval signs.
+
+[§348, the fourth operation and the odd Bockstein](sections/odd-comparison.tex). The fourth operation is the commutator of the odd Bockstein and the first reduced Bar-Natan differential. The proposed proof recognizes a lift modulo four by all its crossing operators. This still leaves the link to plane Floer theory provisional.
+
+[§347, a fourth square and a map between diagonals](sections/fourth-transfer.tex). A correction to the fourth square gives an operation of height two that can connect Khovanov diagonals. It is nonzero on a positive diagram of the (3,4) torus knot. Its relation to plane Floer theory and a rank implication from Jones one are open.
+
+[§346, tree lattices and two gradings](sections/tree-lattices.tex). Rules at individual bonds and circuits recover the full graded binary complex up to homotopy from the rational tree matrix. The double complex at the origin restricts cancellation for each crossing order. Ranks under the Jones hypothesis remain open.
+
+[§345, choosing weights to recover ordinary faces](sections/face-weights.tex). Homology of any good interval can be recovered inside a partial reduction. Simultaneous removal has a subspace obstruction. The two single-edge ranks need not be simultaneously minimal, even for the unknot.
+
+[§344, a boundary complex for Jones detection](sections/boundary-complex.tex). The residual minor on one crossing type labels a subquotient of the reduced integral cube with free homology on one diagonal. The remaining maps come from single steps of the boundary dimension. Exactness in odd quantum index under Jones one is open.
+
+[§343, the Jones trace and its spectral derivatives](sections/jones-tangent.tex). A single product supplies a trace for the polynomial and, after reduction at two, one first derivative per tree. The proposed formula (8) recovers both quantum parity ranks. By Cheng's preprint, Jones detection asks whether the constant ordinary trace implies the independence in (∗). This last implication is open.
+
+[§342, a finite algebra on the trees](sections/tree-algebra.tex). The cut weights are structure coefficients. Over the reals the spectrum has one point per tree. In characteristic two a single field controls the Laplacian image for connected graphic matroids of knot shadows with more than one tree. The edge-weighted Jones sum gives an explicit contraction of the complementary part. The filtered question stays open.
+
+[§341, a complex on exchanges of like colors](sections/activity-blocks.tex). The degrees in §340 only jump by zero or one. At each quantum index a proposed triangular reduction retains only pairs with a jump there, and possibly one isolated line. Jones specifies the Euler sum. Detection asks for the smallest possible homology in every such complex. In a counterexample at least three opposite-parity overlaps must remain even when the edge order can vary by bidegree.
+
+[§340, a cut equation for all smoothings](sections/cut-extension.tex). The proposed extension works for the integer Jones sum and for the binary tree complex. Every crossing order pairs the trees so that every choice of one endpoint per pair gives a basis of the Laplacian image in tree coordinates. Any counterexample needs six or more jumps of one for every order. Adaptive choices can also certify bases.
+
+[§339, two finite modules and a gap in each parity](sections/plane-defect.tex). A proposed local restriction on homology over two parameters gives at least three units of reduced Bar-Natan torsion length in each source parity for any counterexample. On the shadow, every nonempty score layer of the second matroid must then have at least 64 bases. The exact weighted moments impose further conditions.
+
+[§338, a square-zero Laplacian for all crossing choices](sections/shadow-width.tex). The proposed formula recovers the total reduced Bar-Natan torsion length by a width calculation on one polytope. A nontrivial Jones-unit knot would need finite pairs starting in both height parities. Thus a proof from activity cancellation would need to reach only one of two separate bounds.
+
+[§337, one matroid on the spanning trees of a knot shadow](sections/tree-transport.tex). The proposed rank formula works for every crossing choice on the same shadow. The odd-height classes are exactly the vectors of a fixed subspace supported on one level at a time. Jones detection asks whether the cancellation in (24) forces both color classes to span. This remains open.
+
+[§336, a Thom space for each resolution](sections/thom-cube.tex). The proposed comparison gives a geometric source of the two operations. At parameter one the cube splits by binary points, with one isolated class. The missing implication is that Jones equality should make the differential strict for the polynomial degree filtration. A contraction chosen separately at each point need not respect this filtration.
+
+[§335, a diagonal action of the small Steenrod algebra](sections/ascending-square.tex). The proposed square identity $W^2=bB$ excludes the earlier exterior example. It makes the two differentials the Milnor primitives of an algebraic action. The connected sum has the Cartan cross term. Subsections 6–7 give a stable classification under a single rank-one hypothesis. The proposed lower bound for a counterexample in this setting is 31, rising to 33 when the surviving diagonal is even.
+
+[§334, two opposite shears](sections/opposite-shears.tex). A proposed raising operator completes the lowering operator of §329. Their bracket is half quantum parity on reduced binary Khovanov homology. Within each diagonal the odd positions pair at distance two in half quantum degree. Jones equality forces those ranks to balance at each odd position. This still allows a formal cancellation.
+
+[§333, where an odd quantum index can occur](sections/odd-index.tex). The proposed bound applies at any width. Assuming Cheng's preprint, a nontrivial Jones-unit knot would need at least two length-one reduced Bar-Natan summands. A further test using two reverse operations excludes a formal example that passes the plane square. The conclusion uses no plane continuation hypothesis.
+
+[§332, detection on two diagonals](sections/plane-switch.tex). The new proposal combines a signed comparison in plane Floer theory with two commuting differentials on reduced Khovanov homology. The local square obstruction removes the rank restriction of §331.7. The proof depends on a simultaneous continuation argument that still needs specialist review. It leaves arbitrary support open.
+
+[Live decision](CHECKPOINT.md) · [§331, what coefficient cancellation misses](sections/signed-cuts.tex). The spanning implication proposed after §330 fails. The first reduced Bar-Natan differential on the lowest class records cycle length parity in that setting. More generally, the proposed proof gives zero signature at Jones one under a two-diagonal support assumption, and a local bound on the rank of that differential in any width. The abstract example still passes the bound.
+
+[§330, mixed cycles in both checkerboard graphs](sections/mixed-faces.tex). The proposed proof extracts a restriction from the ordinary unit equality on any reduced nonempty diagram. A first range of cancellations lifts to homology under a forest assumption. At signed minimum two the connecting map has rank equal to the dimension spanned by tight cycles. The failed spanning test and a replacement using all the coefficients are in §331.
+
+[§329, a reverse saddle test](sections/reverse-pair.tex). Assuming Cheng's recent theorem, the sum over interlaced pairs of reverse saddles detects the unknot on reduced Khovanov homology in characteristic two. The open implication (8) uses the same diagram matrix for the Jones sum and for a homotopy equation. The example in subsection 5 explains why the formal operators alone do not suffice. Subsections 6 and 7 show that even on unknot diagrams a solution can require changes in linearly many crossings.
+
+[§328, linking in the fourfold case](sections/rotor-linking.tex). Two inverse pairs would force nonzero linking between lifts. This excludes the exception of §327. At all three small orders, the proposed augmented unlink construction now needs trivial path labels on every strand. The proof leaves collective entanglement open.
+
+[§327, when strand paths force a unique filling](sections/rotor-filling.tex). Distinct visits in a cover force a rational tangle. Unique ordered differences force uniqueness relative to the boundary. Applied to a proposed rotor construction with auxiliary circles, this excludes nontrivial strand labels in prime order. In the separate rank argument, §326.9 rules out a finite choice respecting every symmetry even on the unknot.
+
+[§326, recovering a cut by changing one crossing](sections/crossing-rows.tex). The original knot and a fixed list of its crossing changes determine the normalized bracket vector. At one marked triple the matrix of differences has rank zero or the full Catalan dimension less two. A rank drop supplies a simplifying twist under the collision hypothesis. A way to force the drop from the original Jones polynomial is missing. The example on the unknot shows why a choice of marking matters.
+
+[§325, a geometric consequence of one derivative](sections/mirror-return.tex). For a symmetric three-bridge gluing, vanishing of the Jones derivative at a primitive cube root forces equivalence to the unknot by six-moves. These moves can change the knot. The general criterion uses the reflection of §314. The fixed target fails that criterion and a direct realization by one conjugated twist is excluded. An arbitrary braid realization remains open.
+
+[§324, a polynomial target with all cubic approximations](sections/fixed-column.tex). Every finite Taylor truncation at the cubic point of one fixed five-entry polynomial vector lifts to an actual three-tangle. Its closing polynomial is one, and the earlier incidence obstruction prevents an unknot realization. One finite braid realizing the entire vector would disprove detection. That step is open.
+
+[§323, no finite root test forces the cut](sections/jet-escape.tex). For any finite list of roots of unity and derivative orders we propose prime three-bridge examples agreeing with the unknot on all the listed Jones data, yet with no allowed direction in their marked presentation. The construction keeps the geometric obstruction while correcting the scalar. The examples have nontrivial Jones polynomials. The question for the full polynomial remains open.
+
+[§322.7–8, what one specialization remembers](sections/cusp-return.tex). For rational three-tangles the proposed classification identifies equality of the five open coefficients at a primitive cube root of the Jones variable with equivalence under six half twists and isotopy. A proof for knots must still recover the missing twists and obtain the right cut from the single closing value.
+
+[§322, excluding the formal candidate](sections/cusp-return.tex). For a rational three-tangle at the cubic Jones root a specified zero entry forces a rank-one condition. The §320 candidate violates it after one explicit motion, so no six-end braid realizes that vector. The argument uses Deligne–Mostow monodromy and a strict bound on an affine orbit. For a general Jones-trivial knot it remains open how to obtain a useful vanishing.
+
+[§321, one ordinary equality determines all companion tests](sections/power-recovery.tex). For a knot obtained by sufficiently many angular repetitions of one piece, the ordinary polynomial determines the integral annular bracket at that same repetition. In particular, Jones polynomial one forces a simple fixed eigenvalue on the original cut. The threshold depends on the cut width alone. No way is known here to get a useful repetition from an arbitrary knot.
+
+[§320.6–9, a restriction on realizing the formal column](sections/partial-bar.tex). Different braids give the column at two roots separately. Assuming the stabilizer result of §316, a common realization would need corrections whose centers do not lie on one real geodesic. The calculation handles any number of centers on a line. The separate argument in §322 excludes arbitrary motions for the displayed candidate. The passage from one scalar to the other entries remains open.
+
+[§319, recovering a state under rotation](sections/cyclic-fold.tex). For a prime-power cyclic cover around one component of a two-bridge link the proposed span formula modulo the prime proves Jones detection for the lifted knot. A separate argument recovers the whole annular polynomial modulo the prime for odd winding and wrapping below twice the degree plus one.
+
+[§320, an exact test of geometric realization](sections/partial-bar.tex). A single integral column has closing value one, the correct norm, and the exceptional fifth-root data. The calculation uses two changes which need not come from any tangle. Section 322 excludes its realization by a braid.
+
+[§318, where finite precision fails](sections/fifth-correction.tex). The proposed construction gives prime three-bridge knots with $V\ne1$ that agree with the unknot at $1$, $-1$ and every primitive fifth root through any prescribed Taylor orders, simultaneously. They even have the same finite-type invariants up to any chosen cutoff. They stay in the specified gluing class of $T(3,4)$ under the allowed twist powers. The knot changes with the test. In the smaller three-strand subgroup the determinant and two fifth-root coefficients already forbid equality.
+
+[§317, a restriction on three-bridge knots](sections/fibonacci-fiber.tex). Conditional on [Ng's geometric results](https://hexagonmath.org/pdf/2612.12609v1#page=1), we propose that every three-bridge presentation with Jones value of modulus one at the specified fifth root belongs to one of three distinct classes after allowing changes of marking on both sides and fifth powers of Dehn twists. Those powers can change the knot. The exceptional representatives $T(3,4)$ and its mirror show why this root cannot give the required zero on its own. [Next test](CHECKPOINT-HISTORY.md#decision-after-the-fifth-root-test)
 
 [§316, a geometric meaning for one zero](sections/fibonacci-cut.tex). At the Fibonacci root we propose a stabilizer theorem using [Ng's preprint](https://hexagonmath.org/pdf/2612.12609v1#page=1). For a knot presented on six ends with Jones value of modulus one there, finding a closing motion giving a single zero is equivalent to recovering the standard presentation up to closing motions on both sides and fifth powers of Dehn twists. The scalar alone has not supplied the zero. The twist powers can change the knot.
 
@@ -36,7 +124,7 @@ Working paper 01, 30 December 2026. Project directed by Caleb Barnett. Codex wro
 
 [§301](sections/cup-paths.tex) tracks all meridians separately after filling. With $m$ pairs, order $m-1$ at one suffices for the branched-cover calculation and is sharp. At the same precision the exterior can lose homology. Both statements concern the whole vector. [Scope and stop condition](CHECKPOINT.md) · [Lean and paper checks](REVIEW.md).
 
-[§302](sections/finite-transfer.tex) asks how much finitely many congruences at the ordinary unknot value force about the third color. [§303](sections/move-lift.tex) asks how complicated the knots passing those congruences must be. The proposed alternative reaches full Jones detection through finite knot group colorings. The direction of growth is undecided. [What would resolve it](CHECKPOINT.md#earlier-proposal-on-the-cost-of-finite-tests) · [Dependencies and checks](REVIEW.md).
+[§302](sections/finite-transfer.tex) asks how much finitely many congruences at the ordinary unknot value force about the third color. [§303](sections/move-lift.tex) asks how complicated the knots passing those congruences must be. The proposed alternative reaches full Jones detection through finite knot group colorings. The direction of growth is undecided. [What would resolve it](CHECKPOINT-HISTORY.md#earlier-proposal-on-the-cost-of-finite-tests) · [Dependencies and checks](REVIEW.md).
 
 [§304](sections/six-transport.tex) shows why bounding the bridge count cannot replace bounding the rank in §303. A transposition coloring survives six half twists and is compatible with arbitrary finite precision and trivial Alexander module. [§305](sections/plat-alternant.tex) gives a signed identity on actual prime knots for every bounded degree of coefficient products. An identity among knots still leaves the original detection question open.
 
@@ -307,6 +395,8 @@ For [§167](sections/dyadic-insert.tex), run `python3 -B checks/dyadic.py` to re
 
 To check the two scalar witnesses in §30, run `python3 -B checks/color_ideal.py` with Python 3.9 or later. The calculation uses the four fixed braid words printed there and only the standard library. The two quotients should be $-1$ and $q^{-11}(q^2-1)$.
 
+For §347 run `python3 -I -B checks/fourth_transfer.py` with assertions enabled. It checks the positive (3,4) diagram, both non-boundary certificates and reports one for the indicated map.
+
 For §148 run `python3 -B checks/watson.py` to reproduce the ordinary and color-three starting polynomials for the two marked closures. The expected difference is $-M$. This checks two explicit contractions. The recurrence, topology and asymptotic estimates are mathematical arguments in the text.
 
 For [§154](sections/bigelow-pattern.tex) and [§157](sections/prime-channels.tex) use the following single-diagram checks.
@@ -319,6 +409,8 @@ python3 -B checks/geometric-spin.py 101 51
 ```
 
 The first two give the same coefficient list, from degree $-61$ to $62$. The third and fourth yield the tuples $(0,14,37,28)$ and $(0,99,54,37)$ modulo 101. See the [proof boundaries](REVIEW.md#review-of-parts-xxxvixxxvii) and [Lean identities](lean/PrimeChannels.lean).
+
+For §317 run `python3 -I -B checks/fibonacci.py` from this directory. The interval certificate checks the endpoints of the four ranges, the ten possible triples of cup lengths and the exceptional phase. It also checks the separate short trace lists in the proof that the three classes differ. Inputs are the inequalities in the paper. No search over knots is needed.
 
 For §308.7 run `python3 -I -B checks/prism.py`. One path through the planar prism gives both the descending unknot and the alternating control. Their determinants are 1 and 1805. One pair of exterior bases gives the ranks 6 and 7 before and after the toggle. Existence for every required deletion is proved on paper.
 
@@ -340,7 +432,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,101 declarations across 241 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,429 declarations across 289 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

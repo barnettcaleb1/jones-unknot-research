@@ -1,0 +1,164 @@
+\papersection{Two opposite shears on binary Khovanov homology}{Two opposite shears on binary Khovanov homology}{opposite-shears}
+We propose a contraction on the part of reduced binary Khovanov homology with quantum degree two modulo four. It pairs groups on each diagonal separately, in quantum gradings differing by four. Its lowering operator uses interlaced crossings, which need not be adjacent in the diagram. A second application gives reciprocal commutator formulas for two differentials. The argument uses no plane comparison.
+
+\Needspace{90pt}\subsection{1. Statement}\label{opposite-shears-statement}
+
+Let \(K\) denote reduced Khovanov homology over \(k=\mathbb F_2\) of a based diagram of a knot. Use \((i,a)\) for height and half quantum grading and \(\delta=a-i\). Write \(\varepsilon\) for multiplication by \(a\bmod2\). Use the following operators as in \hyperref[note-reverse-pair]{the reverse saddle calculation (\S\ref*{note-reverse-pair})}.
+
+\begin{itemize}
+\tightlist
+\item
+  \(b\) has degree \((1,1)\) and is the first reduced Bar-Natan differential.
+\item
+  \(B\) has degree \((3,3)\) and is the third differential in Cheng's polynomial cube at parameter zero.
+\item
+  \(N\) has degree \((-2,-2)\) and is induced by the sum of products of reverse saddles, one per unordered pair of interlaced crossings.
+\end{itemize}
+
+All brackets of operators in this section are sums of the two compositions. The indices of arrows refer to the chosen diagram. No assertion about a canonical family of operations under changes of diagram is needed.
+
+\textbf{Proposed theorem.} There exists a map \(W\) of degree \((2,2)\) on \(K\) satisfying \[
+\begin{split}
+ {}[W,N]&=\varepsilon,\qquad N^2=0,\\
+ {}[W,b]&=B,\qquad [W,B]=0,\\
+ {}[N,B]&=b,\qquad [N,b]=0.
+\end{split}\tag{1}
+\] There are divided powers in the lowering direction. On \(K\) put \[
+     F_s=\prod_{e}(1+sH_e)=\sum_{r\ge0}s^r N^{[r]},\qquad
+     H_e=H_j H_l,\quad e=\{j,l\},
+\] with \(H_j\) the reverse saddle and the same interlaced pairs. The product descends even though individual factors need not. Then \[
+      F_s^{-1} W F_s=W+s\varepsilon+s^2 N,\qquad
+      F_s^{-1} B F_s=B+s b .                                   \tag{2}
+\] Here \(s\) is indeterminate. This is the commutator pattern of the raising, lowering and weight operators for \(\mathfrak{sl}_2\) in characteristic two, with \(b,B\) forming its two-dimensional module when nonzero. We have not constructed a group action in both directions.
+
+\textbf{Consequence.} At each fixed \(\delta\) the entire odd-\(a\) part is contractible for \(N\). Indeed if \(Nx=0\) there then \(NWx=x\). The contraction may be replaced by \(WNW\), whose square vanishes by \(NWN=N\) and \(NW^2N=0\) on this part. Thus for each \(\delta\) there are nonnegative integers \(m_{\delta,a}\) of finite support with \[
+ \sum_{a\ {\rm odd}}\dim K_{a-\delta,a}\,z^a
+        =(1+z^2)\sum_{a\ {\rm odd}} m_{\delta,a}z^a.               \tag{3}
+\] The integer \(m_{\delta,a}\) is the rank from \(a+2\) to \(a\). This is an equality of dimensions over the integers. In particular the odd part cannot be supported at one position on any diagonal.
+
+For \(V=1\), the \(N\)-pairs starting at any one odd position have equal total ranks in the two height parities. Indeed the signed odd part of the Euler sum is zero, and each pair has the same height parity at both ends. Divide the signed version of (3) by \(1+z^2\). This extracts a restriction at each position from one ordinary Jones equality.
+
+\textbf{Source boundary.} The input is \href{https://arxiv.org/html/2612.46750v1\#S3}{Zhechi Cheng, arXiv:2612.46750v1, §§3--4}, especially the calculation that changes the third differential. We restore two terms lost when imposing \(h^2=0\). A derivative in the parameter corrects their effect. The two operations can then be compared on the same polynomial cube. This use of the calculation and (1)--(3) are proposed deductions, with no assertion of priority. We give the transfer in detail because forgetting the derivative before transfer would lose the grading term in (1).
+
+\Needspace{90pt}\subsection{2. Two discarded terms}\label{opposite-shears-two-discarded-terms}
+
+Use the notation of \hyperref[note-reverse-pair]{the reverse saddle calculation, subsection 2 (\S\ref*{note-reverse-pair})}, now over the full polynomial ring \(k[h]\). At each vertex take the polynomial ring in the \(c_j\). Write \[
+\begin{gathered}
+ x_j=c_j^2,\quad y_j=x_j+h,\quad \theta_j=(Ax)_j,\quad
+ \omega_j=c_j\partial_{c_j}+\sigma_j+\nu_j,\\
+ Q_h=\sum c_j(\theta_j+y_j\omega_j),\quad D=\sum c_j E_j,\quad
+ H_j=c_j F_j,\quad Z_j=F_j\omega_j,\quad R_j=c_j\omega_j .
+\end{gathered}
+\] Here \(A\) is the interlacement matrix, \(\sigma\) the vertex, \(\nu\) the negative crossing bits and \(E_j,F_j\) the maps raising and lowering the bit when possible and zero otherwise. In this display \(F_j\) is a bit map, distinct from the family \(F_s\) on homology. Use \(Z=\sum Z_j,\ R=\sum R_j\) and \(\mathcal N=\sum_e H_e\). Set \[
+      T=Q_h+uD,\qquad v=u^2 .
+\] Weights of \(h,c_j\) are two and one. The full quantum degree is \(2n+i-2|\nu|\) minus polynomial weight. Assign \(u\) height \(-1\) and quantum degree \(-3\). Thus \(T\) has height zero and quantum degree \(-3\).
+
+The operator \(Q_h\) squares to zero. The cross terms vanish because all squares commute with the parities, and the remaining sum is \(\sum_j x_j\theta_j(\theta_j+x_j+h)=0\) by symmetry and zero diagonal of \(A\). As before, \(D^2=[D,Q_h]=0\). Cheng's vertex proof in \href{https://arxiv.org/html/2612.46750v1\#S3.SS2}{Lemma 3.1 and Proposition 3.2} works over \(k[h]\). The elimination first uses independent linear forms in the \(y_j\) and then monic relations \(t_j^2+h t_j\) in successive free variables. These give the same regular sequences and free squarefree bases over \(k[h]\). The circle map calculation uses the relation \(X^2=hX\) on unmarked circles. Thus \(C=H(Q_h)\) is free, concentrated in even quantum degrees, and \(D\) on \(C\) is the reduced Bar-Natan differential.
+
+Let \(\eta=[Q_h,-]\) and \(\partial_D=[D,-]\). In Cheng's (4.8) let \(S=\sum_{e<f}T_e T_f\) with \(T_e=\partial_D H_e\) and put \(M=\sum_{e<f}H_e T_f\). We distinguish this \(M\) from Cheng's final correction, here denoted by \(C_*\). Use \(L\) of his (4.9) and the single-crossing operators \(P_j\) from \href{https://arxiv.org/html/2612.46750v1\#S4.SS5}{§4.5}. In particular on exponent \(m\) of \(c_j\) write \[
+ k_j=m+2-\sigma_j-\nu_j,\qquad C_j=\binom{k_j}{2}\bmod2 .
+\] The operator \(P_j\) multiplies by \(C_j\), lowers \(m\) by one and applies \(F_j\), with zero value at \(m=0\). Write \(P_*=\sum P_j\). In the present notation \[
+ \begin{split}
+ L&=\sum_{j<l}Z_j\theta_l H_l+
+         \sum_{j<l}A_{jl}(F_j x_l H_l+hH_j F_l),\\
+ C_*&=\sum_{j<l}(R_j Z_l+A_{jl}c_j F_l)
+         +\sum_j(\theta_j F_j\partial_{c_j}+h P_j),\qquad
+ \Omega=\partial_D C_* .
+ \end{split}
+\]
+
+On the full polynomial cube the identities are \[
+ \eta L=S+h^2\mathcal N,\quad
+ \eta C_*=\partial_D L+h^2 Z,\quad
+ \eta\Omega=h^2R .                                               \tag{4}
+\] For the first, the coefficient of \(H_jH_l\) in \(S\) is \(\theta_j\theta_l+A_{jl}x_jx_l\). The calculation of \(\eta L\) uses \(\eta Z_j=\theta_j H_j\) and \(\eta F_j=y_j H_j\). In place of \(x_jx_l\) it gives \(y_jx_l+h y_l=x_jx_l+h^2\). For the second, adding \(\partial_D L\) and \(\eta\) of the first sum in \(C_*\) gives \href{https://arxiv.org/html/2612.46750v1\#S4.SS5}{Cheng, (4.13)}. Adding \(\eta\) of the terms with \(\partial_{c_j}\) leaves \(h\sum_j(\theta_j Z_j+(Ac)_jH_j)\). Now \[
+ \eta P_j=(\theta_j+h) Z_j+(Ac)_j H_j,\qquad \partial_D P_j=C_j .
+\] These follow from \([P_j,c_j]=Z_j\) and \([P_j,x_j]=H_j\) using the binomial difference formula, including at \(m=0\) as in Cheng. This leaves \(h^2Z\). Applying \(\partial_D\) and using \(\partial_D Z=R\) proves the last equality of (4).
+
+\textbf{A first consequence on the Bar-Natan cube.} Since \(\partial_D M=S\), on \(C\) we have \[
+                          [D,M]=h^2\mathcal N .                    \tag{5}
+\] All operators in (5) descend to \(C\), and \(\mathcal N\) commutes with \(D\) there since \([D,\mathcal N]=\eta Z\). On \(H(K,b)\) this gives \([b_2,M]=N\), with \(b_2\) the second Bar-Natan differential of degree \((1,2)\) and the other operations induced from \(K\). In fact choose a lift \(x\) with \(Dx=h^2 y\). Then \(D Mx=h^2(My+\mathcal N x)\). Dividing by \(h^2\) and passing to the page gives the claim. The operation \(M\) commutes with \(b\) by the same argument one order earlier. Thus \(N\) induces zero on the next page, although it can be nonzero on \(H(K,b)\).
+
+\Needspace{90pt}\subsection{3. Restoring the derivative}\label{opposite-shears-restoring-the-derivative}
+
+The full-ring error in (4) is a commutator with a derivative. Define \[
+           \widehat\Omega=\Omega+h^2\partial_h,\qquad
+           Y=\mathcal N+uZ+v\partial_h .
+\] Take the derivative in the polynomial basis, not after vertex reduction. Both operators commute with \(T\). For the first, use \([Q_h,\partial_h]=R\) and \([D,\Omega]=0\). For the second use \[
+      \eta\mathcal N=0,\qquad
+      \partial_D\mathcal N=\eta Z,\qquad
+      \partial_D Z=R .
+\] The middle equality follows from \(\sum_j\theta_j H_j\) on both sides.
+
+There are constants \(\lambda_j\) such that \[
+          U=\widehat\Omega+\sum_j\lambda_j x_j
+             \quad\text{acts on } C\text{ by } h\varepsilon .      \tag{6}
+\] Here parity includes powers of \(h\). Indeed \(\widehat\Omega+h\varepsilon\) on \(C\) is \(k[h]\)-linear since both terms have commutator \(h^2\) with multiplication by \(h\). It commutes with \(D\) and each reverse saddle. For the latter use \([\Omega,H_j]=hH_j\) as in \href{https://arxiv.org/html/2612.46750v1\#S4.SS5}{Cheng, end of §4.5}. This identity follows already on polynomials from \([C_*,H_j]=0\) and \([C_*,x_j]=h H_j\). The grading changes by one in \(a\) under the reverse saddle. Consequently the sum commutes with \(x_j=[D,H_j]\) on \(C\).
+
+A single linear form in \(h\) and the \(x_j\) gives this sum on all vertices. To see why the coefficient extension is harmless, use \href{https://arxiv.org/html/2612.46750v1\#S4.SS2}{Cheng, Lemma 4.2} modulo \(h^2\). The value on the unit of each vertex determines the whole map by polynomial linearity. It has weight two above that of the unit, where reduction modulo \(h^2\) is injective. Thus the same form works before reduction. Its pure \(h\) coefficient in the \(x_j\) coordinates vanishes by the proof following Cheng's lemma. In detail, on the oriented resolution substitution \(x_j=0\) is permitted, and switching a crossing changes each of \(\Omega\) and \(h\varepsilon\) there by \(h\). The coefficient can therefore be read on the descending diagram. The cube homology there modulo \(h^2\) is the free line on a generator of grading zero. The third differential and its conjugate vanish, each \(x_j\) acts by zero, and \(h\) on this generator is nonzero. This proves (6). The adjustment by the \(x_j\) commutes with \(T,Y\) on polynomials.
+
+\Needspace{90pt}\subsection{4. Translating one parameter}\label{opposite-shears-translating-one-parameter}
+
+Put \[
+ G_s=\prod_j(1+suZ_j)\prod_e(1+sH_e),\qquad
+ \tau_s f(h)=f(h+sv),\qquad \mathcal U_s=G_s\tau_s .
+\] Take \(s\) of bidegree \((2,2)\) in height and half quantum degree. The factors of \(G_s\) commute and each added operator squares to zero. This follows at shared bits since two lowerings give zero. Therefore \(\mathcal U_s\mathcal U_r=\mathcal U_{s+r}\). Conjugating \(T\) by \(G_s\) adds \(svR\) by the same identities as for \(Y\). Indeed the terms of order \(su\) are the two copies of \(\eta Z\) and each increment commutes with the other factors. At a shared bit use \(Z_jR_j=R_jZ_j=0\). Translation adds a second \(svR\). Thus \(\mathcal U_s\) commutes with \(T\), and its coefficient of \(s\) is \(Y\).
+
+We have the exact polynomial identity \[
+        \mathcal U_s^{-1}U\mathcal U_s
+                   =U+su[T,P_*]+s^2vY .                            \tag{7}
+\] Here is a check including the quadratic term. The part \(H_e\) commutes with \(U\) since each of its two saddles has the same commutator factor \(h\). Directly from \(C_*\), \[
+ \Omega=\sum_{j<l}(R_jR_l+A_{jl}c_jc_l)
+         +\sum_j\big(\theta_j(c_j\partial_{c_j}+F_jE_j)+h C_j\big).
+\] Now \([c_j,Z_j]=H_j\), \([R_j,Z_j]=0\) and \([C_j,Z_j]=Z_j\). The last identity uses the binomial difference when lowering the bit with \(\omega_j=1\). Thus \[
+      [\Omega,Z_j]=(Ac)_jH_j+(\theta_j+h)Z_j=\eta P_j .
+\] Multiplication by \(Z_j\) kills this expression. Its commutator with \(Z_l\) for \(l\ne j\) is \(A_{jl}H_jH_l\), which commutes with all remaining factors. Conjugation by \(G_s\) adds \(su\eta P_*+s^2 v\mathcal N\). Translating replaces the \(h\) in \(\Omega\) by \(h+sv\), adding \(sv\partial_D P_*\). It also adds \(s^2uvZ\) from the linear commutator term and \(s^2v^2\partial_h\) from the derivative. These are exactly (7).
+
+\Needspace{90pt}\subsection{5. The division after transfer}\label{opposite-shears-the-division-after-transfer}
+
+Choose a homogeneous contraction of \(Q_h\) onto \(C\) over \(k[h]\), vertex by vertex. This is possible because boundaries are free as submodules of free modules over a principal ideal domain, and vertex homology is free. Homogeneous splittings may be taken by projecting onto the required degree in any splitting. Apply the contraction formula of \href{https://arxiv.org/pdf/2004.10807\#page=5}{Ballinger, Proposition 2.7} to \(uD\). The sums terminate by bounded height since the homotopy preserves the vertex and \(D\) strictly raises height. Write \(p,i_*,K_*\) for the resulting projection, inclusion and homotopy with \[
+ p i_*=1,\qquad i_*p=1+[T,K_*],\qquad pK_*=K_* i_*=0.
+\] The transferred differential is \(u d\) with \[
+                    d=D_{\rm BN}+vB_h+\cdots .
+\] Indeed the constant term is zero and only odd powers of \(u\) can occur by quantum parity. Thus \(d\) is a differential over \(k[h,v]\). Its degree is \((1,0)\) and \(v\) has degree \((-2,-3)\). At \(h=v=0\) its homology is \(K\). The two first derivatives there induce \(b,B\) on \(K\). For the second assertion, lifting a cycle through the first two powers of \(u\) leaves the coefficient of \(u^3\), exactly \href{https://arxiv.org/html/2612.46750v1\#S4.SS3}{Cheng's (4.4)}.
+
+Set \[
+     S_*=pU i_*,\qquad X=pY i_*,\qquad A_s=p\mathcal U_s i_* .
+\] All three use only even powers of \(u\) by quantum parity. They commute with \(d\) after cancelling the factor \(u\). The first is linear in \(v\) in the sense of commuting with its multiplication, and \([S_*,h]=h^2\). The second satisfies \([X,h]=v\), \([X,v]=0\). The last acts on scalars by the substitution \(h\mapsto h+sv\) with \(v\) fixed. At \(v=0\), \(S_*\) acts by \(h\varepsilon\) by (6). The reductions of \(X,A_s\) at the origin induce \(N,F_s\). At \(v=0\) the product defining \(A_s\) is the induced vertex product, so the addition law \(F_s F_r=F_{s+r}\) holds on \(K\).
+
+On the free module over \(k[h,v]\) let \(\mathcal E\) multiply by total \(a\) modulo two, counting the variables as well as the basis elements. It commutes with \(d\), \(X\) and \(A_s\) because the respective shifts of \(a\) are even, counting \(s\) when present. Equation (6) permits a division: \[
+                S_*=h\mathcal E+v\mathcal W .
+\] It follows that \[
+ [d,\mathcal W]=0,\qquad [\mathcal W,h]=0,\qquad
+                       [\mathcal W,v]=h .                         \tag{8}
+\] In a homogeneous basis this is a map of degree \((2,2)\) of the form \(h\partial_v\) plus a \(k[h,v]\)-linear matrix. The other map \(X\) is \(v\partial_h\) plus a matrix. They preserve the ideal of the origin, so both reduce there. Write \(W\) for the operation induced by \(\mathcal W\) on \(K\).
+
+The coefficient of \(h\) in (8) gives \([b,W]=B\) on \(K\). Indeed the derivative contributes \(B_h\) at \(h=0\), and commutators with the differential at the origin vanish on homology. The coefficient of \(v\) gives \([B,W]=0\). Applying the same argument to \(X\) gives the two commutators in the last row of (1). More generally compare coefficients of \(v\) at \(h=0\) in \(d A_s=A_s d\) on basis elements. The substitution on the right makes \(B\) into \(B+s b\). This gives the second formula of (2).
+
+\textbf{The bracket homotopy.} The operations need not commute with the chosen contraction. By (7) and the formula for \(i_*p\) we obtain \[
+ \begin{split}
+ {}[S_*,A_s]&=s^2v\,p\mathcal U_s Y i_*+[ud,J_s],\\
+ J_s&=p\big(su\mathcal U_s P_*+
+              U K_*\mathcal U_s+\mathcal U_s K_* U\big)i_* .
+\end{split}\tag{9}
+\] In detail, insert \(i_*p\) in each product on the left. The identity terms give the transferred polynomial bracket. The terms with \([T,K_*]\) give the last two terms of the homotopy since both polynomial operators commute with \(T\). This uses the chain maps for \(T\) and \(ud\), before dividing.
+
+The homotopy \(J_s\) has odd quantum degree, so its values on basis elements are divisible by \(u\) and only odd powers occur. It commutes with \(u\). It acts on coefficients by the same substitution as \(\mathcal U_s\). Indeed the extra term from the commutator of \(U\) with multiplication by \(h\) is killed by \(pK_*=0\) or \(K_*i_*=0\) in the two products. Thus \(J_s/u\) on \(C[v]\) preserves the ideal \((h,v)\). This is essential for specializing the homotopy after division.
+
+Since \([h\mathcal E,A_s]=sv A_s\mathcal E\), equation (9) gives \[
+        [\mathcal W,A_s]=s A_s\mathcal E+s^2p\mathcal U_s Y i_*
+                              +[d,J_s/u] .
+\] Reduce at the origin and pass to homology. The middle term uses only the product of ordinary maps on vertex homology because \(u=0\) there and both preserve \(Q_0\)-cycles and boundaries. This proves the first formula of (2). The coefficient of \(s\) gives \([W,N]=\varepsilon\). Also \(N^2=0\) since the summands of \(\mathcal N\) commute and square to zero. This proves (1).
+
+\Needspace{90pt}\subsection{6. Extensions at the ends and a limitation}\label{opposite-shears-extensions-at-the-ends-and-a-limitation}
+
+The product law gives \(N^{[r-2]}N=(r-1)N^{[r-1]}\) for \(r\ge2\). Thus (2) gives \[
+      [W,N^{[r]}]=(\varepsilon+r-1)N^{[r-1]},\qquad
+      [B,N^{[r]}]=N^{[r-1]}b\qquad(r\ge1).
+\] On even \(a\), any nonzero \(N\) from \(a\) to \(a-2\) therefore requires a class on the same diagonal at \(a-4\) or \(a+2\), by the first equation with \(r=2\). On odd \(a\), (3) is stronger than equality of totals in the two residue classes modulo four. A gap breaks the matching, so equality has to hold on each consecutive run of odd positions, with the appropriate nonnegative partial sums.
+
+Consider the no-overlap case of \hyperref[note-plane-switch]{the filtered square, subsection 2 (\S\ref*{note-plane-switch})} in its positive convention. Every odd position \(x\) carries one line on an even diagonal and one on the diagonal just below it. The matching of odd positions now partitions each run into adjacent pairs \(x,x+2\). It is the same matching on the two rows because at the start of a run there is only one possible partner in each diagonal parity. If \(x+1\) is present, both \(x-1\) and \(x+3\) must be present as well. Indeed write \(A_j,O_j\) for the even and odd height lines. By the parity lemma \(bA_{x+1}=O_{x+2}\), so \(bN A_{x+1}=O_x\). Also \(N b A_{x+2}=b A_x=O_{x+1}\). Both assertions use \([b,N]=0\). In addition \(B\) has the same source parity as \(b\) by \([W,b]=B\). These restrictions are conditional on the filtered square in that application only.
+
+\textbf{A limitation.} The exterior block in \hyperref[note-reverse-pair]{subsection 5 of the reverse saddle calculation (\S\ref*{note-reverse-pair})} still satisfies (1) and (2). On it use the derivation \(W\) sending \(p\) to \(r\) and zero on the other letters, and \(F_s=1+sN\). The bracket \([W,N]\) counts \(p,r\) modulo two, the required parity since the other two letters have even half quantum degree. Here \(NWN=N\) since \(N\) acts only on the odd part. Take \(W=N=0\) on the single extra line. Thus cancellation between two identical graded pieces offset by one in height remains an issue for the full conjecture. No realization of this block by a knot is asserted.
+
+The Lean companion \texttt{OppositeShears.lean} checks transfer of a product and bracket, the algebraic divisions, the contraction and its normalization, the two local implications about parity and extension, and the representative identity for (5). The cube calculations, the existence and degree properties of the contraction, the coefficient extraction and the geometric inputs are paper arguments. All checks so far are internal.

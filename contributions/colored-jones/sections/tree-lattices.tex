@@ -1,0 +1,102 @@
+\papersection{Tree lattices and two gradings of the cancellation problem}{Tree lattices and two gradings of the cancellation problem}{tree-lattices}
+We can recover the ordinary binary complex from the rational tree differential by specifying which rational vectors are integral. The rules are local at individual linear polynomials. Depending on the side of a saddle, we require either a congruence or equal residues. The resulting modules are free. Their reduction at the origin gives a double complex whose two coordinates distinguish contributions to the Jones polynomial from cuts and flows.
+
+Here integral means over a \textbf{polynomial ring in characteristic two}. This is separate from the integer coefficients of \hyperref[note-boundary-complex]{§344 (\S\ref*{note-boundary-complex})}. We use the activity partition and twisted unknots of \href{https://arxiv.org/pdf/math/0607510\#page=3}{Champanerkar and Kofman, Lemma 1 and Theorems 2--3}. The rational coefficients have their background in \href{https://arxiv.org/pdf/1109.0508}{Roberts, equations (1)--(2) and Theorem 2.14} and weight motion in \href{https://arxiv.org/pdf/1109.1805v1\#page=3}{Jaeger, Theorem 3.1}. We use the direct derivation in \hyperref[note-tree-transport]{§337 (\S\ref*{note-tree-transport})}, including the reverse-saddle change of variables. The proposal here is the order-dependent integral structure, its simultaneous use with the two gradings and its consequences for ranks. We do not assert priority.
+
+\Needspace{90pt}\subsection{1. Construction using only trees, bonds and circuits}\label{tree-lattices-construction-using-only-trees-bonds-and-circuits}
+
+Use \hyperref[note-face-weights]{§345 (1) (\S\ref*{note-face-weights})}. The connected projection is a knot and \(E=F\sqcup G\) are the edges of its black graph. Put \(k=\mathbb F_2\), \(R_0=k[z_j:j\in E]\) with fraction field \(K\). For \(b\in k^E\) write \(\lambda_b=\sum b_j z_j\). Linear forms for a basis of the cut space \(C\) together with forms for a basis of the flow space \(L\) give polynomial coordinates, by (1) there. Give cut forms degrees \((1,0)\) and flow forms \((0,1)\). Each parameter has ordinary degrees \((i,a)=(1,1)\).
+
+Fix \textbf{any} total edge order. Give a spanning tree \(S\) level \[
+             d(S)=w-|S\cap F|,\qquad w=\operatorname{rank}F .
+\] Its coordinate vector over \(K\) has ordinary degrees \(i_*+2d,a_*+d\) of §344 and the two auxiliary degrees zero. Put the following conditions on the rational vectors at each level. At a prime polynomial, regularity is membership in the local ring with denominators prime to it. Unless a rule grants a pole, require regularity. In particular at all primes other than forms for bonds and circuits require regularity of every entry.
+
+\begin{itemize}
+\tightlist
+\item
+  For a bond \(b\) take any spanning forest \(T\) with two components whose joining edges are the support of \(b\). Its neighbors are the trees \(T+j\) for \(j\) in that support.
+\item
+  For a circuit \(b\) take any connected spanning unicyclic set \(T\) with that cycle. Its neighbors are the trees \(T-j\) on the circuit.
+\end{itemize}
+
+We include bridges and loops. In each row keep just the neighbors for which \(j\) is in the same part \(F\) or \(G\) as the \textbf{earliest} edge of \(b\). The kept neighbors have the same level. Write \(l=\lambda_b\) and apply the following at the prime \(l\). \[
+\begin{array}{c|c|c}
+ & \text{earliest in } F &\text{earliest in }G\\ \hline
+ \text{bond}&\text{sum}&\text{pole}\\
+ \text{circuit}&\text{pole}&\text{sum}
+\end{array}                                                        \tag{1}
+\] The sum rule requires regular entries with sum zero modulo \(l\). The pole rule permits at most simple poles, with all \(l\) times the entries equal modulo \(l\). For fixed \(b\) the rows are disjoint. A bond meets a neighboring tree in exactly one edge and a circuit misses that tree in exactly one edge. So the tree determines its row. Write \(\mathcal L_d\) for this module of rational vectors.
+
+\textbf{Lattice theorem.} Each \(\mathcal L_d\) is free over \(R_0\). On these modules take the rational matrix of §337 (6). For a tree exchange deleting \(j\in F\) and inserting \(l\in G\) use \[
+            \partial_{S-j+l,S}
+               =\frac1{\lambda_{\mathrm{bond}_j(S)}}
+                         +\frac1{\lambda_{\mathrm{cycle}_l(S)}} .    \tag{2}
+\] Here \(j\) was present and \(l\) absent. Other entries vanish. The matrix takes \(\mathcal L_d\) into \(\mathcal L_{d+1}\). The resulting complex is homotopy equivalent over \(R_0\) in ordinary degrees to scalar extension of the reduced binary Khovanov cube. In particular specialize \textbf{the modules and their maps} at the homogeneous maximal ideal, without substituting zero in (2).
+
+The free generator bidegrees \((p,q)\) at a given level are counted by the trees of that level, with \[
+\begin{split}
+ p(S)&=\#\{\text{active tree edges in }F\}
+                  -\#\{\text{active tree edges in }G\},\\
+ q(S)&=\#\{\text{active nontree edges in }G\}
+                  -\#\{\text{active nontree edges in }F\}.
+\end{split}                                                        \tag{3}
+\] Their ordinary degrees are \(i_*+2d+p+q,a_*+d+p+q\). This counts a homogeneous basis without assigning a canonical generator to each tree. The two parts of (2) separately preserve the lattices as maps of degrees \((-1,0)\) and \((0,-1)\). They give a double complex also at the origin.
+
+\Needspace{90pt}\subsection{2. A filtration for every crossing order}\label{tree-lattices-a-filtration-for-every-crossing-order}
+
+At a band set \(T\) let \(C_T\) be the direct sum of cuts supported off \(T\) and flows supported on \(T\) as in \hyperref[note-cut-extension]{§340 (\S\ref*{note-cut-extension})}. Its dimension \(k_T\) is the number of circles less one. Let \(P_T\) be the positions of its pivots, choosing earliest coordinates. Recall \hyperref[note-activity-blocks]{§341 (3) (\S\ref*{note-activity-blocks})}. The tree in whose activity interval \(T\) lies is \(S=T\triangle P_T\). Indeed the fundamental vectors of the toggled active edges form a basis with these earliest coordinates. The pivot set is also the set of possible first positions of nonzero vectors. Along a saddle the dual spaces are nested with dimensions differing by one, so the pivot sets differ by adding or removing one position. It is a cut or a flow pivot according to the summand that changes.
+
+Assign \(T\) level \(d=d(S)\). Write \(c\) for the number of cut pivots in \(F\) and \(b\) for the number of flow pivots in \(G\). At exterior degrees \(j_C,j_L\) on the dual of the two summands define \[
+                   p=c-j_C,\qquad q=b-j_L .
+\] Toggling an active tree edge in \(F\) or active nontree edge in \(G\) increases the ordinary height. Toggling the other active edges decreases it. Hence \[
+  i=i_*+2d+2(c+b)-k_T,\qquad a=a_*+d+p+q .                         \tag{4}
+\] A forward saddle raises \(i\) by one. On increasing \(k_T\), the count \(c+b\) increases by zero or one, while on decreasing \(k_T\) it decreases by zero or one. Thus the level stays fixed or increases by one. An exterior lift followed by a wedge adds one letter of the changing kind, and an exterior quotient preserves both letter counts on nonzero images. This follows from the direct summands of \(C_T\), since the unaffected one is identified by the saddle. Thus only the coordinate of the changing kind can move. Since \(a\) is fixed, both coordinates are fixed on a level, and precisely one drops by one at a jump.
+
+In the complex keeping a single level, filter by leaves as in §344. Each leaf belongs entirely to one level and contributes one ordinary homology generator on \(\delta=a-i=\delta_0-d\). To compute its two coordinates start at the tree and sum the signed characters in variables \(X,Y\) for \(p,q\), relative to the sign at the tree. A toggled active tree edge in \(F\) adds a cut pivot in \(F\) and an optional exterior letter. Together with the untoggled choice its factor is \(1-(X+1)=-X\). For a tree edge in \(G\) the factor is \(1-(1+X^{-1})=-X^{-1}\). Nontree edges give \(-Y\) in \(G\) and \(-Y^{-1}\) in \(F\). The choices multiply since any active subset is permitted and has exactly those pivots. This gives (3). The common diagonal prevents all connecting maps on the level, just as in §344.
+
+\Needspace{90pt}\subsection{3. Polynomial deformation and rational coordinates}\label{tree-lattices-polynomial-deformation-and-rational-coordinates}
+
+At every vertex add the dot \(\ell_z\), exterior multiplication by the functional \(z|_{C_T}\). Treat \(z\) as variables throughout. It has ordinary bidegree \((1,0)\), preserves the level, and preserves both auxiliary coordinates after including polynomial degrees. On the full cube the product of \(1+z_jH_j\) conjugates the ordinary complex to this one by §337 (3).
+
+Inside each level contract the ordinary binary complex to homology with homogeneous splittings in \(a,p,q\), before extending scalars. Perturb by \(\ell_z\). The formulas for inclusion and projection in §344 (6) are polynomial, since each homotopy lowers the underlying cube height by one while the dot fixes it. Each transferred differential would decrease \(\delta\) by one and hence vanishes on this level. So the level homology of the deformed complex is free in exactly the degrees claimed. Now perturb by the level jumps. A transferred term with \(j\) jumps changes \(d\) by \(j\) and \(\delta\) by \(-1\). Necessarily \(j=1\). Hence the remaining differential is induced by the original jumps and splits into the indicated two degrees.
+
+Over \(K\) filter the deformed complex of each level by underlying cube height. The at-vertex differential is exterior multiplication. Only trees survive since the form is nonzero on every nonzero \(C_T\). At a single level every tree has the same underlying height \(i_d=i_*+2d\). Thus we get canonical tree coordinates on level homology. More explicitly clear the lower heights of a cycle by boundaries in increasing order. Read its tree terms at \(i_d\). This is independent of clearing, since a boundary between cleared cycles can first have its primitive cleared below \(i_d\), and at a tree the dot is zero.
+
+In these coordinates the induced jump is exactly (2). Start with a single tree, extend to a cycle within the level at higher heights, apply the jump and clear to height \(i_d+2\) at the target. Only paths of two saddles through height \(i_d+1\) can contribute. If the first saddle stays at the old level its correction comes from extending the cycle. If it jumps, its correction comes from clearing the image. In both cases the intermediate space has one letter with coefficient \(\lambda_b\) for the fundamental cut or flow, and solving the exterior equation uses its reciprocal. This proves (2) with no choice of coordinates beyond the tree units. Each path has just one jump by monotonicity.
+
+It remains to identify the polynomial lattices inside these rational spaces. This step is necessary since the generic reduction alone retains only the difference of gradings.
+
+\Needspace{90pt}\subsection{4. Recovering the polynomial module at one prime at a time}\label{tree-lattices-recovering-the-polynomial-module-at-one-prime-at-a-time}
+
+Fix \(d\) and localize \(R_0\) at one irreducible. At any vertex where some evaluation of the dot is a unit, contraction of the exterior differential is available over this local ring. If \(k_T\ge2\), two independent binary vectors give nonproportional linear forms, so at least one is a unit. For \(k_T=1\) the only exceptions are the two-component forests and unicyclic sets of (1) at the indicated prime. Indeed \(k_T\) is the sum of corank and nullity. The exceptional line is spanned by the unique joining bond or cycle. By (1) of §345 a bond form cannot also be a cycle form.
+
+Eliminate the contractible vertices, keeping the trees and the exceptional vertices with their dot differentials. This uses finite transfer in increasing height. At the chosen prime all exceptional vertices on this level have the \textbf{same} underlying height, either \(i_d+1\) or \(i_d-1\). To see this take \(P_T\) to be the singleton consisting of the earliest position of \(b\). The tree obtained by toggling it has level \(d\), and (4) gives the height according to the part of that position. The other neighboring trees at level \(d\) are exactly the kept neighbors of (1). Therefore no path through eliminated vertices can correct the remaining arrows. Such a path would raise the underlying height by at least two. For the same reason comparison to the fraction field uses the same tree coordinates as in subsection 3. One may first use these local eliminations and then clear the exceptional vertices over \(K\). The inclusions for the first step add terms only in strictly higher underlying heights, leaving the leading tree representatives unchanged.
+
+Let \(A\) be the local ring and \(l=\lambda_b\). Write \(x=(x_j)\) for the vector on a kept row. Every saddle from a tree wedges the unique letter, and every saddle to a tree takes the unit to the unit. Thus the remaining calculations are as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  In a sum row the exceptional vertex is after the trees. A cycle in the contributing degree consists of \(x\) and its exceptional unit coefficient \(r\), subject to \(\sum_j x_j=l r\). The coefficient \(r\) is unique. The letter itself is a boundary since the row is nonempty. Projection to tree coordinates imposes exactly the sum rule.
+\item
+  In a pole row the vertex is before the trees. A representative consists of \(x\) and the exceptional letter coefficient \(r\), modulo changes \((x,r)\mapsto(x+t\mathbf1,r+lt)\). Rational clearing gives \(x-(r/l)\mathbf1\). Its kernel is exactly the stated changes from zero. Its image consists of the tuples with at most simple poles and matching residues. Indeed subtract a common polar part to make every coordinate regular.
+\end{itemize}
+
+These are dual modifications under the ordinary coordinate pairing. The dual of \(A^m+A\,\mathbf1/l\) consists of regular tuples whose sum is in \(lA\). This also explains the effect of reversing every crossing. Keeping the order, the neighbor groups stay fixed while sum and pole interchange.
+
+Finally a free polynomial module in its rational span is the intersection of its localizations at irreducibles. In a free basis this says a reduced denominator with no prime divisor is a unit. The level homology was proved free in subsection 3 and localization commutes with taking homology. The local computation therefore gives precisely \(\mathcal L_d\). The decomposition of the differential by bidegrees gives two square-zero maps with zero anticommutator, since the three terms of the square have distinct bidegrees. This finishes the proof.
+
+\Needspace{90pt}\subsection{5. What this adds to the rank test}\label{tree-lattices-what-this-adds-to-the-rank-test}
+
+Form the signed polynomial \[
+ B_\pi(X,Y)=\sum_S(-1)^{\delta_0-d(S)} X^{a_*+d(S)+p(S)}Y^{q(S)}.
+\] Its diagonal is \(V_K(-X)\). For the unknot there must exist a matching on the triples \((d,p,q)\) of (3), with multiplicity, leaving just one generator at \(i=a=0\). Each matched pair runs from level \(d\) to \(d+1\) and decreases precisely one of \(p,q\) by one. This follows by the nonzero-minor argument of §344 applied to the specialized double complex. The matching is a necessary condition on each order. It gives no lifting assertion about matched entries.
+
+For example fix any nonzero ordinary index \(a\) and put \(m=a-q\). For an unknot the number \[
+        \sum_{\substack{S:\ a_*+d+p+q=a\\ a-q\le j}}
+                              (-1)^{\delta_0-d(S)}                 \tag{5}
+\] must be the signed count of pairs decreasing \(q\) from \(m=j\) to \(m=j+1\), with sign taken at the source. Indeed a pair decreasing \(p\) keeps \(m\) fixed. Thus (5) requires at least its absolute value of such pairs even when the total coefficient at \(a\) vanishes. Its positive and negative parts are bounded by available source and target counts of the corresponding signs. One can bound the selected counts by sums of block ranks by factoring the differential as in §345. A failure on any order for a Jones unit would prove nontriviality.
+
+There is a reason to work with the modules in addition to these counts. Division by \(\lambda_b\) in (2) can carry a sum condition to a regular output, or a regular input to a common residue. With the order putting \(F\) first, a mixed bond has the first behavior and a mixed circuit has the second. Changing the order can exchange these behaviors. The same rational matrix must realize the required ordinary ranks on the reductions of all these modules. We do not have a proof of the implication from the signed diagonal to these ranks.
+
+The Lean companion \texttt{TreeLattices.lean} proves the local pole presentation, congruence and duality calculations and the arithmetic for the two allowable displacements. The pivot interpretation, contraction, gluing over the polynomial ring and rank applications are on paper. All checks are internal.

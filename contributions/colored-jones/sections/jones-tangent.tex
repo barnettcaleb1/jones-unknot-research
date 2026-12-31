@@ -1,0 +1,97 @@
+\papersection{The Jones trace and its spectral derivatives}{The Jones trace and its spectral derivatives}{jones-tangent}
+The Jones value and an unknot detector can both be read from \textbf{one factored expression}. It is a product over the edges in the algebra of \hyperref[note-tree-algebra]{§342 (\S\ref*{note-tree-algebra})}, with its deformation parameter chosen as a function of \(t\). Over characteristic zero the ordinary polynomial is a weighted trace. Over the binary field the multiplication has one eigenvalue branch for each tree near \(t=1\). Its first derivatives, taken individually, give a test for the unknot by linear independence over a field of squares.
+
+Here is the question left by this calculation. Suppose the characteristic-zero trace in (4) is identically one. Must the binary numbers \[
+                   Z_S\big(1+R'_S(1)\big)\quad(S\in\mathcal T)        \tag{*}
+\] be linearly independent over \(\mathbb F_2(Z_i^2:i\in E_0)\)? We prove below that an affirmative answer for connected graphic matroids of knot diagrams is equivalent to Jones detection. The \(R_S\) here are branches of the quotient of two elements, specified in (3). Only their expansion through first order is needed for the rank test. The hypothesis concerns the entire ordinary polynomial over the integers.
+
+The main knot inputs are the proposed projection formula \hyperref[note-tree-transport]{§337 (17)--(20) (\S\ref*{note-tree-transport})} and \href{https://arxiv.org/html/2612.46750v1\#S1}{Cheng, Corollary 1.3, v1}. We use the latter as a preprint input. The new claims in this section have had internal review only. In particular we do not claim a new unconditional solution of the problem.
+
+\Needspace{90pt}\subsection{1. Changing the product}\label{jones-tangent-changing-the-product}
+
+Take a connected black graph as in §342, with \(n\) edges, rank \(r\), and \(N=2m+1\) trees. Use \(Z_i\) for independent parameters and \(Z_S\) for their product on a set. Put \[
+ \mu=t^{1/2}+t^{-1/2},\quad q=\mu^2=2+t+t^{-1},\quad
+ \epsilon_i=(-1)^{[i\in F]},\quad c_i=-\frac{t^{\epsilon_i}}{1+t^{\epsilon_i}} .
+\] Here \(q\) is the deformation value, unrelated to the quantum grading. Use the weights \(w_D(t)\) of \hyperref[note-cut-extension]{§340 (3) (\S\ref*{note-cut-extension})}. For knots they are integral Laurent polynomials. Indeed the exponents on a tree are integral, and along an edge the height changes by one and the circle number changes by one. With \(W=w_\varnothing\) and \(\eta(D)=|D|-r(D)\), we have \[
+                        w_D=W q^{\eta(D)}\prod_{i\in D}c_i .
+\] This follows by subtracting the empty height and using \(k_D-1=r-|D|+2\eta(D)\). In particular the minus sign in \(c_i\) is required over characteristic zero.
+
+Use \(\alpha=\beta=Z\) and \(u=q\) in §342 (1). Over either \(\mathbb Q(t,Z)\) or \(\mathbb F_2(t,Z)\), the element with the \textbf{same} tree coordinates \(J_S(t,Z)\) as in §340 (3) is \[
+              H=\sum_S J_S X_S=W\prod_i(1+c_i X_i).               \tag{1}
+\] This follows term by term from §342 (2). The rank correction to each weight is now in the multiplication law.
+
+\Needspace{90pt}\subsection{2. Two base fields}\label{jones-tangent-two-base-fields}
+
+Assume first that the graphic matroid is connected and \(N>1\), so \(n\ge3\). Put \(k=\mathbb Q(t)\) or \(\mathbb F_2(t)\), and \(L=k(Z)\). The algebra of (1) is a separable field \(T\) of degree \(N\) over \(L\). It is also a Galois extension of degree \(2^n\) of the field \(K=k(C\times B)\) of independent generic flows \(a\) and cuts \(b\) from §342 (8). The two bases are the \(X_S\) on trees over \(L\) and the \(X_D\) on \textbf{all subsets} over \(K\). The Galois operations over \(K\) generally move the variables \(Z\).
+
+Indeed set \(a_i=Z_i(1-X_i)\), \(b_i=Z_i(1-Y_i)\), \(X_iY_i=q\). Before localization in \(Z\) use the equations \[
+           (1-q) Z_i^2-(a_i+b_i)Z_i+a_i b_i=0.                     \tag{2}
+\] With \(Z_i\) inverted these give exactly the original incidence space by the displayed formulas. Even before inverting they define a free algebra of rank \(2^n\) over the coordinate ring of \(C\times B\), by monic division. Over its fraction field the equivalent quadratics are \[
+       X_i^2+(D_i-1)X_i-qD_i=0,\qquad D_i=a_i/b_i ,
+\] since \(D_i=X_i(1-X_i)/(X_i-q)\). None of \(Z_i,X_i,1-X_i,X_i-q\) vanish on this generic fiber by the equations.
+
+For \(i\ne j\), \(D_i/D_j\) is nonconstant even after extension of constants. Constancy would require the coordinate forms to be proportional on each of \(C\) and \(B\). This would make the pair both a circuit and a cocircuit. Every circuit meeting the pair must then contain both edges by cut orthogonality, hence must be that pair, contrary to connectivity. Scale a generic flow by a variable \(s\), writing \(D_i=s d_i\) over a field \(K_0\) of normalized flow coordinates and cut coordinates so \(K=K_0(s)\). The ratios \(d_i/d_j\) remain nonconstant over \(k\).
+
+In characteristic zero the discriminants \((D_i-1)^2+4qD_i\) have simple nonzero roots for \(q\ne0,1\). Over an algebraic closure of \(K_0\) their zero sets in \(s\) are disjoint for different \(i\), so no nonempty product is a square. In characteristic two divide each equation by \((D_i+1)^2\). After extending the constants to include \(\mu\), the right side of the Artin--Schreier equation for \(X_i/(D_i+1)\) satisfies \[
+           \frac{qD_i}{(D_i+1)^2}
+                 \equiv\frac{q+\mu}{D_i+1}\pmod{\{v^2+v\}} .
+\] Use \(v=\mu/(D_i+1)\). Each of these simple poles belongs to just one edge. A rational \(v^2+v\) has even pole orders wherever it has poles, so no nonempty sum is trivial. In either case the splitting field has all independent flips. Otherwise a nonzero binary character vanishing on the group would give a fixed product of square roots or a fixed sum of Artin--Schreier roots. The resulting degree \(2^n\) forces the generic quadratic algebra to be this field. The original free algebra embeds into it. Localizing to \(L\) is nonzero by the tree basis. This gives a finite domain, hence the same fraction field \(T\), of degree \(N\) over \(L\), separable by characteristic zero or by odd degree. This proves both assertions.
+
+\Needspace{90pt}\subsection{3. Recovering the ordinary scalar}\label{jones-tangent-recovering-the-ordinary-scalar}
+
+Use \(P=\sum_{S\in\mathcal T}X_S\) and put \[
+                  R=H/P,\qquad G=P^2/P(X^2).                      \tag{3}
+\] The first denominator is nonzero by the tree basis. The second is nonzero by §342 (4), since the trace of one is the odd integer \(N\) in the field. Then \[
+ \operatorname{Tr}_{T/L}G=N,\quad
+ \boxed{\operatorname{Tr}_{T/L}(G R)=V_K(t)},\quad
+ \operatorname{Tr}_{T/L}(G R^2)=\sum_S J_S(t,Z)^2 .                \tag{4}
+\] These are the three tree dot products of \(P,H\) by §342 (4). In characteristic two \(G=1\). In characteristic zero and at generic positive real \(t\) and real \(Z\), all weights are positive by §342 (6). In that case the conjugates of \(R\) lie on both sides of their mean \(V_K(t)/N\) for generic parameters. Indeed \(H\) cannot be a multiple of \(P\) over \(K\) by its nonzero empty coefficient in the subset basis. To specialize, exclude the zeros and poles of the norm of \(R-V_K(t)/N\) and of the necessary denominators. There is no generic eigenline with eigenvalue one even if \(V_K=1\).
+
+Here is a nonlinear way to fix the scalar lost in §342, subsection 7. Take any multiaffine representative \(\sum_D u_D x_D\) of the restriction of the state sum to the nonidentity field at \(u=1\) there. The coefficients are in \(k\), independent of the auxiliary variables. Write \(v_D=q^{-\eta(D)}u_D\). Then in the new field \[
+                      \sum_D v_D X_D=H+\gamma P
+\] for some \(\gamma\in k\), since trees have nullity zero. If \(r\ge2\), fix a tree \(S\) and distinct \(i,j\) in it. The product in (1) gives the explicit formula \[
+             \gamma=v_S-\frac{v_{S-i}v_{S-j}}{v_{S-i-j}},
+             \qquad V_K=\sum_D u_D-N\gamma .                      \tag{5}
+\] Only \(v_S\) of these four coefficients changed and the other three are nonzero. At rank one use two distinct outside edges and replace the removals by additions. In particular if we choose \(\sum_D u_D=1\), the equality \(V_K=1\) in characteristic zero is equivalent to a single rank-one minor vanishing. This test uses the full multiaffine representative, whose recovery can require the entire state sum.
+
+Equivalently a nonzero element \(f\) has a decomposable subset coefficient array over \(K\) if and only if for the edge flips \(\iota_i\), \[
+                      f\,\iota_i\iota_j(f)=\iota_i(f)\iota_j(f)
+                                  \quad(i\ne j).                   \tag{6}
+\] Act on the equations by all flips. Every entry of the conjugate array is nonzero, and the ratio along an edge then depends only on its direction. This is precisely decomposability. The coefficient and conjugate arrays differ over \(T\) by invertible two by two evaluations in each index, with rows \((1,X_i)\) and \((1,\iota_i X_i)\). Rank one descends to \(K\) by the vanishing of the two by two minors of the single-index flattenings. For instance one can recover the factors by ratios around any nonzero base entry. Thus a normalized lift in (5) passes (6) exactly when it is the actual product. These are algebraic characterizations, with no efficiency claim.
+
+\Needspace{90pt}\subsection{4. Individual branches in characteristic two}\label{jones-tangent-individual-branches-in-characteristic-two}
+
+Now let \(L_0=\mathbb F_2(Z)\) and \(w=t+1\). Then \(q=w^2/(1+w)\). Use the formal sections at \(u=0\) of §342 (2), substituting \(u=q\). On section \(S\), \(X_S\) is a unit, and \(X_T\) for \(T\ne S\) is divisible by \(w^2\) since it has a factor off \(S\). The \(J_T\) are regular at \(t=1\). Thus (3) gives \[
+ R_S=J_S(t,Z)+O(w^2)=1+w r_S+O(w^2),\qquad
+      r_S=(a_S\bmod 2)+\sum_j Z_j/\lambda_j(S),                    \tag{7}
+\] where \(a_S=(n+i_S-2|\nu|)/2\) is the \textbf{ordinary} tree index of §337, before the activity correction. Indeed in \hyperref[note-cut-extension]{§340 (3) (\S\ref*{note-cut-extension})} the terms from single toggles have factor \(1+t^{\pm1}\) of first coefficient one and the larger toggle sets have order at least two. This proves (7) even without connectedness of the matroid. The denominator \(P\) is invertible on every formal section and the evaluation matrix is invertible by its constant term. These sections therefore exhaust the product algebra over \(L_0((w))\). We mean by \(R'_S(1)\) the coefficient \(r_S\).
+
+For the connected matroid with \(N>1\) these derivatives are pairwise distinct, even modulo addition of constants. To prove this, the fundamental forms on one tree have different supports. Those based inside the tree restrict to coordinate vectors on the tree, and those based outside restrict to coordinate vectors on its complement. A nonzero binary vector cannot be both a cut and a flow since the reduced graph Laplacian has determinant \(N\) modulo two. All supports have size at least two, so the indicated poles are genuine.
+
+If two sums have the same polar parts then their denominator sets agree. At a denominator of size at least three the numerator \(Z_j\) identifies its central index, since \(Z_j+Z_l\) for \(j\ne l\) cannot be a multiple of the denominator. Being a cut or a flow determines the tree membership of the central index and all its neighbors have the opposite membership. The fundamental exchange graph on edges is connected. Otherwise the matrix of the edge columns in the tree basis would be block diagonal after permutations, splitting the matroid. It has at least three vertices. Every vertex of degree one therefore neighbors a vertex of degree at least two, so this procedure identifies every membership. The trees coincide.
+
+In particular \(R\) generates the whole field \(T\) over \(L\) in characteristic two, since its \(N\) conjugates already separate at order one. Its monic characteristic polynomial has discriminant of exact order \(N(N-1)\) in \(w\). Distinctness of these derivatives is far weaker than the independence in (*).
+
+\Needspace{90pt}\subsection{5. The two nullities}\label{jones-tangent-the-two-nullities}
+
+Here is the detection test. Write \(d_b\) for the dimension of the reduced binary Khovanov group summed over quantum degrees \(2a\) with \(a\equiv b\pmod 2\), including all heights. Then \[
+ \boxed{\quad d_b=N-\dim_{L_0^2}
+        \operatorname{span}_{L_0^2}\{Z_S(r_S+b):S\in\mathcal T\}
+                     \quad (b=0,1). \quad}                         \tag{8}
+\] The inclusion of the factors \(Z_S\) is essential. We use the projection from §337, denoted here by \(E_*\) to distinguish it from a field. It is self-adjoint for the diagonal metric with entries \(Z_S\). Its diagonal is \(p+\sum_j Z_j/\lambda_j(S)\) with \(p\) the constant height parity of trees. Set \(D_b=\operatorname{diag}((\delta_S+b)\bmod2)\) for \(\delta_S=a_S-i_S=\delta_*+s_S\). Then \[
+           B_b=E_*+D_b,\qquad (B_b)_{SS}=r_S+b .
+\] The diagonal of \(B_b^2\) is the same as that of \(B_b\), since the two projections are idempotent and the two cross terms have the same diagonal. Thus for an arbitrary tree column \(v\), \[
+ \sum_S Z_S(r_S+b)v_S^2=\sum_T Z_T (B_bv)_T^2 .                   \tag{9}
+\] Indeed the coefficient of \(v_S^2\) on the right is \(Z_S(B_b^2)_{SS}\) by self-adjointness. The right side is zero precisely if \(B_b v=0\) since square-free monomials are independent over the square field. The left side uses arbitrary coefficients in \(L_0^2\) and squaring transports bases from \(L_0\) to \(L_0^2\).
+
+Finally \(E_*v=D_b v\) says exactly that \(D_b v\) belongs to the image of \(E_*\) and \((1-D_b)v\) to its kernel, by idempotence. Each part splits by separate score as in the proof of \hyperref[note-tree-transport]{§337 (20) (\S\ref*{note-tree-transport})}. Indeed on a fixed score parity the image in the opposite parity must vanish. Under the diagonal conjugation in §337 (17) this is the equation \((d+d^\dagger)y=0\). It implies both \(dy=0\) and \(d^\dagger y=0\) by the anisotropic metric. These equations respect separate source scores because the changes in them are fixed. By §337 (19), the image part is the odd-height homology on \(\delta_S+b=1\) modulo two, the kernel part is the even-height homology on \(\delta_S+b=0\) modulo two. Both are exactly \(a=b\) modulo two. This proves (8).
+
+Consequently (*) is independent exactly when the knot is trivial. For the unknot only \(a=0\) occurs. Conversely independence gives \(d_1=0\), so the detection input of Cheng applies. One can recover both tree matroids of \hyperref[note-shadow-width]{§338 (16) (\S\ref*{note-shadow-width})} as well. In the first use the columns \(Z_S(r_S+\delta_S)\) over \(L_0^2\). For the second apply the coefficient operation there to \(Z_S r_S\) alone. The extra bit times \(Z_S\) has zero image.
+
+\Needspace{90pt}\subsection{6. Scope of the implication}\label{jones-tangent-scope-of-the-implication}
+
+The detector (8) works even when the graphic matroid splits, since the formal sections and the two projection arguments do. To restrict the trace question in the introduction to connected matroids, factor a connected plane diagram at a cut vertex or isolated loop block of its black graph. In detail, the edge blocks at a cut vertex cannot interlace in the cyclic order, by planarity. A leaf piece with consecutive attachments can be split off by a simple closed curve passing through the vertex and otherwise in a face. One can choose an innermost such piece since any attachments in a gap lie entirely in that gap. The two passages through the boundary of the black region meet the knot projection twice in total, giving a connected sum. Loops and bridges as singleton blocks give nugatory crossings. Repeating gives the connected graphic matroids, up to the crossingless diagram. Under connected sum the normalized polynomials multiply by the reduced state sum, since one pair of state circles joins. A product equal to one in the integral Laurent ring forces each factor to be a signed monomial, and its value and derivative at one force it to be one. If the implication holds on each connected piece the factors are unknots. The converse is immediate from (8) and Jones detection.
+
+Even a trace that is constant in \(t\) only gives signed sums. For example the sum of all \(r_S\) in characteristic two is zero for \textbf{every} knot by (4) and the first derivative at one. Independence in (*) instead requires that no coefficients \(v_S^2\) other than the zero list make (9) vanish for \(b=1\). Both conditions now concern branches of the very same product. Establishing the implication between them, using the full characteristic-zero hypothesis, remains open.
+
+The Lean companion \texttt{JonesTangent.lean} checks the quadratic and minor identities, (9) from its metric and diagonal hypotheses, the resulting kernel test and the two projection splitting. The geometry, field extensions, derivative evaluation, knot comparison and use of Cheng remain paper arguments. Internal verification only.

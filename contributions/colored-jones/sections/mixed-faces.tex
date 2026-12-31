@@ -1,0 +1,127 @@
+\papersection{Mixed cycles on the two checkerboard graphs}{What a unit polynomial forces in the two checkerboard graphs}{mixed-faces}
+The starting question in the \hyperref[note-reverse-pair]{reverse saddle test (\S\ref*{note-reverse-pair})} is how an Euler cancellation can constrain a differential. Here some of the cancellations can be performed on the actual complex. They give a comparison with an alternating diagram up to a threshold measured by simple cycles. At the level of the ordinary polynomial this gives the following test on \textbf{every} reduced diagram, without an alternation bound. It does not establish the homotopy in that test.
+
+\Needspace{90pt}\subsection{1. The restriction}\label{mixed-faces-the-restriction}
+
+Take a connected reduced knot diagram with \(n>0\) crossings. Use the black plane graph \(G\), with no loops or bridges by reducedness. A state includes a band when its smoothing follows the boundary of the band. Let \(P\) consist of the edges included at bit one, and \(F\) those included at bit zero, in the Khovanov conventions. These are checkerboard signs. Use the same partition on the plane dual \(G^*\), as happens on mirroring the diagram and exchanging the colors of the regions. Take \(m=|F|\). In each graph separately let \(B\) be the bridges of the spanning subgraph on \(F\). Recompute \(B\) on dualizing.
+
+For a simple cycle \(C\) using both kinds of edges set \[
+                   l(C)=|C\cap P|-|C\cap B| .
+\] Include digons. A minimum over no mixed cycles is infinite. Write \(g,g^*\) for the minima on the graph and dual.
+
+\textbf{Proposed theorem.} If \(V_K=1\), then \[
+                  \max(g,g^*)\le 2,\qquad \min(g,g^*)\le 1.          \tag{1}
+\] The statement holds also with \(P,F\) exchanged by applying it to the mirror. In particular there is a mixed cycle in the graph or its dual on which the number of \(P\) edges exceeds the number of the indicated bridges by at most one. The two applications may use different cycles. No assertion about finding a disk for a Reidemeister move follows from these counts.
+
+We prove more. If both minima are at least two, write \(r\) for graphic rank and put \[
+ \lambda=r(P)+r(F)-r(E),\qquad b=|B|,\qquad b^*=|B^*|.
+\] Then the Jones span in the ordinary variable is exactly \[
+                      n-\lambda-b-b^*.                              \tag{2}
+\] When there is mixing this is at least \(m+g+g^*-2\). One end alone with \(g\ge3\) already suffices to exclude a unit. At \(g=2\) there is a signed equation (7) for the first possible cancellation.
+
+For comparison see \href{https://arxiv.org/pdf/1707.05443v2}{Lowrance and Spyropoulos, Theorems 1.1 and 3.1}, on Turaev genus one and the coefficients of almost alternating diagrams. For a single exceptional edge which is neither a loop nor a bridge, our test reads path length minus one. Their result covers the entire almost alternating case. The issue here is simultaneous interactions of arbitrarily many edges. The plane graph proof is independent of the recent detection preprint.
+
+\Needspace{90pt}\subsection{2. Where two kinds of edges first interact}\label{mixed-faces-where-two-kinds-of-edges-first-interact}
+
+Use all vertices when taking subgraphs. Fix \(T\subseteq P\). In the graph on \(F\cup T\) write \[
+ \rho(T)=r(F\cup T)-r(F),\qquad B_T=\{\text{edges of }F\text{ still bridges}\},
+ \qquad s(T)=b-|B_T|.
+\] Thus \(s(T)\) counts bridges put on cycles by \(T\). If \(g\ge2\) and \(F\cup T\) has a mixed cycle, then \[
+                       \rho(T)-s(T)\ge g-1.                          \tag{3}
+\]
+
+\Needspace{58pt}\textbf{Proof.} Separate the graph into blocks, with a bridge a single block. Ranks of edge subsets add, since every circuit stays inside one block. An edge in \(B\) counted by \(s(T)\) lies in a mixed block. It suffices to prove (3) on any mixed block, using its own contribution to each count. Every other block contributes nonnegatively.
+
+Draw that block alone on the sphere. Let \(p\) count its positive edges (those in \(P\)), \(c\) the cycle rank of its edges in \(F\), \(f\) the number of faces and \(u\) the number bounded wholly by edges in \(F\). Then \(f=p+c-\rho+1\) by Euler's formula. Also \(u\le c\), since any proper subset of the facial boundaries is independent over the binary field. Indeed a vanishing sum would have equal face indicators on both sides of every edge, hence everywhere.
+
+Every face is bounded by a simple cycle in this block. At a vertex incident to both colors at least two sectors change color, and they belong to distinct faces. Thus at least two faces are mixed. Sum their boundary counts and those of all other faces. A pure positive face contributes at least two, a mixed face at least \(g\), and a pure negative face zero, since no original bridge belongs to an all-negative cycle. This gives \[
+                2(p-s)\ge 2(f-u)+2(g-2),
+\] which proves (3). The counting argument uses planarity at the step where every activated bridge is charged twice.
+
+\Needspace{90pt}\subsection{3. A comparison of entire polynomials at one end}\label{mixed-faces-a-comparison-of-entire-polynomials-at-one-end}
+
+Write \(R=r(E)\), \(r_F=r(F)\) and \(x=v^2\). With \(\nu\) the number of negative oriented crossings, the ordinary reduced cube sum gives \[
+ V_K(v^2)=(-1)^\nu v^{n-3\nu+2r_F-m-R} Z(x),
+\] \[
+ Z(x)=\sum_{T\subseteq P,\ S\subseteq F}
+ (-1)^{|T|+m-|S|} x^{r(T\cup S)-|S|+m-r_F}
+ (1+x)^{R+|T|+|S|-2r(T\cup S)} .                                  \tag{4}
+\] Indeed the height before normalization is \(|T|+m-|S|\). The last exponent is the number of unmarked circles, by Euler characteristic of the plane thickening. Each contributes \(v^{-1}(1+x)\). The exponent of \(x\) is at least \(\rho(T)\) because deleting a band drops rank by at most one.
+
+For a matroid \(M\) with rank function \(r_M\) and total rank \(R_M\) write \[
+ A_M(x)=\sum_{U\subseteq E(M)}(-1)^{|U|}x^{r_M(U)}
+                   (1+x)^{R_M+|U|-2r_M(U)} .
+\] We use the cycle matroid \(M\) of \(G\). Put \(D=(M|F)^*\), the dual of the restriction, and \(H=M/F\), the contraction. The polynomial for independent treatment of the two signs is \(Z_0=A_D A_H\). To see this, replace \(r(T\cup S)\) in (4) by \(r(S)+\rho(T)\) and use \(r_D(F\setminus S)=m-|S|-r_F+r(S)\). In particular the entire \(T\) contribution agrees when \(T\cup F\) has no mixed cycle, because then the ranks on \(T\) and \(F\) add.
+
+For finite \(g\ge2\) we claim \[
+                       Z-Z_0\in x^{b+g-1}\mathbb Z[x].               \tag{5}
+\] If there is no mixing the difference is zero. For each fixed \(T\), sum first over the choices on \(B_T\). Relative to keeping an edge, omitting it multiplies the term by \(-(1+x)\) since it is a bridge even with all other edges present. The sum for that edge multiplies by \(-x\). Thus the whole contribution starts in degree \(\rho(T)+b-s(T)\), with coefficient \((-1)^{|T|+b-s(T)}\). Indeed deleting even one other edge of \(F\) first preserves rank and strictly increases the exponent of \(x\). Further deletions cannot decrease it. The corresponding separated contribution has the same formula with \(s(T)=0\). Now (3) gives (5).
+
+\Needspace{90pt}\subsection{4. Consequences of one and of both ends}\label{mixed-faces-consequences-of-one-and-of-both-ends}
+
+Each matroid loop in \(A_M\) gives a factor \(-x\). After removing loops the constant coefficient is one and the coefficient of \(x\) is minus the number of parallel classes plus the total rank. This follows by summing over the nonempty subsets inside each rank-one flat. Denote the number of parallel classes minus rank, after loop removal, by \(\beta(M)\). This counts independent cycles after simplifying a graphic matroid.
+
+If \(g\ge2\), \(H\) has no loops. Such a loop would be a positive edge internal to a component of \(F\), giving a mixed cycle with just one positive edge. The loops of \(D\) are exactly \(B\). Thus (5) places the first nonzero quantum degree of the knot at \[
+                     n-3\nu+2r_F-m-R+2b.                            \tag{6}
+\] For \(g\ge3\) the ratio of the next coefficient of \(Z\) to its first is \(-\beta(H)-\beta(D)\). For \(g=2\), a unit polynomial requires \[
+ \sum_{\substack{T\subseteq P,\ s(T)>0\\ \rho(T)=s(T)+1}}
+                (-1)^{|T|-s(T)}=\beta(H)+\beta(D).                 \tag{7}
+\] Indeed these are exactly the first corrections in degree \(b+1\). When \(s(T)=0\) the leading terms for that fixed subset agree.
+
+With mixing and \(g\ge3\), \(\beta(H)>0\). Otherwise the simplification of \(G/F\) is a tree. Any two positive bands in a parallel class must have been parallel before contraction. If their ends differ, join them within each of the two components of \(F\) by simple paths, allowing one path to be empty. This gives a mixed cycle with only two positive edges. So each tree edge is a cut between the two sides of the tree lifted to \(G\), crossed only by a bundle with identical endpoints. No simple mixed cycle can traverse it, since it would have to use two parallel edges. This contradiction proves the one-sided exclusion.
+
+If \(g,g^*\ge2\), add (6) to the corresponding expression for the mirror, replacing \(\nu\) by \(n-\nu\), \(R\) by \(n-R\), and \(r_F\) by \(r^*(F)=m-R+r(P)\). The negative of half the result is (2). A mixed cycle exists in one graph exactly when it does in the other, since absence of mixing means the cycle matroid splits across this partition, and the same holds for its dual. In the mixed case apply (3) with \(T=P\) on both graphs. All the original bridges of the negative subgraphs are now on cycles. Thus \[
+                R-r_F-b\ge g-1,\qquad n-R-r^*(F)-b^*\ge g^*-1.
+\] Adding proves the asserted bound on (2). With no mixing, \(\lambda=0\) and \(b=b^*=0\) by reducedness, so (2) gives \(n\). This proves (1).
+
+\Needspace{90pt}\subsection{5. What the equality case looks like}\label{mixed-faces-what-the-equality-case-looks-like}
+
+Suppose \(g=2\) and \(b>0\). Then \(\beta(H)>0\) even in this case. In the tree argument above, any paths joining two members of the same bundle must now avoid \(B\), since the two positive edges already use up the allowance in the cycle inequality. Contract just \(F\setminus B\). The remaining negative edges are a forest, and the positive bundles connect its trees at fixed pairs of vertices, with their simplification on the set of trees still a tree. Each remaining negative edge is then a bridge of the whole graph, contrary to reducedness. Contraction elsewhere cannot turn a nonbridge into a bridge.
+
+Consequently (7) requires a set \(T\) with \(\rho(T)=s(T)+1\), \(s(T)>0\) and \(|T|-s(T)\) even. In the proof of (3) such a set has exactly one mixed block. The other blocks are pure negative because even one pure positive block contributes positive rank. In that mixed block every mixed facial cycle has \(l=2\), all pure positive faces are digons, and the pure negative faces span the negative cycle space. These are equality conditions in the face count. They refer to the subgraph on \(T\cup F\) drawn by itself. An omitted edge can occupy a face in the full diagram.
+
+\textbf{Why the boundary matters.} Draw a square with one negative edge and three positive sides, doubling one positive side in parallel. This is a knot shadow, since there are seven spanning trees. The odd tree criterion follows by setting the bracket variable to one, when the one-circle states alone count modulo two. The three positive sides give \(g=2\). After contraction there is a triangle with one doubled side. In (7) the two choices of a single edge from that side contribute \(+1\) each, and taking both contributes \(-1\). The sum is one, precisely \(\beta(H)+\beta(D)\). So the second coefficient really vanishes. At the determinant point the signed tree sum has absolute value three, so the full polynomial is nontrivial. This is one control for the sign, not evidence by sampling.
+
+\Needspace{90pt}\subsection{6. Which cancellations lift to homology}\label{mixed-faces-which-cancellations-lift-to-homology}
+
+Here assume \(F\) is a forest and \(2\le g<\infty\). Use the unnormalized reduced complex over the binary field, a marked circle labeled \(X\) of degree zero and the ordinary labels \(1,X\) of degrees \(1,-1\) elsewhere. Height \(h\) counts the one bits, and quantum degree \(j\) adds \(h\) to the labels. The multiplication and split maps are those of \href{https://arxiv.org/pdf/math/0201043v3}{Bar-Natan's cube}. Let the mark lie away from crossings.
+
+\textbf{Comparison.} Below \(j=3m-R+2(g-1)\) the reduced homology is that of the positive diagram of \(G/F\), shifted by \((m,2m)\) in \((h,j)\). There is no assumption on torsion in integral homology. In contrast to the theory of the \href{https://arxiv.org/pdf/1511.05845v1}{potential extreme group}, the comparison concerns the layers left after \(m\) cancellations, including all the earlier vanishing rows.
+
+Fix \(T\) and first take homology in the negative directions. For \(e\in B_T\), deleting \(e\) splits a circle, irrespective of the other negative bits. Project to the side where \(e\) is deleted and apply the reverse merge there. The result is the complex with \(e\) kept, shifted by \((1,2)\) because the merge has label degree \(-1\). This is a chain map. Distinct saddle sites commute over the binary field, and the merge kills the image of the split. It is a quasi-isomorphism since the split identifies the kept side with the kernel of the merge on the deleted side. Explicitly the split sends \(1\) to \(1\otimes X+X\otimes1\) and \(X\) to \(X\otimes X\). These span the kernel of multiplication, which is onto. When marked, the one vector \(X\otimes X\) spans the kernel and the merge remains onto. Thus the kernel complex is a cone of an isomorphism.
+
+Apply this to all \(b-s(T)\) remaining bridges, with \(b=m\). Before the shifts the minimum quantum degree is at least \(m-R+2\rho(T)\) by (4). Consequently the negative homology at \(T\) starts no lower than \[
+                        3m-R+2(\rho(T)-s(T)).
+\] The subsets \(T\) producing a mixed cycle are closed under adding positive edges. They therefore give a subcomplex. Below the stated threshold this subcomplex is acyclic by (3) and the finite filtration by positive height. On the contracted diagram the corresponding subcomplex is zero in this range after shifting, since its shifted lower bound is \(3m-R+2\rho(T)\).
+
+Pass to the two quotient complexes. For every remaining \(T\) all \(m\) bridges survive. The same projections and merges commute with all the surviving positive arrows by the saddle squares. They induce a quasi-isomorphism on each fixed positive subset, hence on the quotients by the same filtration. This proves the comparison. It identifies no map from a knot to its contraction on the discarded rows. In particular it does not show that (7) kills the reverse saddle operation.
+
+\Needspace{90pt}\subsection{7. Recovering the connecting map at the first interaction}\label{mixed-faces-recovering-the-connecting-map-at-the-first-interaction}
+
+Keep \(F\) a forest and now take \(g=2\). Write \(Q\) for the graph \(G/F\) and \(\bar Q\) for its simplification. Call a simple cycle of \(Q\) tight if it lifts to a mixed cycle with two more positive than negative edges. To lift it, join the incident ends at each contracted vertex by the unique forest path. Tight cycles have length at least three. They give binary cycles of \(\bar Q\). Let \(W\) be the span of these cycles, and \(a=\beta(H)\) the dimension of the full binary cycle space of \(\bar Q\).
+
+\textbf{Proposed rank formula.} In quantum degree \(j_1=3m-R+2\), let \(U\) be the mixed subcomplex of subsection 6, \(C\) the whole row and \(D_0=C/U\). Under the identification \(H^{m+1}(D_0)=H^1(\bar Q;\mathbb F_2)\), the connecting map \[
+            H^{m+1}(D_0)\longrightarrow H^{m+2}(U)
+\] has kernel the annihilator of \(W\). In particular \[
+      \dim H^{m+1}(C)=a-\dim W .                                    \tag{8}
+\] If \(V=1\), this row has dimension at least \(2(a-\dim W)\) on homology. The signed count (7) is a sum over subsets of possibly different cycle ranks. Formula (8) uses linear independence among the actual cycles.
+
+\textbf{The quotient.} Every mixed \(T\) has \(s(T)\ge1\) since \(F\) is a forest. Hence \(\rho(T)\ge2\). At \(j_1\) the corresponding terms of the shifted positive diagram are still zero. Thus the comparison on the quotient works through this row. In the positive diagram before shifting, the empty positive subset has a basis at this degree indexed by all vertices except the marked one, with exactly one free label \(1\). Nonempty subsets must have rank one and carry only \(X\) labels. These are the nonempty subsets of a single parallel class. On that class the maps are the ordinary simplex cochains, starting with singletons, since all further saddles split. The only homology before the empty subset is attached is a line constant on the singletons. The empty-subset differential is the vertex coboundary, with a vertex function fixed to zero at the marked vertex. This proves the identification and shows it respects restriction to connected spanning subgraphs obtained by dropping positive edges.
+
+\textbf{The mixed subcomplex.} Filter by positive height as before. The first page takes homology over the negative bits with \(T\) fixed. In row \(j_1\) a mixed subset can contribute only if \(\rho=s+1\). For each such subset it contributes one line at height \[
+                    |T|+m-s=m+1+(|T|-\rho).
+\] Indeed after bridge elimination the minimum quantum degree requires every nonbridge retained, by the strict increase in the proof of (5). All remaining free labels are \(X\). Since the mixed cycle gives a cycle after contraction, \(|T|-\rho\ge1\). In particular \(H^{m+1}(U)=0\).
+
+The first-page lines of height \(m+2\) are precisely the positive sets of tight cycles. To see this, \(F\cup T\) has cycle rank \(|T|-\rho=1\). Any positive edge off its unique cycle could be removed, keeping \(s\) and lowering \(\rho\), contrary to (3). Thus all positive edges lie on the cycle, which uses \(s\) negative edges. Its projection has cycle rank one and uses every edge, hence is simple. Conversely a tight cycle gives exactly these counts.
+
+\textbf{Restriction detects the target.} For each such cycle \(Z\) retain its positive edges and extend it by positive edges in \(Q\) to a connected spanning graph with just that cycle. Keep all of \(F\) in the original graph. The restriction is the quotient setting every other positive bit to zero, a cochain map since positive arrows only add edges. In the restricted mixed subcomplex the line of \(Z\) is the only first-page line in this row. Omitting a cycle edge destroys mixing, and every added tree edge raises \(\rho\) without changing \(s\).
+
+The restrictions are jointly injective on \(H^{m+2}(U)\). Take a nonzero class and choose a representative with largest possible minimum positive height. The components at that height are vertical cycles. At least one represents a nonzero vertical class, since otherwise subtracting the differential of vertical primitives raises the minimum. Retain a cycle corresponding to such a component. Its restriction survives, since it is the only line on the restricted first page in this row. In particular no higher incoming map is being neglected.
+
+\textbf{The local calculation.} Each restricted diagram has a unicyclic plane graph. Removing leaves by the first Reidemeister move leaves a cycle with sign excess two. A consecutive opposite pair on the cycle cancels by the second move at its bivalent vertex. Repetition leaves the two-positive-edge Hopf diagram. The reduced homology of that diagram lies in quantum degrees differing by four. Indeed the unnormalized cube has dimensions \(2,2,2\) in successive heights, and both maps have rank one, the first a diagonal and the second a sum followed by the split. The survivors are in degrees \(-1,3\). The grading separation is unchanged under the moves by \href{https://arxiv.org/pdf/math/0410495v2}{Bar-Natan, Theorems 1 and 3}. To see why the reduction introduces no marking issue over the binary field, let \(X_p\) multiply at the mark and let \(D\) sum the replacements of one \(X\) by \(1\) over all circles. Both commute with the differential by the two saddle formulas. They square to zero and \(DX_p+X_pD=1\). Thus the unreduced complex splits into \(\mathrm{im}\,X_p\) and its isomorphic copy \(D(\mathrm{im}\,X_p)\) shifted up two quantum degrees. The unreduced graded ranks determine the reduced ones by canceling the factor \(v+v^{-1}\).
+
+By subsection 6 the restricted homology starts at \(3m-R\) with a nonzero class there, since the positive contraction has no loops. The restricted full row \(j_1\) therefore vanishes on homology. The restricted connecting map is an isomorphism of two lines. On the quotient the restriction evaluates a cohomology class on \(Z\), the only cycle of the retained graph. Naturality and joint injectivity give the kernel formula, and exactness gives (8). Finally, when \(V=1\), (6) normalizes to zero. The next row has Euler characteristic zero. It needs at least as many classes of the opposite parity as those counted by (8). This proves the dimension bound.
+
+For the doubled-side square the two lifts give the same nonzero cycle of the simplified triangle. The connecting map has rank one. The signed count of three contributing subsets also equals one, but for a different reason. The general relation between the signed count and the rank remains to be decided.
+
+\textbf{Verification and limit.} The companion \texttt{MixedFaces.lean} sums the bridge choices, checks the inequality for a mixed block from the facial counts, proves divisibility after summing the grouped terms, and checks the span lower bound from the two rank estimates. The diagram interpretation, planar input, leading coefficients, homological comparison and connecting map calculation are on paper. No independent specialist review or priority claim is implied. The useful next problem is whether the equality configurations admit a simplification that survives the return of the omitted bands. The case of small cycle counts on both sides remains open.

@@ -1,0 +1,247 @@
+\papersection{A single polynomial target for all cubic orders}{A single polynomial target for all cubic orders}{fixed-column}
+What happens if one first fixes the geometric obstruction and \emph{then} selects the Taylor precision? We exhibit a five-entry Laurent column with closing value identically one. Every prescribed Taylor truncation of this same column at the cubic root is realized by a rational three-tangle, with a nontrivial knot closure. At the limiting polynomial, realization by even one rational three-tangle would disprove Jones detection.
+
+\Needspace{90pt}\subsection{1. Statement and distinction between the two orbits}\label{fixed-column-statement-and-distinction-between-the-two-orbits}
+
+Use the \hyperref[note-three-tangles]{six-end conventions, subsection 7 (\S\ref*{note-three-tangles})}. Put \[
+ q=-t=-A^{-4},\quad L=q+q^{-1},\quad d=-A^2-A^{-2},\quad
+ X=t+t^{-1}+1=d^2-1,\quad F=(t-1)^2\Phi_6(t)^2 .
+\] Let \(S\) be the reduced pairing with \(w\). In \(v_*=U_0 w+\sum P_l p_l+C b\) we use the four entries \(B_l=dP_l+C\) and \(C\), together with \(S=d^2 U_0+\sum B_l-2C\). They will be in \(\Lambda=\mathbb Z[t^{\pm1}]\). Use a bar for inversion, \(u=\exp(\pi\mathrm i/3)\), \(\omega=-u\), \(\theta=u-\bar u\) and \(O=\mathbb Z[u]\). At \(t=\omega\) use \(A=\bar u\) and \(d=1\). Write \(h\) for the Hermitian form with diagonal \((1,1,1,-1)\), linear in the first slot. The \hyperref[note-cusp-return]{incidence theorem (\S\ref*{note-cusp-return})} uses \(x=(B_1,B_2,B_3,C)\) on the slice of coefficient sum one at this point. In formulas on that slice \(b\) also denotes the four ones.
+
+\textbf{Proposed theorem.} There is an explicit integral Laurent column \(v_*\) with \(S=1\) and self-pairing \(d^2\) such that the following hold.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Its cubic point is in the actual six-end braid orbit. No closing-side motion puts any \(P_l\) at zero there.
+\item
+  For every integer \(r\ge1\) there is a rational three-tangle with normalized column \(v_r\) satisfying \[
+   v_r-v_*\equiv0\pmod{F X^r},\qquad
+   S(v_r)-1\equiv0\pmod{F X^{r+1}} .
+  \] The closure can be taken to be a prime three-bridge knot of determinant one with the order of \(S(v_r)-1\) at \(\omega\) exactly \(r+1\).
+\item
+  If a rational three-tangle has Laurent vector \(v_*\) up to framing, its closure is a nontrivial knot with Jones polynomial one.
+\end{enumerate}
+
+The vector congruence is in the matching basis over the Laurent ring in \(A\). The scalar is the normalized Jones polynomial. The motions of the successive lifts can be chosen compatibly in the cubic completion. The theorem does not assert that any one braid gives all orders. The knots in part 2 with exact order \(r+1\) are not counterexamples.
+
+The \hyperref[note-jet-escape]{earlier finite test (\S\ref*{note-jet-escape})} allowed the cubic point to change. Here even the entire limiting open column is specified in advance. The construction in \hyperref[note-partial-bar]{the earlier Laurent example (\S\ref*{note-partial-bar})} fails part 1. That is why we need a different construction.
+
+\Needspace{90pt}\subsection{2. Constructing the target}\label{fixed-column-constructing-the-target}
+
+For this subsection and the next two use the order \(i,j,k,4\) with \(i=1,j=3,k=2\). Put \[
+ d_0=36,\qquad m=4,\qquad n=e_k+e_4,\qquad
+ N=(d_0+1,d_0,d_0^2+d_0,d_0^2+d_0+1).
+\] The target point will be \[
+                  x_*=b+m\theta d_0(1-d_0)N=b-5040\theta N .       \tag{1}
+\] It satisfies \(x_*\equiv b\bmod12\) and \(d_0 B_i-(d_0+1)B_j=-1\). These two arithmetic properties will make the lifts integral. We first exhibit the Laurent vector. In this construction write \(\xi=u\) and \(z=\delta^2=d^2\).
+
+Starting at \(b\), preserve \[
+                    \sum B_a\bar B_a-L C\bar C=3-L              \tag{2}
+\] by phases \(D(a_i,a_j,a_k,c)\) multiplying coordinates by powers of \(q\) with \(\sum a_l=2c\), by the partial bars \(J_l\) replacing just \(B_l\) by \(\bar B_l\), and by blocks on \((B_l,C)\) from the \hyperref[note-one-label]{one-label calculation (\S\ref*{note-one-label})} and the \hyperref[note-partial-bar]{partial conjugations (\S\ref*{note-partial-bar})}: \[
+ Q_l=\begin{pmatrix}-(1+L)&L(1+q^{-1})\\-(1+q)&1+L\end{pmatrix},
+ \qquad Z_l=I_2+q^{-2}(1+q)\begin{pmatrix}-L&L\\-1&1\end{pmatrix}.
+\] Indeed \(Q_l\) is a self-adjoint involution for \(\operatorname{diag}(1,-L)\). The increment matrix of \(Z_l\) before its scalar \(s\) is self-adjoint with square \(1-L\) times itself, and \(s+\bar s+(1-L)s\bar s=0\). All inverses are integral. The partial bars need not be braid operations.
+
+All operations are composed with the rightmost factor acting first. Use doubled matrices on a column together with its bar to track congruences, so that partial bars just permute slots. Put \(I=(q^2-1)(q^2+q+1)\). Each \(Z_l^2\) is the identity modulo \(I\) even on the doubled space, because its increment has scalar \(s(1-q^{-3})\) and \(I\) is reciprocal up to a unit. Each \(Z_l\) fixes \(b\).
+
+At \(q=\xi\) use the symmetric real form \(\beta=\Re h\) from the Hermitian form of the incidence proof. The operation \(Z_l\) becomes \(x\mapsto x+\theta h(x,e_l+e_4)(e_l+e_4)\). For null \(n\) and \(a\perp_\beta n\) write \[
+ E(n,a)x=x+\beta(x,n)a-\beta(x,a)n-\tfrac12\beta(a,a)\beta(x,n)n.
+\] Directly \(E(n,a)E(n,a')=E(n,a+a')\). If \(r_v\) is reflection perpendicular to a real unit vector \(v\perp_\beta n\), then \(r_{v+t n}r_v=E(n,-2tv)\) for real \(t\).
+
+\textbf{A translation at the cubic point.}
+
+Use the indicated order \(i,j\) and then interchange them, keeping the last two positions fixed. At \(\xi\), the map \(D(3,-3,0,0)J_iJ_j\) takes \(x_l\) to \(-\bar x_l\) on both selected coordinates, hence is \(r_{e_i}r_{e_j}\). Conjugate this formal operation by \(D(a,0,2-a,1) Q_i\) and call the result \(R_{i,a}\) for \(a=1,2\). It specializes to \(r_{v_a}r_{e_j}\) with \[
+                     v_a=-2\xi^a e_i-\theta e_4.
+\] Indeed \(Q_i e_i=-2e_i-(1+\xi)e_4\) and \(\xi(1+\xi)=\theta\). Each \(v_a\) has norm one, with \(h(v_a,n)=\theta\). Thus \(Z_k^2\) takes \(v_a\) to \(v_a-6n\) and fixes \(e_j\). With \([A,B]=ABA^{-1}B^{-1}\), \[
+ [Z_k^2,R_{i,a}]\big|_\xi=E(n,12v_a),\qquad
+ F_i=[Z_k^2,R_{i,1}][Z_k^2,R_{i,2}]^{-1},\qquad
+ F_i\big|_\xi=E(n,-24e_i).
+\] The last formula uses \(\xi-\xi^2=1\). Each \(F_i\) is identity modulo \(I\) on the doubled space.
+
+For \(a=0,1,2\) conjugate \(F_i\) by \(D(a,0,a,a)\) to obtain \(F_{i,a}\). Form \[
+       U=F_{i,0} F_{i,1} F_{i,2} F_{j,2} F_{j,1} F_{j,0}.
+\] At \(\xi\) each factor is \(E(\rho n,-24\rho e_l)\) for \(\rho=\xi^a\). Write \(r=x_k-x_4\). Such a factor is \(I_4+M_{l,\rho}+M_{l,\rho}^2/2\) where \[
+ M_{l,\rho}x=-24\rho\Re(\bar\rho r)e_l+24\rho\Re(\bar\rho x_l)n.
+\] Triple products of the \(M\)'s vanish. Double products vanish for distinct \(l\), and \(M_{i,\rho}M_{i,\rho'}=M_{j,\rho}M_{j,\rho'}\). Thus the reversed order for \(j\) makes the product \(I_4+M+M^2/2\) where \(M\) is the sum of the six increments. Since \(\sum_{\rho=1,\xi,\xi^2}\rho\Re(\bar\rho y)=3y/2\), \[
+ U\big|_\xi x=x-d_0 r(e_i+e_j)+\big(d_0(x_i+x_j)-d_0^2 r\big)n.
+\] This is exactly the linear part of \(T(d_0,d_0,-d_0^2)\) from the incidence proof, subsection 3, and \(U|_\xi(e_i+e_4)=N\).
+
+\textbf{The formal column.}
+
+Set \(p=m(1-d_0)/2\), an even integer. Apply \([U,Z_i^p]\) to \(b\). The rightmost \(Z_i^{-p}\) fixes \(b\), so at \(\xi\) the result is \(b+p\theta h(b,N)N=b+2p\theta d_0 N=x_*\). Both operators in the commutator are identity modulo \(I\) in the doubled convention. Hence the result agrees with \(b\) modulo \(I^2\). In particular \(B_l-C\) is divisible by \(1-q\), and \(1-\sum B_l+2C\) by \((1-q)^2\). Thus \[
+  P_l=(B_l-C)/\delta,\qquad U_0=(1-\sum B_l+2C)/z
+\] are integral in \(A\), giving the matching column \(U_0 w+\sum P_l p_l+C b\) with unit closure and the required norm by (2). At \(q=-1\) and the primitive third roots of \(q\) these denominators are nonzero. Thus the full column agrees with \(b\) modulo \((t-1)^2\Phi_6(t)^2\).
+
+This defines \(v_*\). The companion routine \texttt{target()} in \texttt{checks/fixed.py} gives its four entries as integer Laurent polynomials in \(q\). It uses exactly \(p=-70\). Their exponent ranges, in this order, are \[
+ [-455,460],\quad [-394,403],\quad [-460,460],\quad [-459,460].
+\]
+
+\Needspace{90pt}\subsection{3. A genuine braid at the same point}\label{fixed-column-a-genuine-braid-at-the-same-point}
+
+Use the divided operators \(M\) of \hyperref[note-jet-escape]{the preceding construction, subsection 3 (\S\ref*{note-jet-escape})}, with \(R_j=M(\sigma_j)=1+A^{-2}E_j\). Use the reduced closing row \(\ell\). For a pure insertion of zero signed counts on each strand pair, the resulting scalar \(\ell M(\cdot)b\) is exactly the knot polynomial. We will arrange \[
+          v_1\equiv v_* \pmod {F X},\qquad
+          S(v_1)\equiv1\pmod {F X^2},\qquad S(v_1)(-1)=1 .       \tag{3}
+\]
+
+\[
+ U_j'=\sigma_1^{-j}\sigma_2^j,\quad V_j'=\sigma_5^{-j}\sigma_4^j,\quad
+ a=U_1'(U_2')^{-1}=\sigma_1^{-1}\sigma_2^{-1}\sigma_1^2,\quad
+ a'=(V_2')^{-1}V_1',\qquad g=a^{36}(a')^{36}.
+\] Here \(a,a'\) are precisely the two unpowered factors in the preceding construction, subsection 2. Their affine translations at the cubic place have horizontal parameters one on the two axes and last parameters \(-\xi,-\bar\xi\) respectively. By the composition law their powers in \(g\) give \(T(d_0,d_0,-d_0^2)\). Thus \(L_g(e_i+e_4)=N\) and \(c_g=(d_0,d_0,d_0^2,d_0^2)\), with \(h(N,c_g)=d_0(d_0+1)\). Take \(Z^{\rm br}_i=(\sigma_2\sigma_3)^3\). Interchanging coordinates \(1,2\) in natural cup order carries the cubic formula for \((\sigma_2\sigma_1)^3\) to this one since the gap action of \(\sigma_2\) is symmetric in those coordinates. Then \[
+                    W=[g,(Z^{\rm br}_i)^m]
+\] produces (1), since \(h(b,N)-h(N,c_g)=d_0(1-d_0)\) and the rightmost twist fixes \(b\) at this place.
+
+The words \(a,a'\) have three-cycle permutations. At a primitive sixth root of \(t\), divided generators have cube one. Thus \(M(a)\) is the inverse half twist on the first three strands and \(M(a')=M(\sigma_4\sigma_5\sigma_4)\) is the positive half twist on the last three. Their fourth powers are identity by equation (3) there. At \(t=1\) the divided action factors through permutations. Hence twelfth powers of both are pure and act trivially at these three places. As \(m\) is even, this also applies to \((Z^{\rm br}_i)^m\). Therefore \(W\) has zero pair counts and \(M(W)\) is the identity modulo \((t-1)^2\Phi_6^2\).
+
+Write \(D_t=t\partial_t\) and \(\lambda(W)=D_t(\ell M(W)b)|_\omega\). As in the preceding derivative calculation the first coefficient of \(M(g)(M(Z^{\rm br}_i)-t^3I)M(g)^{-1}\) between \(w,b\) is \[
+        -\theta h(\theta d_0(1-d_0)N,-c_g)=-3d_0^2(1-d_0^2).
+\] Indeed the difference annihilates \(w\) on both sides before conjugation and both remaining inputs have their constant coefficient sums subtracted. Only the derivative form on the radical contributes. The powers scale this coefficient by \(m\) by that quadratic identity. The scalar \(t^{3m}\) contribution cancels with the inverse twist on \(b\), giving \(\lambda(W)=-3m d_0^2(1-d_0^2)\).
+
+At \(-1\) this insertion is identity, since the square of the local three-strand full twist acts trivially there. We now compensate the derivative while retaining that property.
+
+Put \(Z=(\sigma_2\sigma_1)^3\) and \[
+ T=(\sigma_3\sigma_4)^3,\qquad
+ Y=\sigma_5^6(T\sigma_5^6T^{-1})\sigma_1^{-12}\sigma_3^{-12}.
+\] Take \(J\) to be the fixed word \[
+      J=Z^{108}\prod_{(a,h)} hY^a h^{-1}.
+\] Read the 35 rows of \texttt{TABLE} in \texttt{checks/fixed.py} from top to bottom. The first field is \(a\), the second gives the generator indices in product order, with 0 for the empty word. Here are the short exact certificates used from the table.
+
+\begin{itemize}
+\tightlist
+\item
+  \(J\) has zero signed pair counts. The exponent sum after \(Z^{108}\) is \(-648\).
+\item
+  Every factor acts trivially at \(-1\) and at the primitive sixth roots. At a primitive sixth root the sum of their first matrix derivatives is zero.
+\item
+  At \(1\) the pair condition also gives a zero first derivative. Indeed the derivative of a pure pair generator there depends only on its two labels, since the divided action at one factors through permutations. Alternatively differentiate the same five columns there.
+\end{itemize}
+
+These checks use the basis \(w,A^{-2}p_1,A^{-2}p_2,A^{-2}p_3,b\). To verify the second check multiply the displayed generators using \(R_j\) and apply the product rule to their columns. It suffices to use \(Z^2\) with multiplier 54, and one copy of each conjugate of \(Y\) with multiplier \(a\). This requires 15 signed counts and 25 entries in \(O\) at the sixth root. The companion script computes these sums and separately checks the derivative matrix at one. The same checks show \(M(J)=1\) modulo \(F\).
+
+At the cubic point \(Y\) acts identically and the coefficient of its derivative followed by the sum row is its exponent times that row, by the sixth-power calculation in the preceding construction. As \(M(Z)b=t^3 b\), we have \[
+ M(J)_\omega b=b,\qquad
+ \lambda(J)=3\cdot108-648=-324 .
+\] Use the braid \(W J^{62160}\) on \(b\). Its derivative is \(20139840-324\cdot62160=0\). Indeed all these operators preserve the sum row at the point, and the right factor fixes \(b\) there. This proves (3), with \(x_*\) as the cubic column. The agreement at the conjugate root follows by rational coefficients.
+
+\Needspace{90pt}\subsection{4. The obstruction to an unknot realization}\label{fixed-column-the-obstruction-to-an-unknot-realization}
+
+For a common null direction \(Y\) in the incidence theorem, \(Y_k-Y_4=0\) would force \([Y]=[n]\), impossible since \(h(N,n)=-1\). Otherwise normalize \(Y=(A,B,1+C,C)\). The strict estimate of that theorem gives \(|AB|<1\) at zero offset. Put \(R^2=|A+d_0+1|^2+|B+d_0|^2\), so \(R>d_0-1\). The two null vectors \(Y,-N\) have the same difference coordinate one, hence \(2\Re h(-N,Y)=-R^2\). Therefore (1) and orthogonality would imply \[
+         m\sqrt3\,d_0(d_0-1) R^2/2
+          \le |h(b,Y)|\le 2d_0+\sqrt2 R,
+\] impossible for \(R>35\). This proves the obstruction.
+
+Here is why this is a topological certificate. Suppose a rational tangle has vector \(v_*\) up to framing. Closing against \(w\) gives a monomial up to sign. At \(t=1\) the absolute value is \(2^{c-1}\) for \(c\) components by changing crossings until the link is trivial. Hence this is a knot. Its polynomial has value one and derivative zero at one, forcing the monomial to be one. The derivative follows directly by differentiating the skein relation at a knot crossing, using the two-component value \(-2\) on the smoothing. If the knot were trivial, uniqueness of the three-bridge decomposition of the unknot would allow a closing-side motion taking this tangle to \(b\), as in \hyperref[note-three-tangles]{the transfer argument, subsection 6 (\S\ref*{note-three-tangles})}. See \href{https://arxiv.org/pdf/1006.1026v1\#page=2}{Otal's theorem and the consequence after Theorem 1.2 in Ozawa}. This would give a vanishing \(P_k\) in the cubic orbit since the normalization there removes common framing. The obstruction just proved rules that out.
+
+\Needspace{90pt}\subsection{5. Raising order without losing an integer factor}\label{fixed-column-raising-order-without-losing-an-integer-factor}
+
+Return to \textbf{natural cup order}. Through subsection 7 write \(v=\bar u\) and use \(S_c\) for a cup crossing normalized to preserve \(w\) and its closing row. At the cubic point use the radical basis \(e_l=p_l-w\), \(e_4=b-w-\sum_{l=1}^3 e_l\). The parameter \(X\) is fixed by bar, and has a simple zero at \(\omega\). Taylor expansions in \(X\) take place over the field. We use integrality only for leading terms after division by Laurent factors.
+
+Write \(R_j=M(\sigma_j)=I+A^{-2}E_j\) and write \(P'_j=E_j/d\) for a reconnection projector. Fix a cup \(i\) and put \(P=P'_{2i-1}\). Normalize the crossing by \[
+ S_c=R_{2i-1}/(-t)=P-t^{-1}(I-P).
+\] It fixes \(w\) and the closing row identically. At \(\omega\), \(S_{c,0}\) acts on the radical by fixing \(e_i\) and multiplying the other coordinates by \(v\). In commutators and conjugations use \(S_c\) also for its braid, since the scalar cancels.
+
+Let \(W=I+X^r M_r+O(X^{r+1})\) with \(r\ge1\) and \(M_r\) off-diagonal relative to \(P_0,I-P_0\). Form \[
+ D=(S_c W S_c^{-1})(S_c^{-1} W S_c)W^{-1},\qquad W_{\rm new}=[S_c,D].
+\] Then \[
+ W_{\rm new}=I+X^{r+1}(I-\operatorname{Ad}S_{c,0})M_r+O(X^{r+2}).                  \tag{4}
+\] Indeed decompose \(H=X^{-r}(W-I)\) with the \textbf{varying} projector \(P\). The linear part of \(D-I\) is \[
+ X^r(\operatorname{Ad}S_c+\operatorname{Ad}S_c^{-1}-I)H
+ =X^r(H_{\rm diag}-X H_{\rm off}),
+\] since conjugation acts on the off-diagonal blocks by \(-t,-t^{-1}\). Here \(H_{\rm diag}=O(X)\). The other terms are \(O(X^{2r})\). For \(r=1\) their coefficient at \(X^2\) is diagonal, being a sum of products of two off-diagonal matrices. Thus \(D-I=O(X^{r+1})\) with off-diagonal leading part \(-M_r\). The last commutator gives (4). The new leading matrix is again off-diagonal and its column on \(w\) is \((1-v)M_rw=uM_rw\). This costs a unit at each step.
+
+\Needspace{90pt}\subsection{6. Correcting the scalar}\label{fixed-column-correcting-the-scalar}
+
+Here and below the symbol \(W\) in a correction denotes a new word, independent of the initial commutator. For \(r\ge1\) we construct pure insertions of zero pair counts with the following properties.
+
+\begin{itemize}
+\tightlist
+\item
+  They are identity modulo \(X^r\) and \(F\), and at \(-1\).
+\item
+  Their scalar changes start at order \(r+1\) in \(X\). With cubic input \(x_*\), the possible leading changes include \(12O\).
+\end{itemize}
+
+Start from \(Y\) of subsection 3, with the projector notation just fixed. Since \((t^6-1)/X\) has limit \(-6/\theta\), the coefficient of \(X\) in \(M(Y)\) at \(\omega\) is \((-6/\theta)\mathcal{B}\) with \[
+ \mathcal{B}=P'_5+\operatorname{Ad}_{M(T)}P'_5-2P'_1-2P'_3
+\] evaluated at the point. Take \(g=\sigma_2^{-1}\) and \(W_1=[S_c^2,gYg^{-1}]\). It is a commutator of pure braids, hence has zero signed pair counts. It lies in the normal closure of sixth powers. These properties endure under conjugation and products.
+
+Write \(L_g\) for the linear part of the affine action at the point. By the \hyperref[note-cusp-return]{crossing formulas (\S\ref*{note-cusp-return})}, \(T\) adds \(\theta(B_3-C)(e_3+e_4)\). For example after one \(\sigma_3\sigma_4\) the entries \(r=B_3-C,B_2,C,B_1\) become \(v^2r,B_2+ur,v^2C+B_2+r,v^2B_1+1\), and cubing gives the claim. The normalized \(g^{-1}\) sends \(w\) to \(w+u e_3\), and \(P'_{2k-1}\) sends \(w+y\) to \(w+y_k e_k\). Hence \[
+ \mathcal{B}(w+u e_3)=-2w+u(5 e_3+\theta(1-\theta)e_4),\qquad
+ (\operatorname{Ad}_{M(g)}\mathcal{B})w=-2w+u y,
+\] where \[
+ y=L_g(7e_3+\theta(1-\theta)e_4).
+\] Indeed \(T P'_5 T^{-1}\) contributes \(u(1-\theta)((1+\theta)e_3+\theta e_4)\) to the radical, and the normalized \(g\) adds the offset \(-u L_g e_3\) on a vector of sum one. Thus \(M_1=(-6/\theta)(\operatorname{Ad}S_{c,0}^2-I)\operatorname{Ad}_{M(g)_0}\mathcal{B}\) is off-diagonal, and \[
+ M_1w=(-6/\theta)u(v^2-1)\pi_i y ,
+\] where \(\pi_i\) zeros coordinate \(i\). The prefactor is \(6\) times a unit. Applying the gap formula gives \[
+ y_3=7u,\qquad y_1=y_2=(u-1)\theta(1-\theta),\qquad
+ y_4=\theta^2(1-\theta).
+\] The first two displayed values have coprime norms \(49,12\), and the last is associated to \(6\) since \(1-\theta=2v\).
+
+Take the normalized cup at \(i=2\) in natural order, so both positive entries displayed above survive. We still need two orders at the primitive sixth roots. At \(t=1\) we already have two orders, as both factors of the commutator are pure. At \(-1\) we have identity from \(Y\).
+
+Form the product of the three conjugates of \(W_1\) by \(1,S_c,S_c^2\), then commute \(S_c\) with that product. At a primitive sixth root this product acts on the first coefficient by \(1+\operatorname{Ad}S_c+(\operatorname{Ad}S_c)^2\). This kills the off-diagonal blocks since their multipliers are primitive third roots, and the commutator kills the diagonal. Hence the word is identity modulo \(F\). At the cubic point, on the column applied to \(w\) the corresponding multiplier is \[
+                     (v-1)(1+v+v^2)=2v(v-1).
+\] The first matrix remains off-diagonal. Apply (4) repeatedly to reach order \(r\), keeping all protections. Its leading column on \(w\) is now \(12\pi_i y\) times a unit.
+
+At this stage columns add under products. Conjugating by the same cup multiplies this column by \(v\), giving the \(O\)-span. Conjugating instead by cup \(l=1\) or \(3\), then subtracting \(v\) times the column, isolates entry \(l\) up to \(1-v\), a unit. Cyclic rotation by two places permutes the positive entries and fixes \(w\) projectively, so it effects that permutation on leading columns by conjugation. The two norms \(49,12\) are coprime. Consequently every column \(12a e_l\), \(a\in O\), \(1\le l\le3\), occurs as \(M_rw\) for a protected word \(W\) of order at least \(r\). We use these conjugations only \textbf{after} raising order.
+
+Commute a normalized cup \(S_j\) moving \(e_l\) with this \(W\). For incoming state \(y_0\) with cubic value \(w+x_*\) the scalar change is exactly \[
+ \big\langle(W^{-1}-I)w,(S_j^{-1}-I)W^{-1}y_0\big\rangle
+\] by unitarity and invariance of \(w\), as in (6) of the preceding construction. The pairing here is conjugate-linear in the first slot. Both the leading vector at order \(r\) in the first argument and the constant vector in the second are radical. The derivative of the pairing on the radical with respect to \(X\) is \(h\) with slots reversed, by the diagonal norms in that construction. Thus the change starts in order \(r+1\) with coefficient \[
+                  -h((S_j(\omega)^{-1}-I)x_*,M_rw).
+\] This order delay holds as a row calculation on arbitrary inputs since \(S_j\) preserves the sum at the point. Products add these scalar coefficients, including at \(r=1\). The multiplier on coordinate \(l\) in the first argument is a unit. The relation \(36 B_1-37 B_3=-1\) in natural order now gives every multiple of \(12\) in \(O\).
+
+This is exactly sufficient. When \(F X^{r+1}\mid S-1\), the coefficient to correct belongs to \(F(\omega)O=12O\), since \((\omega-1)^2=-3\omega\) and \(\Phi_6(\omega)=-2\omega\). No assumption concerning saturation of a rational span has been used.
+
+\Needspace{90pt}\subsection{7. Correcting the open column}\label{fixed-column-correcting-the-open-column}
+
+Use actual closing-side motions, which preserve \(S\) identically after normalization. They act on the four entries even when \(S\) varies since they fix \(w\) and preserve its orthogonal complement generically. Use the tracked shifts and passes from \hyperref[note-paired-lift]{the paired lift, subsection 2 (\S\ref*{note-paired-lift})}. On the pair \((B_i,C)\) write \(\eta=q\) and \[
+ D_i=\operatorname{diag}(\eta^2,\eta),\qquad
+ Q_i=\begin{pmatrix}-(1+L)&L(1+\eta^{-1})\\-(1+\eta)&1+L\end{pmatrix}.
+\] During a pass labels follow the moving cups. A conjugation by a pass uses the reversed pass on return. Inner motions act at the tracked labels after the first passage. Thus the completed words restore positions. Here \(Q_i^2=I\). This normalization still gives the ordinary Jones polynomial of the knot. Indeed the two normalizations can differ only by a signed monomial, which is fixed by the value and derivative at one.
+
+Define the integral tangent group at \(x=x_*\) by \[
+ T_x=\{y\in O^4:\operatorname{Tr}_{O/\mathbb Z}h(y,x)=0\}.
+\] We show that motions equal to identity modulo \(F\) and \(X^r\) on the four entries give every order-\(r\) shift in \(12T_x\).
+
+Take \(W_i=[D_i,Q_iD_i^6Q_i]\). At \(t=1\) and at primitive sixth roots \(D_i^6=I\). At \(t=1\) the pass is diagonal and at the sixth roots it is antidiagonal. The linear coefficient of the conjugate is diagonal at both places, so the commutator kills this coefficient. The assertion modulo \(F\) follows by monic division. At these places and at the cubic point, \(d,d^2\) are nonzero, so agreement on the four coordinates and the fixed closing row also gives agreement on all five entries. This uses \(B_i=dP_i+C\) and \(S=d^2U_0+\sum B_i-2C\).
+
+At \(t=\omega\) put \(w_0=1+u\). The pass has rows \((-2,\bar w_0),(-w_0,2)\) and the \(X\) coefficient of \(D_i^6\) is \((-6/\theta)\operatorname{diag}(2,1)\). Conjugation by the pass gives off-diagonal entries \((-6/\theta)(-2\bar w_0,2w_0)\). The commutator multiplies these entries by \(u-1,v-1\) and kills the diagonal entries. Thus \(W_i\) has leading matrix \(12A_i(z)\) where \[
+ A_i(z)_{i4}=z,\qquad A_i(z)_{4i}=\bar z,\qquad
+ z=(u-1)\bar w_0/\theta
+\] with all other entries zero. Here \(z\) is a unit since \(\bar w_0\) and \(\theta\) are associates and \(u-1\) is a unit. The same leading form is available for all \(z\in O\) by conjugating with \(D_i\) and taking products.
+
+If \(W\) has off-diagonal leading matrix \(M_r\) on this pair at \(X^r\), the word \[
+ [D_i,(D_i W D_i^{-1})(D_i^{-1} W D_i)W^{-1}]
+\] has leading matrix \((I-\operatorname{Ad}D_i(\omega))M_r\) at \(X^{r+1}\). Indeed the middle product linearizes by \(\operatorname{Ad}D_i+\operatorname{Ad}D_i^{-1}-I\) which acts by \(-X\) on both off-diagonal blocks and by one on the diagonal. At \(r=1\) the quadratic contribution at \(X^2\) is diagonal and is killed by the outer commutator. Thus the upper right leading entry is multiplied by \(1-u\), a unit, and every \(12 A_i(z)\) occurs in each layer, still identity modulo \(F\).
+
+\textbf{The integral tangent.}
+
+Divide obtainable leading matrices by 12 and take the integer span. It contains the \(A_i(z)\). For \(i\ne j\) conjugation by \(Q_j\) gives \[
+ Q_j A_i(z)Q_j=2 A_i(z)+A_{ij}(-w_0 z),
+ \qquad A_{ij}(a)_{ij}=a,\quad A_{ij}(a)_{ji}=-\bar a
+\] with unspecified entries of \(A_{ij}\) zero. Thus all \(A_{ij}(\theta z)\) occur in the span. Conjugation by \(Q_i\) instead gives diagonal entries \(2(w_0z-\bar w_0\bar z)\) and its negative, together with a mixed block already available. All are tracefree and skew-adjoint for the form \(h\), so evaluation on \(x\) lands in \(T_x\).
+
+Here is a direct integral proof that their values on \(x\) span \(T_x\). For \(y\in T_x\) put \(a=h(y,x)\) and let \(x^\dagger\) be the row \(\bar x^t\operatorname{diag}(1,1,1,-1)\), likewise for \(y\). Since \(a+\bar a=0\) and \(h(x,x)=2\), the matrix \[
+ K=6(yx^\dagger-xy^\dagger)-2a(xx^\dagger+I)
+\] is skew-adjoint and traceless, with \(Kx=12y\). Its positive-positive off-diagonal entries are divisible by \(\theta\), since \(a\in\theta\mathbb Z\). Its diagonal entries belong to \(2\theta\mathbb Z\). All opposite pairs in the latter lattice are available because \(w_0=1+u\) is associated to \(\theta\) and \(\operatorname{Tr}(u)=1\). Hence \(K\) is in the span. This covers \(12T_x\) after the preliminary division of the matrices by 12.
+
+To remove that last index work modulo 12. Since \(x\equiv b\), the three positive entries of \(y\) can be assigned freely by \(A_i(y_i)\). The residual fourth entry \(a'+b'u\) has \(2a'+b'\equiv0\bmod12\) and therefore equals \(-a'\theta\) modulo 12. For \(c=\theta u\) use \[
+                      A_{12}(c)+A_1(-c)+A_2(\bar c).
+\] On \(b\) this gives only the fourth entry \(c-\bar c=\theta\). After subtracting the required matrix values on \(x\) the remaining vector lies in \(12O^4\) and still has zero trace pairing. Its quotient by 12 lies in \(T_x\), so the preceding \(K\) calculation finishes the proof. Restoring the factor 12 gives exactly the promised supply of shifts.
+
+\Needspace{90pt}\subsection{8. The induction and the remaining question}\label{fixed-column-the-induction-and-the-remaining-question}
+
+Suppose a genuine normalized column agrees with \(v_*\) modulo \(F X^r\) and \(S-1\) is divisible by \(F X^{r+1}\). We also maintain \(S(-1)=1\). Subsection 3 initializes this for \(r=1\). Use subsection 6 to gain one more scalar order, leaving the three conditions intact. Now the four-coordinate norm identity \[
+          \sum B_l\bar B_l-L C\bar C=(d^4-S\bar S)/X
+\] differs from the target identity by \(O(X^{r+1})\). This is why the scalar step must run one order ahead of the column.
+
+Write the difference of the two four-entry columns as \(F X^r y(t)\). Both four-entry columns are Laurent in \(t\) by the exponent classes in the six-end calculation, subsection 7, and the reconstruction in subsection 2 above. This division is integral in \(\Lambda\) since each defining factor is monic up to a Laurent unit and the distinct cyclotomic factors have no common irreducible factor. In particular no integral Chinese remainder splitting is assumed. Since \(\bar X=X\) and \(F(\omega)=-12\), comparison at order \(r\) gives \(y(\omega)\in T_{x_*}\). The result of subsection 7 now corrects the order-\(r\) term without changing \(S\) at any point, including \(-1\). To recover all five entries use \(P_l=(B_l-C)/d\) and the formula for \(U_0\). The factors of \(d\) vanish only above \(t=-1\), away from \(F X\). This proves the induction, since vanishing at the conjugate roots follows as well.
+
+To obtain exact finite order \(r+1\), use the scalar step at order \(r\) with prescribed coefficient \(12\), stopping there. It preserves the order-\(r\) congruence of the open vector. The knot is nontrivial by this coefficient and has determinant one. As in \hyperref[note-jet-escape]{the preceding topology argument, subsection 10 (\S\ref*{note-jet-escape})}, this gives bridge number three and primality by \href{https://arxiv.org/pdf/math/0212011v2\#page=3}{Schubert's classification in Kauffman and Lambropoulou, Theorem 2} and \href{https://arxiv.org/pdf/math/0111032v1\#page=4}{the sum theorem in Schultens, Theorem 1}. To obtain compatible motions continue instead with coefficient zero. Each successive correction is identity on the matching module modulo a power of \(X\) tending to infinity.
+
+\textbf{One specific decision problem.} Does the vector returned by \texttt{target()}, reconstructed with \(S=1\), belong up to framing to the orbit of \(b\) under a finite braid? A positive answer would give a Jones counterexample. If Jones detection holds even just through three bridges, this orbit misses an integral Laurent point of its own cubic completion. The construction leaves this dichotomy open. A test continuous for the cubic topology with discrete output, accepting every actual column, cannot reject this point. The assertion follows simply because an open neighborhood of the point contains actual columns. Other specializations and bounds on the complexity of the representing word are outside this argument.
+
+\Needspace{58pt}\textbf{Proof boundaries.} The seed check is finite integer linear algebra on the fixed word in the companion table. The formal translation and norm are also checked by the script. The two Lean modules check the truncated product identity and part of the integral tangent computation. The interpretation of the actions by tangles, the classification input in the incidence theorem, the choice of generators and the full lifting argument remain paper proofs. This is an internal proposal without external specialist review.

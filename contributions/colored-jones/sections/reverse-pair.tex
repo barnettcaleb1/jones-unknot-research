@@ -1,0 +1,139 @@
+\papersection{A reverse saddle test for the unknot}{A reverse saddle test for the unknot}{reverse-pair}
+Two crossings interlace if their four visits alternate on the parameter circle. At each such pair run the two Khovanov saddles backwards and sum over pairs in characteristic two. The individual maps generally do not descend to homology. Their sum does, and the resulting map detects the unknot. The proof uses \href{https://arxiv.org/html/2612.46750v1\#S1}{Zhechi Cheng's Theorem 1.2}, in the preprint of 29 December 2026. Our additional step is a commutator formula in Cheng's cube. The last two subsections put detection and the Jones condition on the same binary matrix and test what follows upon forgetting that matrix.
+
+\Needspace{90pt}\subsection{1. The operation and the detector}\label{reverse-pair-the-operation-and-the-detector}
+
+Fix a marked knot diagram. Use reduced even Khovanov homology over \(k=\mathbb F_2\), setting the marked dot to zero. Write \((i,q)\) for height and quantum degree, normalized to \((0,0)\) on the unknot. In the reduced chain complex let \(\chi_j\) be the saddle from bit one to bit zero at crossing \(j\), extended by zero. Let \(A\) be the symmetric interlacement matrix with zero diagonal. Define \[
+              N=\sum_{j<l} A_{jl}\chi_j\chi_l .                     \tag{1}
+\] The degree is \((-2,-4)\). The coefficient is one per unordered interlaced pair. In particular (1) is formed before any cancellation of a factor two on homology. In the integral traversal formula, the two visits of one crossing have opposite signs. For distinct crossings the products from nonalternating visits cancel, whereas alternating visits give twice the product with a sign. See \href{https://arxiv.org/pdf/2612.02249v1\#page=49}{Sano, Remark 4.41} and \href{https://arxiv.org/pdf/2612.13936v2\#page=4}{Grlj, subsection 3.1}. Reducing the undivided operation modulo two would give zero.
+
+\textbf{Proposed theorem, conditional on Cheng.} On each such diagram (1) is a chain map, and on its homology there is a square-zero map \(B\) of degree \((3,6)\) such that \[
+                      BN+NB=b,                                     \tag{2}
+\] where \(b\) is the first reduced Bar-Natan differential of degree \((1,2)\). Consequently each of \(B\) and \(N\) acts nontrivially on every diagram of every nontrivial knot. Both are zero on the unknot by degree. We need no comparison of \(B\) on different diagrams. Indeed, Cheng's theorem gives \(b\ne0\) for a nontrivial knot. We prove (2) without assuming that theorem. Its use is confined to detection.
+
+\Needspace{90pt}\subsection{2. Two commutators before taking homology}\label{reverse-pair-two-commutators-before-taking-homology}
+
+We recall the inputs from \href{https://arxiv.org/html/2612.46750v1\#S3}{Cheng, subsections 3.1 to 3.3}. Let \(\nu\) be the negative crossing bits and \(\sigma\) a cube vertex. Put \(\tau=\sigma+\nu\) in \(k^n\), \(i=|\sigma|-|\nu|\). At each vertex take the polynomial module on \(c_1,\ldots,c_n\) over \(k[h]/(h^2)\), with weights one on \(c_j\) and two on \(h\). Write \[
+ x_j=c_j^2,\quad \theta_j=\sum_l A_{jl}x_l,\quad
+ \omega_j=c_j\partial_{c_j}+\tau_j .
+\] Thus \(\omega_j\) reads one parity. Write \(E_j,F_j\) for the maps raising and lowering bit \(j\) without changing the monomial, zero when unavailable. Put \[
+ Q(h)=\sum_j c_j\big(\theta_j+(x_j+h)\omega_j\big)=Q+hR,\qquad
+ D=\sum_j c_jE_j,\qquad H_j=c_jF_j.
+\] All brackets below are sums of the two compositions. The differentials \(Q(h),D\) square to zero and commute. By Cheng's Lemma 3.1 and Proposition 3.2 the vertex homology is free over the coefficient ring, the induced complex with \(D\) is the reduced Bar-Natan cube, and \(H_j\) gives the reverse saddle. The description reduces modulo \(h\). To see base change directly, in the short exact sequence with subcomplex \(hC\) and quotient \(C/hC\) the end complexes identify up to a shift. Write \(j,p\) for inclusion and projection on homology. Since \(jp=h\) and \(pj=0\), freeness gives \(\ker p=\operatorname{im}j=\operatorname{im}h=\ker h\). Thus \(j\) restricts to an isomorphism from \(\operatorname{im}p\) onto \(\operatorname{im}j\). In the homology modulo \(h\) this gives the splitting \(\operatorname{im}p\oplus\ker j\). By exactness the connecting map restricts to a bijection of \(\ker j\) to itself. It raises polynomial weight by one, since \(Q(h)\) raises weight by three and division by \(h\) removes two. The weights are bounded below. Hence \(\ker j=0\) and projection gives the claimed base change.
+
+Let \(Z_j=F_j\omega_j\), \(Z=\sum_j Z_j\), and let \(\mathcal N\) denote (1) with \(H\) in place of \(\chi\). The identities we need are \[
+ [Q,\mathcal N]=0,\qquad [D,\mathcal N]=[Q,Z],\qquad [D,Z]=R .        \tag{3}
+\] Indeed \(\omega_j\) commutes with \(c_jE_j,c_jF_j\) because both parities change together. Thus \([Q,H_j]=0\) and \([D,H_j]=x_j\), as in Cheng's (C-2). The identities \([D,Z_j]=c_j\omega_j\) and \([Q,Z_j]=\theta_j H_j\) also appear in the calculation of \href{https://arxiv.org/html/2612.46750v1\#S4.SS4}{Cheng, subsection 4.4}. For the latter, \(F_j\) and multiplication by \(c_j\) separately change the parity seen by \(\omega_j\). The two products with the \(x_j\omega_j\) term therefore vanish by \(\omega_j(\omega_j+1)=0\). The remaining commutator is \(\theta_jH_j\). Now sum over \(j\) and use the symmetry and zero diagonal of \(A\). The middle identity in (3) says exactly that (1) commutes with the differential on vertex homology.
+
+\Needspace{90pt}\subsection{3. The third differential and the connecting map}\label{reverse-pair-the-third-differential-and-the-connecting-map}
+
+Set \(h=0\) and filter the total complex by height, retaining heights at least the given bound. Its first page is the reduced Khovanov cube and its second is reduced homology. The total degree is weight plus twice height, with differential of degree three. At weight \(p\) the quantum grading is \(2n+i-2|\nu|-p\), so the page \(r\) shift is \((r,3r-3)\). The second differential vanishes by even quantum degrees. Let \(B\) be the third differential. These statements are the modulo \(h\) version of \href{https://arxiv.org/html/2612.46750v1\#S3.SS3}{Cheng, Proposition 3.2}.
+
+For a class represented by \(x\), choose polynomial representatives and lifts \[
+             Qx=0,\qquad Qy=Dx,\qquad Qz=Dy,\qquad Qw=Rx .           \tag{4}
+\] The first two equations represent a cycle on the second page. For the third, \(Dy\) is a \(Q\)-cycle giving the zero second differential. One may therefore add a \(Q\)-cycle to \(y\) to make \(Dy\) a \(Q\)-boundary. For the last equation use the lift of the vertex class to \(Q(h)\)-homology just proved. It can be taken with reduction exactly \(x\) by adding a \(Q(h)\)-boundary.
+
+Then \(B[x]=[Dz]\). To compute \(b[x]\) lift \(x\) to \(x+hw\). In the vertex homology its differential has representative \[
+          D(x+hw)+Q(h)y=h(Dw+Ry).
+\] Thus \(b[x]=[Dw+Ry]\) by \href{https://arxiv.org/html/2612.46750v1\#S2.SS1}{Cheng, equation (2.1)}. The notation \([\,\cdot\,]\) here takes first vertex homology, then the homology of \(D\).
+
+The lift through order two for \(N[x]\) is \[
+          \mathcal N x,\qquad \mathcal N y+Zx,\qquad
+                          \mathcal N z+Zy+w .                      \tag{5}
+\] Indeed \(Q\) of the middle expression is \(D\mathcal N x\) by (3). Applying \(Q\) to the last expression gives \[
+ \mathcal N Dy + [D,\mathcal N]y+ZDx+Rx
+                  =D(\mathcal N y+Zx).
+\] Finally \[
+ D(\mathcal N z+Zy+w)+\mathcal N Dz
+     =QZz+ZDy+DZy+Dw=QZz+Ry+Dw.
+\] The boundary drops out and proves (2). This argument does not transport the height filtration by a map lowering height.
+
+There is also an exact polynomial change of coordinates. Over \(k[s,u]\) take \[
+ G=\prod_j(1+su Z_j)\prod_{j<l,\ A_{jl}=1}(1+sH_jH_l).
+\] Then \[
+             G^{-1}(Q+uD)G=Q+uD+su^2R .                           \tag{6}
+\] Each factor is its own inverse. In conjugating by \(1+vM\), the quadratic term vanishes since \(M\) times its commutator is zero. For \(Z_j\) use \(Z_jH_j=Z_j c_j\omega_j=0\) and for \(H_jH_l\) use the square-zero factors. All the increments commute with the other factors, by the parity rule and the fact that the \(x_j\) commute with all of them. The terms in \(su\) cancel by (3), leaving (6). This identity uses the operators at \(h=0\). No substitution into a ring where \(h^2=0\) is required.
+
+\Needspace{90pt}\subsection{4. The two tests on one matrix}\label{reverse-pair-the-two-tests-on-one-matrix}
+
+Here is an exact version of the remaining problem using only \(A\) and \(\nu\) from a planar knot diagram. Put \[
+ T_\sigma=A+\operatorname{diag}(\sigma+\nu),\quad
+ d_\sigma=n-\operatorname{rank}_k T_\sigma,\quad
+ L_\sigma=k^n/\operatorname{im}T_\sigma .
+\] For the Jones test compute the integer Laurent sum \[
+      \sum_\sigma (-1)^i v^{n+i-2|\nu|}
+                   (v+v^{-1})^{d_\sigma}=V_K(v^2).                 \tag{7}
+\] For the reverse saddle test take the spaces \(\bigwedge L_\sigma\) and the following linear maps. Along either direction of an edge toggling \(j\), use quotient by the image of the \(j\)th basis vector when the dimension drops. When it rises, lift across that quotient and wedge with the same vector. This is independent of the lift. Indeed the two matrices differ by \(e_je_j^T\), and the larger image is the smaller plus \(k e_j\) since the ranks differ by one. The rank change follows also from merging or splitting two state circles. These conventions follow from Cheng's vertex presentation with square-zero dots at \(h=0\). The degree of the exterior unit is \(n+i-2|\nu|+d_\sigma\) and each exterior letter lowers it by two, giving (7) by the reduced Khovanov Euler formula.
+
+Write \(\partial\) for the sum of all forward arrows, and form \(N\) by (1) on the backward arrows. By (2) and Cheng, Jones detection is equivalent to the following implication on these \textbf{realizable} matrices: \[
+      \text{left side of (7) equals one}\quad\Longrightarrow\quad
+      \partial L+L\partial=N\quad\text{for some }L
+                     \text{ of degree }(-3,-4).                    \tag{8}
+\] In fact over a field a chain map acting trivially on homology is null-homotopic. Split each chain space into boundaries, homology representatives and a complement to cycles. The inverse from boundaries to that complement gives \(s\) with \(\partial s+s\partial=1-P\), where \(P\) projects onto representatives. Then \(sN+PNs\) is the required homotopy when \(PNP=0\). Conversely any such homotopy kills the induced map.
+
+Equivalently, failure of the equation has a witness consisting of a homogeneous cycle \(x\) and a dual cycle \(\lambda\) with \[
+                 \sum_{j<l}A_{jl}\lambda(\chi_j\chi_l x)=1.
+\] Indeed take a linear functional on homology detecting \(Nx\) and extend from cycles to the chain space. This gives a test for a proposed counterexample without computing the whole homology. Its size need not be polynomial in the crossing number.
+
+\Needspace{90pt}\subsection{5. What is lost by taking the Euler sum}\label{reverse-pair-what-is-lost-by-taking-the-euler-sum}
+
+Consider a point in degree \((0,0)\) plus a formal exterior algebra over \(k\) on four letters \(p,r,a,c\) with degrees \[
+          (1,2),\quad(3,6),\quad(1,0),\quad(3,4)
+\] in \((i,q)\). This is the pattern of the project's earlier formal examples for coupled differentials. Use zero differential on these slots. On the exterior block let \(b\) and \(B\) be multiplication by \(p\) and \(r\), respectively. Let \(N\) be the derivation sending \(r\) to \(p\) and all other generators to zero. Set all three operations to zero on the point. Then \(N^2=0\) and (2) holds by the derivation rule. Even \((1+sN)B(1+sN)=B+sb\), since \(NBN=0\). Each of \(b\) and \(B\) contracts the entire block in the sense that its homology there vanishes. The same holds for the additional commuting differential given by multiplication by \(c\).
+
+The letter \(a\) cancels every signed quantum count in the block, so the Euler sum is one. Yet \(N\) acts nontrivially. Thus an argument using only (2), these gradings, and these cancellations cannot prove (8). This is a formal example. The data include no diagram and no claim that (1) realizes this derivation.
+
+The issue in (8) is whether the nullities that enter (7) force a relation among the actual quotient and exterior multiplication maps. For instance, the whole labeled table of nullities would give the off-diagonal entries back. Over \(k\), the determinant of \(A+\operatorname{diag}(\tau)\) is a multilinear polynomial in the bits \(\tau\) and the table tells at which inputs it is nonzero. The coefficient of the product of all bits except \(j,l\) is the corresponding two by two principal minor, equal to \(A_{jl}\). Multilinear interpolation on the binary cube is unique by successive differences. The one Laurent sum in (7) forgets the labels. Assuming that the full table can be recovered from that sum would import extra data at the decisive step.
+
+The Lean companion \texttt{ReversePair.lean} checks the calculation with representatives in (4) and (5), the resulting identity on their classes and its nonvanishing consequence. The vertex algebra, page identifications, external detection theorem and diagram interpretation are on paper. No independent specialist review has been obtained.
+
+\Needspace{90pt}\subsection{6. No bounded distance for the homotopy}\label{reverse-pair-no-bounded-distance-for-the-homotopy}
+
+The operator in (1) moves only two bits. A possible approach to (8) is to try to fill its two-dimensional faces by maps on triples of crossings. There is an obstruction even when the knot is trivial.
+
+\textbf{Proposed theorem.} For every positive even \(r\) there is an unknot diagram with \(3r+7\) crossings such that every solution \(L\) of (8) has a nonzero entry changing at least \(r\) bits from zero to one. Its source and target differ in at least \(2r+3\) bits. Thus even a sublinear bound on the distance moved by the entries fails on the given diagrams.
+
+This result concerns the support of the completed homotopy in the original cube. It allows arbitrary linear maps within the vertex spaces. It does not exclude an algorithm which uses local steps to produce a map of long range, or which first changes the diagram.
+
+We use the description of the extreme Khovanov complex by independent sets in \href{https://arxiv.org/pdf/1511.05845v1\#page=8}{González-Meneses, Manchón and Silvero, Theorem 4}. Here we work at the opposite end with reduced coefficients and give the state calculation. The additional ingredient is a second projection, two smoothings from the first one, through which (1) induces the identity on a whole complex.
+
+\textbf{The diagram.} Put \(r=2s\) and \(\ell=3s+1\). Use a plane checkerboard graph with an edge called positive when bit one includes its black band, and negative when bit zero does. These signs specify the crossing types independently of orientation. A state is the boundary of a regular neighborhood of the spanning subgraph of included edges, keeping all vertices.
+
+Start with a path \(p_1\) of three positive edges between \(v_0,v_1\). With current terminals \(v_{j-2},v_{j-1}\), add a negative edge \(q_{j-1}\) from \(v_{j-2}\) to a new vertex \(v_j\), then a positive edge \(p_j\) from \(v_j\) to \(v_{j-1}\), for \(2\le j\le\ell\). The new terminals are \(v_{j-1},v_j\). Finally join the last two terminals by a path of four negative edges with three new internal vertices. Call its middle two edges \(a,b\).
+
+To specify the embedding, take black terminals west and east in a tangle rectangle. Attach the negative crossing in horizontal series on the older terminal and put the positive crossing in vertical product with the result. These operations identify respectively one pair and both pairs of black terminals, giving the stated edges. At the last step add the four negative crossings horizontally and take numerator closure, which identifies the two outer black terminals. In rational tangle fractions, up to a common choice of sign, the successive values are \[
+            R_1=3,\qquad R_j=\frac{R_{j-1}-1}{R_{j-1}},
+                  \qquad 3,\ \frac23,\ -\frac12,\ 3,\ldots .
+\] Indeed horizontal addition subtracts one and vertical product with \(+1\) sends \(x\) to \(1/(1+1/x)\). One may add on either side by flipping a rational tangle. See \href{https://arxiv.org/pdf/math/0311499v2\#page=28}{Kauffman and Lambropoulou, Theorem 1 and Lemmas 2 and 8}. In particular the tangle before the last path is isotopic relative to the boundary to the integer tangle of three crossings. The numerator closure has fraction \(3-4=-1\) before closure and is an unknot. Replacing the inner tangle by the integer one preserves the order of visits to the four exterior crossings, since it preserves the pairing of its endpoints. The resulting shadow is a closed two-strand braid of seven crossings. Its two passes encounter the crossings in the same order, so \(A_{ab}=1\) on the original diagram as well.
+
+\textbf{The two states.} Denote the all-ones vertex by \(S\) and the vertex with just \(a,b\) set to zero by \(U\). Identify a bit string with its one-set. At \(S\) the included graph consists of a tree and three isolated vertices. At \(U\) the three vertices instead form a separate path. Call the edges other than the four exterior crossings internal. Form a graph \(G\) on the internal crossings by joining each \(q_j\) to every positive edge on its tree path. It is the path \[
+               p_1,q_1,p_2,q_2,\ldots,q_{\ell-1},p_\ell
+\] with the first vertex replaced by three mutually nonadjacent copies, each joined to \(q_1\). A subset \(K\) of internal crossings is independent in \(G\) exactly when changing its bits from one to zero adds \(|K|\) circles, starting at either \(S\) or \(U\).
+
+To verify this, first remove the positive edges in \(K\), each splitting a tree. Now each inserted negative edge adds a circle if its endpoints were already connected, and costs a circle otherwise. This follows by counting boundaries of plane neighborhoods, or from the formula \(2c-v+e\) for \(c\) components, \(v\) vertices and \(e\) edges. There is no loss exactly when none of the chosen negative edges crosses a cut tree edge on its original path. If there is a loss, order a negative edge with disconnected endpoints first. Moreover inserting either remaining exterior edge at \(U\) always joins different components when the only other changes have been internal.
+
+Let \(C(G)\) be the augmented simplicial chains over \(k\) with basis the independent sets including the empty set, differential \(d\) summing all single deletions. Ignore overall degree shifts. Write \(C\) for the reduced Khovanov complex. Define \[
+ \iota:C(G)\longrightarrow C,\qquad
+ \pi:C\longrightarrow C(G)
+\] by sending \(K\) to the exterior unit at \(S\setminus K\) and taking the \(M\) component of \(\pi\) to be the coefficient of the exterior unit at \(U\setminus M\). They satisfy \[
+       \partial\iota=\iota d,\qquad \pi\partial=d\pi,\qquad
+                         \pi N\iota=1.                              \tag{9}
+\] Indeed every available forward arrow on \(\iota K\) removes a member of \(K\) and merges circles. For \(\pi\), an incoming arrow at \(U\setminus M\) is a merge just when its extra zero bit extends \(M\) independently. To see this for an internal change, the circle count can only go up or down by one and it goes up in the predecessor exactly in the independent case. The two available exterior changes always give incoming splits. Merges pull the unit coefficient back to that same coefficient, and splits have zero unit coefficient, also on marked reduction. Finally, to get from \(S\setminus K\) to \(U\setminus M\) by two reverse steps one must change \(a,b\) and have \(K=M\). These reverse steps merge the isolated vertices twice and their coefficient is \(A_{ab}=1\).
+
+It follows that \(P=\pi L\iota\) satisfies \[
+                            dP+Pd=1 .                               \tag{10}
+\] This is forced by the single operator (1), even though \(L\) need not contract any other part of the cube. Existence of some solution on this diagram follows from the unknot calculation in subsection 4. The lower bound below needs just the elementary chain maps in (9), independently of the detection theorem.
+
+\Needspace{90pt}\subsection{7. How far a contraction must move}\label{reverse-pair-how-far-a-contraction-must-move}
+
+Rename the vertices of \(G\) in path order \[
+             e_0,x_1,y_1,e_1,\ldots,x_r,y_r,e_r ,
+\] where \(e_0\) has three copies. Let \(Z\) be the sum of the sets choosing one of \(x_i,y_i\) for each \(i\). All are independent, and \(dZ=0\) because each deletion occurs twice. Define a cochain \(f\) to be one on independent sets choosing exactly one of \(e_{i-1},y_i\) in each column \(1\le i\le r\) and nothing else, and zero elsewhere. In the first column any one of the copies may serve as \(e_0\). We have \(f(Z)=1\), since only the all-\(y\) choice is common.
+
+The support of \(fd\) consists exactly of the sets \[
+                    M=\{e_0,e_1,\ldots,e_r\}                         \tag{11}
+\] with a single initial copy. If a successful deletion is possible, the set cannot contain an \(x_i\), since it excludes both choices of its column. A doubled column gives precisely two successful deletions. Thus odd incidence requires that the extra vertex be \(e_r\). This excludes \(y_r\), forcing \(e_{r-1}\), and continuing backwards forces (11). Conversely in (11) only deleting \(e_r\) succeeds.
+
+Applying \(f\) to (10) on \(Z\) now gives \(fdPZ=1\). Some nonzero entry of \(P\) goes from a set \(K\) used in \(Z\) to a set \(M\) in (11). These sets are disjoint. The corresponding entry of \(L\) from \(S\setminus K\) to \(U\setminus M\) must restore every one of the \(r\) bits in \(K\), while lowering the \(r+1\) bits in \(M\) and the two bits \(a,b\). This proves the bound.
+
+The Lean companion \texttt{CubeDistance.lean} checks the parity and support argument given the path incidence rules and the nonzero pairing. It uses colors \(0,\ldots,r-1\) for the columns, \(r\) for \(e_r\) and \(r+1\) for the excluded \(x\) choices. The construction of the diagram and (9) are paper arguments. The obstruction applies to locality in the cube of a prescribed diagram. The remaining implication (8) permits all distances.

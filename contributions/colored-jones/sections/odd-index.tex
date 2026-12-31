@@ -1,0 +1,174 @@
+\papersection{Where an odd quantum index can occur}{Where an odd quantum index can occur}{odd-index}
+The proof on two diagonals uses the third differential of Cheng's cube. What extra information is lost if we keep only that differential, the first Bar-Natan differential and the pairing rules? Here we give two restrictions using the parameter before specialization. They apply at arbitrary diagonal width and are independent of the plane comparison proposed in \hyperref[note-plane-switch]{the preceding section (\S\ref*{note-plane-switch})}.
+
+The starting point is \href{https://arxiv.org/abs/2612.46750v1}{Zhechi Cheng, \emph{Khovanov torsion detects the unknot}, arXiv:2612.46750v1, 29 December 2026}. We use Proposition 2.3 with the specific maps in Sections 3 and 4 of that preprint. Cheng deduces that if the first reduced Bar-Natan differential vanishes, there are no odd quantum indices. We ask how much of this conclusion survives when the differential has positive rank.
+
+\Needspace{90pt}\subsection{1. Two restrictions}\label{odd-index-two-restrictions}
+
+Let \(K\) now denote the reduced binary Khovanov vector space of a based knot diagram. Continue to grade by \((i,a)=(i,q/2)\). Use \(b\) of degree \((1,1)\) and \(B\) of degree \((3,3)\) as in \hyperref[note-reverse-pair]{the reverse saddle calculation (\S\ref*{note-reverse-pair})}. Put \[
+     f_p=\dim H(K,b)_p,\qquad r_p=\operatorname{rank}(b|K_p),
+     \qquad L=(3,4),\qquad u=(0,1).
+\] All ranks at absent positions are zero. The following bound involves only these dimensions and ranks.
+
+\textbf{Proposed bound.} For each line \(\ell=p+\mathbb Z L\) with \(a\) odd, \[
+ \sum_{w\in\ell}(f_w-f_{w-L})_+
+       \ \le\ \sum_{w\in\ell}\big(t_w+t_{w-u}\big),\qquad
+            t_w=r_{w-(1,1)}+r_{w+u}.                                \tag{1}
+\] Thus the sum of the left sides over all odd lines is at most \(2\operatorname{rank}b\). Here the positive part counts a new dimension whenever the dimension increases along the line, including after each gap. In particular an odd line with no torsion at the two indicated sets of positions is empty in \(H(K,b)\). The spacing four is in \(q/2\), not in \(q\).
+
+\textbf{Proposed obstruction with maps.} There is a square-zero operator \(M\) of degree \(-L\) commuting with \(b,B\) and the reverse pair operator \(N\). Every homogeneous class \(x\) of odd quantum index satisfies \[
+     bx=Bx=Mx=0\quad\Longrightarrow\quad
+                     x\in bK+BK+MK .                                \tag{2}
+\] An example in subsection 7 shows why the commutation with \(N\) matters. The test can exclude a proposed set of arrows even when the unlabelled ranks alone would permit the indicated source for \(M\).
+
+\Needspace{90pt}\subsection{2. Keeping the parameter}\label{odd-index-keeping-the-parameter}
+
+Use \(R=\mathbb F_2[h]/(h^2)\) and write \(H\) for the homology of the reduced Bar-Natan complex over \(R\). Let \(\pi:H\to K\) and \(\iota:K\to H\) be projection and inclusion from the two-layer coefficient sequence. The latter lowers \(a\) by one. Recall from \href{https://arxiv.org/html/2612.46750v1\#S2}{Cheng, (2.1)} that \[
+    \operatorname{im}\pi=\ker b,\quad
+    \ker\pi=\operatorname{im}\iota,\quad
+    \ker\iota=\operatorname{im}b,\qquad h=\iota\pi .                  \tag{3}
+\]
+
+Let \(d\) be the third differential on \(H\) and \(\mathcal E\) the automorphism induced by Cheng's (4.1). The ingredients we use are \[
+   d^2=0,\qquad d\mathcal E=\mathcal E(d+h\varepsilon),
+       \qquad hd=dh=0,\qquad
+   \mathcal E=I+M_R+\text{terms of degree }-jL,\quad j\ge2,           \tag{4}
+\] where \(\varepsilon\) multiplies by \(a\bmod2\). The first two are Cheng's Proposition 2.3. The third follows on squaring since \(d\) changes the parity of \(a\), exactly as in Cheng's proof of Theorem 1.1. The last follows from the product formula. For an interlaced pair \(e=\{i,j\}\) let \(H_e=H_iH_j\) be the product of reverse saddles and \(T_e=x_iH_j+x_jH_i\), using the notation of \href{https://arxiv.org/html/2612.46750v1\#S4}{Cheng, (C-2) and (4.1)}. Here \(x_i\) is a polynomial square in that cube. The degree \(-L\) term is induced by \[
+                           \sum_{e<f} H_e T_f .
+\] Indeed a reverse saddle has degree \((-1,-1)\) and each square has degree \((0,-1)\). The order of the pairs is fixed once. The product induces a map by Cheng's Lemma 4.1, so its homogeneous parts separately induce maps. The part displayed squares to zero since the factors commute and each summand squares to zero. Reduction gives \(M\) on \(K\). It commutes with \(N=\sum H_e\) since the polynomial operators commute before taking homology. It commutes with \(b\) by naturality of the connecting map, using the same chain maps on the coefficient sequence.
+
+Taking just the degree \(-u\) part in the second identity of (4) gives \[
+                           d M_R+M_R d=h\varepsilon .                \tag{5}
+\] The projection and inclusion intertwine \(d\) with \(B\), and \(M_R\) with \(M\). For the former assertion, take the parameter projection and multiplication by \(h\) on the two polynomial cubes, with the degree shift on the latter. The maps commute with the vertical and horizontal differentials and preserve the height filtration. On the vertex homology they give the two coefficient maps by \href{https://arxiv.org/html/2612.46750v1\#S3}{Cheng, Lemma 3.1 and Proposition 3.2}. The second differential is zero on both sides by parity of the quantum degree. Naturality on the third page gives the stated identities. For \(M_R\) one uses the same polynomial formulas on the vertex complexes. At \(h=0\) the same height-zero component of the conjugation identity gives \(BM=MB\) directly, by carrying Cheng's conjugation calculation to the specialized cube. More explicitly, the representative calculation in Cheng's (4.4) and the change of coordinates through order three specialize before taking the last homology. Odd vertex groups still vanish. The discrepancy on the specialized cube is zero on homology by Lemma 4.2 there, since its linear form has \(h=0\) and each \(x_i\) is null-homotopic by (C-2). This last assertion does not follow from surjectivity of \(\pi\), which can fail.
+
+\Needspace{58pt}\textbf{Proof of (2).} Lift \(x=\pi z\) by (3). Both \(d z\) and \(M_R z\) are in the kernel of \(\pi\). Write them as \(\iota v\) and \(\iota w\). Since \(a\) is odd, (5) gives \[
+              \iota x=d\iota w+M_R\iota v=\iota(Bw+Mv).
+\] Equation (3) proves the claim. In particular this argument needs only the degree \(-L\) part of the automorphism.
+
+\Needspace{90pt}\subsection{3. Counting how often the free part starts}\label{odd-index-counting-how-often-the-free-part-starts}
+
+Put \(F=H/\ker h\), \(T=\ker h/hH\). By (3), projection followed by passage to \(b\)-homology identifies \(F\) with \(H(K,b)\). Indeed \(h z=0\) exactly when \(\pi z\) belongs to \(\operatorname{im} b\). Multiplication by \(h\) identifies the last copy \(hH\) with \(F\) shifted by \(-u\). Further, projection sends \(\ker h\) onto \(\operatorname{im} b\) with kernel \(\iota K\). Modulo \(hH=\iota\ker b\), the kernel is a shifted copy of \(K/\ker b\). This proves \(\dim T_p=t_p\) in (1).
+
+Choose homogeneous vector space splittings in the order \(F,T,hF\). In the last row use the unshifted \(F\) as coordinates. By \(R\)-linearity, invertibility of \(\mathcal E\) and \(hd=dh=0\), the matrices have the form \[
+ \mathcal E=\begin{pmatrix}e&0&0\\ Q&v&0\\ *&P&e\end{pmatrix},
+ \qquad d=\begin{pmatrix}0&0&0\\ l&z&0\\ \alpha&r&0\end{pmatrix}.
+\] The same \(e\) occurs twice because the identification of the two copies uses \(h\). Here \(\alpha\) raises position by \(L\) and \(e\) is the identity plus terms lowering by positive multiples of \(L\). The lower left block of (4) says \[
+                  e(\alpha+\varepsilon)=\alpha e+r Q+P l.          \tag{6}
+\] Restrict to an odd line \(\ell\). Then \(\varepsilon=I\), \(\alpha\) is nilpotent and \(e\) is invertible. The left side is onto. On the right \(rQ\) factors through \(T\) on \(\ell\), since \(Q\) only lowers by multiples of \(L\). The term \(Pl\) factors through \(T\) on \(\ell-u\), since \(l\) shifts by \(L-u\). Thus \[
+             \dim\operatorname{coker}(\alpha|_\ell)
+                       \le \sum_{w\in\ell}(t_w+t_{w-u}) .
+\] At \(w\) the cokernel has dimension at least \((f_w-f_{w-L})_+\). This proves the line bound. On summing, the odd lines together with their translates by \(-u\) partition the lattice. Each rank of \(b\) contributes twice to the total dimension of \(T\), proving (1).
+
+\textbf{Locations as well as ranks.} In fact \(\operatorname{im}(rQ+Pl)\) generates the line under repeated application of \(\alpha\). Indeed solve (6) for \(e\) on the right using \((I+\alpha)^{-1}\), then iterate until the power on the left of \(e\) vanishes. Projecting onto \(F_w\) gives the following necessary condition for \(f_w>0\). There is a position \(y\) equal to \(w\) or earlier on the line, with \(f\) positive at every step from \(y\) through \(w\), such that \[
+             t_{y-L}>0 \quad\text{or}\quad
+                       t_{y-u+jL}>0\ \text{ for some }j\ge1.        \tag{7}
+\] Indeed \(r\) shifts by \(L\) in these coordinates, while a component of \(P\) into \(F_y\) comes from \(T_{y-u+jL}\) for \(j\ge1\). The identity term of \(\mathcal E\) contributes nothing to \(P\). The criterion is independent of which homogeneous splittings were used.
+
+\Needspace{90pt}\subsection{4. A linear problem with an exact answer}\label{odd-index-a-linear-problem-with-an-exact-answer}
+
+Here is a way to sharpen (1). It separates the part about ranks from additional restrictions on named operators such as \(N\). We give the full algebra because it also applies after taking homology with respect to \(B\).
+
+Over the binary field take a finite list of maps \(p_j:A_j\to C_j\) extended by zero outside the list. Denote their ranks, nullities and cokernel dimensions by \(m_j,k_j,u_j\). In this subsection \(u_j\) is a number. Consider the question whether maps \(g_j:A_j\to C_{j+1}\) exist such that, on the direct sums, \[
+                          \operatorname{rank}(g+p)
+                              =\operatorname{rank}g .
+\] Put \(c_j=\min(m_j+k_j,m_{j+1}+u_{j+1})\).
+
+\textbf{Interval criterion.} The answer is yes exactly when \[
+                 \sum_{j=l}^r m_j\le\sum_{j=l-1}^r c_j
+                            \qquad(l\le r).                        \tag{8}
+\] In fact one can then choose degree-nonincreasing involutions \(e_A,e_C\), with identity diagonal, intertwining \(p\) and satisfying \(g e_A=e_C(g+p)\).
+
+For necessity take maximal nonsingular minors of \(p_j\) on \([l,r]\) and of \(g_j\) for \(j\le l-2\) or \(j\ge r+1\). They use disjoint source and target blocks. Their row and column sets together give a nonsingular minor of \(g+p\). To see this, order the diagonal blocks by the chosen indices. In the left part a selected source \(A_j\) can have an extra entry only in the earlier selected target \(C_j\). In the middle part extras go to the next target. In the right part extras go to the earlier target when selected. The chosen targets are \(C_{j+1}\) on the two outer parts and \(C_j\) in the middle. There is no directed cycle of extras. Equivalently the incidence graph of whole blocks is a path, and contracting the selected edges leaves a forest. Block triangularity follows. Subtracting the outer ranks from the assumed equality yields (8), even with \(\operatorname{rank}g_j\) in place of \(c_j\).
+
+For sufficiency choose bases in which the \(m_j\) diagonal pivots identify corresponding vectors. Attach \(x_j\) of these pivots to paths extending to the left and the remaining \(m_j-x_j\) to paths extending to the right. The needed conditions are \[
+ \begin{split}
+  0\le x_j\le m_j,\qquad x_{j+1}&\le x_j+k_j,\\
+               m_j-x_j&\le m_{j+1}-x_{j+1}+u_{j+1}.
+ \end{split}
+\] Indeed each left attachment at \(j+1\) uses a distinct left attachment or an unused kernel vector at \(j\). Each right attachment at \(j\) uses a distinct right attachment or an unused cokernel vector at \(j+1\). The resulting maps from the source of one block to the target of the next use disjoint vectors. Every resulting path has exactly one extra endpoint, since strict movement of the indices must terminate.
+
+Start before the support with zero and take \[
+           x_{j+1}=\min(m_{j+1},x_j+c_j-m_j).
+\] The only issue is nonnegativity. Each running value \(x_s\) is the minimum over earlier starting positions \(p\le s\) of \[
+                     m_p+\sum_{j=p}^{s-1}(c_j-m_j).
+\] For \(p=s\) this is nonnegative directly. For \(p<s\) it follows from (8) on \([p+1,s-1]\), with the empty case immediate. This proves the conditions.
+
+On a rightward path of \(d\) pivots identify the source with polynomials of degree less than \(d\), the target with polynomials of degree at most \(d\), in order of increasing powers. Then \(p\) is inclusion and \(g\) is multiplication by the variable. Translation of that variable by one on both spaces is an involution in characteristic two, preserves \(p\) and gives the desired equation for \(g\). For a leftward path take the transposes with the ordering reversed. The equation follows by transposing and using that translation is its own inverse. Use the identity on unused lines. This proves sufficiency for the stated linear problem. No realization of its choices by diagrams is implied.
+
+\textbf{One cut.} Another consequence of the rank equality is \[
+                  m_j\le\sum_{s<j}k_s+\sum_{s>j}u_s .              \tag{9}
+\] Indeed \(\operatorname{rank}(g+p)\) is at least \(\sum_s m_s\) by the diagonal minors. For \(g\) count the available sources strictly before \(j\) and targets strictly after \(j\). The common diagonal ranks on either side cancel.
+
+\Needspace{90pt}\subsection{5. Two applications of the interval criterion}\label{odd-index-two-applications-of-the-interval-criterion}
+
+\textbf{Removing pairs inside \(T\).} Let \(\gamma\) be the differential induced by \(B\) on \(U=K/\ker b\). It exists because \(bB=Bb\). Put \(r=\operatorname{rank} b\), \(c=\operatorname{rank}(bB)\) and write \(r'_w\) for the dimensions of \(H(U,\gamma)\). Then \[
+                  \sum_w r'_w=r-2c.
+\] Indeed \(b\) identifies \(U\) with \(\operatorname{im}b\) up to shift. Let \(t'_w\) denote dimensions of homology of the induced differential on \(T\) from subsection 3. Its subspace \(\iota K/hH\) and quotient \(\operatorname{im} b\) have the induced differentials by naturality. Their homologies are shifts of \(H(U,\gamma)\). Thus \[
+                    t'_w\le r'_{w-(1,1)}+r'_{w+u}.                \tag{10}
+\]
+
+On each odd line apply (8) and (9) with \(w_j=w_0+jL\) and \[
+              m_j=f_{w_j},\qquad k_j=t'_{w_j},\qquad
+                               u_j=t'_{w_j-u}.                     \tag{11}
+\] To justify the application, first remove pairs of the differential internal to \(T\). Lift a source to a homogeneous \(x\in\ker h\) and choose a homogeneous coordinate functional \(\rho\) vanishing on \(hH\) with \(\rho(dx)=1\). Projection onto the pair by \[
+                      y\longmapsto \rho(dy)x+\rho(y)dx
+\] fixes \(x,dx\), commutes with \(d\) and has zero composite with \(h\) on both sides. It is homogeneous of degree zero, so commutes with \(d+h\varepsilon\) as well. The complementary summand has the same free part. Iterate to leave the torsion dimensions \(t'_w\). The two maps have equal ranks separately on each source line by (4), since \(\mathcal E\) preserves the lines, and removing these identical pairs preserves rank equality there. This does not require \(\mathcal E\) to preserve the individual pairs.
+
+Now discard \(hH\) in the source and restrict the target to \(\ker h\). On the source line \(\ell\) and target line \(\ell-u\), the diagonal map \(h\varepsilon\) identifies the free slots and has the nullities and cokernel dimensions in (11). The other map \(d\) advances one position. Thus we have exactly the rank equality used in the criterion. In particular \[
+                f_w\le\sum_{j\ge1}
+                      (t'_{w-jL}+t'_{w-u+jL})\qquad(a_w\text{ odd}). \tag{12}
+\] Summing the positive increments as in (1) now bounds their total by \(2(r-2c)\). Indeed the rank of \(d\) is at most the sum of \(\min(f_{w_j},f_{w_{j+1}})\) plus all the available extra sources and targets on the line. Its rank must be at least the sum of the \(f_{w_j}\).
+
+\textbf{Removing the \(B\)-pairs first.} There is also a test entirely on the two operations \(b,B\). Use \[
+           A=H(\ker b,B),\qquad C=H(\operatorname{coker} b,B),
+           \qquad p:A\longrightarrow C
+\] with \(p\) induced by inclusion followed by quotient. Use their actual ranks, nullities and cokernel dimensions at the positions \(w_j\) in (8) and (9).
+
+Indeed (3) gives an exact sequence of complexes with differentials \(B,d,B\), shifting the left complex down by \(u\). The connecting map \(g:A\to C\) has degree \(L\). To compute it lift an element \(x\) of \(\ker b\cap\ker B\) to \(z\) with \(\pi z=x\), write \(d z=\iota y\) and use the class of \(y\) in \(C\). Compatibility of \(\mathcal E\) with inclusion and projection induces automorphisms \(e_A,e_C\). Equation (4), applied to \(z\), gives \[
+                      g e_A=e_C(g+p\varepsilon).
+\] This proves the required equality line by line. In particular if \(bB=Bb=0\), the rank \(m_j\) counts the classes in \(\ker b\cap\ker B\) modulo \(\operatorname{im} b+\operatorname{im} B\) at \(w_j\). This rank also has the interpretation as the dimension of the image in the quotient by these two images without the zero-composite assumption.
+
+\Needspace{90pt}\subsection{6. Consequences at Jones one}\label{odd-index-consequences-at-jones-one}
+
+\textbf{Proposed corollary.} For any nontrivial knot with \(V=1\), there are at least two length-one bars in reduced binary Bar-Natan homology. If \(r=2c\) then \(4\) divides \(r\). In particular \(r=2\) would force \(bB=Bb=0\).
+
+Indeed \(r>0\) by \href{https://arxiv.org/html/2612.46750v1\#S2}{Cheng, Theorem 1.2 and the argument following (2.2)}. To count the bars, the connecting map followed by reduction has image the image of the kernel of multiplication by \(h\) in the full polynomial homology modulo \(h\). A summand killed by \(h^j\) with \(j>1\) contributes zero there because its annihilated line lies in \(h\) times that summand. Each direct summand of length one contributes exactly one. This uses the graded decomposition over the one-variable polynomial ring, so the count is \(r\).
+
+Suppose \(r=1\) and the sole arrow begins at quantum index \(a_0\). The two possible torsion positions in (10) have quantum indices \(a_0-1\) and \(a_0+1\). If \(a_0\) is even, (12) allows odd free positions only at indices at least \(a_0+3\). If \(a_0\) is odd it allows them only at indices at most \(a_0-2\). In either case the unique odd endpoint of the arrow is the entire vector space at its quantum index. Its Euler contribution cannot vanish, contrary to \(V=1\).
+
+If \(r=2c\) then (10) and (12) leave no odd free positions. Pair the \(b\)-sources in \(U\) by \(\gamma\). The two sources in a pair differ by \((3,3)\). The odd quantum endpoints of the corresponding two \(b\) arrows therefore have the same height parity, since exactly one of these endpoints is the source and the other has height one greater than its source. The sum of all Euler coefficients at odd quantum indices is a sum of \(c\) numbers equal to \(2\) or \(-2\). It vanishes, so \(c\) is even.
+
+More generally let \(w\) be the number of integer diagonals from the lowest to the highest, inclusive. Counting (12) over all odd positions gives \[
+                  \dim K_{a\ {\rm odd}}\le r+2w(r-2c).
+\] Each \(b\) pair uses one odd endpoint. Each torsion term contributes on just one of the two progressions in (12), since only one has the requisite parity. Successive positions on it change the diagonal by one. This last estimate does not use Jones equality.
+
+\Needspace{90pt}\subsection{7. A formal example excluded by (2)}\label{odd-index-a-formal-example-excluded-by-2}
+
+The following configuration was built to test the step from two diagonals to arbitrary support. It satisfies the signed matrix test (2) of \hyperref[note-plane-switch]{the preceding section (\S\ref*{note-plane-switch})}, the three lists of cancellations, and \(BN+NB=b\). It is excluded by the present argument. It is not a knot example.
+
+Use the twelve quantum positions \[
+          x_j=0,1,3,4,6,7,9,10,12,13,15,16
+\] in order starting with \(j=0\). At each put an even-diagonal line \(e_j\) of diagonal \(d_j\) equal to four through index nine, six from ten through fifteen and eight at sixteen. At each positive position put an odd-diagonal line \(f_j\) of diagonal \(d_{j-1}-1\). The two height parities at positive positions cancel in the Euler polynomial. The unpaired line at zero has even height, giving the constant one.
+
+Here is an integral comparison on these lines. Set \(\eta_j=x_j\bmod2\) in \(\{0,1\}\). Give the plane matrix \(D\) subdiagonal ones and diagonal \(-2\eta_j\) where defined. Give the two blocks of the comparison map diagonals \(1-2\eta_j\) and subdiagonals \[
+             A_{j,j-1}=\eta_j,\qquad C_{j,j-1}=\eta_{j-1}.
+\] Use \(H_{j,j-1}=\eta_j\eta_{j-1}\) for the homotopy and set all unspecified entries to zero. Only the indicated entries within the ranges of the matrices are used. Odd positions have \(d_j=d_{j-1}\), which gives the required gradings on nonzero entries. Substitution verifies \(DA=CD\), \(A^2-I=HD\) and \(C^2-I=DH\). For example with \(p=\eta_{j-1}\) and \(q=\eta_j\), the upper and lower square identities on the first subdiagonal reduce to \[
+              (2-2p-2q)q=-2qp^2,\qquad
+              (2-2p-2q)p=-2q^2p.
+\] At distance two both sides are identical products of bits. Modulo two the plane pairs each \(e_{j-1}\) to \(f_j\) and leaves \(e_{11}\).
+
+For the next descriptions use quantum indices as subscripts. Write \(A_x,O_x\) for the even-height and odd-height lines at \(x\), respectively, with just \(A_0\) at zero. Here \(A_x\) denotes a line, distinct from the matrix \(A\). Use the identity on each indicated pair of binary lines.
+
+\begin{itemize}
+\tightlist
+\item
+  The first Bar-Natan arrows are \(A_x\to O_{x+1}\) for \(x=0,3,6,9,12,15\), as required by the subdiagonals above. Later pairs are \(A_x\to O_{x+2}\) for \(x=1,7,13\) and \(O_x\to A_{x+4}\) for \(x=6,12\). The survivor \(A_4\) has height zero.
+\item
+  For \(B\) use \(A_x\to O_{x+3}\) for \(x=0,1,3,4,7,10,12,13\). Later pairs are \(A_6\to O_{12}\) and \(O_9\to A_{15}\) with shift \((5,6)\) and \(O_1\to A_{16}\) with shift \((11,15)\). The survivor \(A_9\) has \(2a-3i=0\).
+\item
+  For \(N\) take \(O_3\to O_1\) and \(A_x\to A_{x-2}\) for \(x=3,6,9,12,15\). Then \(N^2=0\). The first \(b\) arrow comes from \(NB\) and the remaining five from \(BN\), with no other composites. Also \(bB=Bb=0\).
+\end{itemize}
+
+Consider \(O_9\) at \((5,9)\). It is killed by \(b,B\) and by any \(M\) of degree \((-3,-4)\), since quantum index five is missing. It cannot be hit by \(b\) or \(B\). The sole possible source for \(M\) is \(A_{13}\) at \((8,13)\). But \(N A_{15}=A_{13}\) and \(M A_{15}=0\) since index eleven is absent. Hence \(M A_{13}=N M A_{15}=0\), contradicting (2). Even changing \(N\) while keeping the specified \(b,B\) cannot help. The nonzero value \(b A_{15}\) must come from \(BN A_{15}\), forcing the same image for \(N\).
+
+\Needspace{58pt}\textbf{Proof boundaries.} The present section uses Cheng's preprint as input. The linear interval problem has an exact answer when its shifted blocks are free to choose. The actual maps in a knot carry many more conditions. The example shows one way the geometric choice of operators matters. It leaves the general conjecture open. The companion \texttt{OddIndex.lean} checks the lifting and blocked-source implications, the nilpotent iteration, the arithmetic of the interval construction and its one-cut bound, the separation of an odd endpoint from the two associated torsion positions, and local identities for the example. Construction of the maps, the rank and basis arguments and the knot conclusions remain on paper. All review is internal.

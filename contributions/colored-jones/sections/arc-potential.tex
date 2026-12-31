@@ -1,0 +1,145 @@
+\papersection{An integral height family from arc potentials}{An integral height family from arc potentials}{arc-potential}
+For a based classical knot diagram the polynomial cube has two uses here. We lift it to the integers and identify the leading term of a homotopy between binary operations. The same calculation removes the residual term in the square equation of \hyperref[note-fourth-square]{§351 (\S\ref*{note-fourth-square})} for the whole height family.
+
+\textbf{Proposed results.} The signed family in subsection 1 specializes to the binary family of \hyperref[note-opposite-shears]{§334 (\S\ref*{note-opposite-shears})}. Taking vertical homology gives the ordinary integral Bar-Natan cube, and setting \(u=1\) gives total homology free of rank one over the marked coefficient ring. In the reduced theory at \(h=0\) the height-three map \(B\) admits an integral lift. In particular it commutes on binary homology with the even Bockstein \(\beta_e\). There are binary homotopies satisfying \[
+       {}[d(v),L(v)]=v[W(v),M(v)],\qquad
+       {}[d(v),J_2(v)]=M(v)^2 .
+\] The first has \(L(0)\) inducing \(\beta_e+\beta_o\). The second gives a deformation with the first three plane shifts, with square zero through second order in the deformation variable. It does not imply that this deformation continues or has total rank one.
+
+\textbf{Sources.} The cubic potential and the two Koszul rows have a direct antecedent in \href{https://arxiv.org/pdf/2004.10807\#page=6}{Ballinger, §3, equations (4)--(7), Proposition 3.7 and Lemma 3.9}, who works integrally. In particular the integral comparison from reduced Khovanov homology to one free line is already in \href{https://arxiv.org/pdf/2004.10807\#page=20}{Ballinger, Theorem 5.1}. We use the binary model and the two-step comparison of \href{https://arxiv.org/html/2612.46750v1\#S3}{Cheng, §§2--4, version 1}. The point here is the signed formula in the same coordinates as \hyperref[note-odd-comparison]{§348 (\S\ref*{note-odd-comparison})}, including the parameter, and its consequences for the secondary operations. We make no priority claim about integral models or spectral sequences.
+
+\Needspace{90pt}\subsection{1. The local factors}\label{arc-potential-the-local-factors}
+
+Place a basepoint on the oriented knot circle. Use first visits after the basepoint as chord tails. For the unreduced calculation use \[
+               R_0=\mathbb Z[h,t]/(t^2-ht)
+\] with \(t\) the basepoint circle variable. For reduced use \(t=0\). Give \(h,t,x_i\) weight two and \(c_i\) weight one. Walk around the knot starting with arc value \(-t\), adding \(x_i=c_i^2\) at the first visit of \(i\) and subtracting it at the second. Let \(l_i\) be the value just before the first visit, \(l'_i\) the value just after the second. The four incident values in traversal order are \[
+                 l_i,\ l_i+x_i,\ l'_i+x_i,\ l'_i.
+\] Thus \(l_i=-t+z_i\) and \(l'_i-l_i=-\theta_i+2y_i\) as \textbf{integer} forms. Here \(z_i\) counts the active chords just before the first visit with weight \(x_j\), \(\theta_i\) sums \(x_j\) over interlacements with \(i\), and \(y_i\) sums over such interlacements whose tail is strictly between the two visits of \(i\). Indeed among the chords interlacing \(i\), a chord whose tail lies on the arc of \(i\) turns on during that arc and the others turn off.
+
+Write \(\tau_i=\sigma_i+\nu_i\pmod2\), \(\omega_i=m_i+\tau_i\pmod2\) as bits on a monomial of exponents \(m_i\). Put \[
+ U_i=l'_i-l_i,\quad V_i=l'_i+l_i+x_i+h,\qquad
+ Q_i^{\mathbb Z}=(-1)^{|\sigma|+\sum_{j<i}\omega_j}c_i
+                 \begin{cases}U_i&\omega_i=0,\\ V_i&\omega_i=1.\end{cases}
+\] Take \(D_i^{\mathbb Z}=(-1)^{\sum_{j<i}\sigma_j}c_iE_i\) as in §348. Every square identity is exact over \(R_0\). Each vertical step toggles just its own \(\omega_i\), yielding the vertical mixed signs. Each forward step preserves all \(\omega\) and changes height by one, giving vertical-horizontal anticommutation. For the diagonal part use \[
+ \begin{split}
+ \left(\sum_i Q_i^{\mathbb Z}\right)^2
+   &=\sum_i x_i U_i V_i\\
+   &=\sum_i \big(P(l'_i+x_i)-P(l'_i)-P(l_i+x_i)+P(l_i)\big)=0,\\[-2pt]
+    &\hspace{36mm} P(X)=X^3/3+hX^2/2.
+ \end{split}
+\] The sum telescopes around the oriented knot. The identity is integral either by formal polynomial expansion after clearing denominators or by torsion freeness. The \(D_i^{\mathbb Z}\) have the usual horizontal signs. Thus the sum of the vertical operators plus \(u\) times the sum of the forward maps squares to zero.
+
+Modulo two this is \(Q+hR+uD\). At \(h=t=0\) modulo four it is the raw signed comparison of §348 plus \(2S\), where \[
+             S=\sum_i c_i(y_i+z_i\omega_i)
+\] is a binary operator given arbitrary lifts. For \(\omega_i=1\) the integer form \(V_i=-\theta_i+2y_i+2z_i+x_i\) differs from the raw signed term by exactly the required contribution, and for \(\omega_i=0\) use \(U_i\).
+
+\textbf{Comparison with existing local models.} At one crossing write \(a=l_i\), \(b=l'_i\), \(x=x_i\), \(r=b-a\), \(l_h=a+b+x+h\). In the basis \(1,c_i\) the two vertical pairs have entries \((r,xl_h)\) and \((l_h,xr)\), and the forward map exchanges basis positions with entries \(1,x\). These are the crossing factors up to signs and basis order in the divided differences of \href{https://msp.org/gt/2015/19-6/gt-v19-n6-p01-p.pdf\#page=10}{Rasmussen, §§2.3--2.6, p.~3040}. Use input and output variables \((b+x,a,a+x,b)\) and the negative of the potential above. The two differences from \(a+x\) are \(-r,x\) and the local potential is \(x r l_h\). The divisions leave integral polynomials.
+
+At \(h=t=0\) this gives Ballinger's reduced complex in arc coordinates. Before fixing the marked value, the arc values satisfy conservation at each crossing. Conversely the value at the mark and the first jumps recover every such assignment. This is also the ring of region differences in Ballinger by integrating on the dual graph, whose integer cycles are generated by facial walks. With cyclic region differences \((b+x,-a-x,-b,a)\) his three factors in §3 are \(r,-l_0,-x\). Switching the visit order changes \((a,b,x)\) to \((b+x,a+x,-x)\), accounting for the other choice of signs. To compare totalizations one can first keep variables at distinct crossings independent. On the graph of basis positions and resolution bits, the ratios of the entry signs have product one on the two directions of a vertical pair by equality of potentials, and on every square by anticommutation. These generate all loops since the graph is a product of local squares after identifying reverse edges. Thus the ratios are removed by basis signs before specializing any variable. The internal degree \(q-3i\) is \(2n-2|\sigma|\) minus polynomial weight, giving Ballinger's shifts.
+
+Starting instead at arc value \(-T\) and taking \(h=0\) with no relation imposed on \(T\) gives the same entries as starting at zero and substituting \(h=-2T\). Indeed the first factor takes a difference and the second a sum. This substitution erases the independent parameter modulo two. We retain it throughout the calculation.
+
+\Needspace{90pt}\subsection{2. Vertex calculation over the integers}\label{arc-potential-vertex-calculation-over-the-integers}
+
+Write the polynomial module as free over \(R_0[x_1,\dots,x_n]\) with basis the monomials having exponents zero or one in the \(c_i\). Identify a basis element with the exterior product on the indices whose exponents are \textbf{zero}. The differential has a linear Koszul contraction and a quadratic exterior multiplication part. The usual exterior signs differ by fixed signs at the coordinates since \(\omega_i\) differs from the indicator of exponent zero by a constant mod two. Rescale those exterior generators to absorb the differences. The linear forms \(a_i\) and quadratic partners \(p_i\) in this convention are \[
+         (a_i,p_i)=
+             \begin{cases}(U_i,x_iV_i)&\tau_i=0,\\
+                          (V_i,x_iU_i)&\tau_i=1 .
+             \end{cases}
+\] Changing exterior signs has no effect on the products. They satisfy \(\sum a_i p_i=0\).
+
+The linear equations are the smoothing identifications. At \(\tau_i=0\) identify the before-first value with the after-second and the after-first with the before-second. At \(\tau_i=1\) identify the two before-values by the rule that their sum is \(-h\), and similarly the after-values. In the second case the orientation along a smoothing circle reverses relative to the original traversal. Orient all arcs by the checkerboard boundary, reversing the whole convention if necessary so the marked arc agrees with traversal. This orientation is consistent on \textbf{both} smoothings at every crossing, since the four half-edges alternate incoming and outgoing. A visit to a crossing along the original knot flips agreement with that orientation. For the smoothing circles with independent variables \(X_A\), put each arc value equal to \(-X_A\) on agreement and to \(X_A-h\) otherwise, taking \(X_{\rm marked}=t\).
+
+These formulas give inverses over \(R_0\) between the polynomial algebra in the unmarked \(X_A\) and the quotient by the linear equations. To check the nontrivial direction, each assigned difference at the first visit gives \(x_i\) and the second difference is its negative by the smoothing rules, recovering every arc by the walk. In the other direction the relations identify exactly the assigned values around each circle. In particular this is linear elimination over the integers. More explicitly, introducing arc generators with the signed step equations and then eliminating along the traversal or along each smoothing circle gives the same presentation. The homogeneous linear coefficient matrix in the \(x_i\) has saturated row span of rank \(r=n-(\#\text{circles}-1)\), as seen at \(h=t=0\). Every integral relation among those rows also annihilates their affine constants, by the existence of the assignments for all choices of the \(X_A\). Hence a unimodular exterior basis change puts the linear forms into \(r\) polynomial coordinates and \(n-r\) zero forms, using a complementary unimodular affine change on the polynomial variables.
+
+Modulo the linear equations, \(p_i\) equals, up to sign, \[
+       (l_i+x_i)^2+h(l_i+x_i)-(l_i^2+hl_i).
+\] This is a difference of \(X_A^2-hX_A\) between the incident circles because \(l^2+hl\) gives this expression for either of the assigned arc values. These differences span all the unmarked relations over \(\mathbb Z\) since consecutive traversal arcs give a connected incidence graph of smoothing circles and the marked relation is already zero.
+
+Here is the Koszul justification in detail. After the basis change, write \(a=(a_1,\dots,a_r,0,\dots,0)\) and \(p'\) for the transformed quadratic coefficients. Project away the first \(r\) exterior generators and reduce modulo the first \(r\) coordinates. The kernel of this projection is contractible for the linear differential by the ordinary Koszul contraction of polynomial coordinates. The quadratic exterior multiplication preserves this kernel. The same contraction followed by the quadratic perturbation raises exterior degree by two, so the perturbed kernel is contractible by a finite series. Alternatively successively remove cycles from lowest exterior degree. For \(j\le r\), \(p'_j\) belongs to the ideal of the linear coordinates, by \(\sum a_j p'_j=0\) reduced modulo all the other coordinates. Thus the remaining \(n-r\) quadratic coefficients span all \(n-r\) unmarked monic quadratic relations by an integer matrix, necessarily unimodular since their original span was integral and they are independent. These monic polynomials form a regular sequence, even over \(R_0\). The remaining exterior multiplication therefore has homology in top exterior degree, the quotient by those quadratics. Its generator has weight \(r\) in the original convention. This proves the vertex statement with free squarefree basis and the usual weight normalization. In particular all these eliminations commute with reduction at the marked variable and reduction of coefficients, using the monic polynomial splittings.
+
+\Needspace{90pt}\subsection{3. Horizontal maps and signs}\label{arc-potential-horizontal-maps-and-signs}
+
+The arc variables act at every vertex by multiplication and commute with each forward map. Because the arc orientation convention was common to every smoothing, this intertwines multiplication by the variable of its incident circle on one side with multiplication by the variable of its incident circle on the other. This includes every passive circle. The homology is cyclic for these multiplications. The image of the top generator has weight \(r+1\). A merge increases \(r\) by one, hence sends the generator to a scalar in \(\mathbb Z\) times the next generator. This gives the usual projection identifying the two variables, times that scalar.
+
+A split decreases \(r\) by one, so its top image is a linear element annihilated by \(X_A-X_B\) for the two children. This holds also at a marked split. The annihilator \textbf{in this degree} is spanned over \(\mathbb Z\) by \(X_A+X_B-h\). Indeed in the unreduced squarefree basis write the element as \(c X_A+d X_B+e\) with \(e\) linear in the other variables and \(h\). Comparison of \(X_A X_B\) gives \(c=d\) and comparison of \(X_A\) gives \(e=-ch\). The marked variable here is still a genuine circle variable, which is one reason to use the unreduced calculation first. Thus the lift is the standard Bar--Natan split times a scalar. In particular the image of the merged variable is the same scalar times \(X_A X_B\).
+
+All the scalars are signs. The maps \((-1)^{\sum_{j<i}\sigma_j}c_i F_i\) with \(F_i\) the reverse bit also anticommute with the vertical operator by the same parity check. They satisfy the same intertwining and weight rule. On the larger vertex the two successive steps at \(i\) multiply to \(x_i\), which there is \(\pm(X_A+X_B-h)\) by the checkerboard signs on the two consecutive arcs of the first visit. Since the standard split after merge is multiplication by \(X_A+X_B-h\), the forward and reverse scalars have product \(\pm1\) in \(\mathbb Z\). Neither can be a nonunit. This also checks the marked cases.
+
+The cube signs are equivalent to the ordinary ones. Before reducing at the mark, every ordinary two-step composite is nonzero over \(\mathbb Z\) at \(h=0\), including a handle which gives \(2X_A\) on the active unit. The other cases follow by projection and the independent split factors, or by a merge followed by split. More explicitly two successive splits lift the first split factor and introduce a second. If they share an active circle, the unit image at \(h=0\) is \(X_A X_B+X_A X_C+X_B X_C\) on its three descendants. Two independent splits give a product of the two disjoint sums. For a split followed by a merge the first sum maps to a sum on distinct variables unless it produces the handle. Thus all the unsigned commuting faces force the ratio of signs to any standard signed cube to be a closed one-cochain. Integrate it on the full cube. The scalar signs are integers and do not change on varying \(h\), so this single vertex sign change works over \(\mathbb Z[h]\). Now reduce at the mark by setting \(t=0\). This order of proof avoids falsely inferring a sign from a reduced zero face.
+
+The resulting isomorphism specializes modulo two to the usual binary comparison. The action of \(x_i\) becomes the sum of the two smoothing labels at the crossing. Each top generator is the unique nonzero binary generator in minimum polynomial weight on the reduced vertex. Since all the labels together generate the reduced algebra, this determines the whole identification. Thus the Bockstein on the transferred horizontal edge at \(h=0\) is precisely the ordinary reduced \textbf{even} Bockstein \(\beta_e\), on the same binary cube used in §348.
+
+\Needspace{90pt}\subsection{4. Total homology and a change in the parameter}\label{arc-potential-total-homology-and-a-change-in-the-parameter}
+
+At \(u=1\), filtering first by polynomial weight minus height as in the height comparison leaves the horizontal Koszul complex on the \(c_i\). It has the single all-one vertex with constant polynomial in the \(c_i\), over \(R_0\). The vertical operator raises the filtration by three. If \(h,t\) are retained, use a representative in the all-one vertex and solve the higher weight corrections by the horizontal Koszul contraction. The contraction drops height by one and the vertical differential preserves it, so the series is finite. There is no transferred differential on the all-one summand. At first order the vertical operator has zero projection to the horizontal Koszul homology since each term contains a \(c_i\). All higher terms drop height. Thus total homology is one free copy of \(R_0\), and one free copy of \(\mathbb Z[h]\) after reducing at \(t=0\). At \(h=t=0\), the height filtration starting with vertical homology gives the reduced integral comparison to a single line. These shifts agree with the height comparison in Cheng. The plane Floer shifts are different.
+
+There is a signed version of the lower change of parameter of \hyperref[note-reverse-pair]{the reverse saddle calculation (\S\ref*{note-reverse-pair})}. For related integral lowering operations see \href{https://arxiv.org/pdf/2612.02249v1\#page=49}{Sano, Remark 4.41} and \href{https://arxiv.org/pdf/2612.13936v2\#page=4}{Grlj, subsection 3.1}. Work on the reduced family \(t=0\). Write \[
+         U_i=\sum_j s_{ij}x_j .
+\] The matrix \(s\) is skew-symmetric. An interlacement contributes \(1\) in one direction and \(-1\) in the other, and no other entry occurs.
+
+On the two consecutive lists of exterior bits \(\sigma,\omega\) use creation and annihilation \(e_i,f_i\) on the first list and \(g_i,r_i\) on the second. Use the sign from all preceding bits. Work first with an independent polynomial monomial and these two lists, then restrict to the invariant subspace where \(m_i+\sigma_i+\nu_i=\omega_i\) modulo two. Write \[
+ \begin{split}
+  Q_{\mathbb Z}&=\sum_i c_i(U_i g_i+ V_i r_i),\qquad
+  D_{\mathbb Z}=\sum_i c_i e_i,\qquad T_{\mathbb Z}=Q_{\mathbb Z}+uD_{\mathbb Z},\\
+  H_i&=c_i f_i,\qquad Z_i=f_i r_i,\qquad R_i=c_i r_i.
+ \end{split}
+\] Each displayed term preserves the parity constraint. Use ordinary commutators here. The creation and annihilation relations give \[
+ \begin{aligned}
+  {}[T_{\mathbb Z},Z_i]&=-U_i H_i+uR_i,\\
+  {}[T_{\mathbb Z},H_jH_i]&=u(x_jH_i-x_iH_j).
+ \end{aligned}
+\] In particular the product \[
+   \mathcal G_s=\prod_i(1+s u Z_i)\prod_{i<j}(1+s s_{ij}H_jH_i)
+\] satisfies \[
+           \mathcal G_s^{-1} T_{\mathbb Z}(h)\mathcal G_s
+                  =T_{\mathbb Z}(h+s u^2).                          \tag{1}
+\] Indeed the even annihilation products commute with one another and with the odd terms on the right of both commutators. Each even product times its own commutator vanishes by repeated annihilation. Conjugating by its factor therefore adds just the indicated linear term. Summation cancels the terms in \(H_i\) by skew symmetry.
+
+At \(u=0\) this gives the integral product of reverse saddle pairs on vertical homology. It commutes with the horizontal differential on that homology by taking the coefficient of \(u\) in (1), as the parameter change starts later. In particular at \(h=0\) the coefficients reduce to the divided powers in §334, subsection 1, and they commute with every even Bockstein on successive pages by naturality. No integral upper change of parameter has been assumed.
+
+There is a stronger integral consequence. Use the vertical contraction and perturb it by the forward arrows. Write \(p_h,i_h\) for the resulting projection and inclusion and \(u d_h(v)\) for the differential, \(v=u^2\). These are polynomial because each perturbation advances height. With \(A_s=p_h\mathcal G_s i_{h+sv}\) we have \[
+             d_h(v) A_s=A_s d_{h+sv}(v)
+\] by (1) and cancellation of \(u\). Only even powers of \(u\) enter \(A_s\) by quantum parity. At \(h=v=0\) the induced map is the product \(\widehat F_s\) of signed reverse pairs above, invertible with inverse \(\widehat F_{-s}\). Write \(d_h(v)=d_{\rm ev}+h b_{\mathbb Z}+v B_{\mathbb Z}+\cdots\) at the origin. At \(h=0\) compare coefficients of \(v\) in the intertwining identity and pass to ordinary integral reduced homology. The commutator with the first correction to \(A_s\) disappears. Thus \[
+             \widehat F_s^{-1} B_{\mathbb Z}\widehat F_s
+                      =B_{\mathbb Z}+s b_{\mathbb Z}.
+\] No torsion is divided out. We use the translation in (1) only on the reduced family, since shifting \(h\) with \(t\) fixed would not preserve \(t^2=ht\).
+
+\Needspace{90pt}\subsection{5. Two homotopies over the full height ring}\label{arc-potential-two-homotopies-over-the-full-height-ring}
+
+Now work at \(h=t=0\). Use the notation of §§348, 351. The signed model from subsection 1 removes the error in \([P,A]\) by a vertexwise operator. Indeed the raw signed operator of §348, subsection 2 has square \(2f\) modulo four. Its change by \(2S\) has square zero. Subtract and divide by two in the free polynomial modules to obtain \[
+                     [Q,S]=f,\qquad [D,S]=0 .
+\] Equivalently \(f=\sum_i(x_i^2 y_i+x_i\theta_i z_i)\) since \([Q,c_i\omega_i]=x_i\theta_i\). The chord indicators also have the form used in Naji's characterization of circle graphs, compare \href{https://arxiv.org/pdf/1807.10988\#page=1}{Geelen and Lee, Theorem 1.1}. No realization theorem for chords is needed.
+
+Set \[
+       G=G_3+S,\qquad J=H+GP,\qquad T=Q+uD .
+\] Here \(H\) is the weight-five homotopy from §351 (1), and \(P,A\) are the second and fourth operations of that section. From §348 (3) and §351 (1) \[
+             [T,G]=[P,A],\qquad [T,J]=A^2 .                       \tag{2}
+\] In particular \(T+\lambda A+\lambda^2J\) squares to zero modulo \(\lambda^3\) with unrestricted \(u\).
+
+Write \(p,i,K\) for the perturbed contraction onto \(u d(v)\), \(v=u^2\), with \(ip=1+[T,K]\). Thus \(pPi=vW(v)\) and \(pAi=vM(v)\). The exact identities (2) give \[
+ \begin{split}
+ v^2[W(v),M(v)]&=[u d(v),\ p(G+PKA+AKP)i],\\
+ v^2 M(v)^2&=[u d(v),\ p(J+AKA)i].
+ \end{split}                                                              \tag{3}
+\] For example inserting \(ip=1+[T,K]\) between the two copies of \(A\) yields the second line. The right-hand homotopies have only odd powers, by the weight shift, so denote them \(uL(v), uJ'(v)\) respectively. Dividing (3) by \(v\) gives \[
+        [d,L]=v[W,M],\qquad [d,J']=v M^2.                                 \tag{4}
+\] Use the same lifted contraction for the curved mod-four operator of §348 and the signed operator here at \(h=t=0\). Their difference is twice the binary operator \(G+PKA+AKP\) by subsection 1 and §348. Its retained block is \(2uL(v)\) by (3). Both retained horizontal maps square to zero modulo four, and subsection 3 identifies the new Bockstein with the even one. Consequently \[
+                       L(0)=\beta_o+\beta_e
+                   \qquad\text{on ordinary binary homology}.
+\] One can use the same splitting because all the off-diagonal blocks of either operator are divisible by two. If needed, obtain the initial lifted splitting using the vertex contractions of subsection 2, then perturb in the forward direction and reduce it to give the chosen binary splitting. Changing a lift by an identity-mod-two basis change contributes a horizontal commutator. Indeed transfer integrally using the contraction in subsection 2. The projections and lifts are homogeneous. After canceling \(u\), quantum parity leaves only powers of \(v\). The coefficient at \(v\) therefore anticommutes with the ordinary integral differential, and reduces to the representative of \(B\). Applying the Bockstein gives \([\beta_e,B]=0\). The same argument at the first power of \(h\) in the ordinary Bar-Natan complex gives \([\beta_e,b]=0\). Equation (4) therefore keeps the sum of the two binary Bocksteins as its leading homotopy coefficient.
+
+On ordinary horizontal homology the constant term \(J'(0)\) induces zero. To check this against §351, subsection 2, the difference of the two unscaled homotopies is \[
+ p\{GP+FKP+(PKA+AKP)ipP\}i .
+\] Inserting \(1=ip+[T,K]\) after \(G\) shows this equals \[
+                  p(G+PKA+AKP)i\ p P i+[u d,\ pG K P i].
+\] The first term is divisible by \(u^3\) and the second contributes a \(d_0\) commutator at \(u\). Hence the constant term agrees on ordinary homology with the one killed by the quadratic straightening theorem.
+
+Choose a homogeneous vector-space homotopy \(C_0\) on the ordinary complex with \(J'(0)=[d_0,C_0]\), possible by splitting over the field. Extend by scalars. Then \[
+       J_2(v)=\frac{J'(v)+[d(v),C_0]}{v},\qquad
+       \boxed{\quad [d(v),J_2(v)]=M(v)^2 .\quad}                            \tag{5}
+\] This is the full family identity, with no \(v[W,M]W\) error. The coefficient \(J_2\) has bidegree \((3,2)\). Thus for \(|s|=(-1,-1)\), \[
+                d(v)+s M(v)+s^2 J_2(v)
+\] is a differential modulo \(s^3\) on the whole height family. At \(v=0\) these are exactly the shifts \((1,0),(2,1),(3,2)\) in the plane convention. An extension at order three and the final rank of any extension are separate problems.
+
+The companion \texttt{ArcPotential.lean} verifies the local integral identities, the sum under the traversal hypothesis, and steps of conjugation, transfer and cancellation. The cube identifications and the Bockstein and higher operator inputs are on paper. Internal checks only.

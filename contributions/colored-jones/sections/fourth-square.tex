@@ -1,0 +1,143 @@
+\papersection{The square of the fourth operation}{The square of the fourth operation}{fourth-square}
+Write \(K\) for reduced binary Khovanov homology of a marked classical knot diagram. In grading \((i,a)\), height and half quantum degree, let \(b\) be the first reduced Bar-Natan differential and \(\beta_o\) the Bockstein from the odd integral theory. Brackets are sums of products over \(k=\mathbb F_2\).
+
+\textbf{Proposed theorem.} With the comparison in \hyperref[note-odd-comparison]{§348 (\S\ref*{note-odd-comparison})}, the operation \(M_0\) of \hyperref[note-fourth-transfer]{§347 (\S\ref*{note-fourth-transfer})} satisfies \[
+               M_0=[\beta_o,b],\qquad M_0^2=0.
+\] Hence it defines a differential of degree \((2,1)\) between adjacent diagonals \(\delta=a-i\). Its homology is an invariant of based knots, by the common binary naturality in §348, subsection 8. On the example of §347, subsection 6 this homology has strictly smaller rank than \(K\). The proof gives no identification with a differential in a spectral sequence to plane Floer homology.
+
+The relation does not follow formally from \(\beta_o^2=b^2=0\). For instance take five basis elements in a line with arrows labeled alternately by \(b\) and \(\beta_o\), beginning with \(b\), all other images zero. The square of the commutator sends the first element to the last. The extra constraint here comes from \hyperref[note-plane-rigidity]{§350 (\S\ref*{note-plane-rigidity})}. A secondary term moving by two diagonals is forced to vanish because it is an infinitesimal change of the entire cube with simultaneous crossing operators. We first explain why this particular secondary term controls the square.
+
+\Needspace{90pt}\subsection{1. Weight eight}\label{fourth-square-weight-eight}
+
+Use the polynomial realization from \href{https://arxiv.org/html/2612.46750v1\#S3}{Cheng, §§3--4, version 1} and the corrected operations of §§347--348, at \(h=0\). Write \(\partial=[T,-]\) for \(T=Q+uD\), and \(\delta_c\) for the differential on common multipliers, \(\delta_c c_i=c_i^4\). Write \(R,P,A\) for the first, second and corrected fourth squares, \(F=[P,A]\), and \(x=c^2\) for a coordinate square. Here \(P\) is the operator called \(P\) in §348, not the checkerboard projection. We use (2)--(3) of that section, in particular \[
+ D_5=[R,A]+QP=\partial G_2,\qquad F=f+\partial G_3
+\] with \(f\) a common cubic in the \(x_j\). All operators so far commute with \(D\).
+
+First \([R,G_2]=Q\). Indeed \([R,G_2]+Q\) is the weight-three multiplier \(\mathrm{Sq}^1\phi_2+\sum c_j\theta_j\) since \([R,\omega_j]=c_j\omega_j\). This multiplier is closed since \([R,D_5]=0\) by \(R^2=Q^2=0\) and \([R,P]=Q\). In weights at most four a \(\delta_c\)-closed polynomial involves only squares. Any input monomial with an odd exponent would give a term with a uniquely identifiable exponent at least four, since the output weight is at most seven. Thus the weight-three multiplier is zero.
+
+We also have \(P^2=RQ\). On an input monomial augment the Thom list of §348 by its factors and write \(w_j\) for the elementary functions in that list and \(s_3\) for the sum of cubes of its linear forms. On dividing by the input monomial the two sides give \[
+ w_2^2+w_1\mathrm{Sq}^1w_2+\mathrm{Sq}^2w_2
+     =w_1\mathrm{Sq}^1w_2,\qquad w_1 s_3+\mathrm{Sq}^1s_3=w_1s_3+w_1^4 .
+\] These agree by \(\mathrm{Sq}^1w_2=w_1^3+s_3\). Here \(\mathrm{Sq}^i\) means the ordinary square on the polynomial factor.
+
+Set \(C=G_3+R G_2\) and \(U=\partial C\). Then \[
+ {}[U,c]=x^2Q,\qquad [A^2+fP+D_5RP,c]=x^2 QP+xRU=[PU,c].
+\] For the first equality use \([D_5,c]=x^3\) and \([F,c]=x^2Q+x^3R+xD_5\). For the second, \([A^2,c]=[A,xRP+c^5]\) is \[
+ x^2 P RP+x D_5P+x R F+x^3RP
+\] because \(P^2=RQ\), \(PRP=QP\) and \(QP^2=0\). Thus \(g=A^2+fP+D_5 RP+P U\) is common multiplication by a \(\delta_c\)-closed weight-eight polynomial, since it commutes with every \(c_i\) and with \(D\), whose nonzero entries multiply by non-zero-divisors. Its class is determined by the squarefree quartic coefficients in the \(x_i\).
+
+To see those vanish, apply the operator to a monomial \(g_0\) with all \(\omega_i=0\), divide by \(g_0\), and reduce modulo the \(c_i^3\). Write \(p=w_2,\ q=w_3=\mathrm{Sq}^1p,\ a=A(g_0)/g_0\) for the augmented multiset of §348. Then \(w_1=0,\ q^2=p^4=0\) modulo these powers. Equivalently calculate on the quotient ring, since the Steenrod operations on the polynomial factor preserve the ideal. On the remaining factor \(R,Q,P,A\) act here as \[
+ \mathrm{Sq}^1,\quad q,\quad p+\mathrm{Sq}^2,\quad
+ a+q\mathrm{Sq}^1+p\mathrm{Sq}^2+\mathrm{Sq}^4
+\] by the substitution of §347. Its extra derivative term has fifth powers. In \[
+ g=A^2+D_5 RP+P F+P R D_5+[P,f],
+\] the five contributions in order are \[
+ q\mathrm{Sq}^1a+p\mathrm{Sq}^2a,\quad
+ q(\mathrm{Sq}^1a+pq),\quad
+ (p+\mathrm{Sq}^2)(\mathrm{Sq}^2a+p^3+q^2),\quad
+ (p+\mathrm{Sq}^2)q^2,\quad 0 .
+\] These follow by the Cartan formula as in §348. In the first entry the \(a^2\) term cancels \(\mathrm{Sq}^4a\). The operator \(D_5\) acts by the multiplier \(\mathrm{Sq}^1a+pq\) on polynomial multiples of \(g_0\) in this quotient, since \([D_5,c]=x^3\). The last entry is zero because \(\mathrm{Sq}^1 f=0\) and \(\mathrm{Sq}^2f\) has a fourth power. The sum is \(\mathrm{Sq}^2\mathrm{Sq}^2a\) as \(\mathrm{Sq}^2p^3=p^4+pq^2\). It vanishes in the quotient. Exponents two cannot be increased there, and the only possible degree-four monomial surviving two such operations has four distinct factors, with \(\binom42\) choices counted modulo two.
+
+Consequently \(g=\delta_c\phi_5\) for a common weight-five multiplier. By \([R,G_2]=Q\) and \(U=F+f+R D_5\) this gives \[
+ \boxed{\ A^2+F P=\partial H,\qquad
+          H=[P,C]+QP+\phi_5 .\ }                                \tag{1}
+\] Indeed \(G_2RP+P C+G_3P=[P,C]+QP\). A useful consequence is \[
+ [H,x]=x^3 R+x^2Q .
+\] Use \([C,x]=c^5\) and \([C,x^2]=0\) from the formula for \(C\) in subsection 5 below.
+
+\Needspace{90pt}\subsection{2. What survives transfer}\label{fourth-square-what-survives-transfer}
+
+Use the perturbed contraction of §347, writing \((p,i,K_*)\) for projection, inclusion and homotopy. Put \(e=ip=1+[T,K_*]\), \(v=u^2\), so \(pTi=ud(v)\), \(pPi=vW(v)\) and \(pAi=vM(v)\). We distinguish the maps \(d_j=[v^j]d(v)\) on the retained complex from the induced maps on \(K\). In particular \(H(d_0)=K\) and \(d_1\) induces \(B\). The two identities \[
+\begin{aligned}
+ AeA &= A^2+\partial(AK_*A),\\
+ (PeA+AeP)eP &= FP+\partial\{FK_*P+(PK_*A+AK_*P)eP\}
+\end{aligned}
+\] follow by expanding \(e\). Thus inserting all internal projections in (1) gives \[
+ v^2 M(v)^2+v^3 [W(v),M(v)]W(v)=[ud(v),\mathscr H],
+\] where \[
+ \mathscr H=p\{H+A K_* A+F K_* P+(P K_* A+A K_* P)eP\}i .
+\] The homotopy has weight five, so full quantum parity forces \(\mathscr H=u J(v)\). Compare coefficients at \(v,v^2\). Writing \(\bar M=M(0)\) for the chain representative, we have \[
+ {}[d_0,J_0]=0,\qquad
+     \bar M^2=[d_1,J_0]+[d_0,J_1].                                 \tag{2}
+\] The coefficient \(J_0\) has bidegree \((1,-1)\). Its action on \(K\) is our only remaining obstruction.
+
+\Needspace{90pt}\subsection{3. Making an edge deformation}\label{fourth-square-making-an-edge-deformation}
+
+Work modulo \(u^2,\lambda^3\) with \(\lambda\) of weight \(-1\). Put \(I=PK_*+K_*Pe\). Then \(\partial I=P+ePe=P\) here, and \(Ii=K_*Pi\). For the moment take \textbf{any} common \(\delta_c\)-closed multiplier \(\Phi'\) of weight four. Put \[
+ S=\lambda A+\lambda^2(H+FI+\Phi'R),\qquad T_*=T+S .
+\] Then \(T_*^2=0\) on this truncation, by (1), \(\partial I=P\) and \(\partial F=0\). Transfer by perturbing the \(T\) contraction. The differential on the retained space is \[
+ ud_0+\lambda pAi+\lambda^2 p(H+FI+\Phi'R+AK_*A)i
+    =u\{d_0+\lambda^2 (J_0+D_{\Phi'})\}.
+\] Indeed \(pAi=0\), \(FIi=FK_*Pi\), and \((PK_*A+AK_*P)ePi=0\) in this truncation. Here \(D_{\Phi'}=[u]p\Phi'R i\). Inserting \(e\) between the last two operators gives \[
+ D_{\Phi'}=(p_0\Phi'i_0)b_{\rm chain}+
+             [d_0,p_0\Phi'K_{*,0} R i_0] .
+\] The coefficient \([u]pRi\) is the first Bar-Natan map on the retained complex, by perturbation with \(hR\). Equivalently it is \(p_0(RK_{*,0}D+DK_{*,0}R)i_0\). The zero-order term in \(pRi\) vanishes by parity. Thus \(D_{\Phi'}\) commutes with \(d_0\) and induces zero on ordinary homology. Indeed \(\Phi'\) is a polynomial of positive degree in the \(x_i\) by the weight-four argument above. The ordinary dot differences are null on homology by the reverse saddle homotopies \([d_0,H_i]=x_i\) as in §334.
+
+These observations prove that \(d_0+t(J_0+D_{\Phi'})\) with \(t=\lambda^2\) is square-zero over \(\mathbb F_2[t]/(t^2)\). This uses (2) before truncation. Squaring \(u(d_0+t\cdots)\) mod \(u^2\) gives no such conclusion by itself.
+
+For clarity the transfer gives the required deformation on the actual vertex modules. At \(u=0\) its compressed differential is zero, so the transferred bases exhibit free vertical homology. If \(T_*=Q_*+uD_*\) and \(p_*,i_*\) are the perturbed contraction, the coefficient of \(u\) in \(p_*T_*i_*\) is \(p_{*,0}D_*i_{*,0}\) since the other terms contain \(p_{*,0}Q_*\) or \(Q_*i_{*,0}\). All zero-order operators in \(u\) act on individual vertices. The coefficient of \(u\) in \(I\) uses exactly one forward step, as does \(D_*=[u]T_*\). Thus every horizontal perturbation has only the required forward edge support. A map commuting with \(T_*\) mod \(u^2\) acts on vertical homology by its constant term in \(u\) and this action intertwines the horizontal maps by the coefficient of \(u\) in its commutator. Homogeneous lifts of the standard vertex bases ensure that entries of the horizontal and dot matrices involve only \(1,\lambda^2\) by parity. Hence one may use the even coefficient ring just stated.
+
+\Needspace{90pt}\subsection{4. Simultaneous crossing operators}\label{fourth-square-simultaneous-crossing-operators}
+
+For each coordinate put \(V=[I,A]\) and take \[
+ L_x=[I,x]+c,\qquad
+ Z_x=c^5 I+xG_2+V L_x,\qquad
+ X=x+\lambda c P+\lambda^2 Z_x.\tag{3}
+\] Then \([T_*,X]=0\). Indeed \(\partial L_x=0,\ [A,x]=x^2P=\partial(cP)\) and \[
+ [H+F I+\Phi'R,x]+[A,cP]=x^4 I+c^5P+xD_5+F L_x=\partial Z_x.
+\] Use \([F,x]=x^4\) and \([F,c]=x^2 Q+x^3R+xD_5\).
+
+For the rest of this calculation set \(u=0\) and write \(\sim\) for equality modulo \(\partial=[Q,-]\) commutators. In computations on vertical cycles we may discard terms ending in \(Q\) when testing a closed operator, after all other multiplications. For a closed factor one may multiply a boundary by that factor. For arbitrary factors we use \(X\partial Y\sim(\partial X)Y\) by the product formula. Operators declared null modulo \(\partial\) use only vector-space splitting at a vertex. In particular every odd-weight binary cycle is null and both \(P,A\) are null. Here \(I\) is of weight \(-1\) and \(V=[I,A]\) of weight three. Put \(p'=\sum\omega_i\), so \(\partial p'=Q\). Write \(c,d\) for two distinct coordinates and \(x=c^2,y=d^2\). Some useful identities are \[
+\begin{aligned}
+ {}[I,x^2]&=\partial[I,c]+xR,\qquad \partial L_x=0,\\
+ {}[V,x]&=[L_x,A]+c^5+\partial([I,c]P+c[I,P]).
+\end{aligned}                                                     \tag{4}
+\] For the second expand \([[I,A],x]\) and use \([A,x]=x^2P,\ [A,c]=xRP+c^5\).
+
+For commutation, the first-order term of \([X,Y]\) (using \(Y\) for the second dot) equals \(c y^2+d x^2=\partial(cd)\). Subtract \([T_*,\lambda cd]\). The order-two term becomes \[
+ [Z_x,y]+[Z_y,x]+[cP,dP]+[A,cd].
+\] The first two terms together reduce to \(c^5 d+d^5 c\) by (4), using that \([L_x,y]+[L_y,x]=0\). In detail, they are \(c^5(L_y+d)+d^5(L_x+c)+[V,y]L_x+[V,x]L_y\) and \(L_x,L_y\) are closed and exact by odd weight, and (4) gives \([V,y]L_x\sim d^5 L_x\) and the corresponding formula with indices exchanged. The last two terms together give the same multiplier plus \(xyP\), which is null. This proves the mixed commutator.
+
+For the square of a single \(X\), subtract \([T_*,c+\lambda xRI]\) from \(X^2\). The constant and linear coefficients disappear. At order two remain \[
+ x\Phi'+[Z_x,x]+cP cP+[H+F I,c]+[A,x R I].                          \tag{5}
+\] Below abbreviate \(L=L_x\). By (4), \[
+ [Z_x,x]\sim x^3+F[I,c]+V xR.
+\] Indeed the terms \(c^5 L\) and \([V,x]L\) cancel modulo commutators and \(V\partial[I,c]\sim F[I,c]\). Also \[
+ [F,c]I+[A,x R I]=(x^3R+x^2RP+x QP)I+xR V.
+\] Since \(x^3R+x^2RP+x QP=\partial(c^3R+cRP+xp'P)\), its product with \(I\) reduces to \(c^3RP\) using \(RP^2=0\) and \(P^2=RQ\). This cancels the \(c^3RP\) in \(cP cP=x RQ+c^3 RP\). We also have \[
+ [V,R]\sim [P,G_2].
+\] Indeed \([V,R]=[[I,R],A]+[I,D_5+QP]\). Since \([I,R]+p'\) is closed, the first term reduces to \([p',A]=0\) by even weight. The second, using \([I,\partial G_2]\sim[P,G_2]\), reduces to \([P,G_2]+P^2+Q[I,P]\), the last two summands acting trivially on vertical homology. With (4) this gives \([V,xR]\sim c^5 R+x[P,G_2]\).
+
+Now put \[
+ L'=[R,C]+[P,G_2].
+\] It is closed by \(\partial C=U\), \([R,U]=[P,D_5]\) from \([R,F]=[P,D_5]\) and \([R,D_5]=[R,f]=0\). Expanding \([H,c]=[P,[C,c]]+[xR,C]+[QP,c]\) in (5), using \([C,x]=c^5\), \(x^3=\partial c^3\), and \(x^2P=\partial(cP)\), leaves \[
+ x\Phi'+[P,[C,c]]+x L' .
+\] But \([C,c]+x^2p'\) is closed by \([U,c]=x^2 Q\), so \([P,[C,c]]\sim[P,x^2p']=0\).
+
+\Needspace{90pt}\subsection{5. Choosing the common correction}\label{fourth-square-choosing-the-common-correction}
+
+Write \(C=Q+\sum_{j<k}\omega_j Q_k+\sum_j c_j^3 C_j+\phi_3\) by §348 (3) and \([R,G_2]=Q\). The notation \(C_j\) denotes the binomial operator there. Put \(R_j=c_j\omega_j\), \(\alpha_j=(\Gamma c)_j\). We obtain \[
+\begin{aligned}
+ {}[R,C]&=\sum_{j<k}(R_j Q_k+\omega_j x_k\theta_k)
+        +\sum_j x_j^2(C_j+\omega_j)+\mathrm{Sq}^1\phi_3,\\
+ {}[P,G_2]&=\sum_j(x_j^2\omega_j+x_j R_j R+x_j c_j\alpha_j)
+                    +\phi_2^2+\big(\sum_j c_j\theta_j\big)R .
+\end{aligned}
+\] Indeed \([R,C_j]=R_j\), \([R,Q_k]=x_k\theta_k\), \([P,\omega_j]=R_jR+c_j\alpha_j\). The last identity follows by selecting the mixed terms of the Thom second square containing one factor \(c_j\), whose overlap with coordinate \(k\) is \(\Gamma_{jk}\) for \(k\ne j\). Also \(\mathrm{Sq}^1\phi_2=\sum c_j\theta_j\) by subsection 1. In the sum of the two expansions the terms multiplying \(R\) combine to \(QR=\partial(p'R)\). Use \(\partial(R_j\omega_k)=R_jQ_k+x_j\theta_j\omega_k\) and \(\sum_j x_j\theta_j=0\). Then \[
+ L'\sim\sum_j(x_j\theta_j\omega_j+x_j^2 C_j+x_j c_j\alpha_j)
+           +\mathrm{Sq}^1\phi_3+\phi_2^2.
+\] The sum is \(\partial(\sum c_j C_j)\). Consequently we may take \[
+                       \Phi'=\mathrm{Sq}^1\phi_3+\phi_2^2 .
+\] Indeed the equivalence to the closed \(L'\) makes this common multiplier \(\delta_c\)-closed. Thus it is polynomial in the \(x_i\) by subsection 1. We have \(x(\Phi'+L')\sim0\) for all coordinates. This proves that (3) gives square-zero operators on the deformed vertical homology. In both mixed and individual calculations any remaining vertical boundary at order two is removed by multiplying its primitive by \(\lambda^2\), since \(\lambda^3=0\).
+
+\Needspace{90pt}\subsection{6. Consequences}\label{fourth-square-consequences}
+
+On the free lifted vertex modules the maps (3) are homogeneous of exterior degree one and the coefficient \(t=\lambda^2\) has exterior degree \(-1\). They reduce to the crossing labels by §348 and commute with every deformed forward edge by subsection 3. The deformation there is therefore covered by §350. Its coefficient \(J_0+D_{\Phi'}\) induces zero on \(K\). Since \(D_{\Phi'}\) already induces zero, \(J_0\) does too. This proves the square assertion by (2).
+
+There is also a chain primitive. Choose \(G\) with \(J_0=[d_0,G]\) using a splitting over \(k\). Then \[
+                 \bar M^2=[d_0,J_1+[d_1,G]]
+\] because \([d_0,d_1]=0\). The map in the second slot has degree \((3,2)\), the next possible shift after \((2,1)\). It depends on the choices. A nonzero homology operation of that degree, or compatibility with any particular filtered comparison, would need further work.
+
+On \(K\) the commutator \([W,M_0]=[\beta_o,B]\) now commutes with \(M_0\) and acts by zero on \(H(M_0)\), since it is itself a commutator with \(M_0\). The maps \(N,b,B,\beta_o\) descend to this homology by §§347--348 and \(\beta_o^2=0\). Thus \(b\) and \(B\) both commute with \(\beta_o\) there. In particular, for any scalars \(r,s\) the expression \(M_0+r b+sB\) squares to zero on \(K\). No assertion of rank one for its homology is made.
+
+The companion \texttt{FourthSquare.lean} checks identities for the internal projections, the truncated homotopy, corrections, and implications of (2) given a primitive. The coefficient identities on polynomial modules, the graded transfer, the simultaneous lifting hypotheses and the use of plane duality are paper arguments. The dependencies have been checked internally only.

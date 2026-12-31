@@ -1,0 +1,218 @@
+\papersection{No finite root test forces the cut}{No finite root test forces the cut}{jet-escape}
+The \hyperref[note-cusp-return]{incidence argument (\S\ref*{note-cusp-return})} gives a terminating test for a proposed direction on six ends. Can the ordinary Jones polynomial force a direction to exist? There is a sharp limit on what can be used to answer this. We give actual knots with the critical norm, with arbitrarily many prescribed Jones coefficients at roots of unity, and with \textbf{no} direction. The obstruction applies to every change of marking extending over the specified closing tangle.
+
+\Needspace{90pt}\subsection{1. Statement}\label{jet-escape-statement}
+
+\textbf{Proposed theorem.} For any positive integers \(l,s,D\) there is a prime knot \(K\) of bridge number three with a three-bridge presentation such that \[
+ \det K=1,\qquad
+ 0\ne V_K(t)-1\in(t^l-1)^s\,\mathbb Z[t^{\pm1}].                   \tag{1}
+\] Every finite-type invariant of degree less than \(D\) agrees with its value on the unknot. At the primitive third root of the Jones variable the column \(x\) of this presentation satisfies \(h(x,x)=2\), yet no motion extending over the closing arcs makes any one of \(P_1,P_2,P_3\) zero. Equivalently, equation (9) of the incidence argument has no witness. We make no assertion about replacing this bridge sphere by a different one.
+
+Choosing \(l\) divisible by any given finite list of orders and increasing \(s\) allows \emph{all} requested finite orders of derivatives at these points. The knot depends on the request. The theorem does not produce a knot with polynomial one. It means, for instance, that an argument for incidence using only such tests with a stopping rule that halts on the unknot transcript cannot work. A degree bound derived from the input is different information.
+
+The \hyperref[note-signature-shift]{signature construction (\S\ref*{note-signature-shift})} already permits arbitrary finite tests at roots of unity, with a different nontriviality certificate. The \hyperref[note-fifth-correction]{three-place construction (\S\ref*{note-fifth-correction})} keeps an exceptional class at the fifth root. Here the additional condition is absence of the geometric incidence at the third root. To maintain it we keep a particular open column even while changing higher coefficients of the scalar. The main issues are the vanishing of the entire first derivative, the order lost to the radical, and the distinction between a rational linear combination and a braid.
+
+\Needspace{90pt}\subsection{2. An actual column with no direction}\label{jet-escape-an-actual-column-with-no-direction}
+
+Use the notation of the \hyperref[note-cusp-return]{incidence theorem, subsections 1--5 (\S\ref*{note-cusp-return})}, including the form \(h\) linear in the first argument. In this calculation order the coordinates \(1,3,2,4\), with \(k=2\) the distinguished cup. Write \[
+ u=e^{\pi\mathrm i/3},\quad v=\bar u,\quad\theta=u-v,\quad
+ A=v,\quad t=A^{-4}=\omega=-u,\quad n=(0,0,1,1).
+\] We start at the planar tangle \(b\), whose column is \((1,1,1,1)\) and whose closure against \(w\) is an unknot. All insertions between these two tangles will be pure six-braids. In particular the exterior always gives a knot.
+
+Write \(Z=(\sigma_2\sigma_1)^3\). Its affine action is the linear transvection \[
+                        x\longmapsto x+\theta h(x,n)n .
+\] Indeed in coordinates \(B_1,B_3,C,r=B_2-C\) a single \(\sigma_2\sigma_1\) gives \[
+       (B_1+r,\ v^2B_3+u,\ v^2 C+uB_1+r,\ v^2 r).
+\] Cubing gives the assertion. Take the motion \(G=T(3,3,-9)D(-1,0,1,0)\), in the indicated order of coordinates and with the right factor acting first. For an explicit word put \[
+ U_j=\sigma_1^{-j}\sigma_2^j,\quad V_j=\sigma_5^{-j}\sigma_4^j,\quad
+ G=(U_1U_2^{-1})^3(V_2^{-1}V_1)^3\sigma_1^{-1}\sigma_3 .
+\] The two one-axis translations before cubing have last parameters \(-u,-v\) by (2) of the incidence argument. After cubing the parameters sum to \(-9\).
+
+On the normal \(-un\), the phase gives \((0,0,v,-u)\). Applying the linear part of the translation and computing the offset gives \[
+ N=L_G(-un)=(-3,-3,-8-u,-9-u),\qquad
+ p=h(N,c_G)=-9,\qquad h(b,N)=-5 .
+\] Thus \(GZ^mG^{-1}\) adds \(m\theta(h(x,N)-\bar p)N\). On \(b\) the new point is \[
+                         x_m=b+4m\theta N.                         \tag{2}
+\] The vector \(N\) is null, and \(h(b,N)\) is real. In particular \(h(x_m,x_m)=2\) for every integer \(m\).
+
+\textbf{Separation.} Take \(m\ge1\). Any allowed normal orthogonal to \(x_m\) must have \(r\ne0\), since the line with \(r=0\) is \([n]\) and \(h(x_m,n)=4m\theta\). Scale the normal to \(M=(a,b',1+c,c)\). The strict bound on the dual orbit, with offset zero, gives \(|ab'|<1\). Thus \[
+ d_0^2=|a+3|^2+|b'+3|^2>4.
+\] Indeed one modulus before translation is less than one. Nullity gives \[
+ 2\Re h(N,M)=-d_0^2,\qquad h(b,M)=1+\bar a+\overline{b'} .
+\] Orthogonality would require \[
+ 3d_0^2\le |4m\theta h(N,M)|=|h(b,M)|
+          \le 5+|a+3|+|b'+3|\le 6+d_0^2/2 ,
+\] which is impossible. This proves the asserted failure of incidence for any presentation with column (2). Only the strict bound of the first descent is needed to exclude the direction. The classification by six-moves is unnecessary.
+
+\Needspace{90pt}\subsection{3. Conventions for the lifting argument}\label{jet-escape-conventions-for-the-lifting-argument}
+
+Enlarge \(l\) to a multiple \(L\) of \(6l\). Choose \(d_*>s+1\) with \(d_*\ge D,2\). Write \(\Gamma_j\) for the lower central series of the pure six-braid group, starting with the whole pure group at \(j=1\). All final insertions are in \(\Gamma_{d_*}\), so their linking numbers, total exponent and oriented writhe vanish. We can work throughout with the divided action \[
+ R_i=A^{-1}\rho(\sigma_i)=I+yE_i,\qquad
+ y=A^{-2},\quad t=y^2,\quad d=-y-y^{-1}.
+\] Here \(E_i\) reconnects positions \(i,i+1\) and \(E_i^2=dE_i\). In the scaled basis \(w,y p_1,y p_2,y p_3,b\) the matrices are over \(\mathbb Z[t^{\pm1}]\). Indeed apart from a loop the reconnection switches the two groups \(\{w,b\}\) and \(\{p_j\}\). Write \(M(g)\) for the divided operator. Use the reduced pairing with a union of \(k\) circles worth \(d^{k-1}\). Write \(\ell\) for pairing against \(w\), so \(\ell b=1\). The pairing is Hermitian under inversion of the variable. At unit complex values the first slot of this matrix pairing is conjugate-linear. In particular its restriction after differentiation on the radical at the cubic point uses \(h\) with the slots reversed. These conventions yield \(V=\ell M(g)b\) for our final insertion.
+
+A Taylor coefficient at \(\alpha\) means a coefficient in \(t=\alpha e^z\). When using the unscaled basis choose the local branch \(A=A_0e^{-z/4}\). For the root \(\omega\) take \(A_0=v\). At a nonreal root use the inverse branch for the reciprocal point. At \(1,-1\) use the scaled rational basis. The scalar results are independent of these choices.
+
+We record two identities. At \(d\ne0\) put \(P_i'=E_i/d\), indexed now by the five generators. Then \(R_i=I-(1+t)P_i'\). For the three-point twist one has \[
+ M(Z)=P+t^3(I-P),\qquad
+ P=I-\frac{d(E_1+E_2)}{d^2-1}+\frac{E_1E_2+E_2E_1}{d^2-1}.       \tag{3}
+\] The displayed \(P\) projects onto the common kernel, killing both images, by the reconnection identities. The action on the common kernel is identity. On the sum of the images the cube is \(t^3 I\), by using \(q,E_2q\) for \(q\in\operatorname{im}E_1\). Indeed \(R_1R_2\) there has rows \((0,-ty),(y,-t)\) and \(R_2R_1\) is conjugate. These pairs span since \(E_2E_1E_2=E_2\). Work generically to obtain the polynomial identity \[
+                    (M(Z)-I)(M(Z)-t^3 I)=0
+\] even at a pole of \(P\). In particular \(M(Z)\) acts by \(t^3\) on \(w,b\) and on the closing row, since \(w\) has the first cup and \(b\) has the second.
+
+For \(q=6L\) let \[
+ T=(\sigma_3\sigma_4)^3,\qquad
+ Y=\sigma_5^q(T\sigma_5^q T^{-1})\sigma_1^{-2q}\sigma_3^{-2q}.
+\] Then \(M(Y)=I\) at \textbf{every} \(L\)th root. The two eigenvalues \(1,-t\) prove this away from \(-1\). At \(-1\) write \(R_i=I+N_i\). The relevant four increments \[
+          N_5,\quad M(T)N_5 M(T)^{-1},\quad N_1,\quad N_3
+\] are square-zero and commute, and the sum of the first two equals twice the sum of the last two. For an explicit verification, \(N_{2i-1}\) takes \(b\) to \(y p_i\) and \(y p_j\) to \(-w\) for \(j\ne i\), killing the others. For the even generators exchange \(b,w\) and take the untouched index \(3,1\) respectively. Substituting \(M(T)=((I+N_3)(I+N_4))^3\) gives the displayed relations, also checked on all five columns in the accompanying certificate. Exponentiating the commuting increments proves the assertion for arbitrary \(q\). Only commutation is used here. Some mixed products need not vanish.
+
+\Needspace{90pt}\subsection{4. Arranging pure depth and the entire cubic first derivative}\label{jet-escape-arranging-pure-depth-and-the-entire-cubic-first-derivative}
+
+Let \(J\) be the normal closure of \(Y\) in the braid group. Its elements are pure and act trivially at the chosen roots. The image of \(J\) in the abelianization of the pure group has finite index. Indeed the linking vector of \(Y\) on the pairs \((12),(34),(56)\) is \(q(-1,-1,1)\), zero elsewhere. Its permutations among these pairs span the three coordinates rationally. Permuting all six points then spans every pair. The linking numbers give the free abelianization since the pure group is generated by a full twist along one standard arc for each pair. To see generation, forget the last point, lift the earlier generators leaving the last point outside them, and use the simple loops of the last point about each of its predecessors for the kernel. These loops generate the fundamental group of the punctured disk and give the remaining pair twists.
+
+Thus \(P_6/(J\Gamma_{d_*})\), with \(P_6\) the pure group, is finite. It is finitely generated nilpotent with finite abelianization. The quotient of successive lower central terms is generated by the iterated brackets of that weight, multilinearly in the abelianization by the commutator product identities. Each such quotient is therefore finite.
+
+Choose \(m_0>0\) divisible by \(L\) and \(j\in J\) so that \[
+                           C=Z^{m_0}j\in\Gamma_{d_*}.
+\] For a positive integer \(k\) put \(m=m_0 k\) and start with \[
+                  F_k=G C^k G^{-1} C^{35k}.                       \tag{4}
+\] This belongs to \(\Gamma_{d_*}\) by normality. Away from \(t^3=1\) the two eigenvalues in (3) give the identity at the chosen roots. At \(1\) pure braids act trivially since \(R_i^2=I\). At the cubic point \(b\) is fixed by \(Z\), and the central correction \(j\) acts trivially. Thus (4) has precisely the column (2).
+
+We explain the integer \(35\). At \(t=\omega e^z\) write \(\epsilon\) for the row adding entries in the unscaled basis at \(z=0\). This is also the closing row there. For a conjugate of \(\sigma_i^6\) the first coefficient of the divided action, followed by \(\epsilon\), is \(6\epsilon\). Indeed \(R_i^6=I+(t^6-1)P_i'\) and \(\epsilon P_i'=\epsilon\). Conjugators act on the sum by a scalar and derivatives of conjugators cancel. For a product of such conjugates and their inverses the multiplier adds, giving its exponent sum. In particular \(j\) contributes \(-6m_0\) since \(C\) has exponent zero.
+
+On a single \(Z\) the first closed coefficient between \(w,b\) is \(3\). On \(GZG^{-1}\) it is \(111\). Here are details of the latter calculation. Subtract \(t^3 I\) before conjugating. The remaining operator kills \(w\) on both sides identically. Move \(M(G)\) to the first slot of the pairing by unitarity on the unit circle. On each input subtract its coefficient sum times \(w\). At the point in question both resulting vectors are in the radical, as is the output of \(M(Z)-I\). Consequently only the derivative of the form contributes. For the input in the first slot the radical coordinate is \(-L_G^{-1}c_G\), and for the second it is \(L_G^{-1}(b-c_G)\), up to the same unit phase on both. The derivative of the reduced form on the radical is \(-\theta h\) with slots reversed, since \((d^2)'=\omega-\omega^{-1}=-\theta\) by the orthogonal basis below. Transporting the transvection by \(L_G\), the extra contribution is \[
+        -\theta h\big(\theta h(b-c_G,N)N,-c_G\big)
+                    =3(4)(9)=108 .
+\] The integer calculation with the divided matrices gives the same \(111\) directly.
+
+For clarity, the coefficients just computed scale linearly with the powers in (4). The polynomial identity following (3) gives \[
+ M(Z)^m=t^{3m} I+(1+t^3+\cdots+t^{3(m-1)})(M(Z)-t^3 I).
+\] The last factor gives closing value zero at \(\omega\) even after conjugation, so its contribution to the first coefficient scales by \(m\). In \((Z^{m_0}j)^k\) the \(j\) factors may be collected as conjugates by powers of \(Z\) on the right. Their first coefficients on the sum row add as above. The rightmost power of \(Z\) acts on \(b\) by its eigenvalue. Altogether the first coefficient of the knot in (4) is \[
+                        m(111-6)+35m(3-6)=0 .                     \tag{5}
+\] This uses the divided convention. The complete word has zero pair counts, so its scalar has no further writhe correction.
+
+\Needspace{90pt}\subsection{5. Adjusting one coefficient at a time}\label{jet-escape-adjusting-one-coefficient-at-a-time}
+
+In the rest of the proof use corrections in \(\Gamma_{d_*}\) and in the normal closure of the sixth powers. A correction at order \(r\ge1\) has matrices \(I+z^r X_\alpha+O(z^{r+1})\) at all chosen roots. We always require congruence on the \textbf{full} space, even when reading the scalar on a quotient. Fix a precision \(B>s+3\). We will adjust in the following order.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At \(-1\) we may vary the closed coefficient at each order \(r\ge1\) in a nonzero rational direction. These corrections will begin at least at order two at the cubic point.
+\item
+  At the roots other than \(1,-1\) and the two primitive cube roots, we may vary the simultaneous closed coefficients of order \(r\ge1\) with full rational rank, keeping the operators fixed modulo \(z^B\) at the two signs and both primitive cube roots.
+\item
+  At the cubic pair we may vary the closed coefficients of order \(r+1\), starting at \(r=1\), with full rational rank and an explicit dependence on the column (2). We keep the operators fixed modulo \(z^B\) at all other roots.
+\end{enumerate}
+
+Here simultaneous rational rank uses one copy of \(\mathbb Q(\alpha)\) for each order of root, taking one primitive \(\alpha\) of that order. Taking the other embeddings prescribes the Galois conjugates. The proof first computes spans. Subsection 10 converts the calculation to actual integer powers.
+
+\textbf{Two operations.} Leading matrices add under multiplication. Commutators of words of orders \(a,b\) give matrix brackets in order \(a+b\). Conjugation acts by \(\operatorname{Ad} R_i(\alpha)\), so any integer polynomial \(f=\sum f_j X^j\) in that adjoint acts on a leading matrix by replacing a word \(W\) by \[
+                     \prod_j \sigma_i^j W^{f_j}\sigma_i^{-j}.
+\] If the polynomial kills the whole adjoint at another point, that point gains at least one order. For a root \(\alpha\ne-1\) the adjoint spectrum lies in \(1,-\alpha,-\alpha^{-1}\) by the two projections. At \(-1\) the adjoint minus identity has cube zero by the square-zero formula. Thus \[
+ f(X)=(X-1)^3\prod_{\substack{\beta^L=1\\\beta\ne-1,\ \beta\notin S}} (X+\beta)
+\] kills all unselected adjoints when \(S\) consists of all primitive roots of a single nonreal order dividing \(L\). Its coefficients are integers. At a selected point it is invertible on the two off-diagonal blocks for \(P_i'\). Repeating this construction \(B\) times preserves a nonzero leading term on those blocks and protects all unselected points through the required orders. Further conjugations preserve those orders.
+
+We may compute joint rational spans after extension to \(\mathbb C\). The coefficient fields then split by embeddings. On a subspace stable under all conjugations one can project to either of the two eigenvalues \(-\alpha,-\alpha^{-1}\) of an individual adjoint by ordinary polynomial interpolation over \(\mathbb C\). This isolates the reciprocal pair from all other embeddings. It does \textbf{not} separate the two open matrices at this pair.
+
+\Needspace{90pt}\subsection{6. The negative sign}\label{jet-escape-the-negative-sign}
+
+Use the seed \[
+                          [Z^{2L},\sigma_3^q].
+\] Both factors are pure. The second is in the normal subgroup of sixth powers. At each nonreal root other than the primitive cubes both are identity. At the cubes the first may be nontrivial but the second is identity. At \(-1\) the first is identity by (3). Its first coefficient is \(6L(I-P)\) there. Thus the commutator is identity at every root, and at \(-1\) its first coefficient is \[
+                 (I-\operatorname{Ad}R_3^q)\,6L(I-P)\ne0 .
+\] Indeed \(P\) has range the line of \(p_2-p_1-p_3\) at \(d=0\), and \(E_3\) sends that vector to \(-2w\), moving the line under \(R_3^q\). The coefficient is traceless by the commutator and self-adjoint by differentiating unitarity. In the scaled basis inversion at \(-1\) takes \(z\) to \(-z\) and the constant symmetric form is nondegenerate. It pairs \(w,b\) to one and distinct \(y p_i,y p_j\) to one, with all other entries zero.
+
+We give details of the rank argument to keep track of pure depth. Invariance under conjugation by all generator squares implies invariance under brackets with each \(N_i\), since the conjugations by \(I+2aN_i\) are quadratic polynomials in \(a\). These \(N_i\) generate the full skew Lie algebra by the \hyperref[note-fifth-correction]{negative-sign calculation, subsection 6 (\S\ref*{note-fifth-correction})}. In its wedge notation the five generators are \[
+           w\wedge y p_1,\quad b\wedge y p_3,\quad
+           w\wedge y p_2,\quad b\wedge y p_1,\quad w\wedge y p_3 .
+\] Their brackets give all ten wedges. The traceless self-adjoint space is irreducible for this skew algebra. Over the complex numbers put the form in orthonormal coordinates. Even sign changes and signed permutations of determinant one are products of plane rotations, preserving any invariant space by exponentiating the skew action. Averaging with characters of the even signs separates the off-diagonal symmetric pairs since the pair characters are distinct in dimension five. A nonzero traceless diagonal gives a nonzero such pair by a skew bracket. Signed permutations then supply every pair and skew brackets supply the diagonal differences.
+
+Consequently some generator square moves any given nonzero traceless self-adjoint coefficient. Commuting with such a square increases pure depth and leaves a nonzero coefficient at the negative sign. Repeat to reach the specified depth. To kill the first layer at all other points use \[
+                  (X-1)\prod_{\substack{\beta^L=1\\\beta\ne-1}}(X+\beta)
+\] on the adjoint of a generator moving the result. At \(-1\) the second factor is invertible and the first does not kill the chosen coefficient. The conjugates span the entire first space. Iterated brackets give the whole skew space in even degrees and the whole traceless self-adjoint space in odd degrees, by bracketing elementary off-diagonal pairs with diagonal differences and with each other. The operators at the other points are identity modulo \(z^{2r}\) in order \(r\) constructions.
+
+The closing functional \(X\mapsto\ell X b\) is nonzero on each of these spaces. In the skew space use a map scaling \(w,b\) infinitesimally by opposite coefficients. In the self-adjoint space act by identity on their nondegenerate plane and by \(-2/3\) on its orthogonal complement. This proves the first adjustment claim.
+
+\Needspace{90pt}\subsection{7. Isolating the nonreal directions}\label{jet-escape-isolating-the-nonreal-directions}
+
+At a nonreal \(\alpha\) use \[
+ Z_0=d^2,\quad f_i=p_i-w/d\ (1\le i\le3),\quad
+ f_4=b-w/Z_0-\sum_{j=1}^3 f_j/d .
+\] In the basis \(w,f_1,f_2,f_3,f_4\) the form is diagonal with entries \[
+            Z_0,\quad Z_0-1,\quad Z_0-1,\quad Z_0-1,\quad
+                         (Z_0-1)(Z_0-2)/Z_0 .
+\] This follows by counting circles. It also proves the derivative assertion used in subsection 4, since \(f_1,f_2,f_3,f_4\) are the four coordinate directions on the radical at \(A=v\). The joint weights of the three odd projections \(P_i'\) are respectively \[
+                        111,\quad100,\quad010,\quad001,\quad000.
+\] Each nonzero ordered weight difference occurs exactly once. Thus brackets with the odd projections and linear combinations isolate every individual off-diagonal entry of any matrix in the Lie algebra generated by the projections. Indeed the three commuting adjoints have these differences as joint eigenvalues, so interpolation gives the projection onto the corresponding matrix unit.
+
+For either even projection \(P'\) with untouched index \(j=3\) or \(1\) respectively, reconnection gives \[
+             P'w=p_j/d,\qquad P'f_i=b/d-p_j/d^2\quad(i\ne j,\ i\le3).
+\] These give arrows from \(w\) to \(f_1,f_3\), from \(f_2\) to \(f_1,f_3\) using the two different gaps, and from each of the first three \(f_i\) to \(f_4\). Self-adjointness gives reverse arrows for entries with nonzero norms. Taking brackets along paths gives all matrix units between distinct vertices of a connected bidirectional graph, and bracketing opposite units gives traceless diagonal differences.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(Z_0\ne1,2\), the resulting Lie algebra contains \(\mathfrak{sl}_5\).
+\item
+  At \(Z_0=2\), read the scalar on the quotient by \(f_4\). The other four vertices give \(\mathfrak{sl}_4\).
+\item
+  At \(Z_0=1\) let \(R\) be the radical, spanned by the four \(f_i\). Each projection preserves \(R\) and is self-adjoint there for the derivative form. This follows by differentiating on two radical inputs. Thus all arrows internal to \(R\) reverse. The Lie algebra contains \(\mathfrak{sl}(R)\) and every translation from \(w\) to \(R\) by using the arrow from \(w\) to \(f_1\) and brackets. Here a translation denotes a matrix zero on \(R\) and sending \(w\) to a vector in \(R\).
+\end{itemize}
+
+To pass to leading matrices use \(Y\) from subsection 3. Its first coefficient divided by \(q\) at any nonreal point is \[
+                   P_5'+\operatorname{Ad}_{M(T)}P_5'-2P_1'-2P_3'.
+\] Differentiating the conjugators contributes zero since \(R_5^q\) specializes to the identity. This expression is nonscalar on each of the indicated simple blocks. Otherwise the idempotent \(\operatorname{Ad}_{M(T)}P_5'\) would differ from \(2P_1'+2P_3'-P_5'\) by a scalar, impossible since the latter has eigenvalues differing by three on \(f_1,f_3\). These two vectors survive in every indicated block.
+
+Since \(\alpha^2\ne1\), commuting with every \(R_i^2\) would imply commuting with every \(P_i'\). Some commutator with a square therefore gives a nonzero coefficient on the simple block. It lies in the two off-diagonal blocks of that projection. Repetition with the same square to reach the required depth preserves nonvanishing because \(\operatorname{Ad} R_i^2-I\) is invertible there. Apply the filter of subsection 5 with that generator. Take also arbitrary conjugates of the resulting words. All these words retain zero pair counts, membership in the sixth-power subgroup, and the protection at all unselected points.
+
+At one embedding the resulting span is invariant under brackets with every \(P_i'\). Indeed \(\operatorname{ad}P_i'\) has eigenvalues \(0,1,-1\) on the same blocks on which \(\operatorname{Ad} R_i\) has the three distinct eigenvalues \(1,-\alpha,-1/\alpha\), so interpolation applies. This gives all traceless matrices on the simple block. To see this directly, the projected space is nonzero, traceless and invariant under \(\mathfrak{sl}\). Bracket with diagonal matrices to isolate an off-diagonal entry, first using an elementary bracket if the input was diagonal. Further elementary brackets give every off-diagonal entry and every diagonal difference. At the cubic root each such leading matrix on the full space kills the sum row, since the quotient by \(R\) is scalar and we began with a difference under conjugation. Commute a lift of a nonzero traceless matrix with the translations in the Lie algebra. We obtain nonzero pure translations in the leading space and hence all translations by further brackets.
+
+The assertions at a single embedding persist at each positive layer \(r\). Use iterated commutators of the filtered first-layer words, since the traceless Lie algebra is its own bracket, as is its extension by the translation module. The latter follows by using diagonal brackets on each translation coordinate.
+
+\Needspace{90pt}\subsection{8. Reading the simultaneous closed coefficients}\label{jet-escape-reading-the-simultaneous-closed-coefficients}
+
+We now account for the inverse embeddings. At a nonreal pair away from the cube roots, denote the two leading matrices by \(X,X'\) on the nonsingular block. If \(G_0\) is the constant pairing matrix between the two fibers, unitarity at order \(r\) gives \[
+                   G_0 X' =(-1)^{r+1} X^t G_0 .
+\] Use the unscaled matchings with reciprocal choices of \(A\), so the form is symmetric and the same at both points. The equation follows by expanding \(M(t)^tG(t)M(t^{-1})=G(t)\) with \(z\) changing sign. At \(Z_0=2\) it passes to the quotient. The two scalar functionals are thus, up to a sign, \[
+                   w^t G_0 X b,\qquad b^t G_0 X w .
+\] They are independent on the traceless space. Their representing rank-one matrices are independent since \(w,b\) remain independent even on the four-dimensional quotient, and a combination of rank at most two cannot be a nonzero scalar matrix. Consequently the two scalar components are arbitrary in the complexified span, despite the adjoint relation on the matrices. The reciprocal-pair isolation in subsection 5 and descent of rank to \(\mathbb Q\) give the second adjustment claim.
+
+\Needspace{90pt}\subsection{9. One order later at the cube roots}\label{jet-escape-one-order-later-at-the-cube-roots}
+
+For the cubic place, let \(W\) be one of the order-\(r\) corrections supported there, with \(W=I+z^r X+O(z^{r+1})\) in operator notation. Write \(R\) for the radical as above. The vectors \(Xw\) span all of \(\mathbb Q(\omega)^4\) as a \textbf{rational} space in the coordinates of \(R\). Here is a direct descent argument which avoids treating conjugate embeddings as freely assignable open matrices. Projection to one embedding gives full complex span by subsection 7. The rational span of the actual \(Xw\) is stable under each normalized cup motion fixing \(w\), by conjugating the correcting words. On the four coordinates a single cup motion fixes the corresponding positive coordinate and multiplies all others by \(v\). Averaging its six powers isolates that coordinate. Subtracting the three projections isolates the last. On each isolated line some other cup gives multiplication by \(v\), and \(1,v\) span the field rationally. This proves the assertion. The basis at \(A=v\) is defined over \(\mathbb Q(\omega)\).
+
+Take \(S\) a square of a cup crossing normalized to fix \(w\) identically. The scalar normalization cancels in the commutator. Let \(y_0\) denote the current incoming column family, with value \(w+x_m\) at the cubic point in the decomposition into \(w\) and \(R\). Insert \([S,W]\) immediately before closing. Use the reduced pairing \(\langle\ ,\ \rangle\), writing conjugate variable substitution in its first slot. The exact change is \[
+ \langle w,(SWS^{-1}-W)W^{-1}y_0\rangle
+     =\langle (W^{-1}-I)w,(S^{-1}-I)W^{-1}y_0\rangle .            \tag{6}
+\] Indeed \(S\) fixes \(w\) and its closing row. The first vector on the right begins with \(-z^r Xw\) in the radical, and the constant term of the second is \((S_0^{-1}-I)x_m\) in the radical. Consequently the change starts in order at least \(r+1\). The coefficient there is \[
+          (-1)^{r+1}(-\theta)\,h\big((S_0^{-1}-I)x_m,Xw\big).
+\] Only the derivative of the pairing can contribute. The sign includes the change \(z\mapsto-z\) in the first slot. In particular this step does not neglect a product of first-order terms when \(r=1\).
+
+Use the middle cup for \(S\). Its inverse at the root multiplies the first and last coordinates in our order by the same unit different from one. Thus the obtainable changes span all field multiples of the two functions \[
+              1-12m\theta,\qquad 1+4m\theta(-9-u).
+\] Their slopes differ. If they are \(1+am,1+bm\), the combination with coefficients \(b/(b-a),-a/(b-a)\) is the constant one. This gives constant rational combinations of correction directions for a basis of the field, \textbf{uniformly in the parameter}. No division by a nonconstant function of \(m\) is needed. This proves the third adjustment claim.
+
+\Needspace{90pt}\subsection{10. Returning from rational spans to braids}\label{jet-escape-returning-from-rational-spans-to-braids}
+
+Start with (4), treating \(k\) as a parameter. Every Taylor coefficient to a fixed finite order is polynomial in \(k\) at every selected root, over the corresponding cyclotomic field. In fact the fixed matrices being powered have unipotent constant term. At the cubic point use the quadratic identity after (3), and elsewhere use identity of the matrices at \(k=1\) for the powers of \(C\). In any truncated ring the difference of such a matrix from identity is nilpotent, since one power is divisible by \(z\). Its \(k\)th power as a group element is therefore the finite binomial expansion of \((I+(M-I))^k\). At \(k=0\) the initial word is identity.
+
+Work in these truncated rings. At the negative sign kill successive scalar errors through degree \(s-1\) using subsection 6. At each degree a further multiplication adds the leading scalar against \(b\) because all input operators there have constant identity. The corrections have zero cubic first derivative since they are identity through order one at the cubic points. Next use subsection 8 at each of the other noncubic, nonreal orders and degrees through \(s-1\). The value at \(1\) is protected to the required precision by pure depth. Finally use (6) for cubic degrees \(2\) through \(s-1\), as (5) and the protections already give the required constant and linear terms. Throughout this last step the incoming column at the root stays \(w+x_m\).
+
+We may also set a nonzero coefficient in degree \(s\) at \(-1\), for example prescribe \(k\) there in the first stage. The later protections hold through this degree. Hence a nonconstant polynomial is certified independently of the topological obstruction. This prescription is over the rationals at this stage.
+
+At each step choose a finite set of words spanning the requested directions. The new exponents are rational polynomials in \(k\) with zero constant term. Indeed take field coordinates in a rational basis and apply a fixed rational right inverse to the current error. At the cubic step the constant right inverse is the one constructed above. For a polynomial exponent the same finite binomial formula applies. It updates all remaining Taylor coefficients polynomially, and the identity at \(k=0\) is retained. The commutator formula (6) computes the increment for a single word. The increment for a power is linear in its exponent since the row of the difference starts in order \(r+1\) and the operator is identity at the point. The identities extend to polynomial exponents by the binomial expansion. This argument never assumes that a full-rank lattice already contains a particular fixed integral error.
+
+There are only finitely many exponents. Choose \(k\) to be any positive multiple of a common denominator of all their coefficients. Every exponent is now an integer, since each polynomial vanishes at zero. Negative exponents are allowed. The entire computation is therefore realized by a finite braid. It belongs to \(\Gamma_{d_*}\) and has column (2) because every correction acts trivially at the cubic root. Every \(L\)th root gives agreement through degree \(s-1\). Since the local change from \(z\) to \(t-\alpha\) has invertible linear coefficient, these are ordinary multiplicities as well. The monic polynomial \((t^L-1)^s\) divides the difference integrally after clearing a Laurent monomial, by ordinary division. The prescribed degree-\(s\) coefficient at \(-1\) gives the nonvanishing in (1).
+
+\textbf{Topology and finite type.} The oriented closure is a knot of bridge number at most three, with determinant one and nontrivial Jones polynomial. A two-bridge knot with determinant one is trivial. Indeed the determinant is the absolute numerator of the reduced fraction, as follows by taking the double branched cover of the rational tangles and intersecting the two meridians. Numerator one gives the unknot by \href{https://arxiv.org/pdf/math/0212011v2\#page=3}{Schubert's classification in Kauffman and Lambropoulou, Theorem 2}. Thus the bridge number is three. A composite would have two nontrivial two-bridge factors by \href{https://arxiv.org/pdf/math/0111032v1\#page=4}{Schubert's bridge sum formula in Schultens, Theorem 1}, impossible by multiplication of determinants.
+
+In the integral pure braid group ring the difference of an element of \(\Gamma_{d_*}\) from one belongs to the \(d_*\)th power of the augmentation ideal. Indeed the assertion for commutators follows from \(ab-ba=(a-1)(b-1)-(b-1)(a-1)\). A pure braid can be undone by crossing changes followed by isotopy, by using the standard pair generators. Thus a product of \(d_*\) such differences expands by telescoping into alternating sums at \(d_*\) separate crossings without changing the closure connectivity. Finite-type invariants of lower degree vanish on these sums. This proves the last assertion.
+
+\Needspace{90pt}\subsection{11. Implication for a proof strategy}\label{jet-escape-implication-for-a-proof-strategy}
+
+The geometric obstruction is exhibited by the single open state in (2), where \(m\) varies with the desired precision. The passage to larger \(m\) is essential for the denominator argument. We have not shown that one fixed state admits every correction. Nor does this prove that a knot with the \textbf{whole} unit polynomial can fail incidence. It shows that local information at roots must be combined with a global argument, such as a bound relating the needed precision to the diagram. Matching even the entire first derivative at the critical point loses the geometric condition in the stated presentation.
+
+\Needspace{58pt}\textbf{Proof boundaries.} This is an internal argument. It uses the strict dual bound of the preceding section. The braid construction and the lifting argument were checked in parts by separate AI calculations. The two Lean modules cover the separation inequalities and the parameter arithmetic. The companion certificate uses divided five-state matrices for the transvection example, the balancing coefficient and the negative-sign identity. The realization of all Taylor corrections, the geometry of allowed motions and the external inputs remain paper arguments.

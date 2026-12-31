@@ -1,0 +1,93 @@
+\papersection{Recovering the annular bracket from one ordinary polynomial}{Recovering the annular bracket from one ordinary polynomial}{power-recovery}
+How can one closing value determine a different closing value? Even a core and a curve of slope \((3,1)\) around that core both close to unknots, although they have different winding. Here is a hypothesis under which one ordinary Jones polynomial determines the entire annular bracket. The requirement is on the repetition relative to the number of strands crossing a cut. The repeated piece can have arbitrarily many crossings.
+
+\Needspace{90pt}\subsection{1. Statement}\label{power-recovery-statement}
+
+Use \(t=A^{-4}\), \(d=-A^2-A^{-2}\) and the absolute bracket, so an ordinary zero-framed knot evaluates to \(dV_K\). In an annulus write \(Z\) for an essential circle. Let \(X\) be a square tangle with \(m\) marked points at either end of a rectangle. We allow cups, caps and linear combinations over \(\mathbb C(A)\). Write \(P_q(X;Z)\) for the bracket of its annular closure after stacking \(q\) copies. For an oriented annular diagram cut across a meridian disk include the scalar \((-A^3)^{-w}\) in \(X\), where \(w\) is the writhe before lifting. Each crossing occurs once per copy with the same sign. Then \(P_q\) is the writhe-corrected polynomial of the full inverse image under the angular \(q\)-fold cover. It is the polynomial \textbf{upstairs}.
+
+For two cuts of sizes \(m,m'\) set \[
+ M=\max(m,m'),\qquad R=\binom{m}{\lfloor m/2\rfloor}+
+                       \binom{m'}{\lfloor m'/2\rfloor},\qquad N=R(R-1).
+\] For positive integral \(q\) use the sufficient bound \[
+ q>T(R,b):=R(R-2)+(R-1)(R-2)N(N-1)+(R-1)bN,\qquad b=4M.       \tag{1}
+\] The bound is large. Its point is uniformity in the two tangles, including their coefficient degrees.
+
+\textbf{Proposed recovery theorem.} For this range of \(q\), \[
+ P_q(X;d)=P_q(Y;d)\quad\Longrightarrow\quad P_q(X;Z)=P_q(Y;Z). \tag{2}
+\] In particular, for diagrams the conclusion holds in the integral annular skein. No prime or prime-power restriction is needed.
+
+\textbf{Consequence for a single knot.} Let \(K_q\) be a connected lift of a knot pattern. Use \(m'=1\) in (1). If \(V_{K_q}(t)=F(t)^q\) with \(F\) Laurent and \(F(1)=1\), then \[
+ P_q(X;Z)=F(A^{-4})^q Z,\qquad
+ V_{K_q^{(n)}(C)}(t)=F(t)^q V_C(t)                             \tag{3}
+\] for every companion knot \(C\) and every integer framing \(n\). The satellite pattern is the lifted knot with its lifted axis. Take \(Y\) to be the straight strand multiplied by \(F(A^{-4})\). In particular a Jones-trivial lift has winding one in absolute value and all its meridian twists have Jones polynomial one. Subsection 5 gives a further restriction on the \textbf{unpowered} cut.
+
+In \hyperref[note-cyclic-fold]{recovery modulo a prime (\S\ref*{note-cyclic-fold})} the recovered polynomial is downstairs and the allowed width is much larger. Compare \href{https://msp.org/pjm/1988/131-2/pjm-v131-n2-p09-s.pdf\#page=2}{Murasugi, Theorems 1 and 2} for periodic congruences. We use the method of \href{https://doi.org/10.1017/S0305004100066184}{Brownawell and Masser}, as in the \hyperref[note-multiplicity-cost]{multiplicity bound (\S\ref*{note-multiplicity-cost})}. Here we must eliminate all dependence on the branch points and coefficient size of the input matrices. We do this by measuring ramification using the same ratios that appear in a minimal relation. Priority is unassessed.
+
+\Needspace{90pt}\subsection{2. The two traces}\label{power-recovery-the-two-traces}
+
+Let \(S_0=1\), \(S_1=Z\) and \(S_{j+1}=ZS_j-S_{j-1}\). At width \(m\) take the space of planar matchings from \(j\) to \(m\) modulo those with fewer than \(j\) through strings. Composition at the \(m\) end gives a matrix \(M_j(X)\). The dimension is zero unless \(0\le j\le m\) and \(m-j\) is even. Otherwise it is \[
+ n_{m,j}=\binom m{(m-j)/2}-\binom m{(m-j)/2-1}.
+\] Indeed the exposed endpoints and the matched pairs give nonnegative walks ending at \(j\). Read an opening or exposed point as an up step and a closing point as a down step. Matching a down step to the last unmatched up step inverts the encoding. Reflect the part through the first visit to \(-1\) to count the excluded walks. Summing telescopes to the binomial coefficient in \(R\).
+
+For all \(q\ge1\), \[
+ P_q(X;Z)=\sum_j S_j(Z)\operatorname{tr}(M_j(X)^q).             \tag{4}
+\] It suffices to treat the linear closure operation on one planar basis diagram. For the identity the formula \(Z^m=\sum_j n_{m,j}S_j(Z)\) follows from the walk recurrence with \(S_{-1}=0\). Any other matching factors through a smaller width, say as \(BC\). The annular closures of \(BC\) and \(CB\) agree by moving the cut. The individual traces agree because rectangular composition acts on the displayed quotient spaces and \(\operatorname{tr}(UV)=\operatorname{tr}(VU)\), also for rectangular matrices. Remove contractible loops at cost \(d\) and induct on width, starting at zero. Apply the result to \(X^q\).
+
+Thus a difference of two ordinary closures, multiplied by \(A^{2M}\), is a signed sum of at most \(R\) terms \[
+                    W_j(A) f^q,\qquad W_j=A^{2M}S_j(d).         \tag{5}
+\] The \(f\) are nonzero eigenvalues, repeated with algebraic multiplicity. Triangularization suffices. They lie in a Galois-stable set of at most \(R\) functions over \(\mathbb C(A)\). The weights are polynomials of degrees \(2M+2j\le b\) with distinct degrees, hence independent over \(\mathbb C\).
+
+\Needspace{90pt}\subsection{3. Paying for ramification with the ratios}\label{power-recovery-paying-for-ramification-with-the-ratios}
+
+We prove a general separation lemma. In (5) the list of at most \(R\) nonzero bases may be any such list, allowing repetitions and contained in a Galois-stable set of size at most \(R\). The weights may be any nonzero polynomials of degree at most \(b\). If (1) holds, every minimal constant-linear dependence among the terms uses bases proportional over \(\mathbb C\). Minimal means that no proper subset of the chosen indexed terms is dependent.
+
+Suppose a minimal relation has \(r\) terms, \(2\le r\le R\). Divide by the first base to the power \(q\) and put \(g_i=f_i/f_1\). Thus \(g_1=1\). Suppose one ratio is nonconstant. Adjoin to \(\mathbb C(A)\) all conjugates of all the \(g_i\) and write \(C\) for the smooth complete connected complex curve of this field, \(g\) for its genus and \(d_C\) for the degree of \(A\) on it. Put \[
+ m_P=\min_i\operatorname{ord}_P(g_i),\qquad H=-\sum_P m_P,\qquad
+ a_{iP}=\operatorname{ord}_P(g_i)-m_P.
+\] Here \(m_P\le0\), \(H>0\), and \(\sum_P a_{iP}=H\) for each \(i\). Each ratio has pole degree at most \(H\). This also holds for every conjugate since the cover is Galois. The set of distinct nonconstant conjugates has size at most \(N\), since each is an ordered ratio of distinct original bases or their conjugates.
+
+We will use the following bounds on the curve. \[
+ d_C\le NH,\qquad 2g-2\le -2d_C+2N(N-1)H.                    \tag{6}
+\] For the first, any nonconstant ratio \(u\) has degree at most \(N\) over \(\mathbb C(A)\), and the extension degree above \(\mathbb C(A,u)\) is at most the degree above \(\mathbb C(u)\), the pole degree of \(u\).
+
+For the second, two distinct functions in the conjugate set have at most \(2H\) coincidences as maps to the projective line, counted with multiplicity. Indeed take the divisor of their difference and add both pole divisors. At a common pole this gives exactly the vanishing order of the difference of the reciprocals.
+
+At a ramified point \(P\) of \(A\) with index \(e\), the cyclic stabilizer of order \(e\) acts faithfully on the set because it generates the field over \(\mathbb C(A)\). Here one can take the base coordinate locally to be \(z^e\) in a parameter \(z\) at \(P\). The \(e\) sheets coming together are permuted by the stabilizer, which acts by rotations. Choose a moving orbit of functions, of length \(l\ge2\). The members have the same value at \(P\) and their expansions, after taking reciprocals for a pole, use only powers of \(z^{e/l}\) by invariance under the subgroup of order \(e/l\). Just the pairs in this orbit therefore contribute at least \[
+                         \binom l2\,e/l\ \ge\ (e-1)/2
+\] to coincidence multiplicity. Summing over \(P\) and using \href{https://stacks.math.columbia.edu/tag/0C1B}{Riemann-Hurwitz in characteristic zero} proves (6). Merely counting branch points without their multiplicities would not give this estimate.
+
+\Needspace{90pt}\subsection{4. Separation and recovery}\label{power-recovery-separation-and-recovery}
+
+Take the Wronskian of any \(r-1\) of the functions \(W_{j_i}g_i^q\) in a local parameter, using derivative orders \(0\) through \(r-2\). All choices are nonzero and proportional by constants. Proportionality follows by substitution of the minimal relation. For nonvanishing, choose a basis of the span with distinct orders by successive elimination of leading coefficients. The leading determinant of falling factorials of those orders is a nonzero Vandermonde. The chain rule acts by a triangular matrix, so with \(D=\binom{r-1}{2}\) the Wronskian times \((dz)^D\) defines a meromorphic differential of degree \(D(2g-2)\).
+
+At each \(P\) omit an index realizing \(m_P\). Set \(b_P=b\max(0,-\operatorname{ord}_P A)\). Remove the common factor \(z^{q m_P-b_P}\) from the retained functions. This removes its \((r-1)\)st power from the determinant by the triangular product rule. The resulting functions are regular of orders at least \(q a_{iP}\). Each entry in such a column has order at least \((q-r+2)a_{iP}\). For zero excess use regularity, and for positive excess differentiation costs at most \(r-2\). The omitted excess is zero. Sum over the curve to obtain \[
+\begin{aligned}
+ D(2g-2)&\ge -(r-1)qH-(r-1)b d_C + (q-r+2)rH\\
+        &= (q-r(r-2))H-(r-1)b d_C.
+\end{aligned}                                                    \tag{7}
+\] Inserting (6), discarding the negative genus contribution \(-2Dd_C\) and dividing by \(H\) contradicts (1). This proves the separation lemma, including the case \(r=2\) with \(D=0\).
+
+For a minimal relation, remove the common base to the power \(q\). What remains is a constant-linear relation on the weights. For (5), collecting by \(j\) gives zero separately at every \(j\). The same is true for any relation. Indeed, subtract a multiple of a minimally supported relation on its support to eliminate one coefficient, then induct. Thus for each \(j\) the power traces of the two matrices agree. Formula (4) proves (2). This is uniqueness of the output on the stated domain. No efficient inversion algorithm is claimed.
+
+\Needspace{90pt}\subsection{5. From the lift back to one copy}\label{power-recovery-from-the-lift-back-to-one-copy}
+
+Inserting the annulus along a framed companion takes an equality of annular skeins to an equality of framed brackets. From \(P_q=F^q Z\) we thus get the second equality in (3) up to a possible residual factor \((-A^3)^l\) after correcting the framings. Normalized knot polynomials have value one and first derivative zero at \(A=1\). Indeed the value at one is unchanged by crossing changes, and in the differentiated Jones skein relation at \(t=1\) the smoothing has value \(-2\), so the first derivatives too are unchanged. Compare with the unknot. Applying this to \(V_{K_q}=F^q\) gives \(F'(1)=0\). Thus the residual factor must have value one and derivative zero at \(A=1\), forcing \(l=0\). This proves the satellite assertion for every framing.
+
+To read winding, specialize \(A=-1\) and substitute \(Z=-(u+u^{-1})\). Each component of signed winding \(a\) then contributes \(-(u^a+u^{-a})\) multiplicatively. This holds for crossingless diagrams and respects the two smoothings with coefficients \(-1,-1\), since \[
+ (u^a+u^{-a})(u^b+u^{-b})=(u^{a+b}+u^{-a-b})+(u^{a-b}+u^{b-a}).
+\] For a self-crossing use the same identity with the two split arcs and solve for the original component. The writhe factor is one. Consequently (3) forces absolute winding one upstairs and downstairs. Indeed the connected lift maps to the original knot with degree \(q\), while angular winding in the ambient torus also multiplies by \(q\) under projection. The full lift at every positive degree \(s\) is now connected by monodromy, and has that same absolute winding.
+
+\textbf{An eigenvalue of one copy.} For every \(s\ge1\), the specialization of \(P_s\) at \(A=-1\) is therefore \(Z\), since substitution in the preceding paragraph is injective on polynomials in \(Z\). By (4), the one-through traces there are all one and every other positive power trace is zero. The matrices are regular there in the matching bases. Newton identities give exactly one nonzero eigenvalue in all the specialized blocks together, a simple \(1\) in the one-through block.
+
+For the generic matrices, use the proportionality conclusion of subsection 4 on the relation with the added term \(-W_1 F^q\). Take a minimally dependent subset containing this term, obtained by writing it in a basis of the other terms and retaining its support. Independence of the weights forces all terms in that minimal relation to have label \(1\). In particular some eigenvalue of \(M_1(X)\) is \(cF\) with \(c\in\mathbb C^*\). Substitution into the characteristic polynomial at \(A=-1\) gives \(c=1\). In the rational function field this proves \[
+          \det(FI-M_1(X))=0,\qquad
+          \partial_x\det(xI-M_1(X))\big|_{x=F}\ne0.               \tag{8}
+\] Simplicity follows from simplicity at \(-1\). In particular for a Jones-trivial lift the original tangle has an exact fixed line in this block. The argument gives no individual matching spanning it.
+
+\Needspace{90pt}\subsection{6. How far the conclusion goes}\label{power-recovery-how-far-the-conclusion-goes}
+
+For \(m>1\) the top block has size one. Its scalar must vanish by (2) and (4), hence a closed braid with this cut size cannot meet (3). For \(m=3\) the remaining block has size two. By (8) one eigenvalue is \(F\), and the trace of the \(q\)th power forces the other eigenvalue to vanish. Thus the \textbf{open} skein satisfies \[
+                         X^2=F X.
+\] Indeed Cayley-Hamilton gives the relation in the two-dimensional representation. The two blocks together are faithful. The top block reads the identity coefficient, and the four turnbacks act by the four matrix units multiplied on the right by the cup pairing matrix with diagonal \(d\) and off-diagonal \(1\), invertible over the field. Consequently all lifts have annular polynomial \(F^s Z\) at degree \(s\). For \(F=1\) the cut is an idempotent. The \hyperref[note-bigelow-pattern]{pattern of wrapping three (\S\ref*{note-bigelow-pattern})} has vanishing top scalar but nonzero determinant in the remaining block, so already fails this stronger test.
+
+In larger blocks the equality of one power trace alone leaves cancellation within a proportionality class. For instance the two formal eigenvalues \(f,-f\) disappear together for every odd power. This example is linear algebra only. We cannot conclude that all powers have the same closure behavior. Nor do we infer geometric wrapping one from annular degree one. The theorem supplies new closing values from a single ordinary value under a repetition hypothesis. There is no argument here making an arbitrary Jones-trivial knot admit such a cut with a geometrically useful axis.

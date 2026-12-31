@@ -1,0 +1,83 @@
+\papersection{Recovering every color from tree derivatives}{Recovering every color from tree derivatives}{color-transport}
+We give a binary description of the operator \(U\) in \hyperref[note-image-reduction]{§371 (\S\ref*{note-image-reduction})} by \textbf{differentiating rational functions}. The derivatives also recover, separately, each color word of the proof there. The answer depends on the polynomial lattices inside the rational spaces. Differentiating the entries of a matrix after specialization would destroy the information.
+
+This gives a direct comparison with the tree differential of \hyperref[note-tree-lattices]{§346 (\S\ref*{note-tree-lattices})}, without using a smoothing, group action on a singular curve or an identification of a geometric perturbation. We use the reduced algebra and signs of §371 in characteristic two. The tree model uses the twisted theory and weight motion cited in §346. We do not claim priority.
+
+\Needspace{90pt}\subsection{1. Two tests on the same lattice}\label{color-transport-two-tests-on-the-same-lattice}
+
+Keep any crossing order in §346. Write \(R=\mathbb F_2[z_j:j\in E]\), \(L=\bigoplus_d\mathcal L_d\) for the free lattice there and \(M=L/(z)L\) for its special fiber. Write \(D_z\) for its exchange differential, \(D\) for the reduction. Put \[
+  Q=\sum_{j\in E} z_j^2\partial_{z_j},\qquad
+  Q_b=Q+\lambda_b,\qquad \lambda_b=\sum_j b_jz_j,\qquad b\in\mathbb F_2^E.
+\] Act on rational functions in the tree coordinates, where a tree basis vector is held fixed. These are additive operators. On \(L\) they increase \(i,a\) by one and preserve \(d\). They square to zero. Indeed \(Q^2\) is a derivation killing the coordinates and \(Q(\lambda_b)=\lambda_b^2\). All the linear forms in §346 are of this type, so \(Q\) preserves the local sum, regularity and simple pole conditions. For instance \(Q(1/\lambda)=1\) for any nonzero such form. In the pole test use \(\lambda Q(f)=Q(\lambda f)+\lambda^2 f\). Both terms make sense modulo the row prime. The derivative of each exchange weight vanishes since the two reciprocals both contribute one. Thus \[
+                         [Q_b,D_z]=0.                                 \tag{1}
+\] The commutators in this section use characteristic two.
+
+\textbf{Proposed comparison.}
+
+\begin{itemize}
+\tightlist
+\item
+  Every \(Q_b\) induces \textbf{the same} operator on \(M\). Under the ordinary identification in §346 it is \(U\), induced on level homology by the coefficient of \(h\) in reduced Bar-Natan theory.
+\item
+  Before reduction, \(H(L,Q_b)\) with the induced \(D_z\) is the first page, with its first differential, of the \(d\) filtration on the \textbf{single} Bar-Natan color word having unequal strand colors precisely at \(b_j=1\). If this word does not exist, the result is zero. The first page uses the homology of the differential preserving \(d\).
+\item
+  Reduction at \(z=0\) gives an isomorphism of complexes \[
+       \bigoplus_b (H(L,Q_b),D_z)\longrightarrow (H(M,U),D).             \tag{2}
+  \] On the right the decomposition is by color words, even if no colors are used in constructing \(L\). In particular the left side has homology one at \(b=\mathbf1\) and zero at all other \(b\).
+\end{itemize}
+
+In a color word each arc between crossings has a bit, zero at the marked segment. Across a crossing the two strands of the \textbf{smoothing} each have constant color. Unequal colors force the smoothing and mean a change of bit along both strands of the original knot. Equal colors leave a free choice of smoothing. Given \(b\), propagate along the knot, changing at exactly the prescribed crossings. This determines the word since every crossing is passed twice. Check at the crossings with \(b_j=0\) that the two strands really do have equal colors. At \(b_j=1\) exactly one smoothing is possible. This explains the uniqueness and the existence condition.
+
+\Needspace{90pt}\subsection{2. A polynomial differential remembering the coloring}\label{color-transport-a-polynomial-differential-remembering-the-coloring}
+
+Over \(R[h]\) on the smoothing cube use the reduced algebra of §371. At crossing \(j\) put \(x_j(h)\) equal to multiplication by the sum of the two dots on the smoothed strands there. A dot on the marked circle acts as zero. This is the ordinary \(x_j\) of \hyperref[note-tree-transport]{§337 (3) (\S\ref*{note-tree-transport})} at \(h=0\), by the difference-of-colors description of the dual space. Let \(\partial_h\) be the Bar-Natan differential, with the subscript denoting the parameter, not differentiation. On the cube with polynomial coefficients define the additive operator \[
+      \mathcal D_{h,b}=\partial_h+\ell_h+h Q_b,\qquad
+                        \ell_h=\sum_j z_jx_j(h).                    \tag{3}
+\] Here \(Q_b\) acts on coefficients, leaving \(h\) fixed. We have \(x_j(h)^2=h x_j(h)\). The dots commute with each other and with the arrows. For the latter assertion, move a dot at a fixed arm through a saddle by the Frobenius relation. At \(j\) itself the sum of dots is zero after merging and kills the split image. Thus \[
+           \ell_h^2=h\sum_j z_j^2 x_j(h)=h[Q_b,\ell_h].
+\] Consequently (3) squares to zero. It is linear over \(\mathbb F_2[h]\) and has degree \((1,0)\) after including all variables. Use ordinary squarefree monomials on unmarked circles as basis, in which both \(\partial_h\) and each dot are linear in \(h\).
+
+First calculate at \(h=1\) in idempotents. On a color word \(f\) the operator is precisely its Boolean differential plus \(Q_{b+f}\) on coefficients. In one variable the differential \(z^2\partial_z+\epsilon z\) has the rule \[
+                         z^j\longmapsto(j+\epsilon)z^{j+1}.
+\] For \(\epsilon=0\) all positive powers are paired off starting at odd powers. For \(\epsilon=1\) all powers are paired off starting at even powers. Tensoring over the variables gives zero homology unless \(b=f\), when it gives a single constant. These contractions are over the field, preserve level, and commute with all color arrows. The projection onto the surviving constant is reduction at zero. Hence the level first page with its next map is exactly the indicated \(b\) part. Summing the maps obtained by setting \(z=0\) identifies their sum with the whole first page of ordinary parameter-one theory.
+
+There is a useful global check on the selection. Put \(H_j\) equal to the reverse arrow at a free crossing on a fixed word, zero on the other state of that crossing. With \(p\) the full Boolean differential plus \(Q\), we have \([p,H_j]=1\) and \([p,z_j]=z_j^2\). Direct multiplication gives \[
+                 p(1+z_jH_j)=(1+z_jH_j)(p+z_j).
+\] The factor is its own inverse. It can mix levels, so this identity alone cannot perform the level calculation above.
+
+\Needspace{90pt}\subsection{3. Transfer and differentiation}\label{color-transport-transfer-and-differentiation}
+
+Now calculate (3) on the tree lattice. First keep the level-preserving part at \(h=0\), including \(\ell_0\). By §346 it has the free level homology \(L\). Its homogeneous contractions can be taken over \(R\). Indeed start with the splitting prior to the dots and use the height-lowering finite transfer of §346. These splittings reduce at \(z=0\) to the ordinary ones.
+
+For the second transfer work over \(\mathbb F_2[h]\). In the part left to transfer, each term increases the level or carries at least one \(h\). The degree \(\delta=a-i\) before counting \(h\) is bounded, even on polynomials, because \(z\) has degrees \((1,1)\). Each homotopy increases \(\delta\) by one. A perturbation followed by such a homotopy increases \(\delta\) by its \(h\) exponent, while never decreasing the level. Thus the substitution terminates. Between the level homologies we still have \(\delta=\delta_0-d\), so the sum of the \(h\) exponent and the level jump must be one by the argument of §371 (4). Only single insertions survive. The horizontal insertion gives \(D_z\). The other insertion is \(h\) times the action on level homology of \[
+   Q_b + [h^1]\,(\partial_h^{\rm same}+\ell_h),                       \tag{4}
+\] where the superscript keeps the arrows at the same level.
+
+We claim (4) acts as \(Q_b\) itself in rational tree coordinates. It suffices to work over the fraction field, extending the derivative by the quotient rule. Indeed the action on \(L\) has the Leibniz term \(Q(r)\) on a coefficient \(r\), and \(L\) embeds in its rational space. Clear a representing cycle below the common tree height in this level, as in §346. The operator (4) takes cycles to cycles by the coefficient of \(h\) in the square-zero equation at fixed level. It does not decrease the underlying cube height. Its saddle part raises that height, and the dot part is zero on a tree since the only circle is marked. Reading the tree terms of the result therefore applies just \(Q_b\) to the rational entries. This proves the claim, and we have obtained the polynomial model \[
+                              D_z+hQ_b.                             \tag{5}
+\] The same transfers commute with reduction at \(z=0\), since the variable ideal is preserved, including under \(Q\). There (3) is the ordinary reduced polynomial complex. The induced map in (4) consequently specializes to \(U\) with the chosen crossing order. The computation of §2 at \(h=1\), compared with (5) at the same parameter, gives (2).
+
+For any order the last homology assertion in §1 follows by a short contraction. On a word with a free crossing the reverse arrow at that crossing contracts the full Boolean cube. It decreases \(d\) by at most one, by §346 (4). For a representative \(x\) in levels at least \(d\) whose boundary is in levels at least \(d+2\), we have \[
+            x=\partial H_j x+H_j\partial x,\qquad
+   H_jx\text{ in levels }\ge d-1,\quad H_j\partial x\text{ in levels }\ge d+1.
+\] This kills its class on the second page. Indeed \(H_jx\) has boundary in levels at least \(d\) and supplies the incoming first differential modulo boundaries within the level. The word with no free crossing is exactly the oriented one of §371. This also proves the order-independent version of the collapse there. With \(d_o\) always taken in the chosen order, the image formulas of that section follow over the binary field for all orders by the same quotient argument.
+
+\Needspace{90pt}\subsection{4. Reading the individual colors at first order}\label{color-transport-reading-the-individual-colors-at-first-order}
+
+Choose a polynomial frame of \(L\). In this frame write the operation \(Q\) on \(L\) as coefficient differentiation plus a matrix \[
+             U+\sum_j z_j P_j + \text{terms in }(z)^2.               \tag{6}
+\] The distinction between coefficient differentiation and differentiation in tree coordinates is essential. The \(P_j\) act on \(H(M,U)\) as commuting idempotents. Their simultaneous eigenspace of character \(b\) is exactly the \(b\) summand in (2), and the induced \(D\) respects it.
+
+Indeed the linear term of \(Q^2=0\) gives \([P_j,U]=0\). Lift a representative of a summand using (2) to a \(Q_b\) cycle with expansion \(x+\sum_j z_j y_j+\cdots\). Its equation in degrees zero and one is \[
+                           Ux=0,\qquad P_j x+b_j x=U y_j.
+\] These representatives span, proving all the assertions and independence from the frame. In particular the first jet carries much more information than the dimension of \(H(M,U)\). It labels every nonzero color contribution. The proof of (2) uses all polynomial degrees to obtain this result at first order.
+
+\Needspace{90pt}\subsection{5. The exchange operator}\label{color-transport-the-exchange-operator}
+
+There is also a useful calculation entirely at \(z=0\). Split \(D=d_c+d_f\) according to the bond and circuit reciprocals. In the linear polynomial coordinates of §346, choose a basis of cut forms and a basis of flow forms. Split \(Q\) as the sum of the two corresponding square-coefficient derivatives. This works since binary linear changes commute with coordinatewise squaring. Each part preserves the lattice by the row tests of §1, since it differentiates a denominator to its square or to zero. Denote their reductions by \(U_c,U_f\). Then \(U=U_c+U_f\), and \[
+       [d_c,U_c]=[d_f,U_f]=E,\qquad [d_c,U_f]=[d_f,U_c]=0 .           \tag{7}
+\] Here \(E\) is the reduction on the lattice of the rational matrix with entry one on every forward exchange and zero elsewhere. These formulas hold before reduction as well. They follow by differentiating reciprocals. The parts of \(D\) are commuting differentials by §346, and those of \(U\) are commuting differentials by their construction. Thus \[
+           (s d_c+t d_f+p U_c+q U_f)^2=(sp+tq)E.                    \tag{8}
+\] Over the quadric \(sp+tq=0\) this gives a family of differentials. Moreover \(E\) acts trivially on the homology of the \textbf{image} of \(U\) with differential \(D\). Indeed \(U_c\) preserves this image and is a nullhomotopy there for \(E=[D,U_c]\). These are statements about the same \(U\) used for ordinary detection in §371.
+
+\textbf{Limit and checks.} The operators in (6) are identified on vertical homology. Their commutation with \(D\) there does not assert commutation on the underlying space or on the homology of the image. This distinction leaves the cancellation problem open. ColorTransport.lean verifies the additive square and switching identities, parts of (7)--(8), transfer degrees, tree-height inequality and the one-variable pairing indices. The lattice comparison, color recovery and geometric interpretations are paper arguments. Internal checks only.

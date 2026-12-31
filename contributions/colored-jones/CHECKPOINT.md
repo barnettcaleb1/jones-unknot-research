@@ -176,6 +176,18 @@ At arbitrary width, §331.6 counts the plane cancellations crossing each quantum
 
 [§370](sections/tree-series.tex) gives exchange coefficients as divisor sums. It detects the orders at which entries can change after all possible rescalings on a forest.
 
-**Next decision.** Can one control cancellations by transporting more than the total quantum grading through the two degenerations? These arguments have not been reviewed externally.
+## What the ordinary equality would have to force
+
+[§371](sections/image-reduction.tex) gives a single comparison to attack. On a diagram with the correction index set to zero, Jones one forces balanced parities in each image complex. Exactness there is equivalent to unknot detection on the knot.
+
+## The extra information in the first derivatives
+
+[§372](sections/color-transport.tex) identifies the vertical image using the same rational tree system as the ordinary differential. Its first derivatives separate the color contributions on vertical homology. A split into cut and flow operations has a common exchange operator.
+
+## Where the additional colors disappear
+
+[§373](sections/color-splitting.tex) shows that the pair of polynomial operations in §372 admits a strict simultaneous normal form. The color labels other than the orientation split onto removable pairs. The formal example in §335.7 still survives the resulting abstract conditions.
+
+**Next decision.** Which constraints require the actual rational embedding of the tree lattice, or the separation into bond and circuit parts, beyond this normal form? These arguments have not been reviewed externally.
 
 [Past decisions and their stopping conditions](CHECKPOINT-HISTORY.md) · [Review guide](REVIEW.md) · [Corrections](CORRECTIONS.md)

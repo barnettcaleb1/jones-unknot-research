@@ -1,0 +1,90 @@
+\papersection{A single image for Jones cancellation}{A single image for Jones cancellation}{image-reduction}
+We give a reduction of the original detection problem which uses just the reduced Khovanov and Bar-Natan cubes. It does not require the elliptic family or a comparison with Floer theory. Two operators on the same tree space play different roles. Take the image of the one that stays at the same boundary dimension, and give that image the differential that raises boundary dimension. The Euler characteristics of this smaller complex record all the Jones coefficients. Its homology measures all the Bar-Natan lengths, including a correction interval which we can remove from the detection problem.
+
+\Needspace{90pt}\subsection{1. The proposed criterion}\label{image-reduction-the-proposed-criterion}
+
+Use the boundary dimension \(d\) of \hyperref[note-boundary-complex]{§344 (\S\ref*{note-boundary-complex})}. For a black band set \(P\sqcup Q\) with \(P\subset F\), \(Q\subset G\) it is \[
+                  d=\dim([F]\cap[Q]).
+\] Brackets here mean binary spans of incidence columns. Write \(i\) for height, \(a\) for half quantum index and \(\delta_0=a_*-i_*\) as in that section. Take ordinary reduced Khovanov homology separately on each level, using only the arrows within the level. Denote their sum by \(M\). It has one dimension per spanning tree in the counting sense of §344. Every summand satisfies \(a-i=\delta_0-d\).
+
+Use integral reduced Bar-Natan theory with the marked dot set to zero. Write \(D\) for the map on \(M\) induced by the ordinary arrows raising \(d\), and \(U\) for the map induced by the coefficient of the Bar-Natan parameter within the levels. This \(U\) is a square-zero linear operator. It is unrelated to the parameter of §369. Take \[
+       I_a^i=U(M^{i-1,a-1})\subset M^{i,a},\qquad
+                  I_a=(I_a^\bullet,D).
+\] Let \(d_o\) be the dimension \(d\) on the oriented smoothing and put \(c=\delta_0-d_o\). This integer can depend on the diagram. For coefficients in a field let \(\rho\) be the largest half quantum filtration index representing the reduced Bar-Natan line at parameter one. Denote by \(m_{a,i}\) the dimension of the torsion submodule of polynomial reduced Bar-Natan homology at \((i,a)\).
+
+\textbf{Proposed image theorem.} The construction of \(I_a\) works over the integers and commutes with passage to a field. For every knot diagram and over every field, \[
+ \begin{aligned}
+    \dim H^i(I_a) &= m_{a,i}+[i=0,\ c<a\le\rho]+[i=1,\ \rho<a\le c],\\
+          \chi(I_a)&=\sum_{j\ge a}[t^j]V_K(t)-[a\le c].
+ \end{aligned}                                                       \tag{1}
+\] The bracketed conditions are indicators. In particular if the finite Bar-Natan pairs have total length \(L\) then \[
+                 \sum_a\dim H(I_a)=L+|\rho-c|.                       \tag{2}
+\] We can arrange \(c=0\) without changing the represented knot. On any such diagram, over any field, the two exact tests are \[
+ \begin{aligned}
+    V_K(t)=1&\quad\Longleftrightarrow\quad
+                         \chi(I_a)=0\ \text{for every }a,\\
+    K\ \text{is trivial}&\quad\Longleftrightarrow\quad
+                            H(I_a)=0\ \text{for every }a.
+ \end{aligned}                                                       \tag{3}
+\] Thus the issue is whether ordinary exactness follows from zero Euler characteristic on this specific system of images. Each \(I_a\) is constructed before computing Khovanov homology across levels. Together their total \textbf{chain} dimension is at most \((\dim M-1)/2\).
+
+\Needspace{90pt}\subsection{2. Two commuting directions up to sign}\label{image-reduction-two-commuting-directions-up-to-sign}
+
+Use the algebra \(\mathbb Z[h,X]/(X^2-hX)\), reduced at \(X=0\), with parameter of half quantum degree \(-1\). This is the sign choice \(G=-h\) in \href{https://arxiv.org/pdf/2401.08480v1\#page=7}{Lewark, §4, p.~7}. In a homogeneous free basis the parameter terms raise \(a\) by their exponent before counting the parameter. The differential raises \(i\) by one. Forward arrows preserve or raise \(d\) by one. Split off the ordinary within-level differential and contract to \(M\) as in §344. The integral contractions exist by freeness of the level homology. Choose them at fixed \(a,d\).
+
+Transfer the remaining arrows through this contraction. Each occurrence either raises \(a\) or raises \(d\) or both, so the transferred series terminates. To recall the algebra, for inclusion \(j\), projection \(p\), contracting homotopy \(H\) with \(1-jp=\partial H+H\partial\), and perturbation \(b\), use \(p b(1+Hb)^{-1}j\). The same finite substitution as in §344 (6) gives a chain equivalence, using the negative sign for the nonconstant term of the inverse in the integral calculation. In any resulting term let \(k\) be the exponent of \(h\) and \(l\) the number of level increases. Then \[
+                   \Delta a=k,\quad\Delta i=1,\quad
+                   \Delta d=l,\qquad k+l=1 .
+\] The last equality follows from the single diagonal on each level. Thus only one insertion is possible. This proves that the full polynomial complex on \(M[h]\) has differential \[
+                          D+hU,\qquad D^2=U^2=DU+UD=0.                \tag{4}
+\] In particular \(I_a\) is a complex. Both the equivalence and the contracting homotopy preserve the level filtration and the half quantum filtration after setting \(h=1\). At \(h=0\) this specializes to ordinary reduced Khovanov theory. The degree constraint for (4) is related to the linear spanning-tree models in the earlier sections. Here it will be important to take homology in the \(U\) direction first.
+
+\Needspace{90pt}\subsection{3. First take the vertical homology}\label{image-reduction-first-take-the-vertical-homology}
+
+We claim that \(H(M,U)\) is free over the integers and that \[
+                    H\big(H(M,U),D\big)=\mathbb Z
+                         \quad\text{at } (i,a)=(0,c).             \tag{5}
+\] The same calculation works over any field. This is stronger than knowing the rank of the total complex. It specifies the page and the location where cancellation ends.
+
+Filter the complex at \(h=1\) by \(d\), with increasing \(d\) along the arrows. Its first page and first differential are \(H(M,U)\) and the induced \(D\). Calculate them instead on the original cube. The idempotents \(1-X,X\) give two colors. Multiplication is zero on different colors and the comultiplications are signed copies of the same color on both outputs. Indeed with counit \(\epsilon(1)=0,\epsilon(X)=1\) the two norms are \(-1,1\). Thus we have a direct sum of signed Boolean cubes. In each, the free crossings have four equal arm colors, and every other smoothing is forced. A face with nonzero arrows has anticommuting squares. Rescaling by signs from the initial vertex therefore gives the ordinary signed cube, since any two paths with the same endpoints differ by interchanging adjacent steps.
+
+There is one word with no free crossing. Indeed on passing straight through a crossing the color must change in this word, determining it uniquely on the knot starting at the marked segment. The coloring is consistent since each crossing is encountered twice. Equivalently, checkerboard coloring of the Seifert circles by nesting parity and orientation gives the two colors on an oriented smoothing, with the overall choice fixing the marked segment. To see this locally, take the two smoothed strands parallel and directed the same way. The region between them is on the left of one and the right of the other. Coloring each circle by the checkerboard color to its left makes their colors different. Thus this word gives the oriented smoothing and has height zero.
+
+A word with a free \(F\) bit is contractible already at fixed \(d\), since the latter depends only on the \(G\) bits. For a remaining word let \(S\subset G\) be the free set, \(Q_0\) the fixed selected outside edges, and vary \(Q=Q_0\cup A\) with \(A\subset S\). Take two representations of \(S\), the first modulo \([Q_0]\), the second modulo \([Q_0]+[F]\). Write \(r_1,r_2\) for their ranks on subsets. Then \[
+       d(Q)=d(Q_0)+r_1(A)-r_2(A).                                   \tag{6}
+\] This follows by writing the dimension of an intersection as a difference of ranks. This pair of representations is a matroid perspective, as in the discussion of the Las Vergnas polynomial in §344.
+
+\textbf{Cube lemma.} For any representation and its quotient, fix \(j=r_1(A)-r_2(A)\) on a Boolean cube and keep only the differential at fixed \(j\). The resulting cohomology is free and concentrated at \[
+                              |A|=r_2(S)+j.                          \tag{7}
+\] Indeed rank difference is nondecreasing, so the retained arrows define a complex. Use induction, starting with the empty ground set. A loop in the first representation or a coloop in the second gives a contractible direction, since neither changes the difference on any edge in that direction. Otherwise take an element \(e\) which is neither. In deletion the total second rank is unchanged. In contraction it decreases by \(b=r_2(\{e\})\), the prescribed difference becomes \(j-(1-b)\), and the cardinality shift is one. Thus both slices give (7). The contraction slice is a subcomplex with deletion as quotient. The long exact sequence now proves the assertion, including freeness, since an extension of free abelian groups splits.
+
+On each word the height is a fixed constant plus \(|A|\). Thus between surviving levels of this word the increase in height equals the increase in level. Only the page raising level by one can have a differential. The full cube of any nonempty free set is acyclic, so this page cancels the entire contribution of such a word. This proves (5). Since the groups on the first page are free, every \(U\) image is saturated in its target. Indeed the quotient by that image is an extension of the next image by the intervening free homology. This proves the base change assertion in (1). It also gives the asserted chain dimension bound by rank-nullity and the surviving line.
+
+\Needspace{90pt}\subsection{4. A quotient with one possible class}\label{image-reduction-a-quotient-with-one-possible-class}
+
+Work over a field. Write \(T=(M,D+U)\) and let \(F^aT\) keep indices at least \(a\). It is the degree-\(a\) part of the polynomial complex, by multiplying each term in degree \(j\ge a\) by \(h^{j-a}\). Change from \(j\) to \(j-1\) in the cutoff corresponds to multiplication by \(h\). Use the quotient \[
+                 R_a=F^aT/I_a .
+\] There is also a chain surjection \(T\to R_a\) by discarding everything below \(a\) and reducing at \(a\). This works because every arrow crossing the cut has image in \(I_a\). On the first page for the filtration by \(d\), the quotient simply keeps the \(U\) homology at all indices at least \(a\). In the bottom retained index, taking the quotient by \(I_a\) has already removed exactly the boundaries from below. The next map is still the induced \(D\), which preserves the index. By (5), \(H(R_a)\) is zero if \(a>c\), and otherwise is one-dimensional in height zero with \(H(T)\to H(R_a)\) an isomorphism. This last assertion follows by the induced identity on the unique surviving class of the finite filtrations.
+
+By \href{https://arxiv.org/pdf/2208.13612v2\#page=18}{Lewark and Zibrowius, Theorem 3.16}, the dimension of \(H^i(F^aT)\) is \(m_{a,i}+[i=0,\ a\le\rho]\). Indeed the polynomial complex is a free line in height zero and elementary pairs with arrows positive powers of \(h\), up to homotopy. Passing to \(T\) inverts these arrows at \(h=1\) and preserves the free line exactly when the cutoff permits its generator. In particular the rank of \(H^0(F^aT)\to H^0(R_a)\) is \([a\le\min(c,\rho)]\), by the factorization through \(H(T)\). The exact sequence of \(I_a\to F^aT\to R_a\) gives (1), with the kernel correction in height zero and the cokernel correction in height one. For the Euler formula sum the ordinary reduced chain contributions over all indices at least \(a\) and subtract the possible line in \(R_a\). Each elementary pair of length \(l\) gives one target class in exactly \(l\) cutoffs. Summation proves (2).
+
+In particular the sign cancellations of the polynomial can be tested with matrices on a single chain space. After any choice of separate bases, \[
+  \dim H^i(I_a)
+     =\operatorname{rank}U_{i-1,a-1}
+       -\operatorname{rank}(DU)_{i-1,a-1}
+       -\operatorname{rank}(DU)_{i-2,a-1},                            \tag{8}
+\] where subscripts give the source. Thus the Jones data see the alternating sums of the ranks of \(U\), while full exactness requires the ranks of the \textbf{composite}.
+
+\Needspace{90pt}\subsection{5. Fixing the correction interval}\label{image-reduction-fixing-the-correction-interval}
+
+The integer \(c\) adds under connected sums of diagrams with the chosen black faces joined. Indeed the black graph is a one-vertex union and the incidence representations split as a direct sum. Both \(d_o\) and the ranks in the normalization add.
+
+Take the ordinary closure of a coherently oriented two-strand braid with two positive crossings and one negative crossing. It is an unknot by removing an inverse pair and a curl. Use the checkerboard choice with three parallel black edges. The oriented smoothing has two circles and selects no black bands. In fact all three oriented smoothings are vertical and the relative black sectors repeat at each crossing. Selecting all three parallel bands would give three circles. Thus \(F\) consists of the negative crossing, \(d_o=0\), and with the notation of §344 \[
+              (f,w,h_{\rm out},v_-,i_*,a_*)=(1,1,0,1,-1,0),
+\] where \(w=\dim[F]\) and \(h_{\rm out}=r-w\). Hence \(c=1\). Mirror the diagram and change the checkerboard choice to the triangle. The oriented smoothing now selects all bands, \(F\) consists of the one positive crossing, \(d_o=1\), and the tuple is \((1,1,1,2,-1,-1)\). This gives \(c=-1\). These two additions suffice to arrange \(c=0\).
+
+Now (1) and subtraction of consecutive partial sums give the first equivalence of (3). By (2) the vanishing of all image homologies forces \(L=0\) and \(\rho=0\). At \(h=0\) the rank is therefore one. This implies the unknot by \href{https://arxiv.org/pdf/1005.4346v1\#page=2}{Kronheimer and Mrowka, Theorem 1.1 and the rank argument in the introduction}. For positive characteristic use the integral reduced complex to bound the rational rank by the field rank, and the Euler value at one for the opposite bound one. Conversely the unknot has \(L=\rho=0\), giving vanishing. This proves (3).
+
+\textbf{What remains.} At \(c=0\) every horizontal image complex of a Jones unit has equal dimensions in the two height parities. Exactness requires that the sum of the two outgoing ranks in these parities attain this common dimension. Even in the presence of (5) this is an additional demand. Formula (8) shows where to look for a restriction on the actual maps. We have no proof that equality must hold.
+
+\textbf{Verification.} ImageReduction.lean checks the transfer and matroid rank arithmetic, the first-page degree condition, the image subcomplex and kernel calculation, and numerical identities in the two exact sequences. The contraction, coloring decomposition, induction, quotient comparison and detection argument use paper proofs. Review is internal.

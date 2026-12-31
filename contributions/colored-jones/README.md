@@ -6,6 +6,12 @@ Working paper 01, 31 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## Research checkpoint
 
+[§373, A normal form and the limit of the color test](sections/color-splitting.tex). The extra color labels split onto horizontal pairs. The remaining simultaneous polynomial model has a single common color term, even when the vertical image has homology.
+
+[§372, Recovering every color from tree derivatives](sections/color-transport.tex). A derivative on the tree lattice gives the reduced Bar-Natan operation. The terms of first order identify all color summands on its homology.
+
+[§371, A single image for Jones cancellation](sections/image-reduction.tex). The full ordinary Jones equality fixes the Euler characteristics of a family of images. The homology of those images measures reduced Bar-Natan torsion with one explicit correction interval.
+
 [§370, Tree exchanges over the smoothing disk](sections/tree-series.tex). A theta quotient yields the whole smoothing series. Alternating products around cycles bound the finite lengths. A signed square-zero identity holds before binary specialization.
 
 [§369, BOS cohomology and plumbing trees](sections/plumbing-trees.tex). When the graph remaining after root deletion is a tree, the proposed comparison identifies the ungraded transverse smoothing module with completed minus Floer homology. It gives equality of the BOS and hat Floer ranks on these diagrams.
@@ -456,7 +462,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,547 declarations across 301 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,582 declarations across 304 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

@@ -188,6 +188,22 @@ At arbitrary width, §331.6 counts the plane cancellations crossing each quantum
 
 [§373](sections/color-splitting.tex) shows that the pair of polynomial operations in §372 admits a strict simultaneous normal form. The color labels other than the orientation split onto removable pairs. The formal example in §335.7 still survives the resulting abstract conditions.
 
-**Next decision.** Which constraints require the actual rational embedding of the tree lattice, or the separation into bond and circuit parts, beyond this normal form? These arguments have not been reviewed externally.
+## The geometry forced by a scalar exchange
+
+[§374](sections/fay-curve.tex) recovers a cubic directly from the local cancellation equation. A line-valued differential can exist where this scalar rule is impossible.
+
+## Infinitesimal scalar deformations
+
+[§375](sections/binary-fay.tex) proposes an exact classification over arbitrary binary rings and proves linear conjugacy on the completed tree modules. An infinitesimal symmetry of the kernel can still act on the lattice.
+
+## From kernel symmetries to all the resolutions
+
+[§376](sections/tree-symmetry.tex) identifies the exact strict stabilizer and computes the homology of a twisted action on each polynomial level. It records every smoothing once and the horizontal map disappears there.
+
+## How the smoothing labels merge
+
+[§377](sections/tree-koszul.tex) recovers all the bit maps when the labels collide, and realizes the two polynomial parameters on one tree complex.
+
+**Next decision.** Can the action of the unsquared variables convert the information from all the faces into a constraint on the ordinary image complex? These arguments have not been reviewed externally.
 
 [Past decisions and their stopping conditions](CHECKPOINT-HISTORY.md) · [Review guide](REVIEW.md) · [Corrections](CORRECTIONS.md)

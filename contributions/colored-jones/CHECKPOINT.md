@@ -204,6 +204,14 @@ At arbitrary width, §331.6 counts the plane cancellations crossing each quantum
 
 [§377](sections/tree-koszul.tex) recovers all the bit maps when the labels collide, and realizes the two polynomial parameters on one tree complex.
 
-**Next decision.** Can the action of the unsquared variables convert the information from all the faces into a constraint on the ordinary image complex? These arguments have not been reviewed externally.
+## Relating arithmetic torsion to the elliptic comparison
+
+[§378](sections/odd-derivative.tex) identifies the nodal arrow and gives a second proof for the supersingular arrow of §356. The comparison applies on the original graded columns.
+
+## Short residue classes
+
+[§379](sections/residue-width.tex) compares the kernels and cokernels of the elliptic and height differentials. Their first moments force exactness and an isomorphism of the outer groups through all odd Bocksteins in a short nonzero residue. A proposed corollary rules out a nontrivial Jones-unit knot of half-quantum span at most seven.
+
+**Next decision.** At larger span the middle columns can meet later arrows. Study those arrows in the shared polynomial family and the compatibility of the two reductions at its origin. These arguments have not been reviewed externally.
 
 [Past decisions and their stopping conditions](CHECKPOINT-HISTORY.md) · [Review guide](REVIEW.md) · [Corrections](CORRECTIONS.md)

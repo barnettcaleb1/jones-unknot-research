@@ -6,6 +6,14 @@ Base ledger commit `61201f734fa8dd89c45187aa70a977e12719ef8a`. This is a later c
 
 Read the [research checkpoint](CHECKPOINT.md) and [correction record](CORRECTIONS.md) before selecting a claim. For the shorter equivalence in the introduction, (D) follows from ordinary detection using the first formula for untwisted Whitehead doubles in [§3](sections/whitehead-transfer.tex) and the nontriviality of that satellite for a nontrivial companion. See [Hedden and Watson, Corollary 2 and proof](https://arxiv.org/pdf/0805.4423#page=5). A and D suffice without iteration. D alone leaves the relation between two and three unproved.
 
+**[§362, cohomology at the additive curve](sections/additive-curve.tex).** Check the secant lifts in subsection 2, the ordering of normalization and base change, and the use of the signs of §354. [Lean](lean/AdditiveCurve.lean) checks pole orders, the module of simple parts and grading identities. Internal checks only.
+
+**[§361, invariance of the superlevel filtration](sections/nodal-filtration.tex).** Check fiber pairs at equal cutoffs, the attainment on each base simplex, and the noncompact homotopies in subsection 4. [Lean](lean/NodalFiltration.lean) checks local changes of quadratic and linear terms, slope estimates and shifts. Internal checks only.
+
+**[§360, a moment at the node](sections/nodal-moment.tex).** Check the periodic line and the map of cellular resolutions at the node, orders into the actual point fibers, homogeneity over the transverse disk and the signs of the determinant. [Lean](lean/NodalMoment.lean) checks the integer degree, sign and moment calculations. Internal checks only.
+
+**[§359, smoothing the node](sections/nodal-smoothing.tex).** Check the chart quotient in subsection 2, the relative dual cells, the restriction rule (6), the support condition and equivariance of the augmentation. [Lean](lean/NodalSmoothing.lean) checks scalar identities and possible surviving indices. Internal checks only.
+
 **[§358, a lattice complex for the node](sections/nodal-lattice.tex).** Check the resolution of self-intersections, cellular charts in subsection 2, changes of origin in (5) and the minimum in (6). [Lean](lean/NodalLattice.lean) checks scalar identities and face conditions. Internal checks only.
 
 **[§357, nodal homology](sections/nodal-invariant.tex).** Check direct images (3)–(5) on every polygon, the changes of Tait signs, the split-label argument and the rotation exchanging colors. [Lean](lean/NodalInvariant.lean) checks normalization and algebra only. Internal checks only.

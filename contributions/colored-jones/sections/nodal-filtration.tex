@@ -1,0 +1,73 @@
+\papersection{The filtration by minimum value}{The filtration by minimum value}{nodal-filtration}
+There is a direct topological reason to use the weight origin in \hyperref[note-nodal-moment]{§360 (\S\ref*{note-nodal-moment})}. The entire system of relative superlevel groups, including maps between different cutoffs, survives the Reidemeister moves. One can construct this invariant using just a piecewise linear function on a real vector space. In particular, the extra grading in the moment formula is intrinsic.
+
+\Needspace{90pt}\subsection{1. The proposed invariant}\label{nodal-filtration-the-proposed-invariant}
+
+Take any knot diagram. Keep the signs, incidence differences and normalizations of §§357--360. No determinant-one assumption is necessary for the construction. The signed form \(Q\) is invertible modulo two. Use the binary vector \(c\) with root value zero satisfying \(Qc=\operatorname{diag}Q\) modulo two. Put \(L(j)=j^2/2\) for integers \(j\), interpolating linearly between them, and write \[
+  \Phi(x)=\sum_e\varepsilon_e L(\lambda_e(x))-\tfrac12 Q(c,x),
+              \qquad X_b=\{x\in N_{\mathbb R}:\Phi(x)\ge b\}.            \tag{1}
+\] This is the piecewise linear interpolation of §358 (1) with \(2m=\kappa-Qc\). Indeed each difference varies between consecutive integers on an alcove. For finite real \(b\le b'\) and a coefficient field \(k\) take \[
+             \mathcal P^j(b,b')=H_{r-C-j}(X_b,X_{b'};k).             \tag{2}
+\] Use ordinary finite chains. The maps are those induced by lowering either or both cutoffs with the order preserved.
+
+\textbf{Proposed theorem.} The isomorphism class of this system in the indicated grading is a knot invariant. When \(\det K=1\) and the coefficient field is as in §359, the groups \(\mathcal P^j(b,b+1)\) for integral \(b\) compute the weight-\(b\) nodal groups in degree \(j\). In general they compute the summand of the unique inversion-fixed character class. This assertion concerns the ordinary homology in that class, before taking periodic cohomology.
+
+For the identification, the full subcomplex on vertices of weight at least \(b\) includes into \(X_b\) by a homotopy equivalence. In each simplex renormalize barycentric coordinates on the high vertices to sum to one and set the others to zero. The denominator is positive on \(X_b\) and the linear homotopy stays there. These formulas agree on faces and are continuous by local finiteness. Thus the inclusions at both cutoffs induce an isomorphism on relative homology, natural because the inclusions commute even though the retractions need not. At integer steps this is just the complex with faces preserving the minimum. Here we have used the chart calculation in §359 for the identification with derived cohomology. The proof of invariance of (2) below uses no such identification.
+
+Orientation of an edge makes no difference since \(L\) is even. Changing the root may replace \(c\) in the quotient by \(-c\), by complementing the bits. Translation of the argument by \(-c\) then identifies the functions, since the quadratic identity holds on lattice points and translation preserves the triangulation. In particular there is no additive shift in the filtration.
+
+\Needspace{90pt}\subsection{2. Removing a coordinate}\label{nodal-filtration-removing-a-coordinate}
+
+We use two operations on continuous piecewise linear functions, with subdivisions locally finite. Suppose \(J(y,w)\) tends to \(+\infty\) with \(|w|\), uniformly on compact sets of the real parameters \(y\). Suppose each sublevel set on a \(w\)-line is empty or an interval, and write \(j(y)=\min_w J(y,w)\). Assume \(j\) is continuous and piecewise linear. Passing from \(j\) to \(J\) raises the ordinary homological dimension in the superlevel pair by one. Passing from \(-j\) to \(-J\) preserves the dimension. Both assertions hold for the entire system of pairs.
+
+We give the details including cutoff ties. Over a compact parameter box \(D\) choose \(I=[-M,M]\) so \(J>b'\) for \(|w|\ge M\). Put \(D_t=\{y\in D:j(y)\ge t\}\). For the first assertion include \[
+   \big(D_b\times I,\ (D_b\times\partial I)\cup(D_{b'}\times I)\big)
+        \ \longrightarrow\ (\{J\ge b\},\{J\ge b'\})\cap (D\times I).    \tag{3}
+\] This is a homology isomorphism on every fiber pair. Indeed a fiber on the right at a single cutoff is either the full interval or the complement of a nonempty open subinterval strictly inside it. The latter retracts to the two ends. When both fibers are punctured the relative homology vanishes. When only the higher one is punctured, the pair on the left is \((I,\partial I)\) on that fiber and induces the desired isomorphism. The full-full case is immediate. For the second assertion project the superlevel pair of \(-J\) to that of \(-j\). All nonempty fibers are closed intervals or single points. Use a sufficiently large \(I\) for the lower cutoff as well.
+
+These fiber comparisons give total homology isomorphisms. Subdivide the parameter box by a finite triangulation on which the ordered graphs of the interval endpoints in the diagrams have constant incidence over each open simplex. This is possible by projecting faces of finite linear subdivisions and refining, including the graphs of the bounding intervals and all coincidences. Linear interpolation between successive distinct graphs trivializes the diagrams of pairs over the open simplex. Filter the compact diagrams by the preimages of the closed skeleta. A relative term for a simplex of dimension \(d\) is the relative homology of the fiber shifted by \(d\): upon collapsing the lower skeleton this follows by taking the product with an open \(d\)-ball and compactifying at its boundary. This description also follows from relative cellular chains after subdivision. The isomorphisms on these terms give isomorphisms on total homology by induction.
+
+On the left of (3) take the relative cross product with the oriented interval class. Increasing \(M\) does not change the resulting map to the total right pair since the extra pieces are in the higher superlevel set. Increasing \(D\) and choosing a common sufficiently large \(M\) gives compatibility, and ordinary homology commutes with the exhaustion since chains have compact support. The same common choice proves naturality for changes of cutoffs. In the projection case naturality is direct. No continuous choice of a minimizing point is required.
+
+\Needspace{90pt}\subsection{3. The third move}\label{nodal-filtration-the-third-move}
+
+Use the sign and region conventions of \hyperref[note-nodal-invariant]{§357, subsection 2 (\S\ref*{note-nodal-invariant})}. On the star side write the central variable as \(w\), its neighbors as \(p,q,z\), and the signs of the three spokes as \(s,s,-s\) in that order. The triangle on the other side has signs \(s,-s,-s\) on \(pq,pz,qz\). Allow repeated neighbor labels. The signed quadratic form on the star side equals that on the triangle side plus \(s(w-p-q+z)^2\). This integral change of variable splits off a unit. Consequently the characteristic bits on the old vertices are unchanged and \[
+              \eta=c_w-c_p-c_q+c_z=\pm1,
+\] since this number must be odd and lies between \(-2\) and \(2\). Use a root among the old vertices throughout.
+
+Write \(\Phi_*\) and \(\Phi_\triangle\) for the two interpolations. At integral inputs they satisfy \[
+  s(\Phi_*-\Phi_\triangle)
+         =\tfrac12(w-p-q+z)(w-p-q+z-\eta)\ge0 .                    \tag{4}
+\] The inequality persists everywhere, since dropping \(w\) maps any simplex into a base simplex. For any point in any base simplex choose \(k\) integral with \(k\le q-z\le k+1\) on that simplex. Then \[
+                  w=p+k+(1+\eta)/2
+\] attains equality. Indeed this is an integral translate of an existing coordinate, so the graph over that simplex lies in a simplex upstairs. At each vertex the first factor in (4) is zero or \(\eta\). Therefore the fiber minimum of \(s\Phi_*\) is \(s\Phi_\triangle\).
+
+The sublevel sets needed in subsection 2 are intervals. Away from the breakpoints the \(w\)-slope of \(s\Phi_*\) is \[
+       \lfloor w-p\rfloor+\lfloor w-q\rfloor-\lfloor w-z\rfloor+
+                          (1-\eta)/2 .
+\] It is integral. Between any two increasing arguments at distance \(h\) each floor rises by \(\lfloor h\rfloor\) or \(\lfloor h\rfloor+1\). Thus the slope can drop by at most one, even over many periods. A positive slope cannot be followed by a negative one. The function tends to positive infinity at both ends uniformly on compact parameter boxes by the bounded difference of \(L(t)\) and \(t^2/2\). This proves the interval assertion, including flat pieces.
+
+Passing from the triangle to the star now raises ordinary homological dimension by \((1+s)/2\). This exactly compensates the changes \(1,(1-s)/2\) in \(r,C\). This proves invariance of (2) under the third move.
+
+\Needspace{90pt}\subsection{4. The first and second moves}\label{nodal-filtration-the-first-and-second-moves}
+
+A loop from the first move leaves (1) unchanged. A leaf of sign \(s\) adds an independent term \(s(L(t)-\eta t/2)\), where \(t\) is the leaf minus its neighbor and \(\eta=\pm1\) is the bit difference. After taking out the sign this is convex with minimum zero, so subsection 2 gives the shift \((1+s)/2\) as required. A white bigon in the second move adds parallel edges with opposite signs, which cancel. In these three cases the changes of \(r-C\) follow directly from §357.
+
+For the black bigon one old variable splits into \(p,q\) and there is an additional central variable \(w\) with signs \(+,-\) to \(p,q\). These are distinct labels by the argument in §357. The characteristic equation at \(w\) gives \(c_p=c_q\), and adding the equations at \(p,q\) gives the old characteristic equation after merging. Thus all the other bits are the old ones. Choose \(p\) as root if needed. Put \(d=q-p,\ t=w-p\). With \(x\) denoting all the old variables, (1) takes the form \[
+                \Psi(x,d)+L(t)-L(t-d).
+\] Indeed the linear contribution from the two new edges is independent of \(t\) and can be included in \(\Psi\). At \(d=0\) this is exactly the old function, independent of \(t\).
+
+On each of the closed halves \(d\ge0\) and \(d\le0\) the relative homology of the two superlevel sets is zero. On \(d\ge0\) move \(t\) upwards. The function cannot decrease by convexity of \(L\). For any given relative cycle choose a compact box in \(x\) containing its support projection and take \(D>0\) greater than all its \(d\) values. Move \(t\) to a common \(M\) above its whole support. For sufficiently large \(M\) the function on that box at \(t=M\) is increasing for \(d\in[0,D]\), since the piecewise slopes of \(\Psi\) are bounded there and those from \(-L(M-d)\) tend uniformly to positive infinity. At \(d=D\) it exceeds the higher cutoff by taking \(M\) larger if necessary. Now push \(d\) to \(D\). The two homotopies preserve the cutoff conditions on the cycle and its boundary throughout. The cycle is zero in relative homology. For \(d\le0\) replace \((t,d)\) by \((-t,-d)\), using the evenness of \(L\).
+
+The halves and the two superlevel sets are simultaneous subcomplexes after a locally finite subdivision. Thus relative Mayer--Vietoris identifies the groups with those of the intersection shifted up by one ordinary dimension. The intersection is the old pair times the \(t\)-line. Naturality is that of the connecting map, independent of any support bound used for a cycle. This compensates for the changes \(2,1\) in \(r,C\).
+
+Transport the coloring through all moves and use the longitude sweep of §357, subsection 3 to exchange colors. This proves the theorem.
+
+\Needspace{90pt}\subsection{5. Consequences and scope}\label{nodal-filtration-consequences-and-scope}
+
+In particular the Laurent polynomial \[
+      \mathcal E_K(y)=
+      \sum_{b\in\mathbb Z} y^b\sum_j(-1)^j\dim_k\mathcal P^j(b,b+1)       \tag{5}
+\] over the binary field is finite by §359, and invariant. At determinant one its value at one is one and \(12\mathcal E_K'(1)=-V_K'(-1)\). The proof of invariance applies even before taking the alternating sums. Nothing here shows that the rest of (5) is determined by the Jones polynomial. In particular the first moment alone permits opposing contributions at distinct degrees, and a cancellation within a weight is invisible in (5).
+
+\textbf{Verification.} NodalFiltration.lean checks the local quadratic splitting, bit and floor estimates, attainment at a simplex, the wall identity and degree arithmetic. The proof of invariance of the relative groups uses the piecewise linear and topological arguments above. The checks have been internal.

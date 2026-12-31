@@ -6,6 +6,14 @@ Working paper 01, 31 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## Research checkpoint
 
+[§362, cohomology at the additive curve](sections/additive-curve.tex). The proposed central fiber realizes both gradings of reduced odd Khovanov homology on one projective scheme. The binary case includes ordinary reduced Khovanov homology. Controlling excess cohomology remains open.
+
+[§361, invariance of the superlevel filtration](sections/nodal-filtration.tex). The system of relative groups between cutoffs of an explicit piecewise linear function is a proposed knot invariant. It retains the individual weights in the first-moment formula.
+
+[§360, a moment at the node](sections/nodal-moment.tex). At determinant one the proposed identity relates the nodal weights to the Jones derivative at minus one. When the nodal groups occupy two adjacent degrees, Jones one forces nodal rank one.
+
+[§359, smoothing the node](sections/nodal-smoothing.tex). A weighted simplicial boundary computes the comparison on all infinitesimal thickenings. In characteristic two there is exactly one simplex fixed by inversion for a knot.
+
 [§358, a lattice complex for the node](sections/nodal-lattice.tex). A quadratic function on vertex potentials gives a simplicial computation of binary nodal homology. The cells and the rule for equal weights matter.
 
 [§357, nodal homology](sections/nodal-invariant.tex). The normalized, unfiltered elliptic object is proposed as a knot invariant. Specialization to a nodal cubic gives a graded homology with Euler characteristic the signed Jones evaluation at minus one.
@@ -432,7 +440,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,429 declarations across 289 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,468 declarations across 293 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

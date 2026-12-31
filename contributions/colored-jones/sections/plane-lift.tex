@@ -1,0 +1,72 @@
+\papersection{Lifting a differential on a bigraded plane}{Lifting a differential on a bigraded plane}{plane-lift}
+A comparison in two independent grading directions has an auxiliary integral form. We give a construction that preserves the minimal generators and introduces no torsion in homology. The difference from a signed geometric lift can then be divided by two. This addresses an obstruction to constructing a \textbf{chain} connection, even when a Bockstein is already available on homology.
+
+\Needspace{90pt}\subsection{1. The lifting statement}\label{plane-lift-the-lifting-statement}
+
+Let \(O\) be a discrete valuation ring with residue field \(k\). Set \(R=k[x,y]\) with the two variables of independent degrees. Use the corresponding grading lattice, or a containing lattice in which we can work one coset at a time for graded modules. Give a finite free graded \(R\)-module \(F\) a homogeneous \(R\)-linear differential \(D\) of any fixed degree \(s\). Assume \(D^2=0\) and \(D\equiv0\bmod(x,y)\). In this statement a differential need not preserve an auxiliary chain decomposition.
+
+\textbf{Proposed lifting theorem.} There is an \(O[x,y]\)-linear differential \(T_0\) on a free module with these same basis degrees, reducing to the specified \(D\), with \[
+        T_0^2=0,\qquad T_0\bmod(x,y)=0,\qquad H(T_0)
+                \text{ free over }O .                               \tag{1}
+\] Moreover its homology reduces to \(H(D)\) and formation of the homology commutes with extension from \(O\) to the fraction field. No finite length hypothesis on \(H(D)\) is necessary.
+
+We use a resolution of homology with one extra map. For the general theory of such resolutions see \href{https://arxiv.org/abs/2103.08471}{Brown and Erman} and \href{https://arxiv.org/pdf/2308.01973\#page=4}{Banks and VandeBogert, Theorem 1.5 of the preprint}. We give the short argument in the present dimension. The extra issue here is lifting the \textbf{minimal} presentation while preserving ranks in every degree. Our proof uses the two independent gradings essentially.
+
+\Needspace{90pt}\subsection{2. Lifting a resolution without a change of generators}\label{plane-lift-lifting-a-resolution-without-a-change-of-generators}
+
+Let \(C\) be any finitely generated graded \(R\)-module. We claim it admits a lift free over \(O\) with a graded free resolution of length at most two over \(O[x,y]\) such that all resolution matrices vanish at \(x=y=0\). Reducing gives a minimal resolution of \(C\).
+
+In each coset choose coordinates in which multiplication by \(x,y\) increases the respective coordinate by one. At fixed second coordinate the row is a finitely generated graded \(k[x]\)-module. All sufficiently low rows vanish. From some row onwards multiplication by \(y\) is an isomorphism onto the next row, by taking a finite homogeneous presentation and passing beyond the second coordinates of all generators and relations. Thus we have a finite list of rows and maps, followed by identical rows and identity maps. Each row is a sum of intervals, generated in specified first degrees and of length \(m\) with relation \(x^m=0\) or with infinite length. For instance take the finite list of first degrees up to stabilization. Carry bases from one degree to the next, choosing them adapted to the increasing kernels of all future composites. A basis already carried forward to an image is adapted to the intersections there since preimages of these kernels are the previous kernels. Extend along the flag. This constructs the intervals.
+
+Lift each interval literally over \(O\). For each arrow \(Y\) of rows we must lift its matrix over \(k[x]\) so both induced maps \[
+           C_j/xC_j\longrightarrow C_{j+1}/xC_{j+1},\qquad
+        \ker(x|C_j)\longrightarrow\ker(x|C_{j+1})                    \tag{2}
+\] lift with split images of the same ranks in every degree. Here \(j\) is the row number. There is no constraint relating lifts on successive arrows, since the parameter \(y\) is free.
+
+An entry from a generator of first degree \(b\) to one of first degree \(c\) is a scalar times \(x^k\), with \(k=b-c\ge0\). For finite lengths \(m,n\) of source and target it is allowed when \(k+m\ge n\), and we may require \(k<n\). It contributes to the first matrix of (2) only for \(k=0\), to the second only for \(k+m=n\). Thus the first matrix, at a common start, can go only to weakly shorter intervals. The second, at a common end, can go only to weakly longer ones. The two sets of scalar entries intersect exactly on equal intervals. The infinite intervals participate only in the first matrix, with the same length order. All entries permitted by these two triangular shapes actually occur as independent parameters except for the stated intersection.
+
+Here are details of simultaneous lifting. In each matrix put the permitted blocks above and on the diagonal by ordering lengths. Rectangular diagonal blocks, possibly of one dimension zero, are allowed. First reduce all equal-interval blocks to partial identities over \(k\) and lift the changes of bases invertibly over \(O\), using the same choices in both matrices at the common blocks. Clear the remaining entries in their pivot rows and columns by strictly block triangular operations. For example a pivot column in a diagonal block can only have other entries in earlier row blocks, and a pivot row can only have others in later column blocks. Neither operation changes any diagonal block. After removing these pivots we have a strictly upper block matrix. Reduce it to a partial permutation, each time using a leftmost nonzero entry in the last nonzero row, clearing above and to the right, then omitting its row and column. This preserves the allowed shape even within blocks. Lift the partial permutations and undo the operations over \(O\). Perform the off-diagonal work separately in the two matrices. Before undoing the common diagonal reductions the diagonal blocks are still precisely the chosen partial identities. Thus the two lifts agree on the intersection. Lift all remaining scalar coefficients arbitrarily. This proves (2) with the required splitting. The choices may be made in different temporary bases for different arrows since each is finally returned to the given bases.
+
+To see exactly what (2) buys, present the lifted module by inducing the lifted rows from \(O[x]\) to \(O[x,y]\). Include the last row where the constant tail begins. Take one copy of each row through that last row and one relation copy of each row before the last, shifted one step in the second degree. Send a relation element \(c\) in row \(j\) to \[
+                          y[c]_j-[Yc]_{j+1}.
+\] This is injective by considering successive rows beginning at the first and using injectivity of multiplication by the indeterminate \(y\). Its cokernel is the desired module by passing all powers of \(y\) to later rows until the tail. In particular this module is free over \(O\).
+
+Resolve each induced row by the length-one presentation of its intervals and lift the relation map to a map of resolutions, using the same multiplication by \(y\) and any graded lift of \(Y\). Such a lift exists by freeness on generators and injectivity on the relation terms. Take the mapping cone. This is a free resolution of length at most two by injectivity just proved. At \(x=y=0\) the row differentials vanish and the only entries left are the two maps of (2) with the second shifted by one step in the first coordinate. Indeed a relation \(x^m\) maps to coefficient \(x^{k+m-n}\) against the relation \(x^n\), giving precisely the end map at zero. Now cancel constant unit pivots homogeneously. Since the images in (2) are split, the entire remaining differential specializes to zero over \(O\). All these constructions reduce to the corresponding resolutions and cancellations over \(k\). This proves the claim.
+
+\Needspace{90pt}\subsection{3. The extra map in a resolution of homology}\label{plane-lift-the-extra-map-in-a-resolution-of-homology}
+
+Use the claim on \(C=H(D)\) and write the reduced resolution as \[
+      0\longrightarrow F_2\xrightarrow{w} F_1
+                 \xrightarrow{u} F_0\longrightarrow C\longrightarrow0.
+\] Change each generator degree \(g\) of \(F_j\) to \(g-js\). On the sum of these free modules use the single differential \[
+        (p,m,l)\longmapsto(um+Zl,wl,0)                              \tag{3}
+\] where \(Z:F_2\to F_0\) has degree \(s\) in the changed grading. Its square is zero for any such \(Z\). Its homology is \(C\). Indeed a cycle has \(l=0\) and \(m=wc\), so subtraction of a boundary reduces it to the first summand. The boundaries there are precisely the image of \(u\) by injectivity of \(w\).
+
+Choose cycle representatives for the free generators of \(F_0\) in the given differential module. Lift the relations on \(F_1\) by choosing primitives of their images. Now the image of \(wl\) under the chosen map on \(F_1\) is a cycle for each generator \(l\) of \(F_2\). Choose \(Zl\) to cancel its homology class and choose a primitive of the resulting sum as the image of \(l\). All choices can be homogeneous. This gives a map from (3) to the given differential module, inducing the identity on homology under the above identifications.
+
+Lift \(u,w\) using subsection 2. Lift \(Z\) in its positive parameter degrees arbitrarily and in its constant blocks with split image of the same rank, by ordinary matrix reduction over the field and lifting the changes of bases. Formula (3) still squares to zero, and its homology is the lifted \(C\) by the same reduction of cycles. At the origin only the constant blocks of \(Z\) occur. Cancel their unit pairs. Concretely use a source and its differential as two basis elements, and project the remaining basis off this contractible summand by the target covector and its composite with the differential. The homogeneous replacements are invertible because the pivot coefficient has degree zero and is a unit. This yields a minimal matrix over \(O[x,y]\) and reduces to the same cancellation over the field.
+
+Finally the induced homology isomorphism over \(k[x,y]\) from the minimalized model to \((F,D)\) stays a homology isomorphism modulo \((x,y)\). First reduce by \(x\), then \(y\). At each step multiplication is injective on the chain modules, so the exact sequence in homology gives the assertion, including the kernels of multiplication on homology. The two minimal differentials now vanish, so the map is a graded vector space isomorphism at the origin. Any such degree-zero map of finite graded free modules is invertible already over the plane. After a constant basis identification the positive parameter part strictly lowers the sum of the two basis indices in each coset and so is nilpotent. The same argument lifts the basis isomorphism invertibly over \(O\). Conjugate by this choice. This proves (1) with the original matrix in the original basis.
+
+\Needspace{90pt}\subsection{4. The difference of two lifts}\label{plane-lift-the-difference-of-two-lifts}
+
+Take \(O\) unramified at two with uniformizer two and the bidegrees \((i,a)\) of \hyperref[note-elliptic-tate]{§356 (\S\ref*{note-elliptic-tate})}, so \(|x|=(-3,-3)\), \(|y|=(-2,-3)\) and \(s=(1,0)\). In addition to (1) suppose we have an additive homogeneous differential \(\widehat D\) lifting \(D\) on the same generators, linear in constants and satisfying \[
+                \widehat D x+x\widehat D=2y,\qquad
+                \widehat D y=y\widehat D.                             \tag{4}
+\] Call the constant part of \(\widehat D\) on generators \(2T\) and set \(\beta=\bar T\) where the bar means reduction modulo two. This is a separate hypothesis, specific to the signed comparison.
+
+\textbf{Consequence.} There is a degree \((1,0)\) operator on \(F\) of the form \[
+          \nabla=y\partial_x+\beta+\text{positive parameter terms},
+          \qquad [D,\nabla]=0,                                       \tag{5}
+\] where the correction terms are polynomial matrices. It induces the Bockstein of \(\widehat D\) on \(H(D)\).
+
+Indeed write \(S\) for multiplication by \((-1)^i\) on a homogeneous element of total height \(i\), including coefficients. Then \(T'=T_0 S\) anticommutes with \(x\), commutes with \(y\), and squares to zero since \(S\) anticommutes with \(T_0\). Its kernels and images agree with those of \(T_0\). In additive endomorphisms write \(\widehat D=T'+2R'\). This is possible since the reduction of \(S\) is the identity. We have \[
+ \begin{aligned}
+         R'x+xR'&=y,\qquad R'y=yR',\\
+         T'R'+R'T'&=-2(R')^2 .
+ \end{aligned}
+\] The second line follows by subtracting the two squares and canceling two. Thus \(\bar R'\) gives (5), with the stated constant part because of minimality in (1). To identify its action, lift any binary homology class by a \(T'\)-cycle, possible by (1) and the sequence for multiplication by two. Applying \(\widehat D\) and dividing by two gives the required representative. In particular \(\nabla^2\) induces zero on homology. This argument does not produce \(\nabla^2=0\) as a chain identity.
+
+For a differential with linear part \(xE+yB\), (5) forces \([\beta,E]=0\) and \([\beta,B]=E\). The gain over this leading identity is a single operator commuting with the \emph{whole} polynomial differential. In particular the construction works even in a residue containing a free line on the punctured plane. It does not require a choice of splitting of the finite defect from the line. We must still supply (4) for the actual diagram.
+
+\textbf{Verification.} The companion \textbf{PlaneLift} checks the intersection of the endpoint conditions, the arithmetic of the triangular order, the homology reduction in (3) and the operator identities used for (5). The simultaneous lifts, the graded resolutions, cancellation and the geometric interpretation remain paper arguments. Internal checks only.

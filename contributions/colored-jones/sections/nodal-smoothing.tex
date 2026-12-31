@@ -1,0 +1,143 @@
+\papersection{Smoothing the node}{Smoothing the node}{nodal-smoothing}
+Retaining only faces of equal minimum in \hyperref[note-nodal-lattice]{§358 (\S\ref*{note-nodal-lattice})} determines the special fiber. To follow the disappearance of its extra classes, put a variable on each increase of the minimum. The resulting complex computes a whole formal neighborhood of the node. It also describes maps for adding or changing an edge. The argument below gives a second derivation of the equal-minimum formula.
+
+\Needspace{90pt}\subsection{1. The weighted differential}\label{nodal-smoothing-the-weighted-differential}
+
+\textbf{Proposed theorem.} Over either field of \hyperref[note-elliptic-cusp]{§355 (\S\ref*{note-elliptic-cusp})}, use \(N=\mathbb Z^{I}/\mathbb Z\mathbf1\) for the potential lattice, \(|I|=r+1\), \(M=N^*\), and the triangulation, \(Q,\kappa,f_m,\mu_m\) of \hyperref[note-nodal-lattice]{§358 (1) (\S\ref*{note-nodal-lattice})}. Assume \(Q\) nonsingular over \(\mathbb Q\), as it is for knots. Let \(R=k[[q]]\), \(R_a=R/(q^a)\) for \(a\ge1\). Work at a split rooted nodal cubic, with both branches distinguished, in an étale chart of the stack. Take \(q\) a transverse smoothing coordinate. Trivialize the Hodge line locally. There is a choice of \(q\) such that the completed pullback of the raw derived object in \hyperref[note-nodal-invariant]{§357 (1) (\S\ref*{note-nodal-invariant})} is represented by the \(q\)-adic completion of the direct sum of simplicial chains \[
+ C^t=\bigoplus_{[m]\in M/QN}\ \bigoplus_{\dim\tau=r-t} R\,{}[m,\tau],
+ \qquad
+ d[m,\tau]=\sum_{\rho\text{ facet of }\tau} {}[\tau:\rho]\,
+               q^{\mu_m(\rho)-\mu_m(\tau)}[m,\rho].                   \tag{1}
+\] Take no term on the empty face. Here \(m\) runs over a chosen system of representatives, \(\tau\) runs over \textbf{actual} simplices in the affine triangulation, and the incidence signs use ordinary simplex orientations. Over the binary field these signs disappear. To normalize use the shift \([C]\) of §357, so the degree is \(r-C-\dim\tau\). Negative line powers and indefinite \(Q\) are allowed.
+
+For any other transverse coordinate \(q'\), the old one is \(q=q'u\) with \(u\) a unit. The unit powers in the incidences telescope and are removable by rescaling basis vectors by unit powers indexed by \(\mu_m\). If the given family has contact order \(b\), use exponents \(b(\mu_m(\rho)-\mu_m(\tau))\) after the analogous unit change. This includes the distinction between the order-three and order-one components of (1) in \hyperref[note-elliptic-cusp]{§355 (\S\ref*{note-elliptic-cusp})} in characteristic two. No invariants or coinvariants under the branch swap are taken.
+
+\Needspace{90pt}\subsection{2. Building the charts without assuming an identification of compactifications}\label{nodal-smoothing-building-the-charts-without-assuming-an-identification-of-compactifications}
+
+It suffices to work over \(R_a\), compatibly for all \(a\). For a nonempty simplex \(\tau\) take the monoid of integral affine functions nonnegative on it, written multiplicatively \[
+ P_\tau=\{q^l z^h:\ l\in\mathbb Z,\ h\in M,\quad
+                    l+\langle h,n\rangle\ge0\text{ on }\tau\},
+ \qquad U_\tau=\operatorname{Spec} k[P_\tau]/(q^a).
+\] The notation \(q^l z^h\) denotes a \textbf{single monoid symbol}, also for \(l<0\). There is no division by a nilpotent.
+
+A maximal alcove orders \(s=r+1\) representatives \(n_{i_j}+b_j\) between one of them and its translate by one, in increasing cyclic order. The \(s\) successive gaps give monomials \[
+ t_j=q^{b_{j+1}-b_j}z_{i_{j+1}}/z_{i_j},
+ \quad (i_{s+1},b_{s+1})=(i_1,b_1+1),\qquad \prod_j t_j=q.
+\] They form a basis of the group of integral affine functions, since the ratios along any \(s-1\) successive gaps are a basis of the characters, and the product is \(q\). Their values on the vertices give the individual indicator functions of the vertices, so the maximal chart has ring \(R_a[t_1,\ldots,t_s]/(\prod t_j-q)\). Passing to a face inverts the gaps whose corresponding vertices were removed. Such charts glue with overlaps \(U_{\tau\cap\alpha}\), empty for empty intersection because \(q\) is nilpotent. This gluing satisfies the triple overlap rule by localization on a common chart.
+
+A translation by \(d\in N\) sends the chart for \(\tau\) to that for \(\tau+d\). It pulls back \(q^l z^h\) to \(q^{l+\langle h,d\rangle}z^h\). It acts freely, since the vanishing gap variables determine a nonempty smallest simplex at a geometric point, and no nonzero translation fixes such a simplex. Take the étale quotient \(Z_I\) using \href{https://stacks.math.columbia.edu/tag/02WW}{Stacks, Theorem 65.10.5}. Concretely there is a finite atlas by one maximal chart per orbit. Between any two charts one uses every overlap with a translate, of which there are only finitely many by local finiteness. This keeps different branches over a self-intersection. In particular, the quotient of the infinitely many charts requires the overlaps between different lifts.
+
+\textbf{The universal polygon.}
+
+Adding a label \(w\) gives a morphism \(Z_{I\cup\{w\}}\to Z_I\) by projection on the other coordinates. Over the preceding maximal chart its family has the following presentation, with indices cyclic modulo \(s\): \[
+ V_j:\quad x_j y_j=t_j,\qquad x_{j+1}=y_j^{-1}
+                   \ \text{where }y_j\ne0.                         \tag{2}
+\] Indeed one inserts \(w\) in the \(j\)th gap, splitting that gap in two, and takes the quotient by integral translation of the new coordinate alone. The two new gap monomials are \(x_j,y_j\). Every simplex projecting to a face of the given alcove lies in a simplex obtained by such an insertion, by ordering the new fractional coordinate among the old ones with ties allowed. Translating all the way around produces the indicated cyclic gluing. Old labels give sections \(x_j=1\), or equivalently \(y_{j-1}=1\).
+
+Here are details of the proper-curve assertion for (2). Use étale gluing also for \(s=1\). Two charts meet in forward and backward branches. For instance the forward graph from \(j\) to \(l\) has equation \[
+ y_j x_l \prod_{j<h<l}t_h=1
+\] in the product, using the first and second copies respectively for the two coordinates, with cyclic intermediate indices and a full turn for a nonidentity return to the same chart. The backward graph interchanges the roles. The equations imply that the inverted coordinates on the intervening charts are units, and recover their values uniquely. There is also the ordinary diagonal on a chart with itself. These closed graphs are pairwise disjoint since meeting would invert a power of \(q\). Thus the family is separated. It is flat of finite presentation by (2).
+
+For properness, over the closed locus \(t_i=0\) separate this persistent node. There is a projective chain with coordinates \(z'_j\in\mathbb P^1\) ordered \(i+1,\ldots,i\) and equations \(z'_j=t_j z'_{j+1}\) for \(j\ne i\), interpreted by cross multiplication in homogeneous coordinates. Charts with the first group of coordinates finite and the remaining reciprocals finite cover it. Indeed finiteness propagates to the left, and invertibility in the reciprocal chart propagates to the right. Between the groups the two free coordinates are \(x_j=z'_j,\ y_j=1/z'_{j+1}\). At the two extremes the maps to \(V_i\) use \(x_i=0\) or \(y_i=0\). This gives a surjection to the restriction of (2), identifying the ends. The disjoint union of these projective chains for the various \(i\) surjects universally onto the family, since the closed loci cover the base topologically. Hence the family is universally closed. On geometric fibers one obtains exactly a polygon, with one component for each vanishing gap and a smooth label on every component. For the existence of scheme charts over the base for a family of curves in algebraic spaces, see \href{https://stacks.math.columbia.edu/tag/0E6F}{Stacks, Lemma 109.4.3}.
+
+\textbf{The marking and the infinitesimal family.}
+
+For a single old label, \(Z_I=\operatorname{Spec} R_a\) and (2) is the one-pointed curve with one nodal chart \(xy=q\) and gluing \(x'=1/y\), marked at \(x=1\). It gives compatible maps to the one-pointed stack. This formal arc is transverse. Indeed the one-pointed split rational node has just its one smoothing parameter, since the normalization is a rational curve with three specified points and is rigid, and (2) smooths the node to first order. Compare the deformation calculation of §355, subsection 1 and \href{https://arxiv.org/pdf/math/0205009}{Hassett §3.3}. Lifting the arc after a choice of geometric point to a pointed étale chart thus identifies the completed local ring of that chart with \(R\). This uses a formal coordinate at the stack point, not the completed coarse ring with its stabilizer forgotten.
+
+For general \(I\) the family (2) is compatible with stabilization of every old label. Deleting a label between gaps \(u,v\) replaces them by \(uv\). On the two mobile-point charts \(xy=u\) and \(x'y'=v\) the coordinates for the merged gap are respectively \((x,vy)\) and \((ux',y')\). These agree on their overlap \(x'=1/y\). Away from this pair use the unchanged charts. This map contracts precisely the rational component bearing the deleted label alone when \(u=v=0\), and is an isomorphism off that contraction locus. The deleted section maps to the point with merged coordinates \((u,v)\).
+
+To check over the nonreduced base that this is the intended contraction, use \href{https://arxiv.org/pdf/math/0205009\#page=21}{Hassett, Theorems 3.6 and 4.3 and Remark 4.2}. The relative dualizing line is trivial on these charts with frame \(dx_j/x_j=-dy_j/y_j\), the dualizing generator for \(x_j y_j=t_j\). The frames glue by (2). The retained sections pull back from the merged model because the possible contraction is at a node disjoint from all of them. Thus the log polarization for the retained labels is pulled back, and it has positive total degree and nonnegative degree on every component. On each fiber global sections of its positive powers pull back isomorphically. On a degree-zero contracted bridge a section is constant and exactly enforces agreement of its two end values. For sufficiently divisible powers the pushforwards commute with base change and are locally free by the vanishing in Hassett's proof (or by fiberwise duality and elimination). Hence this is an isomorphism of the relative section rings in the needed Veronese degrees. The relative Proj stabilization is the merged model. This argument checks more than agreement of the pictures on closed points.
+
+Inductively \(Z_I\) is the base change of the light space in §355 to the indicated \(R_a\). In detail, (2) with labels \(I\) defines the classifying map for \(Z_I\). Delete one label. The contracted family is the previously identified universal family and the image of the deleted section is the mobile point just computed. Under the identification of the next light space with the universal curve in §355, subsection 1, this is precisely the presentation of \(Z_I\) over \(Z_{I-\{i\}}\) by (2). Hence the classifying map is an isomorphism. This also checks that all pair projections use the displayed monomial ratios. In particular these quotients are separated, and the maps from affine charts to them are affine by the graph criterion.
+
+\Needspace{90pt}\subsection{3. One cellular resolution at every thickness}\label{nodal-smoothing-one-cellular-resolution-at-every-thickness}
+
+Use one copy of the direct image of the restricted line \(L\) from \(U_\tau\) for each simplex orbit in degree \(r-\dim\tau\). The differential is restriction to facets with incidence signs, counting every incidence before passage to orbits. Use the ambient orientation on maximal simplices and translation-compatible choices on the others. The augmentation from \(L\) is simultaneous restriction to maximal charts. These direct images are acyclic for global sections by affineness of chart and chart map.
+
+Here is a direct proof of exactness that is also valid at \(a>1\). Pull back to the chart of a maximal simplex \(\alpha\), trivialize the line there, and take sections. By the overlap descriptions one obtains the terms on \(U_{\alpha\cap\tau}\) for all actual \(\tau\) meeting \(\alpha\). Each chart ring has as a \(k\)-basis the monomials \(q^l z^h\) with \[
+          0\le \min_{n\in \alpha\cap\tau}(l+\langle h,n\rangle)<a.
+\] The lower bound is regularity, and the upper bound means not divisible by \(q^a\) in the chart monoid. Restrictions carry a surviving monomial to itself or zero.
+
+Fix such a formal affine function \(g(n)=l+\langle h,n\rangle\). For \(b=0,a\) let \(P_b\) be the union of the closed dual cells for vertices of \(\alpha\) with \(g(n)<b\). Take the barycentric dual cellulation of the full triangulated space, so a dual cell for \(\tau\) belongs to \(P_b\) exactly when \(\tau\) contains one of these vertices. The monomial complex is the cellular cochain complex of \((P_a,P_0)\). Indeed the condition for a term is meeting the specified vertices for \(a\) but not those for \(0\). A facet in the primal triangulation is a coface in the dual cellulation. Over fields of odd characteristic take dual orientations from the ambient orientation and the oriented primal cell, changing a common sign per degree if necessary. For example orient the normal space by primal orientation followed by dual orientation giving the ambient one. At a facet the direction into the bigger primal simplex is the outward direction for the smaller primal simplex's dual cell, giving the ordinary facet sign times a sign depending only on dimension. There is no local coefficient twist under translation.
+
+Every nonempty \(P_b\) is contractible. The dual cells in the union all contain the dual vertex of \(\alpha\). Each finite intersection is the closed dual cell of the face spanned by the corresponding vertices, a cone on the subdivided coface link. Thus the union has the cohomology of a point, also directly by successive Mayer--Vietoris including the same statement for intersections. The relative cochains give a single class in degree zero exactly if \(P_a\) is nonempty and \(P_0\) empty, the condition that the monomial is present on \(U_\alpha\). The class is the constant supplied by the augmentation. This proves exactness on every covering chart and therefore globally. It avoids deforming a resolution by components of the special fiber, which by itself is not a resolution of any thicker fiber.
+
+\Needspace{90pt}\subsection{4. The coincidence frame and the absence of error terms}\label{nodal-smoothing-the-coincidence-frame-and-the-absence-of-error-terms}
+
+Omit loop edges in all products and trivialize their base lines. For one oriented difference \(\lambda=\lambda_e\), on \(\tau\) write \[
+ l_e=\min_{\tau}\lambda,\qquad T=q^{-l_e}z^\lambda,\qquad
+ S=q^{l_e+1}z^{-\lambda}.
+\] The range of each difference on a simplex has width at most one, so \(T,S\) are regular monoid symbols with \(TS=q\). The two-label projection is the chart of the universal point on the one-pointed family with coordinates \(T,S\). The coincidence equation on this chart is \((1-T)(1-S)=0\). Indeed the two copies of the section lift are \(T=1\) and \(S=1\), disjoint because \(q\) is nilpotent. This description includes a face where one coordinate is a unit. Pullback is a Cartier equation, as also follows from §355.
+
+Use a unit multiple of that equation, \[
+ \theta(T)=(1-T)(1-S)\prod_{j\ge1}(1-q^jT)(1-q^j S),
+                    \qquad S=q/T \text{ in monoid notation}.          \tag{3}
+\] This is finite modulo \(q^a\). If a facet \(\rho\) has the same minimum of \(\lambda\), the factor simply restricts. If the minimum increases by one, then \(S\) becomes invertible and the new \(T\) is \(S^{-1}\). Reindexing the products gives \[
+                    \theta(S^{-1})=-S^{-1}\theta(T).                  \tag{4}
+\] For clarity the new second argument is \(qS\). The factor \(1-S^{-1}\) contributes \(-S^{-1}(1-S)\), the tail in \(S^{-1}\) starts with \(1-T\) because \(qS^{-1}=T\), and the tail in \(S\) starts with \(1-qS\). This proves the identity even in the truncated rings. Dropping the unit tail in (3) would leave spurious transition factors.
+
+Put \(e_\tau=\prod_e\theta(T_e)^{-\varepsilon_e}\), the basis symbol of the line in these local equations. Negative exponents stand for the generator of a Cartier line, not a claim that its equation is invertible. For \(m\in M\) set \[
+ h_\tau=m+\sum_e\varepsilon_e l_e\lambda_e,\qquad
+ b_\tau=\sum_e\varepsilon_e l_e(l_e+1)/2 .
+\] On \textbf{vertices} of \(\tau\) one has \[
+                f_m(n)=\langle h_\tau,n\rangle-b_\tau.
+\] This follows from \(d(d-1)/2=l d-l(l+1)/2\) for \(d=l,l+1\). Thus \[
+ s_{m,\tau}
+   =(-1)^{\sum_e\varepsilon_e l_e}\,
+       q^{-\mu_m(\tau)-b_\tau}z^{h_\tau}e_\tau                        \tag{5}
+\] is a well-defined section. Its monomial part has minimum order exactly zero. As \(m\) runs through \(M\) these sections form an \(R_a\)-basis with finite support. Indeed \(h_\tau\) runs through \(M\) once, and each \(h\) has one minimal value of the scalar exponent giving a regular monomial, followed by precisely \(a-1\) further nonzero powers of \(q\).
+
+Let \(J\) be the edges whose minima go up by one on a facet \(\rho\). Then \(h_\rho-h_\tau=\sum_{J}\varepsilon_e\lambda_e\) and \(b_\rho-b_\tau=\sum_{J}\varepsilon_e(l_e+1)\). By (4) the ratio of the new line frame to the old is \[
+ e_\rho/e_\tau=\prod_{J}(-S_e^{-1})^{-\varepsilon_e}
+       =(-1)^{\sum_J\varepsilon_e}
+          q^{b_\rho-b_\tau} z^{h_\tau-h_\rho}.
+\] All monomial factors in this ratio are units on the face. Substitution into (5) gives the exact rule \[
+                s_{m,\tau}|_\rho
+                  =q^{\mu_m(\rho)-\mu_m(\tau)}s_{m,\rho}.             \tag{6}
+\] The identity includes the possibility of zero after reduction modulo \(q^a\).
+
+On translating \(\tau\) to \(\tau+d\) change \(m\) to \(m-Qd\). All \(T_e,S_e\) pull back unchanged and \(h_\tau\) is unchanged. The minimal exponent of the monomial compensates exactly for the pullback of \(z^{h_\tau}\). In characteristic two this is strict compatibility. In other characteristics the sign choice in (5) changes by \((-1)^{\langle\kappa,d\rangle}\). There is no stabilizer ambiguity. Indeed the pairs \((m,\tau)\) modulo simultaneous translation have unique lifts with \(m\) equal to the chosen representative, by nonsingularity of \(Q\). Use (5) at that actual lift, transporting its value to the quotient chart. All of its actual facets already have the same representative, so (6) still applies without a sign correction. Equivalently multiply (5) for \(m=m_0-Qd\) by \((-1)^{\langle\kappa,d\rangle}\) at every simplex in that copy. Since the extra sign is independent of the simplex, it leaves (6) unchanged.
+
+Consequently the global sections of subsection 3 are exactly the incidence complex (1) reduced modulo \(q^a\). One must keep all simplex lifts, not one simplex per orbit with one character chosen independently of it. This is why the full translation law matters.
+
+\Needspace{90pt}\subsection{5. Completion and scope}\label{nodal-smoothing-completion-and-scope}
+
+The charts, their restrictions, the augmentation, and (5) are compatible for all \(a\). Formation of the geometric perfect complex commutes with derived base change by \href{https://stacks.math.columbia.edu/tag/0A1G}{Stacks, Lemma 36.30.4} as in §355. The derived inverse limit of its reductions is its ordinary completed perfect model, using any bounded finite free representative over the complete DVR. In the incidence complex the transition maps are surjective termwise and its terms modulo \(q^a\) are free \(R_a\)-modules. Thus the same derived inverse limit is the ordinary inverse limit, exactly the completion of the direct sum asserted in subsection 1. One can compute the derived limit here by the cone of \(1-\mathrm{shift}\) on products of the levels. Surjectivity of this map follows by successive lifting. In particular no inference is made from mere isomorphism of the ranks of the various reductions.
+
+In particular the support condition is finite support modulo each power of \(q\). The calculation has not replaced this completion by an unrestricted product. The full list of torsion lengths of the geometric object can be read from (1). Indeed a finite free representative splits by elementary divisors over the discrete valuation ring. A pair with entry \(q^j\) for \(j\ge1\) contributes two classes at the node and cancels by an arrow of order \(j\) in the \(q\)-adic comparison. This describes a way to measure excess rank. It does not imply that the excess vanishes for a Jones unit.
+
+\Needspace{90pt}\subsection{6. Maps for a change of divisor}\label{nodal-smoothing-maps-for-a-change-of-divisor}
+
+This resolution has a useful extra property. For a nonloop difference \(\lambda\), the morphism \(L\to L(D_\lambda)\) given by the canonical section can be computed before taking homology. Distinguish old and new data by a prime, so \(Q'=Q+\lambda^2\) and \(\kappa'=\kappa+\lambda\). With the signs of (5), \textbf{on a common lift} the answer, up to one invertible series independent of all labels, is \[
+ [m,\tau] \longmapsto
+ \sum_{j\in\mathbb Z}(-1)^j
+ q^{\mu'_{m+j\lambda}(\tau)-\mu_m(\tau)+\binom{j}{2}}
+                   [m+j\lambda,\tau]'.                              \tag{7}
+\] Here \([m+j\lambda,\tau]'\) need not yet be at the chosen representative. On translating to it include the sign rule following (6). Even if a form is singular the calculation still applies using \textbf{orbits of pairs} \((m,\tau)\) with their sign transitions, instead of the indexing by representatives of characters alone. The translation action on pairs is free since it is free on actual simplices.
+
+For a proof, expand (3) in its one-gap chart as a convergent sum of monomials in \(T\) and \(q\), allowing a negative exponent of \(T\) together with sufficient \(q\)-power. Its coefficients \(a_p\) in front of \(T^p\) have valuation growing quadratically as \(|p|\to\infty\). In fact to choose \(p\) net positive powers one needs at least the contributions of orders \(0,1,\ldots,p-1\), and to choose \(p\) net negative powers one needs orders \(1,\ldots,p\). Thus one can substitute \(T=qX\) with \(X\) invertible. Reindexing (3) gives \(\theta(qX)=-X^{-1}\theta(X)\). Comparing Laurent coefficients gives \(a_{p+1}=-q^p a_p\), so \[
+             \theta(T)=a_0\sum_{p\in\mathbb Z}(-1)^p
+                                  q^{\binom{p}{2}}T^p,\qquad a_0(0)=1.
+\] All of this is an identity in the completed chart because distinct \(T\)-powers have unique coefficients there by the same monoid basis. Tensoring into the frame of the extra positive divisor multiplies by \(\theta(T)\). Set \(l=\min_\tau\lambda\) and \(p=j+l\). Then \[
+   \binom{p}{2}-lp+l(l+1)/2=\binom{j}{2},
+\] while the new \(h_\tau\) is the old \(h_\tau+p\lambda\), and the frame sign contributes \((-1)^l\). This gives (7) times \(a_0\). Its exponents are nonnegative, since on vertices \[
+ f'_{m+j\lambda}(n)+\binom{j}{2}=f_m(n)+\binom{\lambda(n)+j}{2}.          \tag{8}
+\] The minimum on the right tends quadratically to infinity for a fixed cell as \(|j|\to\infty\). Hence the map acts on chains completed from finite support. Under translation by \(d\) the local index changes to \(j-\lambda(d)\) as required by \(Q'=Q+\lambda^2\).
+
+At the node there are at most three candidate terms, given by \(j+\lambda(n)\in\{0,1\}\) for at least one minimizing vertex \(n\) of \(\tau\). This counts terms before identifying equal outputs. In characteristic two the map between lines for the two crossing choices \(L(-D_\lambda)\to L(D_\lambda)\) uses \(\theta(T)^2\). With \(Q,\kappa\) now the data of the negative crossing and \(Q',\kappa'\) the positive ones, send \(m\) to \(m+2j\lambda\) and use \[
+       \mu'_{m+2j\lambda}(\tau)-\mu_m(\tau)+j(j-1)                     \tag{9}
+\] as the exponent, up to the unit \(a_0^2\). Indeed all off-diagonal terms in the square cancel. Formula (8) now uses twice the final binomial, giving the same three-term restriction. One can also see the cancellation by composing (7) twice, since the intermediate minimum cancels from each exponent.
+
+\Needspace{90pt}\subsection{7. The fixed simplex}\label{nodal-smoothing-the-fixed-simplex}
+
+Work now in characteristic two. Simultaneous inversion of the markings over the rooted cubic is visible already on these charts. It reverses the cyclic order and takes \(z^h\) to \(z^{-h}\) in monoid notation. It sends \[
+                       [m,\tau]\longmapsto[\kappa-m,-\tau].            \tag{10}
+\] Indeed \(f_{\kappa-m}(-n)=f_m(n)\). When the edge difference takes two consecutive values the two arguments \(T,S\) in (3) interchange. When it is constant, \(T\) is invertible and changes to \(T^{-1}\). The theta equation then changes by the unit \(-T^{-1}\) by (4) and symmetry. Thus (5) is taken to a monomial times the new frame, up to sign. Its orders on the corresponding vertices are unchanged. To see that this also gives the asserted character in any dimension, a constant edge of value \(l\) contributes a factor \(T^{\varepsilon_e}\) from the change of frame on pullback, while for a nonconstant edge the new minimum is \(-l-1\). Substituting these shifts into \(h_\tau\) gives (10), including the characters along the units of the face.
+
+The order of \(M/QN\) is odd for a knot, so precisely one class of \(m\) satisfies \(2m\equiv\kappa\) modulo \(QN\). In that class put \(h=Q^{-1}(\kappa-2m)\). By translation, (10) acts as \(\tau\mapsto h-\tau\). Let \(c\) have the entries of \(h\) modulo two in \(\{0,1\}\), taking the root coordinate zero. The fixed simplex is the segment from \((h-c)/2\) to \((h+c)/2\), a single vertex if \(c=0\). This is a simplex by the chain-of-corners rule. Its relative interior contains the center of reflection, and every invariant simplex must contain this point in its relative interior by taking the barycenter. Both endpoints have the same weight \[
+                    \mu_*=\tfrac18(Q(c,c)-Q(h,h)).                  \tag{11}
+\]
+
+Apply the periodic resolution of \hyperref[note-elliptic-tate]{§356 (\S\ref*{note-elliptic-tate})} to the incidence model with this involution \(s\). It is legitimate to use the model equivariantly. The cellular resolution is natural under reversal in characteristic two, and the comparison with derived sections is by the equivariant augmentation and the acyclicity of the chart terms. Filtering by the bounded cellular degrees, first take homology for \(1+s\). Each exchanged pair has zero periodic homology, and just the fixed simplex remains. This computation works over every \(R_a\) and over the completion, since a contraction choosing one element of each pair preserves the support condition. Thus the periodic cohomology is one free copy of the base in each total degree, including at the node. In (1) one may put weight \(-1\) on \(q\) and weight \(\mu_m(\tau)\) on a simplex. Then (11) gives the weight of the periodic generator in the fixed representative. This last grading is relative to a choice of origin. It is not a canonical absolute grading of the line over the moduli stack.
+
+\textbf{Verification.} NodalSmoothing.lean checks scalar identities of the chart frames, the two-step exponent, crossing shifts, possible surviving indices, reflection and the fixed weight. The geometry of the charts, descent, completion and the identification of the involution are arguments on paper. The lattice calculation is independent of any comparison with Heegaard Floer homology.

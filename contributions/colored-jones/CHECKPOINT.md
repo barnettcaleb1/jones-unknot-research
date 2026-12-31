@@ -128,6 +128,22 @@ At arbitrary width, §331.6 counts the plane cancellations crossing each quantum
 
 [§358](sections/nodal-lattice.tex) calculates nodal homology using lattice simplices. For determinant one there is just one translate of the quadratic height. Even a definite example shows a change on substituting cubical cells.
 
-**Next decision.** Find the scope of comparison with plumbed manifolds and constrain possible nodal excess under Jones one. These arguments have not been reviewed externally.
+## Measuring the disappearance of classes
+
+[§359](sections/nodal-smoothing.tex) proposes a weighted lattice calculation through every infinitesimal neighborhood of a split node. The orders of the smoothing parameter record the torsion lengths. In characteristic two inversion fixes a single simplex in the whole calculation for a knot. The other simplices occur in exchanged pairs.
+
+## The cost of cancellation
+
+[§360](sections/nodal-moment.tex) gives a proposed formula for the first signed moment of the nodal classes. The proof uses periodic evaluation at two clusters of marked points and computes the order of collision. With nodal support in two adjacent degrees the absolute Jones derivative at minus one bounds the excess rank. This uses no width assumption on Khovanov homology.
+
+## A direct invariant of a real potential
+
+[§361](sections/nodal-filtration.tex) proposes a topological proof that the relative superlevel groups with all changes of cutoff are independent of the diagram. On a determinant-one knot, consecutive integral cutoffs recover every summand in the nodal moment. The third move uses an integral slope constraint. A second move uses both unbounded directions of the potential.
+
+## An additive configuration space
+
+[§362](sections/additive-curve.tex) supplies a projective model over the two parameters, with all gradings separated by the action on the central fiber. Forgetting one point uses regular lifts of principal parts even at total separation.
+
+**Next decision.** Can one control the jump in coherent cohomology at the central fiber when the character agrees with that of the unknot? These arguments have not been reviewed externally.
 
 [Past decisions and their stopping conditions](CHECKPOINT-HISTORY.md) · [Review guide](REVIEW.md) · [Corrections](CORRECTIONS.md)

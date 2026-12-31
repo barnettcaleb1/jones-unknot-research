@@ -1,0 +1,82 @@
+\papersection{A partition bound and its extremal complex}{A partition bound and its extremal complex}{partition-edge}
+The space of \hyperref[note-additive-curve]{§362 (\S\ref*{note-additive-curve})} is stratified by partitions of the regions. The first possible quantum degree can be studied by ordinary incidence maps between some of these partitions. The score selecting them is an integer optimization involving both crossing signs. It may move the test inward from the end of the original cube.
+
+\textbf{Proposed theorem.} Retain \(A,C,r,F,G\) of §§353 and 362. For a partition \(\Pi\) of the black vertices let \(d(\Pi)=|\Pi|-1\) and let \(s(\Pi)\) be the number of internal edges in \(F\) less the number of internal edges in \(G\). Count multiplicities and loops. Put \[
+         M=\max_{\Pi}\{s(\Pi)+d(\Pi)\},\qquad a_*=A-M .                \tag{1}
+\] Then reduced odd homology in the fields of §362 vanishes for \(a<a_*\). In characteristic two its group in bidegree \((i,2a_*)\) is the cohomology in degree \(C+i-a_*\) of the following binary complex.
+
+\begin{itemize}
+\tightlist
+\item
+  Retain one letter per maximizing partition, in degree \(d(\Pi)\).
+\item
+  Send a letter to the sum of all retained partitions obtained by splitting a single block into two.
+\end{itemize}
+
+In particular the coefficient at \(a_*\) in the Jones polynomial is \[
+              (-1)^{a_*-C}\sum_{\Pi\ \rm maximizing}(-1)^{d(\Pi)}.     \tag{2}
+\] When this vanishes, the theorem tests whether homology survives there. An example of the distinction at the chain level is a lone positive edge between two vertices. Both partitions maximize and the map is an isomorphism. A zero alternating count alone would not specify this map.
+
+For comparison, \href{https://arxiv.org/pdf/1511.05845\#page=8}{González-Meneses, Manchón and Silvero, Theorem 4} use the independence complex of the Lando graph for the hypothetical extreme of the original Khovanov complex. See also \href{https://arxiv.org/pdf/2012.13724\#page=2}{Almost-extreme Khovanov spectra, Theorem A}. We use the reduced theory and allow (1) to differ from the cube bound. No spectrum comparison or novelty claim is intended.
+
+\Needspace{90pt}\subsection{1. The complex of supports}\label{partition-edge-the-complex-of-supports}
+
+Let \(U_d\subset Y_d\) be the open excluding coincidences between distinct labels. This is affine, being finite over a closed subscheme of a product of affine cusps with the origins removed from the projective curves. More explicitly each factor is the affine Weierstrass chart, with coordinates the second and third powers of the reciprocal additive difference. The ring \(R_d\) of \(U_d\) is a graded Cohen--Macaulay domain of dimension \(d\), finite over the image of the ring of those coordinates. It is bounded below in weight, hence has no nonzero elements of negative degree by taking powers. The degree-zero part is a finite-dimensional domain over \(k\), so is \(k\). Its positive ideal \(\mathfrak m_d\) gives the totally separated point. Include \(R_0=k\).
+
+Filter \(Y_r\) by closed supports \(F_d\) with at least \(d+1\) blocks, ending at \(F_{r+1}=\varnothing\). Work with cohomology of \(\mathcal L\) supported on \(F_d-F_{d+1}\) in the complement of \(F_{d+1}\). Use the supports sequence and local Čech description in \href{https://stacks.math.columbia.edu/tag/0A39}{Stacks, 0A39} and \href{https://stacks.math.columbia.edu/tag/0952}{0952}. In detail, filter a flasque resolution by sections supported on the successive closed sets. The quotient for consecutive supports is the sections supported on the difference in the indicated open. An extension of a section vanishing off the larger closed set vanishes off that set already, which gives the quotient assertion. Excision separates the disjoint closed strata of that depth.
+
+At \(\Pi\) use the neighborhood \(U_d\times\mathbb A^{r-d}\) of §362 (6), choosing representatives of the blocks. Shrink once more to exclude all coincidences across blocks, since the coordinates of other labels can have finite shifts. This leaves the entire stratum. Use frame one for the external divisors and for the internal ones use powers of reciprocal additive differences in the sense of divisor frames, including the fixed normal lines at loops. The weight shift is \(s(\Pi)\). After trivialization apply excision back to the product with trivial coefficients. The result is concentrated in degree \(d\) with term \[
+         H^d_{\mathfrak m_d}(R_d)\otimes
+               k[\text{internal coordinates}]\langle s(\Pi)\rangle .
+                                                                  \tag{3}
+\] The internal coordinates have weight \(-1\) and the brackets add weight. Concentration follows also from the calculation below.
+
+Thus the supports spectral sequence has one row. The complex (3) with the connecting maps computes the raw cohomology of §362. A component can go only to a stratum in the closure of the source, by restricting the supports sequence to the complement of that closure. Already separated labels stay separated, so a differential splits one block.
+
+\Needspace{90pt}\subsection{2. Weights in each term}\label{partition-edge-weights-in-each-term}
+
+Write \(H_d(q)\) for the Hilbert series of \(R_d\). Use homogeneous parameters of positive weights. By Cohen--Macaulayness these form a regular sequence at the graded maximal ideal and hence on the graded ring. Homogeneous lifts of a basis of the quotient give a graded free basis over the parameter polynomial algebra. Indeed they generate by graded Nakayama, and the regular sequence identity of Hilbert series shows that there are no relations. In the support Čech complex for the parameters each free summand contributes only in degree \(d\), with strictly negative exponents on every parameter. In particular \[
+        (-1)^d\,\mathrm{ch}_q H^d_{\mathfrak m_d}(R_d)=H_d(q)
+                          \quad\text{expanded at infinity}.
+\] This holds also for \(d=0\) with the empty list. Hence weight spaces in (3) are finite and bounded above. Writing \(z=(1-q^{-1})^{-1}\) gives \[
+ \chi_q(Y_r,\mathcal L)=\sum_{\Pi} q^{s(\Pi)} z^{r-d(\Pi)} H_{d(\Pi)}(q).
+                                                                  \tag{4}
+\]
+
+Apply this to the trivial line. The character is \((1-q)^r\) by §362 (5) and the product basis. Divide by \(z^r\) and put \(c=(1-q)/z=2-q-q^{-1}\). The equation determines \(H_r\) inductively since the discrete partition occurs once. Counting colorings by their partition into equal colors gives the polynomial identity \[
+       c^r=\sum_\Pi \prod_{j=1}^{d(\Pi)}(c-j).
+\] Indeed multiply by \(c\) and first take an integer number of colors. Consequently \[
+ H_d(q)=z^d\prod_{j=1}^d(c-j)
+       =\frac{\prod_{j=1}^d(1+(j-2)q+q^2)}{(1-q)^d}.                 \tag{5}
+\] The right side of (4) is a partition expansion of the signed graph polynomial. The extra information here is the location of the individual terms in the cochain complex.
+
+At infinity the leading term of \(H_d\) is \((-1)^d q^d\). Thus the top weight in (3) is exactly \(s(\Pi)+d\), with multiplicity one. Together with §362 (1) this proves the bound, the vector spaces in the claimed complex and (2).
+
+\Needspace{90pt}\subsection{3. The entry for a tied split}\label{partition-edge-the-entry-for-a-tied-split}
+
+Let \(\Pi\to\Sigma\) be a split of a block into \(P,Q\), with both partitions maximizing. The signed sum of edges between \(P\) and \(Q\) is exactly one, because depth increases by one. We show that the component of the differential on these two one-dimensional spaces is nonzero.
+
+First restrict to the closed subspace where all labels within each block of \(\Sigma\) are equal. This is \(Y_{d+1}\), with \(d=d(\Pi)\), by duplication of the \(d+2\) representatives via (4) of §362. The filtration by number of blocks pulls back to the same filtration on this subspace. Naturality follows, for example, by the sheaf map to the pushforward of the restricted bundle along the closed immersion. The only strata meeting the subspace are coarsenings of \(\Sigma\). In each of the two local descriptions (3), choose the same representatives before and after restriction. The map is then identity on the supported factor and sets the extra within-block coordinates to zero. In the source there remains the one internal coordinate separating \(P\) from \(Q\). The stated map on the polynomial factors follows by the product Čech calculation and the same divisor frames. In particular the two top lines restrict isomorphically.
+
+There are now just the \(d+2\) distinct representatives. Omit constant lines and restrict to the open excluding all coincidences except between \(P\) and \(Q\). This contains both entire strata in question, so their differential component is unchanged by naturality and excision. All remaining external factors have the canonical nonvanishing section there. We are left with the single divisor line \(\mathcal O(D_{PQ})\) on this open. Again by excision compute the component for that line on the full \(Y_{d+1}\). The two partitions in question are the only maximizers for the single divisor. Indeed the two top scores are \(d+1\), attained by total separation and by joining \(P,Q\) alone. Other partitions of depth \(d\) have score \(d\) and those of smaller depth have score at most \(d\).
+
+But \(H^{d+1}(Y_{d+1},\mathcal O(D_{PQ}))=0\). Forget \(P\) and apply (3) of §357, valid at the cusp by §362, to reduce to structure-sheaf cohomology on \(Y_d\) in degree \(d+1\). Hence in the top weight the two letters must cancel. This proves nonvanishing of the original component.
+
+In the binary calculation all the data carry the semilinear action inducing squaring on coefficients. This follows directly from the equations over the prime field and the intrinsic operations of closure, normalization and support. Each one-dimensional weight space here has a unique nonzero fixed vector under this semilinear automorphism. Indeed if it takes \(v\) to \(c v\), it fixes \(c^{-1}v\). Taking these vectors gives all nonzero entries one.
+
+There is a direct check of the square-zero law. Look at a pair of retained partitions differing by two splits, working backward from the finer one. Every pair of its blocks has signed joining weight at most one since merging them cannot increase the score. For two disjoint merges their weights sum to two, so both orders tie. For a triple the three joining weights sum to two. Being integers at most one, they are \(1,1,0\) in some order. Again there are exactly two intermediates. Thus every length-two coefficient vanishes in characteristic two. For characteristic zero the argument gives nonzero entries at the covers, without an assertion about trivializing signs.
+
+\Needspace{90pt}\subsection{4. A loss measured by circuits}\label{partition-edge-a-loss-measured-by-circuits}
+
+Let \(\beta(H)=|H|-\operatorname{rank} H\) be cycle rank for an edge set, with graphic rank and with all vertices retained. For \(T\subseteq F\) let \(g(T)\) count the edges of \(G\) whose ends are connected in \(T\). Loops count. Then \[
+ M=r+\beta(F)-e,\qquad
+ e=\min_{T\subseteq F}\{\beta(F)-\beta(T)+g(T)\}.                  \tag{6}
+\] Indeed a maximizing block must be connected by its positive edges. Otherwise separating its positive components preserves all internal positive edges, can only discard negative edges, and increases \(d\). Take \(T\) to be all internal positive edges of a maximizer. Its rank is \(r-d\) and the score is \(r+\beta(T)-g(T)\). Conversely, for any \(T\) use its components as a partition, with score at least this expression.
+
+The lowest half quantum degree on the original cube is \(A-r-\beta(F)\). In the vertex formulas of §353 the greatest weight for a band set \(S\) is \(|S\cap F|+r-\operatorname{rank} S\). This is at most \(r+\beta(F)\), attained by \(S=F\). Thus (6) moves the bound inward by \(e\). For example \(e>0\) exactly when some negative edge has its ends connected already by the nonbridge edges of \(F\), allowing the empty path. Indeed retaining all cycles forces every nonbridge edge to be retained. Conversely those edges alone retain every cycle.
+
+An arbitrarily large discrepancy is possible already on graphs built by joining copies at a vertex. Take a triangle with all three edges positive and add a negative parallel to one of them. Then \(e=1\) by the previous test and the choice \(T=F\). The opposite pair can be drawn as a cancellable bigon, leaving a tree and hence an unknot. A sum at a vertex adds cycle ranks and adds the counts \(g(T)\) since paths need never leave their own summand. Thus it adds \(e\). This example concerns the diagram bound only.
+
+Both checkerboard choices bound the same homology. If they give distinct \(e\), the maximizing complex for the smaller \(e\) has to be acyclic, since the original cube bound agrees. One can also apply the theorem to the mirror to bound the other end. As a simple sufficient condition for a unique maximizer, suppose every nontrivial cut has signed size at least two. For \(d\ge1\) sum this over the \(d+1\) blocks. The external signed sum is at least \(d+1\), so only the one-block partition maximizes.
+
+For Jones one we must have \(a_*\le0\). At \(a_*=0\) the alternating sum in (2) must give one after its indicated sign, and at \(a_*<0\) it must vanish. In the second case the incidence homology can still be a priori nonzero. This last distinction is why the score alone is insufficient.

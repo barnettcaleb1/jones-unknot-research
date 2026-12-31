@@ -1,0 +1,77 @@
+\papersection{A heat equation for the elliptic comparison}{A heat equation for the elliptic comparison}{heat-connection}
+We give a compatibility between all the smoothings in characteristic zero. Their differentials solve a differential equation whose symbol on the base is tangent to the discriminant. It forces a comparison of \textbf{every partial sum} of the orders of the elementary divisors on two different smoothings. At the additive fiber the connection gives a second-order lowering operation on reduced odd Khovanov homology.
+
+The starting point is the heat equation for theta functions. For related constructions see \href{https://arxiv.org/pdf/math/0009196\#page=25}{Sun, Theorems 2.1 and 3.1} on projective logarithmic heat operators and \href{https://arxiv.org/pdf/2007.08966\#page=5}{Buchstaber and Bunkova, §3} on polynomial differential operators for sigma functions. The signed line here need not be ample. We work with its entire cohomology complex and give an explicit extension through the singular configurations, including the cusp. We do not infer that extension from a theorem about positive levels.
+
+\Needspace{90pt}\subsection{1. The connection}\label{heat-connection-the-connection}
+
+Work over an algebraically closed field \(k\) of characteristic zero, with the total normalization and line of \hyperref[note-additive-curve]{§362 (\S\ref*{note-additive-curve})}. Use \(R=k[u,v]\), weights \(4,6\), and \(E:Y^2=X^3+uX+v\). Define \[
+ \partial u=\partial v=0,\quad \partial X=2Y,\quad \partial Y=3X^2+u,
+ \qquad \mathsf D=6v\partial_u-\tfrac43 u^2\partial_v .
+\] Use one \(\partial_i\) for each nonroot coordinate. Lift \(\mathsf D\) meromorphically to the product by \[
+     \widehat{\mathsf D}X_i=2X_i^2+4u/3,\qquad
+     \widehat{\mathsf D}Y_i=3X_iY_i .
+\] These assignments preserve the cubic equations by substitution and \(\mathsf D(4u^3+27v^2)=0\). The vector field \(\partial\) is translation invariant. For example it is dual to \(dX/(2Y)\), the regular differential on each smooth cubic. Near \(o\) use \(z=-X/Y\) for this section. Then \(\partial z=1+O(z^4)\) and \(\widehat{\mathsf D}z=-1/z+O(z^3)\), by the cubic equation.
+
+Aggregate parallel signs to integers \(m_{ij}=m_{ji}\). Use the reduced matrix \(Q\) of the signed Laplacian, with \(Q_{ii}=\sum_{j\ne i}m_{ij}\) including the root term and \(Q_{ij}=-m_{ij}\) off the diagonal. Set \(J=Q^{-1}\), which exists for a knot. For each nonroot \(i\) put \[
+       S_i=\sum_{j\ne i,0}m_{ij}\frac{Y_i+Y_j}{X_i-X_j}.
+\] In rational divisor frame one, the proposed operator is \[
+ \boxed{\displaystyle \mathsf H=
+     \widehat{\mathsf D}-\tfrac12(\partial+S)^tJ(\partial+S)
+                  +\sum_i\left(\tfrac{Q_{ii}+1}{2}-m_{i0}\right)X_i.}
+                                                                   \tag{1}
+\] Here \(\partial\) in the quadratic expression is the column of the \(\partial_i\). Products mean composition, so the derivatives act on \(S\) as well. On loop factors and the normalizing Hodge factor declare the base frame from \(z\) horizontal for \(\mathsf D\).
+
+\textbf{Proposed theorem.} Equation (1) acts regularly on the line throughout \(X_r\). It raises pullback weight by two and has the connection rule \[
+             \mathsf H(gs)=\mathsf D(g)s+g\mathsf H(s)
+                      \qquad(g\ \text{from the base}).
+\] On the normalized polynomial model with differential \(d\) of §§355 and 362 there is a homogeneous polynomial matrix \(N(u,v)\) of operator weight two, preserving ordinary degree, such that \[
+                \mathsf D(d)+N d-d N=0.                             \tag{2}
+\] The constant matrix \(N_0\) acts on reduced odd homology with \((\Delta i,\Delta a)=(-2,-2)\). In the affine divisor frame of the additive fiber its sheaf operator is \[
+                 -\tfrac12\sum_{i,j}J_{ij}\partial_{x_i}\partial_{x_j},
+                        \qquad x_i=z(p_i).                           \tag{3}
+\] These are diagram-level constructions. In particular there is no assumption of an identification with a binary operation from the earlier sections.
+
+\Needspace{90pt}\subsection{2. Cancellation of poles}\label{heat-connection-cancellation-of-poles}
+
+Weight and the connection rule follow from the formulas. By the codimension estimate of §362 it is enough to check regularity in codimension one on \(G^r\). Indeed the formula on a rational section then produces a regular section wherever the input is regular, by normality. At generic points over the discriminant the coordinates are independent smooth points, so there is no pole. Work for the remaining checks on a smooth cubic with generic parameters.
+
+Away from the origin of each factor, an apparent pole at \(X_i=X_j\) with \(p_i=-p_j\) cancels by the numerator at the generic point of that divisor. At a nonroot coincidence let \(t=z(p_i-p_j)\), with column \(\lambda=e_i-e_j\). The polar part of \(S\) is \(m_{ij}\lambda/t\). Indeed translating \(p_j\) by a point of parameter \(t\) changes \(X_j\) to \(X_j+2Y_j t+O(t^2)\). The polar part cancels in the conjugation by the local line frame \(t^{-m_{ij}}\), since \(\partial t=\lambda(1+O(t^4))\). Take this conjugation \textbf{before} composing the first-order factors in (1). The lifted base field is regular and tangent to the diagonal there since it has equal coordinate rules on the two factors. Its extra scalar after conjugation is therefore regular.
+
+At a root coincidence use \(t=z(p_i)\) and \(m=m_{i0}\). For any \(j\ne0,i\), \[
+                  \frac{Y_i+Y_j}{X_i-X_j}=-t^{-1}+O(t).
+\] Thus after conjugation by \(t^{-m}\) the vector in the shifted derivatives is \(-Q e_i/t+U\), where \(U\) is regular and \(U_i=O(t)\). The first-order pole from the quadratic operator is \(+\partial_i/t\), cancelling the pole of the lifted base field. More explicitly \(\widehat{\mathsf D}+t^{-1}\partial_i\) is regular on the base and the local coordinates \(t\) and the other points. The quadratic scalar and derivative of the polar vector together contribute \(-(Q_{ii}+1)/(2t^2)\). The mixed scalar with \(U\) has no pole because \(U_i=O(t)\). The base-field conjugation contributes \(m/t^2\) up to regular terms, and \(X_i=t^{-2}+O(t^2)\). This gives exactly the correction in (1).
+
+The action descends to the additive fiber since \(\mathsf D\) preserves \((u,v)\). On its affine configuration space use the frame \(\prod (x_i-x_j)^{-m_{ij}}\), with root \(x_0=0\). The operator has order at most two and its second symbol is unchanged by this trivialization. Here \(\partial_i\) is ordinary additive differentiation. The remaining terms are regular differential operators on affine space. By homogeneity of weight two, their first-order coefficients would have weight one and the scalar coefficient weight two. The polynomial coordinates have weight minus one, so these terms are zero. This proves (3).
+
+\Needspace{90pt}\subsection{3. Descent and the two leading arrows}\label{heat-connection-descent-and-the-two-leading-arrows}
+
+Compute the normalized pushforward by the finite Čech complex \(K\) of a scaling-stable affine cover. For example take the pullbacks of the usual projective coordinate charts in every cubic factor, using the finite morphism in §362 (3). The terms are flat over \(R\) by §362. Equation (1) acts by restriction on these terms, commutes with the differential and satisfies the connection rule. Take the bounded minimal graded free model \(P\) from §362 and a graded quasi-isomorphism \(f:P\to K\) representing the comparison. It is possible to use a map in this direction since \(P\) is bounded projective in the graded category.
+
+Let \(D_0\) differentiate the coefficients of \(P\) by \(\mathsf D\) in its homogeneous basis. The difference \(\mathsf H f-fD_0\) is \(R\)-linear, of weight two. Its cochain differential in the Hom complex is \(f\mathsf D(d)\), since \(D_0 d-dD_0=\mathsf D(d)\). The latter matrix is itself a cycle in \(\operatorname{Hom}^1(P,P)\) by differentiating \(d^2=0\). Postcomposition by \(f\) is a quasi-isomorphism on the Hom complexes out of \(P\). Thus \(\mathsf D(d)\) is a boundary there, say \(dN-Nd\), giving (2). Adjust \(N\) by a cycle using surjectivity on degree-zero cohomology, so that \[
+                 \mathsf H f-f(D_0+N)
+\] is null homotopic by an \(R\)-linear homotopy. Everything can be done in weight two. This also proves the identification at the origin since \(f\) remains a quasi-isomorphism there by flatness and boundedness. A normalized generator has weight \(-a\) and cohomological degree \(i-a\), which gives the asserted shift of \(N_0\).
+
+Write \(d=uX+vY+\cdots\) as in §355 (3), using \(X,Y\) now for matrices. With \([L,T]=LT-TL\), the linear part of (2) gives \[
+                   [N_0,X]=0,\qquad [N_0,Y]=-6X .                   \tag{4}
+\] Here \(Y\) is the page-seven arrow on the \(v\)-axis, \(X\) the page-five arrow on the \(u\)-axis. The direction in (4) matters. The coefficient \(6v\) comes from differentiating \(u\). The action lowers \(a\) by two. Thus \(X\) induces zero on \(Y\)-homology. Also in each ordinary degree the rank of \(X\) is at most the rank of \(Y\). Indeed \(N_0\) is nilpotent by the grading, and \[
+            \exp(sN_0)Y\exp(-sN_0)=Y-6sX .
+\] The highest powers in minors give the rank bound. This does not assert that \(Y\) induces zero on \(X\)-homology.
+
+\Needspace{90pt}\subsection{4. A constraint on every determinantal ideal}\label{heat-connection-a-constraint-on-every-determinantal-ideal}
+
+Fix a cochain differential \(d^j\) in the minimal complex and a positive \(l\) at most its generic rank. Write \(I_l\) for the ideal generated by its \(l\)-rowed minors. For the specialization to \(v=0\) write \(U_l\) for the order of this ideal in \(u\), and for \(u=0\) write \(V_l\) for its order in \(v\). The notation \(V_l\) here denotes a valuation. The following applies also if the axis orders are defined initially with the value infinity allowed. \[
+ \begin{split}
+ V_l &= \min\{a+b: u^av^b\text{ occurs in a minor}\},\\
+ U_l &= \min\{a+2b: u^av^b\text{ occurs in a minor}\},\\
+                    &\hspace{12mm} V_l\le U_l\le2V_l .
+ \end{split}                                                      \tag{5}
+\] Here and in (5) exponents are unrelated to the half quantum index. Equivalently these orders are the sums of the \(l\) least nonzero-invariant-factor valuations of the corresponding matrix over the two discrete valuation rings. This follows by diagonal reduction, since invertible row and column operations preserve the ideals of minors.
+
+To prove (5), each minor is homogeneous for weights \((4,6)\), since each summand uses the same source and target indices. Equation (2) says that the derivative of the matrix is a sum of left and right multiples of the matrix. Differentiating the determinant one row or column at a time therefore gives \(\mathsf D(I_l)\subset I_l\).
+
+Choose a monomial \(u^av^b\) attaining the first minimum in a minor \(P\). In \(\mathsf D^a(P)\) it contributes a nonzero multiple of \(v^{a+b}\) by always using \(6v\partial_u\). The other part of the field increases ordinary order, whereas this part preserves it. In \(P\) there is only one monomial of that ordinary order by weighted homogeneity. Thus no cancellation is possible. Restricting to \(u=0\) gives the upper bound on \(V_l\), with the reverse bound immediate on the generators. For the second minimum take the order with weights \((1,2)\). Now \(-\tfrac43u^2\partial_v\) preserves order and \(6v\partial_u\) increases it. Apply \(\mathsf D^b\) and restrict to \(v=0\). Again the chosen monomial is unique in that order and its multiplier is nonzero. This proves both equalities and the inequalities follow termwise.
+
+There is also a statement for nonlinear paths. In a formal parameter \(t\), every path with \(\operatorname{ord}_t v=1\) and \(\operatorname{ord}_t u\ge1\) gives order exactly \(V_l\). Use the same differentiated minor, whose lowest ordinary term consists only of \(v^{V_l}\) times a nonzero scalar. Similarly \(\operatorname{ord}_t u=1\) and \(\operatorname{ord}_t v\ge2\) give exactly \(U_l\). No convergence of a differential equation is needed.
+
+\textbf{Limit of this test.} A single arrow given by multiplication by \(\Delta=4u^3+27v^2\), with target half grading raised by twelve and ordinary degree raised by one, solves (2) with \(N=0\). Its two orders are \(3\) and \(2\). Put a second copy one ordinary degree later at the same half gradings, and add an isolated generator at the origin of the bigrading. This formal model has the unit Jones character, rank one on the smooth locus and extra cohomology at the origin. In particular (2) gives genuine relations between different smoothings while still allowing a pair of equal torsion contributions in opposite parities. This is an algebraic example only. The issue for knots is what the geometric action on the torsion adds to (2).

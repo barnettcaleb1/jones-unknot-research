@@ -6,6 +6,16 @@ Working paper 01, 31 December 2026. Project directed by Caleb Barnett. Codex wro
 
 ## Research checkpoint
 
+[§367, Reading the binary digits of the lattice grading](sections/binary-spectrum.tex). The binary Taylor coefficients read the digits of minus three times the lattice level. Multiplicities constrain individual ranks and joint kernels on the final page. Survival of a positive operation remains a hypothesis.
+
+[§366, Integral Taylor transport from the Jones determinant](sections/integral-heat.tex). A first pole of Taylor transport would act as a nonzero scalar on the generic reduction. The alternating determinant would detect it. Its integral formula from the Jones polynomial therefore gives transport at two to every order.
+
+[§365, The heat residue and the lattice grading](sections/heat-residue.tex). The heat equation recovers the lattice grading on the nodal fiber and its formal smoothing at determinant one in characteristic zero. The rank of the specialized differential is at most twice the rank of the lowering map at the cusp.
+
+[§364, the heat equation](sections/heat-connection.tex). A heat equation controls the variation of the elliptic comparison. It gives relations between the page-five and page-seven arrows and compares all partial sums of the elementary orders along two smoothings.
+
+[§363, an extremal complex on partitions](sections/partition-edge.tex). A partition score bounds the low quantum degree. In the binary theory the complex at equality uses only tied splits of maximizing partitions. This can test for cancellation in homology as well as in the polynomial.
+
 [§362, cohomology at the additive curve](sections/additive-curve.tex). The proposed central fiber realizes both gradings of reduced odd Khovanov homology on one projective scheme. The binary case includes ordinary reduced Khovanov homology. Controlling excess cohomology remains open.
 
 [§361, invariance of the superlevel filtration](sections/nodal-filtration.tex). The system of relative groups between cutoffs of an explicit piecewise linear function is a proposed knot invariant. It retains the individual weights in the first-moment formula.
@@ -440,7 +450,7 @@ lake exe cache get
 lake env python3 -B check.py
 ```
 
-The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,468 declarations across 293 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
+The check uses fresh local compiled files and treats Lean warnings as errors. It inspects the axiom reports for selected declarations and accepts only `propext`, `Classical.choice` and `Quot.sound`. It rejects proof holes and several explicit trust escapes in these sources. A full run also compares the saved transcript. The current record covers 1,520 declarations across 298 files. The initial check used a local Mathlib cache at the pinned revision. This is a check on the recorded Lean statements. Their correspondence with the mathematics and the unformalized hypotheses require review.
 
 The [declaration index](lean/INDEX.md) links each audited name to its Lean statement. In the same directory, use Python 3.11 or newer for `python3 -B index.py --json` to obtain module names, source lines, imports and the recorded axioms. Use `--write` to refresh the page after a transcript change and `--check` to check the index without Lean. Only the full proof checker recompiles the library.
 

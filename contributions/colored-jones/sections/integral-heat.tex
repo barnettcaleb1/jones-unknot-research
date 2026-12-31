@@ -1,0 +1,75 @@
+\papersection{Integral Taylor transport from the Jones determinant}{Integral Taylor transport from the Jones determinant}{integral-heat}
+One might expect denominators in the heat equation to prevent transport in characteristic two. There is a global remedy. At a first bad coefficient a pole would induce a scalar on the line over the smooth reduction. The determinant of cohomology would detect this scalar since the generic rank is odd. But its own transport is integral for a reason coming directly from the Jones polynomial.
+
+\Needspace{90pt}\subsection{1. The Taylor series and its determinant}\label{integral-heat-the-taylor-series-and-its-determinant}
+
+Use the normalized line, including the Hodge factors, on the powers of the smooth group of \[
+                  y^2+a x y+b y=x^3.
+\] Here \(a,b\) are parameters of weights one and three. We will use \(l\) for half-quantum degree. Set \(d=|\det Q|=|V_K(-1)|\), an odd integer. Take the parameters first over \(\mathbb Q\). Pass to the short equation of \hyperref[note-heat-connection]{§364 (\S\ref*{note-heat-connection})} by \[
+ \begin{aligned}
+ X&=x+a^2/12,\qquad Y=y+(ax+b)/2,\\
+ u&=ab/2-a^4/48,\qquad
+ v=b^2/4-a^3b/24+a^6/864 .
+ \end{aligned}
+\] In the lifted base direction put \[
+ D a=3b,\qquad D b=a^2 b/3,\qquad
+ H=\mathsf H+(a^2/12)\mathcal E.
+\] Indeed the two short parameters have derivatives \(6v+a^2u/3\) and \(-4u^2/3+a^2v/2\). Thus on a pullback section use the indicated operator, applying \(D\) to base coefficients. This makes sense even where the base change ramifies. Use pullback scaling on the whole normalized line, as in \hyperref[note-heat-residue]{§365 (\S\ref*{note-heat-residue})}.
+
+\textbf{Proposed theorem.} The following Taylor coefficients act integrally on the smooth group power over \(\mathbb Z[1/(3d)][a,b]\): \[
+ T_0=1,\qquad T_{n+1}=\frac{(H-na^2/3)T_n}{n+1},\qquad
+ T(t)=\sum_{n\ge0}T_nt^n .                                          \tag{1}
+\] Integrality concerns differential operators on the line, including all divided coefficients. After reduction at two they extend to the whole normal total space of \hyperref[note-additive-curve]{§362 (\S\ref*{note-additive-curve})}. Their base substitution and the series on the alternating determinant of the generic normalized cohomology are \[
+ \begin{aligned}
+ a'&=a+3bt,\qquad b'=bR(t),\quad
+ R(t)=1+a^2t/3+ab t^2+b^2t^3,\\
+ T_{\rm det}(t)&=R(t)^{\,V'_K(-1)/4}.
+ \end{aligned}\tag{2}
+\] The determinant formula uses the frame from the graded free complex. In particular its exponent is zero for a Jones unit.
+
+To prove the substitution formula use \(a\) and \(\lambda=a^3-27b\), so \(D\lambda=0\). Where \(b\ne0\), \(H/(3b)\) is a connection in \(a\) at fixed \(\lambda\). The Taylor coefficients with increment \(3bt\) are \((3b)^n(H/(3b))^n/n!\), with the outer power acting after the iterates. Differentiating that power gives exactly the subtraction in (1). The product rule gives semilinearity, and two successive increments give the parameter \(t+R(t)s\). This also proves the identities where \(b=0\) by (1) and density. Each coefficient has operator weight \(2n\) and differential order at most \(2n\).
+
+For the determinant, pull back the graded free complex and the connection of §364, subsection 3. Over the characteristic-zero generic point the matrix part from \(\mathsf H\) has trace zero in every term, since a diagonal entry would be a form of weight two in the short parameters. The Euler action on a generator has weight \(-l\). Its alternating trace is \[
+       \sum_{i,l}(-1)^{i-l}(-l)\dim\widetilde{Kh}_{\rm odd}^{i,2l}
+                          = V'_K(-1).
+\] Thus the determinant connection is \(D+a^2 V'_K(-1)/12\). This computation passes to the determinant of cohomology. Indeed cycles and boundaries are stable, and in adapted bases the paired determinant factors cancel with their connections. The cohomology connection agrees with the sheaf one by the homotopy in §364. The formula may be taken over \(\mathbb Q\), since the calculation with rational equations, covers and graded free models works already there.
+
+Now \(D b/b=a^2/3\). In the frame in question the determinant connection acts like ordinary differentiation on the generator \(b^{V'_K(-1)/4}\). The exponent is integral. Writing \(V_K(t)=\sum c_l t^l\), one has \[
+           V'_K(-1)=V'_K(-1)-V'_K(1)=-2\sum_{l\ {\rm even}}l c_l
+\] by the knot derivative identity recalled in \hyperref[note-nodal-moment]{§360 (\S\ref*{note-nodal-moment})}. Taylor substitution gives (2). This is the determinant of the Taylor action itself by the product rule for iterated derivatives on tensor powers, including duals. A different frame multiplies this expression by the Taylor quotient of the change of frame.
+
+\Needspace{90pt}\subsection{2. Rigidity in the residue field}\label{integral-heat-rigidity-in-the-residue-field}
+
+Let the cubic be smooth over an algebraically closed field with \(Q\) invertible there. Every finite-order linear differential operator on its power from the signed line to itself is scalar. We need this for principal-parts operators of order even higher than the characteristic.
+
+In each factor translate the input point by a formal group point at the origin. Coefficients of these translations in chosen parameters give invariant Hasse operators on functions, a basis up to any specified order. Indeed subtraction identifies the neighborhood of the diagonal with the product with the neighborhood of zero. In line frames the top coefficients \(c_\alpha\) of an operator of order \(j>0\) agree on overlaps, and hence are constants by properness. At order \(j-1\) the change at index \(\beta\) under a frame change by \(g\) is, up to a common sign, \[
+                   \sum_i c_{\beta+e_i}\,\partial_i g/g.
+\] There is no factor \(\beta_i+1\), by the product rule for coefficients of translation. Thus the displayed cocycle vanishes in \(H^1(\mathcal O)\). As in §365, subsection 4, the classes in this sum have matrix \(Q\) times a nonzero scalar. The simple-pole calculation and the coordinate restrictions used there work in every characteristic. Invertibility gives \(c_{\beta+e_i}=0\) for every \(\beta,i\). This eliminates each positive order, leaving a global function.
+
+\Needspace{90pt}\subsection{3. Excluding a first pole}\label{integral-heat-excluding-a-first-pole}
+
+Fix \(p\nmid 3d\) and localize \(\mathbb Z_{(p)}[a,b]\) at the height-one prime \((p)\), obtaining a discrete valuation ring \(R_p\). The discriminant \(b^3(a^3-27b)\) is a unit there. The group power is proper and smooth over this ring. Its normalized cohomology is free of rank \(d\) in a single degree and commutes with reduction. In detail the Euler calculation of \hyperref[note-elliptic-cube]{§353 (\S\ref*{note-elliptic-cube})} holds on both geometric fibers, since it uses the two-term divisor resolutions and the cut and flow ranks. For a nonzero Euler characteristic on an abelian variety use \href{https://www.math.ru.nl/~bmoonen/BookAV/CohomLB.pdf\#page=8}{van der Geer and Moonen, Chapter IX, (9.11) and (9.14)}. Both total dimensions equal \(d\), so the perfect complex over the discrete valuation ring has no torsion elementary divisors.
+
+In a primitive determinant frame over \(R_p\) the series on the generic determinant is integral. In fact (2) and its inverse are integral, and the frame change is a power of \(p\) times a unit of \(R_p\). The power is constant under substitution and the Taylor quotient of the unit is integral because denominators that were units remain units as series. This proves integrality for the ordinary determinant of the nonzero cohomology module as well, whichever parity it occupies.
+
+Suppose \(T_n\) is the first coefficient that fails to be integral over this ring. Choose the least \(e>0\) such that \(p^eT_n\) is integral. Such an \(e\) exists by bounded order, local freeness of principal parts on the smooth chart over the localized base and clearing denominators on a finite affine cover. Here one can first take absolute principal parts relative to \(\mathbb Z_{(p)}\), since the base itself is a localization of a polynomial ring. The rational operator is regular after inverting \(p\) by (1) and §364.
+
+Reduce \(p^e T_n\) modulo \(p\). Constants in \(\mathbb Z_{(p)}\) are fixed by the base substitution, so it descends to the special fiber. The reduction is linear over its field of parameters. Indeed in the Taylor product rule on a base multiple of a section every term differentiating the base coefficient uses a lower Taylor operator and vanishes after the multiplication and reduction. We have obtained a relative operator of finite order, nonzero by minimality of \(e\). If all outputs were divisible by \(p\), division by \(p\) would give a regular operator of the same order, by the commutator test and flatness. Subsection 2 makes the reduction a nonzero scalar, say \(c\).
+
+The same scalar acts on cohomology by the affine Čech resolution and base change. Let \(1+\sum_{j>0}t^j A_j\) be the matrix of the generic transport applied to integral basis vectors of this cohomology. The lower matrices \(A_j\), \(j<n\), are integral. Multiply the coefficient of \(t^n\) in the determinant by \(p^e\) and reduce. Only the linear term in \(A_n\) remains, yielding \[
+                    \operatorname{tr}(\overline{p^e A_n})=d c\ne0 .
+\] This contradicts integrality in the primitive frame. The argument includes \(n=1\). In particular one need not first check the half coefficients of the second-order expression separately modulo two.
+
+The entire smooth group power over the arithmetic parameter plane is regular. For a vertical prime the test just made suffices, since the smooth group power in characteristic \(p\) is integral, with its generic point over the generic point of that parameter plane. All other primes of codimension one are covered by characteristic zero. Applying the operators to regular local sections and using normality proves the stated extension. In characteristic two the smooth group power contains all codimension-one points of the total normalization of §362. Apply normality again after reduction. The order, product and composition rules extend by density. There is no assumption here on reduction of a normalization in mixed characteristic. At three with \(3\nmid d\) the argument also works on the smooth group power after using \(T(3t)\), since (2) then has integral coefficients in that prime. This rescaling changes the first operator.
+
+\Needspace{90pt}\subsection{4. The central action}\label{integral-heat-the-central-action}
+
+At the additive origin both base parameters remain zero. In the affine line frame of §364 (3) the central action is \[
+                  \exp\big(-t\partial^t Q^{-1}\partial/2\big).
+\] Interpret the formula in characteristic zero first and reduce its integral coefficients. The affine parameter \(-x/y\) and the difference frames at this origin agree with those used on the short chart. On polynomials a diagonal factor of exponent \(j\) differentiates a monomial of degree \(l\) with factor \(\binom{l}{2j}(2j-1)!!\) besides the matrix entry and sign. A mixed factor differentiating in two distinct directions contributes \(\binom{l}{j}\binom{l'}{j}j!\). Integrality on the whole family is what allows this formula on the affine open to specify the geometric operation. On the additive fiber itself, use the density and integrality in §362.
+
+Write \(N_i\) for the coefficient action on the additive cohomology groups. It preserves ordinary degree and lowers half-quantum degree by \(2i\). The central composition law gives \[
+                  N_i N_j=\binom{i+j}{i} N_{i+j}.
+\] On the whole binary family (1) also implies \(H^2=a^2H\) and \(D^2=a^2D\), since \(2T_2=(H-a^2/3)H\). This is a vanishing curvature identity for the indicated derivation. The higher divided operators hold information beyond it.
+
+The argument uses the paper constructions of §§353, 362 and 364. The Lean checks concern the base substitution, chain rule, cancellation in alternating traces, integer divisibility, the last trace contradiction and the characteristic-two identity. The sheaf and determinant comparisons are paper proofs. No proof of Jones detection follows from a trivial determinant action alone.

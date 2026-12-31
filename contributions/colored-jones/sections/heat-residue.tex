@@ -1,0 +1,94 @@
+\papersection{The heat residue and the lattice grading}{The heat residue and the lattice grading}{heat-residue}
+There is a way to measure the integer grading of \hyperref[note-nodal-smoothing]{§359 (\S\ref*{note-nodal-smoothing})} without choosing simplices. In characteristic zero it is the negative residue of \hyperref[note-heat-connection]{§364 (\S\ref*{note-heat-connection})} at determinant one. The connection recovers this grading even on the higher torsion layers. This links a lowering map on odd Khovanov homology to the extent of cancellation at the node.
+
+\Needspace{90pt}\subsection{1. Statement and the nodal coordinate}\label{heat-residue-statement-and-the-nodal-coordinate}
+
+Keep the normalization and the algebraically closed field of §364. Write \(\mathcal E\) for the Euler field of pullback scaling, including its action on line frames. At a split node write \[
+ u=-3b^2,\qquad v=2b^3,\qquad \gamma^2=3b,\qquad b\ne0.
+\] The base part of \(\mathsf H+b\mathcal E\) vanishes there. Applied to \(\mathcal D=4u^3+27v^2\) it gives \(12b\mathcal D\). Define \[
+                  R_b=(\mathsf H+b\mathcal E)/(12b)
+\] on that fiber. We use the residue convention for a lift of \(q\partial_q\). Set \(J=Q^{-1}\) as in §364, and \(s_{\rm cut}=f-n+v_-\) as in \hyperref[note-nodal-moment]{§360 (\S\ref*{note-nodal-moment})}.
+
+\textbf{Proposed theorem.} On the chart complex at the node, \(R_b\) acts on \([m,\tau]\) by the scalar \[
+          -\mu_m(\tau)+\frac{s_{\rm cut}}8
+                 -\tfrac12(m-\kappa/2)^tJ(m-\kappa/2).               \tag{1}
+\] For \(\det K=1\) choose \(m=(\kappa-Qc)/2\) for the bit vector \(c\) in §360. Then only the first term remains. The operator on nodal cohomology is semisimple. On the normalized formal smoothing, in a suitable scalar frame, the transverse heat connection acts on \(q^j[m,\tau]\) by (1) plus \(j\).
+
+Work first on the product of smooth loci on the node. Take \[
+ w_i=Y_i/(X_i-b),\qquad w_i^2=X_i+2b,\qquad
+ t_i=(w_i-\gamma)/(w_i+\gamma),\qquad D_i=t_i\partial_{t_i}.
+\] Here \(t_i=1\) marks the origin. The three intersections of a generic line with the cubic have parameters \(w\) satisfying \(w(w^2-\gamma^2)=p(w^2-2b)+p'\). The polynomial has the same value at \(\pm\gamma\), so the three \(t\) values multiply to one. These are the multiplicative coordinates for the split polygon, choosing the order of the branches accordingly. On the fiber \[
+ \partial_i w_i=w_i^2-\gamma^2,\qquad \partial_i=2\gamma D_i,
+ \qquad \widehat{\mathsf D}+b\mathcal E=\sum_i w_i\partial_i
+\] on functions. For the last equality both sides send \(X_i\) to \(2(X_i-b)(X_i+2b)\).
+
+\Needspace{90pt}\subsection{2. Conjugation}\label{heat-residue-conjugation}
+
+Orient root edges with \(\lambda=e_i\) and use \(e_i-e_j\) for other nonloops. Omit loops temporarily. Use the rational frame \[
+        F=\prod_e(1-t^{\lambda_e})^{-\varepsilon_e},\qquad
+        s=\sum_e\varepsilon_e
+\] over nonloops. For each nonroot pair \[
+ \frac{Y_i+Y_j}{X_i-X_j}
+ =w_i-w_j+\frac{w_iw_j-\gamma^2}{w_i-w_j}
+ =w_i-w_j+\gamma\frac{t_i+t_j}{t_i-t_j}.
+\] Subtracting \(2\gamma t^\lambda/(t^\lambda-1)\) leaves \(\lambda(w)-\gamma\). On a root edge the logarithmic derivative gives \(w_i-\gamma\) directly. Thus \[
+                F^{-1}(\partial+S)F=\partial+Qw-\gamma\kappa.
+\] Expand the square. The first-order \(w\cdot\partial\) cancels, and the cross term \(\gamma\kappa^t w\) cancels the part from differentiating \(F\) by \(w\cdot\partial\) corresponding to the constant in \(2z/(z-1)=1+(z+1)/(z-1)\). Besides \(-\tfrac12(\partial-\gamma\kappa)^tJ(\partial-\gamma\kappa)\) the remaining scalar is \[
+\begin{aligned}
+ &-\tfrac12 w^tQw-\tfrac12\sum_i\partial_i w_i
+ -\sum_e\varepsilon_e\gamma\lambda_e(w)\frac{t^{\lambda_e}+1}{t^{\lambda_e}-1}\\
+ &\hspace{40mm}+\sum_i\left((Q_{ii}+1)/2-m_{i0}\right)X_i .
+\end{aligned}
+\] Each index contributes \((X_i-\partial_i w_i)/2=b/2\). A nonroot edge contributes its sign times \(-(w_i-w_j)^2/2-(w_iw_j-\gamma^2)+(X_i+X_j)/2=b\). For a root edge the expression is \(-w_i^2/2+w_i^2-X_i/2=b\). Therefore \[
+      F^{-1}(\mathsf H+b\mathcal E)F
+         =b(r/2+s)-6b(D-\kappa/2)^tJ(D-\kappa/2)
+\] before Hodge factors. The Hodge frame has Euler weight \(-1\) and is horizontal in the \(\mathsf H\) direction. Loop factors and \(\omega^A\) replace \(r/2+s\) by \(r/2+2f-n-A=3s_{\rm cut}/2\). This gives the constant \(s_{\rm cut}/8\) of (1).
+
+\Needspace{90pt}\subsection{3. Checking the chart resolution}\label{heat-residue-checking-the-chart-resolution}
+
+A differential operator on the line restricts to the étale charts by base change of principal parts for étale maps. Indeed infinitesimal neighborhoods of the diagonal lift uniquely on the chosen branch by formal étaleness. Restrictions to overlaps commute with the operator. Thus the resolution by direct images in §359, subsection 3, computes its action as a map of sheaves of vector spaces.
+
+On the torus of the component indexed by a vertex \(n'\) of a lifted simplex \(\tau\), use \(z_i=q^{n'_i}t_i\) as monoid notation for orders. The section (5) of §359 vanishes on this component unless \(f_m(n')=\mu_m(\tau)\). In that equality case it restricts to a nonzero constant times \[
+                         F t^{m+Qn'}.
+\] Indeed a theta factor reduces to \(1-t^\lambda\) for \(\lambda(n')=l_e\) and to \(1-t^{-\lambda}=-t^{-\lambda}(1-t^\lambda)\) for \(\lambda(n')=l_e+1\). The correction adds \(\sum_e\varepsilon_e(\lambda_e(n')-l_e)\lambda_e\) to \(h_\tau\). No division by zero in the base is involved. The special charts are reduced, with these tori dense in their components, by the gap equations of §359. Equality of sections on them suffices. Now \[
+ (m+Qn'-\kappa/2)^t J(m+Qn'-\kappa/2)
+   =(m-\kappa/2)^tJ(m-\kappa/2)+2f_m(n').
+\] This proves (1). Translation changes the two variable terms by opposite amounts and the incidence signs are constants. Equal-minimum incidences preserve the eigenvalue. Passing to cohomology keeps the direct sum of eigenspaces. For the specified \(m\) the offset is \((s_{\rm cut}-c^tQc)/8=0\) since the bits cut precisely the absent oriented bands by §360. Unimodularity needs just this character.
+
+\Needspace{90pt}\subsection{4. The higher layers}\label{heat-residue-the-higher-layers}
+
+Integer differences of residues permit resonant higher terms. We check the formal connection before taking cohomology. On a transverse arc \((u(q),v(q))\) of §359 write the tangent \(q\partial_q\) along the arc as \(\alpha\mathsf D+\eta\mathcal E\) on base functions. The determinant of the two columns is \(4\mathcal D/3\), of order one, and the tangent vector is divisible by \(q\). Thus the coefficients are regular. Applying to \(\mathcal D\) gives \(\eta(0)=1/12\) and then \(\alpha(0)=1/(12b)\). Lift by \(\alpha\mathsf H+\eta\mathcal E\) and differentiate scalar coefficients on the disk by \(q\partial_q\). This is well defined on pullbacks by the base commutator rule. Call this operator \(\nabla_g\).
+
+In a monoid chart of §359 write \(D_q,D_i\) for the derivations multiplying \(q^l z^h\) by \(l,h_i\), respectively, even for negative \(l\). They preserve the truncation ideal. Use \(p_\tau=\sum_e\varepsilon_e l_e\lambda_e\) and \(b_\tau,e_\tau\) as in §359. In frame \(e_\tau\) with the base twists trivialized set \[
+ \nabla_\tau=D_q+b_\tau+\frac{s_{\rm cut}}8
+     -\tfrac12(D-p_\tau-\kappa/2)^tJ(D-p_\tau-\kappa/2).
+\] This gives exactly (1) plus \(j\) on \(q^j s_{m,\tau}\) by §359 (5). The exponent in §359 (6) increases by the change of minimum, so this action commutes with all restrictions. It commutes with the translated identifications including their signs. These are operators on the line, since face maps are localizations and equality there on the original sections implies equality on the localized sections. For the latter assertion, commute through the denominator and induct on differential order. We obtain a formal operator \(\nabla_c\) with the same base commutator as \(\nabla_g\).
+
+The difference is relative of order at most two. It algebraizes over \(k[[q]]\). Indeed it is a compatible system of maps from relative second principal parts of the line to the line on the proper pullback of §362. Principal parts commute with these base changes by the presentation using the diagonal ideal modulo its third power. The source and target are coherent, so apply full faithfulness in \href{https://stacks.math.columbia.edu/tag/088E}{Stacks, Theorem 30.27.1}. This use of formal existence is only for the relative difference.
+
+On the generic fiber \(E^r\) every such operator is scalar. To see this, trivialize the tangent bundle by commuting invariant vector fields. The second symbol is a constant symmetric matrix \(J'\) by properness, in the convention \(\partial^t J'\partial/2\). Changing line frame by \(g\) adds \(J'\partial\log g\) to the first-order coefficients. Thus \(J'\) annihilates in \(H^1(\mathcal O)\) the column of logarithmic derivatives of the line cocycle. In invariant bases its matrix is \(Q\) times a common nonzero scalar. Indeed for a positive origin divisor the class of the derivative is a nonzero simple principal part, since the degree-one line has just one section. Pullback by a difference acts on \(H^1(\mathcal O)\) by the same difference, by restriction to the coordinate inclusions and Künneth. Differentiation contributes a second copy of that row. Tensor powers sum these outer products with signs. Hence \(J'=0\), and comparing constant coefficients under frame changes now kills the first-order symbol by the same argument. What remains is a scalar.
+
+The scalar belongs to \(k[[q]]\), as is seen on any local line generator near the special fiber using flatness. Its constant term vanishes by the special-fiber calculation. If it is \(\sum_{j>0}h_j q^j\), change scalar frame by \(\exp(\pm\sum_{j>0}h_jq^j/j)\) with the sign cancelling the difference. This step uses characteristic zero. Thus the diagonal description applies on every truncation and on their inverse limit with the finite-support convention of §359. For instance a bar from minimum \(p\) to \(p+\ell\) gives eigenvalues \(-(p+\ell),\ldots,-p-1\) on the torsion module. No formal uniqueness from the residue alone was used.
+
+\Needspace{90pt}\subsection{5. The cost of cancellation}\label{heat-residue-the-cost-of-cancellation}
+
+Let \(h_a\) be the total dimension in half-quantum degree \(a\) of the reduced odd groups over \(k\), and let \(r_a\) be the rank of the constant heat from \(a\) to \(a-2\). Let \(d\) be the differential of the minimal polynomial model at the node \(b=1\). We claim \[
+   \operatorname{rank}d\ \le\ \sum_a\min(h_a,r_a+r_{a+2})
+                   \ \le\ 2\operatorname{rank}N_0.                  \tag{2}
+\] One can use just two consecutive ordinary degrees for a bound on their intervening arrow, restricting all counts to those degrees.
+
+In the homogeneous free basis, twelve times the residue acts by \[
+                 T=-\operatorname{diag}(a)+N(-3,2).
+\] Indeed §364, subsection 3 intertwines the operators up to homotopy and the comparison is homogeneous. An entry of \(N\) from \(a\) to \(a'\) has polynomial weight \(2+a'-a\). Its only downward arrows are the constant heat, and no entry has \(a'=a\), since weight two is unavailable. All other entries strictly raise \(a\). The differential raises it by at least four and commutes with \(T\).
+
+Consider \(T+z d\) for any scalar \(z\). Work in the parity of \(a\) and erase just the two heat maps into and out of \(a\). In the three groups below, at, and above \(a\), the resulting matrix is block triangular with middle diagonal block \(-a\) times the identity. Its \(-a\) eigenspace has dimension at least \(h_a\). Indeed after adding \(a\) times the identity the rank is at most the number of columns before that block plus the number of rows after it. Undoing the erasure costs at most \(r_a+r_{a+2}\). Summing over distinct eigenvalues, the rank of the nilpotent part of \(T+z d\) is at most the first sum in (2). On each generalized eigenspace of \(T\) the nilpotent part is \(T_{\rm nil}+z d\), since the summands commute and \(d^2=0\). Taking leading coefficients in minors gives (2).
+
+For determinant one, (1) now gives \[
+      \sum_{12\nmid a}(h_a-r_a-r_{a+2})_+
+                 \le 2\operatorname{rank}d.
+\] Indeed the indicated eigenspaces of \(T\) lie in acyclic generalized eigensummands since the residue on cohomology is integral. If \(N_0=0\), then \(d=0\), every occupied \(a\) is divisible by twelve and the nodal multiplicities are the additive ones at minimum \(a/12\) in the same ordinary degree. By homogeneity each polynomial differential then vanishes along the discriminant, hence is divisible by \(\mathcal D\). In general the supertrace, taken before and after cohomology, gives \[
+       V'_K(-1)=-\sum_{i,a}(-1)^{i-a}a\dim\widetilde{Kh}_{\rm odd}^{i,2a}
+                =-12\sum_p p\,\chi_p .
+\] This recovers the first moment over characteristic zero. Neither (2) nor this identity implies rank one for a Jones unit. In particular the diagonal \(-a\) is a statement on \textbf{free terms}. Taking cohomology can change the diagonal of the operator in an induced filtration.
+
+The geometric comparison, spectral argument and interpretation use paper proofs. The companion Lean file checks scalar steps in the coordinate, normalization and monomial calculations and the elementary multiplicity bound. These are internal checks.
